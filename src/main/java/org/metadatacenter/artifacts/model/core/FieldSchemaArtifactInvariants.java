@@ -118,6 +118,19 @@ final class FieldSchemaArtifactInvariants
   }
 
   /**
+   * The lower bound a field record holds.
+   * <p>
+   * The meta-schema requires every document to state a repeated field's lower bound, and both
+   * writers state one, zero included. A repeated field given no bound therefore holds zero, so it
+   * reads back equal to the field that was built. A field that does not repeat keeps what it was
+   * given.
+   */
+  static Optional<Integer> heldMinItems(boolean repeats, Optional<Integer> minItems)
+  {
+    return repeats ? Optional.of(minItems.orElse(ChildSchemaArtifact.DEFAULT_MIN_ITEMS)) : minItems;
+  }
+
+  /**
    * Static-only context. Used by records (page break, section break, image, etc.) that
    * by construction always serialize with the static prefix mapping.
    */

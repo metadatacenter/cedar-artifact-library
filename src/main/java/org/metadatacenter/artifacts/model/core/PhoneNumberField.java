@@ -163,6 +163,7 @@ record PhoneNumberFieldRecord(LinkedHashMap<String, URI> jsonLdContext, List<URI
     FieldSchemaArtifactInvariants.validate(this, name, jsonLdContext, jsonLdTypes,
       preferredLabel, alternateLabels, minItems, maxItems, propertyUri, language,
       fieldUi, valueConstraints, annotations);
+    minItems = FieldSchemaArtifactInvariants.heldMinItems(isMultiple, minItems);
     jsonLdContext = FieldSchemaArtifactInvariants.canonicalContext(fieldUi);
     jsonLdTypes = List.copyOf(jsonLdTypes);
     alternateLabels = List.copyOf(alternateLabels);

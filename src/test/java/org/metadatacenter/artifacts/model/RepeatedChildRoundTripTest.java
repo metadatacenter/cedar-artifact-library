@@ -1,10 +1,12 @@
 package org.metadatacenter.artifacts.model;
 
 import org.junit.jupiter.api.Test;
+import org.metadatacenter.artifacts.model.core.CheckboxField;
 import org.metadatacenter.artifacts.model.core.ControlledTermField;
 import org.metadatacenter.artifacts.model.core.ElementSchemaArtifact;
 import org.metadatacenter.artifacts.model.core.FieldSchemaArtifact;
 import org.metadatacenter.artifacts.model.core.LinkField;
+import org.metadatacenter.artifacts.model.core.ListField;
 import org.metadatacenter.artifacts.model.core.NumericField;
 import org.metadatacenter.artifacts.model.core.RadioField;
 import org.metadatacenter.artifacts.model.core.TemplateSchemaArtifact;
@@ -20,6 +22,8 @@ import org.metadatacenter.artifacts.model.renderer.YamlArtifactRenderer;
 
 import java.net.URI;
 import java.util.List;
+import java.util.Map;
+import java.util.Optional;
 
 import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.junit.jupiter.api.Assertions.assertFalse;
@@ -63,6 +67,65 @@ public class RepeatedChildRoundTripTest
     }
   }
 
+  /**
+   * The meta-schema requires every document to state a repeated child's lower bound, and both
+   * writers state zero for a child built without one. A repeated child of any type holds that zero
+   * from the start, so it reads back equal to what was built, and the documents state the same zero
+   * they stated before.
+   */
+  @Test public void testRepeatedChildBuiltWithoutLowerBoundReadsBackEqual()
+  {
+    List<FieldSchemaArtifact> fields = List.of(
+      CheckboxField.builder().withName("Symptoms").withOption("cough").withOption("fever").build(),
+      ListField.builder().withName("Sites").withMultipleChoice(true).withOption("arm").withOption("leg").build(),
+      TextField.builder().withName("Keyword").withIsMultiple(true).build(),
+      NumericField.builder().withName("Dose").withNumericType(XsdNumericDatatype.DECIMAL).withIsMultiple(true).build(),
+      ControlledTermField.builder().withName("Disease")
+        .withOntologyValueConstraint(URI.create("https://data.bioontology.org/ontologies/DOID"), "DOID",
+          "Human Disease Ontology")
+        .withIsMultiple(true).build());
+
+    for (FieldSchemaArtifact field : fields) {
+      assertEquals(Optional.of(0), field.minItems(), field.name());
+      TemplateSchemaArtifact template = templateHolding(field);
+      assertEquals(0, jsonRenderer.renderTemplateSchemaArtifact(template).get("properties").get(field.name())
+        .get("minItems").asInt(), field.name());
+      assertEquals(0, yamlChildConfiguration(template).get("minItems"), field.name());
+      assertReadsBackEqual(field);
+    }
+  }
+
+  @Test public void testRepeatedElementBuiltWithoutLowerBoundReadsBackEqual()
+  {
+    ElementSchemaArtifact element = ElementSchemaArtifact.builder().withName("Visit details")
+      .withJsonLdId(URI.create("https://repo.metadatacenter.org/template-elements/visit-details"))
+      .withFieldSchema(TextField.builder().withName("Site").build()).withIsMultiple(true).build();
+    TemplateSchemaArtifact template = TemplateSchemaArtifact.builder().withName("Study")
+      .withJsonLdId(URI.create("https://repo.metadatacenter.org/templates/study"))
+      .withElementSchema(element).build();
+    ElementSchemaArtifact parent = ElementSchemaArtifact.builder().withName("Visits")
+      .withJsonLdId(URI.create("https://repo.metadatacenter.org/template-elements/visits"))
+      .withElementSchema(element).build();
+
+    assertEquals(Optional.of(0), element.minItems());
+    assertEquals(0, jsonRenderer.renderTemplateSchemaArtifact(template).get("properties").get(element.name())
+      .get("minItems").asInt());
+    assertEquals(0, yamlChildConfiguration(template).get("minItems"));
+    assertEquals(template, jsonReader.readTemplateSchemaArtifact(jsonRenderer.renderTemplateSchemaArtifact(template)));
+    assertEquals(parent, jsonReader.readElementSchemaArtifact(jsonRenderer.renderElementSchemaArtifact(parent)));
+    assertEquals(template, yamlReader.readTemplateSchemaArtifact(yamlRenderer.renderTemplateSchemaArtifact(template)));
+    assertEquals(parent, yamlReader.readElementSchemaArtifact(yamlRenderer.renderElementSchemaArtifact(parent)));
+  }
+
+  /** A child that does not repeat holds no lower bound, and reads back with none. */
+  @Test public void testSingleFieldHoldsNoLowerBound()
+  {
+    TextField field = TextField.builder().withName("Title").build();
+
+    assertEquals(Optional.empty(), field.minItems());
+    assertReadsBackEqual(field);
+  }
+
   /** A field that does not repeat reads back with the multiple-choice setting its type gives it. */
   @Test public void testSingleChoiceFieldReadsBackEqual()
   {
@@ -71,9 +134,7 @@ public class RepeatedChildRoundTripTest
 
   private void assertReadsBackEqual(FieldSchemaArtifact field)
   {
-    TemplateSchemaArtifact template = TemplateSchemaArtifact.builder().withName("Study")
-      .withJsonLdId(URI.create("https://repo.metadatacenter.org/templates/study"))
-      .withFieldSchema(field).build();
+    TemplateSchemaArtifact template = templateHolding(field);
     ElementSchemaArtifact element = ElementSchemaArtifact.builder().withName("Visit details")
       .withJsonLdId(URI.create("https://repo.metadatacenter.org/template-elements/visit-details"))
       .withFieldSchema(field).build();
@@ -86,5 +147,19 @@ public class RepeatedChildRoundTripTest
       field.name());
     assertEquals(element, yamlReader.readElementSchemaArtifact(yamlRenderer.renderElementSchemaArtifact(element)),
       field.name());
+  }
+
+  private static TemplateSchemaArtifact templateHolding(FieldSchemaArtifact field)
+  {
+    return TemplateSchemaArtifact.builder().withName("Study")
+      .withJsonLdId(URI.create("https://repo.metadatacenter.org/templates/study"))
+      .withFieldSchema(field).build();
+  }
+
+  /** The configuration the full YAML states for the template's only child. */
+  private Map<?, ?> yamlChildConfiguration(TemplateSchemaArtifact template)
+  {
+    List<?> children = (List<?>) yamlRenderer.renderTemplateSchemaArtifact(template).get("children");
+    return (Map<?, ?>) ((Map<?, ?>) children.get(0)).get("configuration");
   }
 }

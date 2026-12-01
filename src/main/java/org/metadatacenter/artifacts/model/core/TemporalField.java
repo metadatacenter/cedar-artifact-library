@@ -176,6 +176,7 @@ record TemporalFieldRecord(LinkedHashMap<String, URI> jsonLdContext, List<URI> j
     FieldSchemaArtifactInvariants.validate(this, name, jsonLdContext, jsonLdTypes,
       preferredLabel, alternateLabels, minItems, maxItems, propertyUri, language,
       fieldUi, valueConstraints, annotations);
+    minItems = FieldSchemaArtifactInvariants.heldMinItems(isMultiple, minItems);
     if (valueConstraints.isPresent() && valueConstraints.get() instanceof TemporalValueConstraints temporal
         && temporal.defaultValue().isPresent()) {
       var field = JsonNodeFactory.instance.objectNode();

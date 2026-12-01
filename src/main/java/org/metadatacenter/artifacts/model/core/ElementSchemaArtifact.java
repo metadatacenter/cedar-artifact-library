@@ -589,6 +589,12 @@ record ElementSchemaArtifactRecord(String internalName, String internalDescripti
 
     ValidationHelper.validateItemBounds(this, name(), minItems, maxItems);
 
+    // The meta-schema requires every document to state a repeated element's lower bound, and both
+    // writers state one, zero included. A repeated element given no bound holds zero, so it reads
+    // back equal to the element that was built.
+    if (isMultiple)
+      minItems = Optional.of(minItems.orElse(DEFAULT_MIN_ITEMS));
+
     jsonLdContext = new LinkedHashMap<>(jsonLdContext);
     jsonLdTypes = List.copyOf(jsonLdTypes);
     instanceJsonLdTypes = List.copyOf(instanceJsonLdTypes);
