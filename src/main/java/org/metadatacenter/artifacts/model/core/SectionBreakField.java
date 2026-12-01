@@ -142,6 +142,8 @@ record SectionBreakFieldRecord(LinkedHashMap<String, URI> jsonLdContext, List<UR
   public SectionBreakFieldRecord
   {
     java.util.Objects.requireNonNull(extensions, "extensions");
+    FieldSchemaArtifactInvariants.validateMetadata(this, jsonLdId, description, identifier, version, status,
+      previousVersion, derivedFrom, createdBy, modifiedBy, createdOn, lastUpdatedOn, internalName, internalDescription);
     FieldSchemaArtifactInvariants.validateStatic(this, name, jsonLdContext, jsonLdTypes,
       preferredLabel, alternateLabels, language, fieldUi, valueConstraints, annotations);
     jsonLdContext = FieldSchemaArtifactInvariants.staticContext();

@@ -144,6 +144,8 @@ record DoiFieldRecord(LinkedHashMap<String, URI> jsonLdContext, List<URI> jsonLd
   public DoiFieldRecord
   {
     java.util.Objects.requireNonNull(extensions, "extensions");
+    FieldSchemaArtifactInvariants.validateMetadata(this, jsonLdId, description, identifier, version, status,
+      previousVersion, derivedFrom, createdBy, modifiedBy, createdOn, lastUpdatedOn, internalName, internalDescription);
     FieldSchemaArtifactInvariants.validate(this, name, jsonLdContext, jsonLdTypes,
       preferredLabel, alternateLabels, minItems, maxItems, propertyUri, language,
       fieldUi, valueConstraints, annotations);

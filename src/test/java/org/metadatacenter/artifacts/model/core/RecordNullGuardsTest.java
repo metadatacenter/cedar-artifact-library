@@ -117,7 +117,8 @@ public class RecordNullGuardsTest
         } catch (InvocationTargetException refused) {
           Throwable cause = refused.getCause();
           guarded = cause instanceof IllegalStateException && cause.getMessage().contains(" is null in ")
-            || cause instanceof NullPointerException && components[i].getName().equals(cause.getMessage());
+            || cause instanceof NullPointerException && (components[i].getName().equals(cause.getMessage())
+              || (components[i].getName() + " must not be null").equals(cause.getMessage()));
         }
         if (guarded == UNGUARDED.contains(component))
           misjudged.add(component + (guarded ? " is guarded" : " is not guarded"));
@@ -135,23 +136,7 @@ public class RecordNullGuardsTest
     "ClassValueConstraint.type",
     "ControlledTermValueConstraintsAction.type", "ControlledTermValueConstraintsAction.action",
     // List.copyOf refuses a null list before any guard is reached.
-    "ControlledTermValueConstraintsRecord.classes",
-    "TextFieldRecord.jsonLdId", "TextFieldRecord.description", "TextFieldRecord.identifier",
-    "TextFieldRecord.version", "TextFieldRecord.status", "TextFieldRecord.previousVersion",
-    "TextFieldRecord.derivedFrom", "TextFieldRecord.createdBy", "TextFieldRecord.modifiedBy",
-    "TextFieldRecord.createdOn", "TextFieldRecord.lastUpdatedOn", "TextFieldRecord.internalName",
-    "TextFieldRecord.internalDescription",
-    "SectionBreakFieldRecord.jsonLdId", "SectionBreakFieldRecord.description", "SectionBreakFieldRecord.identifier",
-    "SectionBreakFieldRecord.version", "SectionBreakFieldRecord.status", "SectionBreakFieldRecord.previousVersion",
-    "SectionBreakFieldRecord.derivedFrom", "SectionBreakFieldRecord.createdBy", "SectionBreakFieldRecord.modifiedBy",
-    "SectionBreakFieldRecord.createdOn", "SectionBreakFieldRecord.lastUpdatedOn",
-    "SectionBreakFieldRecord.internalName", "SectionBreakFieldRecord.internalDescription",
-    "TemplateSchemaArtifactRecord.identifier", "TemplateSchemaArtifactRecord.createdBy",
-    "TemplateSchemaArtifactRecord.modifiedBy", "TemplateSchemaArtifactRecord.createdOn",
-    "TemplateSchemaArtifactRecord.lastUpdatedOn",
-    "ElementSchemaArtifactRecord.identifier", "ElementSchemaArtifactRecord.createdBy",
-    "ElementSchemaArtifactRecord.modifiedBy", "ElementSchemaArtifactRecord.createdOn",
-    "ElementSchemaArtifactRecord.lastUpdatedOn");
+    "ControlledTermValueConstraintsRecord.classes");
 
   /** Components whose null the model gives a meaning, rather than refuses. */
   private static boolean exempt(Record sample, String component)
