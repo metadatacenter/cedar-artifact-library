@@ -6,6 +6,8 @@ import org.junit.jupiter.api.Test;
 import org.metadatacenter.artifacts.model.core.FieldInstanceArtifact;
 import org.metadatacenter.artifacts.model.reader.JsonArtifactReader;
 import org.metadatacenter.artifacts.model.reader.YamlArtifactReader;
+import org.metadatacenter.artifacts.model.renderer.JsonArtifactRenderer;
+import org.metadatacenter.artifacts.model.renderer.YamlArtifactRenderer;
 
 import java.net.URI;
 import java.util.LinkedHashMap;
@@ -14,6 +16,7 @@ import java.util.Map;
 import java.util.Optional;
 
 import static org.junit.jupiter.api.Assertions.assertEquals;
+import static org.junit.jupiter.api.Assertions.assertFalse;
 import static org.junit.jupiter.api.Assertions.assertThrows;
 import static org.junit.jupiter.api.Assertions.assertTrue;
 
@@ -23,6 +26,10 @@ import static org.junit.jupiter.api.Assertions.assertTrue;
  * Production holds four 2016–2017 instances whose values carry two ontology classes under
  * {@code @type}, on literals and on controlled terms alike. The YAML form has one slot for it, so
  * the renderer kept the first and dropped the rest. A list is now refused wherever a value is made.
+ * <p>
+ * The exception is an unfilled value that states only classes, which production also holds. The
+ * validator accepts it, and the model keeps the list so the JSON is written back as it was stored.
+ * The YAML form omits an unfilled value, so it has no slot to fill.
  */
 class MultipleInstanceTypeTest
 {
@@ -90,5 +97,26 @@ class MultipleInstanceTypeTest
         () -> FieldInstanceArtifact.create(List.of(URI.create(FIRST), URI.create(SECOND)), Optional.empty(),
             Optional.of("text"), Optional.empty(), Optional.empty(), Optional.empty(), Optional.empty()));
     assertTrue(e.getMessage().contains("at most one @type"), e.getMessage());
+  }
+
+  @Test void jsonReaderKeepsTheClassesOfAnUnfilledValue() throws Exception
+  {
+    ObjectNode source = instanceWithField("{\"@type\":[\"" + FIRST + "\",\"" + SECOND + "\"]}");
+
+    var instance = new JsonArtifactReader().readTemplateInstanceArtifact(source);
+
+    assertEquals(List.of(URI.create(FIRST), URI.create(SECOND)),
+        instance.singleInstanceFieldInstances().get("field").jsonLdTypes());
+    assertEquals(source.get("field"), new JsonArtifactRenderer().renderTemplateInstanceArtifact(instance).get("field"));
+    var children = new YamlArtifactRenderer(false).renderTemplateInstanceArtifact(instance).get("children");
+    assertFalse(children instanceof Map<?, ?> map && map.containsKey("field"));
+  }
+
+  @Test void theModelKeepsTheClassesOfAnUnfilledValue()
+  {
+    var field = FieldInstanceArtifact.create(List.of(URI.create(FIRST), URI.create(SECOND)), Optional.empty(),
+        Optional.empty(), Optional.empty(), Optional.empty(), Optional.empty(), Optional.empty());
+
+    assertEquals(2, field.jsonLdTypes().size());
   }
 }

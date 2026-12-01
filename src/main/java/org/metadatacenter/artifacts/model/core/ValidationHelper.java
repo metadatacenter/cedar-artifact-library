@@ -57,6 +57,20 @@ public class ValidationHelper
           + " were given in " + obj);
   }
 
+  /**
+   * A field value carries at most one {@code @type}, unless it holds nothing else.
+   * <p>
+   * A value with no {@code @value}, {@code @id}, label, notation or preferred label is an unfilled
+   * field. A stored instance may still state classes on it, and JSON-LD and the validator allow a
+   * list there. The model keeps that list so the value is written back as it was stored. Every
+   * other value holds at most one, as {@link #validateAtMostOneFieldInstanceType} says.
+   */
+  public static void validateFieldInstanceTypes(Object obj, List<URI> jsonLdTypes, boolean holdsOnlyTypes)
+  {
+    if (!holdsOnlyTypes)
+      validateAtMostOneFieldInstanceType(obj, jsonLdTypes);
+  }
+
   public static void validateStringFieldNotNull(Object obj, String field, String fieldKey)
   {
     if (field == null)
