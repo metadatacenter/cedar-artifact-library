@@ -1154,6 +1154,10 @@ public class YamlArtifactReader implements ArtifactReader<LinkedHashMap<String, 
         YamlKeyTracking.use(node, RECOMMENDED);
       }
     }
+    // A static or attribute-value field records no requirement and carries no value constraints, as
+    // the builders and the JSON reader give it none.
+    if (!recordsRequirement)
+      return Optional.empty();
     // Checkbox is inherently multi-select. Lists can be either single or multi; the YAML
     // serialization encodes that via the multi-select-list-field vs single-select-list-field
     // discriminator. Both map to FieldInputType.LIST upstream, so we peek at the original
@@ -1210,9 +1214,7 @@ public class YamlArtifactReader implements ArtifactReader<LinkedHashMap<String, 
       Optional<Integer> maxLength = hasLength ? readInteger(sourceNode, path, MAX_LENGTH) : Optional.empty();
       Optional<String> regex = isText ? readString(sourceNode, path, REGEX) : Optional.empty();
       List<LiteralValueConstraint> literals = isChoice ? readLiteralValueConstraints(sourceNode, path) : List.of();
-      // A static or attribute-value field has no default, as it records no requirement.
-      Optional<TextDefaultValue> textDefaultValue = recordsRequirement ? readTextDefaultValue(sourceNode, path)
-        : Optional.empty();
+      Optional<TextDefaultValue> textDefaultValue = readTextDefaultValue(sourceNode, path);
       return Optional.of(TextValueConstraints.create(minLength, maxLength, textDefaultValue, literals, requiredValue,
         recommendedValue, multipleChoice, regex));
     }
