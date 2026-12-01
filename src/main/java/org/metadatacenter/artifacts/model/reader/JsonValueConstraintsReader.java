@@ -65,20 +65,23 @@ final class JsonValueConstraintsReader {
     {
       boolean requiredValue = readBoolean(vcNode, vcPath, VALUE_CONSTRAINTS_REQUIRED_VALUE, false);
       boolean recommendedValue = readBoolean(vcNode, vcPath, VALUE_CONSTRAINTS_RECOMMENDED_VALUE, false);
-      // multipleChoice carries semantic meaning for LIST-typed fields (where it
-      // discriminates single-select vs multi-select) — read it directly from JSON for
-      // those. For other field input types, multipleChoice in JSON is not authoritative
-      // (the renderer strips it from non-LIST output, and historical files contain
-      // residual noise values), so fall back to the isMultiInstance approximation when
-      // standalone reads are not in play. Standalone reads still honor the JSON value
-      // for backwards compatibility with consumers that build constraints directly.
+      // multipleChoice tells a multi-select list from a single-select one, so a list reads it
+      // from the document. A list that does not state it is a multi-select when it repeats. A
+      // checkbox is always multiple choice. No other field type has the setting: the writers
+      // leave it out of their documents, historical files carry stray values, and the YAML
+      // reader and the builders hold it false. Taking it from whether the field repeats made a
+      // repeated text field read from JSON unequal to the same field built or read from YAML.
+      // Standalone reads still honor the JSON value for backwards compatibility with consumers
+      // that build constraints directly.
       boolean multipleChoice;
       if (fieldInputType == FieldInputType.LIST && vcNode.has(VALUE_CONSTRAINTS_MULTIPLE_CHOICE)) {
         multipleChoice = readBoolean(vcNode, vcPath, VALUE_CONSTRAINTS_MULTIPLE_CHOICE, false);
       } else if (isStandalone) {
         multipleChoice = readBoolean(vcNode, vcPath, VALUE_CONSTRAINTS_MULTIPLE_CHOICE, false);
-      } else {
+      } else if (fieldInputType == FieldInputType.LIST) {
         multipleChoice = isMultiInstance;
+      } else {
+        multipleChoice = fieldInputType == FieldInputType.CHECKBOX;
       }
       Optional<XsdNumericDatatype> numberType = readNumberType(vcNode, vcPath, VALUE_CONSTRAINTS_NUMBER_TYPE);
       Optional<XsdTemporalDatatype> temporalType = readTemporalType(vcNode, vcPath, VALUE_CONSTRAINTS_TEMPORAL_TYPE);

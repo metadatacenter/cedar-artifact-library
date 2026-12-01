@@ -1,0 +1,90 @@
+package org.metadatacenter.artifacts.model;
+
+import org.junit.jupiter.api.Test;
+import org.metadatacenter.artifacts.model.core.ControlledTermField;
+import org.metadatacenter.artifacts.model.core.ElementSchemaArtifact;
+import org.metadatacenter.artifacts.model.core.FieldSchemaArtifact;
+import org.metadatacenter.artifacts.model.core.LinkField;
+import org.metadatacenter.artifacts.model.core.NumericField;
+import org.metadatacenter.artifacts.model.core.RadioField;
+import org.metadatacenter.artifacts.model.core.TemplateSchemaArtifact;
+import org.metadatacenter.artifacts.model.core.TemporalField;
+import org.metadatacenter.artifacts.model.core.TextField;
+import org.metadatacenter.artifacts.model.core.fields.TemporalGranularity;
+import org.metadatacenter.artifacts.model.core.fields.XsdNumericDatatype;
+import org.metadatacenter.artifacts.model.core.fields.XsdTemporalDatatype;
+import org.metadatacenter.artifacts.model.reader.JsonArtifactReader;
+import org.metadatacenter.artifacts.model.reader.YamlArtifactReader;
+import org.metadatacenter.artifacts.model.renderer.JsonArtifactRenderer;
+import org.metadatacenter.artifacts.model.renderer.YamlArtifactRenderer;
+
+import java.net.URI;
+import java.util.List;
+
+import static org.junit.jupiter.api.Assertions.assertEquals;
+import static org.junit.jupiter.api.Assertions.assertFalse;
+
+/**
+ * Repeated children built in code read back from JSON and from full YAML equal to what was built,
+ * held by a template and by an element.
+ */
+public class RepeatedChildRoundTripTest
+{
+  private final JsonArtifactRenderer jsonRenderer = new JsonArtifactRenderer();
+  private final JsonArtifactReader jsonReader = new JsonArtifactReader();
+  private final YamlArtifactRenderer yamlRenderer = new YamlArtifactRenderer(false);
+  private final YamlArtifactReader yamlReader = new YamlArtifactReader();
+
+  /**
+   * A repeated field of any type but a list or a checkbox has no multiple-choice setting, and no
+   * writer states one for it. The JSON reader took the setting from whether the field repeats, so a
+   * repeated text field read from JSON did not equal the same field built or read from YAML.
+   */
+  @Test public void testRepeatedFieldWithStatedLowerBoundReadsBackEqual()
+  {
+    for (int minItems : List.of(0, 1)) {
+      List<FieldSchemaArtifact> fields = List.of(
+        TextField.builder().withName("Keyword").withIsMultiple(true).withMinItems(minItems).build(),
+        NumericField.builder().withName("Dose").withNumericType(XsdNumericDatatype.DECIMAL).withIsMultiple(true)
+          .withMinItems(minItems).build(),
+        TemporalField.builder().withName("Visit").withTemporalType(XsdTemporalDatatype.DATE)
+          .withTemporalGranularity(TemporalGranularity.DAY).withIsMultiple(true)
+          .withMinItems(minItems).build(),
+        LinkField.builder().withName("Home page").withIsMultiple(true).withMinItems(minItems).build(),
+        ControlledTermField.builder().withName("Disease")
+          .withOntologyValueConstraint(URI.create("https://data.bioontology.org/ontologies/DOID"), "DOID",
+            "Human Disease Ontology")
+          .withIsMultiple(true).withMinItems(minItems).build());
+
+      for (FieldSchemaArtifact field : fields) {
+        assertFalse(field.valueConstraints().get().multipleChoice());
+        assertReadsBackEqual(field);
+      }
+    }
+  }
+
+  /** A field that does not repeat reads back with the multiple-choice setting its type gives it. */
+  @Test public void testSingleChoiceFieldReadsBackEqual()
+  {
+    assertReadsBackEqual(RadioField.builder().withName("Sex").withOption("female").withOption("male").build());
+  }
+
+  private void assertReadsBackEqual(FieldSchemaArtifact field)
+  {
+    TemplateSchemaArtifact template = TemplateSchemaArtifact.builder().withName("Study")
+      .withJsonLdId(URI.create("https://repo.metadatacenter.org/templates/study"))
+      .withFieldSchema(field).build();
+    ElementSchemaArtifact element = ElementSchemaArtifact.builder().withName("Visit details")
+      .withJsonLdId(URI.create("https://repo.metadatacenter.org/template-elements/visit-details"))
+      .withFieldSchema(field).build();
+
+    assertEquals(template, jsonReader.readTemplateSchemaArtifact(jsonRenderer.renderTemplateSchemaArtifact(template)),
+      field.name());
+    assertEquals(element, jsonReader.readElementSchemaArtifact(jsonRenderer.renderElementSchemaArtifact(element)),
+      field.name());
+    assertEquals(template, yamlReader.readTemplateSchemaArtifact(yamlRenderer.renderTemplateSchemaArtifact(template)),
+      field.name());
+    assertEquals(element, yamlReader.readElementSchemaArtifact(yamlRenderer.renderElementSchemaArtifact(element)),
+      field.name());
+  }
+}
