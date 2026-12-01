@@ -132,11 +132,7 @@ public class RecordNullGuardsTest
    * returns null. The readers and the builders never pass one; a caller of a public {@code create}
    * method can.
    */
-  private static final java.util.Set<String> UNGUARDED = java.util.Set.of(
-    "ClassValueConstraint.type",
-    "ControlledTermValueConstraintsAction.type", "ControlledTermValueConstraintsAction.action",
-    // List.copyOf refuses a null list before any guard is reached.
-    "ControlledTermValueConstraintsRecord.classes");
+  private static final java.util.Set<String> UNGUARDED = java.util.Set.of();
 
   /** Components whose null the model gives a meaning, rather than refuses. */
   private static boolean exempt(Record sample, String component)

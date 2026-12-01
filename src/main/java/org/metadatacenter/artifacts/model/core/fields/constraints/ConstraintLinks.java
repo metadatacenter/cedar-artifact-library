@@ -7,7 +7,13 @@ import org.metadatacenter.model.validation.ConstraintLinksValidation;
 import java.util.LinkedHashMap;
 import java.util.Map;
 
-/** Declared public destinations; never part of identity, membership or version selection. */
+/**
+ * Declared public destinations; never part of identity, membership or version selection.
+ * <p>
+ * Either link may be absent, and an absent link is null rather than {@code Optional.empty()}. The record is
+ * serialized as it stands, by the writers through {@link #asMap()} and by the terminology server's responses
+ * through Jackson, and both leave out a null link. So neither component refuses null.
+ */
 @JsonInclude(JsonInclude.Include.NON_NULL)
 public record ConstraintLinks(String landingPage, String icon) {
   private static final ObjectMapper JSON = new ObjectMapper();
