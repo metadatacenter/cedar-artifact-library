@@ -1239,8 +1239,6 @@ public class YamlArtifactReader implements ArtifactReader<LinkedHashMap<String, 
 
     if (value.isEmpty() && !allowEmpty)
       throw new ArtifactParseException("Expecting non-empty string value", fieldKey, path);
-    if (value.isEmpty() && !allowEmpty)
-      throw new ArtifactParseException("Expecting non-empty string value", fieldKey, path);
 
     return value;
   }
