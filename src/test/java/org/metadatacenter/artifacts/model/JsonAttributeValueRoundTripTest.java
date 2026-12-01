@@ -4,11 +4,15 @@ import com.fasterxml.jackson.databind.node.ObjectNode;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
 import org.metadatacenter.artifacts.model.core.AttributeValueField;
+import org.metadatacenter.artifacts.model.core.ElementSchemaArtifact;
 import org.metadatacenter.artifacts.model.core.FieldInstanceArtifact;
+import org.metadatacenter.artifacts.model.core.FieldSchemaArtifact;
 import org.metadatacenter.artifacts.model.core.TemplateInstanceArtifact;
 import org.metadatacenter.artifacts.model.core.TemplateSchemaArtifact;
 import org.metadatacenter.artifacts.model.reader.JsonArtifactReader;
+import org.metadatacenter.artifacts.model.reader.YamlArtifactReader;
 import org.metadatacenter.artifacts.model.renderer.JsonArtifactRenderer;
+import org.metadatacenter.artifacts.model.renderer.YamlArtifactRenderer;
 import org.metadatacenter.artifacts.model.tools.InstanceInflater;
 
 import java.net.URI;
@@ -19,6 +23,7 @@ import java.util.Map;
 import java.util.Optional;
 
 import static org.junit.jupiter.api.Assertions.assertEquals;
+import static org.junit.jupiter.api.Assertions.assertInstanceOf;
 import static org.junit.jupiter.api.Assertions.assertTrue;
 
 /**
@@ -126,5 +131,47 @@ public class JsonAttributeValueRoundTripTest
     assertTrue(inflated.attributeValueFieldInstanceGroups().containsKey(key));
     assertTrue(inflated.attributeValueFieldInstanceGroups().get(key).isEmpty());
     assertTrue(renderer.renderTemplateInstanceArtifact(inflated).get(key).isArray());
+  }
+
+  /**
+   * Both writers state a lower bound of zero for an attribute-value field built without one, as
+   * the meta-schema requires. The model holds that zero from the start, so the template, the
+   * element and the field read back from YAML equal to what was built. The JSON reader also reads
+   * the bound back as built. It takes isMultiple from the array that wraps every attribute-value
+   * field, so a field read from JSON is compared with that flag set as the builder set it.
+   */
+  @Test public void testAttributeValueFieldBuiltWithoutMinItemsReadsBackEqual()
+  {
+    AttributeValueField field = AttributeValueField.builder().withName("Extra").build();
+    TemplateSchemaArtifact template = TemplateSchemaArtifact.builder().withName("Study")
+      .withJsonLdId(URI.create("https://repo.metadatacenter.org/templates/study"))
+      .withFieldSchema(field).build();
+    ElementSchemaArtifact element = ElementSchemaArtifact.builder().withName("Address")
+      .withJsonLdId(URI.create("https://repo.metadatacenter.org/template-elements/address"))
+      .withFieldSchema(field).build();
+    YamlArtifactRenderer yamlRenderer = new YamlArtifactRenderer(false);
+    YamlArtifactReader yamlReader = new YamlArtifactReader();
+
+    assertEquals(Optional.of(0), field.minItems());
+    ObjectNode templateJson = renderer.renderTemplateSchemaArtifact(template);
+    ObjectNode elementJson = renderer.renderElementSchemaArtifact(element);
+    assertEquals(0, templateJson.get("properties").get("Extra").get("minItems").asInt());
+    LinkedHashMap<String, Object> templateYaml = yamlRenderer.renderTemplateSchemaArtifact(template);
+    assertEquals(Map.of("minItems", 0),
+      ((Map<?, ?>) ((List<?>) templateYaml.get("children")).get(0)).get("configuration"));
+
+    assertEquals(template, yamlReader.readTemplateSchemaArtifact(templateYaml));
+    assertEquals(element, yamlReader.readElementSchemaArtifact(yamlRenderer.renderElementSchemaArtifact(element)));
+    assertEquals(field, yamlReader.readFieldSchemaArtifact(yamlRenderer.renderFieldSchemaArtifact(field)));
+
+    assertEquals(field, asBuilt(reader.readTemplateSchemaArtifact(templateJson).getFieldSchemaArtifact("Extra")));
+    assertEquals(field, asBuilt(reader.readElementSchemaArtifact(elementJson).getFieldSchemaArtifact("Extra")));
+    assertEquals(field, reader.readFieldSchemaArtifact(renderer.renderFieldSchemaArtifact(field)));
+  }
+
+  private static AttributeValueField asBuilt(FieldSchemaArtifact read)
+  {
+    AttributeValueField attributeValueField = assertInstanceOf(AttributeValueField.class, read);
+    return AttributeValueField.builder(attributeValueField).withIsMultiple(false).build();
   }
 }

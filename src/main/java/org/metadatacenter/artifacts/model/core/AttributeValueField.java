@@ -147,6 +147,11 @@ record AttributeValueFieldRecord(LinkedHashMap<String, URI> jsonLdContext, List<
     if (minItems.isPresent() && minItems.get() > 0)
       throw new IllegalStateException("minItems must be zero in attribute-value field " + name);
 
+    // The meta-schema requires every document to state the field's lower bound, and both writers
+    // state zero. The model holds that zero whether or not it was given, so a field reads back
+    // equal to the field that was built.
+    minItems = Optional.of(minItems.orElse(DEFAULT_MIN_ITEMS));
+
     jsonLdContext = FieldSchemaArtifactInvariants.canonicalContext(fieldUi);
     jsonLdTypes = List.copyOf(jsonLdTypes);
     alternateLabels = List.copyOf(alternateLabels);
