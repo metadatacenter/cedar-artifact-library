@@ -195,6 +195,35 @@ public class InstanceInflaterTest
       "the error should name the disagreement: " + thrown.getMessage());
   }
 
+  @Test public void aRepeatedFieldHeldAsOneValueIsNamed()
+  {
+    TemplateSchemaArtifact template = TemplateSchemaArtifact.builder().withName("Study")
+      .withFieldSchema(TextField.builder().withName("tags").withIsMultiple(true).build()).build();
+
+    TemplateInstanceArtifact sparse = sparseInstance().withSingleInstanceFieldInstance("tags", literal("heart")).build();
+
+    IllegalArgumentException thrown = assertThrows(IllegalArgumentException.class,
+      () -> InstanceInflater.inflate(template, sparse));
+    assertEquals("the instance and its template disagree about child tags: the template declares a list of fields "
+      + "and the instance holds a single field", thrown.getMessage());
+  }
+
+  @Test public void aRepeatedElementHeldAsOneElementIsNamed()
+  {
+    ElementSchemaArtifact funder = ElementSchemaArtifact.builder().withName("funder").withIsMultiple(true)
+      .withFieldSchema(TextField.builder().withName("name").build()).build();
+    TemplateSchemaArtifact template = TemplateSchemaArtifact.builder().withName("Grant")
+      .withElementSchema(funder).build();
+
+    TemplateInstanceArtifact sparse = sparseInstance()
+      .withSingleInstanceElementInstance("funder", ElementInstanceArtifact.builder().build()).build();
+
+    IllegalArgumentException thrown = assertThrows(IllegalArgumentException.class,
+      () -> InstanceInflater.inflate(template, sparse));
+    assertEquals("the instance and its template disagree about child funder: the template declares a list of "
+      + "elements and the instance holds a single element", thrown.getMessage());
+  }
+
   @Test public void aMissingRepeatedElementIsFilledToItsLowerBound()
   {
     ElementSchemaArtifact address = ElementSchemaArtifact.builder().withName("Address")
