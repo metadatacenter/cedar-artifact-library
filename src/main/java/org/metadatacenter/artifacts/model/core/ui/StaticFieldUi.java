@@ -7,7 +7,6 @@ import org.metadatacenter.model.ModelNodeNames;
 import java.util.Optional;
 
 import static org.metadatacenter.artifacts.model.core.ValidationHelper.validateOptionalFieldNotNull;
-import static org.metadatacenter.model.ModelNodeNames.UI_FIELD_INPUT_TYPE;
 
 public non-sealed interface StaticFieldUi extends FieldUi
 {
@@ -286,9 +285,9 @@ record StaticFieldUiRecord(FieldInputType inputType, Optional<String> _content, 
 {
   public StaticFieldUiRecord
   {
+    java.util.Objects.requireNonNull(inputType, "inputType must not be null");
     validateOptionalFieldNotNull(this, _content, ModelNodeNames.UI_CONTENT);
-
-    if (inputType == null)
-      throw new IllegalStateException("Field " + UI_FIELD_INPUT_TYPE + " must set for static  fields in " + this);
+    validateOptionalFieldNotNull(this, width, ModelNodeNames.UI_WIDTH);
+    validateOptionalFieldNotNull(this, height, ModelNodeNames.UI_HEIGHT);
   }
 }
