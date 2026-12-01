@@ -603,11 +603,11 @@ public class YamlArtifactReader implements ArtifactReader<LinkedHashMap<String, 
           acc.singleField(childKey, readFieldInstanceArtifact(mapValue, childPath));
         }
       } else if (rawValue == null) {
-        // null is never a valid value (rejectNullValues already rejects it at the entry point;
-        // this is the defensive local statement of the same rule). A value-less field slot is
-        // an empty mapping ({}), not null.
+        // null is never a valid value. rejectNullAndEmptyValues refuses it at the entry point, along
+        // with an empty mapping ({}) and an empty list ([]), and this states the same rule locally.
+        // A field slot with no value is written by leaving its key out.
         throw new ArtifactParseException(
-          "null is not a valid child instance; an empty field slot is an empty mapping ({})",
+          "null is not a valid child instance; omit the key of an empty field slot",
           childKey, path);
       } else {
         throw new ArtifactParseException(
