@@ -7,6 +7,7 @@ public record Annotations(LinkedHashMap<String, AnnotationValue> annotations)
 {
   public Annotations
   {
+    java.util.Objects.requireNonNull(annotations, "annotations must not be null");
     annotations = new LinkedHashMap<>(annotations);
   }
 

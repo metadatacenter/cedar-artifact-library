@@ -23,6 +23,8 @@ public record StatedNulls(Set<String> stated, Set<String> kept)
 
   public StatedNulls
   {
+    java.util.Objects.requireNonNull(stated, "stated must not be null");
+    java.util.Objects.requireNonNull(kept, "kept must not be null");
     stated = java.util.Collections.unmodifiableSet(new LinkedHashSet<>(stated));
     kept = java.util.Collections.unmodifiableSet(new LinkedHashSet<>(kept));
     if (!stated.containsAll(kept))

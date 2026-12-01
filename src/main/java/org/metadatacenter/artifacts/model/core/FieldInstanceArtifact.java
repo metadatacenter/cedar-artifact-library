@@ -123,8 +123,6 @@ record FieldInstanceArtifactRecord(List<URI> jsonLdTypes, Optional<URI> jsonLdId
     implements FieldInstanceArtifact {
   public FieldInstanceArtifactRecord {
     validateListFieldNotNull(this, jsonLdTypes, JSON_LD_TYPE);
-    validateFieldInstanceTypes(this, jsonLdTypes, jsonLdValue.isEmpty() && jsonLdId.isEmpty() && label.isEmpty()
-        && notation.isEmpty() && preferredLabel.isEmpty());
     validateOptionalFieldNotNull(this, jsonLdValue, JSON_LD_VALUE);
     validateOptionalFieldNotNull(this, jsonLdId, JSON_LD_ID);
     validateOptionalFieldNotNull(this, jsonLdIdIri, JSON_LD_ID);
@@ -132,6 +130,8 @@ record FieldInstanceArtifactRecord(List<URI> jsonLdTypes, Optional<URI> jsonLdId
     validateOptionalFieldNotNull(this, language, JSON_LD_LANGUAGE);
     validateOptionalFieldNotNull(this, notation, SKOS_NOTATION);
     validateOptionalFieldNotNull(this, preferredLabel, SKOS_PREFLABEL);
+    validateFieldInstanceTypes(this, jsonLdTypes, jsonLdValue.isEmpty() && jsonLdId.isEmpty() && label.isEmpty()
+        && notation.isEmpty() && preferredLabel.isEmpty());
     java.util.Objects.requireNonNull(statedNulls, "statedNulls");
     jsonLdTypes = List.copyOf(jsonLdTypes);
   }

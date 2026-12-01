@@ -25,6 +25,7 @@ public record StoredValueRequirements(Map<String, List<String>> byChildKey)
 
   public StoredValueRequirements
   {
+    java.util.Objects.requireNonNull(byChildKey, "byChildKey must not be null");
     LinkedHashMap<String, List<String>> copy = new LinkedHashMap<>();
     byChildKey.forEach((key, required) -> copy.put(key, List.copyOf(required)));
     byChildKey = java.util.Collections.unmodifiableMap(copy);
