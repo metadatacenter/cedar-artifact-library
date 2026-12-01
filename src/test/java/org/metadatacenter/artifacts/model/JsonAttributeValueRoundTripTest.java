@@ -23,7 +23,6 @@ import java.util.Map;
 import java.util.Optional;
 
 import static org.junit.jupiter.api.Assertions.assertEquals;
-import static org.junit.jupiter.api.Assertions.assertInstanceOf;
 import static org.junit.jupiter.api.Assertions.assertTrue;
 
 /**
@@ -136,42 +135,63 @@ public class JsonAttributeValueRoundTripTest
   /**
    * Both writers state a lower bound of zero for an attribute-value field built without one, as
    * the meta-schema requires. The model holds that zero from the start, so the template, the
-   * element and the field read back from YAML equal to what was built. The JSON reader also reads
-   * the bound back as built. It takes isMultiple from the array that wraps every attribute-value
-   * field, so a field read from JSON is compared with that flag set as the builder set it.
+   * element and the field read back from JSON and from YAML equal to what was built.
    */
   @Test public void testAttributeValueFieldBuiltWithoutMinItemsReadsBackEqual()
   {
     AttributeValueField field = AttributeValueField.builder().withName("Extra").build();
-    TemplateSchemaArtifact template = TemplateSchemaArtifact.builder().withName("Study")
-      .withJsonLdId(URI.create("https://repo.metadatacenter.org/templates/study"))
-      .withFieldSchema(field).build();
+
+    assertEquals(Optional.of(0), field.minItems());
+    TemplateSchemaArtifact template = templateHolding(field);
+    ObjectNode templateJson = renderer.renderTemplateSchemaArtifact(template);
+    assertEquals(0, templateJson.get("properties").get("Extra").get("minItems").asInt());
+    LinkedHashMap<String, Object> templateYaml = new YamlArtifactRenderer(false).renderTemplateSchemaArtifact(template);
+    assertEquals(Map.of("minItems", 0),
+      ((Map<?, ?>) ((List<?>) templateYaml.get("children")).get(0)).get("configuration"));
+
+    assertReadsBackEqual(field);
+  }
+
+  /**
+   * Every document holds an attribute-value field's attributes in a list, and neither writer states
+   * whether the field is multiple. The JSON reader took the flag from the array that wraps the field
+   * and the YAML reader took the default, so a field built with either value failed to read back
+   * from one of the two. The model now holds the field multiple whatever it is given.
+   */
+  @Test public void testAttributeValueFieldIsMultipleWhateverItIsBuiltWith()
+  {
+    for (boolean isMultiple : List.of(false, true)) {
+      AttributeValueField field = AttributeValueField.builder().withName("Extra").withIsMultiple(isMultiple).build();
+
+      assertTrue(field.isMultiple());
+      assertEquals(AttributeValueField.builder().withName("Extra").build(), field);
+      assertReadsBackEqual(field);
+    }
+  }
+
+  /** Writes the field, an element holding it and a template holding it as JSON and as full YAML, and reads each back. */
+  private void assertReadsBackEqual(AttributeValueField field)
+  {
+    TemplateSchemaArtifact template = templateHolding(field);
     ElementSchemaArtifact element = ElementSchemaArtifact.builder().withName("Address")
       .withJsonLdId(URI.create("https://repo.metadatacenter.org/template-elements/address"))
       .withFieldSchema(field).build();
     YamlArtifactRenderer yamlRenderer = new YamlArtifactRenderer(false);
     YamlArtifactReader yamlReader = new YamlArtifactReader();
 
-    assertEquals(Optional.of(0), field.minItems());
-    ObjectNode templateJson = renderer.renderTemplateSchemaArtifact(template);
-    ObjectNode elementJson = renderer.renderElementSchemaArtifact(element);
-    assertEquals(0, templateJson.get("properties").get("Extra").get("minItems").asInt());
-    LinkedHashMap<String, Object> templateYaml = yamlRenderer.renderTemplateSchemaArtifact(template);
-    assertEquals(Map.of("minItems", 0),
-      ((Map<?, ?>) ((List<?>) templateYaml.get("children")).get(0)).get("configuration"));
+    assertEquals(template, reader.readTemplateSchemaArtifact(renderer.renderTemplateSchemaArtifact(template)));
+    assertEquals(element, reader.readElementSchemaArtifact(renderer.renderElementSchemaArtifact(element)));
+    assertEquals(field, reader.readFieldSchemaArtifact(renderer.renderFieldSchemaArtifact(field)));
 
-    assertEquals(template, yamlReader.readTemplateSchemaArtifact(templateYaml));
+    assertEquals(template, yamlReader.readTemplateSchemaArtifact(yamlRenderer.renderTemplateSchemaArtifact(template)));
     assertEquals(element, yamlReader.readElementSchemaArtifact(yamlRenderer.renderElementSchemaArtifact(element)));
     assertEquals(field, yamlReader.readFieldSchemaArtifact(yamlRenderer.renderFieldSchemaArtifact(field)));
-
-    assertEquals(field, asBuilt(reader.readTemplateSchemaArtifact(templateJson).getFieldSchemaArtifact("Extra")));
-    assertEquals(field, asBuilt(reader.readElementSchemaArtifact(elementJson).getFieldSchemaArtifact("Extra")));
-    assertEquals(field, reader.readFieldSchemaArtifact(renderer.renderFieldSchemaArtifact(field)));
   }
 
-  private static AttributeValueField asBuilt(FieldSchemaArtifact read)
+  private static TemplateSchemaArtifact templateHolding(FieldSchemaArtifact field)
   {
-    AttributeValueField attributeValueField = assertInstanceOf(AttributeValueField.class, read);
-    return AttributeValueField.builder(attributeValueField).withIsMultiple(false).build();
+    return TemplateSchemaArtifact.builder().withName("Study")
+      .withJsonLdId(URI.create("https://repo.metadatacenter.org/templates/study"))
+      .withFieldSchema(field).build();
   }
 }

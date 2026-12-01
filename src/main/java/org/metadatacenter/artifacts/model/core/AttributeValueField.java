@@ -33,7 +33,10 @@ public sealed interface AttributeValueField extends FieldSchemaArtifact
       internalName, internalDescription);
   }
 
-  /** A list of attributes by nature, like a checkbox, so a stated lower bound is the only one it has. */
+  /**
+   * A list of attributes by nature, like a checkbox, so a stated lower bound is the only one it has.
+   * The field is always multiple, whatever a builder or a reader passes for {@code isMultiple}.
+   */
   @Override default boolean isMultipleByNature() {return true;}
 
   static AttributeValueFieldBuilder builder() {return new AttributeValueFieldBuilder();}
@@ -151,6 +154,11 @@ record AttributeValueFieldRecord(LinkedHashMap<String, URI> jsonLdContext, List<
     // state zero. The model holds that zero whether or not it was given, so a field reads back
     // equal to the field that was built.
     minItems = Optional.of(minItems.orElse(DEFAULT_MIN_ITEMS));
+
+    // Every document holds the field's attributes in a list, and no writer states the field as
+    // multiple or not. The model holds it multiple whatever it was given, as a checkbox is, so the
+    // JSON reader, the YAML reader and the builder agree.
+    isMultiple = true;
 
     jsonLdContext = FieldSchemaArtifactInvariants.canonicalContext(fieldUi);
     jsonLdTypes = List.copyOf(jsonLdTypes);
