@@ -114,15 +114,4 @@ final class JsonLdContextRenderers {
     return rendering;
   }
 
-
-  public static ObjectNode renderInstanceArtifactContextPrefixesJsonLdSpecification() {
-    ObjectNode rendering = MAPPER.createObjectNode();
-
-    for (var entry : INSTANCE_ARTIFACT_CONTEXT_PREFIX_MAPPINGS.entrySet()) {
-      rendering.put(entry.getKey(), entry.getValue().toString());
-    }
-
-    return rendering;
-  }
-
 }

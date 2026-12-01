@@ -227,24 +227,6 @@ final class JsonNodeReaders {
   }
 
 
-  static ObjectNode getFieldNode(ObjectNode sourceNode, String path) {
-    if (sourceNode.isArray()) {
-      JsonNode itemsNode = sourceNode.get(JSON_SCHEMA_ITEMS);
-      if (itemsNode == null || !itemsNode.isArray() || !itemsNode.iterator().hasNext()) {
-        throw new ArtifactParseException("Expecting array", JSON_SCHEMA_ITEMS, path);
-      }
-
-      JsonNode itemNode = itemsNode.iterator().next();
-      if (!itemNode.isObject()) {
-        throw new ArtifactParseException("Expecting object as first element", JSON_SCHEMA_ITEMS, path);
-      }
-      return (ObjectNode) itemNode;
-    } else {
-      return sourceNode;
-    }
-  }
-
-
   static Optional<Version> readVersion(ObjectNode sourceNode, String path, String fieldKey) {
     Optional<String> version = readString(sourceNode, path, fieldKey);
 
@@ -292,18 +274,6 @@ final class JsonNodeReaders {
       } else {
         return Optional.empty();
       }
-    } catch (DateTimeParseException e) {
-      throw new ArtifactParseException("Invalid offset datetime value " + dateTimeValue + ": " + e.getMessage(),
-          fieldKey, path);
-    }
-  }
-
-
-  static OffsetDateTime readRequiredOffsetDateTime(ObjectNode sourceNode, String path, String fieldKey) {
-    String dateTimeValue = readRequiredString(sourceNode, path, fieldKey);
-
-    try {
-      return OffsetDateTimes.parse(dateTimeValue);
     } catch (DateTimeParseException e) {
       throw new ArtifactParseException("Invalid offset datetime value " + dateTimeValue + ": " + e.getMessage(),
           fieldKey, path);
@@ -455,27 +425,6 @@ final class JsonNodeReaders {
       }
 
       return jsonNode.asInt();
-    }
-  }
-
-
-  static URI readRequiredUri(ObjectNode sourceNode, String path, String fieldKey) {
-    JsonNode jsonNode = sourceNode.get(fieldKey);
-
-    if (jsonNode == null) {
-      throw new ArtifactParseException("No URI value present", fieldKey, path);
-    } else if (jsonNode.isNull()) {
-      throw new ArtifactParseException("Null value present", fieldKey, path);
-    } else {
-      if (!jsonNode.isTextual()) {
-        throw new ArtifactParseException("Value must be a URI", fieldKey, path);
-      }
-
-      try {
-        return IriSyntax.uri(jsonNode.asText());
-      } catch (URISyntaxException e) {
-        throw new ArtifactParseException("Value must be a valid URI", fieldKey, path);
-      }
     }
   }
 

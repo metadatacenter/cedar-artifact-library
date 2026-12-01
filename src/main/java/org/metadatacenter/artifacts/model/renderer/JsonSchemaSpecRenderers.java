@@ -204,18 +204,6 @@ final class JsonSchemaSpecRenderers {
     return rendering;
   }
 
-  public static ObjectNode renderUriOrUriArrayJsonSchemaTypeEnumSpecification(int minItems, boolean uniqueItems, URI uri) {
-    ObjectNode rendering = MAPPER.createObjectNode();
-
-    rendering.put(JSON_SCHEMA_ONE_OF, MAPPER.createArrayNode());
-    rendering.withArray(JSON_SCHEMA_ONE_OF).add(renderJsonSchemaTypeUriEnumSpecification(uri.toString()));
-    rendering.withArray(JSON_SCHEMA_ONE_OF)
-        .add(renderUriArrayJsonSchemaTypeEnumSpecification(minItems, uniqueItems, uri));
-
-    return rendering;
-  }
-
-
   public static ObjectNode renderUriArrayJsonSchemaTypeSpecification(int minItems, boolean uniqueItems) {
     ObjectNode rendering = MAPPER.createObjectNode();
 
@@ -224,22 +212,6 @@ final class JsonSchemaSpecRenderers {
     rendering.put(JSON_SCHEMA_ITEMS, MAPPER.createObjectNode());
     rendering.withObject("/" + JSON_SCHEMA_ITEMS).put(JSON_SCHEMA_TYPE, JSON_SCHEMA_STRING);
     rendering.withObject("/" + JSON_SCHEMA_ITEMS).put(JSON_SCHEMA_FORMAT, JSON_SCHEMA_FORMAT_URI);
-    rendering.put(JSON_SCHEMA_UNIQUE_ITEMS, uniqueItems);
-
-    return rendering;
-  }
-
-
-  public static ObjectNode renderUriArrayJsonSchemaTypeEnumSpecification(int minItems, boolean uniqueItems, URI uri) {
-    ObjectNode rendering = MAPPER.createObjectNode();
-
-    rendering.put(JSON_SCHEMA_TYPE, JSON_SCHEMA_ARRAY);
-    rendering.put(JSON_SCHEMA_MIN_ITEMS, minItems);
-    rendering.put(JSON_SCHEMA_ITEMS, MAPPER.createObjectNode());
-    rendering.withObject("/" + JSON_SCHEMA_ITEMS).put(JSON_SCHEMA_TYPE, JSON_SCHEMA_STRING);
-    rendering.withObject("/" + JSON_SCHEMA_ITEMS).put(JSON_SCHEMA_FORMAT, JSON_SCHEMA_FORMAT_URI);
-    rendering.withObject("/" + JSON_SCHEMA_ITEMS).put(JSON_SCHEMA_ENUM, MAPPER.createArrayNode());
-    rendering.withObject("/" + JSON_SCHEMA_ITEMS).withArray(JSON_SCHEMA_ENUM).add(uri.toString());
     rendering.put(JSON_SCHEMA_UNIQUE_ITEMS, uniqueItems);
 
     return rendering;
