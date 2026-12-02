@@ -77,6 +77,9 @@ public class InstanceValueConcordanceMatrixTest {
     nodes.put("iri types", "{\"@id\":\"" + IRI + "\",\"@type\":" + TYPES + "}");
     nodes.put("iri label types", "{\"@id\":\"" + IRI + "\",\"rdfs:label\":\"eyelid disease\",\"@type\":" + TYPES + "}");
     nodes.put("label types", "{\"rdfs:label\":\"eyelid disease\",\"@type\":" + TYPES + "}");
+    // An unfilled value may still state a language or a preferred label, and the JSON form keeps either.
+    nodes.put("language", "{\"@language\":\"fr\"}");
+    nodes.put("prefLabel", "{\"skos:prefLabel\":\"eyelid disease\"}");
     return nodes;
   }
 
@@ -107,8 +110,12 @@ public class InstanceValueConcordanceMatrixTest {
     return source;
   }
 
+  /**
+   * Whether YAML writes nothing of the value: a null literal, or a value holding only a language. The YAML
+   * form writes a value only when it holds a literal, an IRI, a label, a notation or a preferred label.
+   */
   private static boolean holdsNothing(JsonNode node) {
-    return node.size() == 1 && node.has("@value") && node.get("@value").isNull();
+    return node.size() == 1 && (node.has("@value") && node.get("@value").isNull() || node.has("@language"));
   }
 
   private static JsonNode expected(JsonNode node, String position) {
