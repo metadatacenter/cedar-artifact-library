@@ -142,7 +142,7 @@ public abstract sealed class FieldSchemaArtifactBuilder<SELF extends FieldSchema
     this.previousVersion = fieldSchemaArtifact.previousVersion();
     this.derivedFrom = fieldSchemaArtifact.derivedFrom();
     this.isMultiple = fieldSchemaArtifact.isMultiple();
-    this.minItems = fieldSchemaArtifact.minItems();
+    this.minItems = givenMinItems(fieldSchemaArtifact);
     this.maxItems = fieldSchemaArtifact.maxItems();
     this.propertyUri = fieldSchemaArtifact.propertyUri();
     this.language = fieldSchemaArtifact.language();
@@ -150,6 +150,23 @@ public abstract sealed class FieldSchemaArtifactBuilder<SELF extends FieldSchema
     this.valueConstraints = fieldSchemaArtifact.valueConstraints();
     this.annotations = fieldSchemaArtifact.annotations();
     this.extensions = fieldSchemaArtifact.extensions();
+  }
+
+  /**
+   * The lower bound a copied field was given.
+   * <p>
+   * A repeated field given no bound holds zero, as {@link FieldSchemaArtifactInvariants#heldMinItems}
+   * says, and reads back equal to a repeated field given zero. The builder takes that zero as no
+   * bound, so the bound follows the multiplicity the copy ends with. A copy that still repeats holds
+   * zero again. A copy set not to repeat holds no bound, which is what a field built without
+   * repeating holds. Any other bound is kept as given.
+   */
+  private static Optional<Integer> givenMinItems(FieldSchemaArtifact fieldSchemaArtifact)
+  {
+    Optional<Integer> minItems = fieldSchemaArtifact.minItems();
+    boolean heldDefault = fieldSchemaArtifact.isMultiple()
+      && minItems.equals(Optional.of(ChildSchemaArtifact.DEFAULT_MIN_ITEMS));
+    return heldDefault ? Optional.empty() : minItems;
   }
 
   public abstract SELF withRequiredValue(boolean required);

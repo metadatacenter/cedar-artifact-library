@@ -126,6 +126,39 @@ public class RepeatedChildRoundTripTest
     assertReadsBackEqual(field);
   }
 
+  /**
+   * A repeated field built without a lower bound holds zero. A copy of it set not to repeat holds no
+   * bound, equals the field built without repeating, and is written as that field is. A copy that
+   * still repeats holds zero again.
+   */
+  @Test public void testCopiedFieldSetNotToRepeatHoldsNoLowerBound()
+  {
+    TextField repeated = TextField.builder().withName("Keyword").withIsMultiple(true).build();
+    TextField single = TextField.builder().withName("Keyword").build();
+
+    TextField copied = TextField.builder(repeated).withIsMultiple(false).build();
+
+    assertEquals(Optional.empty(), copied.minItems());
+    assertEquals(single, copied);
+    assertEquals(jsonRenderer.renderTemplateSchemaArtifact(templateHolding(single)),
+      jsonRenderer.renderTemplateSchemaArtifact(templateHolding(copied)));
+    assertReadsBackEqual(copied);
+    assertEquals(Optional.of(0), TextField.builder(repeated).build().minItems());
+    assertEquals(repeated, TextField.builder(copied).withIsMultiple(true).build());
+  }
+
+  /** A lower bound given explicitly is kept as given, whatever multiplicity the copy ends with. */
+  @Test public void testCopiedFieldKeepsAnExplicitLowerBound()
+  {
+    TextField repeated = TextField.builder().withName("Keyword").withIsMultiple(true).build();
+    TextField bounded = TextField.builder().withName("Keyword").withIsMultiple(true).withMinItems(2).build();
+
+    assertEquals(Optional.of(0),
+      TextField.builder(repeated).withIsMultiple(false).withMinItems(0).build().minItems());
+    assertEquals(Optional.of(2), TextField.builder(bounded).withIsMultiple(false).build().minItems());
+    assertEquals(Optional.of(2), TextField.builder(bounded).build().minItems());
+  }
+
   /** A field that does not repeat reads back with the multiple-choice setting its type gives it. */
   @Test public void testSingleChoiceFieldReadsBackEqual()
   {
