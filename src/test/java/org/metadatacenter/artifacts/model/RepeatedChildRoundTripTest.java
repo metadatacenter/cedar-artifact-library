@@ -27,6 +27,7 @@ import java.util.Optional;
 
 import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.junit.jupiter.api.Assertions.assertFalse;
+import static org.junit.jupiter.api.Assertions.assertTrue;
 
 /**
  * Repeated children built in code read back from JSON and from full YAML equal to what was built,
@@ -159,6 +160,56 @@ public class RepeatedChildRoundTripTest
     assertEquals(Optional.of(2), TextField.builder(bounded).build().minItems());
   }
 
+  /**
+   * A copy of an element through its builder keeps the element's multiplicity, bounds and property
+   * IRI. It equals the original and is written as the original is, in JSON and in full YAML.
+   */
+  @Test public void testCopiedElementKeepsMultiplicityBoundsAndPropertyIri()
+  {
+    ElementSchemaArtifact original = ElementSchemaArtifact.builder().withName("Visit details")
+      .withJsonLdId(URI.create("https://repo.metadatacenter.org/template-elements/visit-details"))
+      .withFieldSchema(TextField.builder().withName("Site").build()).withIsMultiple(true).withMinItems(1)
+      .withMaxItems(3).withPropertyUri(URI.create("https://example.org/visitDetails")).build();
+
+    ElementSchemaArtifact copied = ElementSchemaArtifact.builder(original).build();
+
+    assertEquals(original, copied);
+    assertTrue(copied.isMultiple());
+    assertEquals(Optional.of(1), copied.minItems());
+    assertEquals(Optional.of(3), copied.maxItems());
+    assertEquals(Optional.of(URI.create("https://example.org/visitDetails")), copied.propertyUri());
+    assertEquals(jsonRenderer.renderTemplateSchemaArtifact(templateHolding(original)),
+      jsonRenderer.renderTemplateSchemaArtifact(templateHolding(copied)));
+    assertEquals(yamlRenderer.renderTemplateSchemaArtifact(templateHolding(original)),
+      yamlRenderer.renderTemplateSchemaArtifact(templateHolding(copied)));
+    assertEquals(jsonRenderer.renderElementSchemaArtifact(elementHolding(original)),
+      jsonRenderer.renderElementSchemaArtifact(elementHolding(copied)));
+    assertEquals(yamlRenderer.renderElementSchemaArtifact(elementHolding(original)),
+      yamlRenderer.renderElementSchemaArtifact(elementHolding(copied)));
+  }
+
+  /**
+   * A repeated element built without a lower bound holds zero. A copy of it set not to repeat holds
+   * no bound and equals the element built without repeating. A copy that still repeats holds zero
+   * again.
+   */
+  @Test public void testCopiedElementSetNotToRepeatHoldsNoLowerBound()
+  {
+    ElementSchemaArtifact repeated = ElementSchemaArtifact.builder().withName("Visit details")
+      .withFieldSchema(TextField.builder().withName("Site").build()).withIsMultiple(true).build();
+    ElementSchemaArtifact single = ElementSchemaArtifact.builder().withName("Visit details")
+      .withFieldSchema(TextField.builder().withName("Site").build()).build();
+
+    ElementSchemaArtifact copied = ElementSchemaArtifact.builder(repeated).withIsMultiple(false).build();
+
+    assertEquals(Optional.empty(), copied.minItems());
+    assertEquals(single, copied);
+    assertEquals(jsonRenderer.renderTemplateSchemaArtifact(templateHolding(single)),
+      jsonRenderer.renderTemplateSchemaArtifact(templateHolding(copied)));
+    assertEquals(Optional.of(0), ElementSchemaArtifact.builder(repeated).build().minItems());
+    assertEquals(repeated, ElementSchemaArtifact.builder(copied).withIsMultiple(true).build());
+  }
+
   /** A field that does not repeat reads back with the multiple-choice setting its type gives it. */
   @Test public void testSingleChoiceFieldReadsBackEqual()
   {
@@ -187,6 +238,20 @@ public class RepeatedChildRoundTripTest
     return TemplateSchemaArtifact.builder().withName("Study")
       .withJsonLdId(URI.create("https://repo.metadatacenter.org/templates/study"))
       .withFieldSchema(field).build();
+  }
+
+  private static TemplateSchemaArtifact templateHolding(ElementSchemaArtifact element)
+  {
+    return TemplateSchemaArtifact.builder().withName("Study")
+      .withJsonLdId(URI.create("https://repo.metadatacenter.org/templates/study"))
+      .withElementSchema(element).build();
+  }
+
+  private static ElementSchemaArtifact elementHolding(ElementSchemaArtifact element)
+  {
+    return ElementSchemaArtifact.builder().withName("Visits")
+      .withJsonLdId(URI.create("https://repo.metadatacenter.org/template-elements/visits"))
+      .withElementSchema(element).build();
   }
 
   /** The configuration the full YAML states for the template's only child. */

@@ -195,10 +195,30 @@ public non-sealed interface ElementSchemaArtifact extends SchemaArtifact, ChildS
       this.alternateLabels = new ArrayList<>(elementSchemaArtifact.alternateLabels());
       this.fieldSchemas = new LinkedHashMap<>(elementSchemaArtifact.fieldSchemas());
       this.elementSchemas = new LinkedHashMap<>(elementSchemaArtifact.elementSchemas());
+      this.isMultiple = elementSchemaArtifact.isMultiple();
+      this.minItems = givenMinItems(elementSchemaArtifact);
+      this.maxItems = elementSchemaArtifact.maxItems();
+      this.propertyUri = elementSchemaArtifact.propertyUri();
       this.language = elementSchemaArtifact.language();
       this.elementUiBuilder = ElementUi.builder(elementSchemaArtifact.elementUi());
       this.annotations = elementSchemaArtifact.annotations();
       this.extensions = elementSchemaArtifact.extensions();
+    }
+
+    /**
+     * The lower bound a copied element was given.
+     * <p>
+     * A repeated element given no bound holds zero, and reads back equal to a repeated element given
+     * zero. The builder takes that zero as no bound, so the bound follows the multiplicity the copy
+     * ends with. A copy that still repeats holds zero again. A copy set not to repeat holds no bound,
+     * which is what an element built without repeating holds. Any other bound is kept as given.
+     */
+    private static Optional<Integer> givenMinItems(ElementSchemaArtifact elementSchemaArtifact)
+    {
+      Optional<Integer> minItems = elementSchemaArtifact.minItems();
+      boolean heldDefault = elementSchemaArtifact.isMultiple()
+        && minItems.equals(Optional.of(ChildSchemaArtifact.DEFAULT_MIN_ITEMS));
+      return heldDefault ? Optional.empty() : minItems;
     }
 
     public Builder withJsonLdType(URI jsonLdType)
