@@ -688,12 +688,17 @@ public class JsonArtifactReader implements ArtifactReader<ObjectNode> {
     }
   }
 
-  /** The keys a field's stored value schema lists as required, the items schema of a repeated field. */
+  /**
+   * The keys a field's stored value schema lists as required, the items schema of a repeated field.
+   * <p>
+   * Each entry is read as the server's validator reads it, as the text Jackson gives it: a string as
+   * itself, a number as its digits, a boolean or null as its literal, and an object or a list as the
+   * empty name. Draft-04 and the meta-schemas allow only strings, but a template can hold another value.
+   */
   private static List<String> storedRequiredKeys(JsonNode valueSchema) {
     List<String> required = new ArrayList<>();
-    valueSchema.path(JSON_SCHEMA_REQUIRED).forEach(key -> {
-      if (key.isTextual()) required.add(key.asText());
-    });
+    JsonNode stated = valueSchema.path(JSON_SCHEMA_REQUIRED);
+    if (stated.isArray()) stated.forEach(key -> required.add(key.asText()));
     return required;
   }
 

@@ -125,6 +125,35 @@ public class StatedNullTest
     assertFalse(document.get("Note").has("rdfs:label"));
   }
 
+  /**
+   * A required list may hold entries that are no strings. The reader records each as the server's
+   * validator reads it, so a number reads as its digits, a boolean or null as its literal, and an object
+   * or a list as the empty name. None of them names a key a value can state as null, and a string entry
+   * beside them still keeps its stated null.
+   */
+  @Test public void readsEveryRequiredEntryAsTheValidatorDoes()
+  {
+    TemplateSchemaArtifact built = TemplateSchemaArtifact.builder().withName("Study")
+      .withJsonLdId(URI.create("https://repo.metadatacenter.org/templates/stated-null"))
+      .withFieldSchema(TextField.builder().withName("Note").withPropertyUri(PROPERTY).build())
+      .withFieldSchema(TextField.builder().withName("Notes").withIsMultiple(true).withPropertyUri(PROPERTIES).build())
+      .build();
+    ObjectNode document = new JsonArtifactRenderer().renderTemplateSchemaArtifact(built);
+    ArrayNode required = (ArrayNode) document.at("/properties/Note/required");
+    List<String> stated = new ArrayList<>();
+    required.forEach(key -> stated.add(key.asText()));
+    required.add(5).add(5.5).add(true).addNull();
+    required.addObject();
+    required.addArray();
+    required.add("rdfs:label");
+    TemplateSchemaArtifact template = new JsonArtifactReader().readTemplateSchemaArtifact(document);
+
+    List<String> expected = new ArrayList<>(stated);
+    expected.addAll(List.of("5", "5.5", "true", "null", "", "", "rdfs:label"));
+    assertEquals(expected, template.storedValueRequirements().of("Note"));
+    assertEquals(List.of("@value", "rdfs:label"), keys(written(template).get("Note")));
+  }
+
   /** The keys a value can state as null. */
   private static final List<String> NULLABLE_KEYS = List.of("rdfs:label", "skos:notation", "skos:prefLabel", "@language");
 
