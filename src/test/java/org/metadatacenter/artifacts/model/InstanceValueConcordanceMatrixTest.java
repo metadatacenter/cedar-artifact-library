@@ -26,7 +26,8 @@ import static org.junit.jupiter.api.Assertions.assertTrue;
  * this library; TypeScript reads these exact outputs.
  *
  * <p>A value node is a literal ({@code @value}), an IRI ({@code @id}) or a label alone, with any of
- * the keys that qualify it: a datatype, a language, a label, a notation and a preferred label. Each
+ * the keys that qualify it: a datatype or a list of types, a language, a label, a notation and a
+ * preferred label. Each
  * library decided for itself which of those a node may carry, and they disagreed. TypeScript threw on
  * a controlled term carrying both {@code rdfs:label} and {@code skos:prefLabel}, the form the YAML
  * specification documents, and dropped a preferred label from a literal. Java reads and writes both.
@@ -41,6 +42,7 @@ public class InstanceValueConcordanceMatrixTest {
   private static final Path FIXTURE = Path.of("src/test/resources/concordance/instance-value-matrix.json");
   private static final String IRI = "http://purl.obolibrary.org/obo/DOID_530";
   private static final String DATATYPE = "http://example.org/types/Disease";
+  private static final String TYPES = "[\"" + DATATYPE + "\",\"http://example.org/types/Finding\"]";
 
   /** The value nodes, by a name saying what each carries. */
   private static Map<String, String> nodes() {
@@ -70,6 +72,11 @@ public class InstanceValueConcordanceMatrixTest {
     nodes.put("label", "{\"rdfs:label\":\"eyelid disease\"}");
     nodes.put("label prefLabel", "{\"rdfs:label\":\"eyelid disease\",\"skos:prefLabel\":\"eyelid disease\"}");
     nodes.put("notation", "{\"skos:notation\":\"DOID:530\"}");
+    // A value may state a list of types whatever else it holds, which the validator accepts.
+    nodes.put("literal types", "{\"@value\":\"Cardiology cohort\",\"@type\":" + TYPES + "}");
+    nodes.put("iri types", "{\"@id\":\"" + IRI + "\",\"@type\":" + TYPES + "}");
+    nodes.put("iri label types", "{\"@id\":\"" + IRI + "\",\"rdfs:label\":\"eyelid disease\",\"@type\":" + TYPES + "}");
+    nodes.put("label types", "{\"rdfs:label\":\"eyelid disease\",\"@type\":" + TYPES + "}");
     return nodes;
   }
 

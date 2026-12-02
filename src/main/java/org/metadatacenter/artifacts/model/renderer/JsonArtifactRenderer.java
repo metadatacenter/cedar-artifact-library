@@ -702,7 +702,7 @@ public class JsonArtifactRenderer implements ArtifactRenderer<ObjectNode> {
       objectNode.putNull(RDFS_LABEL);
     }
 
-    // The model holds at most one type for a field value, except a list of classes on an unfilled one.
+    // One type is written as a string and several as a list, as the value stated them.
     if (fieldInstanceArtifact.jsonLdTypes().size() == 1) {
       objectNode.put(JSON_LD_TYPE, renderPossiblyXsdPrefixedUri(fieldInstanceArtifact.jsonLdTypes().get(0)));
     } else if (fieldInstanceArtifact.jsonLdTypes().size() > 1) {

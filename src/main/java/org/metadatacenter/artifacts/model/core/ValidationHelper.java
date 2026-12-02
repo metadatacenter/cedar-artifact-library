@@ -43,32 +43,16 @@ public class ValidationHelper
   }
 
   /**
-   * A field value carries at most one {@code @type}.
+   * A field value built through a typed builder carries at most one {@code @type}.
    *
-   * On a literal, JSON-LD reads {@code @type} as the value's datatype and allows exactly one. On a
-   * controlled term, a list is legal JSON-LD, but the model and its YAML form have a single slot for
-   * it, and keeping only the first entry would silently discard the rest. A list is refused on
-   * either kind.
+   * Each builder takes one datatype or class. A value read from a document may state a list, which
+   * JSON-LD and the validator allow, and the generic record a reader builds keeps it.
    */
   public static void validateAtMostOneFieldInstanceType(Object obj, List<URI> jsonLdTypes)
   {
     if (jsonLdTypes != null && jsonLdTypes.size() > 1)
       throw new IllegalStateException("a field value can have at most one @type, but " + jsonLdTypes.size()
           + " were given in " + obj);
-  }
-
-  /**
-   * A field value carries at most one {@code @type}, unless it holds nothing else.
-   * <p>
-   * A value with no {@code @value}, {@code @id}, label, notation or preferred label is an unfilled
-   * field. A stored instance may still state classes on it, and JSON-LD and the validator allow a
-   * list there. The model keeps that list so the value is written back as it was stored. Every
-   * other value holds at most one, as {@link #validateAtMostOneFieldInstanceType} says.
-   */
-  public static void validateFieldInstanceTypes(Object obj, List<URI> jsonLdTypes, boolean holdsOnlyTypes)
-  {
-    if (!holdsOnlyTypes)
-      validateAtMostOneFieldInstanceType(obj, jsonLdTypes);
   }
 
   public static void validateStringFieldNotNull(Object obj, String field, String fieldKey)

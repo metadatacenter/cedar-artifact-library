@@ -735,25 +735,19 @@ public class YamlArtifactReader implements ArtifactReader<LinkedHashMap<String, 
   {
     if (sourceNode.containsKey(ID) && sourceNode.containsKey(VALUE))
       throw new ArtifactParseException("A field cannot contain both id and value", VALUE, path);
-    if (sourceNode.get(DATATYPE) instanceof List<?>)
-      throw new ArtifactParseException("A field value can have at most one datatype", DATATYPE, path);
     List<URI> jsonLdTypes = new ArrayList<>();
-    Optional<String> datatype = readEnumOrString(sourceNode, path, DATATYPE);
-    if (datatype.isPresent()) {
-      // The renderer writes the instance @type as an xsd:-prefixed name (e.g. "xsd:int").
-      // The in-memory model and the JSON renderer expect the fully-qualified XSD URI, so
-      // expand the prefix here — otherwise rendering the instance to JSON throws when it
-      // tries to re-prefix a value that is already prefixed.
-      String dt = datatype.get();
-      try {
-        // The empty string parses as a relative reference, yet it names no datatype.
-        if (dt.isEmpty()) throw new IllegalArgumentException("Empty IRI");
-        jsonLdTypes.add(dt.startsWith("xsd:")
-          ? URI.create(XSD_IRI + dt.substring("xsd:".length()))
-          : URI.create(dt));
-      } catch (IllegalArgumentException e) {
-        throw new ArtifactParseException("Invalid datatype \"" + dt + "\"", DATATYPE, path);
+    // One type is written as a string and several as a list, as in the JSON form.
+    if (sourceNode.get(DATATYPE) instanceof List<?> stated) {
+      if (stated.isEmpty())
+        throw new ArtifactParseException("A field value's datatype list must not be empty", DATATYPE, path);
+      for (Object entry : stated) {
+        if (!(entry instanceof String dt))
+          throw new ArtifactParseException("Each datatype must be a string", DATATYPE, path);
+        jsonLdTypes.add(readDatatype(dt, path));
       }
+    } else {
+      Optional<String> datatype = readEnumOrString(sourceNode, path, DATATYPE);
+      datatype.ifPresent(dt -> jsonLdTypes.add(readDatatype(dt, path)));
     }
     Optional<String> jsonLdId = readString(sourceNode, path, ID);
     if (jsonLdId.isPresent()) {
@@ -777,6 +771,23 @@ public class YamlArtifactReader implements ArtifactReader<LinkedHashMap<String, 
     // rejects.
     return FieldInstanceArtifact.createWithIri(jsonLdTypes, jsonLdId, jsonLdValue, label, notation,
       preferredLabel, language, sourceNode.containsKey(VALUE));
+  }
+
+  /**
+   * One datatype of a field value. The renderer writes it as an xsd:-prefixed name (e.g. "xsd:int").
+   * The in-memory model and the JSON renderer expect the fully-qualified XSD URI, so the prefix is
+   * expanded here. Otherwise rendering the instance to JSON throws when it tries to re-prefix a value
+   * that is already prefixed.
+   */
+  private static URI readDatatype(String dt, String path)
+  {
+    try {
+      // The empty string parses as a relative reference, yet it names no datatype.
+      if (dt.isEmpty()) throw new IllegalArgumentException("Empty IRI");
+      return dt.startsWith("xsd:") ? URI.create(XSD_IRI + dt.substring("xsd:".length())) : URI.create(dt);
+    } catch (IllegalArgumentException e) {
+      throw new ArtifactParseException("Invalid datatype \"" + dt + "\"", DATATYPE, path);
+    }
   }
 
   /**

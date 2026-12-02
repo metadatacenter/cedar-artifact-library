@@ -659,9 +659,12 @@ public class YamlArtifactRenderer implements ArtifactRenderer<LinkedHashMap<Stri
     if (!hasValue && !hasId && !hasLabel)
       return fieldInstanceArtifactRendering;
 
-    if (!fieldInstanceArtifact.jsonLdTypes().isEmpty())
-      fieldInstanceArtifactRendering.put(DATATYPE,
-        renderPossiblyXsdPrefixedUri(fieldInstanceArtifact.jsonLdTypes().get(0)));
+    // One type is written as a string and several as a list, as in the JSON form.
+    List<URI> types = fieldInstanceArtifact.jsonLdTypes();
+    if (types.size() == 1)
+      fieldInstanceArtifactRendering.put(DATATYPE, renderPossiblyXsdPrefixedUri(types.get(0)));
+    else if (types.size() > 1)
+      fieldInstanceArtifactRendering.put(DATATYPE, types.stream().map(JsonSchemaSpecRenderers::renderPossiblyXsdPrefixedUri).toList());
 
     if (fieldInstanceArtifact.jsonLdId().isPresent())
       fieldInstanceArtifactRendering.put(ID, fieldInstanceArtifact.jsonLdIdIri().orElseThrow());

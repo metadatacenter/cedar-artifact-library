@@ -710,12 +710,8 @@ public class JsonArtifactReader implements ArtifactReader<ObjectNode> {
     refuseChildWithoutContext(sourceNode, path);
     if (sourceNode.has(JSON_LD_ID) && sourceNode.has(JSON_LD_VALUE))
       throw new ArtifactParseException("A field cannot contain both @id and @value", JSON_LD_VALUE, path);
-    // An unfilled value may state a list of classes, which JSON-LD and the validator allow, and the
-    // model keeps it. A value that holds anything else carries at most one type.
-    boolean holdsOnlyTypes = !sourceNode.has(JSON_LD_VALUE) && !sourceNode.has(JSON_LD_ID)
-        && !sourceNode.has(RDFS_LABEL) && !sourceNode.has(SKOS_NOTATION) && !sourceNode.has(SKOS_PREFLABEL);
-    if (!holdsOnlyTypes && sourceNode.path(JSON_LD_TYPE).isArray() && sourceNode.get(JSON_LD_TYPE).size() > 1)
-      throw new ArtifactParseException("A field value can have at most one @type", JSON_LD_TYPE, path);
+    // A value may state a list of types, which JSON-LD and the value schema allow and the validator
+    // accepts, whatever else the value holds. The model keeps the list as stated.
     JsonNode type = sourceNode.path(JSON_LD_TYPE);
     JsonNode statedType = type.isArray() && type.size() == 1 ? type.get(0) : type;
     // The empty string parses as a relative reference, yet it names no datatype.

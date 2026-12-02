@@ -9,7 +9,6 @@ import java.util.Set;
 import java.util.Optional;
 
 import static org.metadatacenter.artifacts.model.core.ValidationHelper.validateListFieldNotNull;
-import static org.metadatacenter.artifacts.model.core.ValidationHelper.validateFieldInstanceTypes;
 import static org.metadatacenter.artifacts.model.core.ValidationHelper.validateOptionalFieldNotNull;
 import static org.metadatacenter.model.ModelNodeNames.*;
 
@@ -130,8 +129,6 @@ record FieldInstanceArtifactRecord(List<URI> jsonLdTypes, Optional<URI> jsonLdId
     validateOptionalFieldNotNull(this, language, JSON_LD_LANGUAGE);
     validateOptionalFieldNotNull(this, notation, SKOS_NOTATION);
     validateOptionalFieldNotNull(this, preferredLabel, SKOS_PREFLABEL);
-    validateFieldInstanceTypes(this, jsonLdTypes, jsonLdValue.isEmpty() && jsonLdId.isEmpty() && label.isEmpty()
-        && notation.isEmpty() && preferredLabel.isEmpty());
     java.util.Objects.requireNonNull(statedNulls, "statedNulls");
     jsonLdTypes = List.copyOf(jsonLdTypes);
   }
