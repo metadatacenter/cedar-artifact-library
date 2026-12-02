@@ -47,4 +47,55 @@ class ArtifactSourceParserTest {
     IOException refused = assertThrows(IOException.class, () -> ArtifactSourceParser.yaml(aliasExpansion(6)));
     assertTrue(refused.getMessage().contains("alias expansion limit"), refused.getMessage());
   }
+
+  /** A document of exactly {@code codePoints} code points: a prefix, one quoted string, and an ending. */
+  private static String sized(String prefix, int codePoints, String unit, String ending) {
+    String start = prefix + "x: \"", end = "\"" + ending;
+    int fixed = start.codePointCount(0, start.length()) + end.codePointCount(0, end.length());
+    return start + unit.repeat(codePoints - fixed) + end;
+  }
+
+  /**
+   * SnakeYAML refuses a document of more than 3,145,728 code points, its default limit. It does not count a
+   * final line break, and it starts counting again at a document start marker: after the marker, or at it
+   * where directives precede it. The TypeScript library counts the same code points, so this test pins
+   * where the limit falls.
+   */
+  @Test void aDocumentPastTheCodePointLimitIsRefused() throws Exception {
+    int limit = 3 * 1024 * 1024;
+    String astral = new String(Character.toChars(0x1F600));
+    String[][] cases = {{"", "\n", "1"}, {"", "\r\n", "2"}, {"", "", "0"}, {"---\n", "\n", "4"},
+        {"# c\n---\n", "\n", "8"}, {"%YAML 1.2\n---\n", "\n", "11"}};
+    for (String[] c : cases) {
+      int allowed = limit + Integer.parseInt(c[2]);
+      assertEquals(1, ArtifactSourceParser.yaml(sized(c[0], allowed, "a", c[1])).size(), c[0] + c[1]);
+      assertThrows(IOException.class, () -> ArtifactSourceParser.yaml(sized(c[0], allowed + 1, "a", c[1])), c[0] + c[1]);
+    }
+    assertEquals(1, ArtifactSourceParser.yaml(sized("", limit + 1, astral, "\n")).size());
+    assertThrows(IOException.class, () -> ArtifactSourceParser.yaml(sized("", limit + 2, astral, "\n")));
+  }
+
+  /** Aliases to a scalar take no part in SnakeYAML's collection alias limit, only in the expansion count. */
+  @Test void scalarAliasesCountOnlyTowardTheExpansionLimit() throws Exception {
+    // The root, the scalar, the list and each use of the scalar: a million nodes exactly.
+    assertEquals(2, ArtifactSourceParser.yaml("a: &A v\nx: [" + "*A,".repeat(999_996) + "*A]\n").size());
+    IOException refused = assertThrows(IOException.class,
+        () -> ArtifactSourceParser.yaml("a: &A v\nx: [" + "*A,".repeat(999_997) + "*A]\n"));
+    assertTrue(refused.getMessage().contains("alias expansion limit"), refused.getMessage());
+  }
+
+  /**
+   * The JSON source's limit on a number's length is Jackson's, and YAML has none. SnakeYAML resolves a plain
+   * scalar of at most 1,024 characters by its spelling and reads a longer one as text, so a number past that
+   * length is a string. A tagged one is still a number.
+   */
+  @Test void aYamlNumberPastTheResolverLimitIsText() throws Exception {
+    String digits = "7".repeat(1024);
+    assertEquals(new java.math.BigInteger(digits), ArtifactSourceParser.yaml("n: " + digits + "\n").get("n"));
+    assertEquals(new java.math.BigDecimal("0." + digits.substring(2)),
+        ArtifactSourceParser.yaml("n: 0." + digits.substring(2) + "\n").get("n"));
+    assertEquals(digits + "7", ArtifactSourceParser.yaml("n: " + digits + "7\n").get("n"));
+    assertEquals("0." + digits.substring(1), ArtifactSourceParser.yaml("n: 0." + digits.substring(1) + "\n").get("n"));
+    assertEquals(new java.math.BigInteger(digits + "7"), ArtifactSourceParser.yaml("n: !!int " + digits + "7\n").get("n"));
+  }
 }
