@@ -9,7 +9,6 @@ import org.junit.jupiter.api.Test;
 import org.metadatacenter.artifacts.model.core.*;
 import org.metadatacenter.artifacts.model.core.fields.*;
 import org.metadatacenter.artifacts.model.core.fields.constraints.*;
-import org.metadatacenter.artifacts.model.reader.ArtifactParseException;
 import org.metadatacenter.artifacts.model.reader.JsonArtifactReader;
 import org.metadatacenter.artifacts.model.reader.YamlArtifactReader;
 import org.metadatacenter.artifacts.model.renderer.JsonArtifactRenderer;
@@ -21,9 +20,9 @@ import java.nio.file.Files;
 import java.nio.file.Path;
 import java.time.OffsetDateTime;
 import java.util.*;
+import java.util.function.Consumer;
 import java.util.function.Supplier;
-import java.util.regex.Matcher;
-import java.util.regex.Pattern;
+import java.util.function.UnaryOperator;
 
 import static org.junit.jupiter.api.Assertions.*;
 
@@ -138,7 +137,7 @@ public class FieldConcordanceMatrixTest {
   }
 
   private static FieldSchemaArtifact build(Supplier<FieldSchemaArtifactBuilder<?>> factory, String feature) {
-    var b = factory.get().withName("Field").withDescription("Field help")
+    var b = factory.get().withName("Field").withDescription(feature.equals("emptyDescription") ? "" : "Field help")
       .withJsonLdId(URI.create("https://example.org/fields/field"));
     if (has(feature, "identifier")) b.withIdentifier("ID-42");
     if (has(feature, "language")) b.withLanguage("fr");
@@ -146,6 +145,7 @@ public class FieldConcordanceMatrixTest {
       .withLiteralAnnotation("note", "Résumé – preserved")
       .withIriAnnotation("reference", URI.create("https://example.org/reference")).build());
     if (has(feature, "labels")) b.withPreferredLabel("Preferred").withAlternateLabels(List.of("Alternate", "Autre"));
+    if (feature.equals("alternateLabel")) b.withAlternateLabels(List.of("Alternate"));
     if (has(feature, "version")) b.withVersion(Version.fromString("2.3.4")).withStatus(Status.DRAFT);
     if (feature.equals("published")) b.withVersion(Version.fromString("2.3.4")).withStatus(Status.PUBLISHED);
     if (has(feature, "derivedFrom")) b.withDerivedFrom(URI.create("https://example.org/fields/source"));
@@ -294,7 +294,7 @@ public class FieldConcordanceMatrixTest {
 
   private static void assertFeatureOf(JsonNode json, String feature) {
     expect(json, "/schema:name", "Field");
-    expect(json, "/schema:description", "Field help");
+    expect(json, "/schema:description", feature.equals("emptyDescription") ? "" : "Field help");
     expect(json, "/@id", "https://example.org/fields/field");
     if (has(feature, "identifier")) expect(json, "/schema:identifier", "ID-42");
     if (has(feature, "language")) expect(json, "/@context/@language", "fr");
@@ -305,6 +305,10 @@ public class FieldConcordanceMatrixTest {
     if (has(feature, "labels")) {
       expect(json, "/skos:prefLabel", "Preferred");
       assertEquals(MAPPER.valueToTree(List.of("Alternate", "Autre")), json.get("skos:altLabel"));
+    }
+    if (feature.equals("alternateLabel")) {
+      assertTrue(json.path("skos:prefLabel").isMissingNode() || json.path("skos:prefLabel").isNull(), "skos:prefLabel");
+      assertEquals(MAPPER.valueToTree(List.of("Alternate")), json.get("skos:altLabel"));
     }
     if (has(feature, "version") || feature.equals("published")) expect(json, "/pav:version", "2.3.4");
     expect(json, "/bibo:status", feature.equals("published") ? "bibo:published" : "bibo:draft");
@@ -434,7 +438,9 @@ public class FieldConcordanceMatrixTest {
       if (!compact && !feature.equals("schemaText")) assertStandalone(definition(JSON.renderFieldSchemaArtifact(restored)), feature);
       result.set(compact ? "jsonFromCompactYaml" : "jsonFromYaml", JSON.renderFieldSchemaArtifact(restored));
     }
-    var template = TemplateSchemaArtifact.builder().withName("Matrix").withDescription("Matrix template")
+    // A container's description is empty only in the case that names that.
+    boolean emptyContainer = feature.equals("emptyContainerDescription");
+    var template = TemplateSchemaArtifact.builder().withName("Matrix").withDescription(emptyContainer ? "" : "Matrix template")
       .withJsonLdId(URI.create("https://example.org/templates/matrix"))
       .withFieldSchema("property-key", field, "Display label", "Display description").build();
     ObjectNode templateJson = JSON.renderTemplateSchemaArtifact(template);
@@ -450,7 +456,7 @@ public class FieldConcordanceMatrixTest {
     }
     // The same placement in an element, which an element's own writers and readers carry, so a field
     // setting kept in a template can still be lost in one.
-    var element = ElementSchemaArtifact.builder().withName("Matrix element").withDescription("Matrix element")
+    var element = ElementSchemaArtifact.builder().withName("Matrix element").withDescription(emptyContainer ? "" : "Matrix element")
       .withJsonLdId(URI.create("https://example.org/template-elements/matrix"))
       .withFieldSchema("property-key", field, "Display label", "Display description").build();
     ObjectNode elementJson = JSON.renderElementSchemaArtifact(element);
@@ -481,6 +487,11 @@ public class FieldConcordanceMatrixTest {
         cases.add(renderCase(type, factory, "default"));
       if (type.equals("image") || type.equals("youtube"))
         for (String size : List.of("size-none", "size-width", "size-height", "size-width-height")) cases.add(renderCase(type, factory, size));
+      // The documents some inputs read as: one alternate label and no preferred one, and an empty
+      // description on the field and on its template and element. An empty description is valid.
+      if (type.equals("text"))
+        for (String feature : List.of("alternateLabel", "emptyDescription", "emptyContainerDescription"))
+          cases.add(renderCase(type, factory, feature));
       for (String setting : settings(b)) cases.add(renderCase(type, factory, setting));
     });
     ObjectNode fixture = compress(cases);
@@ -494,30 +505,414 @@ public class FieldConcordanceMatrixTest {
   }
 
   private static final ObjectMapper YAML_INPUT = new ObjectMapper(new YAMLFactory());
-  /** The version block of the cell pinned to an `id` alone, in its full YAML. */
-  private static final Pattern PINNED_VERSION = Pattern.compile("(?m)^( *)version:\n\\1  id: \"" + VERSION_ID + "\"$");
 
   /**
-   * Documents that state a version in a form no writer produces. The meta-schema admits the string
-   * "latest", which both of this library's readers take to mean the newest snapshot, as they take an
-   * absent version, so a reader given it must produce the documents of the cell with no version. It
-   * refuses a version object with no `id`, or with an empty or blank one, and both readers refuse
-   * them too. Each input is the cell pinned to an `id` alone with its version stated otherwise, in its
-   * JSON and in its full YAML, and is recorded, as a case is, against the cell whose documents a
-   * reader must produce from it, or against the pinned cell where every reader must refuse it.
+   * Where an input's documents sit: the field written on its own, or the field as the one child of a
+   * template or an element. Each scope names the documents a case records for it: the JSON an input
+   * states, the full YAML it states, and the JSON a reader writes back from that YAML.
    */
-  private static ArrayNode inputs(ArrayNode cases) throws Exception {
-    JsonNode pinned = caseOf(cases, "controlledTerm/ontology-version-id");
-    JsonNode absent = caseOf(cases, "controlledTerm/ontology-version-absent");
-    ArrayNode inputs = MAPPER.createArrayNode();
-    inputs.add(input(pinned, absent, "ontology-version-latest", MAPPER.getNodeFactory().textNode("latest"),
-      "$1version: \"latest\""));
-    inputs.add(input(pinned, null, "ontology-version-empty-object", MAPPER.createObjectNode(), "$1version: {}"));
-    inputs.add(input(pinned, null, "ontology-version-empty-id", MAPPER.createObjectNode().put("id", ""),
-      "$1version:\n$1  id: \"\""));
-    inputs.add(input(pinned, null, "ontology-version-blank-id", MAPPER.createObjectNode().put("id", "   "),
-      "$1version:\n$1  id: \"   \""));
+  private enum Scope {
+    FIELD("json", "yaml", "jsonFromYaml"),
+    TEMPLATE("templateJson", "templateYaml", "templateJsonFromYaml"),
+    ELEMENT("elementJson", "elementYaml", "elementJsonFromYaml");
+
+    private final String json;
+    private final String yaml;
+    private final String jsonFromYaml;
+
+    Scope(String json, String yaml, String jsonFromYaml) {
+      this.json = json;
+      this.yaml = yaml;
+      this.jsonFromYaml = jsonFromYaml;
+    }
+
+    private Artifact readJson(JsonNode json) {
+      var reader = new JsonArtifactReader();
+      return switch (this) {
+        case FIELD -> reader.readFieldSchemaArtifact((ObjectNode) json);
+        case TEMPLATE -> reader.readTemplateSchemaArtifact((ObjectNode) json);
+        case ELEMENT -> reader.readElementSchemaArtifact((ObjectNode) json);
+      };
+    }
+
+    private Artifact readYaml(String yaml) throws Exception {
+      @SuppressWarnings("unchecked")
+      LinkedHashMap<String, Object> source = YAML_INPUT.readValue(yaml, LinkedHashMap.class);
+      var reader = new YamlArtifactReader(false);
+      return switch (this) {
+        case FIELD -> reader.readFieldSchemaArtifact(source);
+        case TEMPLATE -> reader.readTemplateSchemaArtifact(source);
+        case ELEMENT -> reader.readElementSchemaArtifact(source);
+      };
+    }
+
+    private JsonNode render(Artifact artifact) {
+      return switch (this) {
+        case FIELD -> JSON.renderFieldSchemaArtifact((FieldSchemaArtifact) artifact);
+        case TEMPLATE -> JSON.renderTemplateSchemaArtifact((TemplateSchemaArtifact) artifact);
+        case ELEMENT -> JSON.renderElementSchemaArtifact((ElementSchemaArtifact) artifact);
+      };
+    }
+  }
+
+  /**
+   * A document stated in a form no writer produces, built from a case by changing its JSON, its full
+   * YAML, or both, and what both readers must make of it: refuse it, or produce the documents of the
+   * case it reads as. A form the input leaves unchanged is not part of it.
+   */
+  private static final class Input {
+    private final String type;
+    private final String feature;
+    private Scope scope = Scope.FIELD;
+    private String from;
+    private String readsAs;
+    private String mentioning;
+    private final List<Consumer<ObjectNode>> json = new ArrayList<>();
+    private final List<UnaryOperator<String>> yaml = new ArrayList<>();
+
+    private Input(String type, String feature) {
+      this.type = type;
+      this.feature = feature;
+      this.from = type + "/baseline";
+    }
+
+    Input in(Scope scope) {
+      this.scope = scope;
+      return this;
+    }
+
+    Input from(String feature) {
+      this.from = type + "/" + feature;
+      return this;
+    }
+
+    /** Sets the value at a JSON pointer whose last segment is a key of an object. */
+    Input set(String pointer, Object value) {
+      JsonNode node = value == null ? MAPPER.nullNode() : value instanceof JsonNode n ? n : MAPPER.valueToTree(value);
+      json.add(document -> parent(document, pointer).set(key(pointer), node));
+      return this;
+    }
+
+    Input remove(String pointer) {
+      json.add(document -> parent(document, pointer).remove(key(pointer)));
+      return this;
+    }
+
+    /** Replaces lines of the YAML, which must occur exactly once, or removes them when the replacement is null. */
+    Input line(String lines, String replacement) {
+      yaml.add(source -> {
+        String text = "\n" + source;
+        String needle = "\n" + lines + "\n";
+        int at = text.indexOf(needle);
+        assertTrue(at >= 0, type + "/" + feature + ": the YAML states " + lines);
+        assertEquals(-1, text.indexOf(needle, at + 1), type + "/" + feature + ": the YAML states " + lines + " once");
+        return (text.substring(0, at) + (replacement == null ? "\n" : "\n" + replacement + "\n")
+          + text.substring(at + needle.length())).substring(1);
+      });
+      return this;
+    }
+
+    /** Replaces a line of the YAML and every line after it. */
+    Input tail(String line, String replacement) {
+      yaml.add(source -> {
+        int at = ("\n" + source).indexOf("\n" + line + "\n");
+        assertTrue(at >= 0, type + "/" + feature + ": the YAML states " + line);
+        return source.substring(0, at) + replacement + "\n";
+      });
+      return this;
+    }
+
+    Input refused() {
+      this.readsAs = null;
+      return this;
+    }
+
+    Input readsAs(String feature) {
+      this.readsAs = type + "/" + feature;
+      return this;
+    }
+
+    /** A word every refusal's message must contain. */
+    Input mentioning(String word) {
+      this.mentioning = word;
+      return this;
+    }
+
+    private static ObjectNode parent(ObjectNode document, String pointer) {
+      String parent = pointer.substring(0, pointer.lastIndexOf('/'));
+      return parent.isEmpty() ? document : (ObjectNode) document.at(parent);
+    }
+
+    private static String key(String pointer) {
+      return pointer.substring(pointer.lastIndexOf('/') + 1);
+    }
+  }
+
+  private static Input input(String type, String feature) {
+    return new Input(type, feature);
+  }
+
+  /** The pointer of the field in a template or an element. */
+  private static final String CHILD = "/properties/property-key";
+
+  /**
+   * Documents in forms no writer produces, each stating one value the readers must refuse or read in
+   * one way. Each is recorded, as a case is, against the case whose documents a reader must produce
+   * from it, or against the case it was built from where both readers refuse it.
+   */
+  private static List<Input> inputSpecs() {
+    List<Input> inputs = new ArrayList<>();
+
+    // The meta-schema admits the version "latest", which both readers take to mean the newest
+    // snapshot, as they take an absent version. It refuses a version object with no `id`, or with an
+    // empty or blank one, and both readers refuse them too.
+    String pinnedVersion = "    version:\n      id: \"" + VERSION_ID + "\"";
+    inputs.add(input("controlledTerm", "ontology-version-latest").from("ontology-version-id")
+      .set("/_valueConstraints/ontologies/0/version", "latest").line(pinnedVersion, "    version: \"latest\"")
+      .readsAs("ontology-version-absent"));
+    inputs.add(input("controlledTerm", "ontology-version-empty-object").from("ontology-version-id")
+      .set("/_valueConstraints/ontologies/0/version", MAPPER.createObjectNode()).line(pinnedVersion, "    version: {}")
+      .refused().mentioning("version"));
+    inputs.add(input("controlledTerm", "ontology-version-empty-id").from("ontology-version-id")
+      .set("/_valueConstraints/ontologies/0/version", MAPPER.createObjectNode().put("id", ""))
+      .line(pinnedVersion, "    version:\n      id: \"\"").refused().mentioning("version"));
+    inputs.add(input("controlledTerm", "ontology-version-blank-id").from("ontology-version-id")
+      .set("/_valueConstraints/ontologies/0/version", MAPPER.createObjectNode().put("id", "   "))
+      .line(pinnedVersion, "    version:\n      id: \"   \"").refused().mentioning("version"));
+
+    names(inputs);
+    defaults(inputs);
+    children(inputs);
+    flags(inputs);
+    settings(inputs);
+    labels(inputs);
     return inputs;
+  }
+
+  /**
+   * The meta-schema requires every template, element and field, at any depth, to state a title, a
+   * `schema:name` and a `schema:description`, and requires the name to be non-empty. A title is
+   * composed from the name whatever a document states, so an empty one reads as any other. YAML has
+   * no title, and a YAML artifact that leaves out its description has an empty one.
+   */
+  private static void names(List<Input> inputs) {
+    record Position(String prefix, Scope scope, String pointer, String name, String description, String empty) {}
+    List<Position> positions = List.of(
+      new Position("field", Scope.FIELD, "", "name: \"Field\"", "description: \"Field help\"", "emptyDescription"),
+      new Position("template", Scope.TEMPLATE, "", "name: \"Matrix\"", "description: \"Matrix template\"",
+        "emptyContainerDescription"),
+      new Position("element", Scope.ELEMENT, "", "name: \"Matrix element\"", "description: \"Matrix element\"",
+        "emptyContainerDescription"),
+      new Position("template-child", Scope.TEMPLATE, CHILD, "    name: \"Field\"", "    description: \"Field help\"",
+        "emptyDescription"),
+      new Position("element-child", Scope.ELEMENT, CHILD, "    name: \"Field\"", "    description: \"Field help\"",
+        "emptyDescription"));
+    for (Position p : positions) {
+      String indent = p.name().substring(0, p.name().indexOf("name"));
+      inputs.add(input("text", p.prefix() + "-title-absent").in(p.scope()).remove(p.pointer() + "/title").refused());
+      inputs.add(input("text", p.prefix() + "-title-null").in(p.scope()).set(p.pointer() + "/title", null).refused());
+      inputs.add(input("text", p.prefix() + "-title-empty").in(p.scope()).set(p.pointer() + "/title", "").readsAs("baseline"));
+      inputs.add(input("text", p.prefix() + "-name-absent").in(p.scope()).remove(p.pointer() + "/schema:name")
+        .line(p.name(), null).refused());
+      inputs.add(input("text", p.prefix() + "-name-null").in(p.scope()).set(p.pointer() + "/schema:name", null)
+        .line(p.name(), indent + "name: null").refused());
+      inputs.add(input("text", p.prefix() + "-name-empty").in(p.scope()).set(p.pointer() + "/schema:name", "")
+        .line(p.name(), indent + "name: \"\"").refused());
+      inputs.add(input("text", p.prefix() + "-description-absent-json").in(p.scope())
+        .remove(p.pointer() + "/schema:description").refused());
+      inputs.add(input("text", p.prefix() + "-description-absent-yaml").in(p.scope()).line(p.description(), null)
+        .readsAs(p.empty()));
+      inputs.add(input("text", p.prefix() + "-description-null").in(p.scope()).set(p.pointer() + "/schema:description", null)
+        .line(p.description(), indent + "description: null").refused());
+      inputs.add(input("text", p.prefix() + "-description-empty").in(p.scope()).set(p.pointer() + "/schema:description", "")
+        .line(p.description(), indent + "description: \"\"").readsAs(p.empty()));
+    }
+  }
+
+  /** A literal default is a string. A controlled-term default is a term with a non-empty label. */
+  private static void defaults(List<Input> inputs) {
+    String text = "default: \"Example\"";
+    inputs.add(input("text", "default-number").from("default").set("/_valueConstraints/defaultValue", 7)
+      .line(text, "default: 7").refused());
+    inputs.add(input("text", "default-boolean").from("default").set("/_valueConstraints/defaultValue", true)
+      .line(text, "default: true").refused());
+    inputs.add(input("text", "default-list").from("default").set("/_valueConstraints/defaultValue", List.of("Example"))
+      .line(text, "default:\n  - \"Example\"").refused());
+    inputs.add(input("text", "default-object").from("default").set("/_valueConstraints/defaultValue", Map.of("@value", "Example"))
+      .line(text, "default:\n  value: \"Example\"").refused());
+    // JSON reads an empty literal default as none, and YAML refuses it.
+    inputs.add(input("text", "default-empty-json").from("default").set("/_valueConstraints/defaultValue", "").readsAs("baseline"));
+    inputs.add(input("text", "default-empty-yaml").from("default").line(text, "default: \"\"").refused());
+    inputs.add(input("temporal", "default-empty-json").from("default").set("/_valueConstraints/defaultValue", "")
+      .readsAs("baseline"));
+    inputs.add(input("temporal", "default-empty-yaml").from("default").line("default: \"2026-09-09\"", "default: \"\"")
+      .refused());
+
+    String term = "default:\n  value: \"https://example.org/term\"\n  label: \"Term\"";
+    inputs.add(input("controlledTerm", "default-without-term").from("default")
+      .set("/_valueConstraints/defaultValue", Map.of("rdfs:label", "Term")).line(term, "default:\n  label: \"Term\"").refused());
+    inputs.add(input("controlledTerm", "default-list").from("default")
+      .set("/_valueConstraints/defaultValue", List.of(orderedMap("termUri", "https://example.org/term", "rdfs:label", "Term")))
+      .line(term, "default:\n  - value: \"https://example.org/term\"\n    label: \"Term\"").refused());
+    inputs.add(input("controlledTerm", "default-boolean").from("default").set("/_valueConstraints/defaultValue", true)
+      .line(term, "default: true").refused());
+    inputs.add(input("controlledTerm", "default-without-label").from("default")
+      .set("/_valueConstraints/defaultValue", Map.of("termUri", "https://example.org/term"))
+      .line(term, "default:\n  value: \"https://example.org/term\"").refused());
+    inputs.add(input("controlledTerm", "default-empty-label").from("default")
+      .set("/_valueConstraints/defaultValue/rdfs:label", "").line("  label: \"Term\"", "  label: \"\"").refused());
+    inputs.add(input("controlledTerm", "default-number-label").from("default")
+      .set("/_valueConstraints/defaultValue/rdfs:label", 5).line("  label: \"Term\"", "  label: 5").refused());
+    // The JSON reader passes over a controlled-term default stated as a string or a number, and the
+    // YAML reader refuses both.
+    inputs.add(input("controlledTerm", "default-text-json").from("default")
+      .set("/_valueConstraints/defaultValue", "https://example.org/term").readsAs("baseline"));
+    inputs.add(input("controlledTerm", "default-text-yaml").from("default")
+      .line(term, "default: \"https://example.org/term\"").refused());
+    inputs.add(input("controlledTerm", "default-number-json").from("default").set("/_valueConstraints/defaultValue", 7)
+      .readsAs("baseline"));
+    inputs.add(input("controlledTerm", "default-number-yaml").from("default").line(term, "default: 7").refused());
+  }
+
+  /** A container's YAML children are a list. */
+  private static void children(List<Input> inputs) {
+    for (Scope scope : List.of(Scope.TEMPLATE, Scope.ELEMENT)) {
+      String prefix = scope == Scope.TEMPLATE ? "template" : "element";
+      inputs.add(input("text", prefix + "-children-text").in(scope).tail("children:", "children: \"property-key\"").refused());
+      inputs.add(input("text", prefix + "-children-mapping").in(scope).line("  - key: \"property-key\"", "  property-key:").refused());
+    }
+  }
+
+  /** A flag is a boolean. JSON reads a stated null as false, and YAML refuses it. */
+  private static void flags(List<Input> inputs) {
+    inputs.add(input("text", "hidden-text").from("hidden").set("/_ui/hidden", "true")
+      .line("hidden: true", "hidden: \"true\"").refused());
+    inputs.add(input("text", "hidden-number").from("hidden").set("/_ui/hidden", 1).line("hidden: true", "hidden: 1").refused());
+    inputs.add(input("text", "hidden-null-json").from("hidden").set("/_ui/hidden", null).readsAs("baseline"));
+    inputs.add(input("text", "hidden-null-yaml").from("hidden").line("hidden: true", "hidden: null").refused());
+    inputs.add(input("text", "continuePreviousLine-text").from("continuePreviousLine").set("/_ui/continuePreviousLine", "true")
+      .line("continuePreviousLine: true", "continuePreviousLine: \"true\"").refused());
+    inputs.add(input("text", "valueRecommendation-text").from("valueRecommendation").set("/_ui/valueRecommendationEnabled", "true")
+      .line("valueRecommendation: true", "valueRecommendation: \"true\"").refused());
+    inputs.add(input("text", "required-text").set("/_valueConstraints/requiredValue", "true").refused());
+    inputs.add(input("text", "required-null").set("/_valueConstraints/requiredValue", null).readsAs("baseline"));
+    inputs.add(input("text", "template-child-required-text").in(Scope.TEMPLATE).from("required")
+      .set(CHILD + "/_valueConstraints/requiredValue", "true").line("      required: true", "      required: \"true\"").refused());
+    inputs.add(input("text", "template-child-required-null-json").in(Scope.TEMPLATE).from("required")
+      .set(CHILD + "/_valueConstraints/requiredValue", null).readsAs("baseline"));
+    inputs.add(input("text", "template-child-required-null-yaml").in(Scope.TEMPLATE).from("required")
+      .line("      required: true", "      required: null").refused());
+    inputs.add(input("text", "template-child-recommended-number").in(Scope.TEMPLATE).from("recommended")
+      .set(CHILD + "/_valueConstraints/recommendedValue", 1).line("      recommended: true", "      recommended: 1").refused());
+    String override = "      overrideDescription: \"Display description\"";
+    inputs.add(input("text", "template-child-multiple-text").in(Scope.TEMPLATE)
+      .line(override, override + "\n      multiple: \"true\"").refused());
+    inputs.add(input("multipleList", "multipleChoice-text").set("/_valueConstraints/multipleChoice", "true").refused());
+    inputs.add(input("singleList", "option-selected-text").from("options")
+      .set("/_valueConstraints/literals/0/selectedByDefault", "true").line("    selected: true", "    selected: \"true\"").refused());
+  }
+
+  /** A text setting is a string and an integer setting an int. JSON reads a stated null as no value, and YAML refuses it. */
+  private static void settings(List<Input> inputs) {
+    inputs.add(input("text", "name-number").set("/schema:name", 5).line("name: \"Field\"", "name: 5").refused());
+    inputs.add(input("text", "description-boolean").set("/schema:description", true)
+      .line("description: \"Field help\"", "description: true").refused());
+    inputs.add(input("text", "title-number").set("/title", 5).refused());
+    inputs.add(input("text", "regex-number").from("regex").set("/_valueConstraints/regex", 5)
+      .line("regex: \"^[A-Z]+$\"", "regex: 5").refused());
+    inputs.add(input("text", "regex-null-json").from("regex").set("/_valueConstraints/regex", null).readsAs("baseline"));
+    inputs.add(input("text", "regex-null-yaml").from("regex").line("regex: \"^[A-Z]+$\"", "regex: null").refused());
+    inputs.add(input("text", "length-min-text").from("length-min").set("/_valueConstraints/minLength", "20")
+      .line("minLength: 20", "minLength: \"20\"").refused());
+    inputs.add(input("text", "length-min-fraction").from("length-min").set("/_valueConstraints/minLength", 20.5)
+      .line("minLength: 20", "minLength: 20.5").refused());
+    inputs.add(input("text", "length-min-beyond-int").from("length-min").set("/_valueConstraints/minLength", 3000000000L)
+      .line("minLength: 20", "minLength: 3000000000").refused());
+    inputs.add(input("text", "length-min-boolean").from("length-min").set("/_valueConstraints/minLength", true)
+      .line("minLength: 20", "minLength: true").refused());
+    inputs.add(input("text", "length-min-null-json").from("length-min").set("/_valueConstraints/minLength", null)
+      .readsAs("baseline"));
+    inputs.add(input("text", "length-min-null-yaml").from("length-min").line("minLength: 20", "minLength: null").refused());
+    inputs.add(input("textarea", "length-max-text").from("length-max").set("/_valueConstraints/maxLength", "500")
+      .line("maxLength: 500", "maxLength: \"500\"").refused());
+    inputs.add(input("numeric", "decimalPlaces-text").from("decimalPlaces").set("/_valueConstraints/decimalPlace", "2")
+      .line("decimalPlaces: 2", "decimalPlaces: \"2\"").refused());
+    inputs.add(input("numeric", "decimalPlaces-fraction").from("decimalPlaces").set("/_valueConstraints/decimalPlace", 2.5)
+      .line("decimalPlaces: 2", "decimalPlaces: 2.5").refused());
+    inputs.add(input("numeric", "unit-number").from("unit").set("/_valueConstraints/unitOfMeasure", 5)
+      .line("unit: \"mg\"", "unit: 5").refused());
+    inputs.add(input("text", "template-header-number").in(Scope.TEMPLATE).set("/_ui/header", 5).refused());
+    inputs.add(input("text", "template-footer-boolean").in(Scope.TEMPLATE).set("/_ui/footer", true).refused());
+
+    // A context's language is read only from text; any other value is no language.
+    inputs.add(input("text", "language-number").set("/@context/@language", 5).readsAs("baseline"));
+    inputs.add(input("text", "language-object").set("/@context/@language", Map.of("@value", "fr")).readsAs("baseline"));
+    inputs.add(input("text", "template-language-number").in(Scope.TEMPLATE).set("/@context/@language", 5).readsAs("baseline"));
+    inputs.add(input("text", "element-language-number").in(Scope.ELEMENT).set("/@context/@language", 5).readsAs("baseline"));
+    inputs.add(input("text", "template-child-language-number").in(Scope.TEMPLATE).set(CHILD + "/@context/@language", 5)
+      .readsAs("baseline"));
+
+    // JSON reads a term constraint's source IRI stated as null as no IRI, as it reads the empty
+    // string. YAML refuses null.
+    String sourceName = "    sourceName: \"Disease Ontology\"";
+    inputs.add(input("controlledTerm", "ontology-iri-null-json").from("ontology")
+      .set("/_valueConstraints/ontologies/0/iri", null).readsAs("ontology"));
+    inputs.add(input("controlledTerm", "ontology-iri-null-yaml").from("ontology")
+      .line(sourceName, sourceName + "\n    sourceIri: null").refused());
+    inputs.add(input("controlledTerm", "ontology-iri-empty-json").from("ontology")
+      .set("/_valueConstraints/ontologies/0/iri", "").readsAs("ontology"));
+    inputs.add(input("controlledTerm", "class-iri-null").from("class").set("/_valueConstraints/classes/0/iri", null)
+      .readsAs("class"));
+  }
+
+  /**
+   * Preferred and alternate labels, and the labels and descriptions a parent states of its child, are
+   * text. JSON reads a single alternate label stated as a string as the list's one entry, and the
+   * empty string as no entry. YAML passes over alternate labels that are not a list.
+   */
+  private static void labels(List<Input> inputs) {
+    inputs.add(input("text", "preferred-label-number").from("labels").set("/skos:prefLabel", 5)
+      .line("prefLabel: \"Preferred\"", "prefLabel: 5").refused());
+    String description = "description: \"Field help\"";
+    inputs.add(input("text", "preferred-label-null-json").set("/skos:prefLabel", null).readsAs("baseline"));
+    inputs.add(input("text", "preferred-label-null-yaml").line(description, description + "\nprefLabel: null").refused());
+    inputs.add(input("text", "alternate-label-number-entry").from("labels").set("/skos:altLabel", List.of("Alternate", 5))
+      .refused());
+    inputs.add(input("text", "alternate-label-text-json").from("alternateLabel").set("/skos:altLabel", "Alternate")
+      .readsAs("alternateLabel"));
+    inputs.add(input("text", "alternate-label-text-yaml").from("alternateLabel")
+      .line("altLabels:\n  - \"Alternate\"", "altLabels: \"Alternate\"").readsAs("baseline"));
+    inputs.add(input("text", "alternate-label-empty-text").set("/skos:altLabel", "")
+      .line(description, description + "\naltLabels: \"\"").readsAs("baseline"));
+    inputs.add(input("text", "alternate-label-number-json").set("/skos:altLabel", 5).refused());
+    inputs.add(input("text", "alternate-label-number-yaml").line(description, description + "\naltLabels: 5").readsAs("baseline"));
+    for (Scope scope : List.of(Scope.TEMPLATE, Scope.ELEMENT)) {
+      String prefix = scope == Scope.TEMPLATE ? "template" : "element";
+      inputs.add(input("text", prefix + "-child-label-number").in(scope).set("/_ui/propertyLabels/property-key", 5)
+        .line("      overrideLabel: \"Display label\"", "      overrideLabel: 5").refused());
+      inputs.add(input("text", prefix + "-child-description-boolean").in(scope).set("/_ui/propertyDescriptions/property-key", true)
+        .line("      overrideDescription: \"Display description\"", "      overrideDescription: true").refused());
+      inputs.add(input("text", prefix + "-child-labels-text").in(scope).set("/_ui/propertyLabels", "Display label").refused());
+      inputs.add(input("text", prefix + "-child-descriptions-list").in(scope)
+        .set("/_ui/propertyDescriptions", List.of("Display description")).refused());
+    }
+  }
+
+  private static LinkedHashMap<String, Object> orderedMap(Object... entries) {
+    LinkedHashMap<String, Object> map = new LinkedHashMap<>();
+    for (int i = 0; i < entries.length; i += 2) map.put((String) entries[i], entries[i + 1]);
+    return map;
+  }
+
+  private static ArrayNode inputs(ArrayNode cases) throws Exception {
+    ArrayNode rows = MAPPER.createArrayNode();
+    Set<String> ids = new HashSet<>();
+    for (Input input : inputSpecs()) {
+      ObjectNode row = record(cases, input);
+      assertTrue(ids.add(row.path("id").asText()), row.path("id").asText() + ": one input per id");
+      rows.add(row);
+    }
+    return rows;
   }
 
   private static JsonNode caseOf(ArrayNode cases, String id) {
@@ -525,41 +920,58 @@ public class FieldConcordanceMatrixTest {
     throw new IllegalArgumentException(id);
   }
 
-  private static ObjectNode input(JsonNode pinned, JsonNode readsAs, String feature, JsonNode version,
-                                  String yamlVersion) throws Exception {
-    String id = "controlledTerm/" + feature;
-    ObjectNode json = pinned.get("json").deepCopy();
-    ((ObjectNode) json.at("/_valueConstraints/ontologies/0")).set("version", version);
-    String pinnedYaml = pinned.get("yaml").asText();
-    Matcher block = PINNED_VERSION.matcher(pinnedYaml);
-    assertTrue(block.find(), id + ": the pinned cell's YAML states its version");
-    assertFalse(block.find(), id + ": the pinned cell's YAML states one version");
-    String yaml = PINNED_VERSION.matcher(pinnedYaml).replaceFirst(yamlVersion);
-    @SuppressWarnings("unchecked")
-    LinkedHashMap<String, Object> yamlMap = YAML_INPUT.readValue(yaml, LinkedHashMap.class);
-    if (readsAs == null) {
-      var fromJson = assertThrows(ArtifactParseException.class, () -> new JsonArtifactReader().readFieldSchemaArtifact(json),
-        id + ": the JSON reader refuses it");
-      assertTrue(fromJson.getMessage().contains("version"), id + ": " + fromJson.getMessage());
-      var fromYaml = assertThrows(ArtifactParseException.class,
-        () -> new YamlArtifactReader(false).readFieldSchemaArtifact(yamlMap), id + ": the YAML reader refuses it");
-      assertTrue(fromYaml.getMessage().contains("version"), id + ": " + fromYaml.getMessage());
-    } else {
-      FieldSchemaArtifact fromJson = new JsonArtifactReader().readFieldSchemaArtifact(json);
-      assertEquals(normal(readsAs.get("json")), normal(JSON.renderFieldSchemaArtifact(fromJson)), id + ": JSON → model → JSON");
-      assertEquals(readsAs.get("yaml").asText(), YamlSerializer.getYAML(fromJson, false, true), id + ": JSON → model → YAML");
-      FieldSchemaArtifact fromYaml = new YamlArtifactReader(false).readFieldSchemaArtifact(yamlMap);
-      assertEquals(normal(readsAs.get("jsonFromYaml")), normal(JSON.renderFieldSchemaArtifact(fromYaml)),
-        id + ": YAML → model → JSON");
-      assertEquals(readsAs.get("yaml").asText(), YamlSerializer.getYAML(fromYaml, false, true), id + ": YAML → model → YAML");
+  /** Asserts what both readers make of an input, and records the input against the case it is compared with. */
+  private static ObjectNode record(ArrayNode cases, Input input) throws Exception {
+    String id = input.type + "/" + input.feature;
+    Scope scope = input.scope;
+    JsonNode from = caseOf(cases, input.from);
+    JsonNode readsAs = input.readsAs == null ? null : caseOf(cases, input.readsAs);
+    ObjectNode json = null;
+    if (!input.json.isEmpty()) {
+      json = from.get(scope.json).deepCopy();
+      for (var change : input.json) change.accept(json);
     }
-    JsonNode against = readsAs != null ? readsAs : pinned;
-    ObjectNode row = MAPPER.createObjectNode().put("id", id).put("type", "controlledTerm").put("feature", feature)
+    String yaml = null;
+    if (!input.yaml.isEmpty()) {
+      yaml = from.get(scope.yaml).asText();
+      for (var change : input.yaml) yaml = change.apply(yaml);
+    }
+    assertTrue(json != null || yaml != null, id + ": the input changes a document");
+    if (readsAs == null) {
+      if (json != null) {
+        ObjectNode document = json;
+        var refusal = assertThrows(Exception.class, () -> scope.readJson(document), id + ": the JSON reader refuses it");
+        if (input.mentioning != null) assertTrue(refusal.getMessage().contains(input.mentioning), id + ": " + refusal.getMessage());
+      }
+      if (yaml != null) {
+        String document = yaml;
+        var refusal = assertThrows(Exception.class, () -> scope.readYaml(document), id + ": the YAML reader refuses it");
+        if (input.mentioning != null) assertTrue(refusal.getMessage().contains(input.mentioning), id + ": " + refusal.getMessage());
+      }
+    } else {
+      String expectedYaml = readsAs.get(scope.yaml).asText();
+      if (json != null) {
+        Artifact fromJson = scope.readJson(json);
+        assertEquals(normal(readsAs.get(scope.json)), normal(scope.render(fromJson)), id + ": JSON → model → JSON");
+        assertEquals(expectedYaml, YamlSerializer.getYAML(fromJson, false, true), id + ": JSON → model → YAML");
+      }
+      if (yaml != null) {
+        Artifact fromYaml = scope.readYaml(yaml);
+        assertEquals(normal(readsAs.get(scope.jsonFromYaml)), normal(scope.render(fromYaml)), id + ": YAML → model → JSON");
+        assertEquals(expectedYaml, YamlSerializer.getYAML(fromYaml, false, true), id + ": YAML → model → YAML");
+      }
+    }
+    JsonNode against = readsAs != null ? readsAs : from;
+    ObjectNode row = MAPPER.createObjectNode().put("id", id).put("type", input.type).put("feature", input.feature)
       .put("against", against.path("id").asText()).put("refused", readsAs == null);
-    row.set("json", changes(against.get("json"), json));
-    row.set("yaml", lineChanges(against.get("yaml").asText(), yaml));
-    assertEquals(json, applyChanges(against.get("json"), row.get("json")), id + ": the fixture rebuilds the input");
-    assertEquals(yaml, applyLineChanges(against.get("yaml").asText(), row.get("yaml")), id + ": the fixture rebuilds the input");
+    if (json != null) {
+      row.set(scope.json, changes(against.get(scope.json), json));
+      assertEquals(json, applyChanges(against.get(scope.json), row.get(scope.json)), id + ": the fixture rebuilds the input");
+    }
+    if (yaml != null) {
+      row.set(scope.yaml, lineChanges(against.get(scope.yaml).asText(), yaml));
+      assertEquals(yaml, applyLineChanges(against.get(scope.yaml).asText(), row.get(scope.yaml)), id + ": the fixture rebuilds the input");
+    }
     return row;
   }
 
