@@ -161,6 +161,28 @@ public final class InstanceInflater
   }
 
   /**
+   * Hand back a repeated element's key that the reader holds as an empty list of fields.
+   *
+   * An empty array names no kind, and {@code JsonArtifactReader} records one as an empty list of
+   * fields. A repeated element with no occurrences is written as exactly that array, which its
+   * template's schema accepts, so the schema in hand settles it as an empty list of elements. Refusing
+   * it as a disagreement refused instances the validator holds valid. A list that holds fields is a
+   * disagreement and is left for {@link #requireMatchingSlot} to report.
+   *
+   * @return true when the key was handed back
+   */
+  private static boolean releaseEmptyList(ParentInstanceArtifact existing, String childKey, Ops ops)
+  {
+    if (existing == null)
+      return false;
+    List<FieldInstanceArtifact> misread = existing.multiInstanceFieldInstances().get(childKey);
+    if (misread == null || !misread.isEmpty())
+      return false;
+    ops.removeMultiField().accept(childKey);
+    return true;
+  }
+
+  /**
    * Describe how the instance holds a child, for an error that names the disagreement.
    *
    * @return the slot the instance uses, or null when it does not hold the child at all
@@ -258,6 +280,8 @@ public final class InstanceInflater
         ElementSchemaArtifact element = schema.getElementSchemaArtifact(childKey);
         String holding = slotHolding(existing, childKey);
         if (element.isMultiple()) {
+          if (releaseEmptyList(existing, childKey, ops))
+            holding = null;
           requireMatchingSlot(existing, childKey, "a list of elements", holding);
           List<ElementInstanceArtifact> inflated = new ArrayList<>();
           if (existing != null && existing.multiInstanceElementInstances().containsKey(childKey)) {

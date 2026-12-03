@@ -224,6 +224,38 @@ public class InstanceInflaterTest
       + "elements and the instance holds a single element", thrown.getMessage());
   }
 
+  @Test public void aRepeatedElementReadAsAnEmptyListIsCompleted()
+  {
+    // The reader holds an empty array as an empty list of fields, since the array names no kind. A
+    // repeated element with no occurrences is written as that array, and its template accepts it.
+    ElementSchemaArtifact funder = ElementSchemaArtifact.builder().withName("funder").withIsMultiple(true)
+      .withFieldSchema(TextField.builder().withName("name").build()).build();
+    TemplateSchemaArtifact template = TemplateSchemaArtifact.builder().withName("Grant")
+      .withElementSchema(funder).build();
+
+    TemplateInstanceArtifact sparse = sparseInstance().withMultiInstanceFieldInstances("funder", List.of()).build();
+    TemplateInstanceArtifact inflated = InstanceInflater.inflate(template, sparse);
+
+    assertFalse(inflated.multiInstanceFieldInstances().containsKey("funder"));
+    assertEquals(List.of(), inflated.multiInstanceElementInstances().get("funder"));
+  }
+
+  @Test public void aRepeatedElementHeldAsAListOfFieldsIsNamed()
+  {
+    ElementSchemaArtifact funder = ElementSchemaArtifact.builder().withName("funder").withIsMultiple(true)
+      .withFieldSchema(TextField.builder().withName("name").build()).build();
+    TemplateSchemaArtifact template = TemplateSchemaArtifact.builder().withName("Grant")
+      .withElementSchema(funder).build();
+
+    TemplateInstanceArtifact sparse = sparseInstance()
+      .withMultiInstanceFieldInstances("funder", List.of(literal("NIH"))).build();
+
+    IllegalArgumentException thrown = assertThrows(IllegalArgumentException.class,
+      () -> InstanceInflater.inflate(template, sparse));
+    assertEquals("the instance and its template disagree about child funder: the template declares a list of "
+      + "elements and the instance holds a list of fields", thrown.getMessage());
+  }
+
   @Test public void aMissingRepeatedElementIsFilledToItsLowerBound()
   {
     ElementSchemaArtifact address = ElementSchemaArtifact.builder().withName("Address")
