@@ -8,6 +8,7 @@ import org.metadatacenter.artifacts.model.core.ElementSchemaArtifact;
 import org.metadatacenter.artifacts.model.core.SchemaExtensions;
 import org.metadatacenter.artifacts.model.core.TemplateInstanceArtifact;
 import org.metadatacenter.artifacts.model.core.TextField;
+import org.metadatacenter.artifacts.model.reader.JsonArtifactReader;
 import org.metadatacenter.artifacts.model.reader.YamlArtifactReader;
 
 import java.net.URI;
@@ -110,5 +111,27 @@ public class YamlMetadataRoundTripTest
     assertEquals(original.createdOn(), read.createdOn());
     assertEquals(original.lastUpdatedOn(), read.lastUpdatedOn());
     assertEquals(extensions, read.extensions());
+  }
+
+  /**
+   * The YAML form leaves out an empty description, so an instance read from it has none. A template
+   * instance requires one, and the same instance read from JSON states it, empty, with its name. Both are
+   * written as the same JSON document, with an empty description beside the name.
+   */
+  @Test public void aTemplateInstanceWithAnEmptyDescriptionIsWrittenAlikeFromJsonAndYaml()
+  {
+    TemplateInstanceArtifact original = TemplateInstanceArtifact.builder().withName("Study 1").withDescription("")
+      .withIsBasedOn(URI.create("https://repo.metadatacenter.org/templates/study")).build();
+    JsonArtifactRenderer json = new JsonArtifactRenderer();
+    ObjectNode fromJson = json.renderTemplateInstanceArtifact(new JsonArtifactReader().readTemplateInstanceArtifact(
+      json.renderTemplateInstanceArtifact(original)));
+    LinkedHashMap<String, Object> yaml = new YamlArtifactRenderer(false).renderTemplateInstanceArtifact(original);
+    ObjectNode fromYaml = json.renderTemplateInstanceArtifact(new YamlArtifactReader().readTemplateInstanceArtifact(yaml));
+
+    assertEquals(fromJson.toString(), fromYaml.toString());
+    List<String> keys = new java.util.ArrayList<>();
+    fromYaml.fieldNames().forEachRemaining(keys::add);
+    assertEquals(keys.indexOf("schema:name") + 1, keys.indexOf("schema:description"));
+    assertEquals("", fromYaml.get("schema:description").asText());
   }
 }
