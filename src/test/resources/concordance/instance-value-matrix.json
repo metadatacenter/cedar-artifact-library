@@ -10378,4 +10378,3073 @@
     "pav:lastUpdatedOn" : null,
     "oslc:modifiedBy" : null
   }
+}, {
+  "id" : "literal types / root",
+  "node" : "literal types",
+  "position" : "root",
+  "value" : {
+    "@value" : "Cardiology cohort",
+    "@type" : [ "http://example.org/types/Disease", "http://example.org/types/Finding" ]
+  },
+  "json" : {
+    "@id" : null,
+    "schema:name" : "Matrix",
+    "value" : {
+      "@value" : "Cardiology cohort",
+      "@type" : [ "http://example.org/types/Disease", "http://example.org/types/Finding" ]
+    },
+    "@context" : {
+      "rdfs" : "http://www.w3.org/2000/01/rdf-schema#",
+      "xsd" : "http://www.w3.org/2001/XMLSchema#",
+      "pav" : "http://purl.org/pav/",
+      "schema" : "http://schema.org/",
+      "oslc" : "http://open-services.net/ns/core#",
+      "skos" : "http://www.w3.org/2004/02/skos/core#",
+      "rdfs:label" : {
+        "@type" : "xsd:string"
+      },
+      "schema:isBasedOn" : {
+        "@type" : "@id"
+      },
+      "schema:name" : {
+        "@type" : "xsd:string"
+      },
+      "schema:description" : {
+        "@type" : "xsd:string"
+      },
+      "pav:derivedFrom" : {
+        "@type" : "@id"
+      },
+      "pav:createdOn" : {
+        "@type" : "xsd:dateTime"
+      },
+      "pav:createdBy" : {
+        "@type" : "@id"
+      },
+      "pav:lastUpdatedOn" : {
+        "@type" : "xsd:dateTime"
+      },
+      "oslc:modifiedBy" : {
+        "@type" : "@id"
+      },
+      "skos:notation" : {
+        "@type" : "xsd:string"
+      }
+    },
+    "schema:isBasedOn" : "https://example.org/templates/matrix",
+    "schema:description" : "",
+    "pav:createdOn" : null,
+    "pav:createdBy" : null,
+    "pav:lastUpdatedOn" : null,
+    "oslc:modifiedBy" : null
+  },
+  "yaml" : "type: instance\nname: \"Matrix\"\nisBasedOn: \"https://example.org/templates/matrix\"\nchildren:\n  value:\n    datatype:\n      - \"http://example.org/types/Disease\"\n      - \"http://example.org/types/Finding\"\n    value: \"Cardiology cohort\"\n",
+  "jsonFromYaml" : {
+    "@id" : null,
+    "schema:name" : "Matrix",
+    "value" : {
+      "@value" : "Cardiology cohort",
+      "@type" : [ "http://example.org/types/Disease", "http://example.org/types/Finding" ]
+    },
+    "@context" : {
+      "rdfs" : "http://www.w3.org/2000/01/rdf-schema#",
+      "xsd" : "http://www.w3.org/2001/XMLSchema#",
+      "pav" : "http://purl.org/pav/",
+      "schema" : "http://schema.org/",
+      "oslc" : "http://open-services.net/ns/core#",
+      "skos" : "http://www.w3.org/2004/02/skos/core#",
+      "rdfs:label" : {
+        "@type" : "xsd:string"
+      },
+      "schema:isBasedOn" : {
+        "@type" : "@id"
+      },
+      "schema:name" : {
+        "@type" : "xsd:string"
+      },
+      "schema:description" : {
+        "@type" : "xsd:string"
+      },
+      "pav:derivedFrom" : {
+        "@type" : "@id"
+      },
+      "pav:createdOn" : {
+        "@type" : "xsd:dateTime"
+      },
+      "pav:createdBy" : {
+        "@type" : "@id"
+      },
+      "pav:lastUpdatedOn" : {
+        "@type" : "xsd:dateTime"
+      },
+      "oslc:modifiedBy" : {
+        "@type" : "@id"
+      },
+      "skos:notation" : {
+        "@type" : "xsd:string"
+      }
+    },
+    "schema:isBasedOn" : "https://example.org/templates/matrix",
+    "schema:description" : "",
+    "pav:createdOn" : null,
+    "pav:createdBy" : null,
+    "pav:lastUpdatedOn" : null,
+    "oslc:modifiedBy" : null
+  },
+  "compactYaml" : "type: instance\nname: \"Matrix\"\nisBasedOn: \"https://example.org/templates/matrix\"\nchildren:\n  value:\n    datatype:\n      - \"http://example.org/types/Disease\"\n      - \"http://example.org/types/Finding\"\n    value: \"Cardiology cohort\"\n",
+  "jsonFromCompactYaml" : {
+    "@id" : null,
+    "schema:name" : "Matrix",
+    "value" : {
+      "@value" : "Cardiology cohort",
+      "@type" : [ "http://example.org/types/Disease", "http://example.org/types/Finding" ]
+    },
+    "@context" : {
+      "rdfs" : "http://www.w3.org/2000/01/rdf-schema#",
+      "xsd" : "http://www.w3.org/2001/XMLSchema#",
+      "pav" : "http://purl.org/pav/",
+      "schema" : "http://schema.org/",
+      "oslc" : "http://open-services.net/ns/core#",
+      "skos" : "http://www.w3.org/2004/02/skos/core#",
+      "rdfs:label" : {
+        "@type" : "xsd:string"
+      },
+      "schema:isBasedOn" : {
+        "@type" : "@id"
+      },
+      "schema:name" : {
+        "@type" : "xsd:string"
+      },
+      "schema:description" : {
+        "@type" : "xsd:string"
+      },
+      "pav:derivedFrom" : {
+        "@type" : "@id"
+      },
+      "pav:createdOn" : {
+        "@type" : "xsd:dateTime"
+      },
+      "pav:createdBy" : {
+        "@type" : "@id"
+      },
+      "pav:lastUpdatedOn" : {
+        "@type" : "xsd:dateTime"
+      },
+      "oslc:modifiedBy" : {
+        "@type" : "@id"
+      },
+      "skos:notation" : {
+        "@type" : "xsd:string"
+      }
+    },
+    "schema:isBasedOn" : "https://example.org/templates/matrix",
+    "schema:description" : "",
+    "pav:createdOn" : null,
+    "pav:createdBy" : null,
+    "pav:lastUpdatedOn" : null,
+    "oslc:modifiedBy" : null
+  }
+}, {
+  "id" : "literal types / element",
+  "node" : "literal types",
+  "position" : "element",
+  "value" : {
+    "@value" : "Cardiology cohort",
+    "@type" : [ "http://example.org/types/Disease", "http://example.org/types/Finding" ]
+  },
+  "json" : {
+    "@id" : null,
+    "schema:name" : "Matrix",
+    "element" : {
+      "@id" : null,
+      "value" : {
+        "@value" : "Cardiology cohort",
+        "@type" : [ "http://example.org/types/Disease", "http://example.org/types/Finding" ]
+      },
+      "@context" : { }
+    },
+    "@context" : {
+      "rdfs" : "http://www.w3.org/2000/01/rdf-schema#",
+      "xsd" : "http://www.w3.org/2001/XMLSchema#",
+      "pav" : "http://purl.org/pav/",
+      "schema" : "http://schema.org/",
+      "oslc" : "http://open-services.net/ns/core#",
+      "skos" : "http://www.w3.org/2004/02/skos/core#",
+      "rdfs:label" : {
+        "@type" : "xsd:string"
+      },
+      "schema:isBasedOn" : {
+        "@type" : "@id"
+      },
+      "schema:name" : {
+        "@type" : "xsd:string"
+      },
+      "schema:description" : {
+        "@type" : "xsd:string"
+      },
+      "pav:derivedFrom" : {
+        "@type" : "@id"
+      },
+      "pav:createdOn" : {
+        "@type" : "xsd:dateTime"
+      },
+      "pav:createdBy" : {
+        "@type" : "@id"
+      },
+      "pav:lastUpdatedOn" : {
+        "@type" : "xsd:dateTime"
+      },
+      "oslc:modifiedBy" : {
+        "@type" : "@id"
+      },
+      "skos:notation" : {
+        "@type" : "xsd:string"
+      }
+    },
+    "schema:isBasedOn" : "https://example.org/templates/matrix",
+    "schema:description" : "",
+    "pav:createdOn" : null,
+    "pav:createdBy" : null,
+    "pav:lastUpdatedOn" : null,
+    "oslc:modifiedBy" : null
+  },
+  "yaml" : "type: instance\nname: \"Matrix\"\nisBasedOn: \"https://example.org/templates/matrix\"\nchildren:\n  element:\n    children:\n      value:\n        datatype:\n          - \"http://example.org/types/Disease\"\n          - \"http://example.org/types/Finding\"\n        value: \"Cardiology cohort\"\n",
+  "jsonFromYaml" : {
+    "@id" : null,
+    "schema:name" : "Matrix",
+    "element" : {
+      "@id" : null,
+      "value" : {
+        "@value" : "Cardiology cohort",
+        "@type" : [ "http://example.org/types/Disease", "http://example.org/types/Finding" ]
+      },
+      "@context" : { }
+    },
+    "@context" : {
+      "rdfs" : "http://www.w3.org/2000/01/rdf-schema#",
+      "xsd" : "http://www.w3.org/2001/XMLSchema#",
+      "pav" : "http://purl.org/pav/",
+      "schema" : "http://schema.org/",
+      "oslc" : "http://open-services.net/ns/core#",
+      "skos" : "http://www.w3.org/2004/02/skos/core#",
+      "rdfs:label" : {
+        "@type" : "xsd:string"
+      },
+      "schema:isBasedOn" : {
+        "@type" : "@id"
+      },
+      "schema:name" : {
+        "@type" : "xsd:string"
+      },
+      "schema:description" : {
+        "@type" : "xsd:string"
+      },
+      "pav:derivedFrom" : {
+        "@type" : "@id"
+      },
+      "pav:createdOn" : {
+        "@type" : "xsd:dateTime"
+      },
+      "pav:createdBy" : {
+        "@type" : "@id"
+      },
+      "pav:lastUpdatedOn" : {
+        "@type" : "xsd:dateTime"
+      },
+      "oslc:modifiedBy" : {
+        "@type" : "@id"
+      },
+      "skos:notation" : {
+        "@type" : "xsd:string"
+      }
+    },
+    "schema:isBasedOn" : "https://example.org/templates/matrix",
+    "schema:description" : "",
+    "pav:createdOn" : null,
+    "pav:createdBy" : null,
+    "pav:lastUpdatedOn" : null,
+    "oslc:modifiedBy" : null
+  },
+  "compactYaml" : "type: instance\nname: \"Matrix\"\nisBasedOn: \"https://example.org/templates/matrix\"\nchildren:\n  element:\n    children:\n      value:\n        datatype:\n          - \"http://example.org/types/Disease\"\n          - \"http://example.org/types/Finding\"\n        value: \"Cardiology cohort\"\n",
+  "jsonFromCompactYaml" : {
+    "@id" : null,
+    "schema:name" : "Matrix",
+    "element" : {
+      "@id" : null,
+      "value" : {
+        "@value" : "Cardiology cohort",
+        "@type" : [ "http://example.org/types/Disease", "http://example.org/types/Finding" ]
+      },
+      "@context" : { }
+    },
+    "@context" : {
+      "rdfs" : "http://www.w3.org/2000/01/rdf-schema#",
+      "xsd" : "http://www.w3.org/2001/XMLSchema#",
+      "pav" : "http://purl.org/pav/",
+      "schema" : "http://schema.org/",
+      "oslc" : "http://open-services.net/ns/core#",
+      "skos" : "http://www.w3.org/2004/02/skos/core#",
+      "rdfs:label" : {
+        "@type" : "xsd:string"
+      },
+      "schema:isBasedOn" : {
+        "@type" : "@id"
+      },
+      "schema:name" : {
+        "@type" : "xsd:string"
+      },
+      "schema:description" : {
+        "@type" : "xsd:string"
+      },
+      "pav:derivedFrom" : {
+        "@type" : "@id"
+      },
+      "pav:createdOn" : {
+        "@type" : "xsd:dateTime"
+      },
+      "pav:createdBy" : {
+        "@type" : "@id"
+      },
+      "pav:lastUpdatedOn" : {
+        "@type" : "xsd:dateTime"
+      },
+      "oslc:modifiedBy" : {
+        "@type" : "@id"
+      },
+      "skos:notation" : {
+        "@type" : "xsd:string"
+      }
+    },
+    "schema:isBasedOn" : "https://example.org/templates/matrix",
+    "schema:description" : "",
+    "pav:createdOn" : null,
+    "pav:createdBy" : null,
+    "pav:lastUpdatedOn" : null,
+    "oslc:modifiedBy" : null
+  }
+}, {
+  "id" : "literal types / repeated",
+  "node" : "literal types",
+  "position" : "repeated",
+  "value" : {
+    "@value" : "Cardiology cohort",
+    "@type" : [ "http://example.org/types/Disease", "http://example.org/types/Finding" ]
+  },
+  "json" : {
+    "@id" : null,
+    "schema:name" : "Matrix",
+    "value" : [ {
+      "@value" : "Cardiology cohort",
+      "@type" : [ "http://example.org/types/Disease", "http://example.org/types/Finding" ]
+    }, {
+      "@value" : "Cardiology cohort",
+      "@type" : [ "http://example.org/types/Disease", "http://example.org/types/Finding" ]
+    } ],
+    "@context" : {
+      "rdfs" : "http://www.w3.org/2000/01/rdf-schema#",
+      "xsd" : "http://www.w3.org/2001/XMLSchema#",
+      "pav" : "http://purl.org/pav/",
+      "schema" : "http://schema.org/",
+      "oslc" : "http://open-services.net/ns/core#",
+      "skos" : "http://www.w3.org/2004/02/skos/core#",
+      "rdfs:label" : {
+        "@type" : "xsd:string"
+      },
+      "schema:isBasedOn" : {
+        "@type" : "@id"
+      },
+      "schema:name" : {
+        "@type" : "xsd:string"
+      },
+      "schema:description" : {
+        "@type" : "xsd:string"
+      },
+      "pav:derivedFrom" : {
+        "@type" : "@id"
+      },
+      "pav:createdOn" : {
+        "@type" : "xsd:dateTime"
+      },
+      "pav:createdBy" : {
+        "@type" : "@id"
+      },
+      "pav:lastUpdatedOn" : {
+        "@type" : "xsd:dateTime"
+      },
+      "oslc:modifiedBy" : {
+        "@type" : "@id"
+      },
+      "skos:notation" : {
+        "@type" : "xsd:string"
+      }
+    },
+    "schema:isBasedOn" : "https://example.org/templates/matrix",
+    "schema:description" : "",
+    "pav:createdOn" : null,
+    "pav:createdBy" : null,
+    "pav:lastUpdatedOn" : null,
+    "oslc:modifiedBy" : null
+  },
+  "yaml" : "type: instance\nname: \"Matrix\"\nisBasedOn: \"https://example.org/templates/matrix\"\nchildren:\n  value:\n    - datatype:\n        - \"http://example.org/types/Disease\"\n        - \"http://example.org/types/Finding\"\n      value: \"Cardiology cohort\"\n    - datatype:\n        - \"http://example.org/types/Disease\"\n        - \"http://example.org/types/Finding\"\n      value: \"Cardiology cohort\"\n",
+  "jsonFromYaml" : {
+    "@id" : null,
+    "schema:name" : "Matrix",
+    "value" : [ {
+      "@value" : "Cardiology cohort",
+      "@type" : [ "http://example.org/types/Disease", "http://example.org/types/Finding" ]
+    }, {
+      "@value" : "Cardiology cohort",
+      "@type" : [ "http://example.org/types/Disease", "http://example.org/types/Finding" ]
+    } ],
+    "@context" : {
+      "rdfs" : "http://www.w3.org/2000/01/rdf-schema#",
+      "xsd" : "http://www.w3.org/2001/XMLSchema#",
+      "pav" : "http://purl.org/pav/",
+      "schema" : "http://schema.org/",
+      "oslc" : "http://open-services.net/ns/core#",
+      "skos" : "http://www.w3.org/2004/02/skos/core#",
+      "rdfs:label" : {
+        "@type" : "xsd:string"
+      },
+      "schema:isBasedOn" : {
+        "@type" : "@id"
+      },
+      "schema:name" : {
+        "@type" : "xsd:string"
+      },
+      "schema:description" : {
+        "@type" : "xsd:string"
+      },
+      "pav:derivedFrom" : {
+        "@type" : "@id"
+      },
+      "pav:createdOn" : {
+        "@type" : "xsd:dateTime"
+      },
+      "pav:createdBy" : {
+        "@type" : "@id"
+      },
+      "pav:lastUpdatedOn" : {
+        "@type" : "xsd:dateTime"
+      },
+      "oslc:modifiedBy" : {
+        "@type" : "@id"
+      },
+      "skos:notation" : {
+        "@type" : "xsd:string"
+      }
+    },
+    "schema:isBasedOn" : "https://example.org/templates/matrix",
+    "schema:description" : "",
+    "pav:createdOn" : null,
+    "pav:createdBy" : null,
+    "pav:lastUpdatedOn" : null,
+    "oslc:modifiedBy" : null
+  },
+  "compactYaml" : "type: instance\nname: \"Matrix\"\nisBasedOn: \"https://example.org/templates/matrix\"\nchildren:\n  value:\n    - datatype:\n        - \"http://example.org/types/Disease\"\n        - \"http://example.org/types/Finding\"\n      value: \"Cardiology cohort\"\n    - datatype:\n        - \"http://example.org/types/Disease\"\n        - \"http://example.org/types/Finding\"\n      value: \"Cardiology cohort\"\n",
+  "jsonFromCompactYaml" : {
+    "@id" : null,
+    "schema:name" : "Matrix",
+    "value" : [ {
+      "@value" : "Cardiology cohort",
+      "@type" : [ "http://example.org/types/Disease", "http://example.org/types/Finding" ]
+    }, {
+      "@value" : "Cardiology cohort",
+      "@type" : [ "http://example.org/types/Disease", "http://example.org/types/Finding" ]
+    } ],
+    "@context" : {
+      "rdfs" : "http://www.w3.org/2000/01/rdf-schema#",
+      "xsd" : "http://www.w3.org/2001/XMLSchema#",
+      "pav" : "http://purl.org/pav/",
+      "schema" : "http://schema.org/",
+      "oslc" : "http://open-services.net/ns/core#",
+      "skos" : "http://www.w3.org/2004/02/skos/core#",
+      "rdfs:label" : {
+        "@type" : "xsd:string"
+      },
+      "schema:isBasedOn" : {
+        "@type" : "@id"
+      },
+      "schema:name" : {
+        "@type" : "xsd:string"
+      },
+      "schema:description" : {
+        "@type" : "xsd:string"
+      },
+      "pav:derivedFrom" : {
+        "@type" : "@id"
+      },
+      "pav:createdOn" : {
+        "@type" : "xsd:dateTime"
+      },
+      "pav:createdBy" : {
+        "@type" : "@id"
+      },
+      "pav:lastUpdatedOn" : {
+        "@type" : "xsd:dateTime"
+      },
+      "oslc:modifiedBy" : {
+        "@type" : "@id"
+      },
+      "skos:notation" : {
+        "@type" : "xsd:string"
+      }
+    },
+    "schema:isBasedOn" : "https://example.org/templates/matrix",
+    "schema:description" : "",
+    "pav:createdOn" : null,
+    "pav:createdBy" : null,
+    "pav:lastUpdatedOn" : null,
+    "oslc:modifiedBy" : null
+  }
+}, {
+  "id" : "iri types / root",
+  "node" : "iri types",
+  "position" : "root",
+  "value" : {
+    "@id" : "http://purl.obolibrary.org/obo/DOID_530",
+    "@type" : [ "http://example.org/types/Disease", "http://example.org/types/Finding" ]
+  },
+  "json" : {
+    "@id" : null,
+    "schema:name" : "Matrix",
+    "value" : {
+      "@id" : "http://purl.obolibrary.org/obo/DOID_530",
+      "@type" : [ "http://example.org/types/Disease", "http://example.org/types/Finding" ]
+    },
+    "@context" : {
+      "rdfs" : "http://www.w3.org/2000/01/rdf-schema#",
+      "xsd" : "http://www.w3.org/2001/XMLSchema#",
+      "pav" : "http://purl.org/pav/",
+      "schema" : "http://schema.org/",
+      "oslc" : "http://open-services.net/ns/core#",
+      "skos" : "http://www.w3.org/2004/02/skos/core#",
+      "rdfs:label" : {
+        "@type" : "xsd:string"
+      },
+      "schema:isBasedOn" : {
+        "@type" : "@id"
+      },
+      "schema:name" : {
+        "@type" : "xsd:string"
+      },
+      "schema:description" : {
+        "@type" : "xsd:string"
+      },
+      "pav:derivedFrom" : {
+        "@type" : "@id"
+      },
+      "pav:createdOn" : {
+        "@type" : "xsd:dateTime"
+      },
+      "pav:createdBy" : {
+        "@type" : "@id"
+      },
+      "pav:lastUpdatedOn" : {
+        "@type" : "xsd:dateTime"
+      },
+      "oslc:modifiedBy" : {
+        "@type" : "@id"
+      },
+      "skos:notation" : {
+        "@type" : "xsd:string"
+      }
+    },
+    "schema:isBasedOn" : "https://example.org/templates/matrix",
+    "schema:description" : "",
+    "pav:createdOn" : null,
+    "pav:createdBy" : null,
+    "pav:lastUpdatedOn" : null,
+    "oslc:modifiedBy" : null
+  },
+  "yaml" : "type: instance\nname: \"Matrix\"\nisBasedOn: \"https://example.org/templates/matrix\"\nchildren:\n  value:\n    datatype:\n      - \"http://example.org/types/Disease\"\n      - \"http://example.org/types/Finding\"\n    id: \"http://purl.obolibrary.org/obo/DOID_530\"\n",
+  "jsonFromYaml" : {
+    "@id" : null,
+    "schema:name" : "Matrix",
+    "value" : {
+      "@id" : "http://purl.obolibrary.org/obo/DOID_530",
+      "@type" : [ "http://example.org/types/Disease", "http://example.org/types/Finding" ]
+    },
+    "@context" : {
+      "rdfs" : "http://www.w3.org/2000/01/rdf-schema#",
+      "xsd" : "http://www.w3.org/2001/XMLSchema#",
+      "pav" : "http://purl.org/pav/",
+      "schema" : "http://schema.org/",
+      "oslc" : "http://open-services.net/ns/core#",
+      "skos" : "http://www.w3.org/2004/02/skos/core#",
+      "rdfs:label" : {
+        "@type" : "xsd:string"
+      },
+      "schema:isBasedOn" : {
+        "@type" : "@id"
+      },
+      "schema:name" : {
+        "@type" : "xsd:string"
+      },
+      "schema:description" : {
+        "@type" : "xsd:string"
+      },
+      "pav:derivedFrom" : {
+        "@type" : "@id"
+      },
+      "pav:createdOn" : {
+        "@type" : "xsd:dateTime"
+      },
+      "pav:createdBy" : {
+        "@type" : "@id"
+      },
+      "pav:lastUpdatedOn" : {
+        "@type" : "xsd:dateTime"
+      },
+      "oslc:modifiedBy" : {
+        "@type" : "@id"
+      },
+      "skos:notation" : {
+        "@type" : "xsd:string"
+      }
+    },
+    "schema:isBasedOn" : "https://example.org/templates/matrix",
+    "schema:description" : "",
+    "pav:createdOn" : null,
+    "pav:createdBy" : null,
+    "pav:lastUpdatedOn" : null,
+    "oslc:modifiedBy" : null
+  },
+  "compactYaml" : "type: instance\nname: \"Matrix\"\nisBasedOn: \"https://example.org/templates/matrix\"\nchildren:\n  value:\n    datatype:\n      - \"http://example.org/types/Disease\"\n      - \"http://example.org/types/Finding\"\n    id: \"http://purl.obolibrary.org/obo/DOID_530\"\n",
+  "jsonFromCompactYaml" : {
+    "@id" : null,
+    "schema:name" : "Matrix",
+    "value" : {
+      "@id" : "http://purl.obolibrary.org/obo/DOID_530",
+      "@type" : [ "http://example.org/types/Disease", "http://example.org/types/Finding" ]
+    },
+    "@context" : {
+      "rdfs" : "http://www.w3.org/2000/01/rdf-schema#",
+      "xsd" : "http://www.w3.org/2001/XMLSchema#",
+      "pav" : "http://purl.org/pav/",
+      "schema" : "http://schema.org/",
+      "oslc" : "http://open-services.net/ns/core#",
+      "skos" : "http://www.w3.org/2004/02/skos/core#",
+      "rdfs:label" : {
+        "@type" : "xsd:string"
+      },
+      "schema:isBasedOn" : {
+        "@type" : "@id"
+      },
+      "schema:name" : {
+        "@type" : "xsd:string"
+      },
+      "schema:description" : {
+        "@type" : "xsd:string"
+      },
+      "pav:derivedFrom" : {
+        "@type" : "@id"
+      },
+      "pav:createdOn" : {
+        "@type" : "xsd:dateTime"
+      },
+      "pav:createdBy" : {
+        "@type" : "@id"
+      },
+      "pav:lastUpdatedOn" : {
+        "@type" : "xsd:dateTime"
+      },
+      "oslc:modifiedBy" : {
+        "@type" : "@id"
+      },
+      "skos:notation" : {
+        "@type" : "xsd:string"
+      }
+    },
+    "schema:isBasedOn" : "https://example.org/templates/matrix",
+    "schema:description" : "",
+    "pav:createdOn" : null,
+    "pav:createdBy" : null,
+    "pav:lastUpdatedOn" : null,
+    "oslc:modifiedBy" : null
+  }
+}, {
+  "id" : "iri types / element",
+  "node" : "iri types",
+  "position" : "element",
+  "value" : {
+    "@id" : "http://purl.obolibrary.org/obo/DOID_530",
+    "@type" : [ "http://example.org/types/Disease", "http://example.org/types/Finding" ]
+  },
+  "json" : {
+    "@id" : null,
+    "schema:name" : "Matrix",
+    "element" : {
+      "@id" : null,
+      "value" : {
+        "@id" : "http://purl.obolibrary.org/obo/DOID_530",
+        "@type" : [ "http://example.org/types/Disease", "http://example.org/types/Finding" ]
+      },
+      "@context" : { }
+    },
+    "@context" : {
+      "rdfs" : "http://www.w3.org/2000/01/rdf-schema#",
+      "xsd" : "http://www.w3.org/2001/XMLSchema#",
+      "pav" : "http://purl.org/pav/",
+      "schema" : "http://schema.org/",
+      "oslc" : "http://open-services.net/ns/core#",
+      "skos" : "http://www.w3.org/2004/02/skos/core#",
+      "rdfs:label" : {
+        "@type" : "xsd:string"
+      },
+      "schema:isBasedOn" : {
+        "@type" : "@id"
+      },
+      "schema:name" : {
+        "@type" : "xsd:string"
+      },
+      "schema:description" : {
+        "@type" : "xsd:string"
+      },
+      "pav:derivedFrom" : {
+        "@type" : "@id"
+      },
+      "pav:createdOn" : {
+        "@type" : "xsd:dateTime"
+      },
+      "pav:createdBy" : {
+        "@type" : "@id"
+      },
+      "pav:lastUpdatedOn" : {
+        "@type" : "xsd:dateTime"
+      },
+      "oslc:modifiedBy" : {
+        "@type" : "@id"
+      },
+      "skos:notation" : {
+        "@type" : "xsd:string"
+      }
+    },
+    "schema:isBasedOn" : "https://example.org/templates/matrix",
+    "schema:description" : "",
+    "pav:createdOn" : null,
+    "pav:createdBy" : null,
+    "pav:lastUpdatedOn" : null,
+    "oslc:modifiedBy" : null
+  },
+  "yaml" : "type: instance\nname: \"Matrix\"\nisBasedOn: \"https://example.org/templates/matrix\"\nchildren:\n  element:\n    children:\n      value:\n        datatype:\n          - \"http://example.org/types/Disease\"\n          - \"http://example.org/types/Finding\"\n        id: \"http://purl.obolibrary.org/obo/DOID_530\"\n",
+  "jsonFromYaml" : {
+    "@id" : null,
+    "schema:name" : "Matrix",
+    "element" : {
+      "@id" : null,
+      "value" : {
+        "@id" : "http://purl.obolibrary.org/obo/DOID_530",
+        "@type" : [ "http://example.org/types/Disease", "http://example.org/types/Finding" ]
+      },
+      "@context" : { }
+    },
+    "@context" : {
+      "rdfs" : "http://www.w3.org/2000/01/rdf-schema#",
+      "xsd" : "http://www.w3.org/2001/XMLSchema#",
+      "pav" : "http://purl.org/pav/",
+      "schema" : "http://schema.org/",
+      "oslc" : "http://open-services.net/ns/core#",
+      "skos" : "http://www.w3.org/2004/02/skos/core#",
+      "rdfs:label" : {
+        "@type" : "xsd:string"
+      },
+      "schema:isBasedOn" : {
+        "@type" : "@id"
+      },
+      "schema:name" : {
+        "@type" : "xsd:string"
+      },
+      "schema:description" : {
+        "@type" : "xsd:string"
+      },
+      "pav:derivedFrom" : {
+        "@type" : "@id"
+      },
+      "pav:createdOn" : {
+        "@type" : "xsd:dateTime"
+      },
+      "pav:createdBy" : {
+        "@type" : "@id"
+      },
+      "pav:lastUpdatedOn" : {
+        "@type" : "xsd:dateTime"
+      },
+      "oslc:modifiedBy" : {
+        "@type" : "@id"
+      },
+      "skos:notation" : {
+        "@type" : "xsd:string"
+      }
+    },
+    "schema:isBasedOn" : "https://example.org/templates/matrix",
+    "schema:description" : "",
+    "pav:createdOn" : null,
+    "pav:createdBy" : null,
+    "pav:lastUpdatedOn" : null,
+    "oslc:modifiedBy" : null
+  },
+  "compactYaml" : "type: instance\nname: \"Matrix\"\nisBasedOn: \"https://example.org/templates/matrix\"\nchildren:\n  element:\n    children:\n      value:\n        datatype:\n          - \"http://example.org/types/Disease\"\n          - \"http://example.org/types/Finding\"\n        id: \"http://purl.obolibrary.org/obo/DOID_530\"\n",
+  "jsonFromCompactYaml" : {
+    "@id" : null,
+    "schema:name" : "Matrix",
+    "element" : {
+      "@id" : null,
+      "value" : {
+        "@id" : "http://purl.obolibrary.org/obo/DOID_530",
+        "@type" : [ "http://example.org/types/Disease", "http://example.org/types/Finding" ]
+      },
+      "@context" : { }
+    },
+    "@context" : {
+      "rdfs" : "http://www.w3.org/2000/01/rdf-schema#",
+      "xsd" : "http://www.w3.org/2001/XMLSchema#",
+      "pav" : "http://purl.org/pav/",
+      "schema" : "http://schema.org/",
+      "oslc" : "http://open-services.net/ns/core#",
+      "skos" : "http://www.w3.org/2004/02/skos/core#",
+      "rdfs:label" : {
+        "@type" : "xsd:string"
+      },
+      "schema:isBasedOn" : {
+        "@type" : "@id"
+      },
+      "schema:name" : {
+        "@type" : "xsd:string"
+      },
+      "schema:description" : {
+        "@type" : "xsd:string"
+      },
+      "pav:derivedFrom" : {
+        "@type" : "@id"
+      },
+      "pav:createdOn" : {
+        "@type" : "xsd:dateTime"
+      },
+      "pav:createdBy" : {
+        "@type" : "@id"
+      },
+      "pav:lastUpdatedOn" : {
+        "@type" : "xsd:dateTime"
+      },
+      "oslc:modifiedBy" : {
+        "@type" : "@id"
+      },
+      "skos:notation" : {
+        "@type" : "xsd:string"
+      }
+    },
+    "schema:isBasedOn" : "https://example.org/templates/matrix",
+    "schema:description" : "",
+    "pav:createdOn" : null,
+    "pav:createdBy" : null,
+    "pav:lastUpdatedOn" : null,
+    "oslc:modifiedBy" : null
+  }
+}, {
+  "id" : "iri types / repeated",
+  "node" : "iri types",
+  "position" : "repeated",
+  "value" : {
+    "@id" : "http://purl.obolibrary.org/obo/DOID_530",
+    "@type" : [ "http://example.org/types/Disease", "http://example.org/types/Finding" ]
+  },
+  "json" : {
+    "@id" : null,
+    "schema:name" : "Matrix",
+    "value" : [ {
+      "@id" : "http://purl.obolibrary.org/obo/DOID_530",
+      "@type" : [ "http://example.org/types/Disease", "http://example.org/types/Finding" ]
+    }, {
+      "@id" : "http://purl.obolibrary.org/obo/DOID_530",
+      "@type" : [ "http://example.org/types/Disease", "http://example.org/types/Finding" ]
+    } ],
+    "@context" : {
+      "rdfs" : "http://www.w3.org/2000/01/rdf-schema#",
+      "xsd" : "http://www.w3.org/2001/XMLSchema#",
+      "pav" : "http://purl.org/pav/",
+      "schema" : "http://schema.org/",
+      "oslc" : "http://open-services.net/ns/core#",
+      "skos" : "http://www.w3.org/2004/02/skos/core#",
+      "rdfs:label" : {
+        "@type" : "xsd:string"
+      },
+      "schema:isBasedOn" : {
+        "@type" : "@id"
+      },
+      "schema:name" : {
+        "@type" : "xsd:string"
+      },
+      "schema:description" : {
+        "@type" : "xsd:string"
+      },
+      "pav:derivedFrom" : {
+        "@type" : "@id"
+      },
+      "pav:createdOn" : {
+        "@type" : "xsd:dateTime"
+      },
+      "pav:createdBy" : {
+        "@type" : "@id"
+      },
+      "pav:lastUpdatedOn" : {
+        "@type" : "xsd:dateTime"
+      },
+      "oslc:modifiedBy" : {
+        "@type" : "@id"
+      },
+      "skos:notation" : {
+        "@type" : "xsd:string"
+      }
+    },
+    "schema:isBasedOn" : "https://example.org/templates/matrix",
+    "schema:description" : "",
+    "pav:createdOn" : null,
+    "pav:createdBy" : null,
+    "pav:lastUpdatedOn" : null,
+    "oslc:modifiedBy" : null
+  },
+  "yaml" : "type: instance\nname: \"Matrix\"\nisBasedOn: \"https://example.org/templates/matrix\"\nchildren:\n  value:\n    - datatype:\n        - \"http://example.org/types/Disease\"\n        - \"http://example.org/types/Finding\"\n      id: \"http://purl.obolibrary.org/obo/DOID_530\"\n    - datatype:\n        - \"http://example.org/types/Disease\"\n        - \"http://example.org/types/Finding\"\n      id: \"http://purl.obolibrary.org/obo/DOID_530\"\n",
+  "jsonFromYaml" : {
+    "@id" : null,
+    "schema:name" : "Matrix",
+    "value" : [ {
+      "@id" : "http://purl.obolibrary.org/obo/DOID_530",
+      "@type" : [ "http://example.org/types/Disease", "http://example.org/types/Finding" ]
+    }, {
+      "@id" : "http://purl.obolibrary.org/obo/DOID_530",
+      "@type" : [ "http://example.org/types/Disease", "http://example.org/types/Finding" ]
+    } ],
+    "@context" : {
+      "rdfs" : "http://www.w3.org/2000/01/rdf-schema#",
+      "xsd" : "http://www.w3.org/2001/XMLSchema#",
+      "pav" : "http://purl.org/pav/",
+      "schema" : "http://schema.org/",
+      "oslc" : "http://open-services.net/ns/core#",
+      "skos" : "http://www.w3.org/2004/02/skos/core#",
+      "rdfs:label" : {
+        "@type" : "xsd:string"
+      },
+      "schema:isBasedOn" : {
+        "@type" : "@id"
+      },
+      "schema:name" : {
+        "@type" : "xsd:string"
+      },
+      "schema:description" : {
+        "@type" : "xsd:string"
+      },
+      "pav:derivedFrom" : {
+        "@type" : "@id"
+      },
+      "pav:createdOn" : {
+        "@type" : "xsd:dateTime"
+      },
+      "pav:createdBy" : {
+        "@type" : "@id"
+      },
+      "pav:lastUpdatedOn" : {
+        "@type" : "xsd:dateTime"
+      },
+      "oslc:modifiedBy" : {
+        "@type" : "@id"
+      },
+      "skos:notation" : {
+        "@type" : "xsd:string"
+      }
+    },
+    "schema:isBasedOn" : "https://example.org/templates/matrix",
+    "schema:description" : "",
+    "pav:createdOn" : null,
+    "pav:createdBy" : null,
+    "pav:lastUpdatedOn" : null,
+    "oslc:modifiedBy" : null
+  },
+  "compactYaml" : "type: instance\nname: \"Matrix\"\nisBasedOn: \"https://example.org/templates/matrix\"\nchildren:\n  value:\n    - datatype:\n        - \"http://example.org/types/Disease\"\n        - \"http://example.org/types/Finding\"\n      id: \"http://purl.obolibrary.org/obo/DOID_530\"\n    - datatype:\n        - \"http://example.org/types/Disease\"\n        - \"http://example.org/types/Finding\"\n      id: \"http://purl.obolibrary.org/obo/DOID_530\"\n",
+  "jsonFromCompactYaml" : {
+    "@id" : null,
+    "schema:name" : "Matrix",
+    "value" : [ {
+      "@id" : "http://purl.obolibrary.org/obo/DOID_530",
+      "@type" : [ "http://example.org/types/Disease", "http://example.org/types/Finding" ]
+    }, {
+      "@id" : "http://purl.obolibrary.org/obo/DOID_530",
+      "@type" : [ "http://example.org/types/Disease", "http://example.org/types/Finding" ]
+    } ],
+    "@context" : {
+      "rdfs" : "http://www.w3.org/2000/01/rdf-schema#",
+      "xsd" : "http://www.w3.org/2001/XMLSchema#",
+      "pav" : "http://purl.org/pav/",
+      "schema" : "http://schema.org/",
+      "oslc" : "http://open-services.net/ns/core#",
+      "skos" : "http://www.w3.org/2004/02/skos/core#",
+      "rdfs:label" : {
+        "@type" : "xsd:string"
+      },
+      "schema:isBasedOn" : {
+        "@type" : "@id"
+      },
+      "schema:name" : {
+        "@type" : "xsd:string"
+      },
+      "schema:description" : {
+        "@type" : "xsd:string"
+      },
+      "pav:derivedFrom" : {
+        "@type" : "@id"
+      },
+      "pav:createdOn" : {
+        "@type" : "xsd:dateTime"
+      },
+      "pav:createdBy" : {
+        "@type" : "@id"
+      },
+      "pav:lastUpdatedOn" : {
+        "@type" : "xsd:dateTime"
+      },
+      "oslc:modifiedBy" : {
+        "@type" : "@id"
+      },
+      "skos:notation" : {
+        "@type" : "xsd:string"
+      }
+    },
+    "schema:isBasedOn" : "https://example.org/templates/matrix",
+    "schema:description" : "",
+    "pav:createdOn" : null,
+    "pav:createdBy" : null,
+    "pav:lastUpdatedOn" : null,
+    "oslc:modifiedBy" : null
+  }
+}, {
+  "id" : "iri label types / root",
+  "node" : "iri label types",
+  "position" : "root",
+  "value" : {
+    "@id" : "http://purl.obolibrary.org/obo/DOID_530",
+    "rdfs:label" : "eyelid disease",
+    "@type" : [ "http://example.org/types/Disease", "http://example.org/types/Finding" ]
+  },
+  "json" : {
+    "@id" : null,
+    "schema:name" : "Matrix",
+    "value" : {
+      "@id" : "http://purl.obolibrary.org/obo/DOID_530",
+      "rdfs:label" : "eyelid disease",
+      "@type" : [ "http://example.org/types/Disease", "http://example.org/types/Finding" ]
+    },
+    "@context" : {
+      "rdfs" : "http://www.w3.org/2000/01/rdf-schema#",
+      "xsd" : "http://www.w3.org/2001/XMLSchema#",
+      "pav" : "http://purl.org/pav/",
+      "schema" : "http://schema.org/",
+      "oslc" : "http://open-services.net/ns/core#",
+      "skos" : "http://www.w3.org/2004/02/skos/core#",
+      "rdfs:label" : {
+        "@type" : "xsd:string"
+      },
+      "schema:isBasedOn" : {
+        "@type" : "@id"
+      },
+      "schema:name" : {
+        "@type" : "xsd:string"
+      },
+      "schema:description" : {
+        "@type" : "xsd:string"
+      },
+      "pav:derivedFrom" : {
+        "@type" : "@id"
+      },
+      "pav:createdOn" : {
+        "@type" : "xsd:dateTime"
+      },
+      "pav:createdBy" : {
+        "@type" : "@id"
+      },
+      "pav:lastUpdatedOn" : {
+        "@type" : "xsd:dateTime"
+      },
+      "oslc:modifiedBy" : {
+        "@type" : "@id"
+      },
+      "skos:notation" : {
+        "@type" : "xsd:string"
+      }
+    },
+    "schema:isBasedOn" : "https://example.org/templates/matrix",
+    "schema:description" : "",
+    "pav:createdOn" : null,
+    "pav:createdBy" : null,
+    "pav:lastUpdatedOn" : null,
+    "oslc:modifiedBy" : null
+  },
+  "yaml" : "type: instance\nname: \"Matrix\"\nisBasedOn: \"https://example.org/templates/matrix\"\nchildren:\n  value:\n    datatype:\n      - \"http://example.org/types/Disease\"\n      - \"http://example.org/types/Finding\"\n    id: \"http://purl.obolibrary.org/obo/DOID_530\"\n    label: \"eyelid disease\"\n",
+  "jsonFromYaml" : {
+    "@id" : null,
+    "schema:name" : "Matrix",
+    "value" : {
+      "@id" : "http://purl.obolibrary.org/obo/DOID_530",
+      "rdfs:label" : "eyelid disease",
+      "@type" : [ "http://example.org/types/Disease", "http://example.org/types/Finding" ]
+    },
+    "@context" : {
+      "rdfs" : "http://www.w3.org/2000/01/rdf-schema#",
+      "xsd" : "http://www.w3.org/2001/XMLSchema#",
+      "pav" : "http://purl.org/pav/",
+      "schema" : "http://schema.org/",
+      "oslc" : "http://open-services.net/ns/core#",
+      "skos" : "http://www.w3.org/2004/02/skos/core#",
+      "rdfs:label" : {
+        "@type" : "xsd:string"
+      },
+      "schema:isBasedOn" : {
+        "@type" : "@id"
+      },
+      "schema:name" : {
+        "@type" : "xsd:string"
+      },
+      "schema:description" : {
+        "@type" : "xsd:string"
+      },
+      "pav:derivedFrom" : {
+        "@type" : "@id"
+      },
+      "pav:createdOn" : {
+        "@type" : "xsd:dateTime"
+      },
+      "pav:createdBy" : {
+        "@type" : "@id"
+      },
+      "pav:lastUpdatedOn" : {
+        "@type" : "xsd:dateTime"
+      },
+      "oslc:modifiedBy" : {
+        "@type" : "@id"
+      },
+      "skos:notation" : {
+        "@type" : "xsd:string"
+      }
+    },
+    "schema:isBasedOn" : "https://example.org/templates/matrix",
+    "schema:description" : "",
+    "pav:createdOn" : null,
+    "pav:createdBy" : null,
+    "pav:lastUpdatedOn" : null,
+    "oslc:modifiedBy" : null
+  },
+  "compactYaml" : "type: instance\nname: \"Matrix\"\nisBasedOn: \"https://example.org/templates/matrix\"\nchildren:\n  value:\n    datatype:\n      - \"http://example.org/types/Disease\"\n      - \"http://example.org/types/Finding\"\n    id: \"http://purl.obolibrary.org/obo/DOID_530\"\n    label: \"eyelid disease\"\n",
+  "jsonFromCompactYaml" : {
+    "@id" : null,
+    "schema:name" : "Matrix",
+    "value" : {
+      "@id" : "http://purl.obolibrary.org/obo/DOID_530",
+      "rdfs:label" : "eyelid disease",
+      "@type" : [ "http://example.org/types/Disease", "http://example.org/types/Finding" ]
+    },
+    "@context" : {
+      "rdfs" : "http://www.w3.org/2000/01/rdf-schema#",
+      "xsd" : "http://www.w3.org/2001/XMLSchema#",
+      "pav" : "http://purl.org/pav/",
+      "schema" : "http://schema.org/",
+      "oslc" : "http://open-services.net/ns/core#",
+      "skos" : "http://www.w3.org/2004/02/skos/core#",
+      "rdfs:label" : {
+        "@type" : "xsd:string"
+      },
+      "schema:isBasedOn" : {
+        "@type" : "@id"
+      },
+      "schema:name" : {
+        "@type" : "xsd:string"
+      },
+      "schema:description" : {
+        "@type" : "xsd:string"
+      },
+      "pav:derivedFrom" : {
+        "@type" : "@id"
+      },
+      "pav:createdOn" : {
+        "@type" : "xsd:dateTime"
+      },
+      "pav:createdBy" : {
+        "@type" : "@id"
+      },
+      "pav:lastUpdatedOn" : {
+        "@type" : "xsd:dateTime"
+      },
+      "oslc:modifiedBy" : {
+        "@type" : "@id"
+      },
+      "skos:notation" : {
+        "@type" : "xsd:string"
+      }
+    },
+    "schema:isBasedOn" : "https://example.org/templates/matrix",
+    "schema:description" : "",
+    "pav:createdOn" : null,
+    "pav:createdBy" : null,
+    "pav:lastUpdatedOn" : null,
+    "oslc:modifiedBy" : null
+  }
+}, {
+  "id" : "iri label types / element",
+  "node" : "iri label types",
+  "position" : "element",
+  "value" : {
+    "@id" : "http://purl.obolibrary.org/obo/DOID_530",
+    "rdfs:label" : "eyelid disease",
+    "@type" : [ "http://example.org/types/Disease", "http://example.org/types/Finding" ]
+  },
+  "json" : {
+    "@id" : null,
+    "schema:name" : "Matrix",
+    "element" : {
+      "@id" : null,
+      "value" : {
+        "@id" : "http://purl.obolibrary.org/obo/DOID_530",
+        "rdfs:label" : "eyelid disease",
+        "@type" : [ "http://example.org/types/Disease", "http://example.org/types/Finding" ]
+      },
+      "@context" : { }
+    },
+    "@context" : {
+      "rdfs" : "http://www.w3.org/2000/01/rdf-schema#",
+      "xsd" : "http://www.w3.org/2001/XMLSchema#",
+      "pav" : "http://purl.org/pav/",
+      "schema" : "http://schema.org/",
+      "oslc" : "http://open-services.net/ns/core#",
+      "skos" : "http://www.w3.org/2004/02/skos/core#",
+      "rdfs:label" : {
+        "@type" : "xsd:string"
+      },
+      "schema:isBasedOn" : {
+        "@type" : "@id"
+      },
+      "schema:name" : {
+        "@type" : "xsd:string"
+      },
+      "schema:description" : {
+        "@type" : "xsd:string"
+      },
+      "pav:derivedFrom" : {
+        "@type" : "@id"
+      },
+      "pav:createdOn" : {
+        "@type" : "xsd:dateTime"
+      },
+      "pav:createdBy" : {
+        "@type" : "@id"
+      },
+      "pav:lastUpdatedOn" : {
+        "@type" : "xsd:dateTime"
+      },
+      "oslc:modifiedBy" : {
+        "@type" : "@id"
+      },
+      "skos:notation" : {
+        "@type" : "xsd:string"
+      }
+    },
+    "schema:isBasedOn" : "https://example.org/templates/matrix",
+    "schema:description" : "",
+    "pav:createdOn" : null,
+    "pav:createdBy" : null,
+    "pav:lastUpdatedOn" : null,
+    "oslc:modifiedBy" : null
+  },
+  "yaml" : "type: instance\nname: \"Matrix\"\nisBasedOn: \"https://example.org/templates/matrix\"\nchildren:\n  element:\n    children:\n      value:\n        datatype:\n          - \"http://example.org/types/Disease\"\n          - \"http://example.org/types/Finding\"\n        id: \"http://purl.obolibrary.org/obo/DOID_530\"\n        label: \"eyelid disease\"\n",
+  "jsonFromYaml" : {
+    "@id" : null,
+    "schema:name" : "Matrix",
+    "element" : {
+      "@id" : null,
+      "value" : {
+        "@id" : "http://purl.obolibrary.org/obo/DOID_530",
+        "rdfs:label" : "eyelid disease",
+        "@type" : [ "http://example.org/types/Disease", "http://example.org/types/Finding" ]
+      },
+      "@context" : { }
+    },
+    "@context" : {
+      "rdfs" : "http://www.w3.org/2000/01/rdf-schema#",
+      "xsd" : "http://www.w3.org/2001/XMLSchema#",
+      "pav" : "http://purl.org/pav/",
+      "schema" : "http://schema.org/",
+      "oslc" : "http://open-services.net/ns/core#",
+      "skos" : "http://www.w3.org/2004/02/skos/core#",
+      "rdfs:label" : {
+        "@type" : "xsd:string"
+      },
+      "schema:isBasedOn" : {
+        "@type" : "@id"
+      },
+      "schema:name" : {
+        "@type" : "xsd:string"
+      },
+      "schema:description" : {
+        "@type" : "xsd:string"
+      },
+      "pav:derivedFrom" : {
+        "@type" : "@id"
+      },
+      "pav:createdOn" : {
+        "@type" : "xsd:dateTime"
+      },
+      "pav:createdBy" : {
+        "@type" : "@id"
+      },
+      "pav:lastUpdatedOn" : {
+        "@type" : "xsd:dateTime"
+      },
+      "oslc:modifiedBy" : {
+        "@type" : "@id"
+      },
+      "skos:notation" : {
+        "@type" : "xsd:string"
+      }
+    },
+    "schema:isBasedOn" : "https://example.org/templates/matrix",
+    "schema:description" : "",
+    "pav:createdOn" : null,
+    "pav:createdBy" : null,
+    "pav:lastUpdatedOn" : null,
+    "oslc:modifiedBy" : null
+  },
+  "compactYaml" : "type: instance\nname: \"Matrix\"\nisBasedOn: \"https://example.org/templates/matrix\"\nchildren:\n  element:\n    children:\n      value:\n        datatype:\n          - \"http://example.org/types/Disease\"\n          - \"http://example.org/types/Finding\"\n        id: \"http://purl.obolibrary.org/obo/DOID_530\"\n        label: \"eyelid disease\"\n",
+  "jsonFromCompactYaml" : {
+    "@id" : null,
+    "schema:name" : "Matrix",
+    "element" : {
+      "@id" : null,
+      "value" : {
+        "@id" : "http://purl.obolibrary.org/obo/DOID_530",
+        "rdfs:label" : "eyelid disease",
+        "@type" : [ "http://example.org/types/Disease", "http://example.org/types/Finding" ]
+      },
+      "@context" : { }
+    },
+    "@context" : {
+      "rdfs" : "http://www.w3.org/2000/01/rdf-schema#",
+      "xsd" : "http://www.w3.org/2001/XMLSchema#",
+      "pav" : "http://purl.org/pav/",
+      "schema" : "http://schema.org/",
+      "oslc" : "http://open-services.net/ns/core#",
+      "skos" : "http://www.w3.org/2004/02/skos/core#",
+      "rdfs:label" : {
+        "@type" : "xsd:string"
+      },
+      "schema:isBasedOn" : {
+        "@type" : "@id"
+      },
+      "schema:name" : {
+        "@type" : "xsd:string"
+      },
+      "schema:description" : {
+        "@type" : "xsd:string"
+      },
+      "pav:derivedFrom" : {
+        "@type" : "@id"
+      },
+      "pav:createdOn" : {
+        "@type" : "xsd:dateTime"
+      },
+      "pav:createdBy" : {
+        "@type" : "@id"
+      },
+      "pav:lastUpdatedOn" : {
+        "@type" : "xsd:dateTime"
+      },
+      "oslc:modifiedBy" : {
+        "@type" : "@id"
+      },
+      "skos:notation" : {
+        "@type" : "xsd:string"
+      }
+    },
+    "schema:isBasedOn" : "https://example.org/templates/matrix",
+    "schema:description" : "",
+    "pav:createdOn" : null,
+    "pav:createdBy" : null,
+    "pav:lastUpdatedOn" : null,
+    "oslc:modifiedBy" : null
+  }
+}, {
+  "id" : "iri label types / repeated",
+  "node" : "iri label types",
+  "position" : "repeated",
+  "value" : {
+    "@id" : "http://purl.obolibrary.org/obo/DOID_530",
+    "rdfs:label" : "eyelid disease",
+    "@type" : [ "http://example.org/types/Disease", "http://example.org/types/Finding" ]
+  },
+  "json" : {
+    "@id" : null,
+    "schema:name" : "Matrix",
+    "value" : [ {
+      "@id" : "http://purl.obolibrary.org/obo/DOID_530",
+      "rdfs:label" : "eyelid disease",
+      "@type" : [ "http://example.org/types/Disease", "http://example.org/types/Finding" ]
+    }, {
+      "@id" : "http://purl.obolibrary.org/obo/DOID_530",
+      "rdfs:label" : "eyelid disease",
+      "@type" : [ "http://example.org/types/Disease", "http://example.org/types/Finding" ]
+    } ],
+    "@context" : {
+      "rdfs" : "http://www.w3.org/2000/01/rdf-schema#",
+      "xsd" : "http://www.w3.org/2001/XMLSchema#",
+      "pav" : "http://purl.org/pav/",
+      "schema" : "http://schema.org/",
+      "oslc" : "http://open-services.net/ns/core#",
+      "skos" : "http://www.w3.org/2004/02/skos/core#",
+      "rdfs:label" : {
+        "@type" : "xsd:string"
+      },
+      "schema:isBasedOn" : {
+        "@type" : "@id"
+      },
+      "schema:name" : {
+        "@type" : "xsd:string"
+      },
+      "schema:description" : {
+        "@type" : "xsd:string"
+      },
+      "pav:derivedFrom" : {
+        "@type" : "@id"
+      },
+      "pav:createdOn" : {
+        "@type" : "xsd:dateTime"
+      },
+      "pav:createdBy" : {
+        "@type" : "@id"
+      },
+      "pav:lastUpdatedOn" : {
+        "@type" : "xsd:dateTime"
+      },
+      "oslc:modifiedBy" : {
+        "@type" : "@id"
+      },
+      "skos:notation" : {
+        "@type" : "xsd:string"
+      }
+    },
+    "schema:isBasedOn" : "https://example.org/templates/matrix",
+    "schema:description" : "",
+    "pav:createdOn" : null,
+    "pav:createdBy" : null,
+    "pav:lastUpdatedOn" : null,
+    "oslc:modifiedBy" : null
+  },
+  "yaml" : "type: instance\nname: \"Matrix\"\nisBasedOn: \"https://example.org/templates/matrix\"\nchildren:\n  value:\n    - datatype:\n        - \"http://example.org/types/Disease\"\n        - \"http://example.org/types/Finding\"\n      id: \"http://purl.obolibrary.org/obo/DOID_530\"\n      label: \"eyelid disease\"\n    - datatype:\n        - \"http://example.org/types/Disease\"\n        - \"http://example.org/types/Finding\"\n      id: \"http://purl.obolibrary.org/obo/DOID_530\"\n      label: \"eyelid disease\"\n",
+  "jsonFromYaml" : {
+    "@id" : null,
+    "schema:name" : "Matrix",
+    "value" : [ {
+      "@id" : "http://purl.obolibrary.org/obo/DOID_530",
+      "rdfs:label" : "eyelid disease",
+      "@type" : [ "http://example.org/types/Disease", "http://example.org/types/Finding" ]
+    }, {
+      "@id" : "http://purl.obolibrary.org/obo/DOID_530",
+      "rdfs:label" : "eyelid disease",
+      "@type" : [ "http://example.org/types/Disease", "http://example.org/types/Finding" ]
+    } ],
+    "@context" : {
+      "rdfs" : "http://www.w3.org/2000/01/rdf-schema#",
+      "xsd" : "http://www.w3.org/2001/XMLSchema#",
+      "pav" : "http://purl.org/pav/",
+      "schema" : "http://schema.org/",
+      "oslc" : "http://open-services.net/ns/core#",
+      "skos" : "http://www.w3.org/2004/02/skos/core#",
+      "rdfs:label" : {
+        "@type" : "xsd:string"
+      },
+      "schema:isBasedOn" : {
+        "@type" : "@id"
+      },
+      "schema:name" : {
+        "@type" : "xsd:string"
+      },
+      "schema:description" : {
+        "@type" : "xsd:string"
+      },
+      "pav:derivedFrom" : {
+        "@type" : "@id"
+      },
+      "pav:createdOn" : {
+        "@type" : "xsd:dateTime"
+      },
+      "pav:createdBy" : {
+        "@type" : "@id"
+      },
+      "pav:lastUpdatedOn" : {
+        "@type" : "xsd:dateTime"
+      },
+      "oslc:modifiedBy" : {
+        "@type" : "@id"
+      },
+      "skos:notation" : {
+        "@type" : "xsd:string"
+      }
+    },
+    "schema:isBasedOn" : "https://example.org/templates/matrix",
+    "schema:description" : "",
+    "pav:createdOn" : null,
+    "pav:createdBy" : null,
+    "pav:lastUpdatedOn" : null,
+    "oslc:modifiedBy" : null
+  },
+  "compactYaml" : "type: instance\nname: \"Matrix\"\nisBasedOn: \"https://example.org/templates/matrix\"\nchildren:\n  value:\n    - datatype:\n        - \"http://example.org/types/Disease\"\n        - \"http://example.org/types/Finding\"\n      id: \"http://purl.obolibrary.org/obo/DOID_530\"\n      label: \"eyelid disease\"\n    - datatype:\n        - \"http://example.org/types/Disease\"\n        - \"http://example.org/types/Finding\"\n      id: \"http://purl.obolibrary.org/obo/DOID_530\"\n      label: \"eyelid disease\"\n",
+  "jsonFromCompactYaml" : {
+    "@id" : null,
+    "schema:name" : "Matrix",
+    "value" : [ {
+      "@id" : "http://purl.obolibrary.org/obo/DOID_530",
+      "rdfs:label" : "eyelid disease",
+      "@type" : [ "http://example.org/types/Disease", "http://example.org/types/Finding" ]
+    }, {
+      "@id" : "http://purl.obolibrary.org/obo/DOID_530",
+      "rdfs:label" : "eyelid disease",
+      "@type" : [ "http://example.org/types/Disease", "http://example.org/types/Finding" ]
+    } ],
+    "@context" : {
+      "rdfs" : "http://www.w3.org/2000/01/rdf-schema#",
+      "xsd" : "http://www.w3.org/2001/XMLSchema#",
+      "pav" : "http://purl.org/pav/",
+      "schema" : "http://schema.org/",
+      "oslc" : "http://open-services.net/ns/core#",
+      "skos" : "http://www.w3.org/2004/02/skos/core#",
+      "rdfs:label" : {
+        "@type" : "xsd:string"
+      },
+      "schema:isBasedOn" : {
+        "@type" : "@id"
+      },
+      "schema:name" : {
+        "@type" : "xsd:string"
+      },
+      "schema:description" : {
+        "@type" : "xsd:string"
+      },
+      "pav:derivedFrom" : {
+        "@type" : "@id"
+      },
+      "pav:createdOn" : {
+        "@type" : "xsd:dateTime"
+      },
+      "pav:createdBy" : {
+        "@type" : "@id"
+      },
+      "pav:lastUpdatedOn" : {
+        "@type" : "xsd:dateTime"
+      },
+      "oslc:modifiedBy" : {
+        "@type" : "@id"
+      },
+      "skos:notation" : {
+        "@type" : "xsd:string"
+      }
+    },
+    "schema:isBasedOn" : "https://example.org/templates/matrix",
+    "schema:description" : "",
+    "pav:createdOn" : null,
+    "pav:createdBy" : null,
+    "pav:lastUpdatedOn" : null,
+    "oslc:modifiedBy" : null
+  }
+}, {
+  "id" : "label types / root",
+  "node" : "label types",
+  "position" : "root",
+  "value" : {
+    "rdfs:label" : "eyelid disease",
+    "@type" : [ "http://example.org/types/Disease", "http://example.org/types/Finding" ]
+  },
+  "json" : {
+    "@id" : null,
+    "schema:name" : "Matrix",
+    "value" : {
+      "rdfs:label" : "eyelid disease",
+      "@type" : [ "http://example.org/types/Disease", "http://example.org/types/Finding" ]
+    },
+    "@context" : {
+      "rdfs" : "http://www.w3.org/2000/01/rdf-schema#",
+      "xsd" : "http://www.w3.org/2001/XMLSchema#",
+      "pav" : "http://purl.org/pav/",
+      "schema" : "http://schema.org/",
+      "oslc" : "http://open-services.net/ns/core#",
+      "skos" : "http://www.w3.org/2004/02/skos/core#",
+      "rdfs:label" : {
+        "@type" : "xsd:string"
+      },
+      "schema:isBasedOn" : {
+        "@type" : "@id"
+      },
+      "schema:name" : {
+        "@type" : "xsd:string"
+      },
+      "schema:description" : {
+        "@type" : "xsd:string"
+      },
+      "pav:derivedFrom" : {
+        "@type" : "@id"
+      },
+      "pav:createdOn" : {
+        "@type" : "xsd:dateTime"
+      },
+      "pav:createdBy" : {
+        "@type" : "@id"
+      },
+      "pav:lastUpdatedOn" : {
+        "@type" : "xsd:dateTime"
+      },
+      "oslc:modifiedBy" : {
+        "@type" : "@id"
+      },
+      "skos:notation" : {
+        "@type" : "xsd:string"
+      }
+    },
+    "schema:isBasedOn" : "https://example.org/templates/matrix",
+    "schema:description" : "",
+    "pav:createdOn" : null,
+    "pav:createdBy" : null,
+    "pav:lastUpdatedOn" : null,
+    "oslc:modifiedBy" : null
+  },
+  "yaml" : "type: instance\nname: \"Matrix\"\nisBasedOn: \"https://example.org/templates/matrix\"\nchildren:\n  value:\n    datatype:\n      - \"http://example.org/types/Disease\"\n      - \"http://example.org/types/Finding\"\n    label: \"eyelid disease\"\n",
+  "jsonFromYaml" : {
+    "@id" : null,
+    "schema:name" : "Matrix",
+    "value" : {
+      "rdfs:label" : "eyelid disease",
+      "@type" : [ "http://example.org/types/Disease", "http://example.org/types/Finding" ]
+    },
+    "@context" : {
+      "rdfs" : "http://www.w3.org/2000/01/rdf-schema#",
+      "xsd" : "http://www.w3.org/2001/XMLSchema#",
+      "pav" : "http://purl.org/pav/",
+      "schema" : "http://schema.org/",
+      "oslc" : "http://open-services.net/ns/core#",
+      "skos" : "http://www.w3.org/2004/02/skos/core#",
+      "rdfs:label" : {
+        "@type" : "xsd:string"
+      },
+      "schema:isBasedOn" : {
+        "@type" : "@id"
+      },
+      "schema:name" : {
+        "@type" : "xsd:string"
+      },
+      "schema:description" : {
+        "@type" : "xsd:string"
+      },
+      "pav:derivedFrom" : {
+        "@type" : "@id"
+      },
+      "pav:createdOn" : {
+        "@type" : "xsd:dateTime"
+      },
+      "pav:createdBy" : {
+        "@type" : "@id"
+      },
+      "pav:lastUpdatedOn" : {
+        "@type" : "xsd:dateTime"
+      },
+      "oslc:modifiedBy" : {
+        "@type" : "@id"
+      },
+      "skos:notation" : {
+        "@type" : "xsd:string"
+      }
+    },
+    "schema:isBasedOn" : "https://example.org/templates/matrix",
+    "schema:description" : "",
+    "pav:createdOn" : null,
+    "pav:createdBy" : null,
+    "pav:lastUpdatedOn" : null,
+    "oslc:modifiedBy" : null
+  },
+  "compactYaml" : "type: instance\nname: \"Matrix\"\nisBasedOn: \"https://example.org/templates/matrix\"\nchildren:\n  value:\n    datatype:\n      - \"http://example.org/types/Disease\"\n      - \"http://example.org/types/Finding\"\n    label: \"eyelid disease\"\n",
+  "jsonFromCompactYaml" : {
+    "@id" : null,
+    "schema:name" : "Matrix",
+    "value" : {
+      "rdfs:label" : "eyelid disease",
+      "@type" : [ "http://example.org/types/Disease", "http://example.org/types/Finding" ]
+    },
+    "@context" : {
+      "rdfs" : "http://www.w3.org/2000/01/rdf-schema#",
+      "xsd" : "http://www.w3.org/2001/XMLSchema#",
+      "pav" : "http://purl.org/pav/",
+      "schema" : "http://schema.org/",
+      "oslc" : "http://open-services.net/ns/core#",
+      "skos" : "http://www.w3.org/2004/02/skos/core#",
+      "rdfs:label" : {
+        "@type" : "xsd:string"
+      },
+      "schema:isBasedOn" : {
+        "@type" : "@id"
+      },
+      "schema:name" : {
+        "@type" : "xsd:string"
+      },
+      "schema:description" : {
+        "@type" : "xsd:string"
+      },
+      "pav:derivedFrom" : {
+        "@type" : "@id"
+      },
+      "pav:createdOn" : {
+        "@type" : "xsd:dateTime"
+      },
+      "pav:createdBy" : {
+        "@type" : "@id"
+      },
+      "pav:lastUpdatedOn" : {
+        "@type" : "xsd:dateTime"
+      },
+      "oslc:modifiedBy" : {
+        "@type" : "@id"
+      },
+      "skos:notation" : {
+        "@type" : "xsd:string"
+      }
+    },
+    "schema:isBasedOn" : "https://example.org/templates/matrix",
+    "schema:description" : "",
+    "pav:createdOn" : null,
+    "pav:createdBy" : null,
+    "pav:lastUpdatedOn" : null,
+    "oslc:modifiedBy" : null
+  }
+}, {
+  "id" : "label types / element",
+  "node" : "label types",
+  "position" : "element",
+  "value" : {
+    "rdfs:label" : "eyelid disease",
+    "@type" : [ "http://example.org/types/Disease", "http://example.org/types/Finding" ]
+  },
+  "json" : {
+    "@id" : null,
+    "schema:name" : "Matrix",
+    "element" : {
+      "@id" : null,
+      "value" : {
+        "rdfs:label" : "eyelid disease",
+        "@type" : [ "http://example.org/types/Disease", "http://example.org/types/Finding" ]
+      },
+      "@context" : { }
+    },
+    "@context" : {
+      "rdfs" : "http://www.w3.org/2000/01/rdf-schema#",
+      "xsd" : "http://www.w3.org/2001/XMLSchema#",
+      "pav" : "http://purl.org/pav/",
+      "schema" : "http://schema.org/",
+      "oslc" : "http://open-services.net/ns/core#",
+      "skos" : "http://www.w3.org/2004/02/skos/core#",
+      "rdfs:label" : {
+        "@type" : "xsd:string"
+      },
+      "schema:isBasedOn" : {
+        "@type" : "@id"
+      },
+      "schema:name" : {
+        "@type" : "xsd:string"
+      },
+      "schema:description" : {
+        "@type" : "xsd:string"
+      },
+      "pav:derivedFrom" : {
+        "@type" : "@id"
+      },
+      "pav:createdOn" : {
+        "@type" : "xsd:dateTime"
+      },
+      "pav:createdBy" : {
+        "@type" : "@id"
+      },
+      "pav:lastUpdatedOn" : {
+        "@type" : "xsd:dateTime"
+      },
+      "oslc:modifiedBy" : {
+        "@type" : "@id"
+      },
+      "skos:notation" : {
+        "@type" : "xsd:string"
+      }
+    },
+    "schema:isBasedOn" : "https://example.org/templates/matrix",
+    "schema:description" : "",
+    "pav:createdOn" : null,
+    "pav:createdBy" : null,
+    "pav:lastUpdatedOn" : null,
+    "oslc:modifiedBy" : null
+  },
+  "yaml" : "type: instance\nname: \"Matrix\"\nisBasedOn: \"https://example.org/templates/matrix\"\nchildren:\n  element:\n    children:\n      value:\n        datatype:\n          - \"http://example.org/types/Disease\"\n          - \"http://example.org/types/Finding\"\n        label: \"eyelid disease\"\n",
+  "jsonFromYaml" : {
+    "@id" : null,
+    "schema:name" : "Matrix",
+    "element" : {
+      "@id" : null,
+      "value" : {
+        "rdfs:label" : "eyelid disease",
+        "@type" : [ "http://example.org/types/Disease", "http://example.org/types/Finding" ]
+      },
+      "@context" : { }
+    },
+    "@context" : {
+      "rdfs" : "http://www.w3.org/2000/01/rdf-schema#",
+      "xsd" : "http://www.w3.org/2001/XMLSchema#",
+      "pav" : "http://purl.org/pav/",
+      "schema" : "http://schema.org/",
+      "oslc" : "http://open-services.net/ns/core#",
+      "skos" : "http://www.w3.org/2004/02/skos/core#",
+      "rdfs:label" : {
+        "@type" : "xsd:string"
+      },
+      "schema:isBasedOn" : {
+        "@type" : "@id"
+      },
+      "schema:name" : {
+        "@type" : "xsd:string"
+      },
+      "schema:description" : {
+        "@type" : "xsd:string"
+      },
+      "pav:derivedFrom" : {
+        "@type" : "@id"
+      },
+      "pav:createdOn" : {
+        "@type" : "xsd:dateTime"
+      },
+      "pav:createdBy" : {
+        "@type" : "@id"
+      },
+      "pav:lastUpdatedOn" : {
+        "@type" : "xsd:dateTime"
+      },
+      "oslc:modifiedBy" : {
+        "@type" : "@id"
+      },
+      "skos:notation" : {
+        "@type" : "xsd:string"
+      }
+    },
+    "schema:isBasedOn" : "https://example.org/templates/matrix",
+    "schema:description" : "",
+    "pav:createdOn" : null,
+    "pav:createdBy" : null,
+    "pav:lastUpdatedOn" : null,
+    "oslc:modifiedBy" : null
+  },
+  "compactYaml" : "type: instance\nname: \"Matrix\"\nisBasedOn: \"https://example.org/templates/matrix\"\nchildren:\n  element:\n    children:\n      value:\n        datatype:\n          - \"http://example.org/types/Disease\"\n          - \"http://example.org/types/Finding\"\n        label: \"eyelid disease\"\n",
+  "jsonFromCompactYaml" : {
+    "@id" : null,
+    "schema:name" : "Matrix",
+    "element" : {
+      "@id" : null,
+      "value" : {
+        "rdfs:label" : "eyelid disease",
+        "@type" : [ "http://example.org/types/Disease", "http://example.org/types/Finding" ]
+      },
+      "@context" : { }
+    },
+    "@context" : {
+      "rdfs" : "http://www.w3.org/2000/01/rdf-schema#",
+      "xsd" : "http://www.w3.org/2001/XMLSchema#",
+      "pav" : "http://purl.org/pav/",
+      "schema" : "http://schema.org/",
+      "oslc" : "http://open-services.net/ns/core#",
+      "skos" : "http://www.w3.org/2004/02/skos/core#",
+      "rdfs:label" : {
+        "@type" : "xsd:string"
+      },
+      "schema:isBasedOn" : {
+        "@type" : "@id"
+      },
+      "schema:name" : {
+        "@type" : "xsd:string"
+      },
+      "schema:description" : {
+        "@type" : "xsd:string"
+      },
+      "pav:derivedFrom" : {
+        "@type" : "@id"
+      },
+      "pav:createdOn" : {
+        "@type" : "xsd:dateTime"
+      },
+      "pav:createdBy" : {
+        "@type" : "@id"
+      },
+      "pav:lastUpdatedOn" : {
+        "@type" : "xsd:dateTime"
+      },
+      "oslc:modifiedBy" : {
+        "@type" : "@id"
+      },
+      "skos:notation" : {
+        "@type" : "xsd:string"
+      }
+    },
+    "schema:isBasedOn" : "https://example.org/templates/matrix",
+    "schema:description" : "",
+    "pav:createdOn" : null,
+    "pav:createdBy" : null,
+    "pav:lastUpdatedOn" : null,
+    "oslc:modifiedBy" : null
+  }
+}, {
+  "id" : "label types / repeated",
+  "node" : "label types",
+  "position" : "repeated",
+  "value" : {
+    "rdfs:label" : "eyelid disease",
+    "@type" : [ "http://example.org/types/Disease", "http://example.org/types/Finding" ]
+  },
+  "json" : {
+    "@id" : null,
+    "schema:name" : "Matrix",
+    "value" : [ {
+      "rdfs:label" : "eyelid disease",
+      "@type" : [ "http://example.org/types/Disease", "http://example.org/types/Finding" ]
+    }, {
+      "rdfs:label" : "eyelid disease",
+      "@type" : [ "http://example.org/types/Disease", "http://example.org/types/Finding" ]
+    } ],
+    "@context" : {
+      "rdfs" : "http://www.w3.org/2000/01/rdf-schema#",
+      "xsd" : "http://www.w3.org/2001/XMLSchema#",
+      "pav" : "http://purl.org/pav/",
+      "schema" : "http://schema.org/",
+      "oslc" : "http://open-services.net/ns/core#",
+      "skos" : "http://www.w3.org/2004/02/skos/core#",
+      "rdfs:label" : {
+        "@type" : "xsd:string"
+      },
+      "schema:isBasedOn" : {
+        "@type" : "@id"
+      },
+      "schema:name" : {
+        "@type" : "xsd:string"
+      },
+      "schema:description" : {
+        "@type" : "xsd:string"
+      },
+      "pav:derivedFrom" : {
+        "@type" : "@id"
+      },
+      "pav:createdOn" : {
+        "@type" : "xsd:dateTime"
+      },
+      "pav:createdBy" : {
+        "@type" : "@id"
+      },
+      "pav:lastUpdatedOn" : {
+        "@type" : "xsd:dateTime"
+      },
+      "oslc:modifiedBy" : {
+        "@type" : "@id"
+      },
+      "skos:notation" : {
+        "@type" : "xsd:string"
+      }
+    },
+    "schema:isBasedOn" : "https://example.org/templates/matrix",
+    "schema:description" : "",
+    "pav:createdOn" : null,
+    "pav:createdBy" : null,
+    "pav:lastUpdatedOn" : null,
+    "oslc:modifiedBy" : null
+  },
+  "yaml" : "type: instance\nname: \"Matrix\"\nisBasedOn: \"https://example.org/templates/matrix\"\nchildren:\n  value:\n    - datatype:\n        - \"http://example.org/types/Disease\"\n        - \"http://example.org/types/Finding\"\n      label: \"eyelid disease\"\n    - datatype:\n        - \"http://example.org/types/Disease\"\n        - \"http://example.org/types/Finding\"\n      label: \"eyelid disease\"\n",
+  "jsonFromYaml" : {
+    "@id" : null,
+    "schema:name" : "Matrix",
+    "value" : [ {
+      "rdfs:label" : "eyelid disease",
+      "@type" : [ "http://example.org/types/Disease", "http://example.org/types/Finding" ]
+    }, {
+      "rdfs:label" : "eyelid disease",
+      "@type" : [ "http://example.org/types/Disease", "http://example.org/types/Finding" ]
+    } ],
+    "@context" : {
+      "rdfs" : "http://www.w3.org/2000/01/rdf-schema#",
+      "xsd" : "http://www.w3.org/2001/XMLSchema#",
+      "pav" : "http://purl.org/pav/",
+      "schema" : "http://schema.org/",
+      "oslc" : "http://open-services.net/ns/core#",
+      "skos" : "http://www.w3.org/2004/02/skos/core#",
+      "rdfs:label" : {
+        "@type" : "xsd:string"
+      },
+      "schema:isBasedOn" : {
+        "@type" : "@id"
+      },
+      "schema:name" : {
+        "@type" : "xsd:string"
+      },
+      "schema:description" : {
+        "@type" : "xsd:string"
+      },
+      "pav:derivedFrom" : {
+        "@type" : "@id"
+      },
+      "pav:createdOn" : {
+        "@type" : "xsd:dateTime"
+      },
+      "pav:createdBy" : {
+        "@type" : "@id"
+      },
+      "pav:lastUpdatedOn" : {
+        "@type" : "xsd:dateTime"
+      },
+      "oslc:modifiedBy" : {
+        "@type" : "@id"
+      },
+      "skos:notation" : {
+        "@type" : "xsd:string"
+      }
+    },
+    "schema:isBasedOn" : "https://example.org/templates/matrix",
+    "schema:description" : "",
+    "pav:createdOn" : null,
+    "pav:createdBy" : null,
+    "pav:lastUpdatedOn" : null,
+    "oslc:modifiedBy" : null
+  },
+  "compactYaml" : "type: instance\nname: \"Matrix\"\nisBasedOn: \"https://example.org/templates/matrix\"\nchildren:\n  value:\n    - datatype:\n        - \"http://example.org/types/Disease\"\n        - \"http://example.org/types/Finding\"\n      label: \"eyelid disease\"\n    - datatype:\n        - \"http://example.org/types/Disease\"\n        - \"http://example.org/types/Finding\"\n      label: \"eyelid disease\"\n",
+  "jsonFromCompactYaml" : {
+    "@id" : null,
+    "schema:name" : "Matrix",
+    "value" : [ {
+      "rdfs:label" : "eyelid disease",
+      "@type" : [ "http://example.org/types/Disease", "http://example.org/types/Finding" ]
+    }, {
+      "rdfs:label" : "eyelid disease",
+      "@type" : [ "http://example.org/types/Disease", "http://example.org/types/Finding" ]
+    } ],
+    "@context" : {
+      "rdfs" : "http://www.w3.org/2000/01/rdf-schema#",
+      "xsd" : "http://www.w3.org/2001/XMLSchema#",
+      "pav" : "http://purl.org/pav/",
+      "schema" : "http://schema.org/",
+      "oslc" : "http://open-services.net/ns/core#",
+      "skos" : "http://www.w3.org/2004/02/skos/core#",
+      "rdfs:label" : {
+        "@type" : "xsd:string"
+      },
+      "schema:isBasedOn" : {
+        "@type" : "@id"
+      },
+      "schema:name" : {
+        "@type" : "xsd:string"
+      },
+      "schema:description" : {
+        "@type" : "xsd:string"
+      },
+      "pav:derivedFrom" : {
+        "@type" : "@id"
+      },
+      "pav:createdOn" : {
+        "@type" : "xsd:dateTime"
+      },
+      "pav:createdBy" : {
+        "@type" : "@id"
+      },
+      "pav:lastUpdatedOn" : {
+        "@type" : "xsd:dateTime"
+      },
+      "oslc:modifiedBy" : {
+        "@type" : "@id"
+      },
+      "skos:notation" : {
+        "@type" : "xsd:string"
+      }
+    },
+    "schema:isBasedOn" : "https://example.org/templates/matrix",
+    "schema:description" : "",
+    "pav:createdOn" : null,
+    "pav:createdBy" : null,
+    "pav:lastUpdatedOn" : null,
+    "oslc:modifiedBy" : null
+  }
+}, {
+  "id" : "language / root",
+  "node" : "language",
+  "position" : "root",
+  "value" : {
+    "@language" : "fr"
+  },
+  "json" : {
+    "@id" : null,
+    "schema:name" : "Matrix",
+    "value" : {
+      "@language" : "fr"
+    },
+    "@context" : {
+      "rdfs" : "http://www.w3.org/2000/01/rdf-schema#",
+      "xsd" : "http://www.w3.org/2001/XMLSchema#",
+      "pav" : "http://purl.org/pav/",
+      "schema" : "http://schema.org/",
+      "oslc" : "http://open-services.net/ns/core#",
+      "skos" : "http://www.w3.org/2004/02/skos/core#",
+      "rdfs:label" : {
+        "@type" : "xsd:string"
+      },
+      "schema:isBasedOn" : {
+        "@type" : "@id"
+      },
+      "schema:name" : {
+        "@type" : "xsd:string"
+      },
+      "schema:description" : {
+        "@type" : "xsd:string"
+      },
+      "pav:derivedFrom" : {
+        "@type" : "@id"
+      },
+      "pav:createdOn" : {
+        "@type" : "xsd:dateTime"
+      },
+      "pav:createdBy" : {
+        "@type" : "@id"
+      },
+      "pav:lastUpdatedOn" : {
+        "@type" : "xsd:dateTime"
+      },
+      "oslc:modifiedBy" : {
+        "@type" : "@id"
+      },
+      "skos:notation" : {
+        "@type" : "xsd:string"
+      }
+    },
+    "schema:isBasedOn" : "https://example.org/templates/matrix",
+    "schema:description" : "",
+    "pav:createdOn" : null,
+    "pav:createdBy" : null,
+    "pav:lastUpdatedOn" : null,
+    "oslc:modifiedBy" : null
+  },
+  "yaml" : "type: instance\nname: \"Matrix\"\nisBasedOn: \"https://example.org/templates/matrix\"\n",
+  "jsonFromYaml" : {
+    "@id" : null,
+    "schema:name" : "Matrix",
+    "@context" : {
+      "rdfs" : "http://www.w3.org/2000/01/rdf-schema#",
+      "xsd" : "http://www.w3.org/2001/XMLSchema#",
+      "pav" : "http://purl.org/pav/",
+      "schema" : "http://schema.org/",
+      "oslc" : "http://open-services.net/ns/core#",
+      "skos" : "http://www.w3.org/2004/02/skos/core#",
+      "rdfs:label" : {
+        "@type" : "xsd:string"
+      },
+      "schema:isBasedOn" : {
+        "@type" : "@id"
+      },
+      "schema:name" : {
+        "@type" : "xsd:string"
+      },
+      "schema:description" : {
+        "@type" : "xsd:string"
+      },
+      "pav:derivedFrom" : {
+        "@type" : "@id"
+      },
+      "pav:createdOn" : {
+        "@type" : "xsd:dateTime"
+      },
+      "pav:createdBy" : {
+        "@type" : "@id"
+      },
+      "pav:lastUpdatedOn" : {
+        "@type" : "xsd:dateTime"
+      },
+      "oslc:modifiedBy" : {
+        "@type" : "@id"
+      },
+      "skos:notation" : {
+        "@type" : "xsd:string"
+      }
+    },
+    "schema:isBasedOn" : "https://example.org/templates/matrix",
+    "schema:description" : "",
+    "pav:createdOn" : null,
+    "pav:createdBy" : null,
+    "pav:lastUpdatedOn" : null,
+    "oslc:modifiedBy" : null
+  },
+  "compactYaml" : "type: instance\nname: \"Matrix\"\nisBasedOn: \"https://example.org/templates/matrix\"\n",
+  "jsonFromCompactYaml" : {
+    "@id" : null,
+    "schema:name" : "Matrix",
+    "@context" : {
+      "rdfs" : "http://www.w3.org/2000/01/rdf-schema#",
+      "xsd" : "http://www.w3.org/2001/XMLSchema#",
+      "pav" : "http://purl.org/pav/",
+      "schema" : "http://schema.org/",
+      "oslc" : "http://open-services.net/ns/core#",
+      "skos" : "http://www.w3.org/2004/02/skos/core#",
+      "rdfs:label" : {
+        "@type" : "xsd:string"
+      },
+      "schema:isBasedOn" : {
+        "@type" : "@id"
+      },
+      "schema:name" : {
+        "@type" : "xsd:string"
+      },
+      "schema:description" : {
+        "@type" : "xsd:string"
+      },
+      "pav:derivedFrom" : {
+        "@type" : "@id"
+      },
+      "pav:createdOn" : {
+        "@type" : "xsd:dateTime"
+      },
+      "pav:createdBy" : {
+        "@type" : "@id"
+      },
+      "pav:lastUpdatedOn" : {
+        "@type" : "xsd:dateTime"
+      },
+      "oslc:modifiedBy" : {
+        "@type" : "@id"
+      },
+      "skos:notation" : {
+        "@type" : "xsd:string"
+      }
+    },
+    "schema:isBasedOn" : "https://example.org/templates/matrix",
+    "schema:description" : "",
+    "pav:createdOn" : null,
+    "pav:createdBy" : null,
+    "pav:lastUpdatedOn" : null,
+    "oslc:modifiedBy" : null
+  }
+}, {
+  "id" : "language / element",
+  "node" : "language",
+  "position" : "element",
+  "value" : {
+    "@language" : "fr"
+  },
+  "json" : {
+    "@id" : null,
+    "schema:name" : "Matrix",
+    "element" : {
+      "@id" : null,
+      "value" : {
+        "@language" : "fr"
+      },
+      "@context" : { }
+    },
+    "@context" : {
+      "rdfs" : "http://www.w3.org/2000/01/rdf-schema#",
+      "xsd" : "http://www.w3.org/2001/XMLSchema#",
+      "pav" : "http://purl.org/pav/",
+      "schema" : "http://schema.org/",
+      "oslc" : "http://open-services.net/ns/core#",
+      "skos" : "http://www.w3.org/2004/02/skos/core#",
+      "rdfs:label" : {
+        "@type" : "xsd:string"
+      },
+      "schema:isBasedOn" : {
+        "@type" : "@id"
+      },
+      "schema:name" : {
+        "@type" : "xsd:string"
+      },
+      "schema:description" : {
+        "@type" : "xsd:string"
+      },
+      "pav:derivedFrom" : {
+        "@type" : "@id"
+      },
+      "pav:createdOn" : {
+        "@type" : "xsd:dateTime"
+      },
+      "pav:createdBy" : {
+        "@type" : "@id"
+      },
+      "pav:lastUpdatedOn" : {
+        "@type" : "xsd:dateTime"
+      },
+      "oslc:modifiedBy" : {
+        "@type" : "@id"
+      },
+      "skos:notation" : {
+        "@type" : "xsd:string"
+      }
+    },
+    "schema:isBasedOn" : "https://example.org/templates/matrix",
+    "schema:description" : "",
+    "pav:createdOn" : null,
+    "pav:createdBy" : null,
+    "pav:lastUpdatedOn" : null,
+    "oslc:modifiedBy" : null
+  },
+  "yaml" : "type: instance\nname: \"Matrix\"\nisBasedOn: \"https://example.org/templates/matrix\"\n",
+  "jsonFromYaml" : {
+    "@id" : null,
+    "schema:name" : "Matrix",
+    "@context" : {
+      "rdfs" : "http://www.w3.org/2000/01/rdf-schema#",
+      "xsd" : "http://www.w3.org/2001/XMLSchema#",
+      "pav" : "http://purl.org/pav/",
+      "schema" : "http://schema.org/",
+      "oslc" : "http://open-services.net/ns/core#",
+      "skos" : "http://www.w3.org/2004/02/skos/core#",
+      "rdfs:label" : {
+        "@type" : "xsd:string"
+      },
+      "schema:isBasedOn" : {
+        "@type" : "@id"
+      },
+      "schema:name" : {
+        "@type" : "xsd:string"
+      },
+      "schema:description" : {
+        "@type" : "xsd:string"
+      },
+      "pav:derivedFrom" : {
+        "@type" : "@id"
+      },
+      "pav:createdOn" : {
+        "@type" : "xsd:dateTime"
+      },
+      "pav:createdBy" : {
+        "@type" : "@id"
+      },
+      "pav:lastUpdatedOn" : {
+        "@type" : "xsd:dateTime"
+      },
+      "oslc:modifiedBy" : {
+        "@type" : "@id"
+      },
+      "skos:notation" : {
+        "@type" : "xsd:string"
+      }
+    },
+    "schema:isBasedOn" : "https://example.org/templates/matrix",
+    "schema:description" : "",
+    "pav:createdOn" : null,
+    "pav:createdBy" : null,
+    "pav:lastUpdatedOn" : null,
+    "oslc:modifiedBy" : null
+  },
+  "compactYaml" : "type: instance\nname: \"Matrix\"\nisBasedOn: \"https://example.org/templates/matrix\"\n",
+  "jsonFromCompactYaml" : {
+    "@id" : null,
+    "schema:name" : "Matrix",
+    "@context" : {
+      "rdfs" : "http://www.w3.org/2000/01/rdf-schema#",
+      "xsd" : "http://www.w3.org/2001/XMLSchema#",
+      "pav" : "http://purl.org/pav/",
+      "schema" : "http://schema.org/",
+      "oslc" : "http://open-services.net/ns/core#",
+      "skos" : "http://www.w3.org/2004/02/skos/core#",
+      "rdfs:label" : {
+        "@type" : "xsd:string"
+      },
+      "schema:isBasedOn" : {
+        "@type" : "@id"
+      },
+      "schema:name" : {
+        "@type" : "xsd:string"
+      },
+      "schema:description" : {
+        "@type" : "xsd:string"
+      },
+      "pav:derivedFrom" : {
+        "@type" : "@id"
+      },
+      "pav:createdOn" : {
+        "@type" : "xsd:dateTime"
+      },
+      "pav:createdBy" : {
+        "@type" : "@id"
+      },
+      "pav:lastUpdatedOn" : {
+        "@type" : "xsd:dateTime"
+      },
+      "oslc:modifiedBy" : {
+        "@type" : "@id"
+      },
+      "skos:notation" : {
+        "@type" : "xsd:string"
+      }
+    },
+    "schema:isBasedOn" : "https://example.org/templates/matrix",
+    "schema:description" : "",
+    "pav:createdOn" : null,
+    "pav:createdBy" : null,
+    "pav:lastUpdatedOn" : null,
+    "oslc:modifiedBy" : null
+  }
+}, {
+  "id" : "language / repeated",
+  "node" : "language",
+  "position" : "repeated",
+  "value" : {
+    "@language" : "fr"
+  },
+  "json" : {
+    "@id" : null,
+    "schema:name" : "Matrix",
+    "value" : [ {
+      "@language" : "fr"
+    }, {
+      "@language" : "fr"
+    } ],
+    "@context" : {
+      "rdfs" : "http://www.w3.org/2000/01/rdf-schema#",
+      "xsd" : "http://www.w3.org/2001/XMLSchema#",
+      "pav" : "http://purl.org/pav/",
+      "schema" : "http://schema.org/",
+      "oslc" : "http://open-services.net/ns/core#",
+      "skos" : "http://www.w3.org/2004/02/skos/core#",
+      "rdfs:label" : {
+        "@type" : "xsd:string"
+      },
+      "schema:isBasedOn" : {
+        "@type" : "@id"
+      },
+      "schema:name" : {
+        "@type" : "xsd:string"
+      },
+      "schema:description" : {
+        "@type" : "xsd:string"
+      },
+      "pav:derivedFrom" : {
+        "@type" : "@id"
+      },
+      "pav:createdOn" : {
+        "@type" : "xsd:dateTime"
+      },
+      "pav:createdBy" : {
+        "@type" : "@id"
+      },
+      "pav:lastUpdatedOn" : {
+        "@type" : "xsd:dateTime"
+      },
+      "oslc:modifiedBy" : {
+        "@type" : "@id"
+      },
+      "skos:notation" : {
+        "@type" : "xsd:string"
+      }
+    },
+    "schema:isBasedOn" : "https://example.org/templates/matrix",
+    "schema:description" : "",
+    "pav:createdOn" : null,
+    "pav:createdBy" : null,
+    "pav:lastUpdatedOn" : null,
+    "oslc:modifiedBy" : null
+  },
+  "yaml" : "type: instance\nname: \"Matrix\"\nisBasedOn: \"https://example.org/templates/matrix\"\n",
+  "jsonFromYaml" : {
+    "@id" : null,
+    "schema:name" : "Matrix",
+    "@context" : {
+      "rdfs" : "http://www.w3.org/2000/01/rdf-schema#",
+      "xsd" : "http://www.w3.org/2001/XMLSchema#",
+      "pav" : "http://purl.org/pav/",
+      "schema" : "http://schema.org/",
+      "oslc" : "http://open-services.net/ns/core#",
+      "skos" : "http://www.w3.org/2004/02/skos/core#",
+      "rdfs:label" : {
+        "@type" : "xsd:string"
+      },
+      "schema:isBasedOn" : {
+        "@type" : "@id"
+      },
+      "schema:name" : {
+        "@type" : "xsd:string"
+      },
+      "schema:description" : {
+        "@type" : "xsd:string"
+      },
+      "pav:derivedFrom" : {
+        "@type" : "@id"
+      },
+      "pav:createdOn" : {
+        "@type" : "xsd:dateTime"
+      },
+      "pav:createdBy" : {
+        "@type" : "@id"
+      },
+      "pav:lastUpdatedOn" : {
+        "@type" : "xsd:dateTime"
+      },
+      "oslc:modifiedBy" : {
+        "@type" : "@id"
+      },
+      "skos:notation" : {
+        "@type" : "xsd:string"
+      }
+    },
+    "schema:isBasedOn" : "https://example.org/templates/matrix",
+    "schema:description" : "",
+    "pav:createdOn" : null,
+    "pav:createdBy" : null,
+    "pav:lastUpdatedOn" : null,
+    "oslc:modifiedBy" : null
+  },
+  "compactYaml" : "type: instance\nname: \"Matrix\"\nisBasedOn: \"https://example.org/templates/matrix\"\n",
+  "jsonFromCompactYaml" : {
+    "@id" : null,
+    "schema:name" : "Matrix",
+    "@context" : {
+      "rdfs" : "http://www.w3.org/2000/01/rdf-schema#",
+      "xsd" : "http://www.w3.org/2001/XMLSchema#",
+      "pav" : "http://purl.org/pav/",
+      "schema" : "http://schema.org/",
+      "oslc" : "http://open-services.net/ns/core#",
+      "skos" : "http://www.w3.org/2004/02/skos/core#",
+      "rdfs:label" : {
+        "@type" : "xsd:string"
+      },
+      "schema:isBasedOn" : {
+        "@type" : "@id"
+      },
+      "schema:name" : {
+        "@type" : "xsd:string"
+      },
+      "schema:description" : {
+        "@type" : "xsd:string"
+      },
+      "pav:derivedFrom" : {
+        "@type" : "@id"
+      },
+      "pav:createdOn" : {
+        "@type" : "xsd:dateTime"
+      },
+      "pav:createdBy" : {
+        "@type" : "@id"
+      },
+      "pav:lastUpdatedOn" : {
+        "@type" : "xsd:dateTime"
+      },
+      "oslc:modifiedBy" : {
+        "@type" : "@id"
+      },
+      "skos:notation" : {
+        "@type" : "xsd:string"
+      }
+    },
+    "schema:isBasedOn" : "https://example.org/templates/matrix",
+    "schema:description" : "",
+    "pav:createdOn" : null,
+    "pav:createdBy" : null,
+    "pav:lastUpdatedOn" : null,
+    "oslc:modifiedBy" : null
+  }
+}, {
+  "id" : "prefLabel / root",
+  "node" : "prefLabel",
+  "position" : "root",
+  "value" : {
+    "skos:prefLabel" : "eyelid disease"
+  },
+  "json" : {
+    "@id" : null,
+    "schema:name" : "Matrix",
+    "value" : {
+      "skos:prefLabel" : "eyelid disease"
+    },
+    "@context" : {
+      "rdfs" : "http://www.w3.org/2000/01/rdf-schema#",
+      "xsd" : "http://www.w3.org/2001/XMLSchema#",
+      "pav" : "http://purl.org/pav/",
+      "schema" : "http://schema.org/",
+      "oslc" : "http://open-services.net/ns/core#",
+      "skos" : "http://www.w3.org/2004/02/skos/core#",
+      "rdfs:label" : {
+        "@type" : "xsd:string"
+      },
+      "schema:isBasedOn" : {
+        "@type" : "@id"
+      },
+      "schema:name" : {
+        "@type" : "xsd:string"
+      },
+      "schema:description" : {
+        "@type" : "xsd:string"
+      },
+      "pav:derivedFrom" : {
+        "@type" : "@id"
+      },
+      "pav:createdOn" : {
+        "@type" : "xsd:dateTime"
+      },
+      "pav:createdBy" : {
+        "@type" : "@id"
+      },
+      "pav:lastUpdatedOn" : {
+        "@type" : "xsd:dateTime"
+      },
+      "oslc:modifiedBy" : {
+        "@type" : "@id"
+      },
+      "skos:notation" : {
+        "@type" : "xsd:string"
+      }
+    },
+    "schema:isBasedOn" : "https://example.org/templates/matrix",
+    "schema:description" : "",
+    "pav:createdOn" : null,
+    "pav:createdBy" : null,
+    "pav:lastUpdatedOn" : null,
+    "oslc:modifiedBy" : null
+  },
+  "yaml" : "type: instance\nname: \"Matrix\"\nisBasedOn: \"https://example.org/templates/matrix\"\nchildren:\n  value:\n    prefLabel: \"eyelid disease\"\n",
+  "jsonFromYaml" : {
+    "@id" : null,
+    "schema:name" : "Matrix",
+    "value" : {
+      "skos:prefLabel" : "eyelid disease"
+    },
+    "@context" : {
+      "rdfs" : "http://www.w3.org/2000/01/rdf-schema#",
+      "xsd" : "http://www.w3.org/2001/XMLSchema#",
+      "pav" : "http://purl.org/pav/",
+      "schema" : "http://schema.org/",
+      "oslc" : "http://open-services.net/ns/core#",
+      "skos" : "http://www.w3.org/2004/02/skos/core#",
+      "rdfs:label" : {
+        "@type" : "xsd:string"
+      },
+      "schema:isBasedOn" : {
+        "@type" : "@id"
+      },
+      "schema:name" : {
+        "@type" : "xsd:string"
+      },
+      "schema:description" : {
+        "@type" : "xsd:string"
+      },
+      "pav:derivedFrom" : {
+        "@type" : "@id"
+      },
+      "pav:createdOn" : {
+        "@type" : "xsd:dateTime"
+      },
+      "pav:createdBy" : {
+        "@type" : "@id"
+      },
+      "pav:lastUpdatedOn" : {
+        "@type" : "xsd:dateTime"
+      },
+      "oslc:modifiedBy" : {
+        "@type" : "@id"
+      },
+      "skos:notation" : {
+        "@type" : "xsd:string"
+      }
+    },
+    "schema:isBasedOn" : "https://example.org/templates/matrix",
+    "schema:description" : "",
+    "pav:createdOn" : null,
+    "pav:createdBy" : null,
+    "pav:lastUpdatedOn" : null,
+    "oslc:modifiedBy" : null
+  },
+  "compactYaml" : "type: instance\nname: \"Matrix\"\nisBasedOn: \"https://example.org/templates/matrix\"\nchildren:\n  value:\n    prefLabel: \"eyelid disease\"\n",
+  "jsonFromCompactYaml" : {
+    "@id" : null,
+    "schema:name" : "Matrix",
+    "value" : {
+      "skos:prefLabel" : "eyelid disease"
+    },
+    "@context" : {
+      "rdfs" : "http://www.w3.org/2000/01/rdf-schema#",
+      "xsd" : "http://www.w3.org/2001/XMLSchema#",
+      "pav" : "http://purl.org/pav/",
+      "schema" : "http://schema.org/",
+      "oslc" : "http://open-services.net/ns/core#",
+      "skos" : "http://www.w3.org/2004/02/skos/core#",
+      "rdfs:label" : {
+        "@type" : "xsd:string"
+      },
+      "schema:isBasedOn" : {
+        "@type" : "@id"
+      },
+      "schema:name" : {
+        "@type" : "xsd:string"
+      },
+      "schema:description" : {
+        "@type" : "xsd:string"
+      },
+      "pav:derivedFrom" : {
+        "@type" : "@id"
+      },
+      "pav:createdOn" : {
+        "@type" : "xsd:dateTime"
+      },
+      "pav:createdBy" : {
+        "@type" : "@id"
+      },
+      "pav:lastUpdatedOn" : {
+        "@type" : "xsd:dateTime"
+      },
+      "oslc:modifiedBy" : {
+        "@type" : "@id"
+      },
+      "skos:notation" : {
+        "@type" : "xsd:string"
+      }
+    },
+    "schema:isBasedOn" : "https://example.org/templates/matrix",
+    "schema:description" : "",
+    "pav:createdOn" : null,
+    "pav:createdBy" : null,
+    "pav:lastUpdatedOn" : null,
+    "oslc:modifiedBy" : null
+  }
+}, {
+  "id" : "prefLabel / element",
+  "node" : "prefLabel",
+  "position" : "element",
+  "value" : {
+    "skos:prefLabel" : "eyelid disease"
+  },
+  "json" : {
+    "@id" : null,
+    "schema:name" : "Matrix",
+    "element" : {
+      "@id" : null,
+      "value" : {
+        "skos:prefLabel" : "eyelid disease"
+      },
+      "@context" : { }
+    },
+    "@context" : {
+      "rdfs" : "http://www.w3.org/2000/01/rdf-schema#",
+      "xsd" : "http://www.w3.org/2001/XMLSchema#",
+      "pav" : "http://purl.org/pav/",
+      "schema" : "http://schema.org/",
+      "oslc" : "http://open-services.net/ns/core#",
+      "skos" : "http://www.w3.org/2004/02/skos/core#",
+      "rdfs:label" : {
+        "@type" : "xsd:string"
+      },
+      "schema:isBasedOn" : {
+        "@type" : "@id"
+      },
+      "schema:name" : {
+        "@type" : "xsd:string"
+      },
+      "schema:description" : {
+        "@type" : "xsd:string"
+      },
+      "pav:derivedFrom" : {
+        "@type" : "@id"
+      },
+      "pav:createdOn" : {
+        "@type" : "xsd:dateTime"
+      },
+      "pav:createdBy" : {
+        "@type" : "@id"
+      },
+      "pav:lastUpdatedOn" : {
+        "@type" : "xsd:dateTime"
+      },
+      "oslc:modifiedBy" : {
+        "@type" : "@id"
+      },
+      "skos:notation" : {
+        "@type" : "xsd:string"
+      }
+    },
+    "schema:isBasedOn" : "https://example.org/templates/matrix",
+    "schema:description" : "",
+    "pav:createdOn" : null,
+    "pav:createdBy" : null,
+    "pav:lastUpdatedOn" : null,
+    "oslc:modifiedBy" : null
+  },
+  "yaml" : "type: instance\nname: \"Matrix\"\nisBasedOn: \"https://example.org/templates/matrix\"\nchildren:\n  element:\n    children:\n      value:\n        prefLabel: \"eyelid disease\"\n",
+  "jsonFromYaml" : {
+    "@id" : null,
+    "schema:name" : "Matrix",
+    "element" : {
+      "@id" : null,
+      "value" : {
+        "skos:prefLabel" : "eyelid disease"
+      },
+      "@context" : { }
+    },
+    "@context" : {
+      "rdfs" : "http://www.w3.org/2000/01/rdf-schema#",
+      "xsd" : "http://www.w3.org/2001/XMLSchema#",
+      "pav" : "http://purl.org/pav/",
+      "schema" : "http://schema.org/",
+      "oslc" : "http://open-services.net/ns/core#",
+      "skos" : "http://www.w3.org/2004/02/skos/core#",
+      "rdfs:label" : {
+        "@type" : "xsd:string"
+      },
+      "schema:isBasedOn" : {
+        "@type" : "@id"
+      },
+      "schema:name" : {
+        "@type" : "xsd:string"
+      },
+      "schema:description" : {
+        "@type" : "xsd:string"
+      },
+      "pav:derivedFrom" : {
+        "@type" : "@id"
+      },
+      "pav:createdOn" : {
+        "@type" : "xsd:dateTime"
+      },
+      "pav:createdBy" : {
+        "@type" : "@id"
+      },
+      "pav:lastUpdatedOn" : {
+        "@type" : "xsd:dateTime"
+      },
+      "oslc:modifiedBy" : {
+        "@type" : "@id"
+      },
+      "skos:notation" : {
+        "@type" : "xsd:string"
+      }
+    },
+    "schema:isBasedOn" : "https://example.org/templates/matrix",
+    "schema:description" : "",
+    "pav:createdOn" : null,
+    "pav:createdBy" : null,
+    "pav:lastUpdatedOn" : null,
+    "oslc:modifiedBy" : null
+  },
+  "compactYaml" : "type: instance\nname: \"Matrix\"\nisBasedOn: \"https://example.org/templates/matrix\"\nchildren:\n  element:\n    children:\n      value:\n        prefLabel: \"eyelid disease\"\n",
+  "jsonFromCompactYaml" : {
+    "@id" : null,
+    "schema:name" : "Matrix",
+    "element" : {
+      "@id" : null,
+      "value" : {
+        "skos:prefLabel" : "eyelid disease"
+      },
+      "@context" : { }
+    },
+    "@context" : {
+      "rdfs" : "http://www.w3.org/2000/01/rdf-schema#",
+      "xsd" : "http://www.w3.org/2001/XMLSchema#",
+      "pav" : "http://purl.org/pav/",
+      "schema" : "http://schema.org/",
+      "oslc" : "http://open-services.net/ns/core#",
+      "skos" : "http://www.w3.org/2004/02/skos/core#",
+      "rdfs:label" : {
+        "@type" : "xsd:string"
+      },
+      "schema:isBasedOn" : {
+        "@type" : "@id"
+      },
+      "schema:name" : {
+        "@type" : "xsd:string"
+      },
+      "schema:description" : {
+        "@type" : "xsd:string"
+      },
+      "pav:derivedFrom" : {
+        "@type" : "@id"
+      },
+      "pav:createdOn" : {
+        "@type" : "xsd:dateTime"
+      },
+      "pav:createdBy" : {
+        "@type" : "@id"
+      },
+      "pav:lastUpdatedOn" : {
+        "@type" : "xsd:dateTime"
+      },
+      "oslc:modifiedBy" : {
+        "@type" : "@id"
+      },
+      "skos:notation" : {
+        "@type" : "xsd:string"
+      }
+    },
+    "schema:isBasedOn" : "https://example.org/templates/matrix",
+    "schema:description" : "",
+    "pav:createdOn" : null,
+    "pav:createdBy" : null,
+    "pav:lastUpdatedOn" : null,
+    "oslc:modifiedBy" : null
+  }
+}, {
+  "id" : "prefLabel / repeated",
+  "node" : "prefLabel",
+  "position" : "repeated",
+  "value" : {
+    "skos:prefLabel" : "eyelid disease"
+  },
+  "json" : {
+    "@id" : null,
+    "schema:name" : "Matrix",
+    "value" : [ {
+      "skos:prefLabel" : "eyelid disease"
+    }, {
+      "skos:prefLabel" : "eyelid disease"
+    } ],
+    "@context" : {
+      "rdfs" : "http://www.w3.org/2000/01/rdf-schema#",
+      "xsd" : "http://www.w3.org/2001/XMLSchema#",
+      "pav" : "http://purl.org/pav/",
+      "schema" : "http://schema.org/",
+      "oslc" : "http://open-services.net/ns/core#",
+      "skos" : "http://www.w3.org/2004/02/skos/core#",
+      "rdfs:label" : {
+        "@type" : "xsd:string"
+      },
+      "schema:isBasedOn" : {
+        "@type" : "@id"
+      },
+      "schema:name" : {
+        "@type" : "xsd:string"
+      },
+      "schema:description" : {
+        "@type" : "xsd:string"
+      },
+      "pav:derivedFrom" : {
+        "@type" : "@id"
+      },
+      "pav:createdOn" : {
+        "@type" : "xsd:dateTime"
+      },
+      "pav:createdBy" : {
+        "@type" : "@id"
+      },
+      "pav:lastUpdatedOn" : {
+        "@type" : "xsd:dateTime"
+      },
+      "oslc:modifiedBy" : {
+        "@type" : "@id"
+      },
+      "skos:notation" : {
+        "@type" : "xsd:string"
+      }
+    },
+    "schema:isBasedOn" : "https://example.org/templates/matrix",
+    "schema:description" : "",
+    "pav:createdOn" : null,
+    "pav:createdBy" : null,
+    "pav:lastUpdatedOn" : null,
+    "oslc:modifiedBy" : null
+  },
+  "yaml" : "type: instance\nname: \"Matrix\"\nisBasedOn: \"https://example.org/templates/matrix\"\nchildren:\n  value:\n    - prefLabel: \"eyelid disease\"\n    - prefLabel: \"eyelid disease\"\n",
+  "jsonFromYaml" : {
+    "@id" : null,
+    "schema:name" : "Matrix",
+    "value" : [ {
+      "skos:prefLabel" : "eyelid disease"
+    }, {
+      "skos:prefLabel" : "eyelid disease"
+    } ],
+    "@context" : {
+      "rdfs" : "http://www.w3.org/2000/01/rdf-schema#",
+      "xsd" : "http://www.w3.org/2001/XMLSchema#",
+      "pav" : "http://purl.org/pav/",
+      "schema" : "http://schema.org/",
+      "oslc" : "http://open-services.net/ns/core#",
+      "skos" : "http://www.w3.org/2004/02/skos/core#",
+      "rdfs:label" : {
+        "@type" : "xsd:string"
+      },
+      "schema:isBasedOn" : {
+        "@type" : "@id"
+      },
+      "schema:name" : {
+        "@type" : "xsd:string"
+      },
+      "schema:description" : {
+        "@type" : "xsd:string"
+      },
+      "pav:derivedFrom" : {
+        "@type" : "@id"
+      },
+      "pav:createdOn" : {
+        "@type" : "xsd:dateTime"
+      },
+      "pav:createdBy" : {
+        "@type" : "@id"
+      },
+      "pav:lastUpdatedOn" : {
+        "@type" : "xsd:dateTime"
+      },
+      "oslc:modifiedBy" : {
+        "@type" : "@id"
+      },
+      "skos:notation" : {
+        "@type" : "xsd:string"
+      }
+    },
+    "schema:isBasedOn" : "https://example.org/templates/matrix",
+    "schema:description" : "",
+    "pav:createdOn" : null,
+    "pav:createdBy" : null,
+    "pav:lastUpdatedOn" : null,
+    "oslc:modifiedBy" : null
+  },
+  "compactYaml" : "type: instance\nname: \"Matrix\"\nisBasedOn: \"https://example.org/templates/matrix\"\nchildren:\n  value:\n    - prefLabel: \"eyelid disease\"\n    - prefLabel: \"eyelid disease\"\n",
+  "jsonFromCompactYaml" : {
+    "@id" : null,
+    "schema:name" : "Matrix",
+    "value" : [ {
+      "skos:prefLabel" : "eyelid disease"
+    }, {
+      "skos:prefLabel" : "eyelid disease"
+    } ],
+    "@context" : {
+      "rdfs" : "http://www.w3.org/2000/01/rdf-schema#",
+      "xsd" : "http://www.w3.org/2001/XMLSchema#",
+      "pav" : "http://purl.org/pav/",
+      "schema" : "http://schema.org/",
+      "oslc" : "http://open-services.net/ns/core#",
+      "skos" : "http://www.w3.org/2004/02/skos/core#",
+      "rdfs:label" : {
+        "@type" : "xsd:string"
+      },
+      "schema:isBasedOn" : {
+        "@type" : "@id"
+      },
+      "schema:name" : {
+        "@type" : "xsd:string"
+      },
+      "schema:description" : {
+        "@type" : "xsd:string"
+      },
+      "pav:derivedFrom" : {
+        "@type" : "@id"
+      },
+      "pav:createdOn" : {
+        "@type" : "xsd:dateTime"
+      },
+      "pav:createdBy" : {
+        "@type" : "@id"
+      },
+      "pav:lastUpdatedOn" : {
+        "@type" : "xsd:dateTime"
+      },
+      "oslc:modifiedBy" : {
+        "@type" : "@id"
+      },
+      "skos:notation" : {
+        "@type" : "xsd:string"
+      }
+    },
+    "schema:isBasedOn" : "https://example.org/templates/matrix",
+    "schema:description" : "",
+    "pav:createdOn" : null,
+    "pav:createdBy" : null,
+    "pav:lastUpdatedOn" : null,
+    "oslc:modifiedBy" : null
+  }
 } ]

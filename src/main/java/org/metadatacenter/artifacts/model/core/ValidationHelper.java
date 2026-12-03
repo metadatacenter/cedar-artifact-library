@@ -43,12 +43,10 @@ public class ValidationHelper
   }
 
   /**
-   * A field value carries at most one {@code @type}.
+   * A field value built through a typed builder carries at most one {@code @type}.
    *
-   * On a literal, JSON-LD reads {@code @type} as the value's datatype and allows exactly one. On a
-   * controlled term, a list is legal JSON-LD, but the model and its YAML form have a single slot for
-   * it, and keeping only the first entry would silently discard the rest. A list is refused on
-   * either kind.
+   * Each builder takes one datatype or class. A value read from a document may state a list, which
+   * JSON-LD and the validator allow, and the generic record a reader builds keeps it.
    */
   public static void validateAtMostOneFieldInstanceType(Object obj, List<URI> jsonLdTypes)
   {

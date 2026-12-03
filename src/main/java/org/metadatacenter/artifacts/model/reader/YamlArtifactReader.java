@@ -603,11 +603,11 @@ public class YamlArtifactReader implements ArtifactReader<LinkedHashMap<String, 
           acc.singleField(childKey, readFieldInstanceArtifact(mapValue, childPath));
         }
       } else if (rawValue == null) {
-        // null is never a valid value (rejectNullValues already rejects it at the entry point;
-        // this is the defensive local statement of the same rule). A value-less field slot is
-        // an empty mapping ({}), not null.
+        // null is never a valid value. rejectNullAndEmptyValues refuses it at the entry point, along
+        // with an empty mapping ({}) and an empty list ([]), and this states the same rule locally.
+        // A field slot with no value is written by leaving its key out.
         throw new ArtifactParseException(
-          "null is not a valid child instance; an empty field slot is an empty mapping ({})",
+          "null is not a valid child instance; omit the key of an empty field slot",
           childKey, path);
       } else {
         throw new ArtifactParseException(
@@ -735,25 +735,19 @@ public class YamlArtifactReader implements ArtifactReader<LinkedHashMap<String, 
   {
     if (sourceNode.containsKey(ID) && sourceNode.containsKey(VALUE))
       throw new ArtifactParseException("A field cannot contain both id and value", VALUE, path);
-    if (sourceNode.get(DATATYPE) instanceof List<?>)
-      throw new ArtifactParseException("A field value can have at most one datatype", DATATYPE, path);
     List<URI> jsonLdTypes = new ArrayList<>();
-    Optional<String> datatype = readEnumOrString(sourceNode, path, DATATYPE);
-    if (datatype.isPresent()) {
-      // The renderer writes the instance @type as an xsd:-prefixed name (e.g. "xsd:int").
-      // The in-memory model and the JSON renderer expect the fully-qualified XSD URI, so
-      // expand the prefix here — otherwise rendering the instance to JSON throws when it
-      // tries to re-prefix a value that is already prefixed.
-      String dt = datatype.get();
-      try {
-        // The empty string parses as a relative reference, yet it names no datatype.
-        if (dt.isEmpty()) throw new IllegalArgumentException("Empty IRI");
-        jsonLdTypes.add(dt.startsWith("xsd:")
-          ? URI.create(XSD_IRI + dt.substring("xsd:".length()))
-          : URI.create(dt));
-      } catch (IllegalArgumentException e) {
-        throw new ArtifactParseException("Invalid datatype \"" + dt + "\"", DATATYPE, path);
+    // One type is written as a string and several as a list, as in the JSON form.
+    if (sourceNode.get(DATATYPE) instanceof List<?> stated) {
+      if (stated.isEmpty())
+        throw new ArtifactParseException("A field value's datatype list must not be empty", DATATYPE, path);
+      for (Object entry : stated) {
+        if (!(entry instanceof String dt))
+          throw new ArtifactParseException("Each datatype must be a string", DATATYPE, path);
+        jsonLdTypes.add(readDatatype(dt, path));
       }
+    } else {
+      Optional<String> datatype = readEnumOrString(sourceNode, path, DATATYPE);
+      datatype.ifPresent(dt -> jsonLdTypes.add(readDatatype(dt, path)));
     }
     Optional<String> jsonLdId = readString(sourceNode, path, ID);
     if (jsonLdId.isPresent()) {
@@ -777,6 +771,23 @@ public class YamlArtifactReader implements ArtifactReader<LinkedHashMap<String, 
     // rejects.
     return FieldInstanceArtifact.createWithIri(jsonLdTypes, jsonLdId, jsonLdValue, label, notation,
       preferredLabel, language, sourceNode.containsKey(VALUE));
+  }
+
+  /**
+   * One datatype of a field value. The renderer writes it as an xsd:-prefixed name (e.g. "xsd:int").
+   * The in-memory model and the JSON renderer expect the fully-qualified XSD URI, so the prefix is
+   * expanded here. Otherwise rendering the instance to JSON throws when it tries to re-prefix a value
+   * that is already prefixed.
+   */
+  private static URI readDatatype(String dt, String path)
+  {
+    try {
+      // The empty string parses as a relative reference, yet it names no datatype.
+      if (dt.isEmpty()) throw new IllegalArgumentException("Empty IRI");
+      return dt.startsWith("xsd:") ? URI.create(XSD_IRI + dt.substring("xsd:".length())) : URI.create(dt);
+    } catch (IllegalArgumentException e) {
+      throw new ArtifactParseException("Invalid datatype \"" + dt + "\"", DATATYPE, path);
+    }
   }
 
   /**
@@ -1154,6 +1165,10 @@ public class YamlArtifactReader implements ArtifactReader<LinkedHashMap<String, 
         YamlKeyTracking.use(node, RECOMMENDED);
       }
     }
+    // A static or attribute-value field records no requirement and carries no value constraints, as
+    // the builders and the JSON reader give it none.
+    if (!recordsRequirement)
+      return Optional.empty();
     // Checkbox is inherently multi-select. Lists can be either single or multi; the YAML
     // serialization encodes that via the multi-select-list-field vs single-select-list-field
     // discriminator. Both map to FieldInputType.LIST upstream, so we peek at the original
@@ -1210,9 +1225,7 @@ public class YamlArtifactReader implements ArtifactReader<LinkedHashMap<String, 
       Optional<Integer> maxLength = hasLength ? readInteger(sourceNode, path, MAX_LENGTH) : Optional.empty();
       Optional<String> regex = isText ? readString(sourceNode, path, REGEX) : Optional.empty();
       List<LiteralValueConstraint> literals = isChoice ? readLiteralValueConstraints(sourceNode, path) : List.of();
-      // A static or attribute-value field has no default, as it records no requirement.
-      Optional<TextDefaultValue> textDefaultValue = recordsRequirement ? readTextDefaultValue(sourceNode, path)
-        : Optional.empty();
+      Optional<TextDefaultValue> textDefaultValue = readTextDefaultValue(sourceNode, path);
       return Optional.of(TextValueConstraints.create(minLength, maxLength, textDefaultValue, literals, requiredValue,
         recommendedValue, multipleChoice, regex));
     }
@@ -1235,8 +1248,6 @@ public class YamlArtifactReader implements ArtifactReader<LinkedHashMap<String, 
 
     String value = (String)rawValue;
 
-    if (value.isEmpty() && !allowEmpty)
-      throw new ArtifactParseException("Expecting non-empty string value", fieldKey, path);
     if (value.isEmpty() && !allowEmpty)
       throw new ArtifactParseException("Expecting non-empty string value", fieldKey, path);
 
@@ -1562,7 +1573,7 @@ public class YamlArtifactReader implements ArtifactReader<LinkedHashMap<String, 
     if (rawValue instanceof URI)
       return (URI)rawValue;
     else if (rawValue instanceof String) {
-      rejectEmptyUri((String)rawValue, fieldKey, path);
+      rejectEmptyUri((String)rawValue, fieldKey, path, true);
       try {
         return IriSyntax.uri((String)rawValue);
       } catch (URISyntaxException e) {
@@ -1584,8 +1595,11 @@ public class YamlArtifactReader implements ArtifactReader<LinkedHashMap<String, 
   /** An identifier-valued key: absent or null reads as no value, and a stated one is an absolute IRI. */
   private Optional<URI> readAbsoluteUri(LinkedHashMap<String, Object> sourceNode, String path, String fieldKey)
   {
-    if (sourceNode.get(fieldKey) == null)
+    Object rawValue = sourceNode.get(fieldKey);
+    if (rawValue == null)
       return Optional.empty();
+    if (rawValue instanceof String text)
+      rejectEmptyUri(text, fieldKey, path, false);
     return Optional.of(readRequiredAbsoluteUri(sourceNode, path, fieldKey));
   }
 
@@ -1613,7 +1627,7 @@ public class YamlArtifactReader implements ArtifactReader<LinkedHashMap<String, 
     if (rawValue instanceof URI)
       return Optional.of((URI)rawValue);
     else if (rawValue instanceof String) {
-      rejectEmptyUri((String)rawValue, fieldKey, path);
+      rejectEmptyUri((String)rawValue, fieldKey, path, false);
       try {
         return Optional.of(IriSyntax.uri((String)rawValue));
       } catch (URISyntaxException e) {
@@ -1628,13 +1642,15 @@ public class YamlArtifactReader implements ArtifactReader<LinkedHashMap<String, 
    *
    * Documents carry it where an identifier has not been assigned — half the element occurrences in the
    * shared corpus once did — and reading it as though the key were absent hides that from whoever wrote
-   * it. A key that is not to be answered yet is written {@code null} or left out.
+   * it. YAML refuses a stated {@code null} everywhere, so an optional key that is not to be answered yet
+   * is left out, and a required key has no way to state that it has no value.
    */
-  private static void rejectEmptyUri(String rawValue, String fieldKey, String path)
+  private static void rejectEmptyUri(String rawValue, String fieldKey, String path, boolean required)
   {
     if (TextPolicy.isBlank(rawValue))
-      throw new ArtifactParseException(
-        "An empty string is not a URI; write null or leave the key out where there is no value",
+      throw new ArtifactParseException(required
+        ? "An empty string is not a URI; the key requires one"
+        : "An empty string is not a URI; omit the key if the value is unknown",
         fieldKey, path);
   }
 
@@ -1828,7 +1844,9 @@ public class YamlArtifactReader implements ArtifactReader<LinkedHashMap<String, 
       Optional<Integer> to = readInteger(entry, path, ACTION_TO);
       URI termIri = readRequiredAbsoluteUri(entry, path, TERM_IRI);
       // Not an identifier: the legacy editor writes "template" here for one of the template's own classes.
-      Optional<URI> sourceIri = readUri(entry, path, SOURCE_IRI);
+      // The meta-schema requires it, so an action that leaves it out is refused, as the TypeScript reader
+      // refuses it, rather than read into a field the validator rejects.
+      Optional<URI> sourceIri = Optional.of(readRequiredUri(entry, path, SOURCE_IRI));
       String sourceAcronym = readRequiredString(entry, path, SOURCE_ACRONYM, false);
       ValueType valueType = readTermType(entry, path, TYPE);
 

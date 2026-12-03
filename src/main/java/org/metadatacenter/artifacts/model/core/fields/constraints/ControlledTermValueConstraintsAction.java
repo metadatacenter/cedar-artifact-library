@@ -1,6 +1,7 @@
 package org.metadatacenter.artifacts.model.core.fields.constraints;
 
 import java.net.URI;
+import java.util.Objects;
 import java.util.Optional;
 
 import static org.metadatacenter.artifacts.model.core.ValidationHelper.validateOptionalFieldNotNull;
@@ -20,6 +21,8 @@ public record ControlledTermValueConstraintsAction(URI termUri, String source,
         validateUriFieldNotNull(this, termUri, VALUE_CONSTRAINTS_TERM_URI);
         validateOptionalFieldNotNull(this, sourceUri, VALUE_CONSTRAINTS_SOURCE_URI);
         validateStringFieldNotNull(this, source, VALUE_CONSTRAINTS_SOURCE);
+        Objects.requireNonNull(type, "type must not be null");
+        Objects.requireNonNull(action, "action must not be null");
         validateOptionalFieldNotNull(this, to, VALUE_CONSTRAINTS_ACTION_TO);
     }
 

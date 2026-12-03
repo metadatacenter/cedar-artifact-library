@@ -12,6 +12,7 @@ import static org.metadatacenter.artifacts.model.core.ValidationHelper.validateL
 import static org.metadatacenter.artifacts.model.core.ValidationHelper.validateOptionalFieldNotNull;
 import static org.metadatacenter.model.ModelNodeNames.VALUE_CONSTRAINTS_ACTIONS;
 import static org.metadatacenter.model.ModelNodeNames.VALUE_CONSTRAINTS_BRANCHES;
+import static org.metadatacenter.model.ModelNodeNames.VALUE_CONSTRAINTS_CLASSES;
 import static org.metadatacenter.model.ModelNodeNames.VALUE_CONSTRAINTS_DEFAULT_VALUE;
 import static org.metadatacenter.model.ModelNodeNames.VALUE_CONSTRAINTS_ONTOLOGIES;
 import static org.metadatacenter.model.ModelNodeNames.VALUE_CONSTRAINTS_VALUE_SETS;
@@ -155,6 +156,7 @@ record ControlledTermValueConstraintsRecord(List<OntologyValueConstraint> ontolo
   {
     validateListFieldNotNull(this, ontologies, VALUE_CONSTRAINTS_ONTOLOGIES);
     validateListFieldNotNull(this, valueSets, VALUE_CONSTRAINTS_VALUE_SETS);
+    validateListFieldNotNull(this, classes, VALUE_CONSTRAINTS_CLASSES);
     validateListFieldNotNull(this, branches, VALUE_CONSTRAINTS_BRANCHES);
     validateListFieldNotNull(this, actions, VALUE_CONSTRAINTS_ACTIONS);
     validateOptionalFieldNotNull(this, defaultValue, VALUE_CONSTRAINTS_DEFAULT_VALUE);

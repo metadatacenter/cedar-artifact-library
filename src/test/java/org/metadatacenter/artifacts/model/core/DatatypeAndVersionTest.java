@@ -67,4 +67,18 @@ public class DatatypeAndVersionTest
     assertTrue(Version.isValidVersion("0.0.1"));
     assertEquals(new Version(1, 6, 0), Version.fromString("1.6.0"));
   }
+
+  // Each part must fit an int, and a part of more than ten digits is refused before it is parsed.
+  @Test public void aVersionIsValidOnlyWhenEachPartFitsAnIntAndItIsNotZero()
+  {
+    assertTrue(Version.isValidVersion("2147483647.2147483647.2147483647"));
+    assertTrue(Version.isValidVersion("1.0.1000000000"));
+    assertFalse(Version.isValidVersion("2147483648.0.0"));
+    assertFalse(Version.isValidVersion("1.2147483648.0"));
+    assertFalse(Version.isValidVersion("1.0.2147483648"));
+    assertFalse(Version.isValidVersion("1.0.9999999999"));
+    assertFalse(Version.isValidVersion("1.0.10000000000000000000"));
+    assertFalse(Version.isValidVersion("0.0.0"));
+    assertTrue(Version.isValidVersion("0.1.0"));
+  }
 }

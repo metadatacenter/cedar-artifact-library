@@ -646,4 +646,17 @@ public class JsonArtifactRendererTest
     assertFalse(literals.get(1).get(VALUE_CONSTRAINTS_SELECTED_BY_DEFAULT).booleanValue());
     assertTrue(literals.get(2).get(VALUE_CONSTRAINTS_SELECTED_BY_DEFAULT).booleanValue());
   }
+
+  // A text field's stored value schema bounds the language tag's length and leaves the value and its
+  // label unbounded, writing no minLength of zero for them.
+  @Test public void aTextFieldsValueSchemaBoundsOnlyTheLanguageTagsLength() throws Exception
+  {
+    ObjectNode properties = (ObjectNode) new JsonArtifactRenderer()
+      .renderFieldSchemaArtifact("Title", TextField.builder().withName("Title").build()).get("properties");
+
+    ObjectMapper mapper = new ObjectMapper();
+    assertEquals(mapper.readTree("{\"type\":[\"string\",\"null\"]}"), properties.get("@value"));
+    assertEquals(mapper.readTree("{\"type\":[\"string\",\"null\"]}"), properties.get("rdfs:label"));
+    assertEquals(mapper.readTree("{\"type\":[\"string\",\"null\"],\"minLength\":1}"), properties.get("@language"));
+  }
 }

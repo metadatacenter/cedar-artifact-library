@@ -14630,6 +14630,195 @@
       "set" : null
     } ]
   }, {
+    "id" : "text/alternateLabel",
+    "type" : "text",
+    "feature" : "alternateLabel",
+    "json" : [ {
+      "at" : [ "skos:altLabel" ],
+      "set" : [ "Alternate" ]
+    } ],
+    "templateJson" : [ {
+      "at" : [ "properties", "property-key", "skos:altLabel" ],
+      "set" : [ "Alternate" ]
+    } ],
+    "elementJson" : [ {
+      "at" : [ "properties", "property-key", "skos:altLabel" ],
+      "set" : [ "Alternate" ]
+    } ],
+    "yaml" : {
+      "keep" : [ 7, 1 ],
+      "lines" : [ "altLabels:", "  - \"Alternate\"" ]
+    },
+    "compactYaml" : {
+      "keep" : [ 4, 1 ],
+      "lines" : [ "altLabels:", "  - \"Alternate\"" ]
+    },
+    "templateYaml" : {
+      "keep" : [ 16, 4 ],
+      "lines" : [ "    altLabels:", "      - \"Alternate\"" ]
+    },
+    "templateCompactYaml" : {
+      "keep" : [ 9, 4 ],
+      "lines" : [ "    altLabels:", "      - \"Alternate\"" ]
+    },
+    "elementYaml" : {
+      "keep" : [ 16, 4 ],
+      "lines" : [ "    altLabels:", "      - \"Alternate\"" ]
+    },
+    "elementCompactYaml" : {
+      "keep" : [ 9, 4 ],
+      "lines" : [ "    altLabels:", "      - \"Alternate\"" ]
+    },
+    "elementJsonFromYaml" : [ ],
+    "templateJsonFromYaml" : [ ],
+    "jsonFromCompactYaml" : [ ],
+    "jsonFromYaml" : [ ],
+    "templateJsonFromCompactYaml" : [ {
+      "at" : [ "properties", "property-key", "pav:version" ],
+      "remove" : true
+    }, {
+      "at" : [ "properties", "property-key", "bibo:status" ],
+      "remove" : true
+    }, {
+      "at" : [ "properties", "property-key", "@id" ],
+      "set" : null
+    } ],
+    "elementJsonFromCompactYaml" : [ {
+      "at" : [ "properties", "property-key", "pav:version" ],
+      "remove" : true
+    }, {
+      "at" : [ "properties", "property-key", "bibo:status" ],
+      "remove" : true
+    }, {
+      "at" : [ "properties", "property-key", "@id" ],
+      "set" : null
+    } ]
+  }, {
+    "id" : "text/emptyDescription",
+    "type" : "text",
+    "feature" : "emptyDescription",
+    "json" : [ {
+      "at" : [ "schema:description" ],
+      "set" : ""
+    } ],
+    "templateJson" : [ {
+      "at" : [ "properties", "property-key", "schema:description" ],
+      "set" : ""
+    } ],
+    "elementJson" : [ {
+      "at" : [ "properties", "property-key", "schema:description" ],
+      "set" : ""
+    } ],
+    "yaml" : {
+      "keep" : [ 2, 5 ],
+      "lines" : [ ]
+    },
+    "compactYaml" : {
+      "keep" : [ 2, 2 ],
+      "lines" : [ ]
+    },
+    "templateYaml" : {
+      "keep" : [ 11, 8 ],
+      "lines" : [ ]
+    },
+    "templateCompactYaml" : {
+      "keep" : [ 8, 4 ],
+      "lines" : [ ]
+    },
+    "elementYaml" : {
+      "keep" : [ 11, 8 ],
+      "lines" : [ ]
+    },
+    "elementCompactYaml" : {
+      "keep" : [ 8, 4 ],
+      "lines" : [ ]
+    },
+    "elementJsonFromYaml" : [ ],
+    "templateJsonFromYaml" : [ ],
+    "jsonFromCompactYaml" : [ ],
+    "jsonFromYaml" : [ ],
+    "templateJsonFromCompactYaml" : [ {
+      "at" : [ "properties", "property-key", "pav:version" ],
+      "remove" : true
+    }, {
+      "at" : [ "properties", "property-key", "bibo:status" ],
+      "remove" : true
+    }, {
+      "at" : [ "properties", "property-key", "@id" ],
+      "set" : null
+    } ],
+    "elementJsonFromCompactYaml" : [ {
+      "at" : [ "properties", "property-key", "pav:version" ],
+      "remove" : true
+    }, {
+      "at" : [ "properties", "property-key", "bibo:status" ],
+      "remove" : true
+    }, {
+      "at" : [ "properties", "property-key", "@id" ],
+      "set" : null
+    } ]
+  }, {
+    "id" : "text/emptyContainerDescription",
+    "type" : "text",
+    "feature" : "emptyContainerDescription",
+    "json" : [ ],
+    "templateJson" : [ {
+      "at" : [ "schema:description" ],
+      "set" : ""
+    } ],
+    "elementJson" : [ {
+      "at" : [ "schema:description" ],
+      "set" : ""
+    } ],
+    "yaml" : {
+      "keep" : [ 8, 0 ],
+      "lines" : [ ]
+    },
+    "compactYaml" : {
+      "keep" : [ 5, 0 ],
+      "lines" : [ ]
+    },
+    "templateYaml" : {
+      "keep" : [ 2, 17 ],
+      "lines" : [ ]
+    },
+    "templateCompactYaml" : {
+      "keep" : [ 2, 10 ],
+      "lines" : [ ]
+    },
+    "elementYaml" : {
+      "keep" : [ 2, 17 ],
+      "lines" : [ ]
+    },
+    "elementCompactYaml" : {
+      "keep" : [ 2, 10 ],
+      "lines" : [ ]
+    },
+    "elementJsonFromYaml" : [ ],
+    "templateJsonFromYaml" : [ ],
+    "jsonFromCompactYaml" : [ ],
+    "jsonFromYaml" : [ ],
+    "templateJsonFromCompactYaml" : [ {
+      "at" : [ "properties", "property-key", "pav:version" ],
+      "remove" : true
+    }, {
+      "at" : [ "properties", "property-key", "bibo:status" ],
+      "remove" : true
+    }, {
+      "at" : [ "properties", "property-key", "@id" ],
+      "set" : null
+    } ],
+    "elementJsonFromCompactYaml" : [ {
+      "at" : [ "properties", "property-key", "pav:version" ],
+      "remove" : true
+    }, {
+      "at" : [ "properties", "property-key", "bibo:status" ],
+      "remove" : true
+    }, {
+      "at" : [ "properties", "property-key", "@id" ],
+      "set" : null
+    } ]
+  }, {
     "id" : "text/length-none",
     "type" : "text",
     "feature" : "length-none",
@@ -49877,6 +50066,7 @@
     "feature" : "ontology-version-empty-object",
     "against" : "controlledTerm/ontology-version-id",
     "refused" : true,
+    "mentioning" : "version",
     "json" : [ {
       "at" : [ "_valueConstraints", "ontologies" ],
       "set" : [ {
@@ -49898,6 +50088,7 @@
     "feature" : "ontology-version-empty-id",
     "against" : "controlledTerm/ontology-version-id",
     "refused" : true,
+    "mentioning" : "version",
     "json" : [ {
       "at" : [ "_valueConstraints", "ontologies" ],
       "set" : [ {
@@ -49921,6 +50112,7 @@
     "feature" : "ontology-version-blank-id",
     "against" : "controlledTerm/ontology-version-id",
     "refused" : true,
+    "mentioning" : "version",
     "json" : [ {
       "at" : [ "_valueConstraints", "ontologies" ],
       "set" : [ {
@@ -49938,5 +50130,1721 @@
       "keep" : [ 15, 1 ],
       "lines" : [ "      id: \"   \"" ]
     }
+  }, {
+    "id" : "text/field-title-absent",
+    "type" : "text",
+    "feature" : "field-title-absent",
+    "against" : "text/baseline",
+    "refused" : true,
+    "json" : [ {
+      "at" : [ "title" ],
+      "remove" : true
+    } ]
+  }, {
+    "id" : "text/field-title-null",
+    "type" : "text",
+    "feature" : "field-title-null",
+    "against" : "text/baseline",
+    "refused" : true,
+    "json" : [ {
+      "at" : [ "title" ],
+      "set" : null
+    } ]
+  }, {
+    "id" : "text/field-title-empty",
+    "type" : "text",
+    "feature" : "field-title-empty",
+    "against" : "text/baseline",
+    "refused" : false,
+    "json" : [ {
+      "at" : [ "title" ],
+      "set" : ""
+    } ]
+  }, {
+    "id" : "text/field-name-absent",
+    "type" : "text",
+    "feature" : "field-name-absent",
+    "against" : "text/baseline",
+    "refused" : true,
+    "json" : [ {
+      "at" : [ "schema:name" ],
+      "remove" : true
+    } ],
+    "yaml" : {
+      "keep" : [ 1, 6 ],
+      "lines" : [ ]
+    }
+  }, {
+    "id" : "text/field-name-null",
+    "type" : "text",
+    "feature" : "field-name-null",
+    "against" : "text/baseline",
+    "refused" : true,
+    "json" : [ {
+      "at" : [ "schema:name" ],
+      "set" : null
+    } ],
+    "yaml" : {
+      "keep" : [ 1, 6 ],
+      "lines" : [ "name: null" ]
+    }
+  }, {
+    "id" : "text/field-name-empty",
+    "type" : "text",
+    "feature" : "field-name-empty",
+    "against" : "text/baseline",
+    "refused" : true,
+    "json" : [ {
+      "at" : [ "schema:name" ],
+      "set" : ""
+    } ],
+    "yaml" : {
+      "keep" : [ 1, 6 ],
+      "lines" : [ "name: \"\"" ]
+    }
+  }, {
+    "id" : "text/field-description-absent-json",
+    "type" : "text",
+    "feature" : "field-description-absent-json",
+    "against" : "text/baseline",
+    "refused" : true,
+    "json" : [ {
+      "at" : [ "schema:description" ],
+      "remove" : true
+    } ]
+  }, {
+    "id" : "text/field-description-absent-yaml",
+    "type" : "text",
+    "feature" : "field-description-absent-yaml",
+    "against" : "text/emptyDescription",
+    "refused" : false,
+    "yaml" : {
+      "keep" : [ 7, 0 ],
+      "lines" : [ ]
+    }
+  }, {
+    "id" : "text/field-description-null",
+    "type" : "text",
+    "feature" : "field-description-null",
+    "against" : "text/baseline",
+    "refused" : true,
+    "json" : [ {
+      "at" : [ "schema:description" ],
+      "set" : null
+    } ],
+    "yaml" : {
+      "keep" : [ 2, 5 ],
+      "lines" : [ "description: null" ]
+    }
+  }, {
+    "id" : "text/field-description-empty",
+    "type" : "text",
+    "feature" : "field-description-empty",
+    "against" : "text/emptyDescription",
+    "refused" : false,
+    "json" : [ ],
+    "yaml" : {
+      "keep" : [ 2, 5 ],
+      "lines" : [ "description: \"\"" ]
+    }
+  }, {
+    "id" : "text/template-title-absent",
+    "type" : "text",
+    "feature" : "template-title-absent",
+    "against" : "text/baseline",
+    "refused" : true,
+    "templateJson" : [ {
+      "at" : [ "title" ],
+      "remove" : true
+    } ]
+  }, {
+    "id" : "text/template-title-null",
+    "type" : "text",
+    "feature" : "template-title-null",
+    "against" : "text/baseline",
+    "refused" : true,
+    "templateJson" : [ {
+      "at" : [ "title" ],
+      "set" : null
+    } ]
+  }, {
+    "id" : "text/template-title-empty",
+    "type" : "text",
+    "feature" : "template-title-empty",
+    "against" : "text/baseline",
+    "refused" : false,
+    "templateJson" : [ {
+      "at" : [ "title" ],
+      "set" : ""
+    } ]
+  }, {
+    "id" : "text/template-name-absent",
+    "type" : "text",
+    "feature" : "template-name-absent",
+    "against" : "text/baseline",
+    "refused" : true,
+    "templateJson" : [ {
+      "at" : [ "schema:name" ],
+      "remove" : true
+    } ],
+    "templateYaml" : {
+      "keep" : [ 1, 18 ],
+      "lines" : [ ]
+    }
+  }, {
+    "id" : "text/template-name-null",
+    "type" : "text",
+    "feature" : "template-name-null",
+    "against" : "text/baseline",
+    "refused" : true,
+    "templateJson" : [ {
+      "at" : [ "schema:name" ],
+      "set" : null
+    } ],
+    "templateYaml" : {
+      "keep" : [ 1, 18 ],
+      "lines" : [ "name: null" ]
+    }
+  }, {
+    "id" : "text/template-name-empty",
+    "type" : "text",
+    "feature" : "template-name-empty",
+    "against" : "text/baseline",
+    "refused" : true,
+    "templateJson" : [ {
+      "at" : [ "schema:name" ],
+      "set" : ""
+    } ],
+    "templateYaml" : {
+      "keep" : [ 1, 18 ],
+      "lines" : [ "name: \"\"" ]
+    }
+  }, {
+    "id" : "text/template-description-absent-json",
+    "type" : "text",
+    "feature" : "template-description-absent-json",
+    "against" : "text/baseline",
+    "refused" : true,
+    "templateJson" : [ {
+      "at" : [ "schema:description" ],
+      "remove" : true
+    } ]
+  }, {
+    "id" : "text/template-description-absent-yaml",
+    "type" : "text",
+    "feature" : "template-description-absent-yaml",
+    "against" : "text/emptyContainerDescription",
+    "refused" : false,
+    "templateYaml" : {
+      "keep" : [ 19, 0 ],
+      "lines" : [ ]
+    }
+  }, {
+    "id" : "text/template-description-null",
+    "type" : "text",
+    "feature" : "template-description-null",
+    "against" : "text/baseline",
+    "refused" : true,
+    "templateJson" : [ {
+      "at" : [ "schema:description" ],
+      "set" : null
+    } ],
+    "templateYaml" : {
+      "keep" : [ 2, 17 ],
+      "lines" : [ "description: null" ]
+    }
+  }, {
+    "id" : "text/template-description-empty",
+    "type" : "text",
+    "feature" : "template-description-empty",
+    "against" : "text/emptyContainerDescription",
+    "refused" : false,
+    "templateJson" : [ ],
+    "templateYaml" : {
+      "keep" : [ 2, 17 ],
+      "lines" : [ "description: \"\"" ]
+    }
+  }, {
+    "id" : "text/element-title-absent",
+    "type" : "text",
+    "feature" : "element-title-absent",
+    "against" : "text/baseline",
+    "refused" : true,
+    "elementJson" : [ {
+      "at" : [ "title" ],
+      "remove" : true
+    } ]
+  }, {
+    "id" : "text/element-title-null",
+    "type" : "text",
+    "feature" : "element-title-null",
+    "against" : "text/baseline",
+    "refused" : true,
+    "elementJson" : [ {
+      "at" : [ "title" ],
+      "set" : null
+    } ]
+  }, {
+    "id" : "text/element-title-empty",
+    "type" : "text",
+    "feature" : "element-title-empty",
+    "against" : "text/baseline",
+    "refused" : false,
+    "elementJson" : [ {
+      "at" : [ "title" ],
+      "set" : ""
+    } ]
+  }, {
+    "id" : "text/element-name-absent",
+    "type" : "text",
+    "feature" : "element-name-absent",
+    "against" : "text/baseline",
+    "refused" : true,
+    "elementJson" : [ {
+      "at" : [ "schema:name" ],
+      "remove" : true
+    } ],
+    "elementYaml" : {
+      "keep" : [ 1, 18 ],
+      "lines" : [ ]
+    }
+  }, {
+    "id" : "text/element-name-null",
+    "type" : "text",
+    "feature" : "element-name-null",
+    "against" : "text/baseline",
+    "refused" : true,
+    "elementJson" : [ {
+      "at" : [ "schema:name" ],
+      "set" : null
+    } ],
+    "elementYaml" : {
+      "keep" : [ 1, 18 ],
+      "lines" : [ "name: null" ]
+    }
+  }, {
+    "id" : "text/element-name-empty",
+    "type" : "text",
+    "feature" : "element-name-empty",
+    "against" : "text/baseline",
+    "refused" : true,
+    "elementJson" : [ {
+      "at" : [ "schema:name" ],
+      "set" : ""
+    } ],
+    "elementYaml" : {
+      "keep" : [ 1, 18 ],
+      "lines" : [ "name: \"\"" ]
+    }
+  }, {
+    "id" : "text/element-description-absent-json",
+    "type" : "text",
+    "feature" : "element-description-absent-json",
+    "against" : "text/baseline",
+    "refused" : true,
+    "elementJson" : [ {
+      "at" : [ "schema:description" ],
+      "remove" : true
+    } ]
+  }, {
+    "id" : "text/element-description-absent-yaml",
+    "type" : "text",
+    "feature" : "element-description-absent-yaml",
+    "against" : "text/emptyContainerDescription",
+    "refused" : false,
+    "elementYaml" : {
+      "keep" : [ 19, 0 ],
+      "lines" : [ ]
+    }
+  }, {
+    "id" : "text/element-description-null",
+    "type" : "text",
+    "feature" : "element-description-null",
+    "against" : "text/baseline",
+    "refused" : true,
+    "elementJson" : [ {
+      "at" : [ "schema:description" ],
+      "set" : null
+    } ],
+    "elementYaml" : {
+      "keep" : [ 2, 17 ],
+      "lines" : [ "description: null" ]
+    }
+  }, {
+    "id" : "text/element-description-empty",
+    "type" : "text",
+    "feature" : "element-description-empty",
+    "against" : "text/emptyContainerDescription",
+    "refused" : false,
+    "elementJson" : [ ],
+    "elementYaml" : {
+      "keep" : [ 2, 17 ],
+      "lines" : [ "description: \"\"" ]
+    }
+  }, {
+    "id" : "text/template-child-title-absent",
+    "type" : "text",
+    "feature" : "template-child-title-absent",
+    "against" : "text/baseline",
+    "refused" : true,
+    "templateJson" : [ {
+      "at" : [ "properties", "property-key", "title" ],
+      "remove" : true
+    } ]
+  }, {
+    "id" : "text/template-child-title-null",
+    "type" : "text",
+    "feature" : "template-child-title-null",
+    "against" : "text/baseline",
+    "refused" : true,
+    "templateJson" : [ {
+      "at" : [ "properties", "property-key", "title" ],
+      "set" : null
+    } ]
+  }, {
+    "id" : "text/template-child-title-empty",
+    "type" : "text",
+    "feature" : "template-child-title-empty",
+    "against" : "text/baseline",
+    "refused" : false,
+    "templateJson" : [ {
+      "at" : [ "properties", "property-key", "title" ],
+      "set" : ""
+    } ]
+  }, {
+    "id" : "text/template-child-name-absent",
+    "type" : "text",
+    "feature" : "template-child-name-absent",
+    "against" : "text/baseline",
+    "refused" : true,
+    "templateJson" : [ {
+      "at" : [ "properties", "property-key", "schema:name" ],
+      "remove" : true
+    } ],
+    "templateYaml" : {
+      "keep" : [ 10, 9 ],
+      "lines" : [ ]
+    }
+  }, {
+    "id" : "text/template-child-name-null",
+    "type" : "text",
+    "feature" : "template-child-name-null",
+    "against" : "text/baseline",
+    "refused" : true,
+    "templateJson" : [ {
+      "at" : [ "properties", "property-key", "schema:name" ],
+      "set" : null
+    } ],
+    "templateYaml" : {
+      "keep" : [ 10, 9 ],
+      "lines" : [ "    name: null" ]
+    }
+  }, {
+    "id" : "text/template-child-name-empty",
+    "type" : "text",
+    "feature" : "template-child-name-empty",
+    "against" : "text/baseline",
+    "refused" : true,
+    "templateJson" : [ {
+      "at" : [ "properties", "property-key", "schema:name" ],
+      "set" : ""
+    } ],
+    "templateYaml" : {
+      "keep" : [ 10, 9 ],
+      "lines" : [ "    name: \"\"" ]
+    }
+  }, {
+    "id" : "text/template-child-description-absent-json",
+    "type" : "text",
+    "feature" : "template-child-description-absent-json",
+    "against" : "text/baseline",
+    "refused" : true,
+    "templateJson" : [ {
+      "at" : [ "properties", "property-key", "schema:description" ],
+      "remove" : true
+    } ]
+  }, {
+    "id" : "text/template-child-description-absent-yaml",
+    "type" : "text",
+    "feature" : "template-child-description-absent-yaml",
+    "against" : "text/emptyDescription",
+    "refused" : false,
+    "templateYaml" : {
+      "keep" : [ 19, 0 ],
+      "lines" : [ ]
+    }
+  }, {
+    "id" : "text/template-child-description-null",
+    "type" : "text",
+    "feature" : "template-child-description-null",
+    "against" : "text/baseline",
+    "refused" : true,
+    "templateJson" : [ {
+      "at" : [ "properties", "property-key", "schema:description" ],
+      "set" : null
+    } ],
+    "templateYaml" : {
+      "keep" : [ 11, 8 ],
+      "lines" : [ "    description: null" ]
+    }
+  }, {
+    "id" : "text/template-child-description-empty",
+    "type" : "text",
+    "feature" : "template-child-description-empty",
+    "against" : "text/emptyDescription",
+    "refused" : false,
+    "templateJson" : [ ],
+    "templateYaml" : {
+      "keep" : [ 11, 8 ],
+      "lines" : [ "    description: \"\"" ]
+    }
+  }, {
+    "id" : "text/element-child-title-absent",
+    "type" : "text",
+    "feature" : "element-child-title-absent",
+    "against" : "text/baseline",
+    "refused" : true,
+    "elementJson" : [ {
+      "at" : [ "properties", "property-key", "title" ],
+      "remove" : true
+    } ]
+  }, {
+    "id" : "text/element-child-title-null",
+    "type" : "text",
+    "feature" : "element-child-title-null",
+    "against" : "text/baseline",
+    "refused" : true,
+    "elementJson" : [ {
+      "at" : [ "properties", "property-key", "title" ],
+      "set" : null
+    } ]
+  }, {
+    "id" : "text/element-child-title-empty",
+    "type" : "text",
+    "feature" : "element-child-title-empty",
+    "against" : "text/baseline",
+    "refused" : false,
+    "elementJson" : [ {
+      "at" : [ "properties", "property-key", "title" ],
+      "set" : ""
+    } ]
+  }, {
+    "id" : "text/element-child-name-absent",
+    "type" : "text",
+    "feature" : "element-child-name-absent",
+    "against" : "text/baseline",
+    "refused" : true,
+    "elementJson" : [ {
+      "at" : [ "properties", "property-key", "schema:name" ],
+      "remove" : true
+    } ],
+    "elementYaml" : {
+      "keep" : [ 10, 9 ],
+      "lines" : [ ]
+    }
+  }, {
+    "id" : "text/element-child-name-null",
+    "type" : "text",
+    "feature" : "element-child-name-null",
+    "against" : "text/baseline",
+    "refused" : true,
+    "elementJson" : [ {
+      "at" : [ "properties", "property-key", "schema:name" ],
+      "set" : null
+    } ],
+    "elementYaml" : {
+      "keep" : [ 10, 9 ],
+      "lines" : [ "    name: null" ]
+    }
+  }, {
+    "id" : "text/element-child-name-empty",
+    "type" : "text",
+    "feature" : "element-child-name-empty",
+    "against" : "text/baseline",
+    "refused" : true,
+    "elementJson" : [ {
+      "at" : [ "properties", "property-key", "schema:name" ],
+      "set" : ""
+    } ],
+    "elementYaml" : {
+      "keep" : [ 10, 9 ],
+      "lines" : [ "    name: \"\"" ]
+    }
+  }, {
+    "id" : "text/element-child-description-absent-json",
+    "type" : "text",
+    "feature" : "element-child-description-absent-json",
+    "against" : "text/baseline",
+    "refused" : true,
+    "elementJson" : [ {
+      "at" : [ "properties", "property-key", "schema:description" ],
+      "remove" : true
+    } ]
+  }, {
+    "id" : "text/element-child-description-absent-yaml",
+    "type" : "text",
+    "feature" : "element-child-description-absent-yaml",
+    "against" : "text/emptyDescription",
+    "refused" : false,
+    "elementYaml" : {
+      "keep" : [ 19, 0 ],
+      "lines" : [ ]
+    }
+  }, {
+    "id" : "text/element-child-description-null",
+    "type" : "text",
+    "feature" : "element-child-description-null",
+    "against" : "text/baseline",
+    "refused" : true,
+    "elementJson" : [ {
+      "at" : [ "properties", "property-key", "schema:description" ],
+      "set" : null
+    } ],
+    "elementYaml" : {
+      "keep" : [ 11, 8 ],
+      "lines" : [ "    description: null" ]
+    }
+  }, {
+    "id" : "text/element-child-description-empty",
+    "type" : "text",
+    "feature" : "element-child-description-empty",
+    "against" : "text/emptyDescription",
+    "refused" : false,
+    "elementJson" : [ ],
+    "elementYaml" : {
+      "keep" : [ 11, 8 ],
+      "lines" : [ "    description: \"\"" ]
+    }
+  }, {
+    "id" : "text/default-number",
+    "type" : "text",
+    "feature" : "default-number",
+    "against" : "text/default",
+    "refused" : true,
+    "json" : [ {
+      "at" : [ "_valueConstraints", "defaultValue" ],
+      "set" : 7
+    } ],
+    "yaml" : {
+      "keep" : [ 7, 1 ],
+      "lines" : [ "default: 7" ]
+    }
+  }, {
+    "id" : "text/default-boolean",
+    "type" : "text",
+    "feature" : "default-boolean",
+    "against" : "text/default",
+    "refused" : true,
+    "json" : [ {
+      "at" : [ "_valueConstraints", "defaultValue" ],
+      "set" : true
+    } ],
+    "yaml" : {
+      "keep" : [ 7, 1 ],
+      "lines" : [ "default: true" ]
+    }
+  }, {
+    "id" : "text/default-list",
+    "type" : "text",
+    "feature" : "default-list",
+    "against" : "text/default",
+    "refused" : true,
+    "json" : [ {
+      "at" : [ "_valueConstraints", "defaultValue" ],
+      "set" : [ "Example" ]
+    } ],
+    "yaml" : {
+      "keep" : [ 7, 1 ],
+      "lines" : [ "default:", "  - \"Example\"" ]
+    }
+  }, {
+    "id" : "text/default-object",
+    "type" : "text",
+    "feature" : "default-object",
+    "against" : "text/default",
+    "refused" : true,
+    "json" : [ {
+      "at" : [ "_valueConstraints", "defaultValue" ],
+      "set" : {
+        "@value" : "Example"
+      }
+    } ],
+    "yaml" : {
+      "keep" : [ 7, 1 ],
+      "lines" : [ "default:", "  value: \"Example\"" ]
+    }
+  }, {
+    "id" : "text/default-empty-json",
+    "type" : "text",
+    "feature" : "default-empty-json",
+    "against" : "text/baseline",
+    "refused" : false,
+    "json" : [ {
+      "at" : [ "_valueConstraints", "defaultValue" ],
+      "set" : ""
+    } ]
+  }, {
+    "id" : "text/default-empty-yaml",
+    "type" : "text",
+    "feature" : "default-empty-yaml",
+    "against" : "text/default",
+    "refused" : true,
+    "yaml" : {
+      "keep" : [ 7, 1 ],
+      "lines" : [ "default: \"\"" ]
+    }
+  }, {
+    "id" : "temporal/default-empty-json",
+    "type" : "temporal",
+    "feature" : "default-empty-json",
+    "against" : "temporal/baseline",
+    "refused" : false,
+    "json" : [ {
+      "at" : [ "_valueConstraints", "defaultValue" ],
+      "set" : ""
+    } ]
+  }, {
+    "id" : "temporal/default-empty-yaml",
+    "type" : "temporal",
+    "feature" : "default-empty-yaml",
+    "against" : "temporal/default",
+    "refused" : true,
+    "yaml" : {
+      "keep" : [ 9, 1 ],
+      "lines" : [ "default: \"\"" ]
+    }
+  }, {
+    "id" : "controlledTerm/default-without-term",
+    "type" : "controlledTerm",
+    "feature" : "default-without-term",
+    "against" : "controlledTerm/default",
+    "refused" : true,
+    "json" : [ {
+      "at" : [ "_valueConstraints", "defaultValue", "termUri" ],
+      "remove" : true
+    } ],
+    "yaml" : {
+      "keep" : [ 9, 2 ],
+      "lines" : [ ]
+    }
+  }, {
+    "id" : "controlledTerm/default-list",
+    "type" : "controlledTerm",
+    "feature" : "default-list",
+    "against" : "controlledTerm/default",
+    "refused" : true,
+    "json" : [ {
+      "at" : [ "_valueConstraints", "defaultValue" ],
+      "set" : [ {
+        "termUri" : "https://example.org/term",
+        "rdfs:label" : "Term"
+      } ]
+    } ],
+    "yaml" : {
+      "keep" : [ 9, 1 ],
+      "lines" : [ "  - value: \"https://example.org/term\"", "    label: \"Term\"" ]
+    }
+  }, {
+    "id" : "controlledTerm/default-boolean",
+    "type" : "controlledTerm",
+    "feature" : "default-boolean",
+    "against" : "controlledTerm/default",
+    "refused" : true,
+    "json" : [ {
+      "at" : [ "_valueConstraints", "defaultValue" ],
+      "set" : true
+    } ],
+    "yaml" : {
+      "keep" : [ 8, 1 ],
+      "lines" : [ "default: true" ]
+    }
+  }, {
+    "id" : "controlledTerm/default-without-label",
+    "type" : "controlledTerm",
+    "feature" : "default-without-label",
+    "against" : "controlledTerm/default",
+    "refused" : true,
+    "json" : [ {
+      "at" : [ "_valueConstraints", "defaultValue", "rdfs:label" ],
+      "remove" : true
+    } ],
+    "yaml" : {
+      "keep" : [ 10, 1 ],
+      "lines" : [ ]
+    }
+  }, {
+    "id" : "controlledTerm/default-empty-label",
+    "type" : "controlledTerm",
+    "feature" : "default-empty-label",
+    "against" : "controlledTerm/default",
+    "refused" : true,
+    "json" : [ {
+      "at" : [ "_valueConstraints", "defaultValue", "rdfs:label" ],
+      "set" : ""
+    } ],
+    "yaml" : {
+      "keep" : [ 10, 1 ],
+      "lines" : [ "  label: \"\"" ]
+    }
+  }, {
+    "id" : "controlledTerm/default-number-label",
+    "type" : "controlledTerm",
+    "feature" : "default-number-label",
+    "against" : "controlledTerm/default",
+    "refused" : true,
+    "json" : [ {
+      "at" : [ "_valueConstraints", "defaultValue", "rdfs:label" ],
+      "set" : 5
+    } ],
+    "yaml" : {
+      "keep" : [ 10, 1 ],
+      "lines" : [ "  label: 5" ]
+    }
+  }, {
+    "id" : "controlledTerm/default-text-json",
+    "type" : "controlledTerm",
+    "feature" : "default-text-json",
+    "against" : "controlledTerm/baseline",
+    "refused" : false,
+    "json" : [ {
+      "at" : [ "_valueConstraints", "defaultValue" ],
+      "set" : "https://example.org/term"
+    } ]
+  }, {
+    "id" : "controlledTerm/default-text-yaml",
+    "type" : "controlledTerm",
+    "feature" : "default-text-yaml",
+    "against" : "controlledTerm/default",
+    "refused" : true,
+    "yaml" : {
+      "keep" : [ 8, 1 ],
+      "lines" : [ "default: \"https://example.org/term\"" ]
+    }
+  }, {
+    "id" : "controlledTerm/default-number-json",
+    "type" : "controlledTerm",
+    "feature" : "default-number-json",
+    "against" : "controlledTerm/baseline",
+    "refused" : false,
+    "json" : [ {
+      "at" : [ "_valueConstraints", "defaultValue" ],
+      "set" : 7
+    } ]
+  }, {
+    "id" : "controlledTerm/default-number-yaml",
+    "type" : "controlledTerm",
+    "feature" : "default-number-yaml",
+    "against" : "controlledTerm/default",
+    "refused" : true,
+    "yaml" : {
+      "keep" : [ 8, 1 ],
+      "lines" : [ "default: 7" ]
+    }
+  }, {
+    "id" : "text/template-children-text",
+    "type" : "text",
+    "feature" : "template-children-text",
+    "against" : "text/baseline",
+    "refused" : true,
+    "templateYaml" : {
+      "keep" : [ 7, 1 ],
+      "lines" : [ "children: \"property-key\"" ]
+    }
+  }, {
+    "id" : "text/template-children-mapping",
+    "type" : "text",
+    "feature" : "template-children-mapping",
+    "against" : "text/baseline",
+    "refused" : true,
+    "templateYaml" : {
+      "keep" : [ 8, 11 ],
+      "lines" : [ "  property-key:" ]
+    }
+  }, {
+    "id" : "text/element-children-text",
+    "type" : "text",
+    "feature" : "element-children-text",
+    "against" : "text/baseline",
+    "refused" : true,
+    "elementYaml" : {
+      "keep" : [ 7, 1 ],
+      "lines" : [ "children: \"property-key\"" ]
+    }
+  }, {
+    "id" : "text/element-children-mapping",
+    "type" : "text",
+    "feature" : "element-children-mapping",
+    "against" : "text/baseline",
+    "refused" : true,
+    "elementYaml" : {
+      "keep" : [ 8, 11 ],
+      "lines" : [ "  property-key:" ]
+    }
+  }, {
+    "id" : "text/hidden-text",
+    "type" : "text",
+    "feature" : "hidden-text",
+    "against" : "text/hidden",
+    "refused" : true,
+    "json" : [ {
+      "at" : [ "_ui", "hidden" ],
+      "set" : "true"
+    } ],
+    "yaml" : {
+      "keep" : [ 7, 1 ],
+      "lines" : [ "hidden: \"true\"" ]
+    }
+  }, {
+    "id" : "text/hidden-number",
+    "type" : "text",
+    "feature" : "hidden-number",
+    "against" : "text/hidden",
+    "refused" : true,
+    "json" : [ {
+      "at" : [ "_ui", "hidden" ],
+      "set" : 1
+    } ],
+    "yaml" : {
+      "keep" : [ 7, 1 ],
+      "lines" : [ "hidden: 1" ]
+    }
+  }, {
+    "id" : "text/hidden-null-json",
+    "type" : "text",
+    "feature" : "hidden-null-json",
+    "against" : "text/baseline",
+    "refused" : false,
+    "json" : [ {
+      "at" : [ "_ui", "hidden" ],
+      "set" : null
+    } ]
+  }, {
+    "id" : "text/hidden-null-yaml",
+    "type" : "text",
+    "feature" : "hidden-null-yaml",
+    "against" : "text/hidden",
+    "refused" : true,
+    "yaml" : {
+      "keep" : [ 7, 1 ],
+      "lines" : [ "hidden: null" ]
+    }
+  }, {
+    "id" : "text/continuePreviousLine-text",
+    "type" : "text",
+    "feature" : "continuePreviousLine-text",
+    "against" : "text/continuePreviousLine",
+    "refused" : true,
+    "json" : [ {
+      "at" : [ "_ui", "continuePreviousLine" ],
+      "set" : "true"
+    } ],
+    "yaml" : {
+      "keep" : [ 7, 1 ],
+      "lines" : [ "continuePreviousLine: \"true\"" ]
+    }
+  }, {
+    "id" : "text/valueRecommendation-text",
+    "type" : "text",
+    "feature" : "valueRecommendation-text",
+    "against" : "text/valueRecommendation",
+    "refused" : true,
+    "json" : [ {
+      "at" : [ "_ui", "valueRecommendationEnabled" ],
+      "set" : "true"
+    } ],
+    "yaml" : {
+      "keep" : [ 7, 1 ],
+      "lines" : [ "valueRecommendation: \"true\"" ]
+    }
+  }, {
+    "id" : "text/required-text",
+    "type" : "text",
+    "feature" : "required-text",
+    "against" : "text/baseline",
+    "refused" : true,
+    "json" : [ {
+      "at" : [ "_valueConstraints", "requiredValue" ],
+      "set" : "true"
+    } ]
+  }, {
+    "id" : "text/required-null",
+    "type" : "text",
+    "feature" : "required-null",
+    "against" : "text/baseline",
+    "refused" : false,
+    "json" : [ {
+      "at" : [ "_valueConstraints", "requiredValue" ],
+      "set" : null
+    } ]
+  }, {
+    "id" : "text/template-child-required-text",
+    "type" : "text",
+    "feature" : "template-child-required-text",
+    "against" : "text/required",
+    "refused" : true,
+    "templateJson" : [ {
+      "at" : [ "properties", "property-key", "_valueConstraints", "requiredValue" ],
+      "set" : "true"
+    } ],
+    "templateYaml" : {
+      "keep" : [ 17, 3 ],
+      "lines" : [ "      required: \"true\"" ]
+    }
+  }, {
+    "id" : "text/template-child-required-null-json",
+    "type" : "text",
+    "feature" : "template-child-required-null-json",
+    "against" : "text/baseline",
+    "refused" : false,
+    "templateJson" : [ {
+      "at" : [ "properties", "property-key", "_valueConstraints", "requiredValue" ],
+      "set" : null
+    } ]
+  }, {
+    "id" : "text/template-child-required-null-yaml",
+    "type" : "text",
+    "feature" : "template-child-required-null-yaml",
+    "against" : "text/required",
+    "refused" : true,
+    "templateYaml" : {
+      "keep" : [ 17, 3 ],
+      "lines" : [ "      required: null" ]
+    }
+  }, {
+    "id" : "text/template-child-recommended-number",
+    "type" : "text",
+    "feature" : "template-child-recommended-number",
+    "against" : "text/recommended",
+    "refused" : true,
+    "templateJson" : [ {
+      "at" : [ "properties", "property-key", "_valueConstraints", "recommendedValue" ],
+      "set" : 1
+    } ],
+    "templateYaml" : {
+      "keep" : [ 17, 3 ],
+      "lines" : [ "      recommended: 1" ]
+    }
+  }, {
+    "id" : "text/template-child-multiple-text",
+    "type" : "text",
+    "feature" : "template-child-multiple-text",
+    "against" : "text/baseline",
+    "refused" : true,
+    "templateYaml" : {
+      "keep" : [ 19, 1 ],
+      "lines" : [ "      multiple: \"true\"" ]
+    }
+  }, {
+    "id" : "multipleList/multipleChoice-text",
+    "type" : "multipleList",
+    "feature" : "multipleChoice-text",
+    "against" : "multipleList/baseline",
+    "refused" : true,
+    "json" : [ {
+      "at" : [ "_valueConstraints", "multipleChoice" ],
+      "set" : "true"
+    } ]
+  }, {
+    "id" : "singleList/option-selected-text",
+    "type" : "singleList",
+    "feature" : "option-selected-text",
+    "against" : "singleList/options",
+    "refused" : true,
+    "json" : [ {
+      "at" : [ "_valueConstraints", "literals" ],
+      "set" : [ {
+        "label" : "First",
+        "selectedByDefault" : "true"
+      }, {
+        "label" : "Second",
+        "selectedByDefault" : false
+      } ]
+    } ],
+    "yaml" : {
+      "keep" : [ 9, 3 ],
+      "lines" : [ "    selected: \"true\"" ]
+    }
+  }, {
+    "id" : "text/name-number",
+    "type" : "text",
+    "feature" : "name-number",
+    "against" : "text/baseline",
+    "refused" : true,
+    "json" : [ {
+      "at" : [ "schema:name" ],
+      "set" : 5
+    } ],
+    "yaml" : {
+      "keep" : [ 1, 6 ],
+      "lines" : [ "name: 5" ]
+    }
+  }, {
+    "id" : "text/description-boolean",
+    "type" : "text",
+    "feature" : "description-boolean",
+    "against" : "text/baseline",
+    "refused" : true,
+    "json" : [ {
+      "at" : [ "schema:description" ],
+      "set" : true
+    } ],
+    "yaml" : {
+      "keep" : [ 2, 5 ],
+      "lines" : [ "description: true" ]
+    }
+  }, {
+    "id" : "text/title-number",
+    "type" : "text",
+    "feature" : "title-number",
+    "against" : "text/baseline",
+    "refused" : true,
+    "json" : [ {
+      "at" : [ "title" ],
+      "set" : 5
+    } ]
+  }, {
+    "id" : "text/regex-number",
+    "type" : "text",
+    "feature" : "regex-number",
+    "against" : "text/regex",
+    "refused" : true,
+    "json" : [ {
+      "at" : [ "_valueConstraints", "regex" ],
+      "set" : 5
+    } ],
+    "yaml" : {
+      "keep" : [ 7, 1 ],
+      "lines" : [ "regex: 5" ]
+    }
+  }, {
+    "id" : "text/regex-null-json",
+    "type" : "text",
+    "feature" : "regex-null-json",
+    "against" : "text/baseline",
+    "refused" : false,
+    "json" : [ {
+      "at" : [ "_valueConstraints", "regex" ],
+      "set" : null
+    } ]
+  }, {
+    "id" : "text/regex-null-yaml",
+    "type" : "text",
+    "feature" : "regex-null-yaml",
+    "against" : "text/regex",
+    "refused" : true,
+    "yaml" : {
+      "keep" : [ 7, 1 ],
+      "lines" : [ "regex: null" ]
+    }
+  }, {
+    "id" : "text/length-min-text",
+    "type" : "text",
+    "feature" : "length-min-text",
+    "against" : "text/length-min",
+    "refused" : true,
+    "json" : [ {
+      "at" : [ "_valueConstraints", "minLength" ],
+      "set" : "20"
+    } ],
+    "yaml" : {
+      "keep" : [ 7, 1 ],
+      "lines" : [ "minLength: \"20\"" ]
+    }
+  }, {
+    "id" : "text/length-min-fraction",
+    "type" : "text",
+    "feature" : "length-min-fraction",
+    "against" : "text/length-min",
+    "refused" : true,
+    "json" : [ {
+      "at" : [ "_valueConstraints", "minLength" ],
+      "set" : 20.5
+    } ],
+    "yaml" : {
+      "keep" : [ 7, 1 ],
+      "lines" : [ "minLength: 20.5" ]
+    }
+  }, {
+    "id" : "text/length-min-beyond-int",
+    "type" : "text",
+    "feature" : "length-min-beyond-int",
+    "against" : "text/length-min",
+    "refused" : true,
+    "json" : [ {
+      "at" : [ "_valueConstraints", "minLength" ],
+      "set" : 3000000000
+    } ],
+    "yaml" : {
+      "keep" : [ 7, 1 ],
+      "lines" : [ "minLength: 3000000000" ]
+    }
+  }, {
+    "id" : "text/length-min-boolean",
+    "type" : "text",
+    "feature" : "length-min-boolean",
+    "against" : "text/length-min",
+    "refused" : true,
+    "json" : [ {
+      "at" : [ "_valueConstraints", "minLength" ],
+      "set" : true
+    } ],
+    "yaml" : {
+      "keep" : [ 7, 1 ],
+      "lines" : [ "minLength: true" ]
+    }
+  }, {
+    "id" : "text/length-min-null-json",
+    "type" : "text",
+    "feature" : "length-min-null-json",
+    "against" : "text/baseline",
+    "refused" : false,
+    "json" : [ {
+      "at" : [ "_valueConstraints", "minLength" ],
+      "set" : null
+    } ]
+  }, {
+    "id" : "text/length-min-null-yaml",
+    "type" : "text",
+    "feature" : "length-min-null-yaml",
+    "against" : "text/length-min",
+    "refused" : true,
+    "yaml" : {
+      "keep" : [ 7, 1 ],
+      "lines" : [ "minLength: null" ]
+    }
+  }, {
+    "id" : "textarea/length-max-text",
+    "type" : "textarea",
+    "feature" : "length-max-text",
+    "against" : "textarea/length-max",
+    "refused" : true,
+    "json" : [ {
+      "at" : [ "_valueConstraints", "maxLength" ],
+      "set" : "500"
+    } ],
+    "yaml" : {
+      "keep" : [ 7, 1 ],
+      "lines" : [ "maxLength: \"500\"" ]
+    }
+  }, {
+    "id" : "numeric/decimalPlaces-text",
+    "type" : "numeric",
+    "feature" : "decimalPlaces-text",
+    "against" : "numeric/decimalPlaces",
+    "refused" : true,
+    "json" : [ {
+      "at" : [ "_valueConstraints", "decimalPlace" ],
+      "set" : "2"
+    } ],
+    "yaml" : {
+      "keep" : [ 8, 1 ],
+      "lines" : [ "decimalPlaces: \"2\"" ]
+    }
+  }, {
+    "id" : "numeric/decimalPlaces-fraction",
+    "type" : "numeric",
+    "feature" : "decimalPlaces-fraction",
+    "against" : "numeric/decimalPlaces",
+    "refused" : true,
+    "json" : [ {
+      "at" : [ "_valueConstraints", "decimalPlace" ],
+      "set" : 2.5
+    } ],
+    "yaml" : {
+      "keep" : [ 8, 1 ],
+      "lines" : [ "decimalPlaces: 2.5" ]
+    }
+  }, {
+    "id" : "numeric/unit-number",
+    "type" : "numeric",
+    "feature" : "unit-number",
+    "against" : "numeric/unit",
+    "refused" : true,
+    "json" : [ {
+      "at" : [ "_valueConstraints", "unitOfMeasure" ],
+      "set" : 5
+    } ],
+    "yaml" : {
+      "keep" : [ 8, 1 ],
+      "lines" : [ "unit: 5" ]
+    }
+  }, {
+    "id" : "numeric/decimalPlaces-byte",
+    "type" : "numeric",
+    "feature" : "decimalPlaces-byte",
+    "against" : "numeric/decimalPlaces",
+    "refused" : true,
+    "mentioning" : "cannot have decimal places",
+    "json" : [ {
+      "at" : [ "_valueConstraints", "numberType" ],
+      "set" : "xsd:byte"
+    } ],
+    "yaml" : {
+      "keep" : [ 7, 2 ],
+      "lines" : [ "datatype: xsd:byte" ]
+    }
+  }, {
+    "id" : "numeric/decimalPlaces-short",
+    "type" : "numeric",
+    "feature" : "decimalPlaces-short",
+    "against" : "numeric/decimalPlaces",
+    "refused" : true,
+    "mentioning" : "cannot have decimal places",
+    "json" : [ {
+      "at" : [ "_valueConstraints", "numberType" ],
+      "set" : "xsd:short"
+    } ],
+    "yaml" : {
+      "keep" : [ 7, 2 ],
+      "lines" : [ "datatype: xsd:short" ]
+    }
+  }, {
+    "id" : "numeric/decimalPlaces-int",
+    "type" : "numeric",
+    "feature" : "decimalPlaces-int",
+    "against" : "numeric/decimalPlaces",
+    "refused" : true,
+    "mentioning" : "cannot have decimal places",
+    "json" : [ {
+      "at" : [ "_valueConstraints", "numberType" ],
+      "set" : "xsd:int"
+    } ],
+    "yaml" : {
+      "keep" : [ 7, 2 ],
+      "lines" : [ "datatype: xsd:int" ]
+    }
+  }, {
+    "id" : "numeric/decimalPlaces-long",
+    "type" : "numeric",
+    "feature" : "decimalPlaces-long",
+    "against" : "numeric/decimalPlaces",
+    "refused" : true,
+    "mentioning" : "cannot have decimal places",
+    "json" : [ {
+      "at" : [ "_valueConstraints", "numberType" ],
+      "set" : "xsd:long"
+    } ],
+    "yaml" : {
+      "keep" : [ 7, 2 ],
+      "lines" : [ "datatype: xsd:long" ]
+    }
+  }, {
+    "id" : "numeric/template-child-decimalPlaces-long",
+    "type" : "numeric",
+    "feature" : "template-child-decimalPlaces-long",
+    "against" : "numeric/decimalPlaces",
+    "refused" : true,
+    "mentioning" : "cannot have decimal places",
+    "templateJson" : [ {
+      "at" : [ "properties", "property-key", "_valueConstraints", "numberType" ],
+      "set" : "xsd:long"
+    } ],
+    "templateYaml" : {
+      "keep" : [ 16, 5 ],
+      "lines" : [ "    datatype: xsd:long" ]
+    }
+  }, {
+    "id" : "numeric/element-child-decimalPlaces-long",
+    "type" : "numeric",
+    "feature" : "element-child-decimalPlaces-long",
+    "against" : "numeric/decimalPlaces",
+    "refused" : true,
+    "mentioning" : "cannot have decimal places",
+    "elementJson" : [ {
+      "at" : [ "properties", "property-key", "_valueConstraints", "numberType" ],
+      "set" : "xsd:long"
+    } ],
+    "elementYaml" : {
+      "keep" : [ 16, 5 ],
+      "lines" : [ "    datatype: xsd:long" ]
+    }
+  }, {
+    "id" : "text/template-header-number",
+    "type" : "text",
+    "feature" : "template-header-number",
+    "against" : "text/baseline",
+    "refused" : true,
+    "templateJson" : [ {
+      "at" : [ "_ui", "header" ],
+      "set" : 5
+    } ]
+  }, {
+    "id" : "text/template-footer-boolean",
+    "type" : "text",
+    "feature" : "template-footer-boolean",
+    "against" : "text/baseline",
+    "refused" : true,
+    "templateJson" : [ {
+      "at" : [ "_ui", "footer" ],
+      "set" : true
+    } ]
+  }, {
+    "id" : "text/language-number",
+    "type" : "text",
+    "feature" : "language-number",
+    "against" : "text/baseline",
+    "refused" : false,
+    "json" : [ {
+      "at" : [ "@context", "@language" ],
+      "set" : 5
+    } ]
+  }, {
+    "id" : "text/language-object",
+    "type" : "text",
+    "feature" : "language-object",
+    "against" : "text/baseline",
+    "refused" : false,
+    "json" : [ {
+      "at" : [ "@context", "@language" ],
+      "set" : {
+        "@value" : "fr"
+      }
+    } ]
+  }, {
+    "id" : "text/template-language-number",
+    "type" : "text",
+    "feature" : "template-language-number",
+    "against" : "text/baseline",
+    "refused" : false,
+    "templateJson" : [ {
+      "at" : [ "@context", "@language" ],
+      "set" : 5
+    } ]
+  }, {
+    "id" : "text/element-language-number",
+    "type" : "text",
+    "feature" : "element-language-number",
+    "against" : "text/baseline",
+    "refused" : false,
+    "elementJson" : [ {
+      "at" : [ "@context", "@language" ],
+      "set" : 5
+    } ]
+  }, {
+    "id" : "text/template-child-language-number",
+    "type" : "text",
+    "feature" : "template-child-language-number",
+    "against" : "text/baseline",
+    "refused" : false,
+    "templateJson" : [ {
+      "at" : [ "properties", "property-key", "@context", "@language" ],
+      "set" : 5
+    } ]
+  }, {
+    "id" : "controlledTerm/ontology-iri-null-json",
+    "type" : "controlledTerm",
+    "feature" : "ontology-iri-null-json",
+    "against" : "controlledTerm/ontology",
+    "refused" : false,
+    "json" : [ {
+      "at" : [ "_valueConstraints", "ontologies" ],
+      "set" : [ {
+        "uri" : "https://data.bioontology.org/ontologies/DOID",
+        "acronym" : "DOID",
+        "name" : "Disease Ontology",
+        "iri" : null
+      } ]
+    } ]
+  }, {
+    "id" : "controlledTerm/ontology-iri-null-yaml",
+    "type" : "controlledTerm",
+    "feature" : "ontology-iri-null-yaml",
+    "against" : "controlledTerm/ontology",
+    "refused" : true,
+    "yaml" : {
+      "keep" : [ 12, 1 ],
+      "lines" : [ "    sourceIri: null" ]
+    }
+  }, {
+    "id" : "controlledTerm/ontology-iri-empty-json",
+    "type" : "controlledTerm",
+    "feature" : "ontology-iri-empty-json",
+    "against" : "controlledTerm/ontology",
+    "refused" : false,
+    "json" : [ {
+      "at" : [ "_valueConstraints", "ontologies" ],
+      "set" : [ {
+        "uri" : "https://data.bioontology.org/ontologies/DOID",
+        "acronym" : "DOID",
+        "name" : "Disease Ontology",
+        "iri" : ""
+      } ]
+    } ]
+  }, {
+    "id" : "controlledTerm/class-iri-null",
+    "type" : "controlledTerm",
+    "feature" : "class-iri-null",
+    "against" : "controlledTerm/class",
+    "refused" : false,
+    "json" : [ {
+      "at" : [ "_valueConstraints", "classes" ],
+      "set" : [ {
+        "uri" : "http://purl.obolibrary.org/obo/DOID_530",
+        "source" : "DOID",
+        "label" : "eyelid disease",
+        "prefLabel" : "eyelid disease",
+        "type" : "OntologyClass",
+        "iri" : null
+      } ]
+    } ]
+  }, {
+    "id" : "controlledTerm/ontology-iri-empty-yaml",
+    "type" : "controlledTerm",
+    "feature" : "ontology-iri-empty-yaml",
+    "against" : "controlledTerm/ontology",
+    "refused" : true,
+    "mentioning" : "sourceIri",
+    "yaml" : {
+      "keep" : [ 12, 1 ],
+      "lines" : [ "    sourceIri: \"\"" ]
+    }
+  }, {
+    "id" : "controlledTerm/class-iri-empty-yaml",
+    "type" : "controlledTerm",
+    "feature" : "class-iri-empty-yaml",
+    "against" : "controlledTerm/class",
+    "refused" : true,
+    "mentioning" : "sourceIri",
+    "yaml" : {
+      "keep" : [ 14, 1 ],
+      "lines" : [ "    sourceIri: \"\"" ]
+    }
+  }, {
+    "id" : "controlledTerm/branch-iri-empty-yaml",
+    "type" : "controlledTerm",
+    "feature" : "branch-iri-empty-yaml",
+    "against" : "controlledTerm/branch",
+    "refused" : true,
+    "mentioning" : "sourceIri",
+    "yaml" : {
+      "keep" : [ 15, 1 ],
+      "lines" : [ "    sourceIri: \"\"" ]
+    }
+  }, {
+    "id" : "controlledTerm/valueSet-iri-empty-yaml",
+    "type" : "controlledTerm",
+    "feature" : "valueSet-iri-empty-yaml",
+    "against" : "controlledTerm/valueSet",
+    "refused" : true,
+    "mentioning" : "sourceIri",
+    "yaml" : {
+      "keep" : [ 13, 1 ],
+      "lines" : [ "    sourceIri: \"\"" ]
+    }
+  }, {
+    "id" : "controlledTerm/action-iri-empty-yaml",
+    "type" : "controlledTerm",
+    "feature" : "action-iri-empty-yaml",
+    "against" : "controlledTerm/actions",
+    "refused" : true,
+    "mentioning" : "sourceIri",
+    "yaml" : {
+      "keep" : [ 16, 3 ],
+      "lines" : [ "    sourceIri: \"\"" ]
+    }
+  }, {
+    "id" : "controlledTerm/action-iri-absent-yaml",
+    "type" : "controlledTerm",
+    "feature" : "action-iri-absent-yaml",
+    "against" : "controlledTerm/actions",
+    "refused" : true,
+    "yaml" : {
+      "keep" : [ 16, 3 ],
+      "lines" : [ ]
+    }
+  }, {
+    "id" : "text/preferred-label-number",
+    "type" : "text",
+    "feature" : "preferred-label-number",
+    "against" : "text/labels",
+    "refused" : true,
+    "json" : [ {
+      "at" : [ "skos:prefLabel" ],
+      "set" : 5
+    } ],
+    "yaml" : {
+      "keep" : [ 7, 4 ],
+      "lines" : [ "prefLabel: 5" ]
+    }
+  }, {
+    "id" : "text/preferred-label-null-json",
+    "type" : "text",
+    "feature" : "preferred-label-null-json",
+    "against" : "text/baseline",
+    "refused" : false,
+    "json" : [ {
+      "at" : [ "skos:prefLabel" ],
+      "set" : null
+    } ]
+  }, {
+    "id" : "text/preferred-label-null-yaml",
+    "type" : "text",
+    "feature" : "preferred-label-null-yaml",
+    "against" : "text/baseline",
+    "refused" : true,
+    "yaml" : {
+      "keep" : [ 3, 5 ],
+      "lines" : [ "prefLabel: null" ]
+    }
+  }, {
+    "id" : "text/alternate-label-number-entry",
+    "type" : "text",
+    "feature" : "alternate-label-number-entry",
+    "against" : "text/labels",
+    "refused" : true,
+    "json" : [ {
+      "at" : [ "skos:altLabel" ],
+      "set" : [ "Alternate", 5 ]
+    } ]
+  }, {
+    "id" : "text/alternate-label-text-json",
+    "type" : "text",
+    "feature" : "alternate-label-text-json",
+    "against" : "text/alternateLabel",
+    "refused" : false,
+    "json" : [ {
+      "at" : [ "skos:altLabel" ],
+      "set" : "Alternate"
+    } ]
+  }, {
+    "id" : "text/alternate-label-text-yaml",
+    "type" : "text",
+    "feature" : "alternate-label-text-yaml",
+    "against" : "text/baseline",
+    "refused" : false,
+    "yaml" : {
+      "keep" : [ 7, 1 ],
+      "lines" : [ "altLabels: \"Alternate\"" ]
+    }
+  }, {
+    "id" : "text/alternate-label-empty-text",
+    "type" : "text",
+    "feature" : "alternate-label-empty-text",
+    "against" : "text/baseline",
+    "refused" : false,
+    "json" : [ {
+      "at" : [ "skos:altLabel" ],
+      "set" : ""
+    } ],
+    "yaml" : {
+      "keep" : [ 3, 5 ],
+      "lines" : [ "altLabels: \"\"" ]
+    }
+  }, {
+    "id" : "text/alternate-label-number-json",
+    "type" : "text",
+    "feature" : "alternate-label-number-json",
+    "against" : "text/baseline",
+    "refused" : true,
+    "json" : [ {
+      "at" : [ "skos:altLabel" ],
+      "set" : 5
+    } ]
+  }, {
+    "id" : "text/alternate-label-number-yaml",
+    "type" : "text",
+    "feature" : "alternate-label-number-yaml",
+    "against" : "text/baseline",
+    "refused" : false,
+    "yaml" : {
+      "keep" : [ 3, 5 ],
+      "lines" : [ "altLabels: 5" ]
+    }
+  }, {
+    "id" : "text/template-child-label-number",
+    "type" : "text",
+    "feature" : "template-child-label-number",
+    "against" : "text/baseline",
+    "refused" : true,
+    "templateJson" : [ {
+      "at" : [ "_ui", "propertyLabels", "property-key" ],
+      "set" : 5
+    } ],
+    "templateYaml" : {
+      "keep" : [ 17, 2 ],
+      "lines" : [ "      overrideLabel: 5" ]
+    }
+  }, {
+    "id" : "text/template-child-description-boolean",
+    "type" : "text",
+    "feature" : "template-child-description-boolean",
+    "against" : "text/baseline",
+    "refused" : true,
+    "templateJson" : [ {
+      "at" : [ "_ui", "propertyDescriptions", "property-key" ],
+      "set" : true
+    } ],
+    "templateYaml" : {
+      "keep" : [ 18, 1 ],
+      "lines" : [ "      overrideDescription: true" ]
+    }
+  }, {
+    "id" : "text/template-child-labels-text",
+    "type" : "text",
+    "feature" : "template-child-labels-text",
+    "against" : "text/baseline",
+    "refused" : true,
+    "templateJson" : [ {
+      "at" : [ "_ui", "propertyLabels" ],
+      "set" : "Display label"
+    } ]
+  }, {
+    "id" : "text/template-child-descriptions-list",
+    "type" : "text",
+    "feature" : "template-child-descriptions-list",
+    "against" : "text/baseline",
+    "refused" : true,
+    "templateJson" : [ {
+      "at" : [ "_ui", "propertyDescriptions" ],
+      "set" : [ "Display description" ]
+    } ]
+  }, {
+    "id" : "text/element-child-label-number",
+    "type" : "text",
+    "feature" : "element-child-label-number",
+    "against" : "text/baseline",
+    "refused" : true,
+    "elementJson" : [ {
+      "at" : [ "_ui", "propertyLabels", "property-key" ],
+      "set" : 5
+    } ],
+    "elementYaml" : {
+      "keep" : [ 17, 2 ],
+      "lines" : [ "      overrideLabel: 5" ]
+    }
+  }, {
+    "id" : "text/element-child-description-boolean",
+    "type" : "text",
+    "feature" : "element-child-description-boolean",
+    "against" : "text/baseline",
+    "refused" : true,
+    "elementJson" : [ {
+      "at" : [ "_ui", "propertyDescriptions", "property-key" ],
+      "set" : true
+    } ],
+    "elementYaml" : {
+      "keep" : [ 18, 1 ],
+      "lines" : [ "      overrideDescription: true" ]
+    }
+  }, {
+    "id" : "text/element-child-labels-text",
+    "type" : "text",
+    "feature" : "element-child-labels-text",
+    "against" : "text/baseline",
+    "refused" : true,
+    "elementJson" : [ {
+      "at" : [ "_ui", "propertyLabels" ],
+      "set" : "Display label"
+    } ]
+  }, {
+    "id" : "text/element-child-descriptions-list",
+    "type" : "text",
+    "feature" : "element-child-descriptions-list",
+    "against" : "text/baseline",
+    "refused" : true,
+    "elementJson" : [ {
+      "at" : [ "_ui", "propertyDescriptions" ],
+      "set" : [ "Display description" ]
+    } ]
   } ]
 }

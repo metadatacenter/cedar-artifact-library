@@ -146,8 +146,7 @@ record FieldUiRecord(FieldInputType inputType, boolean hidden, boolean continueP
 {
   public FieldUiRecord
   {
-    if (inputType == null)
-      throw new IllegalArgumentException("Field input type is null in " + FieldUi.class.getName());
+    java.util.Objects.requireNonNull(inputType, "inputType must not be null");
 
     if (inputType.isStatic())
       throw new IllegalArgumentException(

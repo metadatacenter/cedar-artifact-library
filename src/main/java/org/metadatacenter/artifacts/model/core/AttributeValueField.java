@@ -33,7 +33,10 @@ public sealed interface AttributeValueField extends FieldSchemaArtifact
       internalName, internalDescription);
   }
 
-  /** A list of attributes by nature, like a checkbox, so a stated lower bound is the only one it has. */
+  /**
+   * A list of attributes by nature, like a checkbox, so a stated lower bound is the only one it has.
+   * The field is always multiple, whatever a builder or a reader passes for {@code isMultiple}.
+   */
   @Override default boolean isMultipleByNature() {return true;}
 
   static AttributeValueFieldBuilder builder() {return new AttributeValueFieldBuilder();}
@@ -136,6 +139,8 @@ record AttributeValueFieldRecord(LinkedHashMap<String, URI> jsonLdContext, List<
   public AttributeValueFieldRecord
   {
     java.util.Objects.requireNonNull(extensions, "extensions");
+    FieldSchemaArtifactInvariants.validateMetadata(this, jsonLdId, description, identifier, version, status,
+      previousVersion, derivedFrom, createdBy, modifiedBy, createdOn, lastUpdatedOn, internalName, internalDescription);
     FieldSchemaArtifactInvariants.validate(this, name, jsonLdContext, jsonLdTypes,
       preferredLabel, alternateLabels, minItems, maxItems, propertyUri, language,
       fieldUi, valueConstraints, annotations);
@@ -146,6 +151,13 @@ record AttributeValueFieldRecord(LinkedHashMap<String, URI> jsonLdContext, List<
     // Whoever fills in an instance names its attributes, so no template can require some.
     if (minItems.isPresent() && minItems.get() > 0)
       throw new IllegalStateException("minItems must be zero in attribute-value field " + name);
+
+    minItems = FieldSchemaArtifactInvariants.heldMinItems(true, minItems);
+
+    // Every document holds the field's attributes in a list, and no writer states the field as
+    // multiple or not. The model holds it multiple whatever it was given, as a checkbox is, so the
+    // JSON reader, the YAML reader and the builder agree.
+    isMultiple = true;
 
     jsonLdContext = FieldSchemaArtifactInvariants.canonicalContext(fieldUi);
     jsonLdTypes = List.copyOf(jsonLdTypes);

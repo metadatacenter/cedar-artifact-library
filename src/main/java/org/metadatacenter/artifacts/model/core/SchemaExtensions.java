@@ -10,7 +10,8 @@ import java.util.*;
 public record SchemaExtensions(LinkedHashMap<String, URI> prefixes, ObjectNode properties) {
   private static final Set<String> RESERVED = Set.of("xsd", "pav", "bibo", "oslc", "schema", "skos", "rdfs");
   public SchemaExtensions {
-    Objects.requireNonNull(prefixes); Objects.requireNonNull(properties);
+    Objects.requireNonNull(prefixes, "prefixes must not be null");
+    Objects.requireNonNull(properties, "properties must not be null");
     var sorted = new LinkedHashMap<String, URI>();
     for (String key : new TreeSet<>(prefixes.keySet())) sorted.put(key, prefixes.get(key));
     for (var entry : sorted.entrySet()) {

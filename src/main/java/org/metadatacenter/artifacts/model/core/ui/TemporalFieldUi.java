@@ -6,7 +6,9 @@ import org.metadatacenter.artifacts.model.core.fields.TemporalGranularity;
 
 import java.util.Optional;
 
-import static org.metadatacenter.model.ModelNodeNames.UI_TEMPORAL_GRANULARITY;
+import static org.metadatacenter.artifacts.model.core.ValidationHelper.validateOptionalFieldNotNull;
+import static org.metadatacenter.model.ModelNodeNames.UI_INPUT_TIME_FORMAT;
+import static org.metadatacenter.model.ModelNodeNames.UI_TIMEZONE_ENABLED;
 
 public non-sealed interface TemporalFieldUi extends FieldUi
 {
@@ -112,8 +114,10 @@ record TemporalFieldUiRecord(FieldInputType inputType, TemporalGranularity tempo
 {
   public TemporalFieldUiRecord
   {
-    if (temporalGranularity == null)
-      throw new IllegalStateException("Field " + UI_TEMPORAL_GRANULARITY + " must set for temporal fields in " + this);
+    java.util.Objects.requireNonNull(inputType, "inputType must not be null");
+    java.util.Objects.requireNonNull(temporalGranularity, "temporalGranularity must not be null");
+    validateOptionalFieldNotNull(this, inputTimeFormat, UI_INPUT_TIME_FORMAT);
+    validateOptionalFieldNotNull(this, timezoneEnabled, UI_TIMEZONE_ENABLED);
 
     // Time format and timezone apply only to time-bearing granularities; at a date-only
     // granularity (day, month, year) they are meaningless and are normalized away.

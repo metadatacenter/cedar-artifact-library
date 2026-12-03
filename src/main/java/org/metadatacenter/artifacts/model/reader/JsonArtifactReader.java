@@ -688,12 +688,17 @@ public class JsonArtifactReader implements ArtifactReader<ObjectNode> {
     }
   }
 
-  /** The keys a field's stored value schema lists as required, the items schema of a repeated field. */
+  /**
+   * The keys a field's stored value schema lists as required, the items schema of a repeated field.
+   * <p>
+   * Each entry is read as the server's validator reads it, as the text Jackson gives it: a string as
+   * itself, a number as its digits, a boolean or null as its literal, and an object or a list as the
+   * empty name. Draft-04 and the meta-schemas allow only strings, but a template can hold another value.
+   */
   private static List<String> storedRequiredKeys(JsonNode valueSchema) {
     List<String> required = new ArrayList<>();
-    valueSchema.path(JSON_SCHEMA_REQUIRED).forEach(key -> {
-      if (key.isTextual()) required.add(key.asText());
-    });
+    JsonNode stated = valueSchema.path(JSON_SCHEMA_REQUIRED);
+    if (stated.isArray()) stated.forEach(key -> required.add(key.asText()));
     return required;
   }
 
@@ -705,8 +710,8 @@ public class JsonArtifactReader implements ArtifactReader<ObjectNode> {
     refuseChildWithoutContext(sourceNode, path);
     if (sourceNode.has(JSON_LD_ID) && sourceNode.has(JSON_LD_VALUE))
       throw new ArtifactParseException("A field cannot contain both @id and @value", JSON_LD_VALUE, path);
-    if (sourceNode.path(JSON_LD_TYPE).isArray() && sourceNode.get(JSON_LD_TYPE).size() > 1)
-      throw new ArtifactParseException("A field value can have at most one @type", JSON_LD_TYPE, path);
+    // A value may state a list of types, which JSON-LD and the value schema allow and the validator
+    // accepts, whatever else the value holds. The model keeps the list as stated.
     JsonNode type = sourceNode.path(JSON_LD_TYPE);
     JsonNode statedType = type.isArray() && type.size() == 1 ? type.get(0) : type;
     // The empty string parses as a relative reference, yet it names no datatype.
@@ -982,7 +987,13 @@ public class JsonArtifactReader implements ArtifactReader<ObjectNode> {
 
       while (childKeys.hasNext()) {
         String childKey = childKeys.next();
-        if (!ARTIFACT_CONTEXT_ENTRIES.contains(childKey)) { // Ignore standard context entries
+        JsonNode declaration = sourceNode.path(JSON_SCHEMA_PROPERTIES).path(childKey);
+        if (JSON_SCHEMA_ARRAY.equals(declaration.path(JSON_SCHEMA_TYPE).asText())) {
+          declaration = declaration.path(JSON_SCHEMA_ITEMS);
+        }
+        if (!ARTIFACT_CONTEXT_ENTRIES.contains(childKey)
+            || (!ReservedNames.isReservedName(childKey) && declaration.has(JSON_LD_TYPE))) {
+          // A namespace prefix can also name a declared child; retain that child's property IRI.
           JsonNode enumNode = jsonSchemaContextSpecificationNode.get(childKey);
 
           if (enumNode != null) { // A property URI specification for a child is optional

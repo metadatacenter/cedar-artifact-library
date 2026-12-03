@@ -66,4 +66,9 @@ public non-sealed interface NumericFieldUi extends FieldUi
 }
 
 record NumericFieldUiRecord(FieldInputType inputType, boolean hidden, boolean continuePreviousLine) implements NumericFieldUi
-{}
+{
+  public NumericFieldUiRecord
+  {
+    java.util.Objects.requireNonNull(inputType, "inputType must not be null");
+  }
+}

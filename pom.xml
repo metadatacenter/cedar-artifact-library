@@ -5,12 +5,12 @@
   <parent>
     <groupId>org.metadatacenter</groupId>
     <artifactId>cedar-parent</artifactId>
-    <version>2.9.39</version>
+    <version>3.0.0</version>
   </parent>
 
   <groupId>org.metadatacenter</groupId>
   <artifactId>cedar-artifact-library</artifactId>
-  <version>2.9.39</version>
+  <version>3.0.0</version>
   <packaging>jar</packaging>
 
   <name>CEDAR Artifact Library</name>
@@ -224,5 +224,105 @@
     </plugins>
 
   </build>
+
+  <profiles>
+
+    <!-- The corpus verifiers check this library against the shared corpus in cedar-test-artifacts.
+         CorpusFixtureVerifier holds the corpus's committed fixtures to what the writers produce.
+         CorpusYamlTripVerifier writes every corpus artifact as JSON both directly and through YAML.
+         CorpusYamlKeyVerifier holds the record of the YAML keys the reader reads, which the
+         TypeScript library compares its own with. They are programs rather than tests, so this
+         profile runs them in the verify phase. Each runs in a JVM of its own, since each ends with
+         System.exit, and in this directory, since the key verifier reads its record by a relative
+         path. The profile is active when the corpus is checked out beside this repository, as CI and
+         a CEDAR_HOME checkout place it. -DskipTests skips them with the tests, and
+         -Dmaven.test.skip=true, which compiles no test classes, leaves the profile inactive. -->
+    <profile>
+      <id>corpus-verifiers</id>
+      <activation>
+        <property>
+          <name>!maven.test.skip</name>
+        </property>
+        <file>
+          <exists>${basedir}/../cedar-test-artifacts/artifacts</exists>
+        </file>
+      </activation>
+      <properties>
+        <cedar.test.artifacts.directory>${project.basedir}/../cedar-test-artifacts</cedar.test.artifacts.directory>
+      </properties>
+      <build>
+        <plugins>
+          <plugin>
+            <groupId>org.codehaus.mojo</groupId>
+            <artifactId>exec-maven-plugin</artifactId>
+            <executions>
+
+              <execution>
+                <id>verify-corpus-fixtures</id>
+                <goals>
+                  <goal>exec</goal>
+                </goals>
+                <phase>verify</phase>
+                <configuration>
+                  <skip>${skipTests}</skip>
+                  <executable>${java.home}/bin/java</executable>
+                  <classpathScope>test</classpathScope>
+                  <workingDirectory>${project.basedir}</workingDirectory>
+                  <arguments>
+                    <argument>-classpath</argument>
+                    <classpath />
+                    <argument>org.metadatacenter.artifacts.model.CorpusFixtureVerifier</argument>
+                    <argument>${cedar.test.artifacts.directory}</argument>
+                  </arguments>
+                </configuration>
+              </execution>
+
+              <execution>
+                <id>verify-corpus-yaml-trip</id>
+                <goals>
+                  <goal>exec</goal>
+                </goals>
+                <phase>verify</phase>
+                <configuration>
+                  <skip>${skipTests}</skip>
+                  <executable>${java.home}/bin/java</executable>
+                  <classpathScope>test</classpathScope>
+                  <workingDirectory>${project.basedir}</workingDirectory>
+                  <arguments>
+                    <argument>-classpath</argument>
+                    <classpath />
+                    <argument>org.metadatacenter.artifacts.model.CorpusYamlTripVerifier</argument>
+                    <argument>${cedar.test.artifacts.directory}</argument>
+                  </arguments>
+                </configuration>
+              </execution>
+
+              <execution>
+                <id>verify-corpus-yaml-keys</id>
+                <goals>
+                  <goal>exec</goal>
+                </goals>
+                <phase>verify</phase>
+                <configuration>
+                  <skip>${skipTests}</skip>
+                  <executable>${java.home}/bin/java</executable>
+                  <classpathScope>test</classpathScope>
+                  <workingDirectory>${project.basedir}</workingDirectory>
+                  <arguments>
+                    <argument>-classpath</argument>
+                    <classpath />
+                    <argument>org.metadatacenter.artifacts.model.reader.CorpusYamlKeyVerifier</argument>
+                    <argument>${cedar.test.artifacts.directory}</argument>
+                  </arguments>
+                </configuration>
+              </execution>
+
+            </executions>
+          </plugin>
+        </plugins>
+      </build>
+    </profile>
+
+  </profiles>
 
 </project>
