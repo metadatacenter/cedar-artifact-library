@@ -229,7 +229,7 @@ public class YamlEntryPointRulesTest
     LinkedHashMap<String, Object> yaml = RENDERER.renderTemplateInstanceArtifact(instance());
     yaml.put("createdBy", "");
 
-    assertEquals("createdBy at /: An empty string is not a URI; write null or leave the key out where there is no value",
+    assertEquals("createdBy at /: An empty string is not a URI; omit the key if the value is unknown",
       refusal(() -> new YamlArtifactReader().readTemplateInstanceArtifact(yaml)));
   }
 

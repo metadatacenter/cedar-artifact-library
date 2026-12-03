@@ -863,6 +863,28 @@ public class FieldConcordanceMatrixTest {
       .set("/_valueConstraints/ontologies/0/iri", "").readsAs("ontology"));
     inputs.add(input("controlledTerm", "class-iri-null").from("class").set("/_valueConstraints/classes/0/iri", null)
       .readsAs("class"));
+
+    // YAML refuses a source IRI stated as the empty string on every kind of term constraint, as it refuses
+    // any other empty IRI. An optional one is left out where there is none.
+    inputs.add(input("controlledTerm", "ontology-iri-empty-yaml").from("ontology")
+      .line(sourceName, sourceName + "\n    sourceIri: \"\"").refused().mentioning("sourceIri"));
+    String termLabel = "    termLabel: \"eyelid disease\"";
+    inputs.add(input("controlledTerm", "class-iri-empty-yaml").from("class")
+      .line(termLabel, termLabel + "\n    sourceIri: \"\"").refused().mentioning("sourceIri"));
+    String maxDepth = "    termMaxDepth: 3";
+    inputs.add(input("controlledTerm", "branch-iri-empty-yaml").from("branch")
+      .line(maxDepth, maxDepth + "\n    sourceIri: \"\"").refused().mentioning("sourceIri"));
+    String valueSetLabel = "    termBaseLabel: \"Colours\"";
+    inputs.add(input("controlledTerm", "valueSet-iri-empty-yaml").from("valueSet")
+      .line(valueSetLabel, valueSetLabel + "\n    sourceIri: \"\"").refused().mentioning("sourceIri"));
+
+    // An action's source IRI is required by the meta-schema, so YAML refuses an action that leaves it out
+    // as well as one that states it empty.
+    String actionIri = "    sourceIri: \"https://data.bioontology.org/ontologies/DOID\"";
+    inputs.add(input("controlledTerm", "action-iri-empty-yaml").from("actions")
+      .line(actionIri, "    sourceIri: \"\"").refused().mentioning("sourceIri"));
+    inputs.add(input("controlledTerm", "action-iri-absent-yaml").from("actions")
+      .line(actionIri, null).refused());
   }
 
   /**

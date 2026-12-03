@@ -1573,7 +1573,7 @@ public class YamlArtifactReader implements ArtifactReader<LinkedHashMap<String, 
     if (rawValue instanceof URI)
       return (URI)rawValue;
     else if (rawValue instanceof String) {
-      rejectEmptyUri((String)rawValue, fieldKey, path);
+      rejectEmptyUri((String)rawValue, fieldKey, path, true);
       try {
         return IriSyntax.uri((String)rawValue);
       } catch (URISyntaxException e) {
@@ -1595,8 +1595,11 @@ public class YamlArtifactReader implements ArtifactReader<LinkedHashMap<String, 
   /** An identifier-valued key: absent or null reads as no value, and a stated one is an absolute IRI. */
   private Optional<URI> readAbsoluteUri(LinkedHashMap<String, Object> sourceNode, String path, String fieldKey)
   {
-    if (sourceNode.get(fieldKey) == null)
+    Object rawValue = sourceNode.get(fieldKey);
+    if (rawValue == null)
       return Optional.empty();
+    if (rawValue instanceof String text)
+      rejectEmptyUri(text, fieldKey, path, false);
     return Optional.of(readRequiredAbsoluteUri(sourceNode, path, fieldKey));
   }
 
@@ -1624,7 +1627,7 @@ public class YamlArtifactReader implements ArtifactReader<LinkedHashMap<String, 
     if (rawValue instanceof URI)
       return Optional.of((URI)rawValue);
     else if (rawValue instanceof String) {
-      rejectEmptyUri((String)rawValue, fieldKey, path);
+      rejectEmptyUri((String)rawValue, fieldKey, path, false);
       try {
         return Optional.of(IriSyntax.uri((String)rawValue));
       } catch (URISyntaxException e) {
@@ -1639,13 +1642,15 @@ public class YamlArtifactReader implements ArtifactReader<LinkedHashMap<String, 
    *
    * Documents carry it where an identifier has not been assigned — half the element occurrences in the
    * shared corpus once did — and reading it as though the key were absent hides that from whoever wrote
-   * it. A key that is not to be answered yet is written {@code null} or left out.
+   * it. YAML refuses a stated {@code null} everywhere, so an optional key that is not to be answered yet
+   * is left out, and a required key has no way to state that it has no value.
    */
-  private static void rejectEmptyUri(String rawValue, String fieldKey, String path)
+  private static void rejectEmptyUri(String rawValue, String fieldKey, String path, boolean required)
   {
     if (TextPolicy.isBlank(rawValue))
-      throw new ArtifactParseException(
-        "An empty string is not a URI; write null or leave the key out where there is no value",
+      throw new ArtifactParseException(required
+        ? "An empty string is not a URI; the key requires one"
+        : "An empty string is not a URI; omit the key if the value is unknown",
         fieldKey, path);
   }
 
@@ -1839,7 +1844,9 @@ public class YamlArtifactReader implements ArtifactReader<LinkedHashMap<String, 
       Optional<Integer> to = readInteger(entry, path, ACTION_TO);
       URI termIri = readRequiredAbsoluteUri(entry, path, TERM_IRI);
       // Not an identifier: the legacy editor writes "template" here for one of the template's own classes.
-      Optional<URI> sourceIri = readUri(entry, path, SOURCE_IRI);
+      // The meta-schema requires it, so an action that leaves it out is refused, as the TypeScript reader
+      // refuses it, rather than read into a field the validator rejects.
+      Optional<URI> sourceIri = Optional.of(readRequiredUri(entry, path, SOURCE_IRI));
       String sourceAcronym = readRequiredString(entry, path, SOURCE_ACRONYM, false);
       ValueType valueType = readTermType(entry, path, TYPE);
 

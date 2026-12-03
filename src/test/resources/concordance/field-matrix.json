@@ -51495,6 +51495,66 @@
       } ]
     } ]
   }, {
+    "id" : "controlledTerm/ontology-iri-empty-yaml",
+    "type" : "controlledTerm",
+    "feature" : "ontology-iri-empty-yaml",
+    "against" : "controlledTerm/ontology",
+    "refused" : true,
+    "yaml" : {
+      "keep" : [ 12, 1 ],
+      "lines" : [ "    sourceIri: \"\"" ]
+    }
+  }, {
+    "id" : "controlledTerm/class-iri-empty-yaml",
+    "type" : "controlledTerm",
+    "feature" : "class-iri-empty-yaml",
+    "against" : "controlledTerm/class",
+    "refused" : true,
+    "yaml" : {
+      "keep" : [ 14, 1 ],
+      "lines" : [ "    sourceIri: \"\"" ]
+    }
+  }, {
+    "id" : "controlledTerm/branch-iri-empty-yaml",
+    "type" : "controlledTerm",
+    "feature" : "branch-iri-empty-yaml",
+    "against" : "controlledTerm/branch",
+    "refused" : true,
+    "yaml" : {
+      "keep" : [ 15, 1 ],
+      "lines" : [ "    sourceIri: \"\"" ]
+    }
+  }, {
+    "id" : "controlledTerm/valueSet-iri-empty-yaml",
+    "type" : "controlledTerm",
+    "feature" : "valueSet-iri-empty-yaml",
+    "against" : "controlledTerm/valueSet",
+    "refused" : true,
+    "yaml" : {
+      "keep" : [ 13, 1 ],
+      "lines" : [ "    sourceIri: \"\"" ]
+    }
+  }, {
+    "id" : "controlledTerm/action-iri-empty-yaml",
+    "type" : "controlledTerm",
+    "feature" : "action-iri-empty-yaml",
+    "against" : "controlledTerm/actions",
+    "refused" : true,
+    "yaml" : {
+      "keep" : [ 16, 3 ],
+      "lines" : [ "    sourceIri: \"\"" ]
+    }
+  }, {
+    "id" : "controlledTerm/action-iri-absent-yaml",
+    "type" : "controlledTerm",
+    "feature" : "action-iri-absent-yaml",
+    "against" : "controlledTerm/actions",
+    "refused" : true,
+    "yaml" : {
+      "keep" : [ 16, 3 ],
+      "lines" : [ ]
+    }
+  }, {
     "id" : "text/preferred-label-number",
     "type" : "text",
     "feature" : "preferred-label-number",
