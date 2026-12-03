@@ -408,6 +408,33 @@ public class InstanceInflaterTest
     assertFalse(inflated.jsonLdContext().containsKey(second));
   }
 
+  /**
+   * An element's child can be named after a standard prefix and have an IRI of its own. Where the
+   * occurrence states the prefix for its namespace and holds no child of that name, the entry maps no
+   * child, and the element's IRI replaces it where it stands. Where the occurrence holds the child, the
+   * entry is the child's mapping and is kept, as every stated mapping is.
+   */
+  @Test public void aStandardPrefixEntryMapsAChildOnlyWhereTheInstanceHoldsIt()
+  {
+    URI own = URI.create("https://example.org/rebound");
+    URI namespace = URI.create("http://purl.org/pav/");
+    URI note = URI.create("https://example.org/note");
+    ElementSchemaArtifact section = ElementSchemaArtifact.builder().withName("Section")
+      .withFieldSchema(TextField.builder().withName("pav").withPropertyUri(own).build())
+      .withFieldSchema(TextField.builder().withName("Note").withPropertyUri(note).build()).build();
+
+    ElementInstanceArtifact withoutChild = ElementInstanceArtifact.builder()
+      .withJsonLdContextEntry("pav", namespace).withJsonLdContextEntry("Note", note)
+      .withSingleInstanceFieldInstance("Note", literal("text")).build();
+    ElementInstanceArtifact inflated = InstanceInflater.inflateElement(section, withoutChild);
+    assertEquals(own, inflated.jsonLdContext().get("pav"));
+    assertEquals(List.of("pav", "Note"), new ArrayList<>(inflated.jsonLdContext().keySet()));
+
+    ElementInstanceArtifact withChild = ElementInstanceArtifact.builder()
+      .withJsonLdContextEntry("pav", namespace).withSingleInstanceFieldInstance("pav", literal("value")).build();
+    assertEquals(namespace, InstanceInflater.inflateElement(section, withChild).jsonLdContext().get("pav"));
+  }
+
   @Test public void inflationCanonicalizesKnownChildrenWithoutMutatingSparseInput()
   {
     TemplateSchemaArtifact template = TemplateSchemaArtifact.builder().withName("Study")
