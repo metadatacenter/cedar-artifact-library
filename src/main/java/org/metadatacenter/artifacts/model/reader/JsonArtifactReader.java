@@ -987,7 +987,13 @@ public class JsonArtifactReader implements ArtifactReader<ObjectNode> {
 
       while (childKeys.hasNext()) {
         String childKey = childKeys.next();
-        if (!ARTIFACT_CONTEXT_ENTRIES.contains(childKey)) { // Ignore standard context entries
+        JsonNode declaration = sourceNode.path(JSON_SCHEMA_PROPERTIES).path(childKey);
+        if (JSON_SCHEMA_ARRAY.equals(declaration.path(JSON_SCHEMA_TYPE).asText())) {
+          declaration = declaration.path(JSON_SCHEMA_ITEMS);
+        }
+        if (!ARTIFACT_CONTEXT_ENTRIES.contains(childKey)
+            || (!ReservedNames.isReservedName(childKey) && declaration.has(JSON_LD_TYPE))) {
+          // A namespace prefix can also name a declared child; retain that child's property IRI.
           JsonNode enumNode = jsonSchemaContextSpecificationNode.get(childKey);
 
           if (enumNode != null) { // A property URI specification for a child is optional

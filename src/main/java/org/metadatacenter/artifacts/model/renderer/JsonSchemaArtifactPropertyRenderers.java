@@ -33,6 +33,17 @@ final class JsonSchemaArtifactPropertyRenderers {
     return mappings;
   }
 
+  /** A child can share a prefix name, but cannot change the namespace of the instance metadata. */
+  private static ObjectNode renderChildPropertyMapping(String childKey, URI propertyUri) {
+    URI prefix = INSTANCE_ARTIFACT_CONTEXT_PREFIX_MAPPINGS.get(childKey);
+    if (prefix != null) {
+      if (!prefix.equals(propertyUri))
+        throw new IllegalArgumentException("Property IRI for child '" + childKey + "' conflicts with its JSON-LD namespace");
+      return renderJsonSchemaTypeUriEnumSpecification(prefix.toString());
+    }
+    return renderJsonSchemaEnumSpecification(renderUri(propertyUri));
+  }
+
   public static ObjectNode renderAdditionalPropertiesForAttributeValueFieldJsonSchemaSpecification() {
     ObjectNode rendering = MAPPER.createObjectNode();
 
@@ -171,7 +182,7 @@ final class JsonSchemaArtifactPropertyRenderers {
       String childKey = entry.getKey();
       URI propertyUri = entry.getValue();
       rendering.withObject("/" + JSON_SCHEMA_PROPERTIES)
-          .put(childKey, renderJsonSchemaEnumSpecification(renderUri(propertyUri)));
+          .put(childKey, renderChildPropertyMapping(childKey, propertyUri));
     }
 
     rendering.put(JSON_SCHEMA_REQUIRED, MAPPER.createArrayNode());
@@ -188,7 +199,9 @@ final class JsonSchemaArtifactPropertyRenderers {
     rendering.withArray(JSON_SCHEMA_REQUIRED).add(OSLC_MODIFIED_BY);
 
     for (String childKey : templateSchemaArtifact.getChildPropertyUris().keySet()) {
-      rendering.withArray(JSON_SCHEMA_REQUIRED).add(childKey);
+      if (!java.util.stream.StreamSupport.stream(rendering.withArray(JSON_SCHEMA_REQUIRED).spliterator(), false)
+          .anyMatch(value -> childKey.equals(value.asText())))
+        rendering.withArray(JSON_SCHEMA_REQUIRED).add(childKey);
     }
 
     if (templateSchemaArtifact.hasAttributeValueField()) {
