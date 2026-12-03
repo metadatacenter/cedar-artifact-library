@@ -841,6 +841,19 @@ public class FieldConcordanceMatrixTest {
       .line("decimalPlaces: 2", "decimalPlaces: 2.5").refused());
     inputs.add(input("numeric", "unit-number").from("unit").set("/_valueConstraints/unitOfMeasure", 5)
       .line("unit: \"mg\"", "unit: 5").refused());
+
+    // An integer has no decimal places. The validation library refuses a numeric field whose datatype
+    // is an integer type and which states a number of decimal places other than zero, and both readers
+    // apply its rule. Each input is the decimal field with two decimal places, given an integer datatype.
+    String integerRefusal = "cannot have decimal places";
+    for (String datatype : List.of("xsd:byte", "xsd:short", "xsd:int", "xsd:long"))
+      inputs.add(input("numeric", "decimalPlaces-" + datatype.substring(4)).from("decimalPlaces")
+        .set("/_valueConstraints/numberType", datatype).line("datatype: xsd:decimal", "datatype: " + datatype)
+        .refused().mentioning(integerRefusal));
+    for (Scope scope : List.of(Scope.TEMPLATE, Scope.ELEMENT))
+      inputs.add(input("numeric", (scope == Scope.TEMPLATE ? "template" : "element") + "-child-decimalPlaces-long")
+        .in(scope).from("decimalPlaces").set(CHILD + "/_valueConstraints/numberType", "xsd:long")
+        .line("    datatype: xsd:decimal", "    datatype: xsd:long").refused().mentioning(integerRefusal));
     inputs.add(input("text", "template-header-number").in(Scope.TEMPLATE).set("/_ui/header", 5).refused());
     inputs.add(input("text", "template-footer-boolean").in(Scope.TEMPLATE).set("/_ui/footer", true).refused());
 
@@ -986,6 +999,7 @@ public class FieldConcordanceMatrixTest {
     JsonNode against = readsAs != null ? readsAs : from;
     ObjectNode row = MAPPER.createObjectNode().put("id", id).put("type", input.type).put("feature", input.feature)
       .put("against", against.path("id").asText()).put("refused", readsAs == null);
+    if (input.mentioning != null) row.put("mentioning", input.mentioning);
     if (json != null) {
       row.set(scope.json, changes(against.get(scope.json), json));
       assertEquals(json, applyChanges(against.get(scope.json), row.get(scope.json)), id + ": the fixture rebuilds the input");

@@ -50066,6 +50066,7 @@
     "feature" : "ontology-version-empty-object",
     "against" : "controlledTerm/ontology-version-id",
     "refused" : true,
+    "mentioning" : "version",
     "json" : [ {
       "at" : [ "_valueConstraints", "ontologies" ],
       "set" : [ {
@@ -50087,6 +50088,7 @@
     "feature" : "ontology-version-empty-id",
     "against" : "controlledTerm/ontology-version-id",
     "refused" : true,
+    "mentioning" : "version",
     "json" : [ {
       "at" : [ "_valueConstraints", "ontologies" ],
       "set" : [ {
@@ -50110,6 +50112,7 @@
     "feature" : "ontology-version-blank-id",
     "against" : "controlledTerm/ontology-version-id",
     "refused" : true,
+    "mentioning" : "version",
     "json" : [ {
       "at" : [ "_valueConstraints", "ontologies" ],
       "set" : [ {
@@ -51366,6 +51369,96 @@
       "lines" : [ "unit: 5" ]
     }
   }, {
+    "id" : "numeric/decimalPlaces-byte",
+    "type" : "numeric",
+    "feature" : "decimalPlaces-byte",
+    "against" : "numeric/decimalPlaces",
+    "refused" : true,
+    "mentioning" : "cannot have decimal places",
+    "json" : [ {
+      "at" : [ "_valueConstraints", "numberType" ],
+      "set" : "xsd:byte"
+    } ],
+    "yaml" : {
+      "keep" : [ 7, 2 ],
+      "lines" : [ "datatype: xsd:byte" ]
+    }
+  }, {
+    "id" : "numeric/decimalPlaces-short",
+    "type" : "numeric",
+    "feature" : "decimalPlaces-short",
+    "against" : "numeric/decimalPlaces",
+    "refused" : true,
+    "mentioning" : "cannot have decimal places",
+    "json" : [ {
+      "at" : [ "_valueConstraints", "numberType" ],
+      "set" : "xsd:short"
+    } ],
+    "yaml" : {
+      "keep" : [ 7, 2 ],
+      "lines" : [ "datatype: xsd:short" ]
+    }
+  }, {
+    "id" : "numeric/decimalPlaces-int",
+    "type" : "numeric",
+    "feature" : "decimalPlaces-int",
+    "against" : "numeric/decimalPlaces",
+    "refused" : true,
+    "mentioning" : "cannot have decimal places",
+    "json" : [ {
+      "at" : [ "_valueConstraints", "numberType" ],
+      "set" : "xsd:int"
+    } ],
+    "yaml" : {
+      "keep" : [ 7, 2 ],
+      "lines" : [ "datatype: xsd:int" ]
+    }
+  }, {
+    "id" : "numeric/decimalPlaces-long",
+    "type" : "numeric",
+    "feature" : "decimalPlaces-long",
+    "against" : "numeric/decimalPlaces",
+    "refused" : true,
+    "mentioning" : "cannot have decimal places",
+    "json" : [ {
+      "at" : [ "_valueConstraints", "numberType" ],
+      "set" : "xsd:long"
+    } ],
+    "yaml" : {
+      "keep" : [ 7, 2 ],
+      "lines" : [ "datatype: xsd:long" ]
+    }
+  }, {
+    "id" : "numeric/template-child-decimalPlaces-long",
+    "type" : "numeric",
+    "feature" : "template-child-decimalPlaces-long",
+    "against" : "numeric/decimalPlaces",
+    "refused" : true,
+    "mentioning" : "cannot have decimal places",
+    "templateJson" : [ {
+      "at" : [ "properties", "property-key", "_valueConstraints", "numberType" ],
+      "set" : "xsd:long"
+    } ],
+    "templateYaml" : {
+      "keep" : [ 16, 5 ],
+      "lines" : [ "    datatype: xsd:long" ]
+    }
+  }, {
+    "id" : "numeric/element-child-decimalPlaces-long",
+    "type" : "numeric",
+    "feature" : "element-child-decimalPlaces-long",
+    "against" : "numeric/decimalPlaces",
+    "refused" : true,
+    "mentioning" : "cannot have decimal places",
+    "elementJson" : [ {
+      "at" : [ "properties", "property-key", "_valueConstraints", "numberType" ],
+      "set" : "xsd:long"
+    } ],
+    "elementYaml" : {
+      "keep" : [ 16, 5 ],
+      "lines" : [ "    datatype: xsd:long" ]
+    }
+  }, {
     "id" : "text/template-header-number",
     "type" : "text",
     "feature" : "template-header-number",
@@ -51500,6 +51593,7 @@
     "feature" : "ontology-iri-empty-yaml",
     "against" : "controlledTerm/ontology",
     "refused" : true,
+    "mentioning" : "sourceIri",
     "yaml" : {
       "keep" : [ 12, 1 ],
       "lines" : [ "    sourceIri: \"\"" ]
@@ -51510,6 +51604,7 @@
     "feature" : "class-iri-empty-yaml",
     "against" : "controlledTerm/class",
     "refused" : true,
+    "mentioning" : "sourceIri",
     "yaml" : {
       "keep" : [ 14, 1 ],
       "lines" : [ "    sourceIri: \"\"" ]
@@ -51520,6 +51615,7 @@
     "feature" : "branch-iri-empty-yaml",
     "against" : "controlledTerm/branch",
     "refused" : true,
+    "mentioning" : "sourceIri",
     "yaml" : {
       "keep" : [ 15, 1 ],
       "lines" : [ "    sourceIri: \"\"" ]
@@ -51530,6 +51626,7 @@
     "feature" : "valueSet-iri-empty-yaml",
     "against" : "controlledTerm/valueSet",
     "refused" : true,
+    "mentioning" : "sourceIri",
     "yaml" : {
       "keep" : [ 13, 1 ],
       "lines" : [ "    sourceIri: \"\"" ]
@@ -51540,6 +51637,7 @@
     "feature" : "action-iri-empty-yaml",
     "against" : "controlledTerm/actions",
     "refused" : true,
+    "mentioning" : "sourceIri",
     "yaml" : {
       "keep" : [ 16, 3 ],
       "lines" : [ "    sourceIri: \"\"" ]
