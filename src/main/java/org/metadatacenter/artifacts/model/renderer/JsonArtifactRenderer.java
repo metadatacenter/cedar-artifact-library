@@ -547,11 +547,6 @@ public class JsonArtifactRenderer implements ArtifactRenderer<ObjectNode> {
       rendering.put(SCHEMA_ORG_NAME, templateInstanceArtifact.name().get());
     }
 
-    // schema:description is a required property on a template instance, so emit it
-    // unconditionally (defaulting to ""). A YAML round trip drops an empty description,
-    // and the validator rejects an instance that is then missing the property.
-    rendering.put(SCHEMA_ORG_DESCRIPTION, templateInstanceArtifact.description().orElse(""));
-
     if (templateInstanceArtifact.createdOn().isPresent()) {
       rendering.put(PAV_CREATED_ON, renderOffsetDateTime(templateInstanceArtifact.createdOn().get()));
     } else {
@@ -769,8 +764,14 @@ public class JsonArtifactRenderer implements ArtifactRenderer<ObjectNode> {
       rendering.put(SCHEMA_ORG_NAME, parentInstanceArtifact.name().get());
     }
 
+    // A template instance requires schema:description, so it is written with the name whether or not the
+    // instance has one, as "" where it has none. The YAML form leaves an empty description out, and an
+    // instance read from it then wrote the description in another place than the same instance read
+    // from JSON. An element occurrence does not require one, and has one written only where it has one.
     if (parentInstanceArtifact.description().isPresent()) {
       rendering.put(SCHEMA_ORG_DESCRIPTION, parentInstanceArtifact.description().get());
+    } else if (parentInstanceArtifact instanceof TemplateInstanceArtifact) {
+      rendering.put(SCHEMA_ORG_DESCRIPTION, "");
     }
 
     for (String childKey : parentInstanceArtifact.childKeys()) {

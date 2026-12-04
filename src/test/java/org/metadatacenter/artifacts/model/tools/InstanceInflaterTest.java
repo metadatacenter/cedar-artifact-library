@@ -224,6 +224,38 @@ public class InstanceInflaterTest
       + "elements and the instance holds a single element", thrown.getMessage());
   }
 
+  @Test public void aRepeatedElementReadAsAnEmptyListIsCompleted()
+  {
+    // The reader holds an empty array as an empty list of fields, since the array names no kind. A
+    // repeated element with no occurrences is written as that array, and its template accepts it.
+    ElementSchemaArtifact funder = ElementSchemaArtifact.builder().withName("funder").withIsMultiple(true)
+      .withFieldSchema(TextField.builder().withName("name").build()).build();
+    TemplateSchemaArtifact template = TemplateSchemaArtifact.builder().withName("Grant")
+      .withElementSchema(funder).build();
+
+    TemplateInstanceArtifact sparse = sparseInstance().withMultiInstanceFieldInstances("funder", List.of()).build();
+    TemplateInstanceArtifact inflated = InstanceInflater.inflate(template, sparse);
+
+    assertFalse(inflated.multiInstanceFieldInstances().containsKey("funder"));
+    assertEquals(List.of(), inflated.multiInstanceElementInstances().get("funder"));
+  }
+
+  @Test public void aRepeatedElementHeldAsAListOfFieldsIsNamed()
+  {
+    ElementSchemaArtifact funder = ElementSchemaArtifact.builder().withName("funder").withIsMultiple(true)
+      .withFieldSchema(TextField.builder().withName("name").build()).build();
+    TemplateSchemaArtifact template = TemplateSchemaArtifact.builder().withName("Grant")
+      .withElementSchema(funder).build();
+
+    TemplateInstanceArtifact sparse = sparseInstance()
+      .withMultiInstanceFieldInstances("funder", List.of(literal("NIH"))).build();
+
+    IllegalArgumentException thrown = assertThrows(IllegalArgumentException.class,
+      () -> InstanceInflater.inflate(template, sparse));
+    assertEquals("the instance and its template disagree about child funder: the template declares a list of "
+      + "elements and the instance holds a list of fields", thrown.getMessage());
+  }
+
   @Test public void aMissingRepeatedElementIsFilledToItsLowerBound()
   {
     ElementSchemaArtifact address = ElementSchemaArtifact.builder().withName("Address")
@@ -406,6 +438,33 @@ public class InstanceInflaterTest
 
     assertEquals(custom, inflated.jsonLdContext().get(first));
     assertFalse(inflated.jsonLdContext().containsKey(second));
+  }
+
+  /**
+   * An element's child can be named after a standard prefix and have an IRI of its own. Where the
+   * occurrence states the prefix for its namespace and holds no child of that name, the entry maps no
+   * child, and the element's IRI replaces it where it stands. Where the occurrence holds the child, the
+   * entry is the child's mapping and is kept, as every stated mapping is.
+   */
+  @Test public void aStandardPrefixEntryMapsAChildOnlyWhereTheInstanceHoldsIt()
+  {
+    URI own = URI.create("https://example.org/rebound");
+    URI namespace = URI.create("http://purl.org/pav/");
+    URI note = URI.create("https://example.org/note");
+    ElementSchemaArtifact section = ElementSchemaArtifact.builder().withName("Section")
+      .withFieldSchema(TextField.builder().withName("pav").withPropertyUri(own).build())
+      .withFieldSchema(TextField.builder().withName("Note").withPropertyUri(note).build()).build();
+
+    ElementInstanceArtifact withoutChild = ElementInstanceArtifact.builder()
+      .withJsonLdContextEntry("pav", namespace).withJsonLdContextEntry("Note", note)
+      .withSingleInstanceFieldInstance("Note", literal("text")).build();
+    ElementInstanceArtifact inflated = InstanceInflater.inflateElement(section, withoutChild);
+    assertEquals(own, inflated.jsonLdContext().get("pav"));
+    assertEquals(List.of("pav", "Note"), new ArrayList<>(inflated.jsonLdContext().keySet()));
+
+    ElementInstanceArtifact withChild = ElementInstanceArtifact.builder()
+      .withJsonLdContextEntry("pav", namespace).withSingleInstanceFieldInstance("pav", literal("value")).build();
+    assertEquals(namespace, InstanceInflater.inflateElement(section, withChild).jsonLdContext().get("pav"));
   }
 
   @Test public void inflationCanonicalizesKnownChildrenWithoutMutatingSparseInput()

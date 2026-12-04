@@ -17,6 +17,8 @@ import java.util.Map;
 import java.util.function.BiConsumer;
 import java.util.function.Consumer;
 
+import static org.metadatacenter.model.ModelNodeNames.INSTANCE_ARTIFACT_CONTEXT_PREFIX_MAPPINGS;
+
 /**
  * Reconstructs a complete template instance from a (possibly sparse) instance and its template.
  *
@@ -81,7 +83,7 @@ public final class InstanceInflater
   public static TemplateInstanceArtifact inflate(TemplateSchemaArtifact template, TemplateInstanceArtifact sparse)
   {
     TemplateInstanceArtifact.Builder builder = TemplateInstanceArtifact.builder(sparse);
-    ensureContext(template.getChildPropertyUris(), sparse.jsonLdContext(), builder::withJsonLdContextEntry);
+    ensureContext(template.getChildPropertyUris(), sparse, builder::withJsonLdContextEntry);
     fillParent(template, sparse, opsFor(builder));
     return builder.build();
   }
@@ -90,7 +92,7 @@ public final class InstanceInflater
   public static ElementInstanceArtifact inflateElement(ElementSchemaArtifact schema, ElementInstanceArtifact sparse)
   {
     ElementInstanceArtifact.Builder builder = ElementInstanceArtifact.builder(sparse);
-    ensureContext(schema.getChildPropertyUris(), sparse.jsonLdContext(), builder::withJsonLdContextEntry);
+    ensureContext(schema.getChildPropertyUris(), sparse, builder::withJsonLdContextEntry);
     fillParent(schema, sparse, opsFor(builder));
     return builder.build();
   }
@@ -105,12 +107,26 @@ public final class InstanceInflater
     return builder.build();
   }
 
-  private static void ensureContext(Map<String, URI> required, Map<String, URI> existing,
+  /**
+   * Add the schema's property IRI for each child the instance does not map, after the mappings it states.
+   *
+   * <p>A mapping the instance states is kept, even one the schema gives another value. A standard prefix,
+   * such as {@code pav}, can also name a child, and a {@code @context} may state the prefix for its
+   * namespace. Where the instance holds no child of that name, the entry is the namespace and maps no
+   * child, so the schema's IRI replaces it in place. Keeping it made the child's IRI the namespace, which
+   * the schema refuses wherever it gives the child another IRI.
+   */
+  private static void ensureContext(Map<String, URI> required, ParentInstanceArtifact sparse,
       BiConsumer<String, URI> put)
   {
-    for (Map.Entry<String, URI> entry : required.entrySet())
-      if (!existing.containsKey(entry.getKey()))
-        put.accept(entry.getKey(), entry.getValue());
+    Map<String, URI> existing = sparse.jsonLdContext();
+    for (Map.Entry<String, URI> entry : required.entrySet()) {
+      String childKey = entry.getKey();
+      boolean namespaceOnly = INSTANCE_ARTIFACT_CONTEXT_PREFIX_MAPPINGS.containsKey(childKey)
+          && !sparse.childKeys().contains(childKey);
+      if (!existing.containsKey(childKey) || namespaceOnly)
+        put.accept(childKey, entry.getValue());
+    }
   }
 
   /**
@@ -142,6 +158,28 @@ public final class InstanceInflater
           + " other than a list of attribute names");
 
     ops.removeMultiField().accept(childKey);
+  }
+
+  /**
+   * Hand back a repeated element's key that the reader holds as an empty list of fields.
+   *
+   * An empty array names no kind, and {@code JsonArtifactReader} records one as an empty list of
+   * fields. A repeated element with no occurrences is written as exactly that array, which its
+   * template's schema accepts, so the schema in hand settles it as an empty list of elements. Refusing
+   * it as a disagreement refused instances the validator holds valid. A list that holds fields is a
+   * disagreement and is left for {@link #requireMatchingSlot} to report.
+   *
+   * @return true when the key was handed back
+   */
+  private static boolean releaseEmptyList(ParentInstanceArtifact existing, String childKey, Ops ops)
+  {
+    if (existing == null)
+      return false;
+    List<FieldInstanceArtifact> misread = existing.multiInstanceFieldInstances().get(childKey);
+    if (misread == null || !misread.isEmpty())
+      return false;
+    ops.removeMultiField().accept(childKey);
+    return true;
   }
 
   /**
@@ -242,6 +280,8 @@ public final class InstanceInflater
         ElementSchemaArtifact element = schema.getElementSchemaArtifact(childKey);
         String holding = slotHolding(existing, childKey);
         if (element.isMultiple()) {
+          if (releaseEmptyList(existing, childKey, ops))
+            holding = null;
           requireMatchingSlot(existing, childKey, "a list of elements", holding);
           List<ElementInstanceArtifact> inflated = new ArrayList<>();
           if (existing != null && existing.multiInstanceElementInstances().containsKey(childKey)) {
