@@ -259,7 +259,7 @@ public class ArtifactConvertor {
         String jsonOutputFileName = command.getOptionValue(OUTPUT_FILE_OPTION);
         Path jsonOutputFilePath = Paths.get(jsonOutputFileName);
         PRETTY_OBJECT_WRITER.writeValue(jsonOutputFilePath.toFile(), jsonRendering);
-        Files.write(jsonOutputFilePath, "\n".getBytes(), StandardOpenOption.APPEND);
+        Files.write(jsonOutputFilePath, "\n".getBytes(StandardCharsets.UTF_8), StandardOpenOption.APPEND);
         System.out.println("Successfully generated JSON file at: " + jsonOutputFilePath.toAbsolutePath());
       } else {
         PRETTY_OBJECT_WRITER.writeValue(System.out, jsonRendering);

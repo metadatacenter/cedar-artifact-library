@@ -659,7 +659,7 @@ public class JsonArtifactRenderer implements ArtifactRenderer<ObjectNode> {
     ObjectNode objectNode = MAPPER.createObjectNode();
 
     if (fieldInstanceArtifact instanceof IriFieldInstance) {
-      if (fieldInstanceArtifact.jsonLdId().isPresent() && fieldInstanceArtifact.jsonLdId().get() != null) {
+      if (fieldInstanceArtifact.jsonLdId().isPresent()) {
         objectNode.put(JSON_LD_ID, fieldInstanceArtifact.jsonLdIdIri().orElseThrow());
       }
 
@@ -691,7 +691,7 @@ public class JsonArtifactRenderer implements ArtifactRenderer<ObjectNode> {
     // A stated null the stored template requires is kept, where the model holds no value for the key.
     Set<String> keptNulls = fieldInstanceArtifact.statedNulls().kept();
 
-    if (fieldInstanceArtifact.label().isPresent() && fieldInstanceArtifact.label().get() != null) {
+    if (fieldInstanceArtifact.label().isPresent()) {
       objectNode.put(RDFS_LABEL, fieldInstanceArtifact.label().get());
     } else if (keptNulls.contains(RDFS_LABEL)) {
       objectNode.putNull(RDFS_LABEL);

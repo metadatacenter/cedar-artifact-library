@@ -1,6 +1,7 @@
 package org.metadatacenter.artifacts.util;
 
 import com.fasterxml.jackson.annotation.JsonInclude;
+import java.nio.charset.StandardCharsets;
 import com.fasterxml.jackson.core.JsonProcessingException;
 import com.fasterxml.jackson.databind.ObjectMapper;
 import com.fasterxml.jackson.databind.ObjectWriter;
@@ -162,7 +163,7 @@ public class TerminologyServerClient
       String payload = mapper.writeValueAsString(payloadMap);
       connection = ConnectionUtil.createAndOpenConnection("POST", integratedRetrieveEndpoint, apiKey);
       OutputStream os = connection.getOutputStream();
-      os.write(payload.getBytes());
+      os.write(payload.getBytes(StandardCharsets.UTF_8));
       os.flush();
       int responseCode = connection.getResponseCode();
       if (responseCode >= HttpURLConnection.HTTP_BAD_REQUEST) {

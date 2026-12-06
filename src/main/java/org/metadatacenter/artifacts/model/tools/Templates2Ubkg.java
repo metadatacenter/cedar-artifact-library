@@ -92,7 +92,7 @@ public class Templates2Ubkg
 
   public static void writeToFile(File file, StringBuffer content) {
 
-    try (FileWriter fileWriter = new FileWriter(file)) {
+    try (FileWriter fileWriter = new FileWriter(file, StandardCharsets.UTF_8)) {
       fileWriter.write(content.toString());
     } catch (IOException e) {
       throw new RuntimeException("Error writing to file " + file.getName() + ": " + e.getMessage());

@@ -34,7 +34,7 @@ public class ConnectionUtil {
 
   public static String readResponseMessage(InputStream is) {
     StringBuffer sb = new StringBuffer();
-    try (BufferedReader br = new BufferedReader(new InputStreamReader(is))) {
+    try (BufferedReader br = new BufferedReader(new InputStreamReader(is, StandardCharsets.UTF_8))) {
       String messageLine;
       while ((messageLine = br.readLine()) != null) {
         sb.append(messageLine);
