@@ -184,6 +184,8 @@ public class SpreadSheetUtil
           case FORMULA:
             cellValue = cell.getCellFormula();
             break;
+          default:
+            break;
           }
 
           if (!firstVisibleColumn) {
