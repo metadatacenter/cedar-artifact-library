@@ -5,6 +5,7 @@ import java.util.Set;
 
 import static org.metadatacenter.artifacts.ubkg.UbkgRendering.NODE_DEFINITION;
 import static org.metadatacenter.artifacts.ubkg.UbkgRendering.NODE_LABEL;
+import org.jspecify.annotations.Nullable;
 
 public class UbkgTsvRenderer
 {
@@ -61,7 +62,7 @@ public class UbkgTsvRenderer
   }
 
   // A tab would start a new column and a line break a new row, so each run of them becomes one space
-  private static String singleLine(String text)
+  private static @Nullable String singleLine(@Nullable String text)
   {
     return text == null ? null : text.replaceAll("[\t\r\n]+", " ");
   }

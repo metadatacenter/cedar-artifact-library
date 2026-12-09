@@ -34,6 +34,7 @@ import java.util.Objects;
 import java.util.Set;
 import java.util.stream.Collectors;
 import java.util.stream.Stream;
+import org.jspecify.annotations.Nullable;
 
 /**
  * Convert a CEDAR artifact between JSON and YAML.
@@ -87,10 +88,10 @@ public class ArtifactConvertor {
     ELEMENT_INSTANCE(ELEMENT_INSTANCE_FILE_OPTION, null, null);
 
     private final String fileOption;
-    private final String iriOption;
-    private final String resourcePathExtension;
+    private final @Nullable String iriOption;
+    private final @Nullable String resourcePathExtension;
 
-    ArtifactKind(String fileOption, String iriOption, String resourcePathExtension) {
+    ArtifactKind(String fileOption, @Nullable String iriOption, @Nullable String resourcePathExtension) {
       this.fileOption = fileOption;
       this.iriOption = iriOption;
       this.resourcePathExtension = resourcePathExtension;
@@ -98,9 +99,9 @@ public class ArtifactConvertor {
 
     String fileOption() { return fileOption; }
 
-    String iriOption() { return iriOption; }
+    @Nullable String iriOption() { return iriOption; }
 
-    String resourcePathExtension() { return resourcePathExtension; }
+    @Nullable String resourcePathExtension() { return resourcePathExtension; }
   }
 
   private static final Set<String> ARTIFACT_FILE_OPTIONS = Arrays.stream(ArtifactKind.values())
@@ -282,7 +283,7 @@ public class ArtifactConvertor {
     };
   }
 
-  private static TerminologyServerClient createTerminologyServerClientIfPossible(CommandLine command) {
+  private static @Nullable TerminologyServerClient createTerminologyServerClientIfPossible(CommandLine command) {
     if (command.hasOption(CEDAR_TERMINOLOGY_REST_API)) {
       String terminologyServerEndpoint = command.getOptionValue(
           CEDAR_TERMINOLOGY_REST_API);
@@ -472,7 +473,7 @@ public class ArtifactConvertor {
   }
 
   /** Reports a command line the tool could not act on, and the options it accepts instead. */
-  private static void Usage(Options options, String errorMessage) {
+  private static void Usage(Options options, @Nullable String errorMessage) {
 
     String header = "CEDAR Artifact Convertor Tool";
 
@@ -486,7 +487,7 @@ public class ArtifactConvertor {
    * Reports a failure of the conversion itself. The option list is deliberately not printed: the
    * command line was accepted, so showing it would point at the wrong thing.
    */
-  private static void Fail(String errorMessage) {
+  private static void Fail(@Nullable String errorMessage) {
     System.err.println(errorMessage);
 
     System.exit(-1);

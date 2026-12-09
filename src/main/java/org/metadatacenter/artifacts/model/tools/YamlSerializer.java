@@ -21,6 +21,7 @@ import java.nio.file.Files;
 import java.nio.file.Path;
 import java.nio.file.StandardOpenOption;
 import java.util.LinkedHashMap;
+import org.jspecify.annotations.Nullable;
 
 public class YamlSerializer {
 
@@ -98,7 +99,7 @@ public class YamlSerializer {
     return getYAML(artifact, compactYaml, fullQuotes, null);
   }
 
-  public static String getYAML(Artifact artifact, boolean compactYaml, boolean fullQuotes, TerminologyServerClient terminologyServerClient) {
+  public static String getYAML(Artifact artifact, boolean compactYaml, boolean fullQuotes, @Nullable TerminologyServerClient terminologyServerClient) {
     LinkedHashMap<String, Object> yamlSerialized = getSerializedYaml(artifact, compactYaml, terminologyServerClient);
     try {
       // The writer's escapes are returned as it wrote them. DEL and the C1 controls are not
@@ -112,7 +113,7 @@ public class YamlSerializer {
     }
   }
 
-  public static void saveYAML(Artifact artifact, boolean compactYaml, boolean fullQuotes, TerminologyServerClient terminologyServerClient, Path outputFilePath) {
+  public static void saveYAML(Artifact artifact, boolean compactYaml, boolean fullQuotes, @Nullable TerminologyServerClient terminologyServerClient, Path outputFilePath) {
     String content = getYAML(artifact, compactYaml, fullQuotes, terminologyServerClient);
     try {
       Files.writeString(outputFilePath, content, StandardOpenOption.CREATE, StandardOpenOption.TRUNCATE_EXISTING);
@@ -121,7 +122,7 @@ public class YamlSerializer {
     }
   }
 
-  private static LinkedHashMap<String, Object> getSerializedYaml(Artifact artifact, boolean compactYaml, TerminologyServerClient terminologyServerClient) {
+  private static LinkedHashMap<String, Object> getSerializedYaml(Artifact artifact, boolean compactYaml, @Nullable TerminologyServerClient terminologyServerClient) {
     YamlArtifactRenderer yamlArtifactRenderer = terminologyServerClient == null ?
         new YamlArtifactRenderer(compactYaml) :
         new YamlArtifactRenderer(compactYaml, terminologyServerClient);
@@ -146,7 +147,7 @@ public class YamlSerializer {
     return yamlSerialized;
   }
 
-  public static void outputYAML(Artifact artifact, boolean isCompact, boolean fullQuotes, TerminologyServerClient terminologyServerClient) {
+  public static void outputYAML(Artifact artifact, boolean isCompact, boolean fullQuotes, @Nullable TerminologyServerClient terminologyServerClient) {
     String content = getYAML(artifact, isCompact, fullQuotes, terminologyServerClient);
     System.out.println(content);
   }

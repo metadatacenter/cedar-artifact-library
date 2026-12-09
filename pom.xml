@@ -26,9 +26,9 @@
     <cedar.coverage.line.minimum>0.83</cedar.coverage.line.minimum>
     <!-- Branch coverage measured on 2026-10-26: 77.5%. The build fails below this floor. -->
     <cedar.coverage.branch.minimum>0.75</cedar.coverage.branch.minimum>
-    <!-- Packages the opt-in -Pnullaway profile checks. Each one listed here compiles clean under
-         NullAway, with JSpecify @Nullable marking every value that may be absent. -->
-    <nullaway.annotated.packages>org.metadatacenter.artifacts.model.core,org.metadatacenter.artifacts.model.reader,org.metadatacenter.artifacts.model.renderer</nullaway.annotated.packages>
+    <!-- The opt-in -Pnullaway profile checks every package of the library, with JSpecify @Nullable
+         marking every value that may be absent. -->
+    <nullaway.annotated.packages>org.metadatacenter.artifacts</nullaway.annotated.packages>
   </properties>
 
   <dependencies>

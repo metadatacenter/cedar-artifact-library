@@ -17,6 +17,7 @@ import java.util.HashMap;
 import java.util.LinkedHashMap;
 import java.util.List;
 import java.util.Map;
+import org.jspecify.annotations.Nullable;
 
 public class TerminologyServerClient
 {
@@ -122,7 +123,7 @@ public class TerminologyServerClient
       new ArrayList<>();
   }
 
-  private Integer totalCount(Map<String, Object> pageOfResults)
+  private @Nullable Integer totalCount(Map<String, Object> pageOfResults)
   {
     Object totalCount = pageOfResults.get("totalCount");
 

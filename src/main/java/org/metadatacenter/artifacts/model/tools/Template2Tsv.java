@@ -26,6 +26,7 @@ import java.io.IOException;
 import java.net.HttpURLConnection;
 import java.net.URLEncoder;
 import java.nio.charset.StandardCharsets;
+import org.jspecify.annotations.Nullable;
 
 public class Template2Tsv
 {
@@ -74,8 +75,10 @@ public class Template2Tsv
           throw new RuntimeException("Error retrieving template at " + requestURL + ": " + responseCode);
 
         templateObjectNode = ConnectionUtil.readJsonResponseMessage(connection.getInputStream());
-      } else
+      } else {
         Usage(options, "Both a template file path and a template IRI cannot be specified together");
+        return;
+      }
 
       JsonArtifactReader artifactReader = new JsonArtifactReader();
       TemplateSchemaArtifact templateSchemaArtifact = artifactReader.readTemplateSchemaArtifact(templateObjectNode);
@@ -175,7 +178,7 @@ public class Template2Tsv
       Usage(options, "Please specify a template file path or a template IRI");
   }
 
-  private static void Usage(Options options, String errorMessage) {
+  private static void Usage(Options options, @Nullable String errorMessage) {
 
     String header = "CEDAR Template to TSV Translation Tool";
 

@@ -13,6 +13,7 @@ import java.net.HttpURLConnection;
 import java.net.MalformedURLException;
 import java.net.URL;
 import java.nio.charset.StandardCharsets;
+import org.jspecify.annotations.Nullable;
 
 public class ConnectionUtil {
 
@@ -67,7 +68,7 @@ public class ConnectionUtil {
    *                        no Accept header is sent when it is null
    */
   public static HttpURLConnection createAndOpenConnection(String requestMethod, String endpoint, String apiKey,
-                                                          String acceptMediaType) throws IOException {
+                                                          @Nullable String acceptMediaType) throws IOException {
     try {
       URL url = new URL(endpoint);
       HttpURLConnection conn = (HttpURLConnection) url.openConnection();
