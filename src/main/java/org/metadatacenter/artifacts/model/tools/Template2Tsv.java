@@ -90,7 +90,7 @@ public class Template2Tsv
 
       StringBuffer tsvBuffer = SpreadSheetUtil.convertSheetToTsv(workbook.getSheetAt(0));
 
-      try (BufferedWriter writer = new BufferedWriter(new FileWriter(tsvFile))) {
+      try (BufferedWriter writer = new BufferedWriter(new FileWriter(tsvFile, StandardCharsets.UTF_8))) {
         writer.write(tsvBuffer.toString());
         System.out.println("Successfully generated TSV file " + tsvFile.getAbsolutePath());
       } catch (IOException e) {

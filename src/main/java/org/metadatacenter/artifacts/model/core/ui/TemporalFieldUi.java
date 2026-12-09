@@ -78,7 +78,7 @@ public non-sealed interface TemporalFieldUi extends FieldUi
 
     public TemporalFieldUiBuilder withTimezoneEnabled(boolean timezoneEnabled)
     {
-      this.timezoneEnabled = Optional.ofNullable(timezoneEnabled);
+      this.timezoneEnabled = Optional.of(timezoneEnabled);
       return this;
     }
 
