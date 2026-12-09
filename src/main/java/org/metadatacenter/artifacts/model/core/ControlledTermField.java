@@ -204,9 +204,9 @@ public sealed interface ControlledTermField extends FieldSchemaArtifact
       withFieldUi(fieldUiBuilder.build());
       withValueConstraints(valueConstraintsBuilder.build());
       return create(internalName, internalDescription, jsonLdContext,
-        jsonLdTypes, jsonLdId, name, description, identifier, version, status, previousVersion,
+        jsonLdTypes, jsonLdId, nameToBuild(), description, identifier, version, status, previousVersion,
         derivedFrom, isMultiple, minItems, maxItems, propertyUri, createdBy, modifiedBy, createdOn, lastUpdatedOn,
-        preferredLabel, alternateLabels, language, fieldUi, valueConstraints, annotations).withExtensions(extensions);
+        preferredLabel, alternateLabels, language, fieldUiToBuild(), valueConstraints, annotations).withExtensions(extensions);
     }
   }
 }

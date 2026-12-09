@@ -12,6 +12,7 @@ import java.util.List;
 import java.util.Map;
 import java.util.Optional;
 import java.util.Set;
+import org.jspecify.annotations.Nullable;
 
 public class ValidationHelper
 {
@@ -53,6 +54,17 @@ public class ValidationHelper
     if (jsonLdTypes != null && jsonLdTypes.size() > 1)
       throw new IllegalStateException("a field value can have at most one @type, but " + jsonLdTypes.size()
           + " were given in " + obj);
+  }
+
+  /**
+   * Returns the value a builder holds for a component its record refuses as null. A builder that was never
+   * given one is refused here, with the message the record would give.
+   */
+  public static <T> T requireBuilderValue(Object builder, @Nullable T value, String fieldKey)
+  {
+    if (value == null)
+      throw new IllegalStateException("field " + fieldKey + " is null in " + builder);
+    return value;
   }
 
   public static void validateStringFieldNotNull(Object obj, String field, String fieldKey)

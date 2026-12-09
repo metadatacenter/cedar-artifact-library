@@ -115,9 +115,9 @@ public sealed interface ImageField extends FieldSchemaArtifact
     public ImageField build()
     {
       withFieldUi(fieldUiBuilder.build());
-      return create(jsonLdContext, jsonLdTypes, jsonLdId, name, description, identifier, version,
+      return create(jsonLdContext, jsonLdTypes, jsonLdId, nameToBuild(), description, identifier, version,
         status, previousVersion, derivedFrom, createdBy, modifiedBy, createdOn, lastUpdatedOn, preferredLabel,
-        alternateLabels, language, fieldUi, valueConstraints, annotations, internalName, internalDescription).withExtensions(extensions);
+        alternateLabels, language, fieldUiToBuild(), valueConstraints, annotations, internalName, internalDescription).withExtensions(extensions);
     }
   }
 }

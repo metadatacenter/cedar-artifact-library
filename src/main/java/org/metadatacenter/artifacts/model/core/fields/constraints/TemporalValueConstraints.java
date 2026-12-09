@@ -9,6 +9,8 @@ import static org.metadatacenter.artifacts.model.core.ValidationHelper.validateO
 import static org.metadatacenter.artifacts.model.core.ValidationHelper.validateXsdTemporalDatatypeFieldNotNull;
 import static org.metadatacenter.model.ModelNodeNames.VALUE_CONSTRAINTS_DEFAULT_VALUE;
 import static org.metadatacenter.model.ModelNodeNames.VALUE_CONSTRAINTS_TEMPORAL_TYPE;
+import org.jspecify.annotations.Nullable;
+import static org.metadatacenter.artifacts.model.core.ValidationHelper.requireBuilderValue;
 
 public non-sealed interface TemporalValueConstraints extends ValueConstraints
 {
@@ -32,7 +34,7 @@ public non-sealed interface TemporalValueConstraints extends ValueConstraints
 
   final class TemporalValueConstraintsBuilder implements ValueConstraintsBuilder
   {
-    private XsdTemporalDatatype temporalType;
+    private @Nullable XsdTemporalDatatype temporalType;
     private Optional<TemporalDefaultValue> defaultValue = Optional.empty();
     private boolean requiredValue = false;
     private boolean recommendedValue = false;
@@ -76,7 +78,8 @@ public non-sealed interface TemporalValueConstraints extends ValueConstraints
 
     public TemporalValueConstraints build()
     {
-      return new TemporalValueConstraintsRecord(temporalType, defaultValue, requiredValue, recommendedValue, multipleChoice);
+      return new TemporalValueConstraintsRecord(requireBuilderValue(this, temporalType, VALUE_CONSTRAINTS_TEMPORAL_TYPE),
+        defaultValue, requiredValue, recommendedValue, multipleChoice);
     }
   }
 }

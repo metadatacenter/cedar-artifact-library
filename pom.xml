@@ -28,7 +28,7 @@
     <cedar.coverage.branch.minimum>0.75</cedar.coverage.branch.minimum>
     <!-- Packages the opt-in -Pnullaway profile checks. Each one listed here compiles clean under
          NullAway, with JSpecify @Nullable marking every value that may be absent. -->
-    <nullaway.annotated.packages>org.metadatacenter.artifacts.model.reader,org.metadatacenter.artifacts.model.renderer</nullaway.annotated.packages>
+    <nullaway.annotated.packages>org.metadatacenter.artifacts.model.core,org.metadatacenter.artifacts.model.reader,org.metadatacenter.artifacts.model.renderer</nullaway.annotated.packages>
   </properties>
 
   <dependencies>

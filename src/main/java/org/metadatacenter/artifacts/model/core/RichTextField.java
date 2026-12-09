@@ -103,9 +103,9 @@ public sealed interface RichTextField extends FieldSchemaArtifact
     public RichTextField build()
     {
       withFieldUi(fieldUiBuilder.build());
-      return create(jsonLdContext, jsonLdTypes, jsonLdId, name, description, identifier, version,
+      return create(jsonLdContext, jsonLdTypes, jsonLdId, nameToBuild(), description, identifier, version,
         status, previousVersion, derivedFrom, createdBy, modifiedBy, createdOn, lastUpdatedOn, preferredLabel,
-        alternateLabels, language, fieldUi.asStaticFieldUi(), valueConstraints, annotations, internalName, internalDescription).withExtensions(extensions);
+        alternateLabels, language, fieldUiToBuild().asStaticFieldUi(), valueConstraints, annotations, internalName, internalDescription).withExtensions(extensions);
     }
   }
 }

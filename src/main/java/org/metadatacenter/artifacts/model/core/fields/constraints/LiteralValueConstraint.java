@@ -5,6 +5,7 @@ import com.fasterxml.jackson.annotation.JsonInclude;
 
 import static org.metadatacenter.artifacts.model.core.ValidationHelper.validateStringFieldNotNull;
 import static org.metadatacenter.model.ModelNodeNames.VALUE_CONSTRAINTS_LABEL;
+import org.jspecify.annotations.Nullable;
 
 /**
  * One option a field offers, and whether it is selected when nothing else is.
@@ -18,7 +19,7 @@ import static org.metadatacenter.model.ModelNodeNames.VALUE_CONSTRAINTS_LABEL;
  * template becoming an invalid one.
  */
 public record LiteralValueConstraint(String label,
-                                     @JsonInclude(JsonInclude.Include.NON_NULL) Boolean selectedByDefault)
+                                     @JsonInclude(JsonInclude.Include.NON_NULL) @Nullable Boolean selectedByDefault)
 {
   public LiteralValueConstraint
   {

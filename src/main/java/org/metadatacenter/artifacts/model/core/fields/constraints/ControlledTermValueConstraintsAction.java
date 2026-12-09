@@ -11,6 +11,8 @@ import static org.metadatacenter.model.ModelNodeNames.VALUE_CONSTRAINTS_ACTION_T
 import static org.metadatacenter.model.ModelNodeNames.VALUE_CONSTRAINTS_SOURCE;
 import static org.metadatacenter.model.ModelNodeNames.VALUE_CONSTRAINTS_SOURCE_URI;
 import static org.metadatacenter.model.ModelNodeNames.VALUE_CONSTRAINTS_TERM_URI;
+import org.jspecify.annotations.Nullable;
+import static org.metadatacenter.artifacts.model.core.ValidationHelper.requireBuilderValue;
 
 public record ControlledTermValueConstraintsAction(URI termUri, String source,
                                                    ValueType type, ValueConstraintsActionType action,
@@ -28,10 +30,10 @@ public record ControlledTermValueConstraintsAction(URI termUri, String source,
 
     public static class Builder
     {
-        private URI termUri;
-        private String source;
-        private ValueType type;
-        private ValueConstraintsActionType action;
+        private @Nullable URI termUri;
+        private @Nullable String source;
+        private @Nullable ValueType type;
+        private @Nullable ValueConstraintsActionType action;
         private Optional<URI> sourceUri = Optional.empty();
         private Optional<Integer> to = Optional.empty();
 
@@ -73,7 +75,9 @@ public record ControlledTermValueConstraintsAction(URI termUri, String source,
 
         public ControlledTermValueConstraintsAction build()
         {
-            return new ControlledTermValueConstraintsAction(termUri, source, type, action, sourceUri, to);
+            return new ControlledTermValueConstraintsAction(requireBuilderValue(this, termUri, VALUE_CONSTRAINTS_TERM_URI),
+              requireBuilderValue(this, source, VALUE_CONSTRAINTS_SOURCE), Objects.requireNonNull(type, "type must not be null"),
+              Objects.requireNonNull(action, "action must not be null"), sourceUri, to);
         }
     }
 }

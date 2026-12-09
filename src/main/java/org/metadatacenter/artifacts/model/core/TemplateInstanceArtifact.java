@@ -7,6 +7,7 @@ import java.util.stream.Collectors;
 
 import static org.metadatacenter.artifacts.model.core.ValidationHelper.*;
 import static org.metadatacenter.model.ModelNodeNames.*;
+import org.jspecify.annotations.Nullable;
 
 public non-sealed interface TemplateInstanceArtifact extends InstanceArtifact, ParentInstanceArtifact {
   static TemplateInstanceArtifact create(LinkedHashMap<String, URI> jsonLdContext, List<URI> jsonLdTypes,
@@ -107,7 +108,7 @@ public non-sealed interface TemplateInstanceArtifact extends InstanceArtifact, P
     private List<URI> jsonLdTypes = new ArrayList<>();
     private Optional<URI> jsonLdId = Optional.empty();
     private LinkedHashMap<String, URI> jsonLdContext = new LinkedHashMap<>();
-    private URI isBasedOn;
+    private @Nullable URI isBasedOn;
     private Optional<URI> derivedFrom = Optional.empty();
     private Optional<String> name = Optional.empty();
     private Optional<String> description = Optional.empty();
@@ -416,7 +417,8 @@ public non-sealed interface TemplateInstanceArtifact extends InstanceArtifact, P
 
     public TemplateInstanceArtifact build() {
       return new TemplateInstanceArtifactRecord(jsonLdContext, jsonLdTypes, jsonLdId, name, description, createdBy,
-          modifiedBy, createdOn, lastUpdatedOn, isBasedOn, derivedFrom, childKeys, singleInstanceFieldInstances,
+          modifiedBy, createdOn, lastUpdatedOn, requireBuilderValue(this, isBasedOn, SCHEMA_IS_BASED_ON), derivedFrom,
+          childKeys, singleInstanceFieldInstances,
           multiInstanceFieldInstances, singleInstanceElementInstances, multiInstanceElementInstances,
           attributeValueFieldInstanceGroups, annotations);
     }
