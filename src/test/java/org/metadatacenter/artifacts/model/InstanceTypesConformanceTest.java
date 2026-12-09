@@ -78,14 +78,13 @@ class InstanceTypesConformanceTest {
 
   @Test void selectedClassesAreAllowedAlternativesRatherThanAllRequired() {
     var template = TemplateSchemaArtifact.builder().withName("T").withInstanceJsonLdTypes(TYPES).build();
-    var schema = org.metadatacenter.model.validation.internal.FgeCompatFormats.FACTORY
-      .getSchema(JSON.renderTemplateSchemaArtifact(template).at("/properties/@type"));
-    assertTrue(schema.validate(MAPPER.valueToTree("urn:types:one")).isEmpty());
-    assertTrue(schema.validate(MAPPER.valueToTree("urn:types:two")).isEmpty());
-    assertTrue(schema.validate(MAPPER.valueToTree(List.of("urn:types:one", "urn:types:two"))).isEmpty());
-    assertFalse(schema.validate(MAPPER.valueToTree("urn:other")).isEmpty());
-    assertFalse(schema.validate(MAPPER.valueToTree(List.of("urn:types:one", "urn:other"))).isEmpty());
-    assertFalse(schema.validate(MAPPER.valueToTree(List.of("urn:types:one", "urn:types:one"))).isEmpty());
+    var schema = JSON.renderTemplateSchemaArtifact(template).at("/properties/@type");
+    assertTrue(JsonSchemaMetaSchema.violations(schema, MAPPER.valueToTree("urn:types:one")).isEmpty());
+    assertTrue(JsonSchemaMetaSchema.violations(schema, MAPPER.valueToTree("urn:types:two")).isEmpty());
+    assertTrue(JsonSchemaMetaSchema.violations(schema, MAPPER.valueToTree(List.of("urn:types:one", "urn:types:two"))).isEmpty());
+    assertFalse(JsonSchemaMetaSchema.violations(schema, MAPPER.valueToTree("urn:other")).isEmpty());
+    assertFalse(JsonSchemaMetaSchema.violations(schema, MAPPER.valueToTree(List.of("urn:types:one", "urn:other"))).isEmpty());
+    assertFalse(JsonSchemaMetaSchema.violations(schema, MAPPER.valueToTree(List.of("urn:types:one", "urn:types:one"))).isEmpty());
   }
 
   @Test void singletonCompatibilityAndDefensiveCopies() {

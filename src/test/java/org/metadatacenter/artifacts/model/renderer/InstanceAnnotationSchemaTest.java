@@ -2,8 +2,7 @@ package org.metadatacenter.artifacts.model.renderer;
 
 import com.fasterxml.jackson.databind.ObjectMapper;
 import com.fasterxml.jackson.databind.node.ObjectNode;
-import com.networknt.schema.JsonSchemaFactory;
-import com.networknt.schema.SpecVersion;
+import org.metadatacenter.artifacts.model.JsonSchemaMetaSchema;
 import org.junit.jupiter.api.Test;
 import org.metadatacenter.artifacts.model.core.TemplateSchemaArtifact;
 import org.metadatacenter.artifacts.model.reader.JsonArtifactReader;
@@ -32,16 +31,16 @@ class InstanceAnnotationSchemaTest {
 
   @Test void annotationSchemaAcceptsValueObjectsAndRejectsMalformedEntries() throws Exception {
     var json = renderer.renderTemplateSchemaArtifact(TemplateSchemaArtifact.builder().withName("Annotations").build());
-    var schema = JsonSchemaFactory.getInstance(SpecVersion.VersionFlag.V4).getSchema(json.at("/properties/_annotations"));
+    var schema = json.at("/properties/_annotations");
     for (String entry : List.of("{\"@id\":\"https://doi.org/10.1234/example\"}", "{\"@value\":\"note\"}",
         "{\"@value\":42}", "{\"@value\":true}", "{\"@value\":null}")) {
-      assertTrue(schema.validate(mapper.readTree("{\"note\":" + entry + "}")).isEmpty(), entry);
+      assertTrue(JsonSchemaMetaSchema.violations(schema, mapper.readTree("{\"note\":" + entry + "}")).isEmpty(), entry);
     }
     for (String entry : List.of("null", "42", "\"misplaced\"", "[]", "{}", "{\"other\":\"x\"}",
         "{\"@id\":\"urn:doi\",\"@value\":\"conflict\"}", "{\"@value\":[]}")) {
-      assertFalse(schema.validate(mapper.readTree("{\"note\":" + entry + "}")).isEmpty(), entry);
+      assertFalse(JsonSchemaMetaSchema.violations(schema, mapper.readTree("{\"note\":" + entry + "}")).isEmpty(), entry);
     }
-    assertTrue(schema.validate(mapper.readTree("{}")).isEmpty());
-    assertFalse(schema.validate(mapper.readTree("{\"\":{\"@value\":\"empty name\"}}")).isEmpty());
+    assertTrue(JsonSchemaMetaSchema.violations(schema, mapper.readTree("{}")).isEmpty());
+    assertFalse(JsonSchemaMetaSchema.violations(schema, mapper.readTree("{\"\":{\"@value\":\"empty name\"}}")).isEmpty());
   }
 }
