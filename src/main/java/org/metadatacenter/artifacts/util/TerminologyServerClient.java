@@ -154,8 +154,9 @@ public class TerminologyServerClient
     Map<String, Object> resultsMap;
 
     try {
-      // integrated-retrieve takes the value constraints directly, where integrated-search nests
-      // them in a parameterObject alongside the user's input text
+      // The body holds the field's value constraints and the offset and limit of one page. The
+      // client reads integrated-retrieve rather than integrated-search because integrated-search
+      // reads at most the first 1,000 results of each source.
       Map<String, Object> payloadMap = new HashMap<>();
       payloadMap.put("valueConstraints", valueConstraints);
       payloadMap.put("offset", offset);
