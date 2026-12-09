@@ -17,6 +17,7 @@ import java.util.*;
 
 import static org.metadatacenter.artifacts.model.renderer.JsonSchemaSpecRenderers.renderPossiblyXsdPrefixedUri;
 import static org.metadatacenter.artifacts.model.yaml.YamlConstants.*;
+import org.jspecify.annotations.Nullable;
 
 public class YamlArtifactRenderer implements ArtifactRenderer<LinkedHashMap<String, Object>>
 {
@@ -31,10 +32,10 @@ public class YamlArtifactRenderer implements ArtifactRenderer<LinkedHashMap<Stri
         + "\" is reserved for CEDAR YAML metadata.");
   }
   private final boolean isCompact;
-  private final TerminologyServerClient terminologyServerClient;
+  private final @Nullable TerminologyServerClient terminologyServerClient;
   private final Version modelVersion = Version.fromString(ModelNodeNames.MODEL_VERSION);
 
-  public YamlArtifactRenderer(boolean isCompact, TerminologyServerClient terminologyServerClient)
+  public YamlArtifactRenderer(boolean isCompact, @Nullable TerminologyServerClient terminologyServerClient)
   {
     this.isCompact = isCompact;
     this.terminologyServerClient = terminologyServerClient;
@@ -1531,7 +1532,6 @@ public class YamlArtifactRenderer implements ArtifactRenderer<LinkedHashMap<Stri
    */
   private static Object renderNumericLiteralForYaml(String canonical)
   {
-    if (canonical == null) return null;
     // Plain integer: optional sign, no leading zeros except just "0".
     if (canonical.matches("-?(0|[1-9]\\d*)")) {
       try { return Long.parseLong(canonical); }

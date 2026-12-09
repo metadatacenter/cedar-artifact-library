@@ -12,6 +12,7 @@ import java.util.function.Supplier;
 
 import static org.metadatacenter.artifacts.model.yaml.YamlConstants.CHILDREN;
 import static org.metadatacenter.artifacts.model.yaml.YamlConstants.KEY;
+import org.jspecify.annotations.Nullable;
 
 /**
  * Which keys of a YAML document the reader used, so that a key it never used is refused rather than
@@ -158,7 +159,7 @@ final class YamlKeyTracking
       return PAUSED.get() == 0;
     }
 
-    @Override public Object get(Object key)
+    @Override public @Nullable Object get(Object key)
     {
       if (tracking() && key instanceof String name)
         used.add(name);

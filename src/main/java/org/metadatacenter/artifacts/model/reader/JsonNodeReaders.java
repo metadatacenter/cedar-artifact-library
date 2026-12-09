@@ -22,6 +22,7 @@ import static org.metadatacenter.artifacts.model.reader.JsonArtifactShapeChecks.
 import static org.metadatacenter.artifacts.model.reader.JsonNodeReaders.*;
 import static org.metadatacenter.artifacts.model.reader.JsonValueConstraintsReader.*;
 import static org.metadatacenter.model.ModelNodeNames.*;
+import org.jspecify.annotations.Nullable;
 
 final class JsonNodeReaders {
   private JsonNodeReaders() {}
@@ -102,7 +103,7 @@ final class JsonNodeReaders {
   }
 
 
-  static ObjectNode readValueConstraintsNode(ObjectNode parentNode, String path, String fieldKey) {
+  static @Nullable ObjectNode readValueConstraintsNode(ObjectNode parentNode, String path, String fieldKey) {
     JsonNode childNode = parentNode.get(fieldKey);
 
     if (childNode == null) {
@@ -117,7 +118,7 @@ final class JsonNodeReaders {
   }
 
 
-  static ObjectNode readAnnotationsNode(ObjectNode parentNode, String path, String fieldKey) {
+  static @Nullable ObjectNode readAnnotationsNode(ObjectNode parentNode, String path, String fieldKey) {
     JsonNode childNode = parentNode.get(fieldKey);
 
     if (childNode == null) {
