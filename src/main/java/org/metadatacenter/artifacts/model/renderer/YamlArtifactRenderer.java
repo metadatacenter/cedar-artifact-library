@@ -588,10 +588,8 @@ public class YamlArtifactRenderer implements ArtifactRenderer<LinkedHashMap<Stri
         List<LinkedHashMap<String, Object>> elementInstanceArtifactsRendering = renderElementInstanceArtifacts(
           parentInstanceArtifact.multiInstanceElementInstances().get(childKey));
 
-        // An empty multi-element array stays elided: an empty YAML list is field/element
-        // ambiguous on read, so we only round-trip empty multi-instance *field* arrays (above),
-        // which the reader can default to a field. Empty multi-element slots are reconstructable
-        // from the schema.
+        // An empty multi-element array is an unset slot: omit it entirely (no `[]`), in both
+        // modes. Its presence is reconstructable from the template at the JSON boundary.
         if (!elementInstanceArtifactsRendering.isEmpty()) {
           childInstanceArtifactsRendering.put(childKey, elementInstanceArtifactsRendering);
         }
@@ -1546,6 +1544,17 @@ public class YamlArtifactRenderer implements ArtifactRenderer<LinkedHashMap<Stri
     return canonical;
   }
 
+  /** The pinned version triple {@code {id, effectiveDate?, declaredVersion?}}; absent version omits the
+   *  whole key (⇒ latest), mirroring the JSON renderer. */
+  private static LinkedHashMap<String, Object> renderVersionSpec(VersionSpec v)
+  {
+    LinkedHashMap<String, Object> m = new LinkedHashMap<>();
+    m.put(VERSION_ID, v.id());
+    v.effectiveDate().ifPresent(d -> m.put(VERSION_EFFECTIVE_DATE, d));
+    v.declaredVersion().ifPresent(d -> m.put(VERSION_DECLARED_VERSION, d));
+    return m;
+  }
+
   /**
    * Generate YAML rendering of a field schema artifact _valueConstraints class values specification
    * <p>
@@ -1559,17 +1568,6 @@ public class YamlArtifactRenderer implements ArtifactRenderer<LinkedHashMap<Stri
    *   label: Human
    * </pre>
    */
-  /** The pinned version triple {@code {id, effectiveDate?, declaredVersion?}}; absent version omits the
-   *  whole key (⇒ latest), mirroring the JSON renderer. */
-  private static LinkedHashMap<String, Object> renderVersionSpec(VersionSpec v)
-  {
-    LinkedHashMap<String, Object> m = new LinkedHashMap<>();
-    m.put(VERSION_ID, v.id());
-    v.effectiveDate().ifPresent(d -> m.put(VERSION_EFFECTIVE_DATE, d));
-    v.declaredVersion().ifPresent(d -> m.put(VERSION_DECLARED_VERSION, d));
-    return m;
-  }
-
   private LinkedHashMap<String, Object> renderClassValueConstraint(ClassValueConstraint c)
   {
     LinkedHashMap<String, Object> m = new LinkedHashMap<>();

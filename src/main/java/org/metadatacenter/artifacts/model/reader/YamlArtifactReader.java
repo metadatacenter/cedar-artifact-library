@@ -672,8 +672,8 @@ public class YamlArtifactReader implements ArtifactReader<LinkedHashMap<String, 
 
   /**
    * Top-level YAML keys reserved by the element-instance renderer. Element instances are nested
-   * (they appear as values in a parent's {@code children:} map) and only ever carry {@code id}
-   * and {@code children} as reserved keys.
+   * (they appear as values in a parent's {@code children:} map) and carry {@code type}, {@code id},
+   * {@code instanceType}, and {@code children} as reserved keys.
    */
   private static final Set<String> ELEMENT_INSTANCE_RESERVED_KEYS = Set.of(TYPE, ID, INSTANCE_TYPE, CHILDREN);
 
@@ -1417,11 +1417,6 @@ public class YamlArtifactReader implements ArtifactReader<LinkedHashMap<String, 
       throw new ArtifactParseException("Invalid field input type " + inputTypeString + " in field " + fieldKey, TYPE,
         path);
 
-//    public static final Set<String> FIELD_TYPES = Set.of(TEXT_FIELD, CONTROLLED_TERM_FIELD, TEXT_AREA_FIELD,
-//      NUMERIC_FIELD, TEMPORAL_FIELD, RADIO_FIELD, CHECKBOX_FIELD, SINGLE_SELECT_LIST_FIELD, MULTI_SELECT_LIST_FIELD,
-//      PHONE_FIELD, EMAIL_FIELD, LINK_FIELD, ATTRIBUTE_VALUE_FIELD, STATIC_PAGE_BREAK, STATIC_SECTION_BREAK, STATIC_IMAGE,
-//      STATIC_RICH_TEXT, STATIC_YOUTUBE_FIELD);
-
     if (inputTypeString.equals(TEXT_FIELD)) return FieldInputType.TEXTFIELD;
     if (inputTypeString.equals(CONTROLLED_TERM_FIELD)) return FieldInputType.TEXTFIELD;
     if (inputTypeString.equals(TEXT_AREA_FIELD)) return FieldInputType.TEXTAREA;
@@ -1886,10 +1881,6 @@ public class YamlArtifactReader implements ArtifactReader<LinkedHashMap<String, 
     Optional<String> raw = readString(sourceNode, path, DEFAULT);
     return raw.map(TextDefaultValue::new);
   }
-
-  // A boolean default is a bare true/false or an explicit null. Distinguish an absent key (no
-  // default) from a present null (explicit null default), so the three states round-trip.
-
 
   private Optional<NumericDefaultValue> readNumericDefaultValue(LinkedHashMap<String, Object> sourceNode, String path)
   {

@@ -128,7 +128,7 @@ public class JsonArtifactReaderNegativePathsTest
     .withFieldSchema("AV", ATTRIBUTE_VALUE_FIELD).withElementSchema("E", ELEMENT)
     .withElementSchema("ME", MULTIPLE_ELEMENT).build();
 
-  /** A standalone multi-instance field, as the reader accepts it: the field wrapped in an array schema. */
+  /** A standalone multi-instance field wrapped in an array schema, which the reader refuses. */
   private static ObjectNode wrappedMultipleField()
   {
     ObjectNode wrapper = new ObjectMapper().createObjectNode();

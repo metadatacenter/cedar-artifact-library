@@ -43,7 +43,7 @@ public class YamlSerializer {
         // datatype declaration would no longer be authoritative for numeric defaults).
         .enable(YAMLGenerator.Feature.ALWAYS_QUOTE_NUMBERS_AS_STRINGS)
         .enable(YAMLGenerator.Feature.INDENT_ARRAYS_WITH_INDICATOR)
-        .disable(YAMLGenerator.Feature.SPLIT_LINES) //enable this
+        .disable(YAMLGenerator.Feature.SPLIT_LINES)
         .disable(YAMLGenerator.Feature.LITERAL_BLOCK_STYLE);
 
     YAMLFactory yamlFactoryFullQuotes = YAMLFactory.builder()
@@ -52,7 +52,7 @@ public class YamlSerializer {
         .disable(YAMLGenerator.Feature.WRITE_DOC_START_MARKER)
         .disable(YAMLGenerator.Feature.MINIMIZE_QUOTES) // This is different
         .enable(YAMLGenerator.Feature.INDENT_ARRAYS_WITH_INDICATOR)
-        .disable(YAMLGenerator.Feature.SPLIT_LINES) //enable this
+        .disable(YAMLGenerator.Feature.SPLIT_LINES)
         .disable(YAMLGenerator.Feature.LITERAL_BLOCK_STYLE);
 
     YAML_OBJECT_MAPPER = new ObjectMapper(yamlFactory);
@@ -75,8 +75,7 @@ public class YamlSerializer {
   private static class CustomDoubleSerializer extends JsonSerializer<Double> {
     @Override
     public void serialize(Double value, JsonGenerator gen, SerializerProvider serializers) throws IOException {
-      // Comparing a float to intValue promotes the truncated integer back to float;
-      // 2147483648f then equals Integer.MAX_VALUE and used to serialize one less.
+      // Use BigDecimal rather than comparing against intValue(), which truncates values outside int range.
       gen.writeNumber(new BigDecimal(value.toString()).stripTrailingZeros().toPlainString());
     }
   }

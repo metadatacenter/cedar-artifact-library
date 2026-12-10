@@ -425,8 +425,6 @@ public class JsonArtifactRoundTripTest
     testRoundTripFieldSchemaArtifact(originalFieldSchemaArtifact);
   }
 
-  // Can add attribute-value to literalFieldUIContent.json in meta model but then it complains about missing
-  // valueConstraints
     @Test public void testRoundTripAttributeValueField()
   {
     String name = "Field name";
@@ -439,7 +437,7 @@ public class JsonArtifactRoundTripTest
     AttributeValueField originalFieldSchemaArtifact = AttributeValueField.builder().withName(name)
       .withDescription(description).withMinItems(0).build();
 
-    // A field written on its own states no bound, so the one this field was built with is not written.
+    // Both render with the default lower bound of 0, so the JSON renderings are identical.
     assertEquals(jsonArtifactRenderer.renderFieldSchemaArtifact(unstated),
       jsonArtifactRenderer.renderFieldSchemaArtifact(originalFieldSchemaArtifact));
     testRoundTripFieldSchemaArtifact(unstated);

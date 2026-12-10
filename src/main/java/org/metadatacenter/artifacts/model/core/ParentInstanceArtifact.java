@@ -37,7 +37,7 @@ public sealed interface ParentInstanceArtifact extends ParentArtifact, JsonLdArt
   // element key->element instance artifact
   LinkedHashMap<String, ElementInstanceArtifact> singleInstanceElementInstances();
 
-  // field key->[field instance artifact]
+  // element key->[element instance artifact]
   LinkedHashMap<String, List<ElementInstanceArtifact>> multiInstanceElementInstances();
 
   // attribute-value field group name->(attribute-value field instance name->field instance artifact)

@@ -283,7 +283,7 @@ public class YamlArtifactReaderNegativePathsTest
   @Test public void anEmptyIdentifierIsRefusedRatherThanReadAsAbsent()
   {
     // What a document writes where an identifier has not been assigned. Reading it as though the key
-    // were absent hides that from whoever wrote it; the value to write there is null.
+    // were absent hides that from whoever wrote it; in YAML, an unassigned optional key must be omitted.
     LinkedHashMap<String, Object> node = new LinkedHashMap<>();
     node.put("type", "template");
     node.put("name", "Blank identity");

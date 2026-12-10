@@ -142,7 +142,7 @@ public class WritePathRefusalsTest
     assertYamlRefused("default at /Count", yaml -> yamlChild(yaml, "Count").put("default", "many"));
   }
 
-  /** An instance of the template in YAML with one change, which must be refused with {@code message}. */
+  /** An instance of the template in YAML with one change, which must be refused for {@code keyAndPath}. */
   private static void assertYamlInstanceRefused(String keyAndPath, Consumer<LinkedHashMap<String, Object>> change)
   {
     TemplateInstanceArtifact instance = TemplateInstanceArtifact.builder().withName("Study Instance")
