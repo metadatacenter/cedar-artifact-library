@@ -24,13 +24,13 @@ import static org.junit.jupiter.api.Assertions.assertTrue;
 /**
  * A field that is multiple because of what it is takes no occurrence it was not given.
  *
- * <p>A child an author marked multiple takes one occurrence when its template states no lower
- * bound, because that is what the system stores and what the meta-schema demands. A checkbox and a
- * multi-select list are different: their multiplicity comes from the field type and from
- * {@code multipleChoice} rather than from anyone's declaration, and holding nothing is a state a
- * reader can mean — nothing was ticked. Giving one of those an occupant invents a selection nobody
- * made, and the occupant reaches a host as a null entry in the value array, which is not a thing
- * any consumer should be handed.
+ * <p>When a template states no lower bound, a repeated child defaults to
+ * {@link ChildSchemaArtifact#DEFAULT_MIN_ITEMS} (0). A checkbox and a multi-select list are
+ * multiple by nature — their multiplicity comes from the field type and from
+ * {@code multipleChoice} rather than from an author's declaration — and holding nothing is a state
+ * a reader can mean (nothing was ticked). Giving one of those an occupant would invent a selection
+ * nobody made, and the occupant would reach a host as a null entry in the value array, which is
+ * not a thing any consumer should be handed.
  *
  * <p>An explicitly stated bound is still honoured, here as everywhere: the default only decides
  * what an unstated bound means.

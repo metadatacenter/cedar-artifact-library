@@ -31,7 +31,7 @@ import java.util.LinkedHashMap;
  *
  * <pre>{@code
  *   JsonArtifactReader.readTemplateSchemaArtifact
- *     -> YamlArtifactRenderer.renderTemplateSchemaArtifact (drops internalName/description)
+ *     -> YamlArtifactRenderer.renderTemplateSchemaArtifact (drops internalDescription)
  *     -> YamlArtifactReader.readTemplateSchemaArtifact     (rebuilds defaults via builder)
  *     -> JsonArtifactRenderer.renderTemplateSchemaArtifact
  *     -> Jackson pretty-print
@@ -39,8 +39,8 @@ import java.util.LinkedHashMap;
  *
  * <p>The YAML round-trip in the middle is intentional: it forces the goldens to
  * be byte-stable under {@link TemplateBatteryJsonRoundTripTest}'s JSON &rarr;
- * YAML &rarr; JSON pipeline. Without it, fields that only the JSON renderer
- * preserves (e.g. {@code internalName}, {@code internalDescription}) would
+ * YAML &rarr; JSON pipeline. Without it, fields that only the JSON serialization
+ * preserves (e.g. {@code internalDescription}) would
  * appear stable on a JSON &rarr; JSON round-trip but drift on a full circle.
  *
  * <p>Only a golden that already exists is rewritten, so the source directory may hold other templates.
@@ -63,7 +63,7 @@ public final class GoldenJsonGenerator
 
   /**
    * The golden JSON for a source: JSON -> model -> YAML -> model -> JSON. The YAML hop forces the model to
-   * drop and then regenerate fields (internalName / internalDescription) that only the JSON serialization
+   * drop and then regenerate fields ({@code internalDescription}) that only the JSON serialization
    * carries, so the resulting JSON is byte-stable under TemplateBatteryJsonRoundTripTest's pipeline.
    */
   static String golden(ObjectNode source) throws IOException

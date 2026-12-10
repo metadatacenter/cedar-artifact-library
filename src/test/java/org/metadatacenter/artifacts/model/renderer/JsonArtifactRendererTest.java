@@ -3,9 +3,6 @@ package org.metadatacenter.artifacts.model.renderer;
 import com.fasterxml.jackson.databind.JsonNode;
 import com.fasterxml.jackson.databind.ObjectMapper;
 import com.fasterxml.jackson.databind.node.ObjectNode;
-import com.networknt.schema.JsonSchema;
-import com.networknt.schema.JsonSchemaFactory;
-import com.networknt.schema.SpecVersion;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
 import org.metadatacenter.artifacts.model.JsonSchemaMetaSchema;
@@ -121,7 +118,6 @@ public class JsonArtifactRendererTest
     assertEquals(rendering.get(JSON_LD_TYPE).textValue(), FIELD_SCHEMA_ARTIFACT_TYPE_IRI);
     assertEquals(rendering.get(SCHEMA_ORG_NAME).textValue(), fieldName);
     assertEquals(rendering.get(SCHEMA_ORG_DESCRIPTION).textValue(), fieldDescription);
-    //assertEquals(rendering.get(VALUE_CONSTRAINTS).get(VALUE_CONSTRAINTS_DEFAULT_VALUE).get(VALUE_CONSTRAINTS_DEFAULT_VALUE).textValue(), defaultURI.toString());
     // CEDAR requires the follow keys to be present, even if the values are null
     assertTrue(rendering.has(PAV_CREATED_BY));
     assertTrue(rendering.has(PAV_CREATED_ON));
@@ -295,7 +291,6 @@ public class JsonArtifactRendererTest
     assertEquals(rendering.get(JSON_LD_TYPE).textValue(), FIELD_SCHEMA_ARTIFACT_TYPE_IRI);
     assertEquals(rendering.get(SCHEMA_ORG_NAME).textValue(), fieldName);
     assertEquals(rendering.get(SCHEMA_ORG_DESCRIPTION).textValue(), fieldDescription);
-    //assertEquals(rendering.get(VALUE_CONSTRAINTS).get(VALUE_CONSTRAINTS_DEFAULT_VALUE).get(VALUE_CONSTRAINTS_DEFAULT_VALUE).textValue(), defaultURI.toString());
     // CEDAR requires the follow keys to be present, even if the values are null
     assertTrue(rendering.has(PAV_CREATED_BY));
     assertTrue(rendering.has(PAV_CREATED_ON));
@@ -572,8 +567,7 @@ public class JsonArtifactRendererTest
   private boolean validateJsonSchema(ObjectNode schemaNode, ObjectNode instanceNode)
   {
     try {
-      JsonSchema schema = JsonSchemaFactory.getInstance(SpecVersion.VersionFlag.V4).getSchema(schemaNode);
-      return schema.validate(instanceNode).isEmpty();
+      return JsonSchemaMetaSchema.violations(schemaNode, instanceNode).isEmpty();
     } catch (RuntimeException e) {
       return false;
     }

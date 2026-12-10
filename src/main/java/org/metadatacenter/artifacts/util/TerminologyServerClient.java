@@ -195,18 +195,18 @@ public class TerminologyServerClient
    *   private List<Action> actions;
    * <p>
    * public class BranchValueConstraint
-   *   private String termUri;
+   *   private String uri;
    *   private String acronym;
    * <p>
    * public class OntologyValueConstraint
    *   private String acronym;
    * <p>
    * public class ValueSetValueConstraint
-   *   private String termUri;
+   *   private String uri;
    *   private String vsCollection;
    * <p>
    * public class ClassValueConstraint
-   *   private String termUri;
+   *   private String uri;
    *   private String prefLabel;
    *   private String type;
    *   private String label; // Optional
@@ -215,7 +215,7 @@ public class TerminologyServerClient
    * public class Action
    *   private Integer to; // Optional
    *   private String action;
-   *   private String label;
+   *   private String termUri;
    *   private String type;
    *   private String source;
    *   private String sourceUri; // Optional

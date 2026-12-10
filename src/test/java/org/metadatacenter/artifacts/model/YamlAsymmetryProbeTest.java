@@ -293,7 +293,8 @@ public class YamlAsymmetryProbeTest
    * none.
    *
    * Attached rather than returned loose, so that a caller putting a key into it changes the
-   * rendering. Returning a throwaway map made the injection below a no-op and the assertion after it
+   * rendering. Returning a throwaway map made the injection in
+   * {@link #testAttributeValueFieldRecordsNoRequirement} a no-op and the assertion after it
    * vacuous — it passed with the guards it was written to exercise removed.
    */
   @SuppressWarnings("unchecked")

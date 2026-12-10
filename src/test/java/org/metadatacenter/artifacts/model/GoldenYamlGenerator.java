@@ -33,13 +33,10 @@ import java.util.LinkedHashMap;
  *     -> SnakeYAML dump
  * }</pre>
  *
- * <p>One library asymmetry is accommodated here: {@link YamlArtifactRenderer}
- * suppresses {@code modelVersion} / {@code version} / {@code status} in compact
- * mode (its default), but the YAML reader requires them. Non-compact mode is
- * selected here. (Earlier versions of this generator also stringified raw URI /
- * OffsetDateTime / enum scalars left in the rendered map by the renderer — that
- * has since been fixed at the renderer; the map now contains only YAML-native
- * scalars.)
+ * <p>Non-compact mode ({@code new YamlArtifactRenderer(false)}) is selected here
+ * so the rendered YAML retains {@code modelVersion}, {@code version}, and
+ * {@code status} (compact mode omits them, and the non-compact YAML reader
+ * requires {@code modelVersion}).
  *
  * <p>Only a golden that already exists is rewritten, so the source directory may hold other templates.
  * {@link TemplateSourceRenderingTest} holds each golden to what {@link #golden} writes from its source.

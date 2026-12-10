@@ -82,7 +82,7 @@ public enum FieldInputType
    * before this rule existed says the field is required, and honouring it would put in the model
    * something no writer emits — and a form rendered from the stored JSON would not enforce it.
    *
-   * <p>{@code AttributeValueField.Builder} has always refused a requirement, by making {@code
+   * <p>{@code AttributeValueField.AttributeValueFieldBuilder} has always refused a requirement, by making {@code
    * withRequiredValue} and {@code withRecommendedValue} no-ops, so a caller cannot set one either.
    * Between the two the renderer needs no guard of its own: a model that reached it carrying a
    * requirement on this type would have to have been constructed through {@code create} directly.

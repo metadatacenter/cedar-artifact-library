@@ -29,29 +29,15 @@ import static org.metadatacenter.model.ModelNodeNames.TEMPLATE_SCHEMA_ARTIFACT_T
 import static org.metadatacenter.model.ModelNodeNames.UI;
 
 /**
- * What each reader does with the model version an artifact declares, recorded because the two
- * readers do different things with the same declaration.
+ * Verifies that both {@link JsonArtifactReader} and {@link YamlArtifactReader} enforce the model
+ * version an artifact declares: stale, absent, and unparseable model versions are refused on both
+ * paths.
  *
- * <p>{@code JsonArtifactShapeChecks.checkSchemaArtifactModelVersion} rejects a value it cannot parse
- * and accepts every value it can: the comparison against the current version is commented out, and
- * an artifact declaring no version at all is accepted too. {@code YamlArtifactReader} declares a
- * method of the same name that compares, so the same artifact is read as JSON and refused as YAML.
- * The JSON side is deliberate and cannot change on its own — enabling the comparison would refuse
- * every stored artifact written against an earlier model, and refuse those carrying no version at
- * all, so the deployment's artifacts have to be patched first.
- *
- * <p>The two readers now agree. A walk of every schema artifact a deployment serves found
- * {@code schema:schemaVersion} declared on all of them and holding the current value throughout,
- * so the comparison was restored and these tests assert the rejections they were written to expect.
- * They stay because the agreement is worth pinning: the day either reader stops refusing a stale or
- * absent version, one of these fails rather than the divergence going unnoticed again.
- *
- * <p>Nothing else in the suites can catch the divergence. Every other fixture supplies the version by
- * referencing {@code ModelNodeNames.MODEL_VERSION}, the same constant the disabled comparison would
- * compare against, so the comparison is satisfied whether it runs or not; {@code YamlArtifactRenderer}
- * writes that constant rather than the version its source artifact declared, so a cross-format round
- * trip turns a stale version into the current one before the strict reader sees it; and the in-memory
- * model has no field to carry a model version through in the first place.
+ * <p>Nothing else in the suites exercises this agreement directly. Other fixtures supply
+ * {@code ModelNodeNames.MODEL_VERSION}, so the comparison always passes;
+ * {@code YamlArtifactRenderer} writes {@code MODEL_VERSION} rather than the source artifact's
+ * declared version, so a cross-format round trip replaces a stale version with the current one
+ * before the reader sees it; and the in-memory model has no field to carry a model version.
  */
 public class ModelVersionEnforcementTest
 {
@@ -72,7 +58,7 @@ public class ModelVersionEnforcementTest
     mapper = new ObjectMapper();
   }
 
-  // ---- JSON: what the restored comparison refuses ----
+  // ---- JSON: stale, absent, and unparseable model versions ----
 
   @Test public void jsonRefusesAStaleModelVersion()
   {
@@ -100,8 +86,6 @@ public class ModelVersionEnforcementTest
 
   @Test public void jsonRejectsAModelVersionItCannotParse()
   {
-    // The one thing the JSON check does enforce, and the reason a test asking "is the model version
-    // validated?" passes today. This assertion survives the comparison being restored.
     ObjectNode template = jsonTemplate();
     template.put(SCHEMA_ORG_SCHEMA_VERSION, "not-a-version");
 
@@ -113,8 +97,8 @@ public class ModelVersionEnforcementTest
   // ---- YAML: the same two declarations, refused ----
   //
   // YamlArtifactReaderNegativePathsTest covers the YAML reader's own contract, including its compact
-  // mode. These two are here so the divergence is stated in one place instead of inferred from two
-  // files, and they pair with the two JSON acceptances above.
+  // mode. These two pair with the two JSON refusals above so both readers' agreement is verified in
+  // one place.
 
   @Test public void yamlRefusesTheStaleVersionJsonAccepts()
   {

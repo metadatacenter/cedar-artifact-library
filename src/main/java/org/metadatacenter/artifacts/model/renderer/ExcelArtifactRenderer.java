@@ -129,9 +129,6 @@ public class ExcelArtifactRenderer {
     Optional<? extends DefaultValue> defaultValue = fieldSchemaArtifact.valueConstraints().isPresent() ?
         fieldSchemaArtifact.valueConstraints().get().defaultValue() : Optional.empty();
 
-    //    if (fieldSchemaArtifact.getPreferredLabel().isPresent())
-    //      columnNameCell.setCellValue(fieldSchemaArtifact.getPreferredLabel().get());
-    //    else
     columnNameHeaderCell.setCellValue(fieldKey);
     columnNameHeaderCell.setCellStyle(headerCellstyle);
 
@@ -206,7 +203,6 @@ public class ExcelArtifactRenderer {
       DataValidation dataValidation = dataValidationHelper.createValidation(constraint.get(), cellRange);
 
       dataValidation.createErrorBox("Validation Error", createDataValidationMessage(fieldSchemaArtifact));
-      //    dataValidation.setSuppressDropDownArrow(true);
       dataValidation.setShowErrorBox(true);
       sheet.addValidationData(dataValidation);
     }
@@ -450,7 +446,6 @@ public class ExcelArtifactRenderer {
         }
         rowNumber++;
       }
-//      workbook.setSheetHidden(valueSheetIndex, true);
 
       DataValidationConstraint dataValidationConstraint = dataValidationHelper.createFormulaListConstraint(formula);
       return Optional.of(dataValidationConstraint);

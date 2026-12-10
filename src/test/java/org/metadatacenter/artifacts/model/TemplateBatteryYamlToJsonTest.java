@@ -42,9 +42,9 @@ import static org.junit.jupiter.api.Assertions.fail;
  * <p>The fixtures are canonical YAML derived from real-world CEDAR templates by
  * round-tripping the paired authoritative JSON Schemas through this library's own
  * reader and renderer (see {@link GoldenYamlGenerator}). The current fixture set
- * is sourced from the HuBMAP template library (44 templates spanning 10X Multiome,
- * ATAC-seq, RNA-seq, Visium, Xenium, MERFISH, CODEX, CyTOF, LC-MS, MIBI, ...) and
- * exercises:
+ * includes 44 templates from the HuBMAP template library (spanning 10X Multiome,
+ * ATAC-seq, RNA-seq, Visium, Xenium, MERFISH, CODEX, CyTOF, LC-MS, MIBI, ...) plus
+ * 13 additional CEDAR templates (57 total), and exercises:
  *
  * <ul>
  *   <li>All commonly-used field types: text, numeric, temporal, controlled-term,

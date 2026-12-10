@@ -43,7 +43,7 @@ public class SpreadSheetUtil
   }
 
   /**
-   * @param columnName
+   * @param columnName alphabetic spreadsheet column name (e.g. {@code "A"})
    * @return 1-based column number
    */
   static public int columnName2Index(String columnName)
@@ -64,8 +64,8 @@ public class SpreadSheetUtil
   }
 
   /**
-   * @param columnNumber 1-based
-   * @return
+   * @param columnNumber 1-based column number
+   * @return alphabetic spreadsheet column name (e.g. {@code "A"})
    */
   static public String columnNumber2Name(int columnNumber)
   {
@@ -79,8 +79,8 @@ public class SpreadSheetUtil
   }
 
   /**
-   * @param row 1-based
-   * @return
+   * @param row 1-based row specification
+   * @return 1-based row number
    */
   static public int row2Number(String row)
   {
@@ -95,25 +95,25 @@ public class SpreadSheetUtil
   }
 
   /**
-   * @param sheet
-   * @param columnSpecification
+   * @param sheet the spreadsheet sheet
+   * @param columnSpecification alphabetic column specification (e.g. {@code "A"})
    * @return 1-based column number
    */
   public static int getColumnNumber(Sheet sheet, String columnSpecification)
   {
     checkColumnSpecification(columnSpecification);
-    return columnName2Index(columnSpecification); // 0-indexed
+    return columnName2Index(columnSpecification);
   }
 
   /**
-   * @param sheet
-   * @param rowSpecification
+   * @param sheet the spreadsheet sheet
+   * @param rowSpecification numeric row specification (e.g. {@code "1"})
    * @return 1-based row number
    */
   public static int getRowNumber(Sheet sheet, String rowSpecification)
   {
     checkRowSpecification(rowSpecification);
-    return Integer.parseInt(rowSpecification); // 0-indexed
+    return Integer.parseInt(rowSpecification);
   }
 
   public static Sheet getSheet(Workbook workbook, String sheetName)

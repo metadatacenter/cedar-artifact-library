@@ -182,9 +182,6 @@ public class YamlArtifactRoundTripTest
 
   @Test public void testRoundTripLinkField()
   {
-    // The renderer's renderCoreValueConstraints doesn't serialize LinkDefaultValue today
-    // (handles only Text/Numeric/ControlledTerm defaults), so a default URI wouldn't round-trip.
-    // Test the plain link case for now.
     LinkField original = LinkField.builder().withName("Institution Home Page").build();
     roundTripField(original);
   }
