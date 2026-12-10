@@ -478,7 +478,7 @@ final class JsonValueConstraintsReader {
   private static Optional<org.metadatacenter.artifacts.model.core.fields.constraints.ConstraintLinks> readLinks(ObjectNode node, String path) {
     if (!node.has("links")) return Optional.empty();
     try { return Optional.of(org.metadatacenter.artifacts.model.core.fields.constraints.ConstraintLinks.read(node.get("links"))); }
-    catch (IllegalArgumentException e) { throw new ArtifactParseException(e.getMessage(), "links", path); }
+    catch (IllegalArgumentException e) { throw new ArtifactParseException(String.valueOf(e.getMessage()), "links", path); }
   }
 
   private static Optional<URI> readIri(ObjectNode sourceNode, String path) {

@@ -63,6 +63,7 @@ import java.util.List;
 import java.util.Map;
 import java.util.Optional;
 import java.util.Set;
+import java.util.function.Consumer;
 
 import static org.metadatacenter.artifacts.model.yaml.YamlConstants.ACTION;
 import static org.metadatacenter.artifacts.model.yaml.YamlConstants.ACTIONS;
@@ -193,6 +194,7 @@ import static org.metadatacenter.model.ModelNodeNames.STATIC_FIELD_SCHEMA_ARTIFA
 import static org.metadatacenter.model.ModelNodeNames.TEMPLATE_SCHEMA_ARTIFACT_TYPE_IRI;
 import static org.metadatacenter.model.ModelNodeValues.TEMPORAL_GRANULARITIES;
 import static org.metadatacenter.model.ModelNodeValues.TIME_FORMATS;
+import org.jspecify.annotations.Nullable;
 
 public class YamlArtifactReader implements ArtifactReader<LinkedHashMap<String, Object>>
 {
@@ -826,30 +828,26 @@ public class YamlArtifactReader implements ArtifactReader<LinkedHashMap<String, 
 
   private static final class ChildInstancesAccumulator
   {
-    private final List<Runnable> dispatches = new ArrayList<>();
+    private final List<Consumer<InstanceChildVisitor>> dispatches = new ArrayList<>();
 
     void singleField(String key, FieldInstanceArtifact f) {
-      dispatches.add(() -> currentVisitor.visitSingleField(key, f));
+      dispatches.add(visitor -> visitor.visitSingleField(key, f));
     }
 
     void singleElement(String key, ElementInstanceArtifact e) {
-      dispatches.add(() -> currentVisitor.visitSingleElement(key, e));
+      dispatches.add(visitor -> visitor.visitSingleElement(key, e));
     }
 
     void multiField(String key, List<FieldInstanceArtifact> fs) {
-      dispatches.add(() -> currentVisitor.visitMultiField(key, fs));
+      dispatches.add(visitor -> visitor.visitMultiField(key, fs));
     }
 
     void multiElement(String key, List<ElementInstanceArtifact> es) {
-      dispatches.add(() -> currentVisitor.visitMultiElement(key, es));
+      dispatches.add(visitor -> visitor.visitMultiElement(key, es));
     }
 
-    private InstanceChildVisitor currentVisitor;
-
     void accept(InstanceChildVisitor visitor) {
-      currentVisitor = visitor;
-      for (Runnable r : dispatches) r.run();
-      currentVisitor = null;
+      for (var dispatch : dispatches) dispatch.accept(visitor);
     }
   }
 
@@ -927,7 +925,7 @@ public class YamlArtifactReader implements ArtifactReader<LinkedHashMap<String, 
 
     // isMultiple / minItems / maxItems / propertyUri are what a parent says of its child, written
     // by the renderer under a nested element's `configuration:` sub-block, and only there.
-    LinkedHashMap<String, Object> configNode = isRootPath(path) ? null : readChildNode(sourceNode, path, CONFIGURATION);
+    @Nullable LinkedHashMap<String, Object> configNode = isRootPath(path) ? null : readChildNode(sourceNode, path, CONFIGURATION);
     LinkedHashMap<String, Object> configSource = configNode != null ? configNode : new LinkedHashMap<>();
     boolean isMultiple = readBoolean(configSource, path, MULTIPLE, false);
     Optional<Integer> minItems = isMultiple ? readInteger(configSource, path, MIN_ITEMS) : Optional.empty();
@@ -976,7 +974,7 @@ public class YamlArtifactReader implements ArtifactReader<LinkedHashMap<String, 
     Optional<OffsetDateTime> lastUpdatedOn = readOffsetDatetime(sourceNode, path, MODIFIED_ON);
     // A child's configuration is what its parent says of it. A field written on its own has no
     // parent, so it has none, and a document stating one is refused.
-    LinkedHashMap<String, Object> configNode = isRootPath(path) ? null
+    @Nullable LinkedHashMap<String, Object> configNode = isRootPath(path) ? null
       : readChildNode(sourceNode, path, CONFIGURATION);
     FieldUi fieldUi = readFieldUi(sourceNode, path, fieldInputType, configNode);
     Optional<ValueConstraints> valueConstraints = readValueConstraints(sourceNode, path, fieldInputType, configNode);
@@ -1071,7 +1069,7 @@ public class YamlArtifactReader implements ArtifactReader<LinkedHashMap<String, 
    * (where the renderer puts it) or at the field level (where older or hand-authored YAML
    * sometimes does). Returns {@code false} if absent from both locations.
    */
-  private boolean readBooleanFromConfigOrField(LinkedHashMap<String, Object> configNode,
+  private boolean readBooleanFromConfigOrField(@Nullable LinkedHashMap<String, Object> configNode,
     LinkedHashMap<String, Object> sourceNode, String path, String key)
   {
     // Both are read, so neither is refused as unknown; where both state it, configuration wins.
@@ -1087,7 +1085,7 @@ public class YamlArtifactReader implements ArtifactReader<LinkedHashMap<String, 
    * standalone field, and where hand-authored YAML sometimes puts it). Returns an empty
    * Optional if absent from both locations.
    */
-  private Optional<Integer> readIntegerFromConfigOrField(LinkedHashMap<String, Object> configNode,
+  private Optional<Integer> readIntegerFromConfigOrField(@Nullable LinkedHashMap<String, Object> configNode,
     LinkedHashMap<String, Object> sourceNode, String path, String key)
   {
     Optional<Integer> own = readInteger(sourceNode, path, key);
@@ -1097,7 +1095,7 @@ public class YamlArtifactReader implements ArtifactReader<LinkedHashMap<String, 
   }
 
   private FieldUi readFieldUi(LinkedHashMap<String, Object> sourceNode, String path, FieldInputType fieldInputType,
-    LinkedHashMap<String, Object> configNode)
+    @Nullable LinkedHashMap<String, Object> configNode)
   {
     // The renderer emits hidden / valueRecommendation / continuePreviousLine, and the static
     // width / height, under the `configuration:` sub-block for nested fields. Older YAML or
@@ -1143,7 +1141,7 @@ public class YamlArtifactReader implements ArtifactReader<LinkedHashMap<String, 
    * {@code configuration:} sub-block (when this field is a child of a template or element).
    */
   private Optional<ValueConstraints> readValueConstraints(LinkedHashMap<String, Object> sourceNode, String path,
-    FieldInputType fieldInputType, LinkedHashMap<String, Object> configNode)
+    FieldInputType fieldInputType, @Nullable LinkedHashMap<String, Object> configNode)
   {
     // Only where the type records one, which is what the renderer now writes. Honouring a
     // requirement found on an attribute-value field in an older document would put one in the model
@@ -1714,7 +1712,7 @@ public class YamlArtifactReader implements ArtifactReader<LinkedHashMap<String, 
     try {
       return Optional.of(org.metadatacenter.artifacts.model.core.fields.constraints.ConstraintLinks.read(
           new com.fasterxml.jackson.databind.ObjectMapper().valueToTree(links)));
-    } catch (IllegalArgumentException e) { throw new ArtifactParseException(e.getMessage(), "links", path); }
+    } catch (IllegalArgumentException e) { throw new ArtifactParseException(String.valueOf(e.getMessage()), "links", path); }
   }
 
   private List<OntologyValueConstraint> readOntologyValueConstraints(LinkedHashMap<String, Object> sourceNode,
@@ -1948,7 +1946,7 @@ public class YamlArtifactReader implements ArtifactReader<LinkedHashMap<String, 
    * or {@code null}-valued.
    */
   @SuppressWarnings("unchecked")
-  private LinkedHashMap<String, Object> readChildNode(LinkedHashMap<String, Object> parentNode, String path,
+  private @Nullable LinkedHashMap<String, Object> readChildNode(LinkedHashMap<String, Object> parentNode, String path,
     String fieldKey)
   {
     Object raw = parentNode.get(fieldKey);

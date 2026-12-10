@@ -19,6 +19,9 @@ import static org.metadatacenter.model.ModelNodeNames.JSON_SCHEMA_MIN_ITEMS;
 import static org.metadatacenter.model.ModelNodeNames.PARENT_SCHEMA_ARTIFACT_CONTEXT_PREFIX_MAPPINGS;
 import static org.metadatacenter.model.ModelNodeNames.SKOS_ALTLABEL;
 import static org.metadatacenter.model.ModelNodeNames.SKOS_PREFLABEL;
+import org.jspecify.annotations.Nullable;
+import static org.metadatacenter.artifacts.model.core.ValidationHelper.requireBuilderValue;
+import static org.metadatacenter.model.ModelNodeNames.SCHEMA_ORG_NAME;
 
 public non-sealed interface ElementSchemaArtifact extends SchemaArtifact, ChildSchemaArtifact, ParentSchemaArtifact
 {
@@ -37,7 +40,7 @@ public non-sealed interface ElementSchemaArtifact extends SchemaArtifact, ChildS
     Optional<Integer> maxItems, Optional<URI> propertyUri, Optional<String> language, ElementUi elementUi,
     Optional<Annotations> annotations)
   {
-    return create(internalName, internalDescription, jsonLdContext, jsonLdTypes, jsonLdId, instanceJsonLdType == null ? null : instanceJsonLdType.stream().toList(), name,
+    return create(internalName, internalDescription, jsonLdContext, jsonLdTypes, jsonLdId, instanceJsonLdType.stream().toList(), name,
       description, identifier, version, status, previousVersion, derivedFrom, createdBy, modifiedBy, createdOn,
       lastUpdatedOn, Optional.empty(), List.of(), fieldSchemas, elementSchemas, isMultiple, minItems, maxItems,
       propertyUri, language, elementUi, annotations);
@@ -55,7 +58,7 @@ public non-sealed interface ElementSchemaArtifact extends SchemaArtifact, ChildS
     Optional<Annotations> annotations)
   {
     return new ElementSchemaArtifactRecord(internalName, internalDescription, jsonLdContext, jsonLdTypes, jsonLdId,
-      instanceJsonLdType == null ? null : instanceJsonLdType.stream().toList(), name, description, identifier, version, status, previousVersion, derivedFrom, createdBy,
+      instanceJsonLdType.stream().toList(), name, description, identifier, version, status, previousVersion, derivedFrom, createdBy,
       modifiedBy, createdOn, lastUpdatedOn, preferredLabel, alternateLabels, fieldSchemas, elementSchemas, isMultiple,
       minItems, maxItems, propertyUri, language, elementUi, annotations);
   }
@@ -143,7 +146,7 @@ public non-sealed interface ElementSchemaArtifact extends SchemaArtifact, ChildS
     private Optional<OffsetDateTime> lastUpdatedOn = Optional.empty();
     private String internalName = "";
     private String internalDescription = "";
-    private String name;
+    private @Nullable String name;
     private String description = "";
     private Optional<String> identifier = Optional.empty();
     private Optional<Version> version = Optional.of(Version.DEFAULT);
@@ -297,7 +300,7 @@ public non-sealed interface ElementSchemaArtifact extends SchemaArtifact, ChildS
      * through its record's factory rather than through this builder, and a copy builder keeps the
      * copied element's name without calling this method, so neither meets the whitespace refusal.
      */
-    public Builder withName(String name)
+    public Builder withName(@Nullable String name)
     {
       if (name != null && !name.isEmpty() && name.isBlank())
         throw new IllegalArgumentException("whitespace-only name passed to builder");
@@ -539,9 +542,10 @@ public non-sealed interface ElementSchemaArtifact extends SchemaArtifact, ChildS
     public ElementSchemaArtifact build()
     {
       return new ElementSchemaArtifactRecord(internalName, internalDescription, jsonLdContext, jsonLdTypes, jsonLdId,
-        instanceJsonLdTypes, name, description, identifier, version, status, previousVersion, derivedFrom, createdBy,
-        modifiedBy, createdOn, lastUpdatedOn, preferredLabel, alternateLabels, fieldSchemas, elementSchemas, isMultiple,
-        minItems, maxItems, propertyUri, language, elementUiBuilder.build(), annotations).withExtensions(extensions);
+        instanceJsonLdTypes, requireBuilderValue(this, name, SCHEMA_ORG_NAME), description, identifier, version, status,
+        previousVersion, derivedFrom, createdBy, modifiedBy, createdOn, lastUpdatedOn, preferredLabel, alternateLabels,
+        fieldSchemas, elementSchemas, isMultiple, minItems, maxItems, propertyUri, language, elementUiBuilder.build(),
+        annotations).withExtensions(extensions);
     }
   }
 }

@@ -11,6 +11,11 @@ import java.util.LinkedHashMap;
 import java.util.List;
 import java.util.Optional;
 
+import org.jspecify.annotations.Nullable;
+
+import static org.metadatacenter.model.ModelNodeNames.SCHEMA_ORG_NAME;
+import static org.metadatacenter.model.ModelNodeNames.UI;
+
 public abstract sealed class FieldSchemaArtifactBuilder<SELF extends FieldSchemaArtifactBuilder<SELF>>
   permits TextField.TextFieldBuilder,
     TextAreaField.TextAreaFieldBuilder, TemporalField.TemporalFieldBuilder,
@@ -28,7 +33,7 @@ public abstract sealed class FieldSchemaArtifactBuilder<SELF extends FieldSchema
   @SuppressWarnings("unchecked")
   protected SELF self() { return (SELF) this; }
 
-  protected LinkedHashMap<String, URI> jsonLdContext;
+  protected LinkedHashMap<String, URI> jsonLdContext = new LinkedHashMap<>();
   protected List<URI> jsonLdTypes = new ArrayList<>();
   protected Optional<URI> jsonLdId = Optional.empty();
   protected Optional<URI> createdBy = Optional.empty();
@@ -37,7 +42,7 @@ public abstract sealed class FieldSchemaArtifactBuilder<SELF extends FieldSchema
   protected Optional<OffsetDateTime> lastUpdatedOn = Optional.empty();
   protected String internalName = "";
   protected String internalDescription = "";
-  protected String name;
+  protected @Nullable String name;
   protected String description = "";
   protected Optional<String> identifier = Optional.empty();
   protected Optional<String> preferredLabel = Optional.empty();
@@ -51,7 +56,7 @@ public abstract sealed class FieldSchemaArtifactBuilder<SELF extends FieldSchema
   protected Optional<Integer> maxItems = Optional.empty();
   protected Optional<URI> propertyUri = Optional.empty();
   protected Optional<String> language = Optional.empty();
-  protected FieldUi fieldUi;
+  protected @Nullable FieldUi fieldUi;
   protected Optional<ValueConstraints> valueConstraints = Optional.empty();
   protected Optional<Annotations> annotations = Optional.empty();
   protected SchemaExtensions extensions = SchemaExtensions.empty();
@@ -117,6 +122,18 @@ public abstract sealed class FieldSchemaArtifactBuilder<SELF extends FieldSchema
   }
 
   public abstract FieldSchemaArtifact build();
+
+  /** The name {@code build()} gives the field, refused as the field's record refuses it when none was set. */
+  protected String nameToBuild() {
+    return ValidationHelper.requireBuilderValue(this, name, SCHEMA_ORG_NAME);
+  }
+
+  /** The UI {@code build()} gives the field, refused as the field's record refuses it when none was set. */
+  protected FieldUi fieldUiToBuild() {
+    if (fieldUi == null)
+      throw new IllegalStateException("UI field " + UI + " is null in " + this);
+    return fieldUi;
+  }
 
   protected FieldSchemaArtifactBuilder(String jsonSchemaType, URI artifactTypeIri) {
     this.jsonLdTypes.add(artifactTypeIri);

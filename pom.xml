@@ -5,12 +5,12 @@
   <parent>
     <groupId>org.metadatacenter</groupId>
     <artifactId>cedar-parent</artifactId>
-    <version>3.0.3</version>
+    <version>3.0.4</version>
   </parent>
 
   <groupId>org.metadatacenter</groupId>
   <artifactId>cedar-artifact-library</artifactId>
-  <version>3.0.3</version>
+  <version>3.0.4</version>
   <packaging>jar</packaging>
 
   <name>CEDAR Artifact Library</name>
@@ -26,9 +26,17 @@
     <cedar.coverage.line.minimum>0.83</cedar.coverage.line.minimum>
     <!-- Branch coverage measured on 2026-10-26: 77.5%. The build fails below this floor. -->
     <cedar.coverage.branch.minimum>0.75</cedar.coverage.branch.minimum>
+    <!-- The opt-in -Pnullaway profile checks every package of the library, with JSpecify @Nullable
+         marking every value that may be absent. -->
+    <nullaway.annotated.packages>org.metadatacenter.artifacts</nullaway.annotated.packages>
   </properties>
 
   <dependencies>
+
+    <dependency>
+      <groupId>org.jspecify</groupId>
+      <artifactId>jspecify</artifactId>
+    </dependency>
 
     <dependency>
       <groupId>org.metadatacenter</groupId>

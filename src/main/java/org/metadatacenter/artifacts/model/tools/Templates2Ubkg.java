@@ -26,6 +26,7 @@ import java.net.URLEncoder;
 import java.nio.charset.StandardCharsets;
 import java.util.ArrayList;
 import java.util.List;
+import org.jspecify.annotations.Nullable;
 
 public class Templates2Ubkg
 {
@@ -246,7 +247,7 @@ public class Templates2Ubkg
       Usage(options, "Please specify a template directory path, file path, or a template IRI");
   }
 
-  private static void Usage(Options options, String errorMessage) {
+  private static void Usage(Options options, @Nullable String errorMessage) {
 
     String header = "CEDAR Template to UBKG Translation Tool";
 

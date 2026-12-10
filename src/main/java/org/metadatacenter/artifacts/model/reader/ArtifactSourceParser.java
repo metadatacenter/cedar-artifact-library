@@ -17,6 +17,7 @@ import java.io.StringReader;
 import java.math.BigInteger;
 import java.util.*;
 import java.util.regex.Pattern;
+import org.jspecify.annotations.Nullable;
 
 /** Raw artifact boundary: one document, unique string keys, exact numbers and YAML 1.2 core scalars. */
 public final class ArtifactSourceParser {
@@ -83,7 +84,7 @@ public final class ArtifactSourceParser {
     private final Set<Node> active = Collections.newSetFromMap(new IdentityHashMap<>());
     private int remaining = 1_000_000;
 
-    Object read(Node node) {
+    @Nullable Object read(@Nullable Node node) {
       if (node == null) return null;
       if (--remaining < 0 || !active.add(node)) throw new IllegalArgumentException("YAML alias expansion limit or cycle");
       try {

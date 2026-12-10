@@ -13,6 +13,8 @@ import static org.metadatacenter.model.ModelNodeNames.VALUE_CONSTRAINTS_MAX_NUMB
 import static org.metadatacenter.model.ModelNodeNames.VALUE_CONSTRAINTS_MIN_NUMBER_VALUE;
 import static org.metadatacenter.model.ModelNodeNames.VALUE_CONSTRAINTS_NUMBER_TYPE;
 import static org.metadatacenter.model.ModelNodeNames.VALUE_CONSTRAINTS_UNIT_OF_MEASURE;
+import org.jspecify.annotations.Nullable;
+import static org.metadatacenter.artifacts.model.core.ValidationHelper.requireBuilderValue;
 
 public non-sealed interface NumericValueConstraints extends ValueConstraints
 {
@@ -47,7 +49,7 @@ public non-sealed interface NumericValueConstraints extends ValueConstraints
 
   final class NumericValueConstraintsBuilder implements ValueConstraintsBuilder
   {
-    private XsdNumericDatatype numberType;
+    private @Nullable XsdNumericDatatype numberType;
     private Optional<Number> minValue = Optional.empty();
     private Optional<Number> maxValue = Optional.empty();
     private Optional<Integer> decimalPlaces = Optional.empty();
@@ -120,7 +122,8 @@ public non-sealed interface NumericValueConstraints extends ValueConstraints
 
     public NumericValueConstraints build()
     {
-      return new NumericValueConstraintsRecord(numberType, minValue, maxValue,
+      return new NumericValueConstraintsRecord(
+        requireBuilderValue(this, numberType, VALUE_CONSTRAINTS_NUMBER_TYPE), minValue, maxValue,
         decimalPlaces, unitOfMeasure, defaultValue, requiredValue, recommendedValue, multipleChoice);
     }
   }

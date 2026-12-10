@@ -88,9 +88,9 @@ public sealed interface PageBreakField extends FieldSchemaArtifact
     public PageBreakField build()
     {
       withFieldUi(fieldUiBuilder.build());
-      return create(jsonLdContext, jsonLdTypes, jsonLdId, name, description, identifier, version, status,
+      return create(jsonLdContext, jsonLdTypes, jsonLdId, nameToBuild(), description, identifier, version, status,
         previousVersion, derivedFrom, createdBy, modifiedBy, createdOn, lastUpdatedOn, preferredLabel, alternateLabels,
-        language, fieldUi, valueConstraints, annotations, internalName, internalDescription).withExtensions(extensions);
+        language, fieldUiToBuild(), valueConstraints, annotations, internalName, internalDescription).withExtensions(extensions);
     }
   }
 }

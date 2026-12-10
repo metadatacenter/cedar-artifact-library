@@ -103,9 +103,9 @@ public sealed interface SectionBreakField extends FieldSchemaArtifact
     public SectionBreakField build()
     {
       withFieldUi(fieldUiBuilder.build());
-      return create(jsonLdContext, jsonLdTypes, jsonLdId, name, description, identifier, version,
+      return create(jsonLdContext, jsonLdTypes, jsonLdId, nameToBuild(), description, identifier, version,
         status, previousVersion, derivedFrom, createdBy, modifiedBy, createdOn, lastUpdatedOn, preferredLabel,
-        alternateLabels, language, fieldUi, valueConstraints, annotations, internalName, internalDescription).withExtensions(extensions);
+        alternateLabels, language, fieldUiToBuild(), valueConstraints, annotations, internalName, internalDescription).withExtensions(extensions);
     }
   }
 }

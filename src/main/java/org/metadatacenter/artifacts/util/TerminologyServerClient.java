@@ -17,6 +17,7 @@ import java.util.HashMap;
 import java.util.LinkedHashMap;
 import java.util.List;
 import java.util.Map;
+import org.jspecify.annotations.Nullable;
 
 public class TerminologyServerClient
 {
@@ -122,7 +123,7 @@ public class TerminologyServerClient
       new ArrayList<>();
   }
 
-  private Integer totalCount(Map<String, Object> pageOfResults)
+  private @Nullable Integer totalCount(Map<String, Object> pageOfResults)
   {
     Object totalCount = pageOfResults.get("totalCount");
 
@@ -154,8 +155,9 @@ public class TerminologyServerClient
     Map<String, Object> resultsMap;
 
     try {
-      // integrated-retrieve takes the value constraints directly, where integrated-search nests
-      // them in a parameterObject alongside the user's input text
+      // The body holds the field's value constraints and the offset and limit of one page. The
+      // client reads integrated-retrieve rather than integrated-search because integrated-search
+      // reads at most the first 1,000 results of each source.
       Map<String, Object> payloadMap = new HashMap<>();
       payloadMap.put("valueConstraints", valueConstraints);
       payloadMap.put("offset", offset);

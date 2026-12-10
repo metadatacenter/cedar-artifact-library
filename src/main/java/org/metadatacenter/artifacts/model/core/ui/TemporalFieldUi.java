@@ -9,6 +9,7 @@ import java.util.Optional;
 import static org.metadatacenter.artifacts.model.core.ValidationHelper.validateOptionalFieldNotNull;
 import static org.metadatacenter.model.ModelNodeNames.UI_INPUT_TIME_FORMAT;
 import static org.metadatacenter.model.ModelNodeNames.UI_TIMEZONE_ENABLED;
+import org.jspecify.annotations.Nullable;
 
 public non-sealed interface TemporalFieldUi extends FieldUi
 {
@@ -43,7 +44,7 @@ public non-sealed interface TemporalFieldUi extends FieldUi
   final class TemporalFieldUiBuilder implements FieldUiBuilder
   {
     private FieldInputType inputType = FieldInputType.TEMPORAL;
-    private TemporalGranularity temporalGranularity;
+    private @Nullable TemporalGranularity temporalGranularity;
     private Optional<InputTimeFormat> inputTimeFormat = Optional.empty();
     private Optional<Boolean> timezoneEnabled = Optional.empty();
     private boolean hidden = false;
@@ -102,7 +103,9 @@ public non-sealed interface TemporalFieldUi extends FieldUi
 
     public TemporalFieldUi build()
     {
-      return new TemporalFieldUiRecord(inputType, temporalGranularity, inputTimeFormat, timezoneEnabled, hidden,
+      return new TemporalFieldUiRecord(inputType,
+        java.util.Objects.requireNonNull(temporalGranularity, "temporalGranularity must not be null"), inputTimeFormat,
+        timezoneEnabled, hidden,
         continuePreviousLine);
     }
   }

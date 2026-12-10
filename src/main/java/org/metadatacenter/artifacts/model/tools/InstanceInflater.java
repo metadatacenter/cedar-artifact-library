@@ -18,6 +18,7 @@ import java.util.function.BiConsumer;
 import java.util.function.Consumer;
 
 import static org.metadatacenter.model.ModelNodeNames.INSTANCE_ARTIFACT_CONTEXT_PREFIX_MAPPINGS;
+import org.jspecify.annotations.Nullable;
 
 /**
  * Reconstructs a complete template instance from a (possibly sparse) instance and its template.
@@ -145,7 +146,7 @@ public final class InstanceInflater
    * @throws IllegalArgumentException if the instance holds the key as anything but an empty
    *   multi-instance field.
    */
-  private static void releaseAttributeValueChildKey(ParentInstanceArtifact existing, String childKey, Ops ops)
+  private static void releaseAttributeValueChildKey(@Nullable ParentInstanceArtifact existing, String childKey, Ops ops)
   {
     if (existing == null || !existing.childKeys().contains(childKey))
       return;
@@ -171,7 +172,7 @@ public final class InstanceInflater
    *
    * @return true when the key was handed back
    */
-  private static boolean releaseEmptyList(ParentInstanceArtifact existing, String childKey, Ops ops)
+  private static boolean releaseEmptyList(@Nullable ParentInstanceArtifact existing, String childKey, Ops ops)
   {
     if (existing == null)
       return false;
@@ -187,7 +188,7 @@ public final class InstanceInflater
    *
    * @return the slot the instance uses, or null when it does not hold the child at all
    */
-  private static String slotHolding(ParentInstanceArtifact existing, String childKey)
+  private static @Nullable String slotHolding(@Nullable ParentInstanceArtifact existing, String childKey)
   {
     if (existing == null)
       return null;
@@ -215,8 +216,8 @@ public final class InstanceInflater
    *
    * @throws IllegalArgumentException when the instance holds the child in another slot
    */
-  private static void requireMatchingSlot(ParentInstanceArtifact existing, String childKey,
-      String schemaSlot, String instanceSlot)
+  private static void requireMatchingSlot(@Nullable ParentInstanceArtifact existing, String childKey,
+      String schemaSlot, @Nullable String instanceSlot)
   {
     if (instanceSlot == null || instanceSlot.equals(schemaSlot))
       return;
@@ -232,7 +233,7 @@ public final class InstanceInflater
    * schema's order regardless of the order the instance arrived in. {@code existing} is null
    * when building a fresh empty element — then every child is added empty.
    */
-  private static void fillParent(ParentSchemaArtifact schema, ParentInstanceArtifact existing, Ops ops)
+  private static void fillParent(ParentSchemaArtifact schema, @Nullable ParentInstanceArtifact existing, Ops ops)
   {
     for (String childKey : schema.getUi().order()) {
       if (schema.isStaticField(childKey))

@@ -3,6 +3,7 @@ package org.metadatacenter.artifacts.model.core.ui;
 import com.fasterxml.jackson.annotation.JsonIgnore;
 import com.fasterxml.jackson.annotation.JsonInclude;
 import org.metadatacenter.artifacts.model.core.fields.FieldInputType;
+import org.jspecify.annotations.Nullable;
 
 public sealed interface FieldUi extends Ui permits TemporalFieldUi, NumericFieldUi, StaticFieldUi, FieldUiRecord
 {
@@ -93,7 +94,7 @@ public sealed interface FieldUi extends Ui permits TemporalFieldUi, NumericField
 
   final class Builder implements FieldUiBuilder
   {
-    private FieldInputType inputType;
+    private @Nullable FieldInputType inputType;
     private boolean hidden = false;
     private boolean continuePreviousLine = false;
     private boolean valueRecommendationEnabled = false;
@@ -136,7 +137,8 @@ public sealed interface FieldUi extends Ui permits TemporalFieldUi, NumericField
 
     public FieldUi build()
     {
-      return new FieldUiRecord(inputType, hidden, continuePreviousLine, valueRecommendationEnabled);
+      return new FieldUiRecord(java.util.Objects.requireNonNull(inputType, "inputType must not be null"), hidden,
+        continuePreviousLine, valueRecommendationEnabled);
     }
   }
 }

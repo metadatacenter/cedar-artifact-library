@@ -13,6 +13,9 @@ import java.util.Optional;
 
 import static org.metadatacenter.model.ModelNodeNames.PARENT_SCHEMA_ARTIFACT_CONTEXT_PREFIX_MAPPINGS;
 import static org.metadatacenter.model.ModelNodeNames.TEMPLATE_SCHEMA_ARTIFACT_TYPE_IRI;
+import org.jspecify.annotations.Nullable;
+import static org.metadatacenter.artifacts.model.core.ValidationHelper.requireBuilderValue;
+import static org.metadatacenter.model.ModelNodeNames.SCHEMA_ORG_NAME;
 
 public non-sealed interface TemplateSchemaArtifact extends SchemaArtifact, ParentSchemaArtifact {
   @Override TemplateSchemaArtifact withExtensions(SchemaExtensions extensions);
@@ -33,8 +36,8 @@ public non-sealed interface TemplateSchemaArtifact extends SchemaArtifact, Paren
                                        Optional<String> language, TemplateUi templateUi,
                                        Optional<Annotations> annotations, String internalName,
                                        String internalDescription) {
-    return new TemplateSchemaArtifactRecord(jsonLdContext, jsonLdTypes, jsonLdId, instanceJsonLdType == null ? null
-      : instanceJsonLdType.stream().toList(), name, description,
+    return new TemplateSchemaArtifactRecord(jsonLdContext, jsonLdTypes, jsonLdId,
+      instanceJsonLdType.stream().toList(), name, description,
         identifier, version, status, previousVersion, derivedFrom, createdBy, modifiedBy, createdOn, lastUpdatedOn,
         fieldSchemas, elementSchemas, language, templateUi, annotations, internalName, internalDescription);
   }
@@ -102,7 +105,7 @@ public non-sealed interface TemplateSchemaArtifact extends SchemaArtifact, Paren
     private Optional<URI> modifiedBy = Optional.empty();
     private Optional<OffsetDateTime> createdOn = Optional.empty();
     private Optional<OffsetDateTime> lastUpdatedOn = Optional.empty();
-    private String name;
+    private @Nullable String name;
     private String description = "";
     private Optional<String> identifier = Optional.empty();
     private Optional<Version> version = Optional.of(Version.DEFAULT);
@@ -223,7 +226,7 @@ public non-sealed interface TemplateSchemaArtifact extends SchemaArtifact, Paren
      * through its record's factory rather than through this builder, and a copy builder keeps the
      * copied template's name without calling this method, so neither meets the whitespace refusal.
      */
-    public Builder withName(String name) {
+    public Builder withName(@Nullable String name) {
       if (name != null && !name.isEmpty() && name.isBlank()) {
         throw new IllegalArgumentException("whitespace-only name passed to builder");
       }
@@ -412,8 +415,9 @@ public non-sealed interface TemplateSchemaArtifact extends SchemaArtifact, Paren
 
     public TemplateSchemaArtifact build() {
       return new TemplateSchemaArtifactRecord(jsonLdContext, jsonLdTypes, jsonLdId,
-          instanceJsonLdTypes, name, description, identifier, version, status, previousVersion, derivedFrom, createdBy,
-          modifiedBy, createdOn, lastUpdatedOn, fieldSchemas, elementSchemas, language, templateUiBuilder.build(),
+          instanceJsonLdTypes, requireBuilderValue(this, name, SCHEMA_ORG_NAME), description, identifier, version,
+          status, previousVersion, derivedFrom, createdBy, modifiedBy, createdOn, lastUpdatedOn, fieldSchemas,
+          elementSchemas, language, templateUiBuilder.build(),
           annotations, internalName, internalDescription).withExtensions(extensions);
     }
   }

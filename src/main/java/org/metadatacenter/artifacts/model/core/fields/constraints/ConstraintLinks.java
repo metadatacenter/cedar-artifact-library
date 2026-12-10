@@ -6,6 +6,7 @@ import com.fasterxml.jackson.databind.ObjectMapper;
 import org.metadatacenter.model.validation.ConstraintLinksValidation;
 import java.util.LinkedHashMap;
 import java.util.Map;
+import org.jspecify.annotations.Nullable;
 
 /**
  * Declared public destinations; never part of identity, membership or version selection.
@@ -15,7 +16,7 @@ import java.util.Map;
  * through Jackson, and both leave out a null link. So neither component refuses null.
  */
 @JsonInclude(JsonInclude.Include.NON_NULL)
-public record ConstraintLinks(String landingPage, String icon) {
+public record ConstraintLinks(@Nullable String landingPage, @Nullable String icon) {
   private static final ObjectMapper JSON = new ObjectMapper();
   public ConstraintLinks {
     ConstraintLinksValidation.validate(JSON.valueToTree(asMap(landingPage, icon)));
@@ -26,7 +27,7 @@ public record ConstraintLinks(String landingPage, String icon) {
         value.has("icon") ? value.get("icon").textValue() : null);
   }
   public Map<String, String> asMap() { return asMap(landingPage, icon); }
-  private static Map<String, String> asMap(String page, String icon) {
+  private static Map<String, String> asMap(@Nullable String page, @Nullable String icon) {
     Map<String, String> result = new LinkedHashMap<>();
     if (page != null) result.put("landingPage", page);
     if (icon != null) result.put("icon", icon);
