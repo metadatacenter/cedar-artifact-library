@@ -23,6 +23,7 @@ import java.util.List;
 import java.util.Map;
 import java.util.Optional;
 
+import static java.util.Objects.requireNonNull;
 import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.junit.jupiter.api.Assertions.assertTrue;
 import static org.junit.jupiter.api.Assertions.fail;
@@ -41,7 +42,7 @@ class ValueConstraintRefusalTest
     } catch (Throwable thrown) {
       if (thrown instanceof ValueConstraintDiagnostic diagnostic) {
         assertEquals(expected, diagnostic.failure(), thrown.getMessage());
-        assertTrue(thrown.getMessage().startsWith(expected.code() + ": "), thrown.getMessage());
+        assertTrue(requireNonNull(thrown.getMessage()).startsWith(expected.code() + ": "), thrown.getMessage());
         return diagnostic;
       }
       fail("expected " + expected.code() + " but got " + thrown);
@@ -68,7 +69,7 @@ class ValueConstraintRefusalTest
   @SuppressWarnings("unchecked")
   private static Map<String, Object> constraintOf(LinkedHashMap<String, Object> field)
   {
-    return (Map<String, Object>)field.get("constraint");
+    return (Map<String, Object>)requireNonNull(field.get("constraint"));
   }
 
   private static FieldSchemaArtifact readField(LinkedHashMap<String, Object> source)
@@ -175,7 +176,7 @@ class ValueConstraintRefusalTest
   @SuppressWarnings("unchecked")
   private static Map<String, Object> firstYamlEntry(LinkedHashMap<String, Object> definition)
   {
-    return ((List<Map<String, Object>>)definition.get("values")).get(0);
+    return ((List<Map<String, Object>>)requireNonNull(definition.get("values"))).get(0);
   }
 
   /** The JSON value a test states for an entry's version. */
@@ -663,7 +664,7 @@ class ValueConstraintRefusalTest
   @SuppressWarnings("unchecked")
   private static List<Map<String, Object>> childrenOf(Map<String, Object> parent)
   {
-    return (List<Map<String, Object>>)parent.get("children");
+    return (List<Map<String, Object>>)requireNonNull(parent.get("children"));
   }
 
   private static Map<String, Object> childAt(Map<String, Object> root, String... keys)

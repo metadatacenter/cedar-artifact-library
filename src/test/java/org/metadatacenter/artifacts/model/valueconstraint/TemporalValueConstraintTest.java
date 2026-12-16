@@ -30,6 +30,7 @@ import java.util.List;
 import java.util.Map;
 import java.util.Optional;
 
+import static java.util.Objects.requireNonNull;
 import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.junit.jupiter.api.Assertions.assertFalse;
 import static org.junit.jupiter.api.Assertions.assertSame;
@@ -180,7 +181,7 @@ class TemporalValueConstraintTest
     } catch (Throwable thrown) {
       if (thrown instanceof ValueConstraintDiagnostic diagnostic) {
         assertEquals(expected, diagnostic.failure(), thrown.getMessage());
-        assertTrue(thrown.getMessage().startsWith(expected.code() + ": "), thrown.getMessage());
+        assertTrue(requireNonNull(thrown.getMessage()).startsWith(expected.code() + ": "), thrown.getMessage());
         return diagnostic;
       }
       fail("expected " + expected.code() + " but got " + thrown);
@@ -191,7 +192,7 @@ class TemporalValueConstraintTest
   @SuppressWarnings("unchecked")
   private static Map<String, Object> constraintOf(Map<String, Object> field)
   {
-    return (Map<String, Object>)field.get("constraint");
+    return (Map<String, Object>)requireNonNull(field.get("constraint"));
   }
 
   private static MapValueConstraintResolver temporalResolver()
@@ -392,6 +393,7 @@ class TemporalValueConstraintTest
   }
 
   @Test
+  @SuppressWarnings("NullAway") // Intentionally supply null to exercise the constructor guard.
   void temporalRulesRequireATemporalType()
   {
     assertThrows(NullPointerException.class, () -> new ValueConstraintRules.TemporalRules(null));

@@ -10,6 +10,7 @@ import org.metadatacenter.artifacts.model.core.ElementSchemaArtifact;
 import org.metadatacenter.artifacts.model.core.FieldSchemaArtifact;
 import org.metadatacenter.artifacts.model.core.Status;
 import org.metadatacenter.artifacts.model.core.TemplateSchemaArtifact;
+import org.metadatacenter.artifacts.model.core.TextField;
 import org.metadatacenter.artifacts.model.core.Version;
 import org.metadatacenter.artifacts.model.core.fields.XsdNumericDatatype;
 import org.metadatacenter.artifacts.model.core.fields.constraints.ControlledTermValueConstraints;
@@ -31,6 +32,7 @@ import java.util.List;
 import java.util.Map;
 import java.util.Optional;
 
+import static java.util.Objects.requireNonNull;
 import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.junit.jupiter.api.Assertions.assertFalse;
 import static org.junit.jupiter.api.Assertions.assertSame;
@@ -339,12 +341,12 @@ class ValueConstraintRoundTripTest
 
     assertEquals(tree(yaml(NESTED_TEMPLATE)), tree(new YamlArtifactRenderer(false).renderTemplateSchemaArtifact(
       template)));
-    ElementSchemaArtifact specimen = template.elementSchemas().get("specimen");
+    ElementSchemaArtifact specimen = requireNonNull(template.elementSchemas().get("specimen"));
     assertTrue(specimen.isMultiple());
     assertEquals(Optional.of(5), specimen.maxItems());
-    FieldSchemaArtifact tumor = specimen.fieldSchemas().get("tumor-content");
+    FieldSchemaArtifact tumor = requireNonNull(specimen.fieldSchemas().get("tumor-content"));
     assertTrue(tumor.isMultiple());
-    assertTrue(specimen.fieldSchemas().get("specimen-id").valueConstraints().orElseThrow().requiredValue());
+    assertTrue(requireNonNull(specimen.fieldSchemas().get("specimen-id")).valueConstraints().orElseThrow().requiredValue());
     assertEquals(2, ValueConstraintProjection.references(template).size());
 
     TemplateSchemaArtifact resolved = ValueConstraintProjection.resolve(template, resolver());
@@ -416,6 +418,36 @@ class ValueConstraintRoundTripTest
     assertEquals(resolved.valueConstraintBinding(), edited.valueConstraintBinding());
     assertEquals(resolved.valueConstraints(), edited.valueConstraints());
     assertTrue(ValueConstraintProjection.requireRetainedBindings(resolved, edited).isEmpty());
+  }
+
+  @Test
+  void localizedQuestionsKeepTheirOwnMetadataWhenSharingOneRevision()
+  {
+    ValueConstraintReference reference = definition(TEXT_DEFINITION).reference().orElseThrow();
+    TextField question = TextField.builder()
+      .withName("Collection code").withDescription("Read the specimen label.")
+      .withLanguage("en").withPreferredLabel("Collection").withAlternateLabels(List.of("Sample code"))
+      .withValueConstraintBinding(reference).build();
+    TextField translated = TextField.builder(question)
+      .withName("Code de réception").withDescription("Recopier le code à la réception.")
+      .withLanguage("fr").withPreferredLabel("Réception").withAlternateLabels(List.of("Code reçu"))
+      .build();
+
+    for (TextField source : List.of(question, translated)) {
+      var resolved = ValueConstraintProjection.resolve(source, resolver());
+      var json = new JsonArtifactRenderer().renderFieldSchemaArtifact(resolved);
+      var snapshot = new JsonArtifactReader().readFieldSchemaArtifact(json);
+      var rendered = new YamlArtifactRenderer(false).renderFieldSchemaArtifact(snapshot);
+      var reread = new YamlArtifactReader().readFieldSchemaArtifact(rendered);
+      for (var result : List.of(snapshot, reread)) {
+        assertEquals(reference, result.valueConstraintBinding().orElseThrow().reference());
+        assertEquals(source.name(), result.name());
+        assertEquals(source.description(), result.description());
+        assertEquals(source.language(), result.language());
+        assertEquals(source.preferredLabel(), result.preferredLabel());
+        assertEquals(source.alternateLabels(), result.alternateLabels());
+      }
+    }
   }
 
   @Test

@@ -35,6 +35,7 @@ import java.util.List;
 import java.util.Map;
 import java.util.Optional;
 
+import static java.util.Objects.requireNonNull;
 import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.junit.jupiter.api.Assertions.assertFalse;
 import static org.junit.jupiter.api.Assertions.assertSame;
@@ -208,7 +209,8 @@ class SourceExclusionsTest
 
   private static String operand(String name, String... exclusions)
   {
-    return exclusions.length == 0 ? OPERAND_YAML.get(name) : OPERAND_YAML.get(name) + exclusionsYaml(exclusions);
+    String operand = requireNonNull(OPERAND_YAML.get(name), name);
+    return exclusions.length == 0 ? operand : operand + exclusionsYaml(exclusions);
   }
 
   private static String fieldYaml(String... operands)
@@ -247,7 +249,7 @@ class SourceExclusionsTest
 
   private static ObjectNode expectedEntry(String name, String... exclusions)
   {
-    ObjectNode entry = json(OPERAND_JSON.get(name)[1]);
+    ObjectNode entry = json(requireNonNull(OPERAND_JSON.get(name), name)[1]);
     if (exclusions.length > 0) {
       ArrayNode list = entry.putArray("exclusions");
       for (String iri : exclusions)
@@ -258,7 +260,7 @@ class SourceExclusionsTest
 
   private static String groupOf(String name)
   {
-    return OPERAND_JSON.get(name)[0];
+    return requireNonNull(OPERAND_JSON.get(name), name)[0];
   }
 
   // Operand projections
@@ -384,7 +386,7 @@ class SourceExclusionsTest
     assertEquals("1.6.0", jsonOf(field).get("schema:schemaVersion").asText());
     @SuppressWarnings("unchecked")
     List<Map<String, Object>> values = (List<Map<String, Object>>)yamlOf(field).get("values");
-    values.forEach(value -> assertFalse(value.containsKey("exclusions")));
+    requireNonNull(values).forEach(value -> assertFalse(value.containsKey("exclusions")));
   }
 
   @Test
@@ -497,7 +499,7 @@ class SourceExclusionsTest
     List<Map<String, Object>> values = (List<Map<String, Object>>)new YamlArtifactRenderer(false, stub)
       .renderFieldSchemaArtifact(field).get("values");
 
-    List<Object> terms = values.stream().map(value -> value.get("termIri")).toList();
+    List<Object> terms = requireNonNull(values).stream().map(value -> value.get("termIri")).toList();
     assertEquals(List.of(cell2, RED, blue, CELL1, cell2, blue), terms);
   }
 
@@ -545,13 +547,14 @@ class SourceExclusionsTest
 
     LinkedHashMap<String, Object> compact = new YamlValueConstraintRenderer(true).renderValueConstraintArtifact(
       definition);
-    assertEquals(tree(full.get("values")), tree(compact.get("values")));
+    JsonNode expectedValues = tree(requireNonNull(full.get("values")));
+    assertEquals(expectedValues, tree(requireNonNull(compact.get("values"))));
     LinkedHashMap<String, Object> minimal = YamlValueConstraintRenderer.renderMinimal(definition);
-    assertEquals(tree(full.get("values")), tree(minimal.get("values")));
+    assertEquals(expectedValues, tree(requireNonNull(minimal.get("values"))));
 
     // A standalone definition's JSON form spells its rules as the YAML form does.
     ObjectNode asJson = new JsonValueConstraintRenderer().renderValueConstraintArtifact(definition);
-    assertEquals(tree(full.get("values")), asJson.get("_valueConstraints").get("values"));
+    assertEquals(expectedValues, asJson.get("_valueConstraints").get("values"));
     ValueConstraintArtifact fromJson = new JsonValueConstraintReader().readValueConstraintArtifact(asJson);
     assertEquals(definition, fromJson);
     assertEquals(tree(full), tree(new YamlValueConstraintRenderer(false).renderValueConstraintArtifact(fromJson)));
