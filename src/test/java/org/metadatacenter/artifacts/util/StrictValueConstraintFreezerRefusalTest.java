@@ -314,4 +314,43 @@ class StrictValueConstraintFreezerRefusalTest {
       assertFalse(StrictValueConstraintFreezer.isFrozenPublication(draft, published(draft)));
     }
   }
+
+  @Test void aPublicationCannotResolveOneOntologyToTwoDifferentReleases() {
+    ObjectNode draft = codedDraft(branch(), operand("ontology", "CL", "bioportal"));
+    ObjectNode candidate = published(draft);
+    ArrayNode values = (ArrayNode) rules(candidate).get("values");
+    pinned((ObjectNode) values.get(0), CL_RELEASE);
+    pinned((ObjectNode) values.get(1), "other");
+    assertFalse(StrictValueConstraintFreezer.isFrozenPublication(draft, candidate));
+    pinned((ObjectNode) values.get(1), CL_RELEASE);
+    assertTrue(StrictValueConstraintFreezer.isFrozenPublication(draft, candidate));
+
+    // A collection has its own releases. An explicit user pin is also independent.
+    for (ObjectNode other : List.of(operand("valueSet", "CL", "bioportal"), pinned(branch(), "earlier"))) {
+      draft = codedDraft(branch(), other);
+      candidate = published(draft);
+      values = (ArrayNode) rules(candidate).get("values");
+      pinned((ObjectNode) values.get(0), CL_RELEASE);
+      pinned((ObjectNode) values.get(1), "earlier");
+      assertTrue(StrictValueConstraintFreezer.isFrozenPublication(draft, candidate));
+    }
+  }
+
+  @Test void malformedReleaseMetadataCannotLeaveAPartiallyFrozenDocument() {
+    for (VersionSpec invalid : List.of(
+        new VersionSpec("other", Optional.of(" "), Optional.empty()),
+        new VersionSpec("other", Optional.empty(), Optional.of("")))) {
+      var resolver = new ControlledTermVersionFreezer.VersionResolver() {
+        @Override public Optional<VersionSpec> currentVersionByAcronym(String acronym) {
+          return "CL".equals(acronym) ? CL_ONLY.currentVersionByAcronym(acronym) : Optional.of(invalid);
+        }
+        @Override public Optional<VersionSpec> currentVersionByClassUri(URI uri) { return Optional.empty(); }
+        @Override public Optional<VersionSpec> currentVersionByValueSetCollection(String name) { return Optional.empty(); }
+      };
+      ObjectNode draft = codedDraft(branch(), operand("ontology", "DOID", "bioportal"));
+      ObjectNode before = draft.deepCopy();
+      assertThrows(IllegalStateException.class, () -> StrictValueConstraintFreezer.freeze(draft, resolver, (a, v) -> true));
+      assertEquals(before, draft);
+    }
+  }
 }

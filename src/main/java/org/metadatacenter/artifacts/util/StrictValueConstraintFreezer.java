@@ -235,12 +235,12 @@ public final class StrictValueConstraintFreezer {
           .orElseThrow(() -> new IllegalStateException(
               "Unable to resolve current version for " + operandType + " '" + acronym
                   + "' at " + entryPath));
-      if (TextPolicy.isBlank(resolved.id())) {
+      ObjectNode pin = versionNode(entry, resolved);
+      if (!isValidNewPin(pin)) {
         throw new IllegalStateException(
-            "Resolved version for " + operandType + " '" + acronym + "' at " + entryPath
-                + " has blank id");
+            "Invalid release metadata for " + operandType + " '" + acronym + "' at " + entryPath);
       }
-      plannedPins.add(new PlannedPin(entry, versionNode(entry, resolved)));
+      plannedPins.add(new PlannedPin(entry, pin));
       return;
     }
 
@@ -296,6 +296,9 @@ public final class StrictValueConstraintFreezer {
       return false;
     }
 
+    // Match the two independent resolver caches in freeze. Existing pins remain independent.
+    var ontologyPins = new java.util.HashMap<String, JsonNode>();
+    var collectionPins = new java.util.HashMap<String, JsonNode>();
     for (int i = 0; i < draftValuesNode.size(); i++) {
       JsonNode draftEntryNode = draftValuesNode.get(i);
       JsonNode candidateEntryNode = candidateValuesNode.get(i);
@@ -303,8 +306,18 @@ public final class StrictValueConstraintFreezer {
           || !draftEntryNode.isObject() || !candidateEntryNode.isObject()) {
         return false;
       }
-      if (!isFrozenOperand((ObjectNode) draftEntryNode, (ObjectNode) candidateEntryNode)) {
+      ObjectNode draft = (ObjectNode) draftEntryNode;
+      ObjectNode candidate = (ObjectNode) candidateEntryNode;
+      if (!isFrozenOperand(draft, candidate)) {
         return false;
+      }
+      if (isUnpinned(draft.get(VERSION)) && !isUnpinned(candidate.get(VERSION))) {
+        var pins = TYPE_VALUE_SET.equals(draft.path(TYPE).asText()) ? collectionPins : ontologyPins;
+        JsonNode pin = candidate.path(VERSION);
+        JsonNode prior = pins.putIfAbsent(draft.path(SOURCE_ACRONYM).asText(), pin);
+        if (prior != null && !prior.equals(pin)) {
+          return false;
+        }
       }
     }
     return true;

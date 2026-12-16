@@ -133,4 +133,13 @@ class ValueConstraintBindingsTest
     refused(ValueConstraintFailure.MALFORMED_SNAPSHOT, "/_valueConstraints", BindableKind.CONTROLLED_TERM, empty,
       SNAPSHOT);
   }
+
+  @Test void mismatchedSnapshotTypesHaveTheSameFailureForEveryKind() {
+    for (BindableKind kind : BindableKind.values()) {
+      ValueConstraints wrong = kind == BindableKind.TEXT
+        ? NumericValueConstraints.builder().withNumberType(XsdNumericDatatype.INT).build()
+        : TextValueConstraints.builder().build();
+      refused(ValueConstraintFailure.MALFORMED_SNAPSHOT, "/_valueConstraints", kind, wrong, SNAPSHOT);
+    }
+  }
 }

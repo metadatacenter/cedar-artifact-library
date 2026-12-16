@@ -87,14 +87,18 @@ public final class ValueConstraintBindings
     boolean unresolved = bound.state() == ValueConstraintBinding.State.UNRESOLVED;
     switch (kind) {
       case TEXT -> {
-        TextValueConstraints text = constraints.asTextValueConstraints();
+        if (!(constraints instanceof TextValueConstraints text))
+          throw new ValueConstraintException(ValueConstraintFailure.MALFORMED_SNAPSHOT,
+            "a bound text field must hold text value constraints", "/_valueConstraints");
         if (!text.literals().isEmpty())
           throw mixed("a bound text field must not state literal choices", "literals");
         if (unresolved && (text.minLength().isPresent() || text.maxLength().isPresent() || text.regex().isPresent()))
           throw mixed("an unresolved bound text field must not state length or pattern rules", "minLength");
       }
       case NUMERIC -> {
-        NumericValueConstraints numeric = constraints.asNumericValueConstraints();
+        if (!(constraints instanceof NumericValueConstraints numeric))
+          throw new ValueConstraintException(ValueConstraintFailure.MALFORMED_SNAPSHOT,
+            "a bound numeric field must hold numeric value constraints", "/_valueConstraints");
         if (unresolved && (numeric.minValue().isPresent() || numeric.maxValue().isPresent()
           || numeric.decimalPlace().isPresent() || numeric.unitOfMeasure().isPresent()
           || numeric.numberType() != XsdNumericDatatype.DECIMAL))
@@ -108,7 +112,9 @@ public final class ValueConstraintBindings
             "a bound temporal field must hold temporal value constraints", "/_valueConstraints");
       }
       case CONTROLLED_TERM -> {
-        ControlledTermValueConstraints coded = constraints.asControlledTermValueConstraints();
+        if (!(constraints instanceof ControlledTermValueConstraints coded))
+          throw new ValueConstraintException(ValueConstraintFailure.MALFORMED_SNAPSHOT,
+            "a bound controlled-term field must hold controlled-term value constraints", "/_valueConstraints");
         if (!coded.actions().isEmpty())
           throw mixed("a bound controlled-term field must not state legacy actions", "actions");
         if (unresolved && coded.hasExplicitConstraints())
