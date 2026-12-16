@@ -2,6 +2,7 @@ package org.metadatacenter.artifacts.model.reader;
 
 import com.fasterxml.jackson.databind.JsonNode;
 import com.fasterxml.jackson.databind.node.ObjectNode;
+import org.jspecify.annotations.Nullable;
 import org.metadatacenter.artifacts.model.core.FieldSchemaArtifact;
 import org.metadatacenter.artifacts.model.core.SchemaArtifact;
 import org.metadatacenter.artifacts.model.core.Version;
@@ -178,7 +179,7 @@ final class ValueConstraintBindingReader
             + declared.get(), fieldKey, path);
   }
 
-  private static ValueConstraintReference reference(Object rawId, Object rawVersion, String path)
+  private static ValueConstraintReference reference(@Nullable Object rawId, @Nullable Object rawVersion, String path)
   {
     if (rawId == null)
       throw malformed("a binding states the revision's id", ValueConstraintModel.REFERENCE_ID, path);
@@ -204,7 +205,7 @@ final class ValueConstraintBindingReader
     return new ValueConstraintReference(id, Version.fromString(versionText));
   }
 
-  private static Object scalar(JsonNode node)
+  private static @Nullable Object scalar(@Nullable JsonNode node)
   {
     if (node == null || node.isNull())
       return null;

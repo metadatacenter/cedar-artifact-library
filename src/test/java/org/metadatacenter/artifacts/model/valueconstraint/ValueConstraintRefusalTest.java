@@ -1,5 +1,7 @@
 package org.metadatacenter.artifacts.model.valueconstraint;
 
+import com.fasterxml.jackson.databind.JsonNode;
+import com.fasterxml.jackson.databind.ObjectMapper;
 import com.fasterxml.jackson.databind.node.ArrayNode;
 import com.fasterxml.jackson.databind.node.ObjectNode;
 import org.junit.jupiter.api.Test;
@@ -8,6 +10,7 @@ import org.metadatacenter.artifacts.model.core.FieldSchemaArtifact;
 import org.metadatacenter.artifacts.model.core.TemplateSchemaArtifact;
 import org.metadatacenter.artifacts.model.core.TextField;
 import org.metadatacenter.artifacts.model.core.Version;
+import org.metadatacenter.artifacts.model.core.fields.constraints.VersionSpec;
 import org.metadatacenter.artifacts.model.reader.JsonArtifactReader;
 import org.metadatacenter.artifacts.model.reader.YamlArtifactReader;
 import org.metadatacenter.artifacts.model.reader.YamlValueConstraintReader;
@@ -18,6 +21,7 @@ import java.net.URI;
 import java.util.LinkedHashMap;
 import java.util.List;
 import java.util.Map;
+import java.util.Optional;
 
 import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.junit.jupiter.api.Assertions.assertTrue;
@@ -166,6 +170,94 @@ class ValueConstraintRefusalTest
     ValueConstraintDiagnostic diagnostic = refused(ValueConstraintFailure.INVALID_RULE,
       () -> jsonDefinition(unpinned));
     assertTrue(diagnostic.path().startsWith("/_valueConstraints/values/0"), diagnostic.path());
+  }
+
+  @SuppressWarnings("unchecked")
+  private static Map<String, Object> firstYamlEntry(LinkedHashMap<String, Object> definition)
+  {
+    return ((List<Map<String, Object>>)definition.get("values")).get(0);
+  }
+
+  /** The JSON value a test states for an entry's version. */
+  private static JsonNode versionNode(String literal)
+  {
+    return json("{\"x\": " + literal + "}").get("x");
+  }
+
+  /** The same value as a parsed YAML document holds it. */
+  private static Object versionValue(String literal)
+  {
+    return new ObjectMapper().convertValue(versionNode(literal), Object.class);
+  }
+
+  private static Optional<VersionSpec> firstEntryVersion(ValueConstraintArtifact definition)
+  {
+    ValueConstraintRules.CodedRules coded = (ValueConstraintRules.CodedRules)definition.rules();
+    return ((ValueConstraintRules.CodedOperand.BranchOperand)coded.values().get(0)).constraint().version();
+  }
+
+  @Test
+  void definitionKeepsAPinAndReadsAnAbsentOrLatestVersionAsLatest()
+  {
+    VersionSpec pin = new VersionSpec("a".repeat(64), Optional.of("2026-07-01"), Optional.of("2026-07-01"));
+    assertEquals(Optional.of(pin), firstEntryVersion(definition(BRANCH_DEFINITION)));
+    assertEquals(Optional.of(pin), firstEntryVersion(jsonDefinition(definitionJson(BRANCH_DEFINITION))));
+
+    LinkedHashMap<String, Object> absentYaml = yaml(BRANCH_DEFINITION);
+    firstYamlEntry(absentYaml).remove("version");
+    assertEquals(Optional.empty(),
+      firstEntryVersion(new YamlValueConstraintReader().readValueConstraintArtifact(absentYaml)));
+    LinkedHashMap<String, Object> latestYaml = yaml(BRANCH_DEFINITION);
+    firstYamlEntry(latestYaml).put("version", "latest");
+    assertEquals(Optional.empty(),
+      firstEntryVersion(new YamlValueConstraintReader().readValueConstraintArtifact(latestYaml)));
+
+    ObjectNode absentJson = definitionJson(BRANCH_DEFINITION);
+    ((ObjectNode)rules(absentJson).get("values").get(0)).remove("version");
+    assertEquals(Optional.empty(), firstEntryVersion(jsonDefinition(absentJson)));
+    ObjectNode latestJson = definitionJson(BRANCH_DEFINITION);
+    ((ObjectNode)rules(latestJson).get("values").get(0)).put("version", "latest");
+    assertEquals(Optional.empty(), firstEntryVersion(jsonDefinition(latestJson)));
+  }
+
+  @Test
+  void definitionRefusesAVersionThatIsNeitherAPinNorLatest()
+  {
+    // A scalar other than "latest", or a list, would otherwise read as an unpinned entry.
+    for (String bad : List.of("\"not-an-object\"", "\"\"", "\"Latest\"", "1", "true", "[\"latest\"]")) {
+      ObjectNode jsonSource = definitionJson(BRANCH_DEFINITION);
+      ((ObjectNode)rules(jsonSource).get("values").get(0)).set("version", versionNode(bad));
+      ValueConstraintDiagnostic diagnostic = refused(ValueConstraintFailure.INVALID_RULE,
+        () -> jsonDefinition(jsonSource));
+      assertEquals("/_valueConstraints/values/0/version", diagnostic.path(), bad);
+
+      LinkedHashMap<String, Object> yamlSource = yaml(BRANCH_DEFINITION);
+      firstYamlEntry(yamlSource).put("version", versionValue(bad));
+      diagnostic = refused(ValueConstraintFailure.INVALID_RULE,
+        () -> new YamlValueConstraintReader().readValueConstraintArtifact(yamlSource));
+      assertEquals("/values/0/version", diagnostic.path(), bad);
+    }
+  }
+
+  @Test
+  void definitionRefusesAMalformedPin()
+  {
+    String id = "\"" + "a".repeat(64) + "\"";
+    for (String bad : List.of("null", "{}", "{\"id\": 1}", "{\"id\": \" \"}", "{\"effectiveDate\": \"2026-07-01\"}",
+      "{\"id\": " + id + ", \"effectiveDate\": 20260701}", "{\"id\": " + id + ", \"declaredVersion\": [\"1\"]}",
+      "{\"id\": " + id + ", \"unknown\": \"x\"}")) {
+      ObjectNode jsonSource = definitionJson(BRANCH_DEFINITION);
+      ((ObjectNode)rules(jsonSource).get("values").get(0)).set("version", versionNode(bad));
+      ValueConstraintDiagnostic diagnostic = refused(ValueConstraintFailure.INVALID_RULE,
+        () -> jsonDefinition(jsonSource));
+      assertTrue(diagnostic.path().startsWith("/_valueConstraints/values/0"), bad + " " + diagnostic.path());
+
+      LinkedHashMap<String, Object> yamlSource = yaml(BRANCH_DEFINITION);
+      firstYamlEntry(yamlSource).put("version", versionValue(bad));
+      diagnostic = refused(ValueConstraintFailure.INVALID_RULE,
+        () -> new YamlValueConstraintReader().readValueConstraintArtifact(yamlSource));
+      assertTrue(diagnostic.path().startsWith("/values/0"), bad + " " + diagnostic.path());
+    }
   }
 
   @Test

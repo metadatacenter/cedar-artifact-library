@@ -19,6 +19,7 @@ import org.metadatacenter.artifacts.model.core.fields.constraints.TemporalValueC
 import org.metadatacenter.artifacts.model.core.fields.constraints.TextValueConstraints;
 import org.metadatacenter.artifacts.model.core.fields.constraints.ValueConstraints;
 import org.metadatacenter.artifacts.model.core.fields.constraints.ValueSetValueConstraint;
+import org.jspecify.annotations.Nullable;
 import org.metadatacenter.artifacts.model.valueconstraint.ValueConstraintBindings.BindableKind;
 
 import java.math.BigDecimal;
@@ -166,7 +167,8 @@ public final class ValueConstraintProjection
   }
 
   /** Whether two value constraints of one kind state the same rules, whatever their field-local settings. */
-  public static boolean sameRules(BindableKind kind, ValueConstraints stored, ValueConstraints effective)
+  public static boolean sameRules(BindableKind kind, @Nullable ValueConstraints stored,
+    @Nullable ValueConstraints effective)
   {
     if (stored == null || effective == null)
       return stored == effective;

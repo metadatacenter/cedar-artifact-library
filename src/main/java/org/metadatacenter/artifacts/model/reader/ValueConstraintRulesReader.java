@@ -1,5 +1,6 @@
 package org.metadatacenter.artifacts.model.reader;
 
+import org.jspecify.annotations.Nullable;
 import org.metadatacenter.artifacts.model.core.ControlledTermField;
 import org.metadatacenter.artifacts.model.core.FieldSchemaArtifact;
 import org.metadatacenter.artifacts.model.core.fields.XsdNumericDatatype;
@@ -26,7 +27,9 @@ import java.util.Set;
  *
  * <p>The mapping holds {@code datatype} and the rule keys of that datatype's family. A key that belongs to a field,
  * such as a default or a requiredness flag, is refused, as is a rule key of another family. A coded entry is read
- * by the controlled-term field reader, so a definition accepts exactly the entries an inline field accepts.
+ * by the controlled-term field reader, so a definition accepts the entries an inline field accepts, with one
+ * exception. An entry's {@code version} is absent, the string {@code latest} or a mapping that pins the entry. The
+ * field reader takes any other value to mean the latest version, but a definition refuses it.
  */
 final class ValueConstraintRulesReader
 {
@@ -49,6 +52,8 @@ final class ValueConstraintRulesReader
   static final Set<String> REJECTED_ALIASES = Set.of("value-domain", "valueDomain", "constraintIri", "constraintId");
   /** Coded entry kinds a later increment may add. Each is refused rather than read as something else. */
   private static final Set<String> CODED_ENTRY_TYPES = Set.of("ontology", "class", "branch", "valueSet");
+  /** The one string a coded entry's version may be. It means the latest version, as an absent version does. */
+  private static final String LATEST_VERSION = "latest";
 
   private ValueConstraintRulesReader() {}
 
@@ -201,7 +206,7 @@ final class ValueConstraintRulesReader
     return Optional.of(text);
   }
 
-  private static List<CodedOperand> readCodedEntries(Object rawValues, String basePath)
+  private static List<CodedOperand> readCodedEntries(@Nullable Object rawValues, String basePath)
   {
     if (rawValues == null)
       throw new ValueConstraintParseException(ValueConstraintFailure.INVALID_RULE,
@@ -236,6 +241,12 @@ final class ValueConstraintRulesReader
     if (entry.get("termMaxDepth") instanceof Number depth && depth.longValue() < 0)
       throw new ValueConstraintParseException(ValueConstraintFailure.INVALID_RULE,
         "a branch depth must be zero, for unrestricted, or greater", "termMaxDepth", entryPath);
+    // Only an absent version or the literal "latest" may select the current release.
+    Object version = entry.get("version");
+    if (entry.containsKey("version") && !(version instanceof Map<?, ?>) && !LATEST_VERSION.equals(version))
+      throw new ValueConstraintParseException(ValueConstraintFailure.INVALID_RULE,
+        "a coded entry's version is a mapping that pins it or the string \"" + LATEST_VERSION
+          + "\"; omit it for the latest version", "version", entryPath);
 
     LinkedHashMap<String, Object> synthetic = new LinkedHashMap<>();
     synthetic.put("type", "controlled-term-field");

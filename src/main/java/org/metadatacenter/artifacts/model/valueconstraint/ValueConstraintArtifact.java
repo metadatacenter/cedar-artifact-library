@@ -1,5 +1,6 @@
 package org.metadatacenter.artifacts.model.valueconstraint;
 
+import org.jspecify.annotations.Nullable;
 import org.metadatacenter.artifacts.model.core.Annotations;
 import org.metadatacenter.artifacts.model.core.Artifact;
 import org.metadatacenter.artifacts.model.core.JsonLdArtifact;
@@ -114,7 +115,7 @@ public record ValueConstraintArtifact(Optional<URI> jsonLdId, String name, Strin
   public static final class Builder
   {
     private Optional<URI> jsonLdId = Optional.empty();
-    private String name;
+    private @Nullable String name;
     private String description = "";
     private Optional<String> identifier = Optional.empty();
     private Optional<String> language = Optional.empty();
@@ -129,7 +130,7 @@ public record ValueConstraintArtifact(Optional<URI> jsonLdId, String name, Strin
     private Optional<String> preferredLabel = Optional.empty();
     private List<String> alternateLabels = new ArrayList<>();
     private Optional<Annotations> annotations = Optional.empty();
-    private ValueConstraintRules rules;
+    private @Nullable ValueConstraintRules rules;
 
     private Builder() {}
 

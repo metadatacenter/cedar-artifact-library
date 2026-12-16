@@ -3,6 +3,7 @@ package org.metadatacenter.artifacts.model.renderer;
 import com.fasterxml.jackson.databind.ObjectMapper;
 import com.fasterxml.jackson.databind.node.ArrayNode;
 import com.fasterxml.jackson.databind.node.ObjectNode;
+import org.jspecify.annotations.Nullable;
 import org.metadatacenter.artifacts.model.core.AnnotationValue;
 import org.metadatacenter.artifacts.model.core.IriAnnotationValue;
 import org.metadatacenter.artifacts.model.core.LiteralAnnotationValue;
@@ -82,7 +83,7 @@ public final class JsonValueConstraintRenderer
     return context;
   }
 
-  private static void putTime(ObjectNode rendering, String key, String value)
+  private static void putTime(ObjectNode rendering, String key, @Nullable String value)
   {
     if (value == null)
       rendering.putNull(key);
