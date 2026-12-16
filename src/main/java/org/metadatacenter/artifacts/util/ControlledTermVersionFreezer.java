@@ -74,7 +74,7 @@ public final class ControlledTermVersionFreezer {
     }
     return resolver.currentVersionByAcronym(o.acronym())
         .map(v -> new OntologyValueConstraint(o.uri(), o.acronym(), o.name(), o.numTerms(),
-            o.iri(), o.sourceSystem(), Optional.of(v), o.links()))
+            o.iri(), o.sourceSystem(), Optional.of(v), o.links(), o.exclusions()))
         .orElse(o); // cannot resolve — leave unpinned
   }
 
@@ -104,7 +104,7 @@ public final class ControlledTermVersionFreezer {
     }
     return resolver.currentVersionByValueSetCollection(vs.vsCollection())
         .map(v -> new ValueSetValueConstraint(vs.uri(), vs.vsCollection(), vs.name(), vs.numTerms(),
-            vs.iri(), vs.sourceSystem(), Optional.of(v), vs.links()))
+            vs.iri(), vs.sourceSystem(), Optional.of(v), vs.links(), vs.exclusions()))
         .orElse(vs);
   }
 

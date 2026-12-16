@@ -1,0 +1,114 @@
+package org.metadatacenter.artifacts.model.valueconstraint;
+
+import org.metadatacenter.artifacts.model.core.ControlledTermField;
+import org.metadatacenter.artifacts.model.core.FieldSchemaArtifact;
+import org.metadatacenter.artifacts.model.core.NumericField;
+import org.metadatacenter.artifacts.model.core.TextField;
+import org.metadatacenter.artifacts.model.core.fields.XsdNumericDatatype;
+import org.metadatacenter.artifacts.model.core.fields.constraints.ControlledTermValueConstraints;
+import org.metadatacenter.artifacts.model.core.fields.constraints.NumericValueConstraints;
+import org.metadatacenter.artifacts.model.core.fields.constraints.TextValueConstraints;
+import org.metadatacenter.artifacts.model.core.fields.constraints.ValueConstraints;
+
+import java.util.Objects;
+import java.util.Optional;
+
+/**
+ * The rules a bound field keeps, whichever reader, builder or projection made it.
+ *
+ * <p>Three field families can bind: a text field to a string rule, a numeric field to a numeric rule and a
+ * controlled-term field to a coded rule. A field with an unresolved binding holds none of its source's rules, so
+ * that an unresolved field is never mistaken for an unconstrained one or for a resolved one. A field with a
+ * snapshot holds the rules beside its own settings and never legacy {@code actions} or literal choices, which no
+ * definition supplies.
+ */
+public final class ValueConstraintBindings
+{
+  private ValueConstraintBindings() {}
+
+  /** The kinds of field that can bind. */
+  public enum BindableKind
+  {
+    TEXT("text-field"), NUMERIC("numeric-field"), CONTROLLED_TERM("controlled-term-field");
+
+    private final String yamlType;
+
+    BindableKind(String yamlType)
+    {
+      this.yamlType = yamlType;
+    }
+
+    public String yamlType()
+    {
+      return yamlType;
+    }
+  }
+
+  /** The bindable kind of a field, or empty for a field type that has no mapping to a value constraint. */
+  public static Optional<BindableKind> kindOf(FieldSchemaArtifact field)
+  {
+    if (field instanceof ControlledTermField)
+      return Optional.of(BindableKind.CONTROLLED_TERM);
+    if (field instanceof NumericField)
+      return Optional.of(BindableKind.NUMERIC);
+    if (field instanceof TextField)
+      return Optional.of(BindableKind.TEXT);
+    return Optional.empty();
+  }
+
+  /** Whether the rules a definition states suit the kind of field binding to it. */
+  public static boolean suits(BindableKind kind, ValueConstraintRules rules)
+  {
+    return switch (kind) {
+      case TEXT -> rules instanceof ValueConstraintRules.StringRules;
+      case NUMERIC -> rules instanceof ValueConstraintRules.NumericRules;
+      case CONTROLLED_TERM -> rules instanceof ValueConstraintRules.CodedRules;
+    };
+  }
+
+  /**
+   * Refuses a field whose value constraints contradict its binding. Called by each bindable field record.
+   */
+  public static void validate(BindableKind kind, Optional<ValueConstraints> valueConstraints,
+    Optional<ValueConstraintBinding> binding)
+  {
+    Objects.requireNonNull(binding, "valueConstraintBinding");
+    if (binding.isEmpty())
+      return;
+    ValueConstraintBinding bound = binding.get();
+    ValueConstraints constraints = valueConstraints.orElseThrow(() -> new ValueConstraintException(
+      ValueConstraintFailure.MALFORMED_SNAPSHOT, "a bound field must hold value constraints", "/_valueConstraints"));
+    boolean unresolved = bound.state() == ValueConstraintBinding.State.UNRESOLVED;
+    switch (kind) {
+      case TEXT -> {
+        TextValueConstraints text = constraints.asTextValueConstraints();
+        if (!text.literals().isEmpty())
+          throw mixed("a bound text field must not state literal choices", "literals");
+        if (unresolved && (text.minLength().isPresent() || text.maxLength().isPresent() || text.regex().isPresent()))
+          throw mixed("an unresolved bound text field must not state length or pattern rules", "minLength");
+      }
+      case NUMERIC -> {
+        NumericValueConstraints numeric = constraints.asNumericValueConstraints();
+        if (unresolved && (numeric.minValue().isPresent() || numeric.maxValue().isPresent()
+          || numeric.decimalPlace().isPresent() || numeric.unitOfMeasure().isPresent()
+          || numeric.numberType() != XsdNumericDatatype.DECIMAL))
+          throw mixed("an unresolved bound numeric field must not state numeric rules", "numberType");
+      }
+      case CONTROLLED_TERM -> {
+        ControlledTermValueConstraints coded = constraints.asControlledTermValueConstraints();
+        if (!coded.actions().isEmpty())
+          throw mixed("a bound controlled-term field must not state legacy actions", "actions");
+        if (unresolved && coded.hasExplicitConstraints())
+          throw mixed("an unresolved bound controlled-term field must not state values", "values");
+        if (!unresolved && !coded.hasExplicitConstraints())
+          throw new ValueConstraintException(ValueConstraintFailure.MALFORMED_SNAPSHOT,
+            "a bound controlled-term field's snapshot holds no entries", "/_valueConstraints");
+      }
+    }
+  }
+
+  private static ValueConstraintException mixed(String message, String key)
+  {
+    return new ValueConstraintException(ValueConstraintFailure.MIXED_INLINE_AND_BOUND, message, "/" + key);
+  }
+}

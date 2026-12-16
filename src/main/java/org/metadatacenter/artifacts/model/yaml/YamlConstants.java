@@ -122,6 +122,7 @@ public class YamlConstants
   public static final String TERM_BASE_LABEL = "termBaseLabel";  // branch/valueSet: the base's label
   public static final String TERM_MAX_DEPTH = "termMaxDepth";    // branch: how far below the base to descend
   public static final String TERM_COUNT = "termCount";           // ontology/valueSet: number of terms
+  public static final String EXCLUSIONS = "exclusions";          // ontology/valueSet: terms this source leaves out
   public static final String VERSION_ID = "id";                 // version triple: content-hash id
   public static final String VERSION_EFFECTIVE_DATE = "effectiveDate";
   public static final String VERSION_DECLARED_VERSION = "declaredVersion";

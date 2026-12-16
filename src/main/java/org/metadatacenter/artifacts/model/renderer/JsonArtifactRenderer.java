@@ -25,6 +25,10 @@ import org.metadatacenter.artifacts.model.core.TemplateSchemaArtifact;
 import org.metadatacenter.artifacts.model.core.Version;
 import org.metadatacenter.artifacts.model.core.fields.constraints.ValueConstraints;
 import org.metadatacenter.artifacts.model.tools.InstanceInflater;
+import org.metadatacenter.artifacts.model.valueconstraint.ModelVersions;
+import org.metadatacenter.artifacts.model.valueconstraint.ValueConstraintBinding;
+import org.metadatacenter.artifacts.model.valueconstraint.ValueConstraintFailure;
+import org.metadatacenter.artifacts.model.valueconstraint.ValueConstraintModel;
 import org.metadatacenter.model.ModelNodeNames;
 
 import java.net.URI;
@@ -186,7 +190,7 @@ public class JsonArtifactRenderer implements ArtifactRenderer<ObjectNode> {
     addCoreSchemaOrgRendering(templateSchemaArtifact, rendering);
     addProvenanceRendering(templateSchemaArtifact, rendering);
     addVersionRendering(templateSchemaArtifact, rendering);
-    rendering.put(SCHEMA_ORG_SCHEMA_VERSION, MODEL_VERSION.toString());
+    rendering.put(SCHEMA_ORG_SCHEMA_VERSION, ModelVersions.requiredFor(templateSchemaArtifact).toString());
 
     if (templateSchemaArtifact.identifier().isPresent()) {
       String identifier = templateSchemaArtifact.identifier().get();
@@ -297,7 +301,7 @@ public class JsonArtifactRenderer implements ArtifactRenderer<ObjectNode> {
 
     addVersionRendering(elementSchemaArtifact, rendering);
 
-    rendering.put(SCHEMA_ORG_SCHEMA_VERSION, MODEL_VERSION.toString());
+    rendering.put(SCHEMA_ORG_SCHEMA_VERSION, ModelVersions.requiredFor(elementSchemaArtifact).toString());
 
     if (elementSchemaArtifact.hasAttributeValueField()) {
       rendering.put(JSON_SCHEMA_ADDITIONAL_PROPERTIES,
@@ -452,7 +456,7 @@ public class JsonArtifactRenderer implements ArtifactRenderer<ObjectNode> {
     }
 
     addVersionRendering(fieldSchemaArtifact, rendering);
-    rendering.put(SCHEMA_ORG_SCHEMA_VERSION, MODEL_VERSION.toString());
+    rendering.put(SCHEMA_ORG_SCHEMA_VERSION, ModelVersions.requiredFor(fieldSchemaArtifact).toString());
 
     rendering.put(JSON_SCHEMA_ADDITIONAL_PROPERTIES, false);
 
@@ -464,6 +468,10 @@ public class JsonArtifactRenderer implements ArtifactRenderer<ObjectNode> {
     }
 
     rendering.put(JSON_SCHEMA_SCHEMA, renderUri(JSON_SCHEMA_SCHEMA_URI));
+
+    if (fieldSchemaArtifact.valueConstraintBinding().isPresent())
+      rendering.set(ValueConstraintModel.JSON_VALUE_CONSTRAINT_REF,
+        renderValueConstraintReference(fieldKey, fieldSchemaArtifact.valueConstraintBinding().get()));
 
     if (fieldSchemaArtifact.annotations().isPresent()) {
       rendering.put(ANNOTATIONS, renderAnnotations(fieldSchemaArtifact.annotations().get()));
@@ -974,6 +982,21 @@ public class JsonArtifactRenderer implements ArtifactRenderer<ObjectNode> {
       }
     }
 
+    return rendering;
+  }
+
+  /**
+   * A bound field's reference. JSON holds the effective rules beside it, so a field whose binding has not been
+   * resolved has nothing truthful to write there and is refused.
+   */
+  private ObjectNode renderValueConstraintReference(String fieldKey, ValueConstraintBinding binding) {
+    if (!binding.isResolved())
+      throw new ValueConstraintRenderException(ValueConstraintFailure.UNRESOLVED_REFERENCE,
+          "field \"" + fieldKey + "\" is bound to " + binding.reference()
+              + ", which has not been resolved; resolve it before writing JSON");
+    ObjectNode rendering = MAPPER.createObjectNode();
+    rendering.put(ValueConstraintModel.REFERENCE_ID, binding.reference().id().toString());
+    rendering.put(ValueConstraintModel.REFERENCE_VERSION, binding.reference().version().toString());
     return rendering;
   }
 

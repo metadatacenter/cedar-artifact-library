@@ -434,7 +434,8 @@ final class JsonValueConstraintsReader {
     Optional<Integer> numTerms = readInteger(sourceNode, path, VALUE_CONSTRAINTS_NUM_TERMS);
 
     return new OntologyValueConstraint(uri, acronym, name, numTerms,
-        readIri(sourceNode, path), readSourceSystem(sourceNode, path), readVersionSpec(sourceNode, path), readLinks(sourceNode, path));
+        readIri(sourceNode, path), readSourceSystem(sourceNode, path), readVersionSpec(sourceNode, path), readLinks(sourceNode, path),
+        readExclusions(sourceNode, path));
   }
 
 
@@ -457,7 +458,38 @@ final class JsonValueConstraintsReader {
     Optional<Integer> numTerms = readInteger(sourceNode, path, VALUE_CONSTRAINTS_NUM_TERMS);
 
     return new ValueSetValueConstraint(uri, vsCollection, name, numTerms,
-        readIri(sourceNode, path), readSourceSystem(sourceNode, path), readVersionSpec(sourceNode, path), readLinks(sourceNode, path));
+        readIri(sourceNode, path), readSourceSystem(sourceNode, path), readVersionSpec(sourceNode, path), readLinks(sourceNode, path),
+        readExclusions(sourceNode, path));
+  }
+
+  static final String VALUE_CONSTRAINTS_ENTRY_EXCLUSIONS = "exclusions";
+
+  /** Reads the per-source exclusion list of an ontology or value-set entry. Absent means none. When present it
+   *  must be an array of distinct absolute IRIs, as the meta-schema requires, and its order is kept. */
+  static List<URI> readExclusions(ObjectNode sourceNode, String path) {
+    JsonNode node = sourceNode.get(VALUE_CONSTRAINTS_ENTRY_EXCLUSIONS);
+    if (node == null)
+      return List.of();
+    if (!node.isArray())
+      throw new ArtifactParseException("Value must be an array of IRIs", VALUE_CONSTRAINTS_ENTRY_EXCLUSIONS, path);
+    String itemsPath = path + "/" + VALUE_CONSTRAINTS_ENTRY_EXCLUSIONS;
+    List<URI> exclusions = new ArrayList<>();
+    for (int i = 0; i < node.size(); i++) {
+      JsonNode item = node.get(i);
+      if (!item.isTextual())
+        throw new ArtifactParseException("Value must be an IRI", String.valueOf(i), itemsPath);
+      URI exclusion;
+      try {
+        exclusion = IriSyntax.absolute(item.asText());
+      } catch (URISyntaxException e) {
+        throw new ArtifactParseException("Value " + item.asText() + " must be an absolute IRI", String.valueOf(i),
+            itemsPath);
+      }
+      if (exclusions.contains(exclusion))
+        throw new ArtifactParseException("Duplicate exclusion " + exclusion, String.valueOf(i), itemsPath);
+      exclusions.add(exclusion);
+    }
+    return List.copyOf(exclusions);
   }
 
 

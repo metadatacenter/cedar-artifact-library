@@ -120,13 +120,16 @@ final class JsonArtifactShapeChecks {
    * artifact a deployment serves found {@code schema:schemaVersion} declared on all of them and
    * holding one value throughout, the current one, so nothing is taken out of reach by asking.
    */
-  static void checkSchemaArtifactModelVersion(ObjectNode sourceNode, String path) {
+  static Version checkSchemaArtifactModelVersion(ObjectNode sourceNode, String path) {
     Optional<Version> artifactModelVersion = readModelVersion(sourceNode, path);
 
-    if (artifactModelVersion.isEmpty() || !artifactModelVersion.get().equals(MODEL_VERSION))
+    // A version the reader knows. Whether it is the one the artifact's content requires, 1.7.0 for an artifact
+    // holding a value-constraint binding and the long-standing version otherwise, is checked once it is read.
+    if (artifactModelVersion.isEmpty() || !ValueConstraintBindingReader.isKnownModelVersion(artifactModelVersion.get()))
       throw new ArtifactParseException(
         "Expecting model version " + MODEL_VERSION + ", got " + artifactModelVersion.map(Version::toString)
           .orElse("none"), SCHEMA_ORG_SCHEMA_VERSION, path);
+    return artifactModelVersion.get();
   }
 
 }

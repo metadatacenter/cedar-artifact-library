@@ -1,0 +1,85 @@
+package org.metadatacenter.artifacts.model.renderer;
+
+import org.metadatacenter.artifacts.model.core.ControlledTermField;
+import org.metadatacenter.artifacts.model.valueconstraint.ValueConstraintModel;
+import org.metadatacenter.artifacts.model.valueconstraint.ValueConstraintRules;
+import org.metadatacenter.artifacts.model.valueconstraint.ValueConstraintRules.CodedOperand;
+
+import java.math.BigDecimal;
+import java.util.ArrayList;
+import java.util.LinkedHashMap;
+import java.util.List;
+import java.util.Map;
+
+/**
+ * Writes the rules of a standalone value constraint as the mapping both wire forms share: the YAML document's rule
+ * keys, or the JSON document's {@code _valueConstraints} object. The datatype comes first, then the rule keys in a
+ * fixed order. A coded entry is written by the controlled-term field writer, so it reads back through the field
+ * reader unchanged.
+ */
+final class ValueConstraintRulesRenderer
+{
+  private ValueConstraintRulesRenderer() {}
+
+  static LinkedHashMap<String, Object> render(ValueConstraintRules rules)
+  {
+    LinkedHashMap<String, Object> rendering = new LinkedHashMap<>();
+    rendering.put(ValueConstraintModel.DATATYPE, rules.datatype());
+    if (rules instanceof ValueConstraintRules.StringRules string) {
+      string.minLength().ifPresent(value -> rendering.put("minLength", value));
+      string.maxLength().ifPresent(value -> rendering.put("maxLength", value));
+      string.regex().ifPresent(value -> rendering.put("regex", value));
+    } else if (rules instanceof ValueConstraintRules.NumericRules numeric) {
+      numeric.unit().ifPresent(value -> rendering.put("unit", value));
+      numeric.minValue().ifPresent(value -> rendering.put("minValue", plain(value)));
+      numeric.maxValue().ifPresent(value -> rendering.put("maxValue", plain(value)));
+      numeric.decimalPlaces().ifPresent(value -> rendering.put("decimalPlaces", value));
+    } else if (rules instanceof ValueConstraintRules.CodedRules coded) {
+      List<Object> values = new ArrayList<>();
+      for (CodedOperand operand : coded.values())
+        values.add(renderOperand(operand));
+      rendering.put("values", values);
+    }
+    return rendering;
+  }
+
+  /** A whole number as an integer and any other number as written, so that {@code 0} is not written {@code 0.0}. */
+  private static Number plain(Number value)
+  {
+    if (value instanceof Integer || value instanceof Long)
+      return value;
+    BigDecimal decimal = new BigDecimal(value.toString());
+    if (decimal.signum() == 0 || decimal.stripTrailingZeros().scale() <= 0) {
+      try {
+        return decimal.intValueExact();
+      } catch (ArithmeticException e) {
+        try {
+          return decimal.longValueExact();
+        } catch (ArithmeticException tooLarge) {
+          return decimal;
+        }
+      }
+    }
+    return value;
+  }
+
+  @SuppressWarnings("unchecked")
+  private static Map<String, Object> renderOperand(CodedOperand operand)
+  {
+    ControlledTermField.ControlledTermFieldBuilder builder = new ControlledTermField.ControlledTermFieldBuilder()
+      .withName("Value constraint entry");
+    if (operand instanceof CodedOperand.OntologyOperand ontology)
+      builder.withOntologyValueConstraint(ontology.constraint());
+    else if (operand instanceof CodedOperand.ClassOperand cls)
+      builder.withClassValueConstraint(cls.constraint());
+    else if (operand instanceof CodedOperand.BranchOperand branch)
+      builder.withBranchValueConstraint(branch.constraint());
+    else if (operand instanceof CodedOperand.ValueSetOperand valueSet)
+      builder.withValueSetValueConstraint(valueSet.constraint());
+    LinkedHashMap<String, Object> field = new YamlArtifactRenderer(true).renderFieldSchemaArtifact(builder.build());
+    Object values = field.get("values");
+    if (!(values instanceof List<?> list) || list.size() != 1 || !(list.get(0) instanceof Map<?, ?>))
+      throw new ArtifactRenderException("A coded entry could not be written");
+    return (Map<String, Object>) list.get(0);
+  }
+}

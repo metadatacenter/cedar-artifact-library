@@ -4,6 +4,9 @@ import com.fasterxml.jackson.annotation.JsonIgnore;
 import org.metadatacenter.artifacts.model.core.fields.constraints.TextValueConstraints;
 import org.metadatacenter.artifacts.model.core.fields.constraints.ValueConstraints;
 import org.metadatacenter.artifacts.model.core.ui.FieldUi;
+import org.metadatacenter.artifacts.model.valueconstraint.ValueConstraintBinding;
+import org.metadatacenter.artifacts.model.valueconstraint.ValueConstraintException;
+import org.metadatacenter.artifacts.model.valueconstraint.ValueConstraintFailure;
 
 import java.net.URI;
 import java.time.OffsetDateTime;
@@ -21,6 +24,28 @@ public sealed interface FieldSchemaArtifact extends SchemaArtifact, ChildSchemaA
   FieldUi fieldUi();
 
   Optional<ValueConstraints> valueConstraints();
+
+  /**
+   * The field's binding to a standalone value constraint. Only a text, numeric or controlled-term field can
+   * have one; every other field type has none.
+   */
+  default Optional<ValueConstraintBinding> valueConstraintBinding()
+  {
+    return Optional.empty();
+  }
+
+  /**
+   * A copy of this field with the supplied binding and value constraints. A field type that cannot bind refuses a
+   * binding.
+   */
+  default FieldSchemaArtifact withValueConstraintBinding(Optional<ValueConstraintBinding> binding,
+    Optional<ValueConstraints> valueConstraints)
+  {
+    if (binding.isEmpty() && valueConstraints.equals(valueConstraints()))
+      return this;
+    throw new ValueConstraintException(ValueConstraintFailure.UNSUPPORTED_FIELD_TYPE,
+      "only a text, numeric or controlled-term field can bind to a value constraint", "/constraint");
+  }
 
   Optional<String> preferredLabel();
 

@@ -48,6 +48,7 @@ import org.metadatacenter.artifacts.model.core.ui.NumericFieldUi;
 import org.metadatacenter.artifacts.model.core.ui.StaticFieldUi;
 import org.metadatacenter.artifacts.model.core.ui.TemplateUi;
 import org.metadatacenter.artifacts.model.core.ui.TemporalFieldUi;
+import org.metadatacenter.artifacts.model.valueconstraint.ValueConstraintBinding;
 import org.metadatacenter.model.ModelNodeNames;
 
 import java.net.URI;
@@ -116,6 +117,7 @@ import static org.metadatacenter.artifacts.model.yaml.YamlConstants.TERM_BASE_IR
 import static org.metadatacenter.artifacts.model.yaml.YamlConstants.TERM_BASE_LABEL;
 import static org.metadatacenter.artifacts.model.yaml.YamlConstants.TERM_MAX_DEPTH;
 import static org.metadatacenter.artifacts.model.yaml.YamlConstants.TERM_COUNT;
+import static org.metadatacenter.artifacts.model.yaml.YamlConstants.EXCLUSIONS;
 import static org.metadatacenter.artifacts.model.yaml.YamlConstants.VERSION_ID;
 import static org.metadatacenter.artifacts.model.yaml.YamlConstants.VERSION_EFFECTIVE_DATE;
 import static org.metadatacenter.artifacts.model.yaml.YamlConstants.VERSION_DECLARED_VERSION;
@@ -251,9 +253,10 @@ public class YamlArtifactReader implements ArtifactReader<LinkedHashMap<String, 
   /**
    * @param isCompact when {@code true}, accept compact-form YAML as authored against the
    *   matching {@link org.metadatacenter.artifacts.model.renderer.YamlArtifactRenderer}
-   *   compact output. Currently this means: tolerate an absent {@code modelVersion} key
-   *   and default it to {@link ModelNodeNames#MODEL_VERSION}. A present-but-wrong value
-   *   is still rejected.
+   *   compact output. Currently this means: tolerate an absent {@code modelVersion} key. A
+   *   present value is still checked against the version the artifact's content requires,
+   *   {@code 1.7.0} for one holding a value-constraint binding and
+   *   {@link ModelNodeNames#MODEL_VERSION} otherwise.
    */
   public YamlArtifactReader(boolean isCompact)
   {
@@ -313,8 +316,9 @@ public class YamlArtifactReader implements ArtifactReader<LinkedHashMap<String, 
     if (!artifactType.equals(TEMPLATE))
       throw new ArtifactParseException("invalid artifact type " + artifactType + "; should be " + TEMPLATE, TYPE, path);
 
-    checkSchemaArtifactModelVersion(sourceNode, path);
+    Optional<Version> declaredModelVersion = checkSchemaArtifactModelVersion(sourceNode, path);
     TemplateSchemaArtifact artifact = readTemplateSchemaArtifact(sourceNode, path);
+    ValueConstraintBindingReader.checkModelVersion(declaredModelVersion, artifact, MODEL_VERSION, path);
     YamlKeyTracking.requireUsed(sourceNode);
     return artifact;
   }
@@ -354,8 +358,9 @@ public class YamlArtifactReader implements ArtifactReader<LinkedHashMap<String, 
     if (!artifactType.equals(ELEMENT))
       throw new ArtifactParseException("invalid artifact type " + artifactType + "; should be " + ELEMENT, TYPE, path);
 
-    checkSchemaArtifactModelVersion(sourceNode, path);
+    Optional<Version> declaredModelVersion = checkSchemaArtifactModelVersion(sourceNode, path);
     ElementSchemaArtifact artifact = readElementSchemaArtifact(sourceNode, path);
+    ValueConstraintBindingReader.checkModelVersion(declaredModelVersion, artifact, MODEL_VERSION, path);
     YamlKeyTracking.requireUsed(sourceNode);
     return artifact;
   }
@@ -392,8 +397,9 @@ public class YamlArtifactReader implements ArtifactReader<LinkedHashMap<String, 
     String path = "/";
     rejectNullAndEmptyValues(sourceNode, path, true);
 
-    checkSchemaArtifactModelVersion(sourceNode, path);
+    Optional<Version> declaredModelVersion = checkSchemaArtifactModelVersion(sourceNode, path);
     FieldSchemaArtifact artifact = readFieldSchemaArtifact(sourceNode, path);
+    ValueConstraintBindingReader.checkModelVersion(declaredModelVersion, artifact, MODEL_VERSION, path);
     YamlKeyTracking.requireUsed(sourceNode);
     return artifact;
   }
@@ -977,6 +983,7 @@ public class YamlArtifactReader implements ArtifactReader<LinkedHashMap<String, 
     @Nullable LinkedHashMap<String, Object> configNode = isRootPath(path) ? null
       : readChildNode(sourceNode, path, CONFIGURATION);
     FieldUi fieldUi = readFieldUi(sourceNode, path, fieldInputType, configNode);
+    Optional<ValueConstraintBinding> valueConstraintBinding = ValueConstraintBindingReader.yaml(sourceNode, path);
     Optional<ValueConstraints> valueConstraints = readValueConstraints(sourceNode, path, fieldInputType, configNode);
     Optional<String> preferredLabel = readString(sourceNode, path, PREF_LABEL);
     List<String> alternateLabels = readStringArray(sourceNode, path, ALT_LABEL);
@@ -995,10 +1002,12 @@ public class YamlArtifactReader implements ArtifactReader<LinkedHashMap<String, 
     Optional<Integer> maxItems = bounded ? readInteger(configSource, path, MAX_ITEMS) : Optional.empty();
     Optional<URI> propertyUri = readAbsoluteUri(configSource, path, PROPERTY_IRI);
 
-    return FieldSchemaArtifact.create(internalName, internalDescription, jsonLdContext, jsonLdTypes, jsonLdId,
-      fieldName, description, identifier, version, status, previousVersion, derivedFrom, isMultiple, minItems, maxItems,
-      propertyUri, createdBy, modifiedBy, createdOn, lastUpdatedOn, preferredLabel, alternateLabels, language, fieldUi,
-      valueConstraints, annotations).withExtensions(SchemaExtensionReader.yaml(sourceNode));
+    FieldSchemaArtifact field = FieldSchemaArtifact.create(internalName, internalDescription, jsonLdContext,
+      jsonLdTypes, jsonLdId, fieldName, description, identifier, version, status, previousVersion, derivedFrom,
+      isMultiple, minItems, maxItems, propertyUri, createdBy, modifiedBy, createdOn, lastUpdatedOn, preferredLabel,
+      alternateLabels, language, fieldUi, valueConstraints, annotations)
+      .withExtensions(SchemaExtensionReader.yaml(sourceNode));
+    return ValueConstraintBindingReader.bind(field, valueConstraintBinding, path);
   }
 
   private TemplateUi readTemplateUi(LinkedHashMap<String, Object> sourceNode, String path,
@@ -1719,8 +1728,37 @@ public class YamlArtifactReader implements ArtifactReader<LinkedHashMap<String, 
       Optional<Integer> numTerms = readInteger(entry, path, TERM_COUNT);
       URI uri = readAbsoluteUri(entry, path, SOURCE_URI).orElseGet(() -> deriveOntologyUri(acronym));
       return new OntologyValueConstraint(uri, acronym, name, numTerms,
-        readUri(entry, path, SOURCE_IRI), readString(entry, path, SOURCE_SYSTEM), readVersion(entry, path), readLinks(entry, path));
+        readUri(entry, path, SOURCE_IRI), readString(entry, path, SOURCE_SYSTEM), readVersion(entry, path), readLinks(entry, path),
+        readExclusions(entry, path));
     });
+  }
+
+  /**
+   * Read the per-source exclusion list of an ontology or value-set entry: distinct absolute term IRIs in document
+   * order. The key is looked up without tracking, so an entry that omits it asks for the same keys as before.
+   */
+  private List<URI> readExclusions(LinkedHashMap<String, Object> entry, String path)
+  {
+    if (!YamlKeyTracking.untracked(() -> entry.containsKey(EXCLUSIONS)))
+      return List.of();
+    Object value = entry.get(EXCLUSIONS);
+    if (!(value instanceof List<?> items) || items.isEmpty())
+      throw new ArtifactParseException("Exclusions must be a non-empty list of IRIs", EXCLUSIONS, path);
+    List<URI> exclusions = new ArrayList<>();
+    for (int i = 0; i < items.size(); i++) {
+      if (!(items.get(i) instanceof String text))
+        throw new ArtifactParseException("Exclusion at index " + i + " must be an IRI string", EXCLUSIONS, path);
+      URI exclusion;
+      try {
+        exclusion = IriSyntax.absolute(text);
+      } catch (URISyntaxException e) {
+        throw new ArtifactParseException("Exclusion at index " + i + " must be an absolute IRI", EXCLUSIONS, path);
+      }
+      if (exclusions.contains(exclusion))
+        throw new ArtifactParseException("Exclusion " + exclusion + " is repeated", EXCLUSIONS, path);
+      exclusions.add(exclusion);
+    }
+    return List.copyOf(exclusions);
   }
 
   /**
@@ -1759,7 +1797,8 @@ public class YamlArtifactReader implements ArtifactReader<LinkedHashMap<String, 
       URI uri = readRequiredAbsoluteUri(entry, path, TERM_BASE_IRI);
       Optional<Integer> numTerms = readInteger(entry, path, TERM_COUNT);
       return new ValueSetValueConstraint(uri, acronym, name, numTerms,
-        readUri(entry, path, SOURCE_IRI), readString(entry, path, SOURCE_SYSTEM), readVersion(entry, path), readLinks(entry, path));
+        readUri(entry, path, SOURCE_IRI), readString(entry, path, SOURCE_SYSTEM), readVersion(entry, path), readLinks(entry, path),
+        readExclusions(entry, path));
     });
   }
 
@@ -1996,17 +2035,20 @@ public class YamlArtifactReader implements ArtifactReader<LinkedHashMap<String, 
 
       // The document states the model version it is written against. A writer states each child's
       // too, and a hand-written child may leave it to the document; one that states it states this one.
+      Optional<Version> declaredModelVersion = Optional.empty();
       if ((childType.equals(ELEMENT) || FIELD_TYPES.contains(childType)) && childNode.containsKey(MODEL_VERSION))
-        checkSchemaArtifactModelVersion(childNode, childPath);
+        declaredModelVersion = checkSchemaArtifactModelVersion(childNode, childPath);
 
       if (childType.equals(ELEMENT)) {
         ElementSchemaArtifact element = readElementSchemaArtifact(childNode, childPath);
+        ValueConstraintBindingReader.checkModelVersion(declaredModelVersion, element, MODEL_VERSION, childPath);
         elementSchemas.put(childKey, element);
         order.add(childKey);
         propertyLabels.put(childKey, overrideLabel != null ? overrideLabel : element.name());
         propertyDescriptions.put(childKey, overrideDescription != null ? overrideDescription : element.description());
       } else if (FIELD_TYPES.contains(childType)) {
         FieldSchemaArtifact field = readFieldSchemaArtifact(childNode, childPath);
+        ValueConstraintBindingReader.checkModelVersion(declaredModelVersion, field, MODEL_VERSION, childPath);
         fieldSchemas.put(childKey, field);
         order.add(childKey);
         propertyLabels.put(childKey, overrideLabel != null ? overrideLabel : field.name());
@@ -2017,17 +2059,22 @@ public class YamlArtifactReader implements ArtifactReader<LinkedHashMap<String, 
     }
   }
 
-  private void checkSchemaArtifactModelVersion(LinkedHashMap<String, Object> sourceNode, String path)
+  /**
+   * The model version the document states, when it is one the reader knows. Whether it is the one the artifact's
+   * content requires is checked once the artifact is read.
+   */
+  private Optional<Version> checkSchemaArtifactModelVersion(LinkedHashMap<String, Object> sourceNode, String path)
   {
     if (isCompact && !sourceNode.containsKey(MODEL_VERSION))
-      return;
+      return Optional.empty();
 
     Version artifactModelVersion = readRequiredVersion(sourceNode, path, MODEL_VERSION);
 
-    if (!artifactModelVersion.equals(modelVersion)) {
+    if (!ValueConstraintBindingReader.isKnownModelVersion(artifactModelVersion)) {
       throw new ArtifactParseException("Expecting model version " + modelVersion + ", got " + artifactModelVersion,
         MODEL_VERSION, path);
     }
+    return Optional.of(artifactModelVersion);
   }
 
 }
