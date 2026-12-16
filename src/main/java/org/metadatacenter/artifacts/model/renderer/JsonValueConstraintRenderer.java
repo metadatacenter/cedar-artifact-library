@@ -53,7 +53,8 @@ public final class JsonValueConstraintRenderer
     rendering.put("schema:schemaVersion", ValueConstraintModel.EXTENDED_MODEL_VERSION.toString());
     artifact.identifier().filter(identifier -> !identifier.isEmpty())
       .ifPresent(identifier -> rendering.put("schema:identifier", identifier));
-    rendering.set("_valueConstraints", MAPPER.valueToTree(ValueConstraintRulesRenderer.render(artifact.rules())));
+    rendering.set("_valueConstraints", MAPPER.valueToTree(
+      ValueConstraintRulesRenderer.render(artifact.rules(), ValueConstraintRulesRenderer.Format.JSON)));
     artifact.annotations().ifPresent(annotations -> {
       ObjectNode annotationsRendering = rendering.putObject("_annotations");
       for (Map.Entry<String, AnnotationValue> entry : annotations.annotations().entrySet()) {

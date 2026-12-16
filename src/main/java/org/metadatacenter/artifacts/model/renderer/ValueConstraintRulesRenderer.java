@@ -11,6 +11,9 @@ import java.util.LinkedHashMap;
 import java.util.List;
 import java.util.Map;
 
+import static org.metadatacenter.artifacts.model.yaml.YamlConstants.DERIVED_ONTOLOGY_ADDRESS_PREFIX;
+import static org.metadatacenter.artifacts.model.yaml.YamlConstants.SOURCE_URI;
+
 /**
  * Writes the rules of a standalone value constraint as the mapping both wire forms share: the YAML document's rule
  * keys, or the JSON document's {@code _valueConstraints} object. The datatype comes first, then the rule keys in a
@@ -21,7 +24,14 @@ final class ValueConstraintRulesRenderer
 {
   private ValueConstraintRulesRenderer() {}
 
+  enum Format { JSON, YAML }
+
   static LinkedHashMap<String, Object> render(ValueConstraintRules rules)
+  {
+    return render(rules, Format.YAML);
+  }
+
+  static LinkedHashMap<String, Object> render(ValueConstraintRules rules, Format format)
   {
     LinkedHashMap<String, Object> rendering = new LinkedHashMap<>();
     rendering.put(ValueConstraintModel.DATATYPE, rules.datatype());
@@ -45,7 +55,7 @@ final class ValueConstraintRulesRenderer
     } else if (rules instanceof ValueConstraintRules.CodedRules coded) {
       List<Object> values = new ArrayList<>();
       for (CodedOperand operand : coded.values())
-        values.add(renderOperand(operand));
+        values.add(renderOperand(operand, format));
       rendering.put("values", values);
     }
     return rendering;
@@ -72,7 +82,7 @@ final class ValueConstraintRulesRenderer
   }
 
   @SuppressWarnings("unchecked")
-  private static Map<String, Object> renderOperand(CodedOperand operand)
+  private static Map<String, Object> renderOperand(CodedOperand operand, Format format)
   {
     ControlledTermField.ControlledTermFieldBuilder builder = new ControlledTermField.ControlledTermFieldBuilder()
       .withName("Value constraint entry");
@@ -88,6 +98,13 @@ final class ValueConstraintRulesRenderer
     Object values = field.get("values");
     if (!(values instanceof List<?> list) || list.size() != 1 || !(list.get(0) instanceof Map<?, ?>))
       throw new ArtifactRenderException("A coded entry could not be written");
-    return (Map<String, Object>) list.get(0);
+    Map<String, Object> entry = (Map<String, Object>) list.get(0);
+    // Standalone JSON requires the service URI. YAML may omit it only if the acronym recovers it exactly.
+    if (operand instanceof CodedOperand.OntologyOperand ontology) {
+      String uri = ontology.constraint().uri().toString();
+      if (format == Format.JSON || !uri.equals(DERIVED_ONTOLOGY_ADDRESS_PREFIX + ontology.constraint().acronym()))
+        entry.put(SOURCE_URI, uri);
+    }
+    return entry;
   }
 }
