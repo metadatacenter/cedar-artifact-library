@@ -1,5 +1,6 @@
 package org.metadatacenter.artifacts.model.valueconstraint;
 
+import org.jspecify.annotations.Nullable;
 import org.junit.jupiter.api.Test;
 import org.metadatacenter.artifacts.model.core.Version;
 import org.metadatacenter.artifacts.model.core.fields.XsdNumericDatatype;
@@ -37,7 +38,7 @@ class ValueConstraintBindingsTest
     URI.create("http://purl.obolibrary.org/obo/CL_0000540"), "CL", "neuron", "neuron", ValueType.ONTOLOGY_CLASS);
 
   private static void refused(ValueConstraintFailure failure, String path, BindableKind kind,
-    ValueConstraints constraints, Optional<ValueConstraintBinding> binding)
+    @Nullable ValueConstraints constraints, Optional<ValueConstraintBinding> binding)
   {
     ValueConstraintException thrown = assertThrows(ValueConstraintException.class,
       () -> ValueConstraintBindings.validate(kind, Optional.ofNullable(constraints), binding));
@@ -57,10 +58,17 @@ class ValueConstraintBindingsTest
   }
 
   @Test
-  void anUnboundFieldIsNotCheckedButAMissingBindingIsRefused()
+  void anUnboundFieldIsNotChecked()
   {
     TextValueConstraints choices = TextValueConstraints.builder().withChoice("SP-A12").build();
     accepted(BindableKind.TEXT, choices, Optional.empty());
+  }
+
+  @Test
+  @SuppressWarnings("NullAway") // Deliberately violate the API contract to check its runtime guard.
+  void aNullBindingIsRefused()
+  {
+    TextValueConstraints choices = TextValueConstraints.builder().withChoice("SP-A12").build();
     assertThrows(NullPointerException.class,
       () -> ValueConstraintBindings.validate(BindableKind.TEXT, Optional.of(choices), null));
   }

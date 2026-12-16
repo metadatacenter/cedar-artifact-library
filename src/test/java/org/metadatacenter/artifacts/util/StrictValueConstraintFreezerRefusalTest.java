@@ -4,6 +4,7 @@ import com.fasterxml.jackson.databind.ObjectMapper;
 import com.fasterxml.jackson.databind.node.ArrayNode;
 import com.fasterxml.jackson.databind.node.ObjectNode;
 import com.fasterxml.jackson.databind.node.TextNode;
+import org.jspecify.annotations.Nullable;
 import org.junit.jupiter.api.Test;
 import org.metadatacenter.artifacts.model.core.fields.constraints.VersionSpec;
 import org.metadatacenter.artifacts.model.valueconstraint.ValueConstraintModel;
@@ -74,7 +75,7 @@ class StrictValueConstraintFreezerRefusalTest {
     return doc;
   }
 
-  private static ObjectNode operand(String type, String acronym, String sourceSystem) {
+  private static ObjectNode operand(String type, @Nullable String acronym, @Nullable String sourceSystem) {
     ObjectNode operand = MAPPER.createObjectNode();
     operand.put("type", type);
     if (acronym != null) {
