@@ -761,8 +761,12 @@ public class YamlArtifactRenderer implements ArtifactRenderer<LinkedHashMap<Stri
       boolean shared = templateUi.awaitingRules() || fieldSchemaArtifact.valueConstraints()
         .map(vc -> vc.asTemporalValueConstraints().temporalGranularity().isPresent()).orElse(false);
       boolean emitRules = !shared || fieldSchemaArtifact.valueConstraintBinding().isEmpty();
-      if (emitRules)
+      if (emitRules) {
         rendering.put(GRANULARITY, templateUi.temporalGranularity().toString());
+        // Without a timezone key a migrated date would read back as a legacy UI setting.
+        if (shared && templateUi.timezoneEnabled().isEmpty())
+          rendering.put(TEMPORAL_RULES, true);
+      }
       if (!templateUi.temporalGranularity().isYear() && !templateUi.temporalGranularity().isMonth()
         && !templateUi.temporalGranularity().isDay() && templateUi.inputTimeFormat().isPresent()) {
         rendering.put(INPUT_TIME_FORMAT, templateUi.inputTimeFormat().get().toString());

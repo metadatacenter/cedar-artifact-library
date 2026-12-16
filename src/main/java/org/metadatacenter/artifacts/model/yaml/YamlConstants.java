@@ -73,6 +73,7 @@ public class YamlConstants
   public static final String DATATYPE = "datatype";
   public static final String IRI = "iri";
   public static final String GRANULARITY = "granularity";
+  public static final String TEMPORAL_RULES = "temporalRules";
   public static final String COARSEST_GRANULARITY = "coarsestGranularity";
   public static final String FINEST_GRANULARITY = "finestGranularity";
   public static final String INPUT_TIME_FORMAT = "inputTimeFormat";

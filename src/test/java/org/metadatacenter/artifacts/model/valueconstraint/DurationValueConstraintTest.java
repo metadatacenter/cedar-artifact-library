@@ -3,11 +3,14 @@ package org.metadatacenter.artifacts.model.valueconstraint;
 import com.fasterxml.jackson.databind.node.ObjectNode;
 import org.junit.jupiter.api.Test;
 import org.junit.jupiter.params.ParameterizedTest;
+import org.junit.jupiter.params.provider.CsvSource;
 import org.junit.jupiter.params.provider.ValueSource;
 import org.metadatacenter.artifacts.model.core.*;
+import org.metadatacenter.artifacts.model.core.fields.TemporalGranularity;
 import org.metadatacenter.artifacts.model.core.fields.XsdTemporalDatatype;
 import org.metadatacenter.artifacts.model.reader.*;
 import org.metadatacenter.artifacts.model.renderer.*;
+import org.metadatacenter.artifacts.model.tools.YamlSerializer;
 
 import java.net.URI;
 import java.util.List;
@@ -167,11 +170,46 @@ class DurationValueConstraintTest
       assertThrows(ArtifactParseException.class, () -> jsonReader.readFieldSchemaArtifact(json));
       var yaml = new YamlArtifactRenderer(false).renderFieldSchemaArtifact(time);
       assertEquals(zone, yaml.get("timezoneEnabled"));
+      assertFalse(yaml.containsKey("temporalRules"));
       yaml.put("inputTimeZone", zone);
       assertEquals(time, new YamlArtifactReader().readFieldSchemaArtifact(yaml));
       yaml.put("inputTimeZone", !zone);
       assertThrows(ArtifactParseException.class, () -> new YamlArtifactReader().readFieldSchemaArtifact(yaml));
     }
+  }
+
+  @ParameterizedTest
+  @CsvSource({"DATE,YEAR", "DATE,MONTH", "DATE,DAY", "DATETIME,DAY"})
+  void datePrecisionKeepsItsRuleLocationAcrossYaml(XsdTemporalDatatype type, TemporalGranularity precision)
+  {
+    var rules = new ValueConstraintRules.TemporalRules(type, Optional.of(precision), Optional.empty());
+    var json = jsonWriter.renderFieldSchemaArtifact(TemporalField.builder().withName("Date").withTemporalRules(rules).build());
+    var date = jsonReader.readFieldSchemaArtifact(json);
+    for (boolean compact : List.of(false, true)) {
+      var yaml = yaml(YamlSerializer.getYAML(date, compact, true));
+      assertEquals(true, yaml.get("temporalRules"));
+      assertEquals(precision.toString(), yaml.get("granularity"));
+      assertFalse(yaml.containsKey("timezoneEnabled") || yaml.containsKey("inputTimeZone"));
+      var reader = new YamlArtifactReader(compact);
+      var restored = jsonWriter.renderFieldSchemaArtifact(reader.readFieldSchemaArtifact(yaml));
+      assertEquals("1.6.0", restored.path("schema:schemaVersion").asText());
+      assertEquals(json.path("_valueConstraints"), restored.path("_valueConstraints"));
+      assertEquals(json.path("_ui"), restored.path("_ui"));
+
+      yaml.remove("temporalRules");
+      var legacy = reader.readFieldSchemaArtifact(yaml);
+      assertFalse(new YamlArtifactRenderer(compact).renderFieldSchemaArtifact(legacy).containsKey("temporalRules"));
+      assertEquals(precision.toString(), jsonWriter.renderFieldSchemaArtifact(legacy).at("/_ui/temporalGranularity").asText());
+    }
+  }
+
+  @Test void temporalMarkerOnlyIdentifiesInlineRulesWithoutTimezone()
+  {
+    var inline = "type: temporal-field\nname: Date\nmodelVersion: 1.6.0\ndatatype: xsd:date\ngranularity: day\n";
+    for (String extra : List.of("false", "\"true\"", "true\ninputTimeZone: false", "true\ntimezoneEnabled: false"))
+      assertThrows(ArtifactParseException.class, () -> field(inline + "temporalRules: " + extra));
+    assertThrows(ArtifactParseException.class, () ->
+      field(BOUND.replace("duration-field", "temporal-field") + "granularity: day\ntemporalRules: true"));
   }
 
   @Test void sharedDateDefaultWaitsForResolution()
@@ -181,6 +219,7 @@ class DurationValueConstraintTest
     var date = ValueConstraintProjection.project(pending, definition(source + "granularity: day"));
     assertEquals(DAY, date.fieldUi().asTemporalFieldUi().temporalGranularity());
     assertFalse(new YamlArtifactRenderer(false).renderFieldSchemaArtifact(date).containsKey("granularity"));
+    assertFalse(new YamlArtifactRenderer(false).renderFieldSchemaArtifact(date).containsKey("temporalRules"));
     assertThrows(IllegalStateException.class, () -> ValueConstraintProjection.project(pending,
       definition(source + "granularity: month")));
     assertThrows(ValueConstraintParseException.class, () -> definition(source + "granularity: hour"));

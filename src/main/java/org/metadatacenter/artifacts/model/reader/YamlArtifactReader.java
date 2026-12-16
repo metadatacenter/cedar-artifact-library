@@ -183,6 +183,7 @@ import static org.metadatacenter.artifacts.model.yaml.YamlConstants.SINGLE_SELEC
 import static org.metadatacenter.artifacts.model.yaml.YamlConstants.STATUS;
 import static org.metadatacenter.artifacts.model.yaml.YamlConstants.TEMPLATE;
 import static org.metadatacenter.artifacts.model.yaml.YamlConstants.TEMPORAL_FIELD;
+import static org.metadatacenter.artifacts.model.yaml.YamlConstants.TEMPORAL_RULES;
 import static org.metadatacenter.artifacts.model.yaml.YamlConstants.TEXT_AREA_FIELD;
 import static org.metadatacenter.artifacts.model.yaml.YamlConstants.TEXT_FIELD;
 import static org.metadatacenter.artifacts.model.yaml.YamlConstants.TYPE;
@@ -1138,6 +1139,11 @@ public class YamlArtifactReader implements ArtifactReader<LinkedHashMap<String, 
         throw new ArtifactParseException("Expected Boolean timezoneEnabled", "timezoneEnabled", path);
       if (zone.isPresent() && timeZoneEnabled.isPresent() && !zone.equals(timeZoneEnabled))
         throw new ArtifactParseException("Conflicting inputTimeZone and timezoneEnabled", "timezoneEnabled", path);
+      // Both profiles use granularity. A date has no timezone key to identify the inline rule profile.
+      if (sourceNode.containsKey(TEMPORAL_RULES) && (!Boolean.TRUE.equals(sourceNode.get(TEMPORAL_RULES))
+        || sourceNode.containsKey("constraint") || zone.isPresent() || timeZoneEnabled.isPresent()))
+        throw new ArtifactParseException("Expected temporalRules: true only on inline fields without a timezone setting",
+          TEMPORAL_RULES, path);
       if (sourceNode.containsKey("constraint") && !sourceNode.containsKey(GRANULARITY)) {
         if (zone.isPresent() || timeZoneEnabled.isPresent())
           throw new ArtifactParseException("Cannot override a bound timezone", "timezoneEnabled", path);
@@ -1233,7 +1239,7 @@ public class YamlArtifactReader implements ArtifactReader<LinkedHashMap<String, 
       XsdTemporalDatatype placeholder = bound
         ? TemporalField.unresolvedTemporalType(fieldUi.asTemporalFieldUi(), temporalDefaultValue)
         : XsdTemporalDatatype.DATETIME;
-      if (sourceNode.containsKey("timezoneEnabled")) {
+      if (sourceNode.containsKey("timezoneEnabled") || sourceNode.containsKey(TEMPORAL_RULES)) {
         var ui = fieldUi.asTemporalFieldUi();
         TemporalRules rules = new TemporalRules(temporalType.orElse(placeholder), Optional.of(ui.temporalGranularity()),
           readOptionalBoolean(sourceNode, path, "timezoneEnabled"));
