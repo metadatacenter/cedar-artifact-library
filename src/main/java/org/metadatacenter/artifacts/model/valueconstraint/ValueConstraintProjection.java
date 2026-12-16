@@ -144,6 +144,12 @@ public final class ValueConstraintProjection
     checkRevision(reference, revision, kind, "/");
     if (field.valueConstraintBinding().get().reference().equals(reference))
       return project(field, revision);
+    // Only a change of revision can introduce a new datatype while inheriting the old precision.
+    // Continue reading stored datatype-only bindings with their original presentation.
+    if (revision.rules() instanceof ValueConstraintRules.TemporalRules target && target.granularity().isEmpty()
+      && !ValueConstraintRules.TemporalRules.compatible(target.temporalType(), field.fieldUi().asTemporalFieldUi().temporalGranularity()))
+      throw new ValueConstraintException(ValueConstraintFailure.INCOMPATIBLE_DATATYPE,
+        "The existing granularity is incompatible with " + target.datatype(), "/granularity");
     ValueConstraints effective = effectiveConstraints(kind, revision.rules(), field.valueConstraints());
     return field.withValueConstraintBinding(Optional.of(ValueConstraintBinding.snapshot(reference)),
       Optional.of(effective));

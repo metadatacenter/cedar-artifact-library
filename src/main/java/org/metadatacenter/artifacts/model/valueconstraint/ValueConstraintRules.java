@@ -113,14 +113,22 @@ public sealed interface ValueConstraintRules
 
     public TemporalRules {
       Objects.requireNonNull(temporalType);
-      boolean clock = granularity.filter(g -> !g.isYear() && !g.isMonth() && !g.isDay()).isPresent();
-      if (granularity.isPresent() && switch (temporalType) {
-        case DATE -> clock;
-        case TIME -> !clock;
-        case DATETIME -> !clock && !granularity.get().isDay();
-      }) throw invalid("Incompatible precision for " + temporalType, "granularity");
-      if (clock != timezoneEnabled.isPresent())
+      if (granularity.isPresent() && !compatible(temporalType, granularity.get()))
+        throw invalid("Incompatible precision for " + temporalType, "granularity");
+      if (granularity.filter(TemporalRules::clock).isPresent() != timezoneEnabled.isPresent())
         throw invalid("Only clock-bearing precision requires timezoneEnabled", "timezoneEnabled");
+    }
+
+    private static boolean clock(TemporalGranularity g) {
+      return !g.isYear() && !g.isMonth() && !g.isDay();
+    }
+
+    static boolean compatible(XsdTemporalDatatype type, TemporalGranularity precision) {
+      return switch (type) {
+        case DATE -> !clock(precision);
+        case TIME -> clock(precision);
+        case DATETIME -> clock(precision) || precision.isDay();
+      };
     }
 
     @Override public String datatype()

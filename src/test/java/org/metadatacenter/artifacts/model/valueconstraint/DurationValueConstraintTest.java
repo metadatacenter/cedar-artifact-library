@@ -187,6 +187,40 @@ class DurationValueConstraintTest
     assertThrows(ValueConstraintParseException.class, () -> definition(source + "granularity: day\ntimezoneEnabled: false"));
   }
 
+  @Test void clockDefinitionAcceptsConsistentYamlAliasesAndWritesOneKey()
+  {
+    for (boolean zone : List.of(false, true)) {
+      String source = DEFINITION.replace("xsd:duration", "xsd:time") + "granularity: minute\n";
+      String legacy = source + "inputTimeZone: " + zone + "\n";
+      var canonical = definition(source + "timezoneEnabled: " + zone);
+      assertEquals(canonical, definition(legacy));
+      assertEquals(canonical, definition(legacy + "timezoneEnabled: " + zone));
+      var rendered = new YamlValueConstraintRenderer(false).renderValueConstraintArtifact(definition(legacy));
+      assertEquals(zone, rendered.get("timezoneEnabled"));
+      assertFalse(rendered.containsKey("inputTimeZone"));
+      var conflict = assertThrows(ValueConstraintParseException.class, () ->
+        definition(legacy + "timezoneEnabled: " + !zone));
+      assertTrue(conflict.getMessage().contains("inputTimeZone"));
+      assertTrue(conflict.getMessage().contains("timezoneEnabled"));
+    }
+  }
+
+  @Test void explicitRebindChecksInheritedPrecisionEvenWithoutADefault()
+  {
+    var prior = definition(DEFINITION.replace("xsd:duration", "xsd:time")
+      + "granularity: minute\ntimezoneEnabled: false");
+    var before = ValueConstraintProjection.project(field(BOUND.replace("duration-field", "temporal-field")), prior);
+    var date = definition(TemporalValueConstraintTest.DATE_DEFINITION);
+    var dateRef = new ValueConstraintReference(date.jsonLdId().orElseThrow(), date.version().orElseThrow());
+    assertThrows(ValueConstraintException.class, () -> ValueConstraintProjection.rebind(before, dateRef, date));
+    var time = definition(TemporalValueConstraintTest.TIME_DEFINITION);
+    var timeRef = new ValueConstraintReference(time.jsonLdId().orElseThrow(), time.version().orElseThrow());
+    var after = ValueConstraintProjection.rebind(before, timeRef, time);
+    assertEquals(MINUTE, after.fieldUi().asTemporalFieldUi().temporalGranularity());
+    assertEquals(Optional.of(false), after.fieldUi().asTemporalFieldUi().timezoneEnabled());
+    assertEquals(MINUTE, before.fieldUi().asTemporalFieldUi().temporalGranularity());
+  }
+
   @Test void explicitRebindKeepsOriginalAndChecksPaddedClock()
   {
     var revision = definition(DEFINITION.replace("xsd:duration", "xsd:time")

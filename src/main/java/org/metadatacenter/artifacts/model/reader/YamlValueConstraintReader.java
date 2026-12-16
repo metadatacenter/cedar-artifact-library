@@ -26,6 +26,7 @@ import static org.metadatacenter.artifacts.model.yaml.YamlConstants.DERIVED_FROM
 import static org.metadatacenter.artifacts.model.yaml.YamlConstants.DESCRIPTION;
 import static org.metadatacenter.artifacts.model.yaml.YamlConstants.ID;
 import static org.metadatacenter.artifacts.model.yaml.YamlConstants.IDENTIFIER;
+import static org.metadatacenter.artifacts.model.yaml.YamlConstants.INPUT_TIME_ZONE;
 import static org.metadatacenter.artifacts.model.yaml.YamlConstants.LANGUAGE;
 import static org.metadatacenter.artifacts.model.yaml.YamlConstants.MODEL_VERSION;
 import static org.metadatacenter.artifacts.model.yaml.YamlConstants.MODIFIED_BY;
@@ -98,6 +99,15 @@ public final class YamlValueConstraintReader
         rules.put(key, entry.getValue());
     }
 
+    // The legacy spelling is a YAML alias only for a clock-bearing temporal definition.
+    if (rules.containsKey(INPUT_TIME_ZONE) && rules.containsKey("granularity")
+      && ("xsd:time".equals(rules.get("datatype")) || "xsd:dateTime".equals(rules.get("datatype")))) {
+      Object alias = rules.remove(INPUT_TIME_ZONE);
+      if (rules.containsKey("timezoneEnabled") && !Objects.equals(alias, rules.get("timezoneEnabled")))
+        throw new ValueConstraintParseException(ValueConstraintFailure.INVALID_RULE,
+          "Conflicting /inputTimeZone and /timezoneEnabled", INPUT_TIME_ZONE, path);
+      rules.put("timezoneEnabled", alias);
+    }
     Optional<URI> jsonLdId = readId(source, path);
     ValueConstraintRules valueConstraintRules = ValueConstraintRulesReader.read(rules, path);
     FieldSchemaArtifact envelope = new YamlArtifactReader(true).readFieldSchemaArtifact(metadata);
