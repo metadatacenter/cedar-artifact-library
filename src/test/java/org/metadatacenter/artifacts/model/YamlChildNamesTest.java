@@ -10,6 +10,7 @@ import org.metadatacenter.artifacts.model.reader.YamlArtifactReader;
 import org.metadatacenter.artifacts.model.tools.YamlSerializer;
 import java.util.LinkedHashMap;
 import java.util.List;
+import static java.util.Objects.requireNonNull;
 import static org.junit.jupiter.api.Assertions.*;
 
 class YamlChildNamesTest {
@@ -23,7 +24,7 @@ class YamlChildNamesTest {
     var map = new ObjectMapper(new YAMLFactory()).readValue(yaml, LinkedHashMap.class);
     var restored = new YamlArtifactReader().readTemplateSchemaArtifact(map);
     assertEquals(names, List.copyOf(restored.fieldSchemas().keySet()));
-    for (String name : names) assertEquals(name, restored.fieldSchemas().get(name).name());
+    for (String name : names) assertEquals(name, requireNonNull(restored.fieldSchemas().get(name)).name());
     assertTrue(yaml.contains("key: \"true\""));
     assertTrue(yaml.contains("key: \"null\""));
   }
@@ -34,13 +35,13 @@ class YamlChildNamesTest {
           .withFieldSchema(TextField.builder().withName("Field").build()).build();
       var map = new org.metadatacenter.artifacts.model.renderer.YamlArtifactRenderer(false)
           .renderTemplateSchemaArtifact(template);
-      ((LinkedHashMap<String, Object>) ((List<?>) map.get("children")).get(0)).put("key", name);
+      ((LinkedHashMap<String, Object>) ((List<?>) requireNonNull(map.get("children"))).get(0)).put("key", name);
       var reader = new YamlArtifactReader();
-      assertTrue(assertThrows(ArtifactParseException.class,
-          () -> reader.readTemplateSchemaArtifact(map)).getMessage().contains("reserved instance property name"));
+      assertTrue(requireNonNull(assertThrows(ArtifactParseException.class,
+          () -> reader.readTemplateSchemaArtifact(map)).getMessage()).contains("reserved instance property name"));
       map.put("type", "element");
-      assertTrue(assertThrows(ArtifactParseException.class,
-          () -> reader.readElementSchemaArtifact(map)).getMessage().contains("reserved instance property name"));
+      assertTrue(requireNonNull(assertThrows(ArtifactParseException.class,
+          () -> reader.readElementSchemaArtifact(map)).getMessage()).contains("reserved instance property name"));
     }
   }
 }

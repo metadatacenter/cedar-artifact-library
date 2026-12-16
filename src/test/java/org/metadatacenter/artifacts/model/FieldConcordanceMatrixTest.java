@@ -5,6 +5,7 @@ import com.fasterxml.jackson.databind.ObjectMapper;
 import com.fasterxml.jackson.databind.node.ArrayNode;
 import com.fasterxml.jackson.databind.node.ObjectNode;
 import com.fasterxml.jackson.dataformat.yaml.YAMLFactory;
+import org.jspecify.annotations.Nullable;
 import org.junit.jupiter.api.Test;
 import org.metadatacenter.artifacts.model.core.*;
 import org.metadatacenter.artifacts.model.core.fields.*;
@@ -24,6 +25,7 @@ import java.util.function.Consumer;
 import java.util.function.Supplier;
 import java.util.function.UnaryOperator;
 
+import static java.util.Objects.requireNonNull;
 import static org.junit.jupiter.api.Assertions.*;
 
 /** Independent feature expectations plus live fixture verification; TS consumes these exact outputs. */
@@ -211,9 +213,13 @@ public class FieldConcordanceMatrixTest {
     if (feature.startsWith("size-")) {
       Integer width = feature.contains("width") ? 320 : null;
       Integer height = feature.contains("height") ? 180 : null;
-      if (b instanceof ImageField.ImageFieldBuilder i) i.withWidth(width).withHeight(height);
-      else if (b instanceof YouTubeField.YouTubeFieldBuilder y) y.withWidth(width).withHeight(height);
-      else throw new IllegalArgumentException("Unsupported dimensions");
+      if (b instanceof ImageField.ImageFieldBuilder i) {
+        if (width != null) i.withWidth(width);
+        if (height != null) i.withHeight(height);
+      } else if (b instanceof YouTubeField.YouTubeFieldBuilder y) {
+        if (width != null) y.withWidth(width);
+        if (height != null) y.withHeight(height);
+      } else throw new IllegalArgumentException("Unsupported dimensions");
     }
     FieldSchemaArtifact field = b.build();
     return feature.contains("-version-") ? sourced((ControlledTermField) field, feature) : field;
@@ -380,9 +386,9 @@ public class FieldConcordanceMatrixTest {
       String kind = sourceKind(feature);
       String list = "/_valueConstraints/" + Map.of("ontology", "ontologies", "class", "classes", "branch", "branches",
         "valueSet", "valueSets").get(kind) + "/0";
-      expect(json, list + "/uri", Map.of("ontology", "https://data.bioontology.org/ontologies/DOID",
+      expect(json, list + "/uri", requireNonNull(Map.of("ontology", "https://data.bioontology.org/ontologies/DOID",
         "class", "http://purl.obolibrary.org/obo/DOID_530", "branch", "http://purl.obolibrary.org/obo/DOID_4",
-        "valueSet", "https://example.org/value-sets/colours").get(kind));
+        "valueSet", "https://example.org/value-sets/colours").get(kind)));
       expect(json, list + "/iri", (kind.equals("valueSet") ? VALUE_SET_SOURCE_IRI : SOURCE_IRI).toString());
       expect(json, list + "/sourceSystem", SOURCE_SYSTEM);
       String form = versionForm(feature);
@@ -565,8 +571,8 @@ public class FieldConcordanceMatrixTest {
     private final String feature;
     private Scope scope = Scope.FIELD;
     private String from;
-    private String readsAs;
-    private String mentioning;
+    private @Nullable String readsAs;
+    private @Nullable String mentioning;
     private final List<Consumer<ObjectNode>> json = new ArrayList<>();
     private final List<UnaryOperator<String>> yaml = new ArrayList<>();
 
@@ -587,7 +593,7 @@ public class FieldConcordanceMatrixTest {
     }
 
     /** Sets the value at a JSON pointer whose last segment is a key of an object. */
-    Input set(String pointer, Object value) {
+    Input set(String pointer, @Nullable Object value) {
       JsonNode node = value == null ? MAPPER.nullNode() : value instanceof JsonNode n ? n : MAPPER.valueToTree(value);
       json.add(document -> parent(document, pointer).set(key(pointer), node));
       return this;
@@ -599,7 +605,7 @@ public class FieldConcordanceMatrixTest {
     }
 
     /** Replaces lines of the YAML, which must occur exactly once, or removes them when the replacement is null. */
-    Input line(String lines, String replacement) {
+    Input line(String lines, @Nullable String replacement) {
       yaml.add(source -> {
         String text = "\n" + source;
         String needle = "\n" + lines + "\n";
@@ -976,12 +982,12 @@ public class FieldConcordanceMatrixTest {
       if (json != null) {
         ObjectNode document = json;
         var refusal = assertThrows(Exception.class, () -> scope.readJson(document), id + ": the JSON reader refuses it");
-        if (input.mentioning != null) assertTrue(refusal.getMessage().contains(input.mentioning), id + ": " + refusal.getMessage());
+        if (input.mentioning != null) assertTrue(requireNonNull(refusal.getMessage()).contains(input.mentioning), id + ": " + refusal.getMessage());
       }
       if (yaml != null) {
         String document = yaml;
         var refusal = assertThrows(Exception.class, () -> scope.readYaml(document), id + ": the YAML reader refuses it");
-        if (input.mentioning != null) assertTrue(refusal.getMessage().contains(input.mentioning), id + ": " + refusal.getMessage());
+        if (input.mentioning != null) assertTrue(requireNonNull(refusal.getMessage()).contains(input.mentioning), id + ": " + refusal.getMessage());
       }
     } else {
       String expectedYaml = readsAs.get(scope.yaml).asText();

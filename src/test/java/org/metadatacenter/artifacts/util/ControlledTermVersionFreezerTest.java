@@ -1,5 +1,6 @@
 package org.metadatacenter.artifacts.util;
 
+import org.jspecify.annotations.Nullable;
 import org.junit.jupiter.api.Test;
 import org.metadatacenter.artifacts.model.core.fields.constraints.BranchValueConstraint;
 import org.metadatacenter.artifacts.model.core.fields.constraints.ClassValueConstraint;
@@ -24,8 +25,10 @@ public class ControlledTermVersionFreezerTest {
    * A resolver that resolves a single value space per lookup kind and nothing else. Any of the three
    * keys may be null to mean "resolves nothing of that kind".
    */
-  private static ControlledTermVersionFreezer.VersionResolver resolver(String acronym, URI classUri,
-                                                                        String vsCollection, VersionSpec v) {
+  private static ControlledTermVersionFreezer.VersionResolver resolver(@Nullable String acronym,
+                                                                        @Nullable URI classUri,
+                                                                        @Nullable String vsCollection,
+                                                                        VersionSpec v) {
     return new ControlledTermVersionFreezer.VersionResolver() {
       @Override public Optional<VersionSpec> currentVersionByAcronym(String a) {
         return a.equals(acronym) ? Optional.of(v) : Optional.empty();

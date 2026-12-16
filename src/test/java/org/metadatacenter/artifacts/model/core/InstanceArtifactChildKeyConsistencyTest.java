@@ -8,6 +8,7 @@ import java.util.List;
 import java.util.Map;
 import java.util.Optional;
 
+import static java.util.Objects.requireNonNull;
 import static org.junit.jupiter.api.Assertions.assertDoesNotThrow;
 import static org.junit.jupiter.api.Assertions.assertThrows;
 import static org.junit.jupiter.api.Assertions.assertTrue;
@@ -78,7 +79,7 @@ public class InstanceArtifactChildKeyConsistencyTest
   {
     IllegalStateException ex = assertThrows(IllegalStateException.class,
       () -> templateRecord(List.of(), singleField("Age"), noGroups()));
-    assertTrue(ex.getMessage().contains("Age"), ex.getMessage());
+    assertTrue(requireNonNull(ex.getMessage()).contains("Age"), ex.getMessage());
     assertTrue(ex.getMessage().contains("not declared in childKeys"), ex.getMessage());
   }
 
@@ -86,7 +87,7 @@ public class InstanceArtifactChildKeyConsistencyTest
   {
     IllegalStateException ex = assertThrows(IllegalStateException.class,
       () -> elementRecord(List.of(), singleField("Age"), noGroups()));
-    assertTrue(ex.getMessage().contains("Age"), ex.getMessage());
+    assertTrue(requireNonNull(ex.getMessage()).contains("Age"), ex.getMessage());
     assertTrue(ex.getMessage().contains("not declared in childKeys"), ex.getMessage());
   }
 
@@ -95,7 +96,7 @@ public class InstanceArtifactChildKeyConsistencyTest
     // group name + one inner name declared, but the second inner name ("zip") is missing
     IllegalStateException ex = assertThrows(IllegalStateException.class,
       () -> templateRecord(List.of("addr", "city"), singleField(), attrGroup("addr", "city", "zip")));
-    assertTrue(ex.getMessage().contains("zip"), ex.getMessage());
+    assertTrue(requireNonNull(ex.getMessage()).contains("zip"), ex.getMessage());
     assertTrue(ex.getMessage().contains("not declared in childKeys"), ex.getMessage());
   }
 
@@ -105,7 +106,7 @@ public class InstanceArtifactChildKeyConsistencyTest
   {
     IllegalStateException ex = assertThrows(IllegalStateException.class,
       () -> templateRecord(List.of("Age"), singleField(), noGroups()));
-    assertTrue(ex.getMessage().contains("Age"), ex.getMessage());
+    assertTrue(requireNonNull(ex.getMessage()).contains("Age"), ex.getMessage());
     assertTrue(ex.getMessage().contains("no corresponding child instance"), ex.getMessage());
   }
 
@@ -113,7 +114,7 @@ public class InstanceArtifactChildKeyConsistencyTest
   {
     IllegalStateException ex = assertThrows(IllegalStateException.class,
       () -> elementRecord(List.of("Age"), singleField(), noGroups()));
-    assertTrue(ex.getMessage().contains("Age"), ex.getMessage());
+    assertTrue(requireNonNull(ex.getMessage()).contains("Age"), ex.getMessage());
     assertTrue(ex.getMessage().contains("no corresponding child instance"), ex.getMessage());
   }
 
@@ -145,14 +146,14 @@ public class InstanceArtifactChildKeyConsistencyTest
   {
     IllegalStateException ex = assertThrows(IllegalStateException.class,
       () -> templateRecord(List.of("title", "attrs"), singleField("title"), attrGroup("attrs", "title")));
-    assertTrue(ex.getMessage().contains("collides"), ex.getMessage());
+    assertTrue(requireNonNull(ex.getMessage()).contains("collides"), ex.getMessage());
   }
 
   @Test public void testRecordRejectsReservedAttributeValueName()
   {
     IllegalStateException ex = assertThrows(IllegalStateException.class,
       () -> templateRecord(List.of("attrs", "@context"), singleField(), attrGroup("attrs", "@context")));
-    assertTrue(ex.getMessage().contains("reserved"), ex.getMessage());
+    assertTrue(requireNonNull(ex.getMessage()).contains("reserved"), ex.getMessage());
   }
 
   @Test public void testRecordRejectsAttributeNameUsedByTwoGroups()
@@ -162,6 +163,6 @@ public class InstanceArtifactChildKeyConsistencyTest
 
     IllegalStateException ex = assertThrows(IllegalStateException.class,
       () -> templateRecord(List.of("first", "second", "shared"), singleField(), groups));
-    assertTrue(ex.getMessage().contains("already used"), ex.getMessage());
+    assertTrue(requireNonNull(ex.getMessage()).contains("already used"), ex.getMessage());
   }
 }

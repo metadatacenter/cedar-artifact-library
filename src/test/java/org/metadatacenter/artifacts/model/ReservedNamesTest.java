@@ -12,6 +12,7 @@ import org.metadatacenter.artifacts.model.reader.JsonArtifactReader;
 
 import java.util.List;
 
+import static java.util.Objects.requireNonNull;
 import static org.junit.jupiter.api.Assertions.assertDoesNotThrow;
 import static org.junit.jupiter.api.Assertions.assertFalse;
 import static org.junit.jupiter.api.Assertions.assertThrows;
@@ -52,7 +53,7 @@ class ReservedNamesTest
   {
     Exception e = assertThrows(IllegalStateException.class, () -> TemplateSchemaArtifact.builder()
         .withName("T").withFieldSchema(attributeValueField("type")).build());
-    assertTrue(e.getMessage().contains("reserved for CEDAR instance metadata"), e.getMessage());
+    assertTrue(requireNonNull(e.getMessage()).contains("reserved for CEDAR instance metadata"), e.getMessage());
     assertThrows(IllegalStateException.class, () -> TemplateSchemaArtifact.builder()
         .withName("T").withFieldSchema(attributeValueField("name")).build());
   }
@@ -86,6 +87,6 @@ class ReservedNamesTest
 
     Exception e = assertThrows(RuntimeException.class,
         () -> new JsonArtifactReader().readTemplateInstanceArtifact(source));
-    assertTrue(e.getMessage().contains("reserved for CEDAR instance metadata"), e.getMessage());
+    assertTrue(requireNonNull(e.getMessage()).contains("reserved for CEDAR instance metadata"), e.getMessage());
   }
 }

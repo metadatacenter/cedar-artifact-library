@@ -11,6 +11,7 @@ import java.util.List;
 import java.util.Set;
 import java.util.stream.Collectors;
 
+import static java.util.Objects.requireNonNull;
 import static org.junit.jupiter.api.Assertions.assertEquals;
 
 /**
@@ -162,7 +163,8 @@ public class FieldSchemaArtifactCopyTest
     TemplateSchemaArtifact copy = TemplateSchemaArtifact.builder(original).build();
 
     assertEquals(original.fieldSchemas().keySet(), copy.fieldSchemas().keySet());
-    assertEquals(original.fieldSchemas().get("inner").name(), copy.fieldSchemas().get("inner").name());
+    assertEquals(requireNonNull(original.fieldSchemas().get("inner")).name(),
+      requireNonNull(copy.fieldSchemas().get("inner")).name());
   }
 
   @Test public void testElementCopyPreservesNestedField()

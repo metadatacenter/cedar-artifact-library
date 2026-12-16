@@ -10,6 +10,7 @@ import org.metadatacenter.artifacts.model.reader.JsonArtifactReader;
 import org.metadatacenter.artifacts.model.reader.YamlArtifactReader;
 import org.metadatacenter.artifacts.model.renderer.JsonArtifactRenderer;
 import org.metadatacenter.artifacts.model.renderer.YamlArtifactRenderer;
+import static java.util.Objects.requireNonNull;
 import static org.junit.jupiter.api.Assertions.*;
 
 class UnicodeFieldIriTest {
@@ -27,7 +28,7 @@ class UnicodeFieldIriTest {
       "https://example.org/?q=\ue000", "urn:example:Niger\u00a0NER"})
   void preservesRdfSpellingThroughBothReadersAndWriters(String iri) {
     var model = new JsonArtifactReader().readTemplateInstanceArtifact(source(iri));
-    assertEquals(iri, model.singleInstanceFieldInstances().get("country").jsonLdIdIri().orElseThrow());
+    assertEquals(iri, requireNonNull(model.singleInstanceFieldInstances().get("country")).jsonLdIdIri().orElseThrow());
     for (boolean compact : new boolean[] {false, true}) {
       var yaml = new YamlArtifactRenderer(compact).renderTemplateInstanceArtifact(model);
       var restored = new YamlArtifactReader(compact).readTemplateInstanceArtifact(yaml);

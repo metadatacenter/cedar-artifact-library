@@ -4,6 +4,7 @@ import com.fasterxml.jackson.databind.ObjectMapper;
 import org.junit.jupiter.api.Test;
 import org.metadatacenter.model.policy.JsonSourcePolicy;
 import java.io.IOException;
+import java.util.Objects;
 import static org.junit.jupiter.api.Assertions.*;
 
 class ArtifactSourceParserTest {
@@ -45,7 +46,8 @@ class ArtifactSourceParserTest {
   @Test void aDocumentWhoseAliasesExpandPastAMillionNodesIsRefused() throws Exception {
     assertEquals(5, ArtifactSourceParser.yaml(aliasExpansion(5)).size());
     IOException refused = assertThrows(IOException.class, () -> ArtifactSourceParser.yaml(aliasExpansion(6)));
-    assertTrue(refused.getMessage().contains("alias expansion limit"), refused.getMessage());
+    String message = Objects.requireNonNull(refused.getMessage());
+    assertTrue(message.contains("alias expansion limit"), message);
   }
 
   /** A document of exactly {@code codePoints} code points: a prefix, one quoted string, and an ending. */
@@ -81,7 +83,8 @@ class ArtifactSourceParserTest {
     assertEquals(2, ArtifactSourceParser.yaml("a: &A v\nx: [" + "*A,".repeat(999_996) + "*A]\n").size());
     IOException refused = assertThrows(IOException.class,
         () -> ArtifactSourceParser.yaml("a: &A v\nx: [" + "*A,".repeat(999_997) + "*A]\n"));
-    assertTrue(refused.getMessage().contains("alias expansion limit"), refused.getMessage());
+    String message = Objects.requireNonNull(refused.getMessage());
+    assertTrue(message.contains("alias expansion limit"), message);
   }
 
   /**

@@ -2,6 +2,7 @@ package org.metadatacenter.artifacts.model;
 
 import com.fasterxml.jackson.databind.ObjectMapper;
 import com.fasterxml.jackson.databind.node.ObjectNode;
+import org.jspecify.annotations.Nullable;
 import org.junit.jupiter.api.AfterAll;
 import org.junit.jupiter.api.BeforeAll;
 import org.junit.jupiter.api.BeforeEach;
@@ -177,7 +178,7 @@ public class TemplateBatteryJsonRoundTripTest
   // -----------------------------------------------------------------------
 
   @SuppressWarnings("unchecked")
-  private static String describeFirstDifference(String path, Object a, Object b)
+  private static @Nullable String describeFirstDifference(String path, @Nullable Object a, @Nullable Object b)
   {
     if (a == null && b == null) return null;
     if (a == null) return path + " (missing in original; regenerated has: " + summarize(b) + ")";
@@ -223,7 +224,7 @@ public class TemplateBatteryJsonRoundTripTest
     return null;
   }
 
-  private static String summarize(Object v)
+  private static String summarize(@Nullable Object v)
   {
     if (v == null) return "null";
     String s = String.valueOf(v);

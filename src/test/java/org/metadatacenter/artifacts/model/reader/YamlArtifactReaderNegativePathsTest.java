@@ -32,6 +32,7 @@ import java.util.Arrays;
 import java.util.LinkedHashMap;
 import java.util.List;
 import java.util.Map;
+import java.util.Objects;
 import java.util.Optional;
 import java.util.stream.Stream;
 
@@ -76,7 +77,7 @@ public class YamlArtifactReaderNegativePathsTest
 
     ArtifactParseException ex = assertThrows(ArtifactParseException.class,
       () -> reader.readTemplateSchemaArtifact(node));
-    assertTrue(ex.getMessage().toLowerCase().contains("list"));
+    assertTrue(Objects.requireNonNull(ex.getMessage()).toLowerCase().contains("list"));
   }
 
   @Test public void testReadChildSchemasRejectsNonMapEntryInList()
@@ -86,7 +87,7 @@ public class YamlArtifactReaderNegativePathsTest
 
     ArtifactParseException ex = assertThrows(ArtifactParseException.class,
       () -> reader.readTemplateSchemaArtifact(node));
-    assertTrue(ex.getMessage().toLowerCase().contains("map"));
+    assertTrue(Objects.requireNonNull(ex.getMessage()).toLowerCase().contains("map"));
   }
 
   @Test public void testReadChildSchemasRejectsUnknownChildType()
@@ -101,7 +102,7 @@ public class YamlArtifactReaderNegativePathsTest
 
     ArtifactParseException ex = assertThrows(ArtifactParseException.class,
       () -> reader.readTemplateSchemaArtifact(node));
-    assertTrue(ex.getMessage().contains("not-a-real-type"),
+    assertTrue(Objects.requireNonNull(ex.getMessage()).contains("not-a-real-type"),
       "Expected exception to mention the unknown type. Got: " + ex.getMessage());
   }
 
@@ -114,7 +115,7 @@ public class YamlArtifactReaderNegativePathsTest
 
     ArtifactParseException ex = assertThrows(ArtifactParseException.class,
       () -> reader.readTemplateSchemaArtifact(node));
-    assertTrue(ex.getMessage().contains("template"));
+    assertTrue(Objects.requireNonNull(ex.getMessage()).contains("template"));
   }
 
   @Test public void testReadElementRejectsWrongTopLevelType()
@@ -125,7 +126,7 @@ public class YamlArtifactReaderNegativePathsTest
 
     ArtifactParseException ex = assertThrows(ArtifactParseException.class,
       () -> reader.readElementSchemaArtifact(node));
-    assertTrue(ex.getMessage().contains("should be element"), ex.getMessage());
+    assertTrue(Objects.requireNonNull(ex.getMessage()).contains("should be element"), ex.getMessage());
   }
 
   @Test public void testReadTemplateInstanceRejectsWrongTopLevelType()
@@ -137,7 +138,7 @@ public class YamlArtifactReaderNegativePathsTest
 
     ArtifactParseException ex = assertThrows(ArtifactParseException.class,
       () -> reader.readTemplateInstanceArtifact(node));
-    assertTrue(ex.getMessage().contains("should be instance"), ex.getMessage());
+    assertTrue(Objects.requireNonNull(ex.getMessage()).contains("should be instance"), ex.getMessage());
   }
 
   @Test public void testReadVersionRejectsInvalidString()
@@ -151,7 +152,7 @@ public class YamlArtifactReaderNegativePathsTest
 
     ArtifactParseException ex = assertThrows(ArtifactParseException.class,
       () -> reader.readFieldSchemaArtifact(field));
-    assertTrue(ex.getMessage().contains("garbage"));
+    assertTrue(Objects.requireNonNull(ex.getMessage()).contains("garbage"));
   }
 
   @Test public void testCompactReaderDefaultsAbsentModelVersion()
@@ -183,7 +184,7 @@ public class YamlArtifactReaderNegativePathsTest
 
     ArtifactParseException ex = assertThrows(ArtifactParseException.class,
       () -> compactReader.readTemplateSchemaArtifact(node));
-    assertTrue(ex.getMessage().toLowerCase().contains("model version"),
+    assertTrue(Objects.requireNonNull(ex.getMessage()).toLowerCase().contains("model version"),
       "expected message to mention model version; got: " + ex.getMessage());
   }
 
@@ -292,7 +293,7 @@ public class YamlArtifactReaderNegativePathsTest
 
     ArtifactParseException thrown = assertThrows(ArtifactParseException.class,
       () -> new YamlArtifactReader(true).readTemplateSchemaArtifact(node));
-    assertTrue(thrown.getMessage().contains("empty string is not a URI"), thrown.getMessage());
+    assertTrue(Objects.requireNonNull(thrown.getMessage()).contains("empty string is not a URI"), thrown.getMessage());
   }
 
   @Test public void anEmptyIdentifierOnAnInstanceIsRefusedToo()
@@ -305,7 +306,7 @@ public class YamlArtifactReaderNegativePathsTest
 
     ArtifactParseException thrown = assertThrows(ArtifactParseException.class,
       () -> new YamlArtifactReader().readTemplateInstanceArtifact(node));
-    assertTrue(thrown.getMessage().contains("empty string is not a URI"), thrown.getMessage());
+    assertTrue(Objects.requireNonNull(thrown.getMessage()).contains("empty string is not a URI"), thrown.getMessage());
   }
 
   @Test public void anEmptyVersionIdIsRefusedWithItsExistingMessage()
@@ -363,10 +364,10 @@ public class YamlArtifactReaderNegativePathsTest
     // A list of one kind still reads, the stub among elements included.
     TemplateInstanceArtifact elements = reader.readTemplateInstanceArtifact(
       ArtifactSourceParser.yaml(INSTANCE + "children:\n  R:\n" + element + stub));
-    assertEquals(2, elements.multiInstanceElementInstances().get("R").size());
+    assertEquals(2, Objects.requireNonNull(elements.multiInstanceElementInstances().get("R")).size());
     TemplateInstanceArtifact fields = reader.readTemplateInstanceArtifact(
       ArtifactSourceParser.yaml(INSTANCE + "children:\n  R:\n" + field + field));
-    assertEquals(2, fields.multiInstanceFieldInstances().get("R").size());
+    assertEquals(2, Objects.requireNonNull(fields.multiInstanceFieldInstances().get("R")).size());
   }
 
   @Test public void aNonMappingEntryInARepeatedChildIsAParseError()

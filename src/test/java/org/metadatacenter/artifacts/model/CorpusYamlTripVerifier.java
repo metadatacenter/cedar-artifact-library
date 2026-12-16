@@ -3,6 +3,7 @@ package org.metadatacenter.artifacts.model;
 import com.fasterxml.jackson.databind.JsonNode;
 import com.fasterxml.jackson.databind.ObjectMapper;
 import com.fasterxml.jackson.databind.node.ObjectNode;
+import org.jspecify.annotations.Nullable;
 import org.metadatacenter.artifacts.model.YamlTripComparison.Difference;
 import org.metadatacenter.artifacts.model.YamlTripComparison.Family;
 import org.metadatacenter.artifacts.model.core.ElementInstanceArtifact;
@@ -219,7 +220,7 @@ public final class CorpusYamlTripVerifier
   // Most CEE suite instances are CEE's output before a host stores it: data alone, with no name and no
   // template named, and CEE pairs each with the template in its own case. This reader requires both, so
   // such an instance is given them, as a host gives them before storing it.
-  private static TripCase instanceCase(String id, Path file, Path ownTemplate, Map<String, String> templates)
+  private static TripCase instanceCase(String id, Path file, @Nullable Path ownTemplate, Map<String, String> templates)
   {
     return new TripCase(id, () -> {
       ObjectNode source = json(file);

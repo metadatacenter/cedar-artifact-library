@@ -7,6 +7,7 @@ import org.junit.jupiter.api.Test;
 
 import java.util.LinkedHashMap;
 import java.util.Map;
+import java.util.Objects;
 
 import static org.junit.jupiter.api.Assertions.assertThrows;
 import static org.junit.jupiter.api.Assertions.assertTrue;
@@ -68,7 +69,7 @@ public class ModelVersionEnforcementTest
     ArtifactParseException thrown = assertThrows(ArtifactParseException.class,
       () -> jsonReader.readTemplateSchemaArtifact(template));
 
-    assertTrue(thrown.getMessage().contains(STALE_VERSION), thrown.getMessage());
+    assertTrue(Objects.requireNonNull(thrown.getMessage()).contains(STALE_VERSION), thrown.getMessage());
   }
 
   @Test public void jsonRefusesAnArtifactDeclaringNoModelVersionAtAll()
@@ -81,7 +82,7 @@ public class ModelVersionEnforcementTest
     ArtifactParseException thrown = assertThrows(ArtifactParseException.class,
       () -> jsonReader.readTemplateSchemaArtifact(template));
 
-    assertTrue(thrown.getMessage().toLowerCase().contains("model version"), thrown.getMessage());
+    assertTrue(Objects.requireNonNull(thrown.getMessage()).toLowerCase().contains("model version"), thrown.getMessage());
   }
 
   @Test public void jsonRejectsAModelVersionItCannotParse()
@@ -91,7 +92,7 @@ public class ModelVersionEnforcementTest
 
     ArtifactParseException thrown = assertThrows(ArtifactParseException.class,
       () -> jsonReader.readTemplateSchemaArtifact(template));
-    assertTrue(thrown.getMessage().contains("not-a-version"), thrown.getMessage());
+    assertTrue(Objects.requireNonNull(thrown.getMessage()).contains("not-a-version"), thrown.getMessage());
   }
 
   // ---- YAML: the same two declarations, refused ----
@@ -107,7 +108,7 @@ public class ModelVersionEnforcementTest
 
     ArtifactParseException thrown = assertThrows(ArtifactParseException.class,
       () -> yamlReader.readTemplateSchemaArtifact(template));
-    assertTrue(thrown.getMessage().toLowerCase().contains("model version"), thrown.getMessage());
+    assertTrue(Objects.requireNonNull(thrown.getMessage()).toLowerCase().contains("model version"), thrown.getMessage());
   }
 
   @Test public void yamlRefusesTheAbsentVersionJsonAccepts()

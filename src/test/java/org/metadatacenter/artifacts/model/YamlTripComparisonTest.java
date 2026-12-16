@@ -2,6 +2,7 @@ package org.metadatacenter.artifacts.model;
 
 import com.fasterxml.jackson.databind.JsonNode;
 import com.fasterxml.jackson.databind.ObjectMapper;
+import org.jspecify.annotations.Nullable;
 import org.junit.jupiter.api.Test;
 import org.metadatacenter.artifacts.model.YamlTripComparison.Difference;
 import org.metadatacenter.artifacts.model.YamlTripComparison.Family;
@@ -68,7 +69,7 @@ class YamlTripComparisonTest
       + "\"Site\": {\"enum\": [\"https://example.org/site\"]}}, \"required\": [\"Site\"]}}}}}}");
   }
 
-  private static JsonNode titled(String iri) throws Exception
+  private static JsonNode titled(@Nullable String iri) throws Exception
   {
     return json("{\"@context\": {" + (iri == null ? "" : "\"Title\": \"" + iri + "\"") + "}, \"Title\": {\"@value\": \"x\"}}");
   }

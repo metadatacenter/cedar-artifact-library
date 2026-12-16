@@ -4,6 +4,7 @@ import org.junit.jupiter.api.Test;
 
 import java.util.LinkedHashMap;
 import java.util.Map;
+import java.util.Objects;
 import java.util.Set;
 
 import static org.junit.jupiter.api.Assertions.assertEquals;
@@ -34,8 +35,9 @@ class ValueConstraintKeyTrackingTest
     new YamlArtifactReader().readFieldSchemaArtifact(source);
 
     Map<String, Set<String>> asked = YamlKeyTracking.askedKeys(source);
+    Set<String> rootAsked = Objects.requireNonNull(asked.get(""));
     for (String key : Set.of("constraint", "valueDomain", "value-domain", "constraintIri", "value"))
-      assertFalse(asked.get("").contains(key), key);
+      assertFalse(rootAsked.contains(key), key);
   }
 
   @Test
@@ -53,7 +55,7 @@ class ValueConstraintKeyTrackingTest
     new YamlArtifactReader().readFieldSchemaArtifact(source);
 
     Map<String, Set<String>> asked = YamlKeyTracking.askedKeys(source);
-    assertTrue(asked.get("").contains("constraint"));
+    assertTrue(Objects.requireNonNull(asked.get("")).contains("constraint"));
     assertEquals(Set.of("id", "version"), asked.get("/constraint"));
   }
 
@@ -76,7 +78,7 @@ class ValueConstraintKeyTrackingTest
     new YamlArtifactReader().readFieldSchemaArtifact(source);
 
     Map<String, Set<String>> asked = YamlKeyTracking.askedKeys(source);
-    assertTrue(asked.get("").containsAll(Set.of("constraint", "granularity", "inputTimeFormat", "inputTimeZone",
+    assertTrue(Objects.requireNonNull(asked.get("")).containsAll(Set.of("constraint", "granularity", "inputTimeFormat", "inputTimeZone",
       "default")));
     assertEquals(Set.of("id", "version"), asked.get("/constraint"));
   }

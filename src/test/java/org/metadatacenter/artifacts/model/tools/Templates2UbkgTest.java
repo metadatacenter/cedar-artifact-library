@@ -10,6 +10,7 @@ import java.nio.file.Path;
 import java.util.Set;
 import java.util.stream.Collectors;
 
+import static java.util.Objects.requireNonNull;
 import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.junit.jupiter.api.Assertions.assertThrows;
 import static org.junit.jupiter.api.Assertions.assertTrue;
@@ -46,6 +47,6 @@ public class Templates2UbkgTest
     Files.writeString(file, "{\"schema:name\": ");
     RuntimeException malformed = assertThrows(RuntimeException.class,
       () -> Templates2Ubkg.readJsonFromFilesInDirectory(directory.toString()));
-    assertTrue(malformed.getMessage().startsWith("Error reading JSON file study.json"), malformed.getMessage());
+    assertTrue(requireNonNull(malformed.getMessage()).startsWith("Error reading JSON file study.json"), malformed.getMessage());
   }
 }

@@ -21,6 +21,7 @@ import java.net.URI;
 import java.time.OffsetDateTime;
 import java.util.LinkedHashMap;
 import java.util.List;
+import java.util.Objects;
 
 import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.junit.jupiter.api.Assertions.assertFalse;
@@ -273,10 +274,12 @@ public class YamlArtifactReaderTest
       TemplateInstanceArtifact instance =
         artifactReader.readTemplateInstanceArtifact(ArtifactSourceParser.yaml(yaml));
 
-      assertEquals(spelling, instance.singleInstanceFieldInstances().get("Count").jsonLdValue().orElseThrow(),
+      assertEquals(spelling,
+        Objects.requireNonNull(instance.singleInstanceFieldInstances().get("Count")).jsonLdValue().orElseThrow(),
         spelling);
       assertEquals(spelling,
-        instance.multiInstanceFieldInstances().get("Counts").get(0).jsonLdValue().orElseThrow(), spelling);
+        Objects.requireNonNull(instance.multiInstanceFieldInstances().get("Counts")).get(0).jsonLdValue().orElseThrow(),
+        spelling);
     }
   }
 
@@ -290,7 +293,8 @@ public class YamlArtifactReaderTest
         ArtifactSourceParser.yaml(document + "    value: " + spelling + "\n")), spelling);
       TemplateInstanceArtifact instance = artifactReader.readTemplateInstanceArtifact(
         ArtifactSourceParser.yaml(document + "    value: " + spelling + "\n    label: \"Lung\"\n"));
-      assertTrue(instance.singleInstanceFieldInstances().get("Term").jsonLdValue().isEmpty(), spelling);
+      assertTrue(Objects.requireNonNull(instance.singleInstanceFieldInstances().get("Term")).jsonLdValue().isEmpty(),
+        spelling);
     }
   }
 

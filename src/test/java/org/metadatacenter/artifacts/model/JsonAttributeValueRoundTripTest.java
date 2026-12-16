@@ -22,6 +22,7 @@ import java.util.List;
 import java.util.Map;
 import java.util.Optional;
 
+import static java.util.Objects.requireNonNull;
 import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.junit.jupiter.api.Assertions.assertTrue;
 
@@ -65,8 +66,8 @@ public class JsonAttributeValueRoundTripTest
     assertTrue(groups.containsKey("custom-attrs"),
       "Group name lost; got keys " + groups.keySet());
     assertEquals(2, groups.get("custom-attrs").size());
-    assertEquals("foo", groups.get("custom-attrs").get("attr1").jsonLdValue().get());
-    assertEquals("bar", groups.get("custom-attrs").get("attr2").jsonLdValue().get());
+    assertEquals("foo", requireNonNull(groups.get("custom-attrs").get("attr1")).jsonLdValue().get());
+    assertEquals("bar", requireNonNull(groups.get("custom-attrs").get("attr2")).jsonLdValue().get());
   }
 
   @Test public void testJsonRoundTripPreservesAttributeValueEntryOrder()
@@ -85,7 +86,7 @@ public class JsonAttributeValueRoundTripTest
     TemplateInstanceArtifact roundTripped = reader.readTemplateInstanceArtifact(json);
 
     List<String> keys = new ArrayList<>(
-      roundTripped.attributeValueFieldInstanceGroups().get("custom").keySet());
+      requireNonNull(roundTripped.attributeValueFieldInstanceGroups().get("custom")).keySet());
     assertEquals(List.of("z-attr", "a-attr", "m-attr"), keys);
   }
 
@@ -147,7 +148,7 @@ public class JsonAttributeValueRoundTripTest
     assertEquals(0, templateJson.get("properties").get("Extra").get("minItems").asInt());
     LinkedHashMap<String, Object> templateYaml = new YamlArtifactRenderer(false).renderTemplateSchemaArtifact(template);
     assertEquals(Map.of("minItems", 0),
-      ((Map<?, ?>) ((List<?>) templateYaml.get("children")).get(0)).get("configuration"));
+      ((Map<?, ?>) ((List<?>) requireNonNull(templateYaml.get("children"))).get(0)).get("configuration"));
 
     assertReadsBackEqual(field);
   }

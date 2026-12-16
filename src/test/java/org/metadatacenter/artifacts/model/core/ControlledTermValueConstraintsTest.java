@@ -16,6 +16,7 @@ import org.metadatacenter.artifacts.model.core.fields.constraints.VersionSpec;
 import java.net.URI;
 import java.util.Optional;
 
+import static java.util.Objects.requireNonNull;
 import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.junit.jupiter.api.Assertions.assertThrows;
 import static org.junit.jupiter.api.Assertions.assertTrue;
@@ -99,7 +100,7 @@ public class ControlledTermValueConstraintsTest
     IllegalStateException thrown = assertThrows(IllegalStateException.class,
       () -> new VersionSpec("", Optional.empty(), Optional.empty()));
 
-    assertTrue(thrown.getMessage().contains("is empty"), thrown.getMessage());
+    assertTrue(requireNonNull(thrown.getMessage()).contains("is empty"), thrown.getMessage());
   }
 
   // Two cases.
@@ -111,6 +112,6 @@ public class ControlledTermValueConstraintsTest
     IllegalStateException thrown = assertThrows(IllegalStateException.class,
       () -> new VersionSpec(id, Optional.empty(), Optional.empty()));
 
-    assertTrue(thrown.getMessage().contains("is blank"), thrown.getMessage());
+    assertTrue(requireNonNull(thrown.getMessage()).contains("is blank"), thrown.getMessage());
   }
 }

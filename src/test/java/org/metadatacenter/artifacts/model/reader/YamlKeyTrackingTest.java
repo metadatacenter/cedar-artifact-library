@@ -11,6 +11,7 @@ import java.util.ArrayList;
 import java.util.LinkedHashMap;
 import java.util.List;
 import java.util.Map;
+import java.util.Objects;
 import java.util.Optional;
 import java.util.Set;
 
@@ -45,7 +46,7 @@ public class YamlKeyTrackingTest
   @SuppressWarnings("unchecked")
   private static Map<String, Object> at(Map<String, Object> map, String key)
   {
-    return (Map<String, Object>) map.get(key);
+    return (Map<String, Object>) Objects.requireNonNull(map.get(key));
   }
 
   @Test public void trackingATrackedDocumentReturnsItUnchanged()
@@ -63,7 +64,7 @@ public class YamlKeyTrackingTest
     assertEquals(1, at(tracked, "c/d~e").getOrDefault("x", 0));
     assertEquals(0, at(tracked, "c/d~e").getOrDefault("w", 0));
     @SuppressWarnings("unchecked")
-    Map<String, Object> entry = (Map<String, Object>) ((List<Object>) tracked.get("list")).get(0);
+    Map<String, Object> entry = (Map<String, Object>) ((List<Object>) Objects.requireNonNull(tracked.get("list"))).get(0);
     entry.containsKey("z");
 
     assertEquals(Map.of("", Set.of("a", "b", "c/d~e", "list"), "/c~1d~0e", Set.of("x", "w"), "/list/0", Set.of("z")),
@@ -119,7 +120,7 @@ public class YamlKeyTrackingTest
     at(tracked, "c/d~e").keySet();
     YamlKeyTracking.use(YamlKeyTracking.untracked(() -> {
       @SuppressWarnings("unchecked")
-      Map<String, Object> entry = (Map<String, Object>) ((List<Object>) tracked.get("list")).get(0);
+      Map<String, Object> entry = (Map<String, Object>) ((List<Object>) Objects.requireNonNull(tracked.get("list"))).get(0);
       return entry;
     }), "z");
 

@@ -16,7 +16,9 @@ import org.metadatacenter.artifacts.model.core.fields.XsdTemporalDatatype;
 import org.metadatacenter.artifacts.ubkg.UbkgRendering;
 
 import java.net.URI;
+import java.util.LinkedHashMap;
 import java.util.Map;
+import java.util.Optional;
 import java.util.Set;
 import java.util.stream.Collectors;
 import java.util.stream.Stream;
@@ -132,9 +134,9 @@ public class UbkgArtifactRendererTest
   {
     TemplateSchemaArtifact complete = template(Status.PUBLISHED);
     var cases = Map.of(
-      "Template Study has no JSON-LD identifier", TemplateSchemaArtifact.builder(complete).withJsonLdId(null).build(),
-      "Template Study has no version", TemplateSchemaArtifact.builder(complete).withVersion(null).build(),
-      "Template Study has no release status", TemplateSchemaArtifact.builder(complete).withStatus(null).build(),
+      "Template Study has no JSON-LD identifier", withMetadata(complete, Optional.empty(), complete.version(), complete.status()),
+      "Template Study has no version", withMetadata(complete, complete.jsonLdId(), Optional.empty(), complete.status()),
+      "Template Study has no release status", withMetadata(complete, complete.jsonLdId(), complete.version(), Optional.empty()),
       "Field Title has no JSON-LD identifier",
       template(Status.PUBLISHED, TextField.builder().withName("Title").build()));
     for (var entry : cases.entrySet()) {
@@ -144,6 +146,17 @@ public class UbkgArtifactRendererTest
     }
     assertThrows(IllegalArgumentException.class, () -> UbkgRendering.builder().build().getNode(TEMPLATE_ID));
     assertThrows(IllegalArgumentException.class, () -> UbkgRendering.builder().build().getEdge(TEMPLATE_ID));
+  }
+
+  private static TemplateSchemaArtifact withMetadata(TemplateSchemaArtifact template,
+    Optional<URI> jsonLdId, Optional<Version> version, Optional<Status> status)
+  {
+    return TemplateSchemaArtifact.create(new LinkedHashMap<>(template.jsonLdContext()), template.jsonLdTypes(),
+      jsonLdId, template.instanceJsonLdTypes(), template.name(), template.description(), template.identifier(),
+      version, status, template.previousVersion(), template.derivedFrom(), template.createdBy(), template.modifiedBy(),
+      template.createdOn(), template.lastUpdatedOn(), new LinkedHashMap<>(template.fieldSchemas()),
+      new LinkedHashMap<>(template.elementSchemas()), template.language(), template.templateUi(),
+      template.annotations(), template.internalName(), template.internalDescription());
   }
 
   private static URI field(int number)

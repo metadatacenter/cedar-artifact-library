@@ -5,6 +5,7 @@ import com.fasterxml.jackson.databind.JsonNode;
 import com.fasterxml.jackson.databind.ObjectMapper;
 import com.fasterxml.jackson.dataformat.yaml.YAMLFactory;
 import com.fasterxml.jackson.dataformat.yaml.YAMLGenerator;
+import org.jspecify.annotations.Nullable;
 import org.junit.jupiter.api.Test;
 import org.junit.jupiter.api.TestInstance;
 import org.junit.jupiter.params.ParameterizedTest;
@@ -120,7 +121,7 @@ public class YamlScalarRoundTripTest
     return map;
   }
 
-  private static String describe(String text)
+  private static String describe(@Nullable String text)
   {
     if (text == null)
       return "nothing";
@@ -145,7 +146,7 @@ public class YamlScalarRoundTripTest
   // from another and a failure is reproducible from the seed alone.
   // ---------------------------------------------------------------------------------------------
 
-  private List<String> cachedProbes;
+  private @Nullable List<String> cachedProbes;
 
   private List<String> probes()
   {

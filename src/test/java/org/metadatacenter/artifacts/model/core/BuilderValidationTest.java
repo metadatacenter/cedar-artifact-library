@@ -14,6 +14,7 @@ import java.util.List;
 import java.util.function.Supplier;
 import java.util.stream.Stream;
 
+import static java.util.Objects.requireNonNull;
 import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.junit.jupiter.api.Assertions.assertThrows;
 import static org.junit.jupiter.api.Assertions.assertTrue;
@@ -27,45 +28,59 @@ public class BuilderValidationTest
 {
   // ---- FieldSchemaArtifactBuilder null guards (via TextField builder) ----
 
-  @Test public void testBuildRejectsNullName()
+  @Test
+  @SuppressWarnings("NullAway") // Intentionally supply null to exercise the builder guard.
+  public void testBuildRejectsNullName()
   {
     IllegalArgumentException ex = assertThrows(IllegalArgumentException.class,
       () -> TextField.builder().withName(null));
-    assertTrue(ex.getMessage().contains("name"));
+    assertTrue(requireNonNull(ex.getMessage()).contains("name"));
   }
 
-  @Test public void testBuildRejectsNullJsonLdContext()
+  @Test
+  @SuppressWarnings("NullAway") // Intentionally supply null to exercise the builder guard.
+  public void testBuildRejectsNullJsonLdContext()
   {
     assertThrows(IllegalArgumentException.class,
       () -> TextField.builder().withJsonLdContext(null));
   }
 
-  @Test public void testBuildRejectsNullJsonLdType()
+  @Test
+  @SuppressWarnings("NullAway") // Intentionally supply null to exercise the builder guard.
+  public void testBuildRejectsNullJsonLdType()
   {
     assertThrows(IllegalArgumentException.class,
       () -> TextField.builder().withJsonLdType(null));
   }
 
-  @Test public void testBuildRejectsNullDescription()
+  @Test
+  @SuppressWarnings("NullAway") // Intentionally supply null to exercise the builder guard.
+  public void testBuildRejectsNullDescription()
   {
     IllegalArgumentException ex = assertThrows(IllegalArgumentException.class,
       () -> TextField.builder().withDescription(null));
-    assertTrue(ex.getMessage().contains("description"));
+    assertTrue(requireNonNull(ex.getMessage()).contains("description"));
   }
 
-  @Test public void testBuildRejectsNullIdentifier()
+  @Test
+  @SuppressWarnings("NullAway") // Intentionally supply null to exercise the builder guard.
+  public void testBuildRejectsNullIdentifier()
   {
     assertThrows(IllegalArgumentException.class,
       () -> TextField.builder().withIdentifier(null));
   }
 
-  @Test public void testBuildRejectsNullPreferredLabel()
+  @Test
+  @SuppressWarnings("NullAway") // Intentionally supply null to exercise the builder guard.
+  public void testBuildRejectsNullPreferredLabel()
   {
     assertThrows(IllegalArgumentException.class,
       () -> TextField.builder().withPreferredLabel(null));
   }
 
-  @Test public void testBuildRejectsNullAlternateLabels()
+  @Test
+  @SuppressWarnings("NullAway") // Intentionally supply null to exercise the builder guard.
+  public void testBuildRejectsNullAlternateLabels()
   {
     // Empty list is OK; null is not.
     TextField.builder().withName("OK").withAlternateLabels(Collections.emptyList()).build();
@@ -73,7 +88,9 @@ public class BuilderValidationTest
       () -> TextField.builder().withAlternateLabels(null));
   }
 
-  @Test public void testBuildRejectsNullVersion()
+  @Test
+  @SuppressWarnings("NullAway") // Intentionally supply null to exercise the builder guard.
+  public void testBuildRejectsNullVersion()
   {
     assertThrows(IllegalArgumentException.class,
       () -> TextField.builder().withVersion(null));
@@ -120,7 +137,8 @@ public class BuilderValidationTest
   public void testBuildRejectsFieldWithNoName(String kind, Supplier<FieldSchemaArtifactBuilder<?>> builder)
   {
     IllegalStateException ex = assertThrows(IllegalStateException.class, () -> builder.get().build());
-    assertTrue(ex.getMessage().startsWith("field " + SCHEMA_ORG_NAME + " is null in "), ex.getMessage());
+    assertTrue(requireNonNull(ex.getMessage()).startsWith("field " + SCHEMA_ORG_NAME + " is null in "),
+      ex.getMessage());
   }
 
   @ParameterizedTest(name = "{0}") @MethodSource("everyFieldKind")
@@ -128,7 +146,8 @@ public class BuilderValidationTest
   {
     IllegalStateException ex = assertThrows(IllegalStateException.class,
       () -> builder.get().withName("").build());
-    assertTrue(ex.getMessage().startsWith("field " + SCHEMA_ORG_NAME + " is empty in "), ex.getMessage());
+    assertTrue(requireNonNull(ex.getMessage()).startsWith("field " + SCHEMA_ORG_NAME + " is empty in "),
+      ex.getMessage());
   }
 
   @ParameterizedTest(name = "{0}") @MethodSource("everyFieldKind")
@@ -184,13 +203,15 @@ public class BuilderValidationTest
   {
     IllegalArgumentException ex = assertThrows(IllegalArgumentException.class,
       () -> TextValueConstraints.builder().withDefaultValue(""));
-    assertTrue(ex.getMessage().contains("empty"));
+    assertTrue(requireNonNull(ex.getMessage()).contains("empty"));
   }
 
-  @Test public void testTextValueConstraintsBuilderRejectsNullRegex()
+  @Test
+  @SuppressWarnings("NullAway") // Intentionally supply null to exercise the builder guard.
+  public void testTextValueConstraintsBuilderRejectsNullRegex()
   {
     IllegalArgumentException ex = assertThrows(IllegalArgumentException.class,
       () -> TextValueConstraints.builder().withRegex(null));
-    assertTrue(ex.getMessage().contains("regex"));
+    assertTrue(requireNonNull(ex.getMessage()).contains("regex"));
   }
 }

@@ -11,6 +11,7 @@ import java.util.List;
 import java.util.Set;
 import java.util.function.UnaryOperator;
 
+import static java.util.Objects.requireNonNull;
 import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.junit.jupiter.api.Assertions.assertThrows;
 import static org.junit.jupiter.api.Assertions.assertTrue;
@@ -94,7 +95,8 @@ public class TemplateSchemaArtifactTest
     TemplateSchemaArtifact.Builder builder = TemplateSchemaArtifact.builder().withName("");
 
     IllegalStateException ex = assertThrows(IllegalStateException.class, builder::build);
-    assertTrue(ex.getMessage().startsWith("field " + SCHEMA_ORG_NAME + " is empty in "), ex.getMessage());
+    assertTrue(requireNonNull(ex.getMessage()).startsWith("field " + SCHEMA_ORG_NAME + " is empty in "),
+      ex.getMessage());
   }
 
   @Test

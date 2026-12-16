@@ -11,6 +11,7 @@ import org.metadatacenter.artifacts.model.renderer.YamlArtifactRenderer;
 import java.util.LinkedHashMap;
 import java.util.List;
 import java.util.Map;
+import java.util.Objects;
 
 import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.junit.jupiter.api.Assertions.assertThrows;
@@ -53,7 +54,7 @@ public class IntegerDecimalPlacesRefusalTest
   public void theYamlReaderRefusesAnIntegerFieldThatStatesDecimalPlaces()
   {
     LinkedHashMap<String, Object> template = new YamlArtifactRenderer(false).renderTemplateSchemaArtifact(decimalTemplate());
-    Map<String, Object> field = (Map<String, Object>) ((List<Object>) template.get("children")).get(0);
+    Map<String, Object> field = (Map<String, Object>) ((List<Object>) Objects.requireNonNull(template.get("children"))).get(0);
     assertEquals(2, field.get("decimalPlaces"));
     new YamlArtifactReader().readTemplateSchemaArtifact(new LinkedHashMap<>(template));
 

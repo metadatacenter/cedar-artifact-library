@@ -3,6 +3,7 @@ package org.metadatacenter.artifacts.util;
 import com.fasterxml.jackson.databind.ObjectMapper;
 import com.fasterxml.jackson.databind.node.ArrayNode;
 import com.fasterxml.jackson.databind.node.ObjectNode;
+import org.jspecify.annotations.Nullable;
 import org.junit.jupiter.api.Test;
 import org.metadatacenter.artifacts.model.core.fields.constraints.VersionSpec;
 
@@ -22,8 +23,8 @@ public class TemplateVersionFreezerTest {
   private static final VersionSpec DOID_V =
       new VersionSpec("63ef56dff672", Optional.of("2026-07-01"), Optional.of("2026-06-30"));
 
-  private ControlledTermVersionFreezer.VersionResolver resolver(String acronym, URI classUri,
-                                                                String vsCollection, VersionSpec v) {
+  private ControlledTermVersionFreezer.VersionResolver resolver(@Nullable String acronym, @Nullable URI classUri,
+                                                                @Nullable String vsCollection, VersionSpec v) {
     return new ControlledTermVersionFreezer.VersionResolver() {
       @Override public Optional<VersionSpec> currentVersionByAcronym(String a) {
         return a.equals(acronym) ? Optional.of(v) : Optional.empty();

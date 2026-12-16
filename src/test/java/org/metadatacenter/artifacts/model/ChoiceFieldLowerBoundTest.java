@@ -18,6 +18,7 @@ import java.net.URI;
 import java.util.LinkedHashMap;
 import java.util.Optional;
 
+import static java.util.Objects.requireNonNull;
 import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.junit.jupiter.api.Assertions.assertTrue;
 
@@ -71,7 +72,7 @@ public class ChoiceFieldLowerBoundTest
 
     TemplateInstanceArtifact inflated = InstanceInflater.inflate(template, sparse().build());
 
-    assertEquals(0, inflated.multiInstanceFieldInstances().get("Kinds").size());
+    assertEquals(0, requireNonNull(inflated.multiInstanceFieldInstances().get("Kinds")).size());
   }
 
   @Test public void aCheckboxStillHonoursABoundItsTemplateStates()
@@ -83,7 +84,7 @@ public class ChoiceFieldLowerBoundTest
 
     TemplateInstanceArtifact inflated = InstanceInflater.inflate(template, sparse().build());
 
-    assertEquals(2, inflated.multiInstanceFieldInstances().get("Options").size(),
+    assertEquals(2, requireNonNull(inflated.multiInstanceFieldInstances().get("Options")).size(),
       "a stated bound decides, here as everywhere");
   }
 
@@ -96,7 +97,7 @@ public class ChoiceFieldLowerBoundTest
     TemplateInstanceArtifact inflated = InstanceInflater.inflate(template, sparse().build());
 
     assertEquals(ChildSchemaArtifact.DEFAULT_MIN_ITEMS,
-      inflated.multiInstanceFieldInstances().get("Aliases").size(),
+      requireNonNull(inflated.multiInstanceFieldInstances().get("Aliases")).size(),
       "the rule for a child someone marked multiple is unchanged");
   }
 
@@ -153,8 +154,8 @@ public class ChoiceFieldLowerBoundTest
     TemplateSchemaArtifact template = templateHolding(checkbox);
 
     int demanded = renderedProperty(template, "Options").get("minItems").asInt();
-    int produced = InstanceInflater.inflate(template, sparse().build())
-      .multiInstanceFieldInstances().get("Options").size();
+    int produced = requireNonNull(InstanceInflater.inflate(template, sparse().build())
+      .multiInstanceFieldInstances().get("Options")).size();
 
     assertTrue(produced >= demanded,
       "an instance the library fills must satisfy the template the library writes");

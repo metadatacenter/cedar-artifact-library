@@ -4,6 +4,7 @@ import com.fasterxml.jackson.databind.JsonNode;
 import com.fasterxml.jackson.databind.ObjectMapper;
 import com.fasterxml.jackson.databind.node.ArrayNode;
 import com.fasterxml.jackson.databind.node.ObjectNode;
+import org.jspecify.annotations.Nullable;
 import org.junit.jupiter.api.Test;
 import org.metadatacenter.artifacts.model.core.ElementSchemaArtifact;
 import org.metadatacenter.artifacts.model.core.LinkField;
@@ -25,6 +26,7 @@ import java.util.TreeSet;
 import java.util.regex.Matcher;
 import java.util.regex.Pattern;
 
+import static java.util.Objects.requireNonNull;
 import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.junit.jupiter.api.Assertions.assertTrue;
 
@@ -112,8 +114,10 @@ public class InstanceShapeConcordanceMatrixTest {
 
   // The operations, and every value with more than one key, keep their keys in the order written, so
   // the fixture reads the same from one run to the next.
-  private static Map<String, Object> put(String path, Object value) {
-    return ordered("op", "add", "path", path, "value", value);
+  private static Map<String, Object> put(String path, @Nullable Object value) {
+    var operation = ordered("op", "add", "path", path);
+    operation.put("value", value);
+    return operation;
   }
 
   private static Map<String, Object> drop(String path) {
@@ -210,7 +214,7 @@ public class InstanceShapeConcordanceMatrixTest {
   private static JsonNode patched(JsonNode document, List<Map<String, Object>> operations) {
     JsonNode copy = document.deepCopy();
     for (Map<String, Object> operation : operations) {
-      String path = (String) operation.get("path");
+      String path = (String) requireNonNull(operation.get("path"));
       String[] keys = path.substring(1).split("/", -1);
       ObjectNode parent = (ObjectNode) copy;
       for (int i = 0; i < keys.length - 1; i++) parent = (ObjectNode) parent.get(unescape(keys[i]));

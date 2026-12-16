@@ -12,6 +12,7 @@ import org.yaml.snakeyaml.Yaml;
 
 import java.util.LinkedHashMap;
 
+import static java.util.Objects.requireNonNull;
 import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.junit.jupiter.api.Assertions.assertTrue;
 
@@ -67,7 +68,7 @@ public class AttributeValueOnlyElementYamlTest
     ElementInstanceArtifact block = instance.singleInstanceElementInstances().get("Block");
     assertEquals(1, block.attributeValueFieldInstanceGroups().size(),
       "the element's attribute-value group did not survive");
-    assertTrue(block.attributeValueFieldInstanceGroups().get("Extra").containsKey("Extra1"),
+    assertTrue(requireNonNull(block.attributeValueFieldInstanceGroups().get("Extra")).containsKey("Extra1"),
       "the attribute itself did not survive");
   }
 
@@ -86,7 +87,7 @@ public class AttributeValueOnlyElementYamlTest
     assertTrue(instance.multiInstanceElementInstances().containsKey("Block"),
       "the repeated element came back as " + instance.childKeys() + " rather than element instances");
     ElementInstanceArtifact block = instance.multiInstanceElementInstances().get("Block").get(0);
-    assertTrue(block.attributeValueFieldInstanceGroups().get("Extra").containsKey("Extra1"),
+    assertTrue(requireNonNull(block.attributeValueFieldInstanceGroups().get("Extra")).containsKey("Extra1"),
       "the attribute itself did not survive");
   }
 
@@ -106,8 +107,8 @@ public class AttributeValueOnlyElementYamlTest
     ElementInstanceArtifact outer = instance.singleInstanceElementInstances().get("Outer");
     assertTrue(outer != null && outer.singleInstanceElementInstances().containsKey("Inner"),
       "the nested element did not come back as an element instance");
-    assertTrue(outer.singleInstanceElementInstances().get("Inner")
-        .attributeValueFieldInstanceGroups().get("Extra").containsKey("Extra1"),
+    assertTrue(requireNonNull(outer.singleInstanceElementInstances().get("Inner")
+        .attributeValueFieldInstanceGroups().get("Extra")).containsKey("Extra1"),
       "the nested attribute did not survive");
   }
 

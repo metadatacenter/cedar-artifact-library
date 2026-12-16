@@ -26,6 +26,7 @@ import java.util.Map;
 import java.util.Optional;
 import java.util.stream.Stream;
 
+import static java.util.Objects.requireNonNull;
 import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.junit.jupiter.api.Assertions.assertFalse;
 import static org.junit.jupiter.api.Assertions.assertNotNull;
@@ -176,7 +177,7 @@ public class CompactYamlRoundTripTest
   @SuppressWarnings("unchecked")
   private static Map<String, Object> childOf(Map<String, Object> rendering, String key)
   {
-    for (Object child : (List<Object>) rendering.get("children")) {
+    for (Object child : (List<Object>) requireNonNull(rendering.get("children"))) {
       Map<String, Object> childMap = (Map<String, Object>) child;
       if (key.equals(childMap.get("key")))
         return childMap;
@@ -187,7 +188,7 @@ public class CompactYamlRoundTripTest
   @SuppressWarnings("unchecked")
   private static Map<String, Object> configurationOf(Map<String, Object> rendering, String key)
   {
-    return (Map<String, Object>) childOf(rendering, key).get("configuration");
+    return (Map<String, Object>) requireNonNull(childOf(rendering, key).get("configuration"));
   }
 
   /**
@@ -255,7 +256,7 @@ public class CompactYamlRoundTripTest
     Exception thrown = org.junit.jupiter.api.Assertions.assertThrows(Exception.class,
       () -> fullReader.readTemplateSchemaArtifact(compact),
       "the ordinary reader accepted compact input, so the compact reader is not what distinguishes them");
-    assertTrue(thrown.getMessage().contains("modelVersion"),
+    assertTrue(requireNonNull(thrown.getMessage()).contains("modelVersion"),
       "expected the absent model version to be what the ordinary reader rejects, got: " + thrown.getMessage());
   }
 

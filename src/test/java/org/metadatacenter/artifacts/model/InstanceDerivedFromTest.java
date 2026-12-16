@@ -17,6 +17,8 @@ class InstanceDerivedFromTest {
   private final JsonArtifactRenderer json = new JsonArtifactRenderer();
   private final YamlArtifactRenderer yaml = new YamlArtifactRenderer(false);
 
+  // Explicit null exercises the builder's handling of absent provenance.
+  @SuppressWarnings("NullAway")
   private TemplateInstanceArtifact instance(boolean derived) {
     return TemplateInstanceArtifact.builder().withName("Copy")
       .withIsBasedOn(URI.create("https://example.org/templates/example"))

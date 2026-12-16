@@ -22,6 +22,7 @@ import java.util.Collections;
 import java.util.LinkedHashMap;
 import java.util.List;
 import java.util.Map;
+import java.util.Objects;
 import java.util.Optional;
 import java.util.function.Consumer;
 
@@ -105,7 +106,7 @@ public class WritePathRefusalsTest
   @SuppressWarnings("unchecked")
   private static Map<String, Object> yamlChild(Map<String, Object> template, String key)
   {
-    return ((List<Map<String, Object>>) template.get("children")).stream().filter(child -> key.equals(child.get("key")))
+    return ((List<Map<String, Object>>) Objects.requireNonNull(template.get("children"))).stream().filter(child -> key.equals(child.get("key")))
       .findFirst().orElseThrow();
   }
 
@@ -159,7 +160,7 @@ public class WritePathRefusalsTest
 
   @Test @SuppressWarnings("unchecked") public void theYamlReaderRefusesAChildInstanceThatIsNeitherMappingNorList()
   {
-    assertYamlInstanceRefused("Title at /", yaml -> ((Map<String, Object>) yaml.get("children")).put("Title", 7));
+    assertYamlInstanceRefused("Title at /", yaml -> ((Map<String, Object>) Objects.requireNonNull(yaml.get("children"))).put("Title", 7));
   }
 
   @Test public void theYamlReaderRefusesAnAttributeThatIsNoMapping()
@@ -175,6 +176,6 @@ public class WritePathRefusalsTest
       yamlChild(changed, "Term").put("datatype", "xsd:string");
       new YamlArtifactReader().readTemplateSchemaArtifact(changed);
     });
-    assertTrue(refusal.getMessage().startsWith("A controlled-term field's datatype is iri, not xsd:string"), refusal.getMessage());
+    assertTrue(Objects.requireNonNull(refusal.getMessage()).startsWith("A controlled-term field's datatype is iri, not xsd:string"), refusal.getMessage());
   }
 }

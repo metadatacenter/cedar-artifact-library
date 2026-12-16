@@ -8,6 +8,7 @@ import java.util.LinkedHashMap;
 import java.util.List;
 import java.util.Optional;
 
+import static java.util.Objects.requireNonNull;
 import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.junit.jupiter.api.Assertions.assertFalse;
 import static org.junit.jupiter.api.Assertions.assertThrows;
@@ -155,14 +156,14 @@ class ArtifactImmutabilityTest
     instance.attributeValueFieldInstanceGroups().clear();
 
     assertThrows(UnsupportedOperationException.class,
-      () -> instance.multiInstanceFieldInstances().get("many").clear());
+      () -> requireNonNull(instance.multiInstanceFieldInstances().get("many")).clear());
     assertThrows(UnsupportedOperationException.class,
-      () -> instance.attributeValueFieldInstanceGroups().get("attributes").clear());
+      () -> requireNonNull(instance.attributeValueFieldInstanceGroups().get("attributes")).clear());
     assertThrows(UnsupportedOperationException.class, () -> instance.childKeys().add("mutation"));
     assertTrue(instance.jsonLdContext().containsKey("field"));
     assertTrue(instance.singleInstanceFieldInstances().containsKey("single"));
-    assertEquals(1, instance.multiInstanceFieldInstances().get("many").size());
-    assertTrue(instance.attributeValueFieldInstanceGroups().get("attributes").containsKey("custom"));
+    assertEquals(1, requireNonNull(instance.multiInstanceFieldInstances().get("many")).size());
+    assertTrue(requireNonNull(instance.attributeValueFieldInstanceGroups().get("attributes")).containsKey("custom"));
     assertEquals(originalHashCode, instance.hashCode());
   }
 }

@@ -11,6 +11,7 @@ import java.nio.file.Path;
 import java.util.List;
 import java.util.Map;
 
+import static java.util.Objects.requireNonNull;
 import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.junit.jupiter.api.Assertions.assertFalse;
 import static org.junit.jupiter.api.Assertions.assertTrue;
@@ -171,10 +172,10 @@ class CorpusFixtureVerifierTest
   {
     var expectations = CorpusFixtureVerifier.expectedRejections();
     assertEquals(4, expectations.size());
-    assertEquals("regex", expectations.get(SOURCE).code());
-    assertEquals("regex", expectations.get("templates/008/template-008.json").code());
-    assertEquals("choiceMembership", expectations.get("templates/020/template-020.json").code());
-    assertEquals("templateConstraint", expectations.get("cee-suite/004/template-004.json").code());
+    assertEquals("regex", requireNonNull(expectations.get(SOURCE)).code());
+    assertEquals("regex", requireNonNull(expectations.get("templates/008/template-008.json")).code());
+    assertEquals("choiceMembership", requireNonNull(expectations.get("templates/020/template-020.json")).code());
+    assertEquals("templateConstraint", requireNonNull(expectations.get("cee-suite/004/template-004.json")).code());
   }
 
   private static final String CEE_SOURCE = "cee-suite/001/template-001.json";

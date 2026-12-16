@@ -1,5 +1,6 @@
 package org.metadatacenter.artifacts.model.core;
 
+import org.jspecify.annotations.Nullable;
 import org.junit.jupiter.api.Test;
 import org.metadatacenter.artifacts.model.core.fields.InputTimeFormat;
 import org.metadatacenter.artifacts.model.core.fields.TemporalGranularity;
@@ -196,7 +197,8 @@ public class RecordNullGuardsTest
           guarded = false;
         } catch (InvocationTargetException refused) {
           Throwable cause = refused.getCause();
-          guarded = cause instanceof IllegalStateException && cause.getMessage().contains(" is null in ")
+          guarded = cause instanceof IllegalStateException && cause.getMessage() != null
+              && cause.getMessage().contains(" is null in ")
             || cause instanceof NullPointerException
               && (name.equals(cause.getMessage()) || (name + " must not be null").equals(cause.getMessage()));
           if (!guarded)
@@ -220,7 +222,7 @@ public class RecordNullGuardsTest
     return samples;
   }
 
-  private static void collect(Object value, Map<Class<?>, Record> samples, IdentityHashMap<Object, Boolean> seen)
+  private static void collect(@Nullable Object value, Map<Class<?>, Record> samples, IdentityHashMap<Object, Boolean> seen)
     throws Exception
   {
     if (value == null || seen.put(value, Boolean.TRUE) != null)

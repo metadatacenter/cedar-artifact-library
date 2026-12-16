@@ -17,6 +17,7 @@ import java.util.LinkedHashMap;
 import java.util.List;
 import java.util.Optional;
 
+import static java.util.Objects.requireNonNull;
 import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.junit.jupiter.api.Assertions.assertFalse;
 import static org.junit.jupiter.api.Assertions.assertSame;
@@ -71,7 +72,7 @@ public class InstanceInflaterTest
     TemplateInstanceArtifact inflated = InstanceInflater.inflate(template, sparse);
 
     // The value already set is preserved verbatim...
-    assertEquals("S-1", inflated.singleInstanceFieldInstances().get(first).jsonLdValue().orElse(null));
+    assertEquals("S-1", requireNonNull(inflated.singleInstanceFieldInstances().get(first)).jsonLdValue().orElse(null));
     // ...and the omitted field is materialized as an empty (value-less) slot.
     assertTrue(inflated.singleInstanceFieldInstances().containsKey(second));
     assertTrue(inflated.singleInstanceFieldInstances().get(second).jsonLdValue().isEmpty(),
@@ -89,7 +90,7 @@ public class InstanceInflaterTest
 
     TemplateInstanceArtifact inflated = InstanceInflater.inflate(template, sparseInstance().build());
 
-    assertEquals(1, inflated.multiInstanceFieldInstances().get(key).size());
+    assertEquals(1, requireNonNull(inflated.multiInstanceFieldInstances().get(key)).size());
     assertTrue(inflated.multiInstanceFieldInstances().get(key).get(0).jsonLdValue().isEmpty(),
       "the filled occurrence should carry no value");
   }
@@ -104,7 +105,7 @@ public class InstanceInflaterTest
 
     TemplateInstanceArtifact inflated = InstanceInflater.inflate(template, sparseInstance().build());
 
-    assertEquals(3, inflated.multiInstanceFieldInstances().get(key).size());
+    assertEquals(3, requireNonNull(inflated.multiInstanceFieldInstances().get(key)).size());
   }
 
   @Test public void anUnstatedLowerBoundLeavesTheListEmpty()
@@ -118,7 +119,7 @@ public class InstanceInflaterTest
 
     TemplateInstanceArtifact inflated = InstanceInflater.inflate(template, sparseInstance().build());
 
-    assertTrue(inflated.multiInstanceFieldInstances().get(key).isEmpty(),
+    assertTrue(requireNonNull(inflated.multiInstanceFieldInstances().get(key)).isEmpty(),
       "a child that states no lower bound starts with no occurrence");
   }
 
@@ -132,7 +133,7 @@ public class InstanceInflaterTest
 
     TemplateInstanceArtifact inflated = InstanceInflater.inflate(template, sparseInstance().build());
 
-    assertTrue(inflated.multiInstanceFieldInstances().get(key).isEmpty(),
+    assertTrue(requireNonNull(inflated.multiInstanceFieldInstances().get(key)).isEmpty(),
       "a schema that asks for none must not be given one");
   }
 
@@ -149,7 +150,7 @@ public class InstanceInflaterTest
 
     TemplateInstanceArtifact inflated = InstanceInflater.inflate(template, sparse);
 
-    List<FieldInstanceArtifact> occurrences = inflated.multiInstanceFieldInstances().get(key);
+    List<FieldInstanceArtifact> occurrences = requireNonNull(inflated.multiInstanceFieldInstances().get(key));
     assertEquals(3, occurrences.size());
     assertEquals("A-1", occurrences.get(0).jsonLdValue().orElse(null));
     assertTrue(occurrences.get(1).jsonLdValue().isEmpty());
@@ -171,7 +172,7 @@ public class InstanceInflaterTest
 
     IllegalArgumentException thrown = assertThrows(IllegalArgumentException.class,
       () -> InstanceInflater.inflate(template, sparse));
-    assertTrue(thrown.getMessage().contains("disagree about child optionSection"),
+    assertTrue(requireNonNull(thrown.getMessage()).contains("disagree about child optionSection"),
       "the error should name the disagreement: " + thrown.getMessage());
     assertTrue(thrown.getMessage().contains("a single field")
         && thrown.getMessage().contains("a list of fields"),
@@ -191,7 +192,7 @@ public class InstanceInflaterTest
 
     IllegalArgumentException thrown = assertThrows(IllegalArgumentException.class,
       () -> InstanceInflater.inflate(template, sparse));
-    assertTrue(thrown.getMessage().contains("disagree about child funder"),
+    assertTrue(requireNonNull(thrown.getMessage()).contains("disagree about child funder"),
       "the error should name the disagreement: " + thrown.getMessage());
   }
 
@@ -267,7 +268,7 @@ public class InstanceInflaterTest
     TemplateInstanceArtifact inflated = InstanceInflater.inflate(template, sparseInstance().build());
 
     List<ElementInstanceArtifact> occurrences =
-      inflated.multiInstanceElementInstances().get("Address");
+      requireNonNull(inflated.multiInstanceElementInstances().get("Address"));
     assertEquals(1, occurrences.size());
     assertTrue(occurrences.get(0).singleInstanceFieldInstances().containsKey("Street"),
       "the filled occurrence should itself be complete");
@@ -289,13 +290,13 @@ public class InstanceInflaterTest
       ElementInstanceArtifact.builder().withMultiInstanceElementInstances("Nested", List.of(
         ElementInstanceArtifact.builder().build(), ElementInstanceArtifact.builder().build())).build()).build();
     var inflated = InstanceInflater.inflate(template, sparse);
-    var occurrences = inflated.singleInstanceElementInstances().get("Wrapper")
-      .multiInstanceElementInstances().get("Nested");
+    var occurrences = requireNonNull(requireNonNull(inflated.singleInstanceElementInstances().get("Wrapper"))
+      .multiInstanceElementInstances().get("Nested"));
     assertEquals(2, occurrences.size());
     for (var occurrence : occurrences) {
       // Each occurrence keeps its array shape, empty because the template states no lower bound.
-      assertEquals(0, occurrence.multiInstanceFieldInstances().get("NIH Grant ID Field").size());
-      assertEquals(0, occurrence.multiInstanceFieldInstances().get("DOI Field").size());
+      assertEquals(0, requireNonNull(occurrence.multiInstanceFieldInstances().get("NIH Grant ID Field")).size());
+      assertEquals(0, requireNonNull(occurrence.multiInstanceFieldInstances().get("DOI Field")).size());
       assertTrue(occurrence.singleInstanceFieldInstances().isEmpty());
     }
     assertEquals(inflated, InstanceInflater.inflate(template, inflated));
@@ -360,7 +361,7 @@ public class InstanceInflaterTest
     IllegalArgumentException thrown = assertThrows(IllegalArgumentException.class,
       () -> InstanceInflater.inflate(template, sparse));
 
-    assertTrue(thrown.getMessage().contains(key), "the message should name the child");
+    assertTrue(requireNonNull(thrown.getMessage()).contains(key), "the message should name the child");
     assertTrue(thrown.getMessage().contains("attribute-value field"),
       "the message should say what the schema declares");
   }
@@ -376,8 +377,8 @@ public class InstanceInflaterTest
 
     TemplateInstanceArtifact inflated = InstanceInflater.inflate(template, sparse);
 
-    assertEquals("value", inflated.attributeValueFieldInstanceGroups().get(key).get("custom")
-      .jsonLdValue().orElseThrow());
+    assertEquals("value", requireNonNull(requireNonNull(inflated.attributeValueFieldInstanceGroups().get(key))
+      .get("custom")).jsonLdValue().orElseThrow());
     assertFalse(inflated.attributeValueFieldInstanceGroups().get(key)
       == sparse.attributeValueFieldInstanceGroups().get(key));
   }
@@ -393,7 +394,7 @@ public class InstanceInflaterTest
 
     TemplateInstanceArtifact inflated = InstanceInflater.inflate(template, sparseInstance().build());
 
-    ElementInstanceArtifact nested = inflated.singleInstanceElementInstances().get(elementKey);
+    ElementInstanceArtifact nested = requireNonNull(inflated.singleInstanceElementInstances().get(elementKey));
     assertTrue(nested.singleInstanceFieldInstances().containsKey(fieldKey));
     assertTrue(nested.singleInstanceFieldInstances().get(fieldKey).jsonLdValue().isEmpty());
   }
@@ -413,7 +414,7 @@ public class InstanceInflaterTest
 
     TemplateInstanceArtifact inflated = InstanceInflater.inflate(template, sparse);
 
-    assertEquals(2, inflated.multiInstanceElementInstances().get(elementKey).size());
+    assertEquals(2, requireNonNull(inflated.multiInstanceElementInstances().get(elementKey)).size());
     for (ElementInstanceArtifact nested : inflated.multiInstanceElementInstances().get(elementKey))
       assertTrue(nested.singleInstanceFieldInstances().containsKey(fieldKey));
   }

@@ -15,6 +15,7 @@ import org.metadatacenter.artifacts.model.tools.YamlSerializer;
 import java.net.URI;
 import java.util.LinkedHashMap;
 
+import static java.util.Objects.requireNonNull;
 import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.junit.jupiter.api.Assertions.assertFalse;
 import static org.junit.jupiter.api.Assertions.assertThrows;
@@ -75,7 +76,7 @@ public class AttributeValuePropertyIriYamlTest
 
     assertEquals(URI.create(ROOT_IRI), back.jsonLdContext().get("Root attribute"));
     assertEquals(URI.create(NESTED_IRI),
-      back.singleInstanceElementInstances().get("Block").jsonLdContext().get("Nested attribute"));
+      requireNonNull(back.singleInstanceElementInstances().get("Block")).jsonLdContext().get("Nested attribute"));
 
     ObjectNode written = new JsonArtifactRenderer().renderTemplateInstanceArtifact(back);
     assertEquals(ROOT_IRI, written.get("@context").get("Root attribute").asText());
@@ -89,8 +90,8 @@ public class AttributeValuePropertyIriYamlTest
     TemplateInstanceArtifact back = readYaml(yaml);
 
     assertFalse(back.jsonLdContext().containsKey("Root attribute"));
-    assertEquals("at the root",
-      back.attributeValueFieldInstanceGroups().get("Extra").get("Root attribute").jsonLdValue().orElseThrow());
+    var extra = requireNonNull(back.attributeValueFieldInstanceGroups().get("Extra"));
+    assertEquals("at the root", requireNonNull(extra.get("Root attribute")).jsonLdValue().orElseThrow());
   }
 
   @Test public void anIriThatIsNotAbsoluteIsRefused() throws Exception

@@ -7,6 +7,7 @@ import org.metadatacenter.artifacts.model.core.fields.XsdNumericDatatype;
 import java.util.Collections;
 import java.util.Optional;
 
+import static java.util.Objects.requireNonNull;
 import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.junit.jupiter.api.Assertions.assertFalse;
 import static org.junit.jupiter.api.Assertions.assertNotNull;
@@ -51,6 +52,6 @@ public class CoreContractPinningTest
   {
     IllegalArgumentException ex = assertThrows(IllegalArgumentException.class,
       () -> Status.fromString("limbo"));
-    assertTrue(ex.getMessage().contains("limbo"));
+    assertTrue(requireNonNull(ex.getMessage()).contains("limbo"));
   }
 }

@@ -7,6 +7,7 @@ import org.metadatacenter.artifacts.model.renderer.JsonArtifactRenderer;
 import org.metadatacenter.artifacts.model.renderer.YamlArtifactRenderer;
 import java.net.URI;
 import java.util.*;
+import static java.util.Objects.requireNonNull;
 import static org.junit.jupiter.api.Assertions.*;
 
 class AttributeGroupOrderTest {
@@ -20,8 +21,9 @@ class AttributeGroupOrderTest {
       var instance = TemplateInstanceArtifact.builder().withName("Example").withIsBasedOn(URI.create("urn:template"))
         .withAttributeValueFieldGroup("files", group).withSingleInstanceElementInstance("nested", element).build();
       group.clear();
-      assertEquals(names, new ArrayList<>(element.attributeValueFieldInstanceGroups().get("files").keySet()));
-      assertThrows(UnsupportedOperationException.class, () -> element.attributeValueFieldInstanceGroups().get("files").clear());
+      var files = requireNonNull(element.attributeValueFieldInstanceGroups().get("files"));
+      assertEquals(names, new ArrayList<>(files.keySet()));
+      assertThrows(UnsupportedOperationException.class, files::clear);
       for (boolean compact : new boolean[] {false, true}) {
         var yaml = new YamlArtifactRenderer(compact).renderTemplateInstanceArtifact(instance);
         var restored = new YamlArtifactReader(compact).readTemplateInstanceArtifact(yaml);

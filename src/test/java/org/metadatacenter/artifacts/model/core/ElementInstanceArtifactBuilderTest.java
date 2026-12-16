@@ -6,6 +6,7 @@ import java.util.LinkedHashMap;
 import java.util.List;
 import java.util.Optional;
 
+import static java.util.Objects.requireNonNull;
 import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.junit.jupiter.api.Assertions.assertThrows;
 import static org.junit.jupiter.api.Assertions.assertTrue;
@@ -30,7 +31,7 @@ public class ElementInstanceArtifactBuilderTest
       .build();
 
     assertEquals(a, element.singleInstanceFieldInstances().get("Street"));
-    assertEquals(2, element.multiInstanceFieldInstances().get("Keywords").size());
+    assertEquals(2, requireNonNull(element.multiInstanceFieldInstances().get("Keywords")).size());
     assertTrue(element.childKeys().contains("Street"));
     assertTrue(element.childKeys().contains("Keywords"));
   }
@@ -42,7 +43,7 @@ public class ElementInstanceArtifactBuilderTest
 
     IllegalArgumentException ex = assertThrows(IllegalArgumentException.class,
       () -> builder.withSingleInstanceFieldInstance("k", literal("v2")));
-    assertTrue(ex.getMessage().contains("already present"));
+    assertTrue(requireNonNull(ex.getMessage()).contains("already present"));
   }
 
   @Test public void testWithoutSingleInstanceFieldInstanceRemovesEntry()
@@ -61,7 +62,7 @@ public class ElementInstanceArtifactBuilderTest
     ElementInstanceArtifact.Builder builder = ElementInstanceArtifact.builder();
     IllegalArgumentException ex = assertThrows(IllegalArgumentException.class,
       () -> builder.withoutSingleInstanceFieldInstance("absent"));
-    assertTrue(ex.getMessage().contains("not present"));
+    assertTrue(requireNonNull(ex.getMessage()).contains("not present"));
   }
 
   @Test public void testWithoutAttributeValueFieldGroupRemovesGroupAndInnerKeys()
@@ -86,7 +87,7 @@ public class ElementInstanceArtifactBuilderTest
     ElementInstanceArtifact.Builder builder = ElementInstanceArtifact.builder();
     IllegalArgumentException ex = assertThrows(IllegalArgumentException.class,
       () -> builder.withoutAttributeValueFieldGroup("never-added"));
-    assertTrue(ex.getMessage().contains("not present"));
+    assertTrue(requireNonNull(ex.getMessage()).contains("not present"));
   }
 
   @Test public void testWithAttributeValueFieldGroupRejectsOverlappingKey()
@@ -109,6 +110,6 @@ public class ElementInstanceArtifactBuilderTest
 
     IllegalArgumentException ex = assertThrows(IllegalArgumentException.class,
       () -> ElementInstanceArtifact.builder().withAttributeValueFieldGroup("attrs", group));
-    assertTrue(ex.getMessage().contains("reserved"));
+    assertTrue(requireNonNull(ex.getMessage()).contains("reserved"));
   }
 }

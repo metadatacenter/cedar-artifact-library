@@ -6,6 +6,7 @@ import org.metadatacenter.artifacts.model.core.TemplateInstanceArtifact;
 import org.metadatacenter.artifacts.model.core.TemplateSchemaArtifact;
 
 import java.io.IOException;
+import java.util.Objects;
 
 import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.junit.jupiter.api.Assertions.assertThrows;
@@ -97,9 +98,12 @@ public class YamlUnknownKeyTest
 
     TemplateInstanceArtifact instance = instance(INSTANCE);
     assertEquals("red",
-      instance.attributeValueFieldInstanceGroups().get("Extra").get("Colour").jsonLdValue().orElseThrow());
-    ElementInstanceArtifact block = instance.singleInstanceElementInstances().get("Block");
-    assertEquals("3", block.attributeValueFieldInstanceGroups().get("More").get("Weight").jsonLdValue().orElseThrow());
+      Objects.requireNonNull(Objects.requireNonNull(instance.attributeValueFieldInstanceGroups().get("Extra")).get("Colour"))
+        .jsonLdValue().orElseThrow());
+    ElementInstanceArtifact block = Objects.requireNonNull(instance.singleInstanceElementInstances().get("Block"));
+    assertEquals("3",
+      Objects.requireNonNull(Objects.requireNonNull(block.attributeValueFieldInstanceGroups().get("More")).get("Weight"))
+        .jsonLdValue().orElseThrow());
   }
 
   @Test public void aMisspelledKeyOfATemplateIsRefusedWhereItIs() throws Exception
@@ -188,7 +192,7 @@ public class YamlUnknownKeyTest
   @Test public void anAttributeNameIsTheDocumentsOwnChoice() throws Exception
   {
     TemplateInstanceArtifact instance = instance(INSTANCE.replace("Colour:", "descripton:"));
-    assertTrue(instance.attributeValueFieldInstanceGroups().get("Extra").containsKey("descripton"));
+    assertTrue(Objects.requireNonNull(instance.attributeValueFieldInstanceGroups().get("Extra")).containsKey("descripton"));
   }
 
   @Test public void aScalarBesideAnElementsChildrenIsRefused() throws Exception

@@ -4,6 +4,7 @@ import com.fasterxml.jackson.databind.JsonNode;
 import com.fasterxml.jackson.databind.ObjectMapper;
 import com.fasterxml.jackson.databind.node.ArrayNode;
 import com.fasterxml.jackson.databind.node.ObjectNode;
+import org.jspecify.annotations.Nullable;
 import org.junit.jupiter.api.Test;
 import org.metadatacenter.artifacts.model.core.fields.constraints.VersionSpec;
 import org.metadatacenter.artifacts.model.valueconstraint.ValueConstraintModel;
@@ -67,7 +68,7 @@ public class StrictValueConstraintFreezerTest {
     return doc;
   }
 
-  private ObjectNode branchOperand(String acronym, String sourceSystem) {
+  private ObjectNode branchOperand(String acronym, @Nullable String sourceSystem) {
     ObjectNode branch = mapper.createObjectNode();
     branch.put("type", "branch");
     branch.put("sourceAcronym", acronym);

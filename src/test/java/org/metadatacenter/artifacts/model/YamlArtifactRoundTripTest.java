@@ -38,6 +38,7 @@ import java.util.LinkedHashMap;
 import java.util.List;
 import java.util.Optional;
 
+import static java.util.Objects.requireNonNull;
 import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.junit.jupiter.api.Assertions.assertFalse;
 import static org.junit.jupiter.api.Assertions.assertThrows;
@@ -281,7 +282,7 @@ public class YamlArtifactRoundTripTest
   private java.util.Map<String, Object> ontologyEntry(FieldSchemaArtifact field)
   {
     LinkedHashMap<String, Object> rendering = yamlArtifactRenderer.renderFieldSchemaArtifact(field);
-    return (java.util.Map<String, Object>)((List<?>)rendering.get("values")).get(0);
+    return (java.util.Map<String, Object>)((List<?>)requireNonNull(rendering.get("values"))).get(0);
   }
 
   // -------- Schemas with child schemas --------
@@ -463,9 +464,9 @@ public class YamlArtifactRoundTripTest
 
     LinkedHashMap<String, Object> rendering = yamlArtifactRenderer.renderTemplateInstanceArtifact(original);
     @SuppressWarnings("unchecked")
-    LinkedHashMap<String, Object> children = (LinkedHashMap<String, Object>) rendering.get("children");
+    LinkedHashMap<String, Object> children = (LinkedHashMap<String, Object>) requireNonNull(rendering.get("children"));
     @SuppressWarnings("unchecked")
-    LinkedHashMap<String, Object> renderedAge = (LinkedHashMap<String, Object>) children.get("Age");
+    LinkedHashMap<String, Object> renderedAge = (LinkedHashMap<String, Object>) requireNonNull(children.get("Age"));
 
     assertEquals("42", renderedAge.get("value"));
     assertTrue(renderedAge.get("value") instanceof String,
@@ -655,7 +656,7 @@ public class YamlArtifactRoundTripTest
 
     LinkedHashMap<String, Object> rendering = yamlArtifactRenderer.renderTemplateInstanceArtifact(original);
     @SuppressWarnings("unchecked")
-    LinkedHashMap<String, Object> attributes = (LinkedHashMap<String, Object>) rendering.get("custom-attrs");
+    LinkedHashMap<String, Object> attributes = (LinkedHashMap<String, Object>) requireNonNull(rendering.get("custom-attrs"));
 
     assertFalse(attributes.containsKey("empty"), "an unset attribute must be omitted, not rendered as {}");
     assertTrue(attributes.containsKey("filled"));
@@ -683,7 +684,7 @@ public class YamlArtifactRoundTripTest
 
     IllegalArgumentException ex = assertThrows(IllegalArgumentException.class,
       () -> yamlArtifactReader.readTemplateInstanceArtifact(instance));
-    assertTrue(ex.getMessage().contains("already present"));
+    assertTrue(requireNonNull(ex.getMessage()).contains("already present"));
   }
 
   @Test public void testRoundTripElementInstanceWithAttributeValueFieldGroup()

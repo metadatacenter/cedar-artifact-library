@@ -25,6 +25,7 @@ import java.util.List;
 import java.util.Map;
 import java.util.Optional;
 
+import static java.util.Objects.requireNonNull;
 import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.junit.jupiter.api.Assertions.assertFalse;
 import static org.junit.jupiter.api.Assertions.assertTrue;
@@ -257,7 +258,7 @@ public class RepeatedChildRoundTripTest
   /** The configuration the full YAML states for the template's only child. */
   private Map<?, ?> yamlChildConfiguration(TemplateSchemaArtifact template)
   {
-    List<?> children = (List<?>) yamlRenderer.renderTemplateSchemaArtifact(template).get("children");
-    return (Map<?, ?>) ((Map<?, ?>) children.get(0)).get("configuration");
+    List<?> children = (List<?>) requireNonNull(yamlRenderer.renderTemplateSchemaArtifact(template).get("children"));
+    return (Map<?, ?>) requireNonNull(((Map<?, ?>) children.get(0)).get("configuration"));
   }
 }
