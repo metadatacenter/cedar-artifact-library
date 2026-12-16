@@ -4,7 +4,7 @@ package org.metadatacenter.artifacts.model.core.fields;
 import com.fasterxml.jackson.annotation.JsonIgnore;
 
 public sealed interface DefaultValue<T> permits TextDefaultValue, NumericDefaultValue, ControlledTermDefaultValue,
-  TemporalDefaultValue, LinkDefaultValue, EmailDefaultValue, PhoneNumberDefaultValue
+  DurationDefaultValue, TemporalDefaultValue, LinkDefaultValue, EmailDefaultValue, PhoneNumberDefaultValue
 {
    @JsonIgnore
    DefaultValueType getValueType();
@@ -17,6 +17,9 @@ public sealed interface DefaultValue<T> permits TextDefaultValue, NumericDefault
 
    @JsonIgnore
    default boolean isNumericDefaultValue() { return getValueType() == DefaultValueType.NUMERIC; }
+
+   @JsonIgnore
+   default boolean isDurationDefaultValue() { return getValueType() == DefaultValueType.DURATION; }
 
    @JsonIgnore
    default boolean isTemporalDefaultValue() { return getValueType() == DefaultValueType.TEMPORAL; }
@@ -66,6 +69,14 @@ public sealed interface DefaultValue<T> permits TextDefaultValue, NumericDefault
       else
          throw new ClassCastException(
            "Cannot convert " + this.getClass().getName() + " to " + ControlledTermDefaultValue.class.getName());
+   }
+
+   default DurationDefaultValue asDurationDefaultValue()
+   {
+      if (getValueType() == DefaultValueType.DURATION)
+         return (DurationDefaultValue)this;
+      else
+         throw new ClassCastException("Cannot convert " + this.getClass().getName() + " to " + DurationDefaultValue.class.getName());
    }
 
    default TemporalDefaultValue asTemporalDefaultValue()

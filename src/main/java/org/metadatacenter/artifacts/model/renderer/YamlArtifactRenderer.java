@@ -758,14 +758,19 @@ public class YamlArtifactRenderer implements ArtifactRenderer<LinkedHashMap<Stri
 
     if (fieldSchemaArtifact.fieldUi().isTemporal()) {
       TemporalFieldUi templateUi = fieldSchemaArtifact.fieldUi().asTemporalFieldUi();
-      rendering.put(GRANULARITY, templateUi.temporalGranularity().toString());
+      boolean shared = templateUi.awaitingRules() || fieldSchemaArtifact.valueConstraints()
+        .map(vc -> vc.asTemporalValueConstraints().temporalGranularity().isPresent()).orElse(false);
+      boolean emitRules = !shared || fieldSchemaArtifact.valueConstraintBinding().isEmpty();
+      if (emitRules)
+        rendering.put(GRANULARITY, templateUi.temporalGranularity().toString());
       if (!templateUi.temporalGranularity().isYear() && !templateUi.temporalGranularity().isMonth()
         && !templateUi.temporalGranularity().isDay() && templateUi.inputTimeFormat().isPresent()) {
         rendering.put(INPUT_TIME_FORMAT, templateUi.inputTimeFormat().get().toString());
       }
       // Written as the field states it, false included, and left out when the field states nothing,
       // as the JSON leaves it out.
-      templateUi.timezoneEnabled().ifPresent(timezoneEnabled -> rendering.put(INPUT_TIME_ZONE, timezoneEnabled));
+      if (emitRules)
+        templateUi.timezoneEnabled().ifPresent(zone -> rendering.put(shared ? "timezoneEnabled" : INPUT_TIME_ZONE, zone));
     }
 
     if (fieldSchemaArtifact.isStatic()) {
@@ -1106,7 +1111,9 @@ public class YamlArtifactRenderer implements ArtifactRenderer<LinkedHashMap<Stri
   private void renderCoreValueConstraints(ValueConstraints valueConstraints, FieldUi fieldUi,
     LinkedHashMap<String, Object> rendering)
   {
-    if (valueConstraints instanceof NumericValueConstraints) {
+    if (valueConstraints instanceof DurationValueConstraints duration) {
+      rendering.putAll(ValueConstraintRulesRenderer.render(duration.rules()));
+    } else if (valueConstraints instanceof NumericValueConstraints) {
       NumericValueConstraints numericValueConstraints = (NumericValueConstraints)valueConstraints;
       rendering.put(DATATYPE, numericValueConstraints.numberType().toString());
     } else if (valueConstraints instanceof TemporalValueConstraints) {
@@ -1142,6 +1149,8 @@ public class YamlArtifactRenderer implements ArtifactRenderer<LinkedHashMap<Stri
         // Link / ext-* identifier default: a bare URI under `default:` (the reader reads it
         // back via readLinkDefaultValue).
         rendering.put(DEFAULT, defaultValue.asLinkDefaultValue().value().toString());
+      } else if (defaultValue.isDurationDefaultValue()) {
+        rendering.put(DEFAULT, defaultValue.asDurationDefaultValue().value());
       } else if (defaultValue.isTemporalDefaultValue()) {
         rendering.put(DEFAULT, defaultValue.asTemporalDefaultValue().value());
       }
@@ -1455,6 +1464,8 @@ public class YamlArtifactRenderer implements ArtifactRenderer<LinkedHashMap<Stri
         return DOI_FIELD;
       case NUMERIC:
         return NUMERIC_FIELD;
+      case DURATION:
+        return DURATION_FIELD;
       case TEMPORAL:
         return TEMPORAL_FIELD;
       case ATTRIBUTE_VALUE:

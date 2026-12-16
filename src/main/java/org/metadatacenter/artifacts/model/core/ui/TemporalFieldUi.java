@@ -15,6 +15,10 @@ public non-sealed interface TemporalFieldUi extends FieldUi
 {
   TemporalGranularity temporalGranularity();
 
+  /** A bound YAML field without local precision awaits a rule from its exact revision. */
+  @com.fasterxml.jackson.annotation.JsonIgnore
+  default boolean awaitingRules() { return false; }
+
   Optional<InputTimeFormat> inputTimeFormat();
 
   Optional<Boolean> timezoneEnabled();
@@ -28,7 +32,7 @@ public non-sealed interface TemporalFieldUi extends FieldUi
     boolean hidden, boolean continuePreviousLine)
   {
     return new TemporalFieldUiRecord(FieldInputType.TEMPORAL, temporalGranularity, inputTimeFormat, timezoneEnabled,
-      hidden, continuePreviousLine);
+      hidden, continuePreviousLine, false);
   }
 
   static TemporalFieldUiBuilder builder()
@@ -43,6 +47,7 @@ public non-sealed interface TemporalFieldUi extends FieldUi
 
   final class TemporalFieldUiBuilder implements FieldUiBuilder
   {
+    private boolean awaitingRules;
     private FieldInputType inputType = FieldInputType.TEMPORAL;
     private @Nullable TemporalGranularity temporalGranularity;
     private Optional<InputTimeFormat> inputTimeFormat = Optional.empty();
@@ -57,6 +62,7 @@ public non-sealed interface TemporalFieldUi extends FieldUi
 
     private TemporalFieldUiBuilder(TemporalFieldUi temporalFieldUi)
     {
+      this.awaitingRules = temporalFieldUi.awaitingRules();
       this.inputType = temporalFieldUi.inputType();
       this.temporalGranularity = temporalFieldUi.temporalGranularity();
       this.inputTimeFormat = temporalFieldUi.inputTimeFormat();
@@ -101,19 +107,32 @@ public non-sealed interface TemporalFieldUi extends FieldUi
       return this;
     }
 
+    public TemporalFieldUi buildBound()
+    {
+      if (temporalGranularity == null) {
+        if (timezoneEnabled.isPresent())
+          throw new IllegalArgumentException("A bound field cannot override timezoneEnabled");
+        awaitingRules = true;
+        // Broad placeholder for lexical checks only. Never written to the wire.
+        temporalGranularity = TemporalGranularity.DECIMAL_SECOND;
+        timezoneEnabled = Optional.of(true);
+      }
+      return build();
+    }
+
     public TemporalFieldUi build()
     {
       return new TemporalFieldUiRecord(inputType,
         java.util.Objects.requireNonNull(temporalGranularity, "temporalGranularity must not be null"), inputTimeFormat,
         timezoneEnabled, hidden,
-        continuePreviousLine);
+        continuePreviousLine, awaitingRules);
     }
   }
 }
 
 record TemporalFieldUiRecord(FieldInputType inputType, TemporalGranularity temporalGranularity,
                              Optional<InputTimeFormat> inputTimeFormat, Optional<Boolean> timezoneEnabled,
-                             boolean hidden, boolean continuePreviousLine) implements TemporalFieldUi
+                             boolean hidden, boolean continuePreviousLine, boolean awaitingRules) implements TemporalFieldUi
 {
   public TemporalFieldUiRecord
   {

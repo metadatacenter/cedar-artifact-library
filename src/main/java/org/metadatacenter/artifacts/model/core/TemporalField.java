@@ -1,5 +1,6 @@
 package org.metadatacenter.artifacts.model.core;
 
+import org.metadatacenter.artifacts.model.valueconstraint.ValueConstraintRules.TemporalRules;
 import com.fasterxml.jackson.databind.node.JsonNodeFactory;
 import org.metadatacenter.model.validation.FieldValuePolicy;
 import org.metadatacenter.model.validation.ValidationFinding;
@@ -54,7 +55,7 @@ public sealed interface TemporalField extends FieldSchemaArtifact
       } catch (IllegalStateException | IllegalArgumentException invalid) {
         continue;
       }
-      if (TemporalFieldRecord.defaultFindings(fieldUi, candidate, defaultValue.get().value()).isEmpty())
+      if (fieldUi.awaitingRules() || TemporalFieldRecord.defaultFindings(fieldUi, candidate, defaultValue.get().value()).isEmpty())
         return candidate;
     }
     return XsdTemporalDatatype.DATETIME;
@@ -110,8 +111,8 @@ public sealed interface TemporalField extends FieldSchemaArtifact
 
     /**
      * Binds the field to an exact published revision. The field states no temporal type of its own; its effective
-     * type comes from the revision when a projection supplies it. Its granularity, input time format, time zone
-     * setting, default and flags stay its own. Stating a temporal type as well is refused.
+     * type comes from the revision when a projection supplies it. Only legacy revisions take granularity and zone from the field.
+     * Clock format, default and flags stay local. Stating a temporal type as well is refused.
      */
     public TemporalFieldBuilder withValueConstraintBinding(ValueConstraintReference reference)
     {
@@ -150,6 +151,15 @@ public sealed interface TemporalField extends FieldSchemaArtifact
       return this;
     }
 
+    public TemporalFieldBuilder withTemporalRules(TemporalRules rules)
+    {
+      withTemporalType(rules.temporalType());
+      valueConstraintsBuilder.withTemporalRules(rules);
+      rules.granularity().ifPresent(fieldUiBuilder::withTemporalGranularity);
+      rules.timezoneEnabled().ifPresent(fieldUiBuilder::withTimezoneEnabled);
+      return this;
+    }
+
     public TemporalFieldBuilder withTemporalType(XsdTemporalDatatype temporalType)
     {
       withJsonLdContext(new LinkedHashMap<>(FIELD_SCHEMA_ARTIFACT_CONTEXT_PREFIX_MAPPINGS));
@@ -185,7 +195,7 @@ public sealed interface TemporalField extends FieldSchemaArtifact
 
     public TemporalField build()
     {
-      TemporalFieldUi fieldUi = fieldUiBuilder.build();
+      TemporalFieldUi fieldUi = valueConstraintBinding.isPresent() ? fieldUiBuilder.buildBound() : fieldUiBuilder.build();
       withFieldUi(fieldUi);
       if (valueConstraintBinding.isPresent() && !valueConstraintBinding.get().isResolved()) {
         if (temporalTypeStated)
@@ -239,9 +249,21 @@ record TemporalFieldRecord(LinkedHashMap<String, URI> jsonLdContext, List<URI> j
 
   @Override public TemporalField withValueConstraintBinding(Optional<ValueConstraintBinding> valueConstraintBinding,
     Optional<ValueConstraints> valueConstraints) {
+    TemporalFieldUi ui = fieldUi;
+    if (valueConstraints.orElse(null) instanceof TemporalValueConstraints temporal) {
+      boolean shared = temporal.temporalGranularity().isPresent();
+      if (this.valueConstraintBinding.isPresent() && !this.valueConstraintBinding.get().isResolved()
+        && valueConstraintBinding.filter(ValueConstraintBinding::isResolved).isPresent()
+        && fieldUi.awaitingRules() != shared)
+        throw new ValueConstraintException(ValueConstraintFailure.MIXED_INLINE_AND_BOUND,
+          "Temporal field settings do not match the pinned revision's rule ownership", "/granularity");
+      if (shared)
+        ui = TemporalFieldUi.create(temporal.temporalGranularity().orElseThrow(), fieldUi.inputTimeFormat(),
+          temporal.timezoneEnabled(), fieldUi.hidden(), fieldUi.continuePreviousLine());
+    }
     return new TemporalFieldRecord(jsonLdContext, jsonLdTypes, jsonLdId, name, description, identifier, version,
       status, previousVersion, derivedFrom, isMultiple, minItems, maxItems, propertyUri, createdBy, modifiedBy,
-      createdOn, lastUpdatedOn, preferredLabel, alternateLabels, language, fieldUi, valueConstraints, annotations,
+      createdOn, lastUpdatedOn, preferredLabel, alternateLabels, language, ui, valueConstraints, annotations,
       internalName, internalDescription, extensions, valueConstraintBinding);
   }
 
@@ -258,13 +280,17 @@ record TemporalFieldRecord(LinkedHashMap<String, URI> jsonLdContext, List<URI> j
     if (valueConstraintBinding.isPresent() && !valueConstraintBinding.get().isResolved()) {
       // An unresolved field states no temporal type, so it holds exactly the placeholder its own settings select.
       TemporalValueConstraints temporal = valueConstraints.orElseThrow().asTemporalValueConstraints();
-      if (temporal.temporalType() != TemporalField.unresolvedTemporalType(fieldUi, temporal.defaultValue()))
+      if (temporal.temporalGranularity().isPresent() || temporal.temporalType() != TemporalField.unresolvedTemporalType(fieldUi, temporal.defaultValue()))
         throw new ValueConstraintException(ValueConstraintFailure.MIXED_INLINE_AND_BOUND,
           "an unresolved bound temporal field must not state a temporal type", "/temporalType");
     }
+    if (valueConstraints.orElse(null) instanceof TemporalValueConstraints rules && rules.temporalGranularity().isPresent()
+      && (fieldUi.temporalGranularity() != rules.temporalGranularity().get()
+      || !fieldUi.timezoneEnabled().equals(rules.timezoneEnabled())))
+      throw new IllegalArgumentException("Conflicting temporal settings in _ui and _valueConstraints");
     minItems = FieldSchemaArtifactInvariants.heldMinItems(isMultiple, minItems);
     if (valueConstraints.isPresent() && valueConstraints.get() instanceof TemporalValueConstraints temporal
-        && temporal.defaultValue().isPresent()) {
+        && temporal.temporalGranularity().isEmpty() && !fieldUi.awaitingRules() && temporal.defaultValue().isPresent()) {
       var findings = defaultFindings(fieldUi, temporal.temporalType(), temporal.defaultValue().get().value());
       if (!findings.isEmpty()) throw new IllegalStateException(findings.get(0).message());
     }

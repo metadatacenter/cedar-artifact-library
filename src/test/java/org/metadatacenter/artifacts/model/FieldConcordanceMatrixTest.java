@@ -81,6 +81,7 @@ public class FieldConcordanceMatrixTest {
     types.put("richText", RichTextField::builder);
     types.put("sectionBreak", SectionBreakField::builder);
     types.put("pageBreak", PageBreakField::builder);
+    types.put("duration", DurationField::builder);
     return types;
   }
 
@@ -96,6 +97,7 @@ public class FieldConcordanceMatrixTest {
       settings.addAll(List.of("length-none", "length-zero", "length-min", "length-max", "length-both"));
     if (b instanceof TextField.TextFieldBuilder) settings.add("regex");
     if (b instanceof NumericField.NumericFieldBuilder) settings.addAll(List.of("numericBounds", "decimalPlaces", "unit"));
+    if (b instanceof DurationDefaultableFieldBuilder) settings.add("durationRange");
     if (b instanceof TemporalField.TemporalFieldBuilder) settings.add("timePrecision");
     if (b instanceof RadioField.RadioFieldBuilder || b instanceof CheckboxField.CheckboxFieldBuilder
         || b instanceof ListField.ListFieldBuilder) settings.add("options");
@@ -163,6 +165,7 @@ public class FieldConcordanceMatrixTest {
       if (b instanceof LiteralDefaultableFieldBuilder d) d.withDefaultValue("Example");
       else if (b instanceof IriDefaultableFieldBuilder d) d.withDefaultValue(URI.create("https://example.org/value"));
       else if (b instanceof NumericDefaultableFieldBuilder d) d.withDefaultValue(0);
+      else if (b instanceof DurationDefaultableFieldBuilder d) d.withDefaultValue("PT90M");
       else if (b instanceof TemporalDefaultableFieldBuilder d) d.withDefaultValue("2026-09-09");
       else if (b instanceof ControlledTermDefaultableFieldBuilder d) d.withDefaultValue(URI.create("https://example.org/term"), "Term");
       else throw new IllegalArgumentException("Unsupported default");
@@ -184,6 +187,8 @@ public class FieldConcordanceMatrixTest {
     if (feature.equals("numericBounds")) ((NumericField.NumericFieldBuilder) b).withMinValue(1).withMaxValue(10.5);
     if (feature.equals("decimalPlaces")) ((NumericField.NumericFieldBuilder) b).withDecimalPlaces(2);
     if (feature.equals("unit")) ((NumericField.NumericFieldBuilder) b).withUnitOfMeasure("mg");
+    if (feature.equals("durationRange")) ((DurationField.DurationFieldBuilder)b).withMinValue("PT0S")
+      .withMaxValue("P2D").withCoarsestGranularity(TemporalGranularity.HOUR).withFinestGranularity(TemporalGranularity.MINUTE);
     if (feature.equals("timePrecision")) ((TemporalField.TemporalFieldBuilder) b).withTemporalType(XsdTemporalDatatype.DATETIME)
       .withTemporalGranularity(TemporalGranularity.SECOND).withInputTimeFormat(InputTimeFormat.TWENTY_FOUR_HOUR)
       .withTimeZoneEnabled(true);
@@ -336,6 +341,7 @@ public class FieldConcordanceMatrixTest {
       String input = json.at("/_ui/inputType").asText();
       JsonNode value = json.at("/_valueConstraints/defaultValue");
       if (input.equals("numeric")) assertEquals(0, value.intValue());
+      else if (input.equals("duration")) assertEquals("PT90M", value.asText());
       else if (input.equals("temporal")) assertEquals("2026-09-09", value.asText());
       else if (input.equals("textfield") && json.at("/properties").has("@id")) {
         expect(value, "/termUri", "https://example.org/term");
@@ -359,6 +365,13 @@ public class FieldConcordanceMatrixTest {
     }
     if (feature.equals("decimalPlaces")) expect(json, "/_valueConstraints/decimalPlace", "2");
     if (feature.equals("unit")) expect(json, "/_valueConstraints/unitOfMeasure", "mg");
+    if (feature.equals("durationRange")) {
+      expect(json, "/_valueConstraints/durationType", "xsd:duration");
+      expect(json, "/_valueConstraints/minValue", "PT0S");
+      expect(json, "/_valueConstraints/maxValue", "P2D");
+      expect(json, "/_valueConstraints/coarsestGranularity", "hour");
+      expect(json, "/_valueConstraints/finestGranularity", "minute");
+    }
     if (feature.equals("timePrecision")) {
       expect(json, "/_valueConstraints/temporalType", "xsd:dateTime");
       expect(json, "/_ui/temporalGranularity", "second");
@@ -489,7 +502,7 @@ public class FieldConcordanceMatrixTest {
       for (String feature : FEATURES) cases.add(renderCase(type, factory, feature));
       var b = factory.get();
       if (b instanceof LiteralDefaultableFieldBuilder || b instanceof IriDefaultableFieldBuilder || b instanceof NumericDefaultableFieldBuilder
-        || b instanceof TemporalDefaultableFieldBuilder || b instanceof ControlledTermDefaultableFieldBuilder)
+        || b instanceof DurationDefaultableFieldBuilder || b instanceof TemporalDefaultableFieldBuilder || b instanceof ControlledTermDefaultableFieldBuilder)
         cases.add(renderCase(type, factory, "default"));
       if (type.equals("image") || type.equals("youtube"))
         for (String size : List.of("size-none", "size-width", "size-height", "size-width-height")) cases.add(renderCase(type, factory, size));

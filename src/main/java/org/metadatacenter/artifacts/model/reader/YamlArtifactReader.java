@@ -1,5 +1,8 @@
 package org.metadatacenter.artifacts.model.reader;
 
+import org.metadatacenter.artifacts.model.core.fields.DurationDefaultValue;
+import org.metadatacenter.artifacts.model.core.fields.constraints.DurationValueConstraints;
+import org.metadatacenter.artifacts.model.valueconstraint.ValueConstraintRules.TemporalRules;
 import org.metadatacenter.model.validation.TextPolicy;
 
 import static org.metadatacenter.model.ModelNodeNames.TEMPLATE_INSTANCE_ARTIFACT_KEYWORDS;
@@ -1123,14 +1126,29 @@ public class YamlArtifactReader implements ArtifactReader<LinkedHashMap<String, 
     Optional<Integer> height = sized ? readIntegerFromConfigOrField(configNode, sourceNode, path, HEIGHT) : Optional.empty();
 
     if (fieldInputType.isTemporal()) {
-      TemporalGranularity temporalGranularity = readTemporalGranularity(sourceNode, path, GRANULARITY);
+
       Optional<InputTimeFormat> inputTimeFormat = readInputTimeFormat(sourceNode, path, INPUT_TIME_FORMAT);
       // A field may state that its values carry a time zone, state that they do not, or state nothing,
       // and its JSON keeps the three apart. The renderer writes the key whenever the field states it,
       // so an absent key states nothing, as an absent `timezoneEnabled` does in the JSON.
       Optional<Boolean> timeZoneEnabled = readOptionalBoolean(sourceNode, path, INPUT_TIME_ZONE);
 
-      return TemporalFieldUi.create(temporalGranularity, inputTimeFormat, timeZoneEnabled, hidden,
+      Optional<Boolean> zone = readOptionalBoolean(sourceNode, path, "timezoneEnabled");
+      if (sourceNode.containsKey("timezoneEnabled") && zone.isEmpty())
+        throw new ArtifactParseException("Expected Boolean timezoneEnabled", "timezoneEnabled", path);
+      if (zone.isPresent() && timeZoneEnabled.isPresent() && !zone.equals(timeZoneEnabled))
+        throw new ArtifactParseException("Conflicting inputTimeZone and timezoneEnabled", "timezoneEnabled", path);
+      if (sourceNode.containsKey("constraint") && !sourceNode.containsKey(GRANULARITY)) {
+        if (zone.isPresent() || timeZoneEnabled.isPresent())
+          throw new ArtifactParseException("Cannot override a bound timezone", "timezoneEnabled", path);
+        var builder = TemporalFieldUi.builder().withHidden(hidden).withContinuePreviousLine(continuePreviousLine);
+        inputTimeFormat.ifPresent(builder::withInputTimeFormat);
+        return builder.buildBound();
+      }
+      if (sourceNode.containsKey("constraint") && zone.isPresent())
+        throw new ArtifactParseException("Cannot override a bound timezone", "timezoneEnabled", path);
+      TemporalGranularity temporalGranularity = readTemporalGranularity(sourceNode, path, GRANULARITY);
+      return TemporalFieldUi.create(temporalGranularity, inputTimeFormat, zone.or(() -> timeZoneEnabled), hidden,
         continuePreviousLine);
     } else if (fieldInputType.isNumeric()) {
       return NumericFieldUi.create(hidden, continuePreviousLine);
@@ -1188,7 +1206,17 @@ public class YamlArtifactReader implements ArtifactReader<LinkedHashMap<String, 
 
     // Each key below is read only for the field types that have it, so a document stating one for
     // another type, a unit on a text field say, is refused rather than read and dropped.
-    if (fieldInputType == FieldInputType.NUMERIC) {
+    if (fieldInputType.isDuration()) {
+      if (!bound && !ValueConstraintRulesReader.isDuration(readString(sourceNode, path, DATATYPE).orElse("")))
+        throw new ArtifactParseException("Expected xsd:duration", DATATYPE, path);
+      for (String key : ValueConstraintRulesReader.DURATION_KEYS)
+        if (sourceNode.containsKey(key) && sourceNode.get(key) == null)
+          throw new ArtifactParseException("Expected a duration rule", key, path);
+      if (sourceNode.containsKey(DEFAULT) && sourceNode.get(DEFAULT) == null)
+        throw new ArtifactParseException("Expected a duration default", DEFAULT, path);
+      return Optional.of(DurationValueConstraints.create(ValueConstraintRulesReader.duration(sourceNode, path),
+        readString(sourceNode, path, DEFAULT).map(DurationDefaultValue::new), requiredValue, recommendedValue, false));
+    } else if (fieldInputType == FieldInputType.NUMERIC) {
       Optional<XsdNumericDatatype> numberType = readNumberType(sourceNode, path, DATATYPE);
       Optional<String> unitOfMeasure = readString(sourceNode, path, UNIT);
       Optional<Number> minValue = readNumber(sourceNode, path, MIN_VALUE);
@@ -1205,6 +1233,13 @@ public class YamlArtifactReader implements ArtifactReader<LinkedHashMap<String, 
       XsdTemporalDatatype placeholder = bound
         ? TemporalField.unresolvedTemporalType(fieldUi.asTemporalFieldUi(), temporalDefaultValue)
         : XsdTemporalDatatype.DATETIME;
+      if (sourceNode.containsKey("timezoneEnabled")) {
+        var ui = fieldUi.asTemporalFieldUi();
+        TemporalRules rules = new TemporalRules(temporalType.orElse(placeholder), Optional.of(ui.temporalGranularity()),
+          readOptionalBoolean(sourceNode, path, "timezoneEnabled"));
+        return Optional.of(TemporalValueConstraints.create(rules, temporalDefaultValue, requiredValue, recommendedValue,
+          multipleChoice));
+      }
       return Optional.of(TemporalValueConstraints.create(temporalType.orElse(placeholder),
         temporalDefaultValue, requiredValue, recommendedValue, multipleChoice));
     } else if (fieldInputType.isIri()) {
@@ -1437,6 +1472,7 @@ public class YamlArtifactReader implements ArtifactReader<LinkedHashMap<String, 
     if (inputTypeString.equals(CONTROLLED_TERM_FIELD)) return FieldInputType.TEXTFIELD;
     if (inputTypeString.equals(TEXT_AREA_FIELD)) return FieldInputType.TEXTAREA;
     if (inputTypeString.equals(NUMERIC_FIELD)) return FieldInputType.NUMERIC;
+    if (inputTypeString.equals("duration-field")) return FieldInputType.DURATION;
     if (inputTypeString.equals(TEMPORAL_FIELD)) return FieldInputType.TEMPORAL;
     if (inputTypeString.equals(RADIO_FIELD)) return FieldInputType.RADIO;
     if (inputTypeString.equals(CHECKBOX_FIELD)) return FieldInputType.CHECKBOX;

@@ -215,7 +215,7 @@ TemplateSchemaArtifact templateSchemaArtifact = TemplateSchemaArtifact.builder()
 The sealed `FieldSchemaArtifact` hierarchy currently contains these field types:
 
 <!-- field-types:start -->
-- General inputs: `TextField`, `TextAreaField`, `TemporalField`, `NumericField`,
+- General inputs: `TextField`, `TextAreaField`, `DurationField`, `TemporalField`, `NumericField`,
   `ControlledTermField`, `RadioField`, `CheckboxField`, `ListField`, `LinkField`, `PhoneNumberField`,
   `EmailField`, and `AttributeValueField`.
 - Static content: `PageBreakField`, `SectionBreakField`, `ImageField`, `YouTubeField`, and `RichTextField`.
@@ -273,7 +273,24 @@ An example numeric field representing the percentage of a treatment completed an
       build();
 ```
 
+### Creating Duration Fields
+
+A duration stores one `xsd:duration` literal. This example accepts nonnegative amounts expressible in whole hours and minutes. Both `PT90M` and `PT1H30M` qualify and retain their spelling.
+
+<!-- readme-test: compile -->
+```java
+    DurationField duration = DurationField.builder()
+      .withName("Procedure duration")
+      .withMinValue("PT0S")
+      .withCoarsestGranularity(TemporalGranularity.HOUR)
+      .withFinestGranularity(TemporalGranularity.MINUTE)
+      .withDefaultValue("PT90M")
+      .build();
+```
+
 ### Creating Temporal Fields
+
+Use `withTemporalRules` for precision and time-zone rules stored with the constraints. The individual presentation setters below preserve the legacy field format. Clock format stays on the field.
 
 The `TemporalField` builder can be used to create a CEDAR temporal field.
 

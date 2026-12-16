@@ -414,6 +414,7 @@ public final class StrictValueConstraintFreezer {
         return true;
       }
     }
+    if ("xsd:duration".equals(datatype)) return true;
     // A temporal rule names no terminology either, so it has nothing to freeze.
     for (XsdTemporalDatatype temporal : XsdTemporalDatatype.values()) {
       if (temporal.getText().equals(datatype)) {

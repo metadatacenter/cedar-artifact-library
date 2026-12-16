@@ -78,6 +78,7 @@ public final class EmptyFieldInstances
         builder.withType(datatype);
         yield builder.build();
       }
+      case DURATION -> org.metadatacenter.artifacts.model.core.DurationFieldInstance.builder().build();
       case TEMPORAL -> {
         // Same shape as NUMERIC. The rendered sub-schema requires @type, so seed it
         // from the field's declared XsdTemporalDatatype.

@@ -59,6 +59,7 @@ public class InstanceDatatypeRoundTripTest
     DATATYPES.put("xsd:date", "2026-10-22");
     DATATYPES.put("xsd:dateTime", "2026-10-22T08:00:00-07:00");
     DATATYPES.put("xsd:time", "08:00:00");
+    DATATYPES.put("xsd:duration", "P1DT2H");
     DATATYPES.put("xsd:decimal", "12.50");
     DATATYPES.put("xsd:long", "9000000000");
     DATATYPES.put("xsd:int", "42");
@@ -76,7 +77,7 @@ public class InstanceDatatypeRoundTripTest
     OTHER_XSD_DATATYPES.put("xsd:boolean", "true");
     OTHER_XSD_DATATYPES.put("xsd:nonNegativeInteger", "3");
     OTHER_XSD_DATATYPES.put("xsd:gYear", "2026");
-    OTHER_XSD_DATATYPES.put("xsd:duration", "P1DT2H");
+    OTHER_XSD_DATATYPES.put("xsd:dayTimeDuration", "P1DT2H");
   }
 
   /** An IRI that begins as the XSD namespace does but lies outside it, since the namespace ends at the #. */

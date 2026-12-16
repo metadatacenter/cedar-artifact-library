@@ -1,5 +1,9 @@
 package org.metadatacenter.artifacts.model.reader;
 
+import org.metadatacenter.artifacts.model.core.fields.TemporalGranularity;
+import org.metadatacenter.artifacts.model.core.fields.DurationDefaultValue;
+import org.metadatacenter.artifacts.model.core.fields.constraints.DurationValueConstraints;
+import org.metadatacenter.artifacts.model.valueconstraint.ValueConstraintRules.TemporalRules;
 import org.metadatacenter.model.validation.TextPolicy;
 
 import com.fasterxml.jackson.databind.JsonNode;
@@ -83,6 +87,27 @@ final class JsonValueConstraintsReader {
       } else {
         multipleChoice = fieldInputType == FieldInputType.CHECKBOX;
       }
+      if (fieldInputType.isDuration()) {
+        if (!ValueConstraintRulesReader.isDuration(vcNode.path("durationType").asText()))
+          throw new ArtifactParseException("Expected xsd:duration", "durationType", vcPath);
+        var values = new java.util.LinkedHashMap<String, Object>();
+        for (var keys = vcNode.fieldNames(); keys.hasNext();) {
+          String key = keys.next();
+          if (List.of("durationType", "requiredValue", "recommendedValue", "multipleChoice").contains(key)) continue;
+          if ((!ValueConstraintRulesReader.DURATION_KEYS.contains(key) && !key.equals("defaultValue"))
+            || !vcNode.path(key).isTextual())
+            throw new ArtifactParseException("Invalid duration setting", key, vcPath);
+          values.put(key, vcNode.path(key).asText());
+        }
+        for (String key : List.of("inputTimeFormat", "inputTimeZone", "timezoneEnabled", "temporalGranularity", "granularity"))
+          if (sourceNode.path("_ui").has(key))
+            throw new ArtifactParseException("Duration has no clock settings", key, path);
+        return Optional.of(DurationValueConstraints.create(ValueConstraintRulesReader.duration(values, vcPath),
+          Optional.ofNullable((String)values.get("defaultValue")).map(DurationDefaultValue::new),
+          requiredValue, recommendedValue, multipleChoice));
+      }
+      for (String key : List.of("durationType", "coarsestGranularity", "finestGranularity"))
+        if (vcNode.has(key)) throw new ArtifactParseException("Expected duration field", key, vcPath);
       Optional<XsdNumericDatatype> numberType = readNumberType(vcNode, vcPath, VALUE_CONSTRAINTS_NUMBER_TYPE);
       Optional<XsdTemporalDatatype> temporalType = readTemporalType(vcNode, vcPath, VALUE_CONSTRAINTS_TEMPORAL_TYPE);
       Optional<String> unitOfMeasure = readString(vcNode, vcPath, VALUE_CONSTRAINTS_UNIT_OF_MEASURE);
@@ -115,6 +140,18 @@ final class JsonValueConstraintsReader {
             NumericValueConstraints.create(numberType.get(), minValue, maxValue, decimalPlaces, unitOfMeasure,
                 numericDefaultValue, requiredValue, recommendedValue, multipleChoice));
       } else if (fieldInputType == FieldInputType.TEMPORAL) {
+        if (vcNode.has("granularity"))
+          throw new ArtifactParseException("Expected temporalGranularity", "granularity", vcPath);
+        if (vcNode.has("temporalGranularity") || vcNode.has("timezoneEnabled")) {
+          var ui = JsonArtifactReader.effectiveTemporalUi(sourceNode, readChildNode(sourceNode, path, "_ui"), path);
+          if (temporalType.isEmpty() || !ui.has("temporalGranularity"))
+            throw new ArtifactParseException("Invalid temporal rules", "temporalType", vcPath);
+          var rules = new TemporalRules(temporalType.get(),
+            Optional.of(TemporalGranularity.fromString(ui.path("temporalGranularity").asText())),
+            readOptionalBoolean(ui, vcPath, "timezoneEnabled"));
+          return Optional.of(TemporalValueConstraints.create(rules, defaultValue.map(DefaultValue::asTemporalDefaultValue),
+            requiredValue, recommendedValue, multipleChoice));
+        }
         Optional<TemporalDefaultValue> temporalDefaultValue = defaultValue.isPresent() ?
             Optional.of(defaultValue.get().asTemporalDefaultValue()) :
             Optional.empty();

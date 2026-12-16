@@ -45,6 +45,7 @@ public sealed interface FieldUi extends Ui permits TemporalFieldUi, NumericField
       throw new ClassCastException("Cannot convert " + this.getClass().getName() + " to " + StaticFieldUi.class.getName());
   }
 
+  @JsonIgnore default boolean isDuration() { return inputType() == FieldInputType.DURATION; }
   @JsonIgnore default boolean isTemporal() { return inputType() == FieldInputType.TEMPORAL; }
 
   @JsonIgnore default boolean isNumeric() { return inputType() == FieldInputType.NUMERIC; }

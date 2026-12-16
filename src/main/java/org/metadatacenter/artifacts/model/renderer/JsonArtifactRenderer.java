@@ -390,7 +390,14 @@ public class JsonArtifactRenderer implements ArtifactRenderer<ObjectNode> {
 
     addCoreJsonSchemaRendering(fieldSchemaArtifact, rendering);
 
-    rendering.put(UI, MAPPER.valueToTree(fieldSchemaArtifact.fieldUi()));
+    ObjectNode fieldUi = MAPPER.valueToTree(fieldSchemaArtifact.fieldUi());
+    if (fieldSchemaArtifact.valueConstraints().orElse(null) instanceof
+      org.metadatacenter.artifacts.model.core.fields.constraints.TemporalValueConstraints temporal
+      && temporal.temporalGranularity().isPresent()) {
+      fieldUi.remove("temporalGranularity");
+      fieldUi.remove("timezoneEnabled");
+    }
+    rendering.put(UI, fieldUi);
 
     // The model holds a static field's dimensions flat, but the canonical wire form nests
     // them as _ui._size {width, height} — the shape the CEDAR meta-schema requires (the
@@ -435,7 +442,7 @@ public class JsonArtifactRenderer implements ArtifactRenderer<ObjectNode> {
         rendering.put(JSON_SCHEMA_REQUIRED, MAPPER.createArrayNode());
         rendering.withArray(JSON_SCHEMA_REQUIRED).add(JSON_LD_VALUE);
 
-        if (fieldSchemaArtifact.fieldUi().isTemporal() || fieldSchemaArtifact.fieldUi().isNumeric()) {
+        if (fieldSchemaArtifact.fieldUi().isTemporal() || fieldSchemaArtifact.fieldUi().isDuration() || fieldSchemaArtifact.fieldUi().isNumeric()) {
           rendering.withArray(JSON_SCHEMA_REQUIRED).add(JSON_LD_TYPE);
         }
       }

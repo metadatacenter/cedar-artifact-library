@@ -13,7 +13,7 @@ import static org.metadatacenter.artifacts.model.core.ValidationHelper.validateO
 import static org.metadatacenter.model.ModelNodeNames.*;
 
 public sealed interface FieldInstanceArtifact extends ChildInstanceArtifact permits TextFieldInstance,
-    TextAreaFieldInstance, TemporalFieldInstance, NumericFieldInstance,
+    TextAreaFieldInstance, DurationFieldInstance, TemporalFieldInstance, NumericFieldInstance,
     EmailFieldInstance, CheckboxFieldInstance, ListFieldInstance, PhoneNumberFieldInstance, RadioFieldInstance,
     ControlledTermFieldInstance, LinkFieldInstance, RorFieldInstance, OrcidFieldInstance, PfasFieldInstance,
     RridFieldInstance, PubMedFieldInstance, NihGrantIdFieldInstance, DoiFieldInstance, FieldInstanceArtifactRecord {
@@ -53,6 +53,11 @@ public sealed interface FieldInstanceArtifact extends ChildInstanceArtifact perm
   static FieldInstanceArtifact createWithIri(List<URI> jsonLdTypes, Optional<String> jsonLdIdIri,
       Optional<String> jsonLdValue, Optional<String> label, Optional<String> notation,
       Optional<String> preferredLabel, Optional<String> language, boolean carriesValueKey, Set<String> statedNulls) {
+    // A plain duration literal identifies its own kind. Keep the generic transport record
+    // for enriched literals so that labels, language and explicitly null keys survive.
+    if (carriesValueKey && jsonLdTypes.equals(List.of(DurationFieldInstance.TYPE)) && jsonLdIdIri.isEmpty()
+        && label.isEmpty() && notation.isEmpty() && preferredLabel.isEmpty() && language.isEmpty() && statedNulls.isEmpty())
+      return DurationFieldInstance.create(jsonLdTypes, jsonLdValue);
     Optional<URI> transportId = jsonLdIdIri.map(value -> {
       if (value.isEmpty()) throw new IllegalArgumentException("An empty string is not a field IRI");
       try { return org.metadatacenter.model.validation.IriReference.toUri(value); }

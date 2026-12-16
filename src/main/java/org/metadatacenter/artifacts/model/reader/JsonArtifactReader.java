@@ -1102,6 +1102,21 @@ public class JsonArtifactReader implements ArtifactReader<ObjectNode> {
     return types;
   }
 
+  static ObjectNode effectiveTemporalUi(ObjectNode sourceNode, ObjectNode uiNode, String path) {
+    JsonNode rules = sourceNode.path(VALUE_CONSTRAINTS);
+    uiNode = uiNode.deepCopy();
+    for (String key : List.of(UI_TEMPORAL_GRANULARITY, UI_TIMEZONE_ENABLED)) {
+      if (rules.has(key)) {
+        if (uiNode.has(key) && !rules.path(key).equals(uiNode.path(key)))
+          throw new ArtifactParseException("Conflicting _ui/" + key + " and _valueConstraints/" + key, key, path);
+        if (rules.path(key).isNull())
+          throw new ArtifactParseException("Null temporal setting", key, path);
+        uiNode.set(key, rules.path(key));
+      }
+    }
+    return uiNode;
+  }
+
   private FieldUi readFieldUi(ObjectNode sourceNode, String path, String fieldKey) {
     ObjectNode uiNode = readChildNode(sourceNode, path, fieldKey);
     String uiPath = path + "/" + fieldKey;
@@ -1124,6 +1139,7 @@ public class JsonArtifactReader implements ArtifactReader<ObjectNode> {
     }
 
     if (fieldInputType.isTemporal()) {
+      uiNode = effectiveTemporalUi(sourceNode, uiNode, path);
       TemporalGranularity temporalGranularity = readTemporalGranularity(uiNode, uiPath, UI_TEMPORAL_GRANULARITY);
       Optional<InputTimeFormat> inputTimeFormat = readInputTimeFormat(uiNode, uiPath, UI_INPUT_TIME_FORMAT);
       Optional<Boolean> timeZoneEnabled = readOptionalBoolean(uiNode, uiPath, UI_TIMEZONE_ENABLED);

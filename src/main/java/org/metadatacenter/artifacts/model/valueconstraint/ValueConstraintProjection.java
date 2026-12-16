@@ -1,5 +1,6 @@
 package org.metadatacenter.artifacts.model.valueconstraint;
 
+import org.metadatacenter.artifacts.model.core.fields.constraints.DurationValueConstraints;
 import org.metadatacenter.artifacts.model.core.ChildSchemaArtifact;
 import org.metadatacenter.artifacts.model.core.ElementSchemaArtifact;
 import org.metadatacenter.artifacts.model.core.FieldSchemaArtifact;
@@ -41,7 +42,8 @@ import java.util.Set;
  * says of itself: requiredness, recommendation and default, as well as name, description, labels and UI. A numeric
  * rule's {@code datatype}, {@code unit} and {@code decimalPlaces} become the field's {@code numberType},
  * {@code unitOfMeasure} and {@code decimalPlace}. A temporal rule's {@code datatype} becomes the field's
- * {@code temporalType}, and the field keeps its granularity, input time format and time zone setting. A coded
+ * {@code temporalType}. Legacy revisions leave precision and zone on the field. New revisions own both,
+ * while clock formatting stays on the field. Duration rules project their datatype as {@code durationType}. A coded
  * rule's entries become the field's grouped ontologies, classes, branches and value sets, with every pin intact.
  *
  * <p>Resolution never fetches anything. It asks the supplied {@link ValueConstraintResolver} once per distinct
@@ -88,11 +90,14 @@ public final class ValueConstraintProjection
         yield NumericValueConstraints.create(numeric.numberType(), numeric.minValue(), numeric.maxValue(),
           numeric.decimalPlaces(), numeric.unit(), defaultValue, required, recommended, multipleChoice);
       }
+      case DURATION -> DurationValueConstraints.create((ValueConstraintRules.DurationRules) rules,
+        local.map(ValueConstraints::asDurationValueConstraints).flatMap(DurationValueConstraints::defaultValue),
+        required, recommended, multipleChoice);
       case TEMPORAL -> {
         ValueConstraintRules.TemporalRules temporal = (ValueConstraintRules.TemporalRules) rules;
         Optional<TemporalDefaultValue> defaultValue = local.map(ValueConstraints::asTemporalValueConstraints)
           .flatMap(TemporalValueConstraints::defaultValue);
-        yield TemporalValueConstraints.create(temporal.temporalType(), defaultValue, required, recommended,
+        yield TemporalValueConstraints.create(temporal, defaultValue, required, recommended,
           multipleChoice);
       }
       case CONTROLLED_TERM -> {
@@ -126,6 +131,22 @@ public final class ValueConstraintProjection
   public static FieldSchemaArtifact project(FieldSchemaArtifact field, ValueConstraintArtifact revision)
   {
     return project(field, revision, "/");
+  }
+
+  /** Explicitly replace a resolved binding, validating the field's own default against the new revision. */
+  public static FieldSchemaArtifact rebind(FieldSchemaArtifact field, ValueConstraintReference reference,
+    ValueConstraintArtifact revision)
+  {
+    requireResolved(field);
+    if (field.valueConstraintBinding().isEmpty())
+      throw new IllegalArgumentException("Expected a bound field");
+    BindableKind kind = ValueConstraintBindings.kindOf(field).orElseThrow();
+    checkRevision(reference, revision, kind, "/");
+    if (field.valueConstraintBinding().get().reference().equals(reference))
+      return project(field, revision);
+    ValueConstraints effective = effectiveConstraints(kind, revision.rules(), field.valueConstraints());
+    return field.withValueConstraintBinding(Optional.of(ValueConstraintBinding.snapshot(reference)),
+      Optional.of(effective));
   }
 
   static FieldSchemaArtifact project(FieldSchemaArtifact field, ValueConstraintArtifact revision, String path)
@@ -186,8 +207,7 @@ public final class ValueConstraintProjection
           && a.decimalPlace().equals(b.decimalPlace()) && sameNumber(a.minValue(), b.minValue())
           && sameNumber(a.maxValue(), b.maxValue());
       }
-      case TEMPORAL -> stored.asTemporalValueConstraints().temporalType()
-        == effective.asTemporalValueConstraints().temporalType();
+      case DURATION, TEMPORAL -> storedRules(kind, stored).equals(storedRules(kind, effective));
       case CONTROLLED_TERM -> {
         ControlledTermValueConstraints a = stored.asControlledTermValueConstraints();
         ControlledTermValueConstraints b = effective.asControlledTermValueConstraints();
@@ -251,7 +271,8 @@ public final class ValueConstraintProjection
         yield new ValueConstraintRules.NumericRules(number.numberType(), number.unitOfMeasure(),
           number.minValue(), number.maxValue(), number.decimalPlace());
       }
-      case TEMPORAL -> new ValueConstraintRules.TemporalRules(constraints.asTemporalValueConstraints().temporalType());
+      case DURATION -> constraints.asDurationValueConstraints().rules();
+      case TEMPORAL -> constraints.asTemporalValueConstraints().rules();
       case CONTROLLED_TERM -> {
         var terms = constraints.asControlledTermValueConstraints();
         List<ValueConstraintRules.CodedOperand> values = new ArrayList<>();

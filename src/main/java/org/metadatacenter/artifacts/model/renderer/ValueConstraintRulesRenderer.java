@@ -34,8 +34,14 @@ final class ValueConstraintRulesRenderer
       numeric.minValue().ifPresent(value -> rendering.put("minValue", plain(value)));
       numeric.maxValue().ifPresent(value -> rendering.put("maxValue", plain(value)));
       numeric.decimalPlaces().ifPresent(value -> rendering.put("decimalPlaces", value));
-    } else if (rules instanceof ValueConstraintRules.TemporalRules) {
-      // A temporal rule is its datatype alone.
+    } else if (rules instanceof ValueConstraintRules.TemporalRules temporal) {
+      temporal.granularity().ifPresent(value -> rendering.put("granularity", value.getText()));
+      temporal.timezoneEnabled().ifPresent(value -> rendering.put("timezoneEnabled", value));
+    } else if (rules instanceof ValueConstraintRules.DurationRules duration) {
+      duration.minValue().ifPresent(value -> rendering.put("minValue", value));
+      duration.maxValue().ifPresent(value -> rendering.put("maxValue", value));
+      duration.coarsestGranularity().ifPresent(value -> rendering.put("coarsestGranularity", value.getText()));
+      duration.finestGranularity().ifPresent(value -> rendering.put("finestGranularity", value.getText()));
     } else if (rules instanceof ValueConstraintRules.CodedRules coded) {
       List<Object> values = new ArrayList<>();
       for (CodedOperand operand : coded.values())

@@ -306,7 +306,7 @@ class TemporalValueConstraintTest
   void definitionRefusesDatatypesNotSpelledExactly()
   {
     for (String spelling : List.of("xsd:Date", "XSD:DATE", "xsd:datetime", "xsd:DateTime", "xsd:TIME", "date",
-      "xsd:gYear", "xsd:duration")) {
+      "xsd:gYear", "xsd:Duration")) {
       LinkedHashMap<String, Object> yamlSource = yaml(DATE_DEFINITION);
       yamlSource.put("datatype", spelling);
       refused(ValueConstraintFailure.UNSUPPORTED_DATATYPE,
@@ -350,11 +350,11 @@ class TemporalValueConstraintTest
   void definitionRefusesPresentationDefaultsAndUnknownKeys()
   {
     Map<String, Object> fieldLocal = new LinkedHashMap<>();
-    fieldLocal.put("granularity", "day");
+    fieldLocal.put("durationType", "xsd:duration");
     fieldLocal.put("inputTimeFormat", "24h");
     fieldLocal.put("inputTimeZone", true);
     fieldLocal.put("temporalGranularity", "day");
-    fieldLocal.put("timezoneEnabled", true);
+    fieldLocal.put("recommendedValue", true);
     fieldLocal.put("temporalType", "xsd:date");
     fieldLocal.put("default", "2024-02-29");
     fieldLocal.put("defaultValue", "2024-02-29");

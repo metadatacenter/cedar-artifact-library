@@ -1,5 +1,6 @@
 package org.metadatacenter.artifacts.model.valueconstraint;
 
+import org.metadatacenter.artifacts.model.core.fields.TemporalGranularity;
 import org.metadatacenter.artifacts.model.core.fields.XsdNumericDatatype;
 import org.metadatacenter.artifacts.model.core.fields.XsdTemporalDatatype;
 import org.metadatacenter.artifacts.model.core.fields.constraints.BranchValueConstraint;
@@ -18,7 +19,8 @@ import java.util.Optional;
  *
  * <p>Each family reuses the vocabulary, defaults and consistency checks of the equivalent inline field. A string
  * rule is a text field's length and pattern. A numeric rule is a numeric field's datatype, unit, inclusive bounds
- * and precision. A temporal rule is a temporal field's temporal type. A coded rule is a controlled-term field's
+ * and precision. Duration rules bound the amount and its permitted components.
+ * Temporal rules may also specify precision and time-zone permission. A coded rule is a controlled-term field's
  * ontology, class, branch and value-set entries, kept in the order the definition lists them. None holds a default,
  * a requiredness, a presentation or any other setting of a field.
  */
@@ -87,16 +89,38 @@ public sealed interface ValueConstraintRules
     }
   }
 
-  /**
-   * A temporal field's rule: its temporal type, {@code xsd:date}, {@code xsd:time} or {@code xsd:dateTime}. The rule
-   * has no other key. Granularity, input time format and time zone describe how a field presents its values, so
-   * they stay with the field.
-   */
-  record TemporalRules(XsdTemporalDatatype temporalType) implements ValueConstraintRules
+  record DurationRules(Optional<String> minValue, Optional<String> maxValue,
+    Optional<TemporalGranularity> coarsestGranularity, Optional<TemporalGranularity> finestGranularity)
+    implements ValueConstraintRules
   {
-    public TemporalRules
-    {
-      Objects.requireNonNull(temporalType, "temporalType");
+    public DurationRules {
+      org.metadatacenter.model.validation.DurationPolicy.validateRules(minValue.orElse(null), maxValue.orElse(null),
+        coarsestGranularity.map(TemporalGranularity::getText).orElse(null),
+        finestGranularity.map(TemporalGranularity::getText).orElse(null))
+        .ifPresent(message -> { throw invalid(message, "durationType"); });
+    }
+
+    @Override public String datatype() { return org.metadatacenter.model.ModelNodeNames.XSD_DURATION; }
+  }
+
+  /** Absence of granularity denotes a legacy datatype-only revision. */
+  record TemporalRules(XsdTemporalDatatype temporalType, Optional<TemporalGranularity> granularity,
+    Optional<Boolean> timezoneEnabled) implements ValueConstraintRules
+  {
+    public TemporalRules(XsdTemporalDatatype temporalType) {
+      this(temporalType, Optional.empty(), Optional.empty());
+    }
+
+    public TemporalRules {
+      Objects.requireNonNull(temporalType);
+      boolean clock = granularity.filter(g -> !g.isYear() && !g.isMonth() && !g.isDay()).isPresent();
+      if (granularity.isPresent() && switch (temporalType) {
+        case DATE -> clock;
+        case TIME -> !clock;
+        case DATETIME -> !clock && !granularity.get().isDay();
+      }) throw invalid("Incompatible precision for " + temporalType, "granularity");
+      if (clock != timezoneEnabled.isPresent())
+        throw invalid("Only clock-bearing precision requires timezoneEnabled", "timezoneEnabled");
     }
 
     @Override public String datatype()

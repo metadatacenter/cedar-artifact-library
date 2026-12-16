@@ -23,7 +23,7 @@ final class YamlPlainScalarPolicy
   private static final YamlScalarQuotingChecker QUOTING_CHECKER = new YamlScalarQuotingChecker();
   private static final Map<String, Predicate<String>> EXEMPTIONS = buildExemptions();
   private static final Pattern QUOTED_MAPPING_VALUE = Pattern.compile(
-    "(?m)^(\\s*(?:- )?)(type|modelVersion|status|version|datatype|action|granularity|termType|inputTimeFormat): \\\"([^\\\"\\\\]*)\\\"(\\r?)$");
+    "(?m)^(\\s*(?:- )?)(" + String.join("|", EXEMPTIONS.keySet()) + "): \\\"([^\\\"\\\\]*)\\\"(\\r?)$");
 
   private YamlPlainScalarPolicy()
   {
@@ -71,7 +71,8 @@ final class YamlPlainScalarPolicy
     exemptions.put(VERSION, Version::isValidVersion);
     exemptions.put(DATATYPE, members(datatypeValues()));
     exemptions.put(ACTION, members(enumText(ValueConstraintsActionType.values())));
-    exemptions.put(GRANULARITY, members(enumText(TemporalGranularity.values())));
+    for (String key : Set.of(GRANULARITY, COARSEST_GRANULARITY, FINEST_GRANULARITY))
+      exemptions.put(key, members(enumText(TemporalGranularity.values())));
     exemptions.put(TERM_TYPE, members(Set.of(CLASS, VALUE)));
     exemptions.put(INPUT_TIME_FORMAT, members(enumText(InputTimeFormat.values())));
     return Map.copyOf(exemptions);

@@ -29,7 +29,7 @@ public class YamlPlainScalarPolicyTest
 
   @Test public void onlyTheNineCedarOwnedFieldsAreExempt()
   {
-    assertEquals(Set.of(TYPE, MODEL_VERSION, STATUS, VERSION, DATATYPE, ACTION, GRANULARITY, TERM_TYPE,
+    assertEquals(Set.of(TYPE, MODEL_VERSION, STATUS, VERSION, DATATYPE, ACTION, GRANULARITY, COARSEST_GRANULARITY, FINEST_GRANULARITY, TERM_TYPE,
       INPUT_TIME_FORMAT), YamlPlainScalarPolicy.exemptFields());
   }
 
@@ -87,7 +87,8 @@ public class YamlPlainScalarPolicyTest
     enumText(XsdDatatype.values()).forEach(value -> members.add(Arguments.of(DATATYPE, value)));
     members.add(Arguments.of(DATATYPE, IRI));
     enumText(ValueConstraintsActionType.values()).forEach(value -> members.add(Arguments.of(ACTION, value)));
-    enumText(TemporalGranularity.values()).forEach(value -> members.add(Arguments.of(GRANULARITY, value)));
+    for (String key : Set.of(GRANULARITY, COARSEST_GRANULARITY, FINEST_GRANULARITY))
+      enumText(TemporalGranularity.values()).forEach(value -> members.add(Arguments.of(key, value)));
     Stream.of(CLASS, VALUE).forEach(value -> members.add(Arguments.of(TERM_TYPE, value)));
     enumText(InputTimeFormat.values()).forEach(value -> members.add(Arguments.of(INPUT_TIME_FORMAT, value)));
     return members.build();

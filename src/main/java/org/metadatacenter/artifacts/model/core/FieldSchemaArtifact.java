@@ -15,7 +15,7 @@ import java.util.List;
 import java.util.Optional;
 
 public sealed interface FieldSchemaArtifact extends SchemaArtifact, ChildSchemaArtifact
-  permits TextField, TextAreaField, TemporalField, RadioField, PhoneNumberField, NumericField, ListField, EmailField,
+  permits TextField, TextAreaField, DurationField, TemporalField, RadioField, PhoneNumberField, NumericField, ListField, EmailField,
   CheckboxField, AttributeValueField, PageBreakField, SectionBreakField, ImageField, YouTubeField, RichTextField,
   ControlledTermField, LinkField, RorField, OrcidField, PfasField, RridField, PubMedField, NihGrantIdField, DoiField
 {
@@ -44,7 +44,7 @@ public sealed interface FieldSchemaArtifact extends SchemaArtifact, ChildSchemaA
     if (binding.isEmpty() && valueConstraints.equals(valueConstraints()))
       return this;
     throw new ValueConstraintException(ValueConstraintFailure.UNSUPPORTED_FIELD_TYPE,
-      "only a text, numeric, temporal or controlled-term field can bind to a value constraint", "/constraint");
+      "only a text, numeric, duration, temporal or controlled-term field can bind to a value constraint", "/constraint");
   }
 
   Optional<String> preferredLabel();
@@ -178,6 +178,10 @@ public sealed interface FieldSchemaArtifact extends SchemaArtifact, ChildSchemaA
       case NUMERIC -> NumericField.create(jsonLdContext, jsonLdTypes, jsonLdId, name, description, identifier, version,
         status, previousVersion, derivedFrom, isMultiple, minItems, maxItems, propertyUri, createdBy, modifiedBy,
         createdOn, lastUpdatedOn, preferredLabel, alternateLabels, language, fieldUi.asNumericFieldUi(),
+        valueConstraints, annotations, internalName, internalDescription);
+      case DURATION -> DurationField.create(jsonLdContext, jsonLdTypes, jsonLdId, name, description, identifier,
+        version, status, previousVersion, derivedFrom, isMultiple, minItems, maxItems, propertyUri, createdBy,
+        modifiedBy, createdOn, lastUpdatedOn, preferredLabel, alternateLabels, language, fieldUi,
         valueConstraints, annotations, internalName, internalDescription);
       case TEMPORAL -> TemporalField.create(jsonLdContext, jsonLdTypes, jsonLdId, name, description, identifier,
         version, status, previousVersion, derivedFrom, isMultiple, minItems, maxItems, propertyUri, createdBy,

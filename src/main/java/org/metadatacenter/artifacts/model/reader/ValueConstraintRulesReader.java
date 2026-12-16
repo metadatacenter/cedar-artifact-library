@@ -1,5 +1,7 @@
 package org.metadatacenter.artifacts.model.reader;
 
+import org.metadatacenter.artifacts.model.core.fields.TemporalGranularity;
+import org.metadatacenter.artifacts.model.core.fields.XsdDatatype;
 import org.jspecify.annotations.Nullable;
 import org.metadatacenter.artifacts.model.core.ControlledTermField;
 import org.metadatacenter.artifacts.model.core.FieldSchemaArtifact;
@@ -36,18 +38,17 @@ final class ValueConstraintRulesReader
   static final Set<String> STRING_KEYS = Set.of("minLength", "maxLength", "regex");
   static final Set<String> NUMERIC_KEYS = Set.of("unit", "minValue", "maxValue", "decimalPlaces");
   static final Set<String> CODED_KEYS = Set.of("values");
-  /** A temporal rule is its datatype alone. */
-  static final Set<String> TEMPORAL_KEYS = Set.of();
+  static final Set<String> TEMPORAL_KEYS = Set.of("granularity", "timezoneEnabled");
+  static final Set<String> DURATION_KEYS = Set.of("minValue", "maxValue", "coarsestGranularity", "finestGranularity");
   /** Every rule key of any family, with the datatype. A bound field states none of these. */
   static final Set<String> RULE_KEYS = Set.of(ValueConstraintModel.DATATYPE, "minLength", "maxLength", "regex",
-    "unit", "minValue", "maxValue", "decimalPlaces", "values", "exclude", "actions");
+    "unit", "minValue", "maxValue", "decimalPlaces", "values", "exclude", "actions", "coarsestGranularity", "finestGranularity");
   /** Keys that describe a field's use of a value constraint, never the value constraint itself. */
   static final Set<String> FIELD_LOCAL_KEYS = Set.of("requiredValue", "recommendedValue", "multipleChoice",
     "defaultValue", "default", "required", "recommended", "multiple", "isMultiple", "minItems", "maxItems", "hidden",
     "_ui", "ui", "children", "configuration", "valueRecommendation", "continuePreviousLine", "actions", "literals",
     "properties", "constraint", "_valueConstraintRef", "numberType", "unitOfMeasure", "decimalPlace", "ontologies",
-    "classes", "branches", "valueSets", "temporalType", "granularity", "inputTimeFormat", "inputTimeZone",
-    "temporalGranularity", "timezoneEnabled");
+    "classes", "branches", "valueSets", "durationType", "temporalType", "inputTimeFormat", "inputTimeZone", "temporalGranularity");
   /** Experimental spellings of the binding that the grammar does not accept. */
   static final Set<String> REJECTED_ALIASES = Set.of("value-domain", "valueDomain", "constraintIri", "constraintId");
   /** Coded entry kinds a later increment may add. Each is refused rather than read as something else. */
@@ -97,17 +98,26 @@ final class ValueConstraintRulesReader
         requireFamily(rules, CODED_KEYS, datatype, basePath);
         return new ValueConstraintRules.CodedRules(readCodedEntries(rules.get("values"), basePath));
       }
+      if (isDuration(datatype)) {
+        requireFamily(rules, DURATION_KEYS, datatype, basePath);
+        return duration(rules, basePath);
+      }
       Optional<XsdTemporalDatatype> temporalType = temporalDatatype(datatype);
       if (temporalType.isPresent()) {
         requireFamily(rules, TEMPORAL_KEYS, datatype, basePath);
-        return new ValueConstraintRules.TemporalRules(temporalType.get());
+        Object zone = rules.get("timezoneEnabled");
+        if (zone != null && !(zone instanceof Boolean))
+          throw new ValueConstraintParseException(ValueConstraintFailure.INVALID_RULE,
+            "Expected a Boolean", "timezoneEnabled", basePath);
+        return new ValueConstraintRules.TemporalRules(temporalType.get(), precision(rules, "granularity", basePath),
+          Optional.ofNullable((Boolean)zone));
       }
     } catch (ValueConstraintException e) {
       throw relocate(e, basePath);
     }
     throw new ValueConstraintParseException(ValueConstraintFailure.UNSUPPORTED_DATATYPE,
       "unsupported datatype \"" + datatype + "\"; should be " + ValueConstraintModel.STRING_DATATYPE + ", "
-        + ValueConstraintModel.IRI_DATATYPE + ", a numeric datatype or a temporal datatype",
+        + ValueConstraintModel.IRI_DATATYPE + ", xsd:duration, a numeric datatype or a temporal datatype",
       ValueConstraintModel.DATATYPE, basePath);
   }
 
@@ -135,7 +145,7 @@ final class ValueConstraintRulesReader
     if (FIELD_LOCAL_KEYS.contains(key))
       throw new ValueConstraintParseException(ValueConstraintFailure.FORBIDDEN_DEFINITION_KEY,
         "\"" + key + "\" describes a field's use of a value constraint and belongs on the field", key, basePath);
-    if (!RULE_KEYS.contains(key))
+    if (!RULE_KEYS.contains(key) && !TEMPORAL_KEYS.contains(key))
       throw new ValueConstraintParseException(ValueConstraintFailure.UNKNOWN_KEY,
         "unknown key; it is not part of a value constraint", key, basePath);
   }
@@ -193,6 +203,27 @@ final class ValueConstraintRulesReader
       return Optional.of(number);
     return Optional.of(number.longValue() >= Integer.MIN_VALUE && number.longValue() <= Integer.MAX_VALUE
       ? (Number)number.intValue() : (Number)number.longValue());
+  }
+
+  static boolean isDuration(String datatype)
+  {
+    return XsdDatatype.DURATION.getText().equals(datatype) || XsdDatatype.DURATION.toUri().toString().equals(datatype);
+  }
+
+  static ValueConstraintRules.DurationRules duration(Map<String, Object> rules, String path)
+  {
+    return new ValueConstraintRules.DurationRules(readString(rules, "minValue", path),
+      readString(rules, "maxValue", path), precision(rules, "coarsestGranularity", path),
+      precision(rules, "finestGranularity", path));
+  }
+
+  private static Optional<TemporalGranularity> precision(Map<String, Object> rules, String key, String path)
+  {
+    return readString(rules, key, path).map(value -> {
+      for (TemporalGranularity unit : TemporalGranularity.values())
+        if (unit.getText().equals(value)) return unit;
+      throw new ValueConstraintParseException(ValueConstraintFailure.INVALID_RULE, "Invalid granularity", key, path);
+    });
   }
 
   private static Optional<String> readString(Map<String, Object> rules, String key, String basePath)
