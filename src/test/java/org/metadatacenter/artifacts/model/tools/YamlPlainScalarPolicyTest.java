@@ -12,6 +12,7 @@ import org.metadatacenter.artifacts.model.core.fields.InputTimeFormat;
 import org.metadatacenter.artifacts.model.core.fields.TemporalGranularity;
 import org.metadatacenter.artifacts.model.core.fields.XsdDatatype;
 import org.metadatacenter.artifacts.model.core.fields.constraints.ValueConstraintsActionType;
+import org.metadatacenter.artifacts.model.valueconstraint.ValueConstraintModel;
 import org.metadatacenter.artifacts.model.yaml.YamlConstants;
 
 import java.util.HashSet;
@@ -27,7 +28,7 @@ public class YamlPlainScalarPolicyTest
 {
   private static final ObjectMapper YAML_READER = new ObjectMapper(new YAMLFactory());
 
-  @Test public void onlyTheNineCedarOwnedFieldsAreExempt()
+  @Test public void onlyTheCedarOwnedFieldsAreExempt()
   {
     assertEquals(Set.of(TYPE, MODEL_VERSION, STATUS, VERSION, DATATYPE, ACTION, GRANULARITY, COARSEST_GRANULARITY, FINEST_GRANULARITY, TERM_TYPE,
       INPUT_TIME_FORMAT), YamlPlainScalarPolicy.exemptFields());
@@ -116,7 +117,8 @@ public class YamlPlainScalarPolicyTest
   private static Set<String> typeValues()
   {
     Set<String> values = new HashSet<>(YamlConstants.FIELD_TYPES);
-    values.addAll(Set.of(TEMPLATE, ELEMENT, INSTANCE, ELEMENT_INSTANCE, CLASS, VALUE, ONTOLOGY, BRANCH, VALUE_SET));
+    values.addAll(Set.of(TEMPLATE, ELEMENT, INSTANCE, ELEMENT_INSTANCE, ValueConstraintModel.TYPE, CLASS, VALUE, ONTOLOGY,
+      BRANCH, VALUE_SET));
     return values;
   }
 

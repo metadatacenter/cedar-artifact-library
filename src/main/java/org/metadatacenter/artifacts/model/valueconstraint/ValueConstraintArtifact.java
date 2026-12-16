@@ -5,6 +5,7 @@ import org.metadatacenter.artifacts.model.core.Annotations;
 import org.metadatacenter.artifacts.model.core.Artifact;
 import org.metadatacenter.artifacts.model.core.JsonLdArtifact;
 import org.metadatacenter.artifacts.model.core.MonitoredArtifact;
+import org.metadatacenter.artifacts.model.core.SchemaExtensions;
 import org.metadatacenter.artifacts.model.core.Status;
 import org.metadatacenter.artifacts.model.core.Version;
 import org.metadatacenter.artifacts.model.core.VersionedArtifact;
@@ -37,9 +38,21 @@ public record ValueConstraintArtifact(Optional<URI> jsonLdId, String name, Strin
                                       Optional<URI> createdBy, Optional<URI> modifiedBy,
                                       Optional<OffsetDateTime> createdOn, Optional<OffsetDateTime> lastUpdatedOn,
                                       Optional<String> preferredLabel, List<String> alternateLabels,
-                                      Optional<Annotations> annotations, ValueConstraintRules rules)
+                                      Optional<Annotations> annotations, ValueConstraintRules rules,
+                                      SchemaExtensions extensions)
   implements Artifact, JsonLdArtifact, VersionedArtifact, MonitoredArtifact
 {
+  /** Compatibility constructor for callers using just the standard field context. */
+  public ValueConstraintArtifact(Optional<URI> jsonLdId, String name, String description,
+    Optional<String> identifier, Optional<String> language, Optional<Version> version, Optional<Status> status,
+    Optional<URI> previousVersion, Optional<URI> derivedFrom, Optional<URI> createdBy, Optional<URI> modifiedBy,
+    Optional<OffsetDateTime> createdOn, Optional<OffsetDateTime> lastUpdatedOn, Optional<String> preferredLabel,
+    List<String> alternateLabels, Optional<Annotations> annotations, ValueConstraintRules rules)
+  {
+    this(jsonLdId, name, description, identifier, language, version, status, previousVersion, derivedFrom, createdBy,
+      modifiedBy, createdOn, lastUpdatedOn, preferredLabel, alternateLabels, annotations, rules, SchemaExtensions.empty());
+  }
+
   public ValueConstraintArtifact
   {
     Objects.requireNonNull(jsonLdId, "jsonLdId");
@@ -59,6 +72,9 @@ public record ValueConstraintArtifact(Optional<URI> jsonLdId, String name, Strin
     Objects.requireNonNull(alternateLabels, "alternateLabels");
     Objects.requireNonNull(annotations, "annotations");
     Objects.requireNonNull(rules, "rules");
+    Objects.requireNonNull(extensions, "extensions");
+    if (!extensions.properties().isEmpty())
+      throw new IllegalArgumentException("A standalone definition permits context prefixes but no extension properties");
     if (TextPolicy.isBlank(name))
       throw new IllegalArgumentException("a value constraint's name must have a visible character");
     jsonLdId.ifPresent(id -> {
@@ -98,7 +114,9 @@ public record ValueConstraintArtifact(Optional<URI> jsonLdId, String name, Strin
   /** The context of a field, whose metadata vocabulary a value constraint shares. */
   @Override public LinkedHashMap<String, URI> jsonLdContext()
   {
-    return new LinkedHashMap<>(FIELD_SCHEMA_ARTIFACT_CONTEXT_PREFIX_MAPPINGS);
+    var context = new LinkedHashMap<>(FIELD_SCHEMA_ARTIFACT_CONTEXT_PREFIX_MAPPINGS);
+    context.putAll(extensions.prefixes());
+    return context;
   }
 
   public static Builder builder()
@@ -131,6 +149,7 @@ public record ValueConstraintArtifact(Optional<URI> jsonLdId, String name, Strin
     private List<String> alternateLabels = new ArrayList<>();
     private Optional<Annotations> annotations = Optional.empty();
     private @Nullable ValueConstraintRules rules;
+    private SchemaExtensions extensions = SchemaExtensions.empty();
 
     private Builder() {}
 
@@ -153,6 +172,7 @@ public record ValueConstraintArtifact(Optional<URI> jsonLdId, String name, Strin
       this.alternateLabels = new ArrayList<>(artifact.alternateLabels());
       this.annotations = artifact.annotations();
       this.rules = artifact.rules();
+      this.extensions = artifact.extensions();
     }
 
     public Builder withJsonLdId(URI jsonLdId)
@@ -257,6 +277,12 @@ public record ValueConstraintArtifact(Optional<URI> jsonLdId, String name, Strin
       return this;
     }
 
+    public Builder withExtensions(SchemaExtensions extensions)
+    {
+      this.extensions = Objects.requireNonNull(extensions, "extensions");
+      return this;
+    }
+
     public Builder withRules(ValueConstraintRules rules)
     {
       this.rules = Objects.requireNonNull(rules, "rules");
@@ -271,7 +297,7 @@ public record ValueConstraintArtifact(Optional<URI> jsonLdId, String name, Strin
         throw new IllegalStateException("a value constraint needs rules");
       return new ValueConstraintArtifact(jsonLdId, name, description, identifier, language, version, status,
         previousVersion, derivedFrom, createdBy, modifiedBy, createdOn, lastUpdatedOn, preferredLabel,
-        alternateLabels, annotations, rules);
+        alternateLabels, annotations, rules, extensions);
     }
   }
 }

@@ -5,6 +5,7 @@ import org.metadatacenter.artifacts.model.core.fields.InputTimeFormat;
 import org.metadatacenter.artifacts.model.core.fields.TemporalGranularity;
 import org.metadatacenter.artifacts.model.core.fields.XsdDatatype;
 import org.metadatacenter.artifacts.model.core.fields.constraints.ValueConstraintsActionType;
+import org.metadatacenter.artifacts.model.valueconstraint.ValueConstraintModel;
 import org.metadatacenter.artifacts.model.yaml.YamlConstants;
 
 import java.util.HashMap;
@@ -81,7 +82,8 @@ final class YamlPlainScalarPolicy
   private static Set<String> typeValues()
   {
     Set<String> values = new HashSet<>(YamlConstants.FIELD_TYPES);
-    values.addAll(Set.of(TEMPLATE, ELEMENT, INSTANCE, ELEMENT_INSTANCE, CLASS, VALUE, ONTOLOGY, BRANCH, VALUE_SET));
+    values.addAll(Set.of(TEMPLATE, ELEMENT, INSTANCE, ELEMENT_INSTANCE, ValueConstraintModel.TYPE, CLASS, VALUE, ONTOLOGY,
+      BRANCH, VALUE_SET));
     return Set.copyOf(values);
   }
 

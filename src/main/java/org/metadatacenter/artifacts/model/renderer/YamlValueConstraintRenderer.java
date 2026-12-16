@@ -93,6 +93,14 @@ public final class YamlValueConstraintRenderer
       }
       rendering.put(ANNOTATIONS, annotationsRendering);
     });
+    if (!artifact.extensions().isEmpty()) {
+      var extensions = new LinkedHashMap<String, Object>();
+      var prefixes = new LinkedHashMap<String, String>();
+      artifact.extensions().prefixes().forEach((key, iri) -> prefixes.put(key, iri.toString()));
+      extensions.put("prefixes", prefixes);
+      extensions.put("properties", Map.of());
+      rendering.put("extensions", extensions);
+    }
     return rendering;
   }
 
