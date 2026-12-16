@@ -55,6 +55,20 @@ public class TemplateVersionFreezerTest {
         .get("ontologies").get(0);
   }
 
+  @Test public void mixedTemplatePublicationNeverChangesABoundSnapshot() {
+    ObjectNode template = templateWithOntologyField();
+    var properties = (ObjectNode) template.get("properties");
+    ObjectNode field = properties.putObject("bound");
+    field.putObject("_valueConstraintRef").put("id",
+        "https://repo.metadatacenter.org/value-constraints/10000000-0000-4000-8000-000000000001").put("version", "1.0.0");
+    URI term = URI.create("https://example.org/class");
+    field.putObject("_valueConstraints").putArray("classes").addObject().put("uri", term.toString());
+    ObjectNode snapshot = field.deepCopy();
+    TemplateVersionFreezer.freeze(template, resolver("DOID", term, null, DOID_V));
+    assertEquals(snapshot, field);
+    assertEquals(DOID_V.id(), firstOntology(template).at("/version/id").asText());
+  }
+
   @Test public void freezesUnpinnedOntologyEntryInPlace() {
     ObjectNode template = templateWithOntologyField();
 

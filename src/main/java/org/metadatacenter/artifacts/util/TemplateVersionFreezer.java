@@ -32,14 +32,15 @@ public final class TemplateVersionFreezer {
   private static final String VALUE_CONSTRAINTS = "_valueConstraints";
   private static final String VERSION = "version";
 
-  /** Freezes every unpinned controlled-term constraint in {@code document}, in place. */
+  /** Freezes unpinned inline controlled-term constraints, preserving referenced snapshots. */
   public static void freeze(JsonNode document, ControlledTermVersionFreezer.VersionResolver resolver) {
     if (document == null) {
       return;
     }
     if (document.isObject()) {
       JsonNode vc = document.get(VALUE_CONSTRAINTS);
-      if (vc != null && vc.isObject()) {
+      if (vc != null && vc.isObject() && !document.hasNonNull(
+          org.metadatacenter.artifacts.model.valueconstraint.ValueConstraintModel.JSON_VALUE_CONSTRAINT_REF)) {
         freezeConstraints((ObjectNode) vc, resolver);
       }
       for (JsonNode child : document) {

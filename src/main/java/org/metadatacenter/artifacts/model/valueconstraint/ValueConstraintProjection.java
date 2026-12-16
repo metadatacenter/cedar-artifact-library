@@ -210,6 +210,46 @@ public final class ValueConstraintProjection
   }
 
   /**
+   * Resolve a write against the trusted, revision-checked preimage of this same document.
+   * Only the same occurrence with a stable field IRI and the same exact binding may reuse
+   * its rules. A pasted occurrence, a new document or a changed reference calls the resolver.
+   */
+  @SuppressWarnings("unchecked")
+  public static <T extends SchemaArtifact> T resolveForUpdate(T submitted, SchemaArtifact stored,
+                                                             ValueConstraintResolver resolver)
+  {
+    requireResolved(stored);
+    requireRetainedBindings(stored, submitted);
+    Session session = new Session(resolver, Limits.DEFAULT);
+    session.retained.putAll(occurrences(stored));
+    return (T) session.walk(submitted, "/", 0);
+  }
+
+  private static ValueConstraintRules storedRules(BindableKind kind, ValueConstraints constraints)
+  {
+    return switch (kind) {
+      case TEXT -> {
+        var text = constraints.asTextValueConstraints();
+        yield new ValueConstraintRules.StringRules(text.minLength(), text.maxLength(), text.regex());
+      }
+      case NUMERIC -> {
+        var number = constraints.asNumericValueConstraints();
+        yield new ValueConstraintRules.NumericRules(number.numberType(), number.unitOfMeasure(),
+          number.minValue(), number.maxValue(), number.decimalPlace());
+      }
+      case CONTROLLED_TERM -> {
+        var terms = constraints.asControlledTermValueConstraints();
+        List<ValueConstraintRules.CodedOperand> values = new ArrayList<>();
+        terms.ontologies().forEach(v -> values.add(new ValueConstraintRules.CodedOperand.OntologyOperand(v)));
+        terms.valueSets().forEach(v -> values.add(new ValueConstraintRules.CodedOperand.ValueSetOperand(v)));
+        terms.classes().forEach(v -> values.add(new ValueConstraintRules.CodedOperand.ClassOperand(v)));
+        terms.branches().forEach(v -> values.add(new ValueConstraintRules.CodedOperand.BranchOperand(v)));
+        yield new ValueConstraintRules.CodedRules(values);
+      }
+    };
+  }
+
+  /**
    * Refuses an artifact that holds, at any depth, a binding whose rules are not present. Such an artifact can be
    * inspected and rendered as YAML, but its JSON form and its instances need the dependency.
    */
@@ -327,6 +367,7 @@ public final class ValueConstraintProjection
   /** One resolution: its resolver, bounds and the revisions already looked up. */
   private static final class Session
   {
+    private final Map<String, FieldSchemaArtifact> retained = new HashMap<>();
     private final ValueConstraintResolver resolver;
     private final Limits limits;
     private final Map<URI, Optional<ValueConstraintArtifact>> looked = new HashMap<>();
@@ -360,6 +401,26 @@ public final class ValueConstraintProjection
       if (distinct.add(reference) && distinct.size() > limits.maxDependencies())
         throw new ValueConstraintException(ValueConstraintFailure.DEPENDENCY_LIMIT,
           "the schema uses more than " + limits.maxDependencies() + " distinct value constraints", path);
+      FieldSchemaArtifact prior = retained.get(path);
+      if (prior != null && prior.jsonLdId().isPresent() && field.jsonLdId().isPresent()
+        && prior.jsonLdId().get().toString().equals(field.jsonLdId().get().toString())
+        && prior.valueConstraintBinding().map(b -> b.reference().id().toString().equals(reference.id().toString())
+          && b.reference().version().equals(reference.version())).orElse(false)) {
+        var kind = ValueConstraintBindings.kindOf(field).orElseThrow();
+        if (!ValueConstraintBindings.kindOf(prior).equals(Optional.of(kind)))
+          throw new ValueConstraintException(ValueConstraintFailure.INCOMPATIBLE_DATATYPE,
+            "the retained field changed its kind", path + "constraint");
+        ValueConstraints rules = prior.valueConstraints().orElseThrow();
+        if (field.valueConstraintBinding().get().isResolved()) {
+          if (!sameRules(kind, field.valueConstraints().orElse(null), rules))
+            throw new ValueConstraintException(ValueConstraintFailure.SNAPSHOT_MISMATCH,
+              "the field changed its retained rules", path + "_valueConstraints");
+          return field;
+        }
+        ValueConstraints effective = effectiveConstraints(kind, storedRules(kind, rules), field.valueConstraints());
+        return field.withValueConstraintBinding(Optional.of(ValueConstraintBinding.snapshot(reference)),
+          Optional.of(effective));
+      }
       Optional<ValueConstraintArtifact> revision = looked.computeIfAbsent(reference.id(), resolver::lookup);
       if (revision.isEmpty())
         throw new ValueConstraintException(ValueConstraintFailure.DEPENDENCY_UNAVAILABLE,

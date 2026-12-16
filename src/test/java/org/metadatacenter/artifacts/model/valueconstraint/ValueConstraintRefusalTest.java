@@ -432,6 +432,48 @@ class ValueConstraintRefusalTest
   // Update stage
 
   @Test
+  void aRetainedOccurrenceUsesItsOwnVerifiedRulesWithoutAnyLookup()
+  {
+    for (String source : List.of(BOUND_TEXT, BOUND_NUMERIC, BOUND_BRANCH)) {
+      FieldSchemaArtifact prior = ValueConstraintProjection.resolve(field(source), resolver());
+      FieldSchemaArtifact updated = ValueConstraintProjection.resolveForUpdate(field(source), prior,
+        id -> fail("a retained binding should not request source access"));
+      assertEquals(prior.valueConstraints(), updated.valueConstraints());
+      assertEquals(prior.valueConstraintBinding(), updated.valueConstraintBinding());
+    }
+  }
+
+  @Test
+  void copiedAndTamperedFieldsCannotUseTheRetainedSnapshot()
+  {
+    FieldSchemaArtifact prior = ValueConstraintProjection.resolve(field(BOUND_TEXT), resolver());
+    refused(ValueConstraintFailure.DEPENDENCY_UNAVAILABLE,
+      () -> ValueConstraintProjection.resolveForUpdate(field(BOUND_RECEIPT), prior, ValueConstraintResolver.none()));
+    ObjectNode altered = resolvedJson(BOUND_TEXT);
+    ((ObjectNode)altered.get("_valueConstraints")).put("maxLength", 123);
+    var tampered = new JsonArtifactReader().readFieldSchemaArtifact(altered);
+    refused(ValueConstraintFailure.SNAPSHOT_MISMATCH,
+      () -> ValueConstraintProjection.resolveForUpdate(tampered, prior, ValueConstraintResolver.none()));
+  }
+
+  @Test
+  void aRetainedReferenceDoesNotAuthorizeAnAdditionalOccurrenceInTheSameDocument()
+  {
+    var changed = yaml(NESTED_TEMPLATE);
+    childAt(changed, "specimen", "specimen-id").put("id",
+      "https://repo.metadatacenter.org/template-fields/30000000-0000-4000-8000-000000000001");
+    var prior = ValueConstraintProjection.resolve(new YamlArtifactReader().readTemplateSchemaArtifact(changed), resolver());
+    Map<String, Object> extra = new LinkedHashMap<>(childAt(changed, "specimen", "specimen-id"));
+    extra.put("key", "pasted-field");
+    extra.put("name", "Pasted field");
+    childrenOf(childAt(changed, "specimen")).add(extra);
+    TemplateSchemaArtifact pasted = new YamlArtifactReader().readTemplateSchemaArtifact(changed);
+    refused(ValueConstraintFailure.DEPENDENCY_UNAVAILABLE, () ->
+      ValueConstraintProjection.resolveForUpdate(pasted, prior,
+          id -> TEXT_ID.equals(id.toString()) ? java.util.Optional.empty() : resolver().lookup(id)));
+  }
+
+  @Test
   void updateRefusesADroppedReference()
   {
     ObjectNode dropped = resolvedJson(BOUND_TEXT);
