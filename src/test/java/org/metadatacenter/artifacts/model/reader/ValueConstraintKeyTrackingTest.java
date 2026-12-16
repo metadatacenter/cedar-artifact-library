@@ -56,4 +56,28 @@ class ValueConstraintKeyTrackingTest
     assertTrue(asked.get("").contains("constraint"));
     assertEquals(Set.of("id", "version"), asked.get("/constraint"));
   }
+
+  @Test
+  void boundTemporalFieldUsesItsBindingKeysAndItsOwnPresentation() throws Exception
+  {
+    LinkedHashMap<String, Object> source = tracked("""
+      type: temporal-field
+      name: Collection time
+      constraint:
+        id: https://repo.metadatacenter.org/value-constraints/10000000-0000-4000-8000-000000000012
+        version: 1.0.0
+      modelVersion: 1.7.0
+      granularity: minute
+      inputTimeFormat: 24h
+      inputTimeZone: true
+      default: "12:30Z"
+      """);
+
+    new YamlArtifactReader().readFieldSchemaArtifact(source);
+
+    Map<String, Set<String>> asked = YamlKeyTracking.askedKeys(source);
+    assertTrue(asked.get("").containsAll(Set.of("constraint", "granularity", "inputTimeFormat", "inputTimeZone",
+      "default")));
+    assertEquals(Set.of("id", "version"), asked.get("/constraint"));
+  }
 }

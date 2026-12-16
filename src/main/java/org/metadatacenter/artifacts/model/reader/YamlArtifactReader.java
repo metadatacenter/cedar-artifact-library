@@ -11,6 +11,7 @@ import org.metadatacenter.artifacts.model.core.ElementInstanceArtifact;
 import org.metadatacenter.artifacts.model.core.ElementSchemaArtifact;
 import org.metadatacenter.artifacts.model.core.FieldInstanceArtifact;
 import org.metadatacenter.artifacts.model.core.FieldSchemaArtifact;
+import org.metadatacenter.artifacts.model.core.TemporalField;
 import org.metadatacenter.artifacts.model.core.SchemaArtifact;
 import org.metadatacenter.artifacts.model.core.Status;
 import org.metadatacenter.artifacts.model.core.TemplateInstanceArtifact;
@@ -984,7 +985,8 @@ public class YamlArtifactReader implements ArtifactReader<LinkedHashMap<String, 
       : readChildNode(sourceNode, path, CONFIGURATION);
     FieldUi fieldUi = readFieldUi(sourceNode, path, fieldInputType, configNode);
     Optional<ValueConstraintBinding> valueConstraintBinding = ValueConstraintBindingReader.yaml(sourceNode, path);
-    Optional<ValueConstraints> valueConstraints = readValueConstraints(sourceNode, path, fieldInputType, configNode);
+    Optional<ValueConstraints> valueConstraints = readValueConstraints(sourceNode, path, fieldInputType, configNode,
+      fieldUi, valueConstraintBinding.isPresent());
     Optional<String> preferredLabel = readString(sourceNode, path, PREF_LABEL);
     List<String> alternateLabels = readStringArray(sourceNode, path, ALT_LABEL);
     Optional<String> language = readString(sourceNode, path, LANGUAGE);
@@ -1150,7 +1152,7 @@ public class YamlArtifactReader implements ArtifactReader<LinkedHashMap<String, 
    * {@code configuration:} sub-block (when this field is a child of a template or element).
    */
   private Optional<ValueConstraints> readValueConstraints(LinkedHashMap<String, Object> sourceNode, String path,
-    FieldInputType fieldInputType, @Nullable LinkedHashMap<String, Object> configNode)
+    FieldInputType fieldInputType, @Nullable LinkedHashMap<String, Object> configNode, FieldUi fieldUi, boolean bound)
   {
     // Only where the type records one, which is what the renderer now writes. Honouring a
     // requirement found on an attribute-value field in an older document would put one in the model
@@ -1198,7 +1200,12 @@ public class YamlArtifactReader implements ArtifactReader<LinkedHashMap<String, 
     } else if (fieldInputType == FieldInputType.TEMPORAL) {
       Optional<XsdTemporalDatatype> temporalType = readTemporalType(sourceNode, path, DATATYPE);
       Optional<TemporalDefaultValue> temporalDefaultValue = readTemporalDefaultValue(sourceNode, path);
-      return Optional.of(TemporalValueConstraints.create(temporalType.orElse(XsdTemporalDatatype.DATETIME),
+      // A bound field states no datatype, which the binding reader has checked, so its temporal type is the
+      // placeholder its own presentation and default select until a projection supplies the revision's.
+      XsdTemporalDatatype placeholder = bound
+        ? TemporalField.unresolvedTemporalType(fieldUi.asTemporalFieldUi(), temporalDefaultValue)
+        : XsdTemporalDatatype.DATETIME;
+      return Optional.of(TemporalValueConstraints.create(temporalType.orElse(placeholder),
         temporalDefaultValue, requiredValue, recommendedValue, multipleChoice));
     } else if (fieldInputType.isIri()) {
       // LINK and the ext-* identifier fields (ROR, ORCID, PFAS, RRID, PubMed, NIH grant id,

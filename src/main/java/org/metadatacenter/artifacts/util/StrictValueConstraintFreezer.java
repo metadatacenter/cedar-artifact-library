@@ -7,6 +7,7 @@ import org.jspecify.annotations.Nullable;
 import org.metadatacenter.artifacts.model.core.Status;
 import org.metadatacenter.artifacts.model.core.Version;
 import org.metadatacenter.artifacts.model.core.fields.XsdNumericDatatype;
+import org.metadatacenter.artifacts.model.core.fields.XsdTemporalDatatype;
 import org.metadatacenter.artifacts.model.core.fields.constraints.VersionSpec;
 import org.metadatacenter.artifacts.model.valueconstraint.ValueConstraintModel;
 import org.metadatacenter.model.validation.TextPolicy;
@@ -109,7 +110,7 @@ public final class StrictValueConstraintFreezer {
       throw new IllegalStateException("Unsupported operator 'exclude' at /_valueConstraints/exclude");
     }
 
-    if (isStringOrNumericDatatype(datatype)) {
+    if (isLiteralDatatype(datatype)) {
       if (vc.has(VALUES)) {
         throw new IllegalStateException(
             "Non-IRI datatype '" + datatype + "' must not contain 'values'");
@@ -274,7 +275,7 @@ public final class StrictValueConstraintFreezer {
     }
     String datatype = datatypeOpt.get();
 
-    if (isStringOrNumericDatatype(datatype)) {
+    if (isLiteralDatatype(datatype)) {
       return !draftVc.has(VALUES) && !candidateVc.has(VALUES) && draftVc.equals(candidateVc);
     }
 
@@ -391,12 +392,18 @@ public final class StrictValueConstraintFreezer {
     return false;
   }
 
-  private static boolean isStringOrNumericDatatype(String datatype) {
+  private static boolean isLiteralDatatype(String datatype) {
     if (ValueConstraintModel.STRING_DATATYPE.equals(datatype)) {
       return true;
     }
     for (XsdNumericDatatype numeric : XsdNumericDatatype.values()) {
       if (numeric.getText().equals(datatype)) {
+        return true;
+      }
+    }
+    // A temporal rule names no terminology either, so it has nothing to freeze.
+    for (XsdTemporalDatatype temporal : XsdTemporalDatatype.values()) {
+      if (temporal.getText().equals(datatype)) {
         return true;
       }
     }

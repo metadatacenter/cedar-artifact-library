@@ -26,6 +26,7 @@ import org.metadatacenter.artifacts.model.core.fields.XsdNumericDatatype;
 import org.metadatacenter.artifacts.model.core.fields.XsdTemporalDatatype;
 import org.metadatacenter.artifacts.model.core.fields.constraints.NumericValueConstraints;
 import org.metadatacenter.artifacts.model.core.fields.constraints.TemporalValueConstraints;
+import org.metadatacenter.artifacts.model.valueconstraint.ValueConstraintProjection;
 
 /**
  * Dispatch from a {@link FieldSchemaArtifact} to an empty (value-less)
@@ -47,6 +48,9 @@ public final class EmptyFieldInstances
    */
   public static FieldInstanceArtifact emptyFor(FieldSchemaArtifact field)
   {
+    // Even a blank literal can carry an @type. Never infer it from an unresolved reference.
+    if (field.valueConstraintBinding().isPresent())
+      ValueConstraintProjection.requireResolved(field);
     FieldInputType inputType = field.fieldUi().inputType();
 
     // The TEXTFIELD input type covers both text-field and controlled-term-field; pick

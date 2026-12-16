@@ -104,9 +104,9 @@ class ValueConstraintRefusalTest
     rules(missing).remove("datatype");
     refused(ValueConstraintFailure.MISSING_DATATYPE, () -> jsonDefinition(missing));
 
-    ObjectNode temporal = definitionJson(TEXT_DEFINITION);
-    rules(temporal).put("datatype", "xsd:date");
-    refused(ValueConstraintFailure.UNSUPPORTED_DATATYPE, () -> jsonDefinition(temporal));
+    ObjectNode anyUri = definitionJson(TEXT_DEFINITION);
+    rules(anyUri).put("datatype", "xsd:anyURI");
+    refused(ValueConstraintFailure.UNSUPPORTED_DATATYPE, () -> jsonDefinition(anyUri));
 
     ObjectNode wrongFamily = definitionJson(TEXT_DEFINITION);
     rules(wrongFamily).put("unit", "mm");
@@ -279,10 +279,9 @@ class ValueConstraintRefusalTest
   @Test
   void bindingRefusesUnbindableFieldTypesAndAliases()
   {
-    LinkedHashMap<String, Object> temporal = yaml(BOUND_TEXT);
-    temporal.put("type", "temporal-field");
-    temporal.put("granularity", "day");
-    refused(ValueConstraintFailure.UNSUPPORTED_FIELD_TYPE, () -> readField(temporal));
+    LinkedHashMap<String, Object> email = yaml(BOUND_TEXT);
+    email.put("type", "email-field");
+    refused(ValueConstraintFailure.UNSUPPORTED_FIELD_TYPE, () -> readField(email));
 
     for (String alias : List.of("valueDomain", "value-domain", "constraintIri")) {
       LinkedHashMap<String, Object> aliased = yaml(BOUND_TEXT);

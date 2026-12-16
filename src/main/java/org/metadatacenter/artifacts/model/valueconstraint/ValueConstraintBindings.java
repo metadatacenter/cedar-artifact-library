@@ -3,10 +3,12 @@ package org.metadatacenter.artifacts.model.valueconstraint;
 import org.metadatacenter.artifacts.model.core.ControlledTermField;
 import org.metadatacenter.artifacts.model.core.FieldSchemaArtifact;
 import org.metadatacenter.artifacts.model.core.NumericField;
+import org.metadatacenter.artifacts.model.core.TemporalField;
 import org.metadatacenter.artifacts.model.core.TextField;
 import org.metadatacenter.artifacts.model.core.fields.XsdNumericDatatype;
 import org.metadatacenter.artifacts.model.core.fields.constraints.ControlledTermValueConstraints;
 import org.metadatacenter.artifacts.model.core.fields.constraints.NumericValueConstraints;
+import org.metadatacenter.artifacts.model.core.fields.constraints.TemporalValueConstraints;
 import org.metadatacenter.artifacts.model.core.fields.constraints.TextValueConstraints;
 import org.metadatacenter.artifacts.model.core.fields.constraints.ValueConstraints;
 
@@ -16,8 +18,8 @@ import java.util.Optional;
 /**
  * The rules a bound field keeps, whichever reader, builder or projection made it.
  *
- * <p>Three field families can bind: a text field to a string rule, a numeric field to a numeric rule and a
- * controlled-term field to a coded rule. A field with an unresolved binding holds none of its source's rules, so
+ * <p>Four field families can bind: a text field to a string rule, a numeric field to a numeric rule, a temporal
+ * field to a temporal rule and a controlled-term field to a coded rule. A field with an unresolved binding holds none of its source's rules, so
  * that an unresolved field is never mistaken for an unconstrained one or for a resolved one. A field with a
  * snapshot holds the rules beside its own settings and never legacy {@code actions} or literal choices, which no
  * definition supplies.
@@ -29,7 +31,8 @@ public final class ValueConstraintBindings
   /** The kinds of field that can bind. */
   public enum BindableKind
   {
-    TEXT("text-field"), NUMERIC("numeric-field"), CONTROLLED_TERM("controlled-term-field");
+    TEXT("text-field"), NUMERIC("numeric-field"), TEMPORAL("temporal-field"),
+    CONTROLLED_TERM("controlled-term-field");
 
     private final String yamlType;
 
@@ -53,6 +56,8 @@ public final class ValueConstraintBindings
       return Optional.of(BindableKind.NUMERIC);
     if (field instanceof TextField)
       return Optional.of(BindableKind.TEXT);
+    if (field instanceof TemporalField)
+      return Optional.of(BindableKind.TEMPORAL);
     return Optional.empty();
   }
 
@@ -62,6 +67,7 @@ public final class ValueConstraintBindings
     return switch (kind) {
       case TEXT -> rules instanceof ValueConstraintRules.StringRules;
       case NUMERIC -> rules instanceof ValueConstraintRules.NumericRules;
+      case TEMPORAL -> rules instanceof ValueConstraintRules.TemporalRules;
       case CONTROLLED_TERM -> rules instanceof ValueConstraintRules.CodedRules;
     };
   }
@@ -93,6 +99,13 @@ public final class ValueConstraintBindings
           || numeric.decimalPlace().isPresent() || numeric.unitOfMeasure().isPresent()
           || numeric.numberType() != XsdNumericDatatype.DECIMAL))
           throw mixed("an unresolved bound numeric field must not state numeric rules", "numberType");
+      }
+      case TEMPORAL -> {
+        // The temporal type is the only rule. An unresolved field holds a placeholder type that depends on the
+        // field's own presentation and default, so the temporal field record checks it.
+        if (!(constraints instanceof TemporalValueConstraints))
+          throw new ValueConstraintException(ValueConstraintFailure.MALFORMED_SNAPSHOT,
+            "a bound temporal field must hold temporal value constraints", "/_valueConstraints");
       }
       case CONTROLLED_TERM -> {
         ControlledTermValueConstraints coded = constraints.asControlledTermValueConstraints();

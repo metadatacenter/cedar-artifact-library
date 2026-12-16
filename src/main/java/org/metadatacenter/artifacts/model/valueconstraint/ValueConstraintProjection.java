@@ -8,12 +8,14 @@ import org.metadatacenter.artifacts.model.core.SchemaArtifact;
 import org.metadatacenter.artifacts.model.core.TemplateSchemaArtifact;
 import org.metadatacenter.artifacts.model.core.fields.ControlledTermDefaultValue;
 import org.metadatacenter.artifacts.model.core.fields.NumericDefaultValue;
+import org.metadatacenter.artifacts.model.core.fields.TemporalDefaultValue;
 import org.metadatacenter.artifacts.model.core.fields.TextDefaultValue;
 import org.metadatacenter.artifacts.model.core.fields.constraints.BranchValueConstraint;
 import org.metadatacenter.artifacts.model.core.fields.constraints.ClassValueConstraint;
 import org.metadatacenter.artifacts.model.core.fields.constraints.ControlledTermValueConstraints;
 import org.metadatacenter.artifacts.model.core.fields.constraints.NumericValueConstraints;
 import org.metadatacenter.artifacts.model.core.fields.constraints.OntologyValueConstraint;
+import org.metadatacenter.artifacts.model.core.fields.constraints.TemporalValueConstraints;
 import org.metadatacenter.artifacts.model.core.fields.constraints.TextValueConstraints;
 import org.metadatacenter.artifacts.model.core.fields.constraints.ValueConstraints;
 import org.metadatacenter.artifacts.model.core.fields.constraints.ValueSetValueConstraint;
@@ -37,8 +39,9 @@ import java.util.Set;
  * <p>A projection copies the revision's rules into the field's value constraints and keeps everything the field
  * says of itself: requiredness, recommendation and default, as well as name, description, labels and UI. A numeric
  * rule's {@code datatype}, {@code unit} and {@code decimalPlaces} become the field's {@code numberType},
- * {@code unitOfMeasure} and {@code decimalPlace}. A coded rule's entries become the field's grouped ontologies,
- * classes, branches and value sets, with every pin intact.
+ * {@code unitOfMeasure} and {@code decimalPlace}. A temporal rule's {@code datatype} becomes the field's
+ * {@code temporalType}, and the field keeps its granularity, input time format and time zone setting. A coded
+ * rule's entries become the field's grouped ontologies, classes, branches and value sets, with every pin intact.
  *
  * <p>Resolution never fetches anything. It asks the supplied {@link ValueConstraintResolver} once per distinct
  * revision, refuses a revision that is not the exact published one the binding identifies, and refuses a stored
@@ -83,6 +86,13 @@ public final class ValueConstraintProjection
           .flatMap(NumericValueConstraints::defaultValue);
         yield NumericValueConstraints.create(numeric.numberType(), numeric.minValue(), numeric.maxValue(),
           numeric.decimalPlaces(), numeric.unit(), defaultValue, required, recommended, multipleChoice);
+      }
+      case TEMPORAL -> {
+        ValueConstraintRules.TemporalRules temporal = (ValueConstraintRules.TemporalRules) rules;
+        Optional<TemporalDefaultValue> defaultValue = local.map(ValueConstraints::asTemporalValueConstraints)
+          .flatMap(TemporalValueConstraints::defaultValue);
+        yield TemporalValueConstraints.create(temporal.temporalType(), defaultValue, required, recommended,
+          multipleChoice);
       }
       case CONTROLLED_TERM -> {
         ValueConstraintRules.CodedRules coded = (ValueConstraintRules.CodedRules) rules;
@@ -174,6 +184,8 @@ public final class ValueConstraintProjection
           && a.decimalPlace().equals(b.decimalPlace()) && sameNumber(a.minValue(), b.minValue())
           && sameNumber(a.maxValue(), b.maxValue());
       }
+      case TEMPORAL -> stored.asTemporalValueConstraints().temporalType()
+        == effective.asTemporalValueConstraints().temporalType();
       case CONTROLLED_TERM -> {
         ControlledTermValueConstraints a = stored.asControlledTermValueConstraints();
         ControlledTermValueConstraints b = effective.asControlledTermValueConstraints();
@@ -237,6 +249,7 @@ public final class ValueConstraintProjection
         yield new ValueConstraintRules.NumericRules(number.numberType(), number.unitOfMeasure(),
           number.minValue(), number.maxValue(), number.decimalPlace());
       }
+      case TEMPORAL -> new ValueConstraintRules.TemporalRules(constraints.asTemporalValueConstraints().temporalType());
       case CONTROLLED_TERM -> {
         var terms = constraints.asControlledTermValueConstraints();
         List<ValueConstraintRules.CodedOperand> values = new ArrayList<>();

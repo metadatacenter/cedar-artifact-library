@@ -26,8 +26,8 @@ public sealed interface FieldSchemaArtifact extends SchemaArtifact, ChildSchemaA
   Optional<ValueConstraints> valueConstraints();
 
   /**
-   * The field's binding to a standalone value constraint. Only a text, numeric or controlled-term field can
-   * have one; every other field type has none.
+   * The field's binding to a standalone value constraint. Only a text, numeric, temporal or controlled-term field
+   * can have one; every other field type has none.
    */
   default Optional<ValueConstraintBinding> valueConstraintBinding()
   {
@@ -44,7 +44,7 @@ public sealed interface FieldSchemaArtifact extends SchemaArtifact, ChildSchemaA
     if (binding.isEmpty() && valueConstraints.equals(valueConstraints()))
       return this;
     throw new ValueConstraintException(ValueConstraintFailure.UNSUPPORTED_FIELD_TYPE,
-      "only a text, numeric or controlled-term field can bind to a value constraint", "/constraint");
+      "only a text, numeric, temporal or controlled-term field can bind to a value constraint", "/constraint");
   }
 
   Optional<String> preferredLabel();

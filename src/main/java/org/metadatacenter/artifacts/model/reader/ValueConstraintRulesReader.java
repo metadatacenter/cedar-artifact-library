@@ -3,6 +3,7 @@ package org.metadatacenter.artifacts.model.reader;
 import org.metadatacenter.artifacts.model.core.ControlledTermField;
 import org.metadatacenter.artifacts.model.core.FieldSchemaArtifact;
 import org.metadatacenter.artifacts.model.core.fields.XsdNumericDatatype;
+import org.metadatacenter.artifacts.model.core.fields.XsdTemporalDatatype;
 import org.metadatacenter.artifacts.model.core.fields.constraints.ControlledTermValueConstraints;
 import org.metadatacenter.artifacts.model.valueconstraint.ValueConstraintException;
 import org.metadatacenter.artifacts.model.valueconstraint.ValueConstraintFailure;
@@ -32,6 +33,8 @@ final class ValueConstraintRulesReader
   static final Set<String> STRING_KEYS = Set.of("minLength", "maxLength", "regex");
   static final Set<String> NUMERIC_KEYS = Set.of("unit", "minValue", "maxValue", "decimalPlaces");
   static final Set<String> CODED_KEYS = Set.of("values");
+  /** A temporal rule is its datatype alone. */
+  static final Set<String> TEMPORAL_KEYS = Set.of();
   /** Every rule key of any family, with the datatype. A bound field states none of these. */
   static final Set<String> RULE_KEYS = Set.of(ValueConstraintModel.DATATYPE, "minLength", "maxLength", "regex",
     "unit", "minValue", "maxValue", "decimalPlaces", "values", "exclude", "actions");
@@ -40,7 +43,8 @@ final class ValueConstraintRulesReader
     "defaultValue", "default", "required", "recommended", "multiple", "isMultiple", "minItems", "maxItems", "hidden",
     "_ui", "ui", "children", "configuration", "valueRecommendation", "continuePreviousLine", "actions", "literals",
     "properties", "constraint", "_valueConstraintRef", "numberType", "unitOfMeasure", "decimalPlace", "ontologies",
-    "classes", "branches", "valueSets");
+    "classes", "branches", "valueSets", "temporalType", "granularity", "inputTimeFormat", "inputTimeZone",
+    "temporalGranularity", "timezoneEnabled");
   /** Experimental spellings of the binding that the grammar does not accept. */
   static final Set<String> REJECTED_ALIASES = Set.of("value-domain", "valueDomain", "constraintIri", "constraintId");
   /** Coded entry kinds a later increment may add. Each is refused rather than read as something else. */
@@ -88,12 +92,30 @@ final class ValueConstraintRulesReader
         requireFamily(rules, CODED_KEYS, datatype, basePath);
         return new ValueConstraintRules.CodedRules(readCodedEntries(rules.get("values"), basePath));
       }
+      Optional<XsdTemporalDatatype> temporalType = temporalDatatype(datatype);
+      if (temporalType.isPresent()) {
+        requireFamily(rules, TEMPORAL_KEYS, datatype, basePath);
+        return new ValueConstraintRules.TemporalRules(temporalType.get());
+      }
     } catch (ValueConstraintException e) {
       throw relocate(e, basePath);
     }
     throw new ValueConstraintParseException(ValueConstraintFailure.UNSUPPORTED_DATATYPE,
       "unsupported datatype \"" + datatype + "\"; should be " + ValueConstraintModel.STRING_DATATYPE + ", "
-        + ValueConstraintModel.IRI_DATATYPE + " or a numeric datatype", ValueConstraintModel.DATATYPE, basePath);
+        + ValueConstraintModel.IRI_DATATYPE + ", a numeric datatype or a temporal datatype",
+      ValueConstraintModel.DATATYPE, basePath);
+  }
+
+  /**
+   * The temporal datatype spelled exactly as the temporal field's vocabulary spells it. Unlike an inline field's
+   * temporal type, a definition's datatype matches case.
+   */
+  static Optional<XsdTemporalDatatype> temporalDatatype(String datatype)
+  {
+    for (XsdTemporalDatatype candidate : XsdTemporalDatatype.values())
+      if (candidate.getText().equals(datatype))
+        return Optional.of(candidate);
+    return Optional.empty();
   }
 
   /** Refuses a key that no definition may state, before any rule is read. */

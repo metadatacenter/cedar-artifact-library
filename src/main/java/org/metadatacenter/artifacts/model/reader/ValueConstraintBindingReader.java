@@ -65,7 +65,7 @@ final class ValueConstraintBindingReader
     Object type = YamlKeyTracking.untracked(() -> sourceNode.get("type"));
     if (!(type instanceof String yamlType) || !BINDABLE_YAML_TYPES.contains(yamlType))
       throw new ValueConstraintParseException(ValueConstraintFailure.UNSUPPORTED_FIELD_TYPE,
-        "only a text, numeric or controlled-term field binds to a value constraint, not " + type,
+        "only a text, numeric, temporal or controlled-term field binds to a value constraint, not " + type,
         ValueConstraintModel.YAML_CONSTRAINT, path);
     for (String ruleKey : ValueConstraintRulesReader.RULE_KEYS)
       if (YamlKeyTracking.untracked(() -> sourceNode.containsKey(ruleKey)))
@@ -106,21 +106,30 @@ final class ValueConstraintBindingReader
   }
 
   /**
-   * Checks that a JSON field may bind before it is built: its type is bindable, its numeric datatype is stated,
-   * and it states no legacy actions.
+   * Checks that a JSON field may bind before it is built: its type is bindable, its numeric datatype or its
+   * temporal type is stated, the temporal type exactly as a definition spells it, and it states no legacy actions.
    */
   static void checkJsonField(ObjectNode sourceNode, String path, FieldInputType inputType)
   {
     JsonNode constraints = sourceNode.path("_valueConstraints");
     boolean controlledTerm = constraints.has("ontologies") || constraints.has("classes")
       || constraints.has("branches") || constraints.has("valueSets");
-    if (inputType != FieldInputType.TEXTFIELD && inputType != FieldInputType.NUMERIC)
+    if (inputType != FieldInputType.TEXTFIELD && inputType != FieldInputType.NUMERIC
+      && inputType != FieldInputType.TEMPORAL)
       throw new ValueConstraintParseException(ValueConstraintFailure.UNSUPPORTED_FIELD_TYPE,
-        "only a text, numeric or controlled-term field binds to a value constraint, not " + inputType.getText(),
-        ValueConstraintModel.JSON_VALUE_CONSTRAINT_REF, path);
+        "only a text, numeric, temporal or controlled-term field binds to a value constraint, not "
+          + inputType.getText(), ValueConstraintModel.JSON_VALUE_CONSTRAINT_REF, path);
     if (inputType == FieldInputType.NUMERIC && !constraints.has("numberType"))
       throw new ValueConstraintParseException(ValueConstraintFailure.MALFORMED_SNAPSHOT,
         "a bound numeric field's snapshot states its numberType", "numberType", below(path, "_valueConstraints"));
+    if (inputType == FieldInputType.TEMPORAL) {
+      JsonNode temporalType = constraints.get("temporalType");
+      if (temporalType == null || !temporalType.isTextual()
+        || ValueConstraintRulesReader.temporalDatatype(temporalType.textValue()).isEmpty())
+        throw new ValueConstraintParseException(ValueConstraintFailure.MALFORMED_SNAPSHOT,
+          "a bound temporal field's snapshot states its temporalType as xsd:date, xsd:time or xsd:dateTime",
+          "temporalType", below(path, "_valueConstraints"));
+    }
     if (controlledTerm && constraints.has("actions"))
       throw new ValueConstraintParseException(ValueConstraintFailure.MIXED_INLINE_AND_BOUND,
         "a bound controlled-term field must not state legacy actions", "actions", below(path, "_valueConstraints"));
@@ -133,8 +142,8 @@ final class ValueConstraintBindingReader
       return field;
     if (ValueConstraintBindings.kindOf(field).isEmpty())
       throw new ValueConstraintParseException(ValueConstraintFailure.UNSUPPORTED_FIELD_TYPE,
-        "only a text, numeric or controlled-term field binds to a value constraint", ValueConstraintModel.YAML_CONSTRAINT,
-        path);
+        "only a text, numeric, temporal or controlled-term field binds to a value constraint",
+        ValueConstraintModel.YAML_CONSTRAINT, path);
     if (binding.get().isResolved() && field.valueConstraints().orElse(null)
       instanceof ControlledTermValueConstraints coded && !coded.actions().isEmpty())
       throw new ValueConstraintParseException(ValueConstraintFailure.MIXED_INLINE_AND_BOUND,

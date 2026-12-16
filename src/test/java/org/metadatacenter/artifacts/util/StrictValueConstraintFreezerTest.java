@@ -146,6 +146,42 @@ public class StrictValueConstraintFreezerTest {
     return doc;
   }
 
+  private ObjectNode temporalDraft(String datatype) {
+    ObjectNode doc = draftEnvelope("000000000011", "Calendar value");
+    doc.putObject("_valueConstraints").put("datatype", datatype);
+    return doc;
+  }
+
+  @Test public void temporalDraftsHaveNothingToFreezeAndPublishUnchanged() {
+    for (String datatype : List.of("xsd:date", "xsd:time", "xsd:dateTime")) {
+      ObjectNode draft = temporalDraft(datatype);
+      ObjectNode before = draft.deepCopy();
+      StrictValueConstraintFreezer.freeze(draft, resolverOf(Map.of(), Map.of()), (a, v) -> {
+        throw new AssertionError("a temporal rule names no source");
+      });
+      assertEquals(before, draft);
+
+      ObjectNode candidate = publishCopy(draft, "1.0.0");
+      assertTrue(StrictValueConstraintFreezer.isFrozenPublication(draft, candidate));
+      ObjectNode retyped = candidate.deepCopy();
+      ((ObjectNode) retyped.get("_valueConstraints")).put("datatype",
+          datatype.equals("xsd:date") ? "xsd:time" : "xsd:date");
+      assertFalse(StrictValueConstraintFreezer.isFrozenPublication(draft, retyped));
+    }
+  }
+
+  @Test public void temporalDraftsRefuseMisspelledDatatypesAndValues() {
+    for (String datatype : List.of("xsd:Date", "XSD:TIME", "xsd:datetime", "date")) {
+      ObjectNode misspelled = temporalDraft(datatype);
+      assertThrows(IllegalStateException.class, () -> StrictValueConstraintFreezer.freeze(
+          misspelled, resolverOf(Map.of(), Map.of()), (a, v) -> true));
+    }
+    ObjectNode withValues = temporalDraft("xsd:date");
+    ((ObjectNode) withValues.get("_valueConstraints")).putArray("values");
+    assertThrows(IllegalStateException.class, () -> StrictValueConstraintFreezer.freeze(
+        withValues, resolverOf(Map.of(), Map.of()), (a, v) -> true));
+  }
+
   private ObjectNode publishCopy(ObjectNode draft, String newVersion) {
     ObjectNode published = draft.deepCopy();
     published.put("bibo:status", "bibo:published");

@@ -1,6 +1,7 @@
 package org.metadatacenter.artifacts.model.valueconstraint;
 
 import org.metadatacenter.artifacts.model.core.fields.XsdNumericDatatype;
+import org.metadatacenter.artifacts.model.core.fields.XsdTemporalDatatype;
 import org.metadatacenter.artifacts.model.core.fields.constraints.BranchValueConstraint;
 import org.metadatacenter.artifacts.model.core.fields.constraints.ClassValueConstraint;
 import org.metadatacenter.artifacts.model.core.fields.constraints.NumericValueConstraints;
@@ -17,12 +18,16 @@ import java.util.Optional;
  *
  * <p>Each family reuses the vocabulary, defaults and consistency checks of the equivalent inline field. A string
  * rule is a text field's length and pattern. A numeric rule is a numeric field's datatype, unit, inclusive bounds
- * and precision. A coded rule is a controlled-term field's ontology, class, branch and value-set entries, kept in
- * the order the definition lists them. None holds a default, a requiredness or any other setting of a field.
+ * and precision. A temporal rule is a temporal field's temporal type. A coded rule is a controlled-term field's
+ * ontology, class, branch and value-set entries, kept in the order the definition lists them. None holds a default,
+ * a requiredness, a presentation or any other setting of a field.
  */
 public sealed interface ValueConstraintRules
 {
-  /** The datatype as the wire forms spell it, such as {@code xsd:string}, {@code xsd:decimal} or {@code iri}. */
+  /**
+   * The datatype as the wire forms spell it, such as {@code xsd:string}, {@code xsd:decimal}, {@code xsd:date} or
+   * {@code iri}.
+   */
   String datatype();
 
   /** A text field's rules. The datatype is {@code xsd:string}. */
@@ -79,6 +84,24 @@ public sealed interface ValueConstraintRules
     @Override public String datatype()
     {
       return numberType.getText();
+    }
+  }
+
+  /**
+   * A temporal field's rule: its temporal type, {@code xsd:date}, {@code xsd:time} or {@code xsd:dateTime}. The rule
+   * has no other key. Granularity, input time format and time zone describe how a field presents its values, so
+   * they stay with the field.
+   */
+  record TemporalRules(XsdTemporalDatatype temporalType) implements ValueConstraintRules
+  {
+    public TemporalRules
+    {
+      Objects.requireNonNull(temporalType, "temporalType");
+    }
+
+    @Override public String datatype()
+    {
+      return temporalType.getText();
     }
   }
 
