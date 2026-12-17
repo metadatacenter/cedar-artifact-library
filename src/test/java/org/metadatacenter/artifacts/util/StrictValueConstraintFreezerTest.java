@@ -341,6 +341,24 @@ public class StrictValueConstraintFreezerTest {
     StrictValueConstraintFreezer.freeze(numDoc, countingResolver, countingPin);
     assertEquals(numBefore, numDoc);
 
+    for (String datatype : List.of("xsd:duration", "http://www.w3.org/2001/XMLSchema#duration")) {
+      ObjectNode durDoc = stringDraft();
+      ObjectNode rules = durDoc.putObject("_valueConstraints");
+      rules.put("datatype", datatype);
+      ObjectNode durBefore = durDoc.deepCopy();
+      StrictValueConstraintFreezer.freeze(durDoc, countingResolver, countingPin);
+      assertEquals(durBefore, durDoc);
+      ObjectNode publishedDur = durDoc.deepCopy();
+      publishedDur.put("bibo:status", "bibo:published");
+      publishedDur.put("pav:version", "1.0.0");
+      assertTrue(StrictValueConstraintFreezer.isFrozenPublication(durBefore, publishedDur));
+    }
+
+    String vcUuid = "10000000-0000-4000-8000-000000000042";
+    String vcIri = "https://repo.metadatacenter.org/value-constraints/" + vcUuid;
+    assertEquals("value-constraints/" + vcUuid, CedarResourceAddress.selector(vcIri));
+    assertEquals(vcUuid, CedarResourceAddress.pathId(vcIri));
+
     assertEquals(0, calls.get());
   }
 

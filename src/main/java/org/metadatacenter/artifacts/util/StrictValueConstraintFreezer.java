@@ -416,6 +416,10 @@ public final class StrictValueConstraintFreezer {
     return XsdDatatype.BOOLEAN.getText().equals(datatype) || XsdDatatype.BOOLEAN.toUri().toString().equals(datatype);
   }
 
+  private static boolean isDurationDatatype(String datatype) {
+    return XsdDatatype.DURATION.getText().equals(datatype) || XsdDatatype.DURATION.toUri().toString().equals(datatype);
+  }
+
   private static boolean isLiteralDatatype(String datatype) {
     if (ValueConstraintModel.STRING_DATATYPE.equals(datatype)) {
       return true;
@@ -425,7 +429,7 @@ public final class StrictValueConstraintFreezer {
         return true;
       }
     }
-    if ("xsd:duration".equals(datatype)) return true;
+    if (isDurationDatatype(datatype)) return true;
     // A temporal rule names no terminology either, so it has nothing to freeze.
     for (XsdTemporalDatatype temporal : XsdTemporalDatatype.values()) {
       if (temporal.getText().equals(datatype)) {

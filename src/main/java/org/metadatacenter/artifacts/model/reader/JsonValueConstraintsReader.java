@@ -121,7 +121,7 @@ final class JsonValueConstraintsReader {
             throw new ArtifactParseException("Invalid duration setting", key, vcPath);
           values.put(key, vcNode.path(key).asText());
         }
-        for (String key : List.of("inputTimeFormat", "inputTimeZone", "timezoneEnabled", "temporalGranularity", "granularity"))
+        for (String key : List.of("dateType", "inputTimeFormat", "inputTimeZone", "timezoneEnabled", "temporalGranularity", "granularity"))
           if (sourceNode.path("_ui").has(key))
             throw new ArtifactParseException("Duration has no clock settings", key, path);
         return Optional.of(DurationValueConstraints.create(ValueConstraintRulesReader.duration(values, vcPath),
