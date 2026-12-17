@@ -99,6 +99,7 @@ public class RecordNullGuardsTest
       TextAreaField.builder().withName("Notes").build(),
       NumericField.builder().withName("Count").withNumericType(XsdNumericDatatype.DECIMAL).withMinValue(1)
         .withDefaultValue(2).build(),
+      BooleanField.builder().withName("Frozen").withDefaultValue(false).build(),
       DurationField.builder().withName("Elapsed").withDefaultValue("PT1H").build(),
       TemporalField.builder().withName("When").withTemporalType(XsdTemporalDatatype.DATETIME)
         .withTemporalGranularity(TemporalGranularity.SECOND).withInputTimeFormat(InputTimeFormat.TWENTY_FOUR_HOUR)
@@ -132,6 +133,7 @@ public class RecordNullGuardsTest
       TextFieldInstance.builder().withValue("Heart").withLanguage("en").build(),
       TextAreaFieldInstance.builder().withValue("Long").build(),
       NumericFieldInstance.builder().withValue(2).withType(XsdNumericDatatype.DECIMAL).build(),
+      BooleanFieldInstance.builder().withValue(false).build(),
       DurationFieldInstance.builder().withValue("PT1H").build(),
       TemporalFieldInstance.builder().withValue("2024-01-01").withType(XsdTemporalDatatype.DATE).build(),
       EmailFieldInstance.builder().withValue("someone@example.org").build(),

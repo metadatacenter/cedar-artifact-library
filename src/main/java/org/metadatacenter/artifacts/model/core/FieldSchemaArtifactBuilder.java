@@ -18,7 +18,7 @@ import static org.metadatacenter.model.ModelNodeNames.UI;
 
 public abstract sealed class FieldSchemaArtifactBuilder<SELF extends FieldSchemaArtifactBuilder<SELF>>
   permits TextField.TextFieldBuilder,
-    TextAreaField.TextAreaFieldBuilder, DurationField.DurationFieldBuilder, TemporalField.TemporalFieldBuilder,
+    TextAreaField.TextAreaFieldBuilder, BooleanField.BooleanFieldBuilder, DurationField.DurationFieldBuilder, TemporalField.TemporalFieldBuilder,
     RadioField.RadioFieldBuilder, PhoneNumberField.PhoneNumberFieldBuilder,
     NumericField.NumericFieldBuilder, ListField.ListFieldBuilder,
     EmailField.EmailFieldBuilder,
@@ -72,6 +72,8 @@ public abstract sealed class FieldSchemaArtifactBuilder<SELF extends FieldSchema
       return new TextField.TextFieldBuilder(tf);
     } else if (fieldSchemaArtifact instanceof TextAreaField tf) {
       return new TextAreaField.TextAreaFieldBuilder(tf);
+    } else if (fieldSchemaArtifact instanceof BooleanField tf) {
+      return new BooleanField.BooleanFieldBuilder(tf);
     } else if (fieldSchemaArtifact instanceof DurationField tf) {
       return new DurationField.DurationFieldBuilder(tf);
     } else if (fieldSchemaArtifact instanceof TemporalField tf) {

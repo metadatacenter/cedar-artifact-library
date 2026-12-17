@@ -82,6 +82,7 @@ public class FieldConcordanceMatrixTest {
     types.put("sectionBreak", SectionBreakField::builder);
     types.put("pageBreak", PageBreakField::builder);
     types.put("duration", DurationField::builder);
+    types.put("boolean", BooleanField::builder);
     return types;
   }
 
@@ -165,6 +166,7 @@ public class FieldConcordanceMatrixTest {
       if (b instanceof LiteralDefaultableFieldBuilder d) d.withDefaultValue("Example");
       else if (b instanceof IriDefaultableFieldBuilder d) d.withDefaultValue(URI.create("https://example.org/value"));
       else if (b instanceof NumericDefaultableFieldBuilder d) d.withDefaultValue(0);
+      else if (b instanceof BooleanDefaultableFieldBuilder d) d.withDefaultValue(false);
       else if (b instanceof DurationDefaultableFieldBuilder d) d.withDefaultValue("PT90M");
       else if (b instanceof TemporalDefaultableFieldBuilder d) d.withDefaultValue("2026-09-09");
       else if (b instanceof ControlledTermDefaultableFieldBuilder d) d.withDefaultValue(URI.create("https://example.org/term"), "Term");
@@ -341,6 +343,7 @@ public class FieldConcordanceMatrixTest {
       String input = json.at("/_ui/inputType").asText();
       JsonNode value = json.at("/_valueConstraints/defaultValue");
       if (input.equals("numeric")) assertEquals(0, value.intValue());
+      else if (input.equals("boolean")) assertTrue(value.isBoolean() && !value.booleanValue());
       else if (input.equals("duration")) assertEquals("PT90M", value.asText());
       else if (input.equals("temporal")) assertEquals("2026-09-09", value.asText());
       else if (input.equals("textfield") && json.at("/properties").has("@id")) {
@@ -502,7 +505,7 @@ public class FieldConcordanceMatrixTest {
       for (String feature : FEATURES) cases.add(renderCase(type, factory, feature));
       var b = factory.get();
       if (b instanceof LiteralDefaultableFieldBuilder || b instanceof IriDefaultableFieldBuilder || b instanceof NumericDefaultableFieldBuilder
-        || b instanceof DurationDefaultableFieldBuilder || b instanceof TemporalDefaultableFieldBuilder || b instanceof ControlledTermDefaultableFieldBuilder)
+        || b instanceof BooleanDefaultableFieldBuilder || b instanceof DurationDefaultableFieldBuilder || b instanceof TemporalDefaultableFieldBuilder || b instanceof ControlledTermDefaultableFieldBuilder)
         cases.add(renderCase(type, factory, "default"));
       if (type.equals("image") || type.equals("youtube"))
         for (String size : List.of("size-none", "size-width", "size-height", "size-width-height")) cases.add(renderCase(type, factory, size));

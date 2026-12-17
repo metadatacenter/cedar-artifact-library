@@ -32,6 +32,7 @@ public class FieldSchemaArtifactCopyTest
       TextAreaField.builder().withName("ta").withPreferredLabel("LABEL").build(),
       NumericField.builder().withName("n").withNumericType(XsdNumericDatatype.INT)
         .withPreferredLabel("LABEL").build(),
+      BooleanField.builder().withName("boolean").withPreferredLabel("LABEL").build(),
       DurationField.builder().withName("duration").withPreferredLabel("LABEL").build(),
       TemporalField.builder().withName("date").withTemporalType(XsdTemporalDatatype.DATE)
         .withTemporalGranularity(TemporalGranularity.DAY).withPreferredLabel("LABEL").build(),
@@ -82,6 +83,7 @@ public class FieldSchemaArtifactCopyTest
     return List.of(
       withSharedMetadata(TextField.builder().withName("t")),
       withSharedMetadata(TextAreaField.builder().withName("ta")),
+      withSharedMetadata(BooleanField.builder().withName("boolean").withDefaultValue(false)),
       withSharedMetadata(DurationField.builder().withName("duration").withDefaultValue("PT1M")),
       withSharedMetadata(TemporalField.builder().withName("date").withTemporalType(XsdTemporalDatatype.DATE)
         .withTemporalGranularity(TemporalGranularity.DAY)),

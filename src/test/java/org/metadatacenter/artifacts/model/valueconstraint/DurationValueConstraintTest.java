@@ -1,5 +1,12 @@
 package org.metadatacenter.artifacts.model.valueconstraint;
 
+import org.apache.poi.ss.usermodel.CellType;
+import org.apache.poi.ss.usermodel.WorkbookFactory;
+import org.metadatacenter.artifacts.ubkg.UbkgRendering;
+import org.metadatacenter.artifacts.util.TerminologyServerClient;
+import java.io.ByteArrayInputStream;
+import java.io.ByteArrayOutputStream;
+import java.util.Set;
 import com.fasterxml.jackson.databind.node.ObjectNode;
 import org.junit.jupiter.api.Test;
 import org.junit.jupiter.params.ParameterizedTest;
@@ -147,6 +154,9 @@ class DurationValueConstraintTest
     vc.put("durationType", "http://www.w3.org/2001/XMLSchema#duration");
     assertEquals("xsd:duration", jsonWriter.renderFieldSchemaArtifact(jsonReader.readFieldSchemaArtifact(json))
       .at("/_valueConstraints/durationType").asText());
+    vc.put("multipleChoice", false);
+    assertThrows(ArtifactParseException.class, () -> jsonReader.readFieldSchemaArtifact(json));
+    vc.remove("multipleChoice");
     vc.put("timezoneEnabled", false);
     assertThrows(ArtifactParseException.class, () -> jsonReader.readFieldSchemaArtifact(json));
     vc.remove("timezoneEnabled");
@@ -279,6 +289,99 @@ class DurationValueConstraintTest
         assertThrows(IllegalStateException.class, () -> ValueConstraintProjection.rebind(before, ref, revision));
       }
       assertEquals(SECOND, before.fieldUi().asTemporalFieldUi().temporalGranularity());
+    }
+  }
+
+  @ParameterizedTest
+  @ValueSource(strings = {"xsd:duration", "http://www.w3.org/2001/XMLSchema#duration"})
+  void nestedTransport(String datatype)
+  {
+    var types = List.of(URI.create(datatype));
+    var answer = DurationFieldInstance.create(types, Optional.of("PT90M"));
+    assertThrows(IllegalArgumentException.class, () -> DurationFieldInstance.create(types, Optional.of("PT")));
+    var group = ElementInstanceArtifact.builder().withMultiInstanceFieldInstances("elapsed", List.of(answer, answer)).build();
+    var instance = TemplateInstanceArtifact.builder().withName("record").withIsBasedOn(URI.create("https://example.org/t"))
+      .withMultiInstanceElementInstances("groups", List.of(group, group)).build();
+    var json = jsonWriter.renderTemplateInstanceArtifact(instance);
+    var item = (ObjectNode)json.at("/groups/1/elapsed/1");
+    item.put("@type", datatype);
+    var restored = jsonReader.readTemplateInstanceArtifact(json);
+    assertEquals(answer, restored.multiInstanceElementInstances().get("groups").get(1)
+      .multiInstanceFieldInstances().get("elapsed").get(1));
+    assertEquals("PT90M", jsonWriter.renderTemplateInstanceArtifact(restored).at("/groups/1/elapsed/1/@value").asText());
+    for (String invalid : List.of("", "P6W", "PT1.5H")) {
+      item.put("@value", invalid);
+      var error = assertThrows(ArtifactParseException.class, () -> jsonReader.readTemplateInstanceArtifact(json));
+      assertEquals("/groups[1]/elapsed[1]", error.getPath());
+      assertEquals("@value", error.getFieldKey());
+    }
+    item.put("@type", "xsd:string");
+    assertEquals("PT1.5H", jsonWriter.renderTemplateInstanceArtifact(jsonReader.readTemplateInstanceArtifact(json))
+      .at("/groups/1/elapsed/1/@value").asText());
+    item.put("@type", datatype).putNull("@value");
+    assertTrue(jsonWriter.renderTemplateInstanceArtifact(jsonReader.readTemplateInstanceArtifact(json))
+      .at("/groups/1/elapsed/1/@value").isNull());
+    item.remove("@value");
+    assertTrue(jsonWriter.renderTemplateInstanceArtifact(jsonReader.readTemplateInstanceArtifact(json))
+      .at("/groups/1/elapsed/1/@value").isMissingNode());
+  }
+
+  @ParameterizedTest
+  @ValueSource(strings = {"xsd:duration", "http://www.w3.org/2001/XMLSchema#duration"})
+  void plainDurationFactory(String datatype)
+  {
+    var types = List.of(URI.create(datatype));
+    var empty = Optional.<String>empty();
+    var answer = FieldInstanceArtifact.createWithIri(types, empty, Optional.of("P42D"), empty, empty, empty, empty, true);
+    assertInstanceOf(DurationFieldInstance.class, answer);
+    assertEquals(Optional.of("P42D"), answer.jsonLdValue());
+    assertThrows(IllegalArgumentException.class, () ->
+      FieldInstanceArtifact.createWithIri(types, empty, Optional.of("P6W"), empty, empty, empty, empty, true));
+  }
+
+  private static List<DurationField> exportFields()
+  {
+    var id = URI.create("https://example.org/d");
+    var projected = (DurationField)ValueConstraintProjection.project(field(BOUND + "default: P42D"), definition(DEFINITION));
+    return List.of(DurationField.builder().withName("Blank").withJsonLdId(id).build(),
+      DurationField.builder().withName("Signed").withJsonLdId(id).withDefaultValue("-P1DT2H0.250S").build(),
+      DurationField.builder(projected).withJsonLdId(id).build());
+  }
+
+  @Test
+  void durationGraph()
+  {
+    for (var duration : exportFields()) {
+      var id = duration.jsonLdId().orElseThrow();
+      var graph = new UbkgArtifactRenderer(UbkgRendering.builder()).renderFieldSchemaArtifact(duration.name(), duration).build();
+      assertEquals(Set.of(DurationFieldInstance.TYPE), graph.getEdge(id).get("has_datatype"));
+      assertEquals("xsd:duration", graph.getNode(DurationFieldInstance.TYPE).get(UbkgRendering.NODE_LABEL));
+    }
+  }
+
+  @Test
+  void durationSpreadsheet() throws Exception
+  {
+    for (var duration : exportFields()) {
+      var template = TemplateSchemaArtifact.builder().withName("Study").withJsonLdId(URI.create("https://example.org/t"))
+        .withFieldSchema(duration).build();
+      var bytes = new ByteArrayOutputStream();
+      try (var book = new ExcelArtifactRenderer(new TerminologyServerClient("http://127.0.0.1:0", "unused"))
+        .render(template, 0, 0)) {
+        book.write(bytes);
+      }
+      try (var book = WorkbookFactory.create(new ByteArrayInputStream(bytes.toByteArray()))) {
+        var sheet = book.getSheetAt(0);
+        assertTrue(sheet.getDataValidations().isEmpty());
+        assertEquals("@", sheet.getColumnStyle(0).getDataFormatString());
+        assertTrue(sheet.getRow(0).getCell(0).getCellComment().getString().getString().contains("xsd:duration"));
+        var cell = sheet.getRow(1).getCell(0);
+        if (duration.name().equals("Blank")) assertNull(cell);
+        else {
+          assertEquals(CellType.STRING, cell.getCellType());
+          assertEquals(duration.name().equals("Signed") ? "-P1DT2H0.250S" : "P42D", cell.getStringCellValue());
+        }
+      }
     }
   }
 }

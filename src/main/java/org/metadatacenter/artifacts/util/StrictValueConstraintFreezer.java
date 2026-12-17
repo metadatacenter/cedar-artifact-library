@@ -6,6 +6,7 @@ import com.fasterxml.jackson.databind.node.ObjectNode;
 import org.jspecify.annotations.Nullable;
 import org.metadatacenter.artifacts.model.core.Status;
 import org.metadatacenter.artifacts.model.core.Version;
+import org.metadatacenter.artifacts.model.core.fields.XsdDatatype;
 import org.metadatacenter.artifacts.model.core.fields.XsdNumericDatatype;
 import org.metadatacenter.artifacts.model.core.fields.XsdTemporalDatatype;
 import org.metadatacenter.artifacts.model.core.fields.constraints.VersionSpec;
@@ -110,6 +111,10 @@ public final class StrictValueConstraintFreezer {
       throw new IllegalStateException("Unsupported operator 'exclude' at /_valueConstraints/exclude");
     }
 
+    if (isBooleanDatatype(datatype)) {
+      if (vc.size() != 1) throw new IllegalStateException("A Boolean definition states only its datatype");
+      return;
+    }
     if (isLiteralDatatype(datatype)) {
       if (vc.has(VALUES)) {
         throw new IllegalStateException(
@@ -275,6 +280,8 @@ public final class StrictValueConstraintFreezer {
     }
     String datatype = datatypeOpt.get();
 
+    if (isBooleanDatatype(datatype))
+      return draftVc.size() == 1 && draftVc.equals(candidateVc);
     if (isLiteralDatatype(datatype)) {
       return !draftVc.has(VALUES) && !candidateVc.has(VALUES) && draftVc.equals(candidateVc);
     }
@@ -403,6 +410,10 @@ public final class StrictValueConstraintFreezer {
           && ValueConstraintModel.JSON_LD_TYPE_IRI.equals(first.asText());
     }
     return false;
+  }
+
+  private static boolean isBooleanDatatype(String datatype) {
+    return XsdDatatype.BOOLEAN.getText().equals(datatype) || XsdDatatype.BOOLEAN.toUri().toString().equals(datatype);
   }
 
   private static boolean isLiteralDatatype(String datatype) {

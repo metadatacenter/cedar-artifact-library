@@ -66,7 +66,7 @@ final class ValueConstraintBindingReader
     Object type = YamlKeyTracking.untracked(() -> sourceNode.get("type"));
     if (!(type instanceof String yamlType) || !BINDABLE_YAML_TYPES.contains(yamlType))
       throw new ValueConstraintParseException(ValueConstraintFailure.UNSUPPORTED_FIELD_TYPE,
-        "only a text, numeric, duration, temporal or controlled-term field binds to a value constraint, not " + type,
+        "only a text, numeric, Boolean, duration, temporal or controlled-term field binds to a value constraint, not " + type,
         ValueConstraintModel.YAML_CONSTRAINT, path);
     for (String ruleKey : ValueConstraintRulesReader.RULE_KEYS)
       if (YamlKeyTracking.untracked(() -> sourceNode.containsKey(ruleKey)))
@@ -116,9 +116,9 @@ final class ValueConstraintBindingReader
     boolean controlledTerm = constraints.has("ontologies") || constraints.has("classes")
       || constraints.has("branches") || constraints.has("valueSets");
     if (inputType != FieldInputType.TEXTFIELD && inputType != FieldInputType.NUMERIC
-      && inputType != FieldInputType.TEMPORAL && inputType != FieldInputType.DURATION)
+      && inputType != FieldInputType.TEMPORAL && inputType != FieldInputType.BOOLEAN && inputType != FieldInputType.DURATION)
       throw new ValueConstraintParseException(ValueConstraintFailure.UNSUPPORTED_FIELD_TYPE,
-        "only a text, numeric, duration, temporal or controlled-term field binds to a value constraint, not "
+        "only a text, numeric, Boolean, duration, temporal or controlled-term field binds to a value constraint, not "
           + inputType.getText(), ValueConstraintModel.JSON_VALUE_CONSTRAINT_REF, path);
     if (inputType == FieldInputType.NUMERIC && !constraints.has("numberType"))
       throw new ValueConstraintParseException(ValueConstraintFailure.MALFORMED_SNAPSHOT,
@@ -143,7 +143,7 @@ final class ValueConstraintBindingReader
       return field;
     if (ValueConstraintBindings.kindOf(field).isEmpty())
       throw new ValueConstraintParseException(ValueConstraintFailure.UNSUPPORTED_FIELD_TYPE,
-        "only a text, numeric, duration, temporal or controlled-term field binds to a value constraint",
+        "only a text, numeric, Boolean, duration, temporal or controlled-term field binds to a value constraint",
         ValueConstraintModel.YAML_CONSTRAINT, path);
     if (binding.get().isResolved() && field.valueConstraints().orElse(null)
       instanceof ControlledTermValueConstraints coded && !coded.actions().isEmpty())

@@ -8,6 +8,9 @@ import org.metadatacenter.artifacts.model.core.AnnotationValue;
 import org.metadatacenter.artifacts.model.core.Annotations;
 import org.metadatacenter.artifacts.model.core.ElementInstanceArtifact;
 import org.metadatacenter.artifacts.model.core.ElementSchemaArtifact;
+import org.metadatacenter.artifacts.model.core.BooleanFieldInstance;
+import org.metadatacenter.artifacts.model.core.DurationFieldInstance;
+import org.metadatacenter.model.validation.DurationPolicy;
 import org.metadatacenter.artifacts.model.core.FieldInstanceArtifact;
 import org.metadatacenter.artifacts.model.core.FieldSchemaArtifact;
 import org.metadatacenter.artifacts.model.core.IriAnnotationValue;
@@ -739,7 +742,16 @@ public class JsonArtifactReader implements ArtifactReader<ObjectNode> {
     List<URI> jsonLdTypes = readUriArray(sourceNode, path, JSON_LD_TYPE);
     Optional<String> jsonLdId = readString(sourceNode, path, JSON_LD_ID);
     validateFieldIri(jsonLdId, JSON_LD_ID, path);
+    if (jsonLdTypes.contains(BooleanFieldInstance.TYPE)) {
+      JsonNode value = sourceNode.path(JSON_LD_VALUE);
+      if (!type.isTextual() || sourceNode.size() != 2 || !(value.isBoolean() || value.isNull()))
+        throw new ArtifactParseException("Expected only xsd:boolean and a Boolean or null value", JSON_LD_VALUE, path);
+      return BooleanFieldInstance.create(jsonLdTypes, value.isNull() ? Optional.empty() : Optional.of(value.booleanValue()));
+    }
     Optional<String> jsonLdValue = readPossiblyNullString(sourceNode, path, JSON_LD_VALUE);
+    if (DurationFieldInstance.hasDurationType(jsonLdTypes) && jsonLdValue.isPresent()
+        && !DurationPolicy.isValidLiteral(jsonLdValue.get()))
+      throw new ArtifactParseException("Invalid xsd:duration literal", JSON_LD_VALUE, path);
     Optional<String> rdfsLabel = readString(sourceNode, path, RDFS_LABEL);
     Optional<String> language = readString(sourceNode, path, JSON_LD_LANGUAGE);
     Optional<String> notation = readString(sourceNode, path, SKOS_NOTATION);

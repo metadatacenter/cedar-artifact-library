@@ -226,6 +226,12 @@ public final class InstanceInflater
         + instanceSlot);
   }
 
+  private static FieldInstanceArtifact checkBooleanType(FieldSchemaArtifact field, FieldInstanceArtifact value) {
+    if (field.fieldUi().isBoolean() != (value instanceof org.metadatacenter.artifacts.model.core.BooleanFieldInstance))
+      throw new IllegalArgumentException("Boolean datatype mismatch for " + field.name());
+    return value;
+  }
+
   /**
    * Walk the schema's children in display order and (re-)emit each one: a child the instance is
    * missing gets the empty slot the JSON form requires; a child it carries is removed and
@@ -260,7 +266,7 @@ public final class InstanceInflater
           List<FieldInstanceArtifact> values = new ArrayList<>();
           if (existing != null && existing.multiInstanceFieldInstances().containsKey(childKey)) {
             for (FieldInstanceArtifact value : existing.multiInstanceFieldInstances().get(childKey))
-              values.add(value.keepingStatedNulls(schema.storedValueRequirements().of(childKey)));
+              values.add(checkBooleanType(field, value).keepingStatedNulls(schema.storedValueRequirements().of(childKey)));
             ops.removeMultiField().accept(childKey);
           }
           while (values.size() < field.startingOccurrences())
@@ -272,7 +278,7 @@ public final class InstanceInflater
             FieldInstanceArtifact value = existing.singleInstanceFieldInstances().get(childKey)
                 .keepingStatedNulls(schema.storedValueRequirements().of(childKey));
             ops.removeSingleField().accept(childKey);
-            ops.putSingleField().accept(childKey, value);
+            ops.putSingleField().accept(childKey, checkBooleanType(field, value));
           } else {
             ops.putSingleField().accept(childKey, EmptyFieldInstances.emptyFor(field));
           }

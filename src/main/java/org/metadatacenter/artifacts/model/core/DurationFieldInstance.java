@@ -22,6 +22,12 @@ public sealed interface DurationFieldInstance extends FieldInstanceArtifact, Lit
 {
   URI TYPE = XsdDatatype.DURATION.toUri();
 
+  static boolean hasDurationType(List<URI> types)
+  {
+    return types.size() == 1 && (TYPE.toString().equals(types.get(0).toString())
+      || XsdDatatype.DURATION.getText().equals(types.get(0).toString()));
+  }
+
   static DurationFieldInstance create(List<URI> jsonLdTypes, Optional<String> jsonLdValue)
   {
     return new DurationFieldInstanceRecord(jsonLdTypes, Optional.empty(), jsonLdValue,
@@ -74,7 +80,7 @@ record DurationFieldInstanceRecord(List<URI> jsonLdTypes, Optional<URI> jsonLdId
     validateOptionalFieldNotNull(this, language, JSON_LD_LANGUAGE);
     validateOptionalFieldNotNull(this, notation, SKOS_NOTATION);
     validateOptionalFieldNotNull(this, preferredLabel, SKOS_PREFLABEL);
-    if (!jsonLdTypes.isEmpty() && !jsonLdTypes.get(0).equals(TYPE) && !jsonLdTypes.get(0).toString().equals(XsdDatatype.DURATION.getText()))
+    if (!jsonLdTypes.isEmpty() && !DurationFieldInstance.hasDurationType(jsonLdTypes))
       throw new IllegalArgumentException("Expected xsd:duration");
     jsonLdTypes = List.of(TYPE);
     if (jsonLdValue.isPresent() && !DurationPolicy.isValidLiteral(jsonLdValue.get()))

@@ -74,7 +74,7 @@ public class InstanceDatatypeRoundTripTest
 
   static {
     OTHER_XSD_DATATYPES.put("xsd:integer", "42");
-    OTHER_XSD_DATATYPES.put("xsd:boolean", "true");
+    OTHER_XSD_DATATYPES.put("xsd:token", "true");
     OTHER_XSD_DATATYPES.put("xsd:nonNegativeInteger", "3");
     OTHER_XSD_DATATYPES.put("xsd:gYear", "2026");
     OTHER_XSD_DATATYPES.put("xsd:dayTimeDuration", "P1DT2H");

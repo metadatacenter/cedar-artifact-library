@@ -37,7 +37,7 @@ public class UbkgArtifactRendererTest
   private static final URI FIELD_TYPE = URI.create("https://schema.metadatacenter.org/core/TemplateField");
   private static final URI TEMPLATE_ID = URI.create("https://repo.metadatacenter.org/templates/study");
   private static final Set<String> XSD_TYPES = Set.of("anyURI", "string", "boolean", "decimal", "integer", "long",
-    "byte", "short", "int", "float", "double", "time", "date", "dateTime");
+    "byte", "short", "int", "float", "double", "duration", "time", "date", "dateTime");
 
   @Test public void aNewRendererStartsWithTheCedarAndXsdTypeNodes()
   {
@@ -50,7 +50,7 @@ public class UbkgArtifactRendererTest
     assertEquals(Map.of(NODE_LABEL, "cedar:Field", NODE_DEFINITION, "A CEDAR field schema artifact"),
       rendering.getNode(FIELD_TYPE));
     assertEquals("xsd:anySimpleType", rendering.getNode(URI.create(XSD + "anySimpleType")).get(NODE_LABEL));
-    assertEquals(17, rendering.nodes().size());
+    assertEquals(18, rendering.nodes().size());
     // Every XSD datatype is a kind of anySimpleType, and nothing else has an edge yet.
     assertEquals(XSD_TYPES.stream().map(name -> URI.create(XSD + name)).collect(Collectors.toSet()),
       rendering.edges().keySet());
@@ -127,7 +127,7 @@ public class UbkgArtifactRendererTest
 
     assertEquals(Set.of(field(1)), rendering.getEdge(TEMPLATE_ID).get("has_field"));
     assertEquals(Set.of(field(1)), rendering.getEdge(otherTemplateId).get("has_field"));
-    assertEquals(17 + 3, rendering.nodes().size());
+    assertEquals(18 + 3, rendering.nodes().size());
   }
 
   @Test public void aTemplateOrFieldMissingWhatTheGraphNeedsIsRefused()

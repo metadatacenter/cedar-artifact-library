@@ -1,6 +1,8 @@
 package org.metadatacenter.artifacts.model.reader;
 
+import org.metadatacenter.artifacts.model.core.fields.BooleanDefaultValue;
 import org.metadatacenter.artifacts.model.core.fields.DurationDefaultValue;
+import org.metadatacenter.artifacts.model.core.fields.constraints.BooleanValueConstraints;
 import org.metadatacenter.artifacts.model.core.fields.constraints.DurationValueConstraints;
 import org.metadatacenter.artifacts.model.valueconstraint.ValueConstraintRules.TemporalRules;
 import org.metadatacenter.model.validation.TextPolicy;
@@ -12,6 +14,7 @@ import static org.metadatacenter.model.ModelNodeNames.ELEMENT_INSTANCE_ARTIFACT_
 import org.metadatacenter.artifacts.model.core.Annotations;
 import org.metadatacenter.artifacts.model.core.ElementInstanceArtifact;
 import org.metadatacenter.artifacts.model.core.ElementSchemaArtifact;
+import org.metadatacenter.artifacts.model.core.BooleanFieldInstance;
 import org.metadatacenter.artifacts.model.core.FieldInstanceArtifact;
 import org.metadatacenter.artifacts.model.core.FieldSchemaArtifact;
 import org.metadatacenter.artifacts.model.core.TemporalField;
@@ -92,6 +95,7 @@ import static org.metadatacenter.artifacts.model.yaml.YamlConstants.STATIC_PAGE_
 import static org.metadatacenter.artifacts.model.yaml.YamlConstants.STATIC_RICH_TEXT;
 import static org.metadatacenter.artifacts.model.yaml.YamlConstants.STATIC_SECTION_BREAK;
 import static org.metadatacenter.artifacts.model.yaml.YamlConstants.STATIC_YOUTUBE_FIELD;
+import static org.metadatacenter.artifacts.model.yaml.YamlConstants.BOOLEAN_FIELD;
 import static org.metadatacenter.artifacts.model.yaml.YamlConstants.CHECKBOX_FIELD;
 import static org.metadatacenter.artifacts.model.yaml.YamlConstants.CLASS;
 import static org.metadatacenter.artifacts.model.yaml.YamlConstants.DATATYPE;
@@ -536,6 +540,10 @@ public class YamlArtifactReader implements ArtifactReader<LinkedHashMap<String, 
         Object type = map.get(TYPE);
         if (schema && key.equals("extensions") && type instanceof String schemaType
           && (schemaType.equals(TEMPLATE) || schemaType.equals(ELEMENT) || FIELD_TYPES.contains(schemaType))) continue;
+        if (!schema && key.equals(VALUE) && entry.getValue() == null) {
+          Object datatype = map.get(DATATYPE);
+          if (datatype instanceof String name && ValueConstraintRulesReader.isBoolean(name)) continue;
+        }
         // Retain the literal shape when a field has label metadata but an explicit null value.
         if (!schema && key.equals(VALUE) && entry.getValue() == null
           && (map.get(LABEL) instanceof String || map.get(PREF_LABEL) instanceof String
@@ -771,6 +779,15 @@ public class YamlArtifactReader implements ArtifactReader<LinkedHashMap<String, 
         throw new ArtifactParseException("Value must be a valid nonempty IRI", ID, path);
       }
     }
+    if (jsonLdTypes.contains(BooleanFieldInstance.TYPE)) {
+      Object value = sourceNode.get(VALUE);
+      if (!(sourceNode.get(DATATYPE) instanceof String) || !sourceNode.keySet().equals(Set.of(DATATYPE, VALUE))
+          || (value != null && !(value instanceof Boolean)))
+        throw new ArtifactParseException("Expected only xsd:boolean and a Boolean or null value", VALUE, path);
+      return BooleanFieldInstance.create(jsonLdTypes, Optional.ofNullable((Boolean)value));
+    }
+    if (!jsonLdTypes.isEmpty() && sourceNode.get(VALUE) instanceof Boolean)
+      throw new ArtifactParseException("Conflicting Boolean datatype", DATATYPE, path);
     Optional<String> jsonLdValue = readScalarAsString(sourceNode, path, VALUE);
     Optional<String> label = readString(sourceNode, path, LABEL, true);
     Optional<String> notation = readString(sourceNode, path, NOTATION, true);
@@ -1212,6 +1229,15 @@ public class YamlArtifactReader implements ArtifactReader<LinkedHashMap<String, 
 
     // Each key below is read only for the field types that have it, so a document stating one for
     // another type, a unit on a text field say, is refused rather than read and dropped.
+    if (fieldInputType.isBoolean()) {
+      if (!bound && !ValueConstraintRulesReader.isBoolean(readString(sourceNode, path, DATATYPE).orElse("")))
+        throw new ArtifactParseException("Expected xsd:boolean", DATATYPE, path);
+      Object value = sourceNode.get(DEFAULT);
+      if (sourceNode.containsKey(DEFAULT) && !(value instanceof Boolean))
+        throw new ArtifactParseException("Expected a Boolean default", DEFAULT, path);
+      return Optional.of(BooleanValueConstraints.create(new org.metadatacenter.artifacts.model.valueconstraint.ValueConstraintRules.BooleanRules(),
+        Optional.ofNullable((Boolean)value).map(BooleanDefaultValue::new), requiredValue, recommendedValue, false));
+    }
     if (fieldInputType.isDuration()) {
       if (!bound && !ValueConstraintRulesReader.isDuration(readString(sourceNode, path, DATATYPE).orElse("")))
         throw new ArtifactParseException("Expected xsd:duration", DATATYPE, path);
@@ -1478,6 +1504,7 @@ public class YamlArtifactReader implements ArtifactReader<LinkedHashMap<String, 
     if (inputTypeString.equals(CONTROLLED_TERM_FIELD)) return FieldInputType.TEXTFIELD;
     if (inputTypeString.equals(TEXT_AREA_FIELD)) return FieldInputType.TEXTAREA;
     if (inputTypeString.equals(NUMERIC_FIELD)) return FieldInputType.NUMERIC;
+    if (inputTypeString.equals(BOOLEAN_FIELD)) return FieldInputType.BOOLEAN;
     if (inputTypeString.equals("duration-field")) return FieldInputType.DURATION;
     if (inputTypeString.equals(TEMPORAL_FIELD)) return FieldInputType.TEMPORAL;
     if (inputTypeString.equals(RADIO_FIELD)) return FieldInputType.RADIO;

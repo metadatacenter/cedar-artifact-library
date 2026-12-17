@@ -1,7 +1,9 @@
 package org.metadatacenter.artifacts.model.reader;
 
 import org.metadatacenter.artifacts.model.core.fields.TemporalGranularity;
+import org.metadatacenter.artifacts.model.core.fields.BooleanDefaultValue;
 import org.metadatacenter.artifacts.model.core.fields.DurationDefaultValue;
+import org.metadatacenter.artifacts.model.core.fields.constraints.BooleanValueConstraints;
 import org.metadatacenter.artifacts.model.core.fields.constraints.DurationValueConstraints;
 import org.metadatacenter.artifacts.model.valueconstraint.ValueConstraintRules.TemporalRules;
 import org.metadatacenter.model.validation.TextPolicy;
@@ -87,13 +89,33 @@ final class JsonValueConstraintsReader {
       } else {
         multipleChoice = fieldInputType == FieldInputType.CHECKBOX;
       }
+      if (fieldInputType.isBoolean()) {
+        if (!vcNode.path(VALUE_CONSTRAINTS_REQUIRED_VALUE).isBoolean())
+          throw new ArtifactParseException("Expected Boolean requiredValue", VALUE_CONSTRAINTS_REQUIRED_VALUE, vcPath);
+        if (!ValueConstraintRulesReader.isBoolean(vcNode.path("booleanType").asText()))
+          throw new ArtifactParseException("Expected xsd:boolean", "booleanType", vcPath);
+        for (var keys = vcNode.fieldNames(); keys.hasNext();) {
+          String key = keys.next();
+          if (key.equals("booleanType")) continue;
+          if (!List.of("requiredValue", "recommendedValue", "defaultValue").contains(key) || !vcNode.path(key).isBoolean())
+            throw new ArtifactParseException("Invalid Boolean setting", key, vcPath);
+        }
+        for (String key : List.of("dateType", "inputTimeFormat", "inputTimeZone", "timezoneEnabled", "temporalGranularity", "granularity"))
+          if (sourceNode.path("_ui").has(key))
+            throw new ArtifactParseException("Boolean has no clock settings", key, path);
+        return Optional.of(BooleanValueConstraints.create(new org.metadatacenter.artifacts.model.valueconstraint.ValueConstraintRules.BooleanRules(),
+          vcNode.has("defaultValue") ? Optional.of(new BooleanDefaultValue(vcNode.path("defaultValue").booleanValue()))
+            : Optional.empty(), requiredValue, recommendedValue, false));
+      }
+      if (vcNode.has("booleanType"))
+        throw new ArtifactParseException("Expected Boolean field", "booleanType", vcPath);
       if (fieldInputType.isDuration()) {
         if (!ValueConstraintRulesReader.isDuration(vcNode.path("durationType").asText()))
           throw new ArtifactParseException("Expected xsd:duration", "durationType", vcPath);
         var values = new java.util.LinkedHashMap<String, Object>();
         for (var keys = vcNode.fieldNames(); keys.hasNext();) {
           String key = keys.next();
-          if (List.of("durationType", "requiredValue", "recommendedValue", "multipleChoice").contains(key)) continue;
+          if (List.of("durationType", "requiredValue", "recommendedValue").contains(key)) continue;
           if ((!ValueConstraintRulesReader.DURATION_KEYS.contains(key) && !key.equals("defaultValue"))
             || !vcNode.path(key).isTextual())
             throw new ArtifactParseException("Invalid duration setting", key, vcPath);

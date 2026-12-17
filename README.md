@@ -215,7 +215,7 @@ TemplateSchemaArtifact templateSchemaArtifact = TemplateSchemaArtifact.builder()
 The sealed `FieldSchemaArtifact` hierarchy currently contains these field types:
 
 <!-- field-types:start -->
-- General inputs: `TextField`, `TextAreaField`, `DurationField`, `TemporalField`, `NumericField`,
+- General inputs: `TextField`, `TextAreaField`, `BooleanField`, `DurationField`, `TemporalField`, `NumericField`,
   `ControlledTermField`, `RadioField`, `CheckboxField`, `ListField`, `LinkField`, `PhoneNumberField`,
   `EmailField`, and `AttributeValueField`.
 - Static content: `PageBreakField`, `SectionBreakField`, `ImageField`, `YouTubeField`, and `RichTextField`.
@@ -271,6 +271,19 @@ An example numeric field representing the percentage of a treatment completed an
       withMaxValue(100).
       withDefaultValue(0).
       build();
+```
+
+### Creating Boolean Fields
+
+A Boolean answer is a native `true` or `false`. Use `booleanValue()` to read it. A completed blank has
+`@type` set to `xsd:boolean` and `@value` set to null. Completing an existing record leaves blanks unanswered
+even when the field has a default. TSV exports write `false` for a negative default and leave an unset cell empty.
+
+<!-- readme-test: compile -->
+```java
+    BooleanField frozen = BooleanField.builder().withName("Frozen").withDefaultValue(false).build();
+    BooleanFieldInstance no = BooleanFieldInstance.builder().withValue(false).build();
+    BooleanFieldInstance blank = BooleanFieldInstance.builder().build();
 ```
 
 ### Creating Duration Fields

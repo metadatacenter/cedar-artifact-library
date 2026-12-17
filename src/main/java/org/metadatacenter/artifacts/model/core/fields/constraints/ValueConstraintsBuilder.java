@@ -4,7 +4,7 @@ public sealed interface ValueConstraintsBuilder permits
   TextValueConstraints.TextValueConstraintsBuilder,
   NumericValueConstraints.NumericValueConstraintsBuilder,
   ControlledTermValueConstraints.ControlledTermValueConstraintsBuilder,
-  DurationValueConstraints.DurationValueConstraintsBuilder, TemporalValueConstraints.TemporalValueConstraintsBuilder,
+  BooleanValueConstraints.BooleanValueConstraintsBuilder, DurationValueConstraints.DurationValueConstraintsBuilder, TemporalValueConstraints.TemporalValueConstraintsBuilder,
   LinkValueConstraints.LinkValueConstraintsBuilder,
   EmailValueConstraints.EmailValueConstraintsBuilder,
   PhoneNumberValueConstraints.PhoneNumberValueConstraintsBuilder
@@ -21,6 +21,8 @@ public sealed interface ValueConstraintsBuilder permits
       return NumericValueConstraints.builder(valueConstraints.asNumericValueConstraints());
     else if (valueConstraints instanceof ControlledTermValueConstraints)
       return ControlledTermValueConstraints.builder(valueConstraints.asControlledTermValueConstraints());
+    else if (valueConstraints instanceof BooleanValueConstraints)
+      return BooleanValueConstraints.builder(valueConstraints.asBooleanValueConstraints());
     else if (valueConstraints instanceof DurationValueConstraints)
       return DurationValueConstraints.builder(valueConstraints.asDurationValueConstraints());
     else if (valueConstraints instanceof TemporalValueConstraints)

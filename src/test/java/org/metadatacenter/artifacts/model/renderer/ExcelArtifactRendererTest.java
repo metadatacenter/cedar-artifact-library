@@ -320,6 +320,17 @@ class ExcelArtifactRendererTest {
     }
   }
 
+  @Test void booleanDefaultIsANativeCellAndPlainTsv() throws Exception {
+    var template = template().withFieldSchema(org.metadatacenter.artifacts.model.core.BooleanField.builder()
+      .withName("Frozen").withDefaultValue(false).build()).build();
+    try (var workbook = render(template)) {
+      var cell = workbook.getSheetAt(0).getRow(1).getCell(0);
+      assertEquals(CellType.BOOLEAN, cell.getCellType());
+      assertEquals(false, cell.getBooleanCellValue());
+    }
+    assertEquals("Frozen" + EOL + "false" + EOL, tsv(template));
+  }
+
   @Test void defaultsFillTheFirstRowBelowTheHeader() throws Exception {
     var template = template()
         .withFieldSchema(TextField.builder().withName("Title").withDefaultValue("Untitled").build())

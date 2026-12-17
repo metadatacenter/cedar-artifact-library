@@ -644,6 +644,12 @@ public class YamlArtifactRenderer implements ArtifactRenderer<LinkedHashMap<Stri
   {
     LinkedHashMap<String, Object> fieldInstanceArtifactRendering = new LinkedHashMap<>();
 
+    if (fieldInstanceArtifact instanceof BooleanFieldInstance answer) {
+      fieldInstanceArtifactRendering.put(DATATYPE, "xsd:boolean");
+      fieldInstanceArtifactRendering.put(VALUE, answer.booleanValue().orElse(null));
+      return fieldInstanceArtifactRendering;
+    }
+
     // An unset field instance — no @value, no @id, no label/notation/prefLabel — is omitted
     // from YAML entirely: it renders to an empty map here and the parent renderer elides the
     // child. No `{}`, no `value: null`, and not even a bare datatype seed (the datatype is
@@ -1115,7 +1121,9 @@ public class YamlArtifactRenderer implements ArtifactRenderer<LinkedHashMap<Stri
   private void renderCoreValueConstraints(ValueConstraints valueConstraints, FieldUi fieldUi,
     LinkedHashMap<String, Object> rendering)
   {
-    if (valueConstraints instanceof DurationValueConstraints duration) {
+    if (valueConstraints instanceof BooleanValueConstraints bool) {
+      rendering.putAll(ValueConstraintRulesRenderer.render(bool.rules()));
+    } else if (valueConstraints instanceof DurationValueConstraints duration) {
       rendering.putAll(ValueConstraintRulesRenderer.render(duration.rules()));
     } else if (valueConstraints instanceof NumericValueConstraints) {
       NumericValueConstraints numericValueConstraints = (NumericValueConstraints)valueConstraints;
@@ -1153,6 +1161,8 @@ public class YamlArtifactRenderer implements ArtifactRenderer<LinkedHashMap<Stri
         // Link / ext-* identifier default: a bare URI under `default:` (the reader reads it
         // back via readLinkDefaultValue).
         rendering.put(DEFAULT, defaultValue.asLinkDefaultValue().value().toString());
+      } else if (defaultValue.isBooleanDefaultValue()) {
+        rendering.put(DEFAULT, defaultValue.asBooleanDefaultValue().value());
       } else if (defaultValue.isDurationDefaultValue()) {
         rendering.put(DEFAULT, defaultValue.asDurationDefaultValue().value());
       } else if (defaultValue.isTemporalDefaultValue()) {
@@ -1468,6 +1478,8 @@ public class YamlArtifactRenderer implements ArtifactRenderer<LinkedHashMap<Stri
         return DOI_FIELD;
       case NUMERIC:
         return NUMERIC_FIELD;
+      case BOOLEAN:
+        return BOOLEAN_FIELD;
       case DURATION:
         return DURATION_FIELD;
       case TEMPORAL:

@@ -4,7 +4,7 @@ package org.metadatacenter.artifacts.model.core.fields;
 import com.fasterxml.jackson.annotation.JsonIgnore;
 
 public sealed interface DefaultValue<T> permits TextDefaultValue, NumericDefaultValue, ControlledTermDefaultValue,
-  DurationDefaultValue, TemporalDefaultValue, LinkDefaultValue, EmailDefaultValue, PhoneNumberDefaultValue
+  BooleanDefaultValue, DurationDefaultValue, TemporalDefaultValue, LinkDefaultValue, EmailDefaultValue, PhoneNumberDefaultValue
 {
    @JsonIgnore
    DefaultValueType getValueType();
@@ -17,6 +17,9 @@ public sealed interface DefaultValue<T> permits TextDefaultValue, NumericDefault
 
    @JsonIgnore
    default boolean isNumericDefaultValue() { return getValueType() == DefaultValueType.NUMERIC; }
+
+   @JsonIgnore
+   default boolean isBooleanDefaultValue() { return getValueType() == DefaultValueType.BOOLEAN; }
 
    @JsonIgnore
    default boolean isDurationDefaultValue() { return getValueType() == DefaultValueType.DURATION; }
@@ -69,6 +72,14 @@ public sealed interface DefaultValue<T> permits TextDefaultValue, NumericDefault
       else
          throw new ClassCastException(
            "Cannot convert " + this.getClass().getName() + " to " + ControlledTermDefaultValue.class.getName());
+   }
+
+   default BooleanDefaultValue asBooleanDefaultValue()
+   {
+      if (getValueType() == DefaultValueType.BOOLEAN)
+         return (BooleanDefaultValue)this;
+      else
+         throw new ClassCastException("Cannot convert " + this.getClass().getName() + " to " + BooleanDefaultValue.class.getName());
    }
 
    default DurationDefaultValue asDurationDefaultValue()

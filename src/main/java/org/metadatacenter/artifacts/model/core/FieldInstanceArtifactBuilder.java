@@ -6,7 +6,7 @@ import java.util.List;
 import java.util.Optional;
 
 public abstract sealed class FieldInstanceArtifactBuilder permits TextFieldInstance.TextFieldInstanceBuilder,
-    TextAreaFieldInstance.TextAreaFieldInstanceBuilder, DurationFieldInstance.DurationFieldInstanceBuilder, TemporalFieldInstance.TemporalFieldInstanceBuilder,
+    TextAreaFieldInstance.TextAreaFieldInstanceBuilder, BooleanFieldInstance.BooleanFieldInstanceBuilder, DurationFieldInstance.DurationFieldInstanceBuilder, TemporalFieldInstance.TemporalFieldInstanceBuilder,
     NumericFieldInstance.NumericFieldInstanceBuilder, ControlledTermFieldInstance.ControlledTermFieldInstanceBuilder,
     LinkFieldInstance.LinkFieldInstanceBuilder, RorFieldInstance.RorFieldInstanceBuilder,
     OrcidFieldInstance.OrcidFieldInstanceBuilder, PfasFieldInstance.PfasFieldInstanceBuilder,

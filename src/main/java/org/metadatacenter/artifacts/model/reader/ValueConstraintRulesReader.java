@@ -48,7 +48,7 @@ final class ValueConstraintRulesReader
     "defaultValue", "default", "required", "recommended", "multiple", "isMultiple", "minItems", "maxItems", "hidden",
     "_ui", "ui", "children", "configuration", "valueRecommendation", "continuePreviousLine", "actions", "literals",
     "properties", "constraint", "_valueConstraintRef", "numberType", "unitOfMeasure", "decimalPlace", "ontologies",
-    "classes", "branches", "valueSets", "durationType", "temporalType", "inputTimeFormat", "inputTimeZone", "temporalGranularity");
+    "classes", "branches", "valueSets", "booleanType", "durationType", "temporalType", "inputTimeFormat", "inputTimeZone", "temporalGranularity");
   /** Experimental spellings of the binding that the grammar does not accept. */
   static final Set<String> REJECTED_ALIASES = Set.of("value-domain", "valueDomain", "constraintIri", "constraintId");
   /** Coded entry kinds a later increment may add. Each is refused rather than read as something else. */
@@ -98,6 +98,10 @@ final class ValueConstraintRulesReader
         requireFamily(rules, CODED_KEYS, datatype, basePath);
         return new ValueConstraintRules.CodedRules(readCodedEntries(rules.get("values"), basePath));
       }
+      if (isBoolean(datatype)) {
+        requireFamily(rules, Set.of(), datatype, basePath);
+        return new ValueConstraintRules.BooleanRules();
+      }
       if (isDuration(datatype)) {
         requireFamily(rules, DURATION_KEYS, datatype, basePath);
         return duration(rules, basePath);
@@ -117,7 +121,7 @@ final class ValueConstraintRulesReader
     }
     throw new ValueConstraintParseException(ValueConstraintFailure.UNSUPPORTED_DATATYPE,
       "unsupported datatype \"" + datatype + "\"; should be " + ValueConstraintModel.STRING_DATATYPE + ", "
-        + ValueConstraintModel.IRI_DATATYPE + ", xsd:duration, a numeric datatype or a temporal datatype",
+        + ValueConstraintModel.IRI_DATATYPE + ", xsd:boolean, xsd:duration, a numeric datatype or a temporal datatype",
       ValueConstraintModel.DATATYPE, basePath);
   }
 
@@ -203,6 +207,11 @@ final class ValueConstraintRulesReader
       return Optional.of(number);
     return Optional.of(number.longValue() >= Integer.MIN_VALUE && number.longValue() <= Integer.MAX_VALUE
       ? (Number)number.intValue() : (Number)number.longValue());
+  }
+
+  static boolean isBoolean(String datatype)
+  {
+    return XsdDatatype.BOOLEAN.getText().equals(datatype) || XsdDatatype.BOOLEAN.toUri().toString().equals(datatype);
   }
 
   static boolean isDuration(String datatype)

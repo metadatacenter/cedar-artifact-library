@@ -11,6 +11,7 @@ public class YamlConstants
   public static final String CONTROLLED_TERM_FIELD = "controlled-term-field";
   public static final String TEXT_AREA_FIELD = "text-area-field";
   public static final String NUMERIC_FIELD = "numeric-field";
+  public static final String BOOLEAN_FIELD = "boolean-field";
   public static final String DURATION_FIELD = "duration-field";
   public static final String TEMPORAL_FIELD = "temporal-field";
   public static final String RADIO_FIELD = "radio-field";
@@ -35,7 +36,7 @@ public class YamlConstants
   public static final String STATIC_YOUTUBE_FIELD = "static-youtube-video";
 
   public static final Set<String> FIELD_TYPES = Set.of(TEXT_FIELD, CONTROLLED_TERM_FIELD, TEXT_AREA_FIELD,
-    NUMERIC_FIELD, DURATION_FIELD, TEMPORAL_FIELD, RADIO_FIELD, CHECKBOX_FIELD, SINGLE_SELECT_LIST_FIELD, MULTI_SELECT_LIST_FIELD,
+    NUMERIC_FIELD, BOOLEAN_FIELD, DURATION_FIELD, TEMPORAL_FIELD, RADIO_FIELD, CHECKBOX_FIELD, SINGLE_SELECT_LIST_FIELD, MULTI_SELECT_LIST_FIELD,
     PHONE_FIELD, EMAIL_FIELD, ATTRIBUTE_VALUE_FIELD, STATIC_PAGE_BREAK, STATIC_SECTION_BREAK, STATIC_IMAGE,
     STATIC_RICH_TEXT, STATIC_YOUTUBE_FIELD, LINK_FIELD, ROR_FIELD, ORCID_FIELD, PFAS_FIELD, RRID_FIELD,
     NIH_GRANT_ID_FIELD, PUBMED_FIELD, DOI_FIELD);

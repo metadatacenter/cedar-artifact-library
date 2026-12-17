@@ -1,6 +1,8 @@
 package org.metadatacenter.artifacts.model.valueconstraint;
 
+import org.metadatacenter.artifacts.model.core.BooleanField;
 import org.metadatacenter.artifacts.model.core.DurationField;
+import org.metadatacenter.artifacts.model.core.fields.constraints.BooleanValueConstraints;
 import org.metadatacenter.artifacts.model.core.fields.constraints.DurationValueConstraints;
 import org.metadatacenter.artifacts.model.core.ControlledTermField;
 import org.metadatacenter.artifacts.model.core.FieldSchemaArtifact;
@@ -20,7 +22,7 @@ import java.util.Optional;
 /**
  * The rules a bound field keeps, whichever reader, builder or projection made it.
  *
- * <p>Five field families can bind: a duration field to a duration rule, a text field to a string rule, a numeric field to a numeric rule, a temporal
+ * <p>Six field families can bind: a Boolean field to a Boolean rule, a duration field to a duration rule, a text field to a string rule, a numeric field to a numeric rule, a temporal
  * field to a temporal rule and a controlled-term field to a coded rule. A field with an unresolved binding holds none of its source's rules, so
  * that an unresolved field is never mistaken for an unconstrained one or for a resolved one. A field with a
  * snapshot holds the rules beside its own settings and never legacy {@code actions} or literal choices, which no
@@ -33,7 +35,7 @@ public final class ValueConstraintBindings
   /** The kinds of field that can bind. */
   public enum BindableKind
   {
-    TEXT("text-field"), NUMERIC("numeric-field"), DURATION("duration-field"), TEMPORAL("temporal-field"),
+    TEXT("text-field"), NUMERIC("numeric-field"), BOOLEAN("boolean-field"), DURATION("duration-field"), TEMPORAL("temporal-field"),
     CONTROLLED_TERM("controlled-term-field");
 
     private final String yamlType;
@@ -58,6 +60,7 @@ public final class ValueConstraintBindings
       return Optional.of(BindableKind.NUMERIC);
     if (field instanceof TextField)
       return Optional.of(BindableKind.TEXT);
+    if (field instanceof BooleanField) return Optional.of(BindableKind.BOOLEAN);
     if (field instanceof DurationField) return Optional.of(BindableKind.DURATION);
     if (field instanceof TemporalField)
       return Optional.of(BindableKind.TEMPORAL);
@@ -70,6 +73,7 @@ public final class ValueConstraintBindings
     return switch (kind) {
       case TEXT -> rules instanceof ValueConstraintRules.StringRules;
       case NUMERIC -> rules instanceof ValueConstraintRules.NumericRules;
+      case BOOLEAN -> rules instanceof ValueConstraintRules.BooleanRules;
       case DURATION -> rules instanceof ValueConstraintRules.DurationRules;
       case TEMPORAL -> rules instanceof ValueConstraintRules.TemporalRules;
       case CONTROLLED_TERM -> rules instanceof ValueConstraintRules.CodedRules;
@@ -107,6 +111,11 @@ public final class ValueConstraintBindings
           || numeric.decimalPlace().isPresent() || numeric.unitOfMeasure().isPresent()
           || numeric.numberType() != XsdNumericDatatype.DECIMAL))
           throw mixed("an unresolved bound numeric field must not state numeric rules", "numberType");
+      }
+      case BOOLEAN -> {
+        if (!(constraints instanceof BooleanValueConstraints))
+          throw new ValueConstraintException(ValueConstraintFailure.MALFORMED_SNAPSHOT,
+            "Expected Boolean constraints", "/_valueConstraints");
       }
       case DURATION -> {
         if (!(constraints instanceof DurationValueConstraints duration))

@@ -153,6 +153,21 @@ public class StrictValueConstraintFreezerTest {
     return doc;
   }
 
+  @Test public void booleanPublicationIsDatatypeOnly() {
+    for (String datatype : List.of("xsd:boolean", "http://www.w3.org/2001/XMLSchema#boolean")) {
+      ObjectNode draft = draftEnvelope("000000000042", "Observation");
+      ObjectNode rules = draft.putObject("_valueConstraints").put("datatype", datatype);
+      StrictValueConstraintFreezer.freeze(draft, resolverOf(Map.of(), Map.of()), (a, v) -> {
+        throw new AssertionError("A Boolean definition has no terminology source");
+      });
+      assertTrue(StrictValueConstraintFreezer.isFrozenPublication(draft, publishCopy(draft, "1.0.0")));
+      rules.put("defaultValue", false);
+      assertThrows(IllegalStateException.class, () -> StrictValueConstraintFreezer.freeze(
+        draft, resolverOf(Map.of(), Map.of()), (a, v) -> true));
+      assertFalse(StrictValueConstraintFreezer.isFrozenPublication(draft, publishCopy(draft, "1.0.0")));
+    }
+  }
+
   @Test public void temporalDraftsHaveNothingToFreezeAndPublishUnchanged() {
     for (String datatype : List.of("xsd:date", "xsd:time", "xsd:dateTime")) {
       ObjectNode draft = temporalDraft(datatype);

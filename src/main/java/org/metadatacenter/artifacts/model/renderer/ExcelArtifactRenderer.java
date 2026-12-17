@@ -136,6 +136,9 @@ public class ExcelArtifactRenderer {
       fieldDescription = "(Required) " + fieldDescription;
     }
 
+    if (fieldSchemaArtifact.fieldUi().isDuration()) {
+      fieldDescription += "\nEnter xsd:duration text such as P42D or -P1DT2H. Excel does not validate duration rules.";
+    }
     setCellComment(columnNameHeaderCell, fieldDescription);
 
     sheet.setDefaultColumnStyle(columnIndex, cellStyle);
@@ -151,7 +154,12 @@ public class ExcelArtifactRenderer {
       DefaultValue value = defaultValue.get();
       Cell dataCell = firstDataRow.createCell(columnIndex);
 
-      if (value.isTextDefaultValue()) {
+      if (value.isDurationDefaultValue()) {
+        dataCell.setCellStyle(cellStyle);
+        dataCell.setCellValue(value.asDurationDefaultValue().value());
+      } else if (value.isBooleanDefaultValue()) {
+        dataCell.setCellValue(value.asBooleanDefaultValue().value());
+      } else if (value.isTextDefaultValue()) {
         TextDefaultValue textDefaultValue = value.asTextDefaultValue();
         dataCell.setCellValue(textDefaultValue.value());
       } else if (value.isNumericDefaultValue()) {
@@ -213,6 +221,7 @@ public class ExcelArtifactRenderer {
     FieldUi fieldUi = fieldSchemaArtifact.fieldUi();
     Optional<ValueConstraints> valueConstraints = fieldSchemaArtifact.valueConstraints();
 
+    if (fieldUi.isBoolean()) return "Enter TRUE or FALSE.";
     // Only some fields have validation constraints that we can create messages for
     if (valueConstraints.isPresent()) {
       if (valueConstraints.get() instanceof TextValueConstraints) {
@@ -270,6 +279,8 @@ public class ExcelArtifactRenderer {
   private Optional<DataValidationConstraint> createDataValidationConstraint(
       FieldSchemaArtifact fieldSchemaArtifact, DataValidationHelper dataValidationHelper) {
     String fieldKey = fieldSchemaArtifact.name();
+    if (fieldSchemaArtifact.fieldUi().isBoolean())
+      return Optional.of(dataValidationHelper.createExplicitListConstraint(new String[]{"TRUE", "FALSE"}));
     int validationType = getValidationType(fieldSchemaArtifact);
 
     // Only some fields have validation constraints that we can act on
@@ -498,7 +509,7 @@ public class ExcelArtifactRenderer {
     FieldInputType fieldInputType = fieldUi.inputType();
     Optional<ValueConstraints> valueConstraints = fieldSchemaArtifact.valueConstraints();
 
-    if (fieldInputType == FieldInputType.PHONE_NUMBER || fieldInputType == FieldInputType.SECTION_BREAK
+    if (fieldInputType == FieldInputType.DURATION || fieldInputType == FieldInputType.PHONE_NUMBER || fieldInputType == FieldInputType.SECTION_BREAK
         || fieldInputType == FieldInputType.PAGE_BREAK
         || fieldInputType == FieldInputType.RICHTEXT || fieldInputType == FieldInputType.EMAIL
         || fieldInputType == FieldInputType.IMAGE || fieldInputType == FieldInputType.LINK
@@ -661,7 +672,9 @@ public class ExcelArtifactRenderer {
     DataFormat dataFormat = workbook.createDataFormat();
     CellStyle cellStyle = workbook.createCellStyle();
 
-    if (fieldUi.isNumeric()) {
+    if (fieldUi.isDuration()) {
+      cellStyle.setDataFormat(dataFormat.getFormat("@"));
+    } else if (fieldUi.isNumeric()) {
       if (valueConstraints.isPresent()) {
         NumericValueConstraints numericValueConstraints = valueConstraints.get().asNumericValueConstraints();
         String formatString = getNumericFormatString(fieldKey, numericValueConstraints.numberType(),

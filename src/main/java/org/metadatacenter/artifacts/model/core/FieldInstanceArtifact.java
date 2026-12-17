@@ -13,7 +13,7 @@ import static org.metadatacenter.artifacts.model.core.ValidationHelper.validateO
 import static org.metadatacenter.model.ModelNodeNames.*;
 
 public sealed interface FieldInstanceArtifact extends ChildInstanceArtifact permits TextFieldInstance,
-    TextAreaFieldInstance, DurationFieldInstance, TemporalFieldInstance, NumericFieldInstance,
+    TextAreaFieldInstance, BooleanFieldInstance, DurationFieldInstance, TemporalFieldInstance, NumericFieldInstance,
     EmailFieldInstance, CheckboxFieldInstance, ListFieldInstance, PhoneNumberFieldInstance, RadioFieldInstance,
     ControlledTermFieldInstance, LinkFieldInstance, RorFieldInstance, OrcidFieldInstance, PfasFieldInstance,
     RridFieldInstance, PubMedFieldInstance, NihGrantIdFieldInstance, DoiFieldInstance, FieldInstanceArtifactRecord {
@@ -55,7 +55,7 @@ public sealed interface FieldInstanceArtifact extends ChildInstanceArtifact perm
       Optional<String> preferredLabel, Optional<String> language, boolean carriesValueKey, Set<String> statedNulls) {
     // A plain duration literal identifies its own kind. Keep the generic transport record
     // for enriched literals so that labels, language and explicitly null keys survive.
-    if (carriesValueKey && jsonLdTypes.equals(List.of(DurationFieldInstance.TYPE)) && jsonLdIdIri.isEmpty()
+    if (carriesValueKey && DurationFieldInstance.hasDurationType(jsonLdTypes) && jsonLdIdIri.isEmpty()
         && label.isEmpty() && notation.isEmpty() && preferredLabel.isEmpty() && language.isEmpty() && statedNulls.isEmpty())
       return DurationFieldInstance.create(jsonLdTypes, jsonLdValue);
     Optional<URI> transportId = jsonLdIdIri.map(value -> {
@@ -75,6 +75,9 @@ public sealed interface FieldInstanceArtifact extends ChildInstanceArtifact perm
   Optional<URI> jsonLdId();
 
   Optional<String> jsonLdValue();
+
+  /** Native Boolean answer. A typed blank has an empty answer and carriesValueKey() true. */
+  default Optional<Boolean> booleanValue() { return Optional.empty(); }
 
   Optional<String> label();
 

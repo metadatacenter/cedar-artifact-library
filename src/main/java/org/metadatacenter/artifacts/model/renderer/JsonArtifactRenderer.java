@@ -10,6 +10,7 @@ import org.metadatacenter.artifacts.model.core.AnnotationValue;
 import org.metadatacenter.artifacts.model.core.Annotations;
 import org.metadatacenter.artifacts.model.core.ElementInstanceArtifact;
 import org.metadatacenter.artifacts.model.core.ElementSchemaArtifact;
+import org.metadatacenter.artifacts.model.core.BooleanFieldInstance;
 import org.metadatacenter.artifacts.model.core.FieldInstanceArtifact;
 import org.metadatacenter.artifacts.model.core.FieldSchemaArtifact;
 import org.metadatacenter.artifacts.model.core.IriAnnotationValue;
@@ -438,11 +439,17 @@ public class JsonArtifactRenderer implements ArtifactRenderer<ObjectNode> {
       if (fieldSchemaArtifact.hasIRIValue()) {
         rendering.put(JSON_SCHEMA_PROPERTIES, renderIRIFieldArtifactPropertiesJsonSchemaSpecification());
       } else {
-        rendering.put(JSON_SCHEMA_PROPERTIES, renderLiteralFieldArtifactPropertiesJsonSchemaSpecification());
+        if (fieldSchemaArtifact.fieldUi().isBoolean()) {
+          ObjectNode properties = rendering.putObject(JSON_SCHEMA_PROPERTIES);
+          properties.set(JSON_LD_TYPE, renderUriJsonSchemaTypeSpecification());
+          properties.putObject(JSON_LD_VALUE).putArray(JSON_SCHEMA_TYPE).add("boolean").add("null");
+        } else {
+          rendering.put(JSON_SCHEMA_PROPERTIES, renderLiteralFieldArtifactPropertiesJsonSchemaSpecification());
+        }
         rendering.put(JSON_SCHEMA_REQUIRED, MAPPER.createArrayNode());
         rendering.withArray(JSON_SCHEMA_REQUIRED).add(JSON_LD_VALUE);
 
-        if (fieldSchemaArtifact.fieldUi().isTemporal() || fieldSchemaArtifact.fieldUi().isDuration() || fieldSchemaArtifact.fieldUi().isNumeric()) {
+        if (fieldSchemaArtifact.fieldUi().isBoolean() || fieldSchemaArtifact.fieldUi().isTemporal() || fieldSchemaArtifact.fieldUi().isDuration() || fieldSchemaArtifact.fieldUi().isNumeric()) {
           rendering.withArray(JSON_SCHEMA_REQUIRED).add(JSON_LD_TYPE);
         }
       }
@@ -678,6 +685,8 @@ public class JsonArtifactRenderer implements ArtifactRenderer<ObjectNode> {
         objectNode.put(JSON_LD_ID, fieldInstanceArtifact.jsonLdIdIri().orElseThrow());
       }
 
+    } else if (fieldInstanceArtifact instanceof BooleanFieldInstance answer) {
+      objectNode.put(JSON_LD_VALUE, answer.booleanValue().orElse(null));
     } else if (fieldInstanceArtifact instanceof LiteralFieldInstance) {
       if (fieldInstanceArtifact.jsonLdValue().isEmpty()) {
         objectNode.putNull(JSON_LD_VALUE);

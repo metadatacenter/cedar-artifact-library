@@ -1,5 +1,6 @@
 package org.metadatacenter.artifacts.model.valueconstraint;
 
+import org.metadatacenter.artifacts.model.core.fields.constraints.BooleanValueConstraints;
 import org.metadatacenter.artifacts.model.core.fields.constraints.DurationValueConstraints;
 import org.metadatacenter.artifacts.model.core.ChildSchemaArtifact;
 import org.metadatacenter.artifacts.model.core.ElementSchemaArtifact;
@@ -90,6 +91,9 @@ public final class ValueConstraintProjection
         yield NumericValueConstraints.create(numeric.numberType(), numeric.minValue(), numeric.maxValue(),
           numeric.decimalPlaces(), numeric.unit(), defaultValue, required, recommended, multipleChoice);
       }
+      case BOOLEAN -> BooleanValueConstraints.create((ValueConstraintRules.BooleanRules) rules,
+        local.map(ValueConstraints::asBooleanValueConstraints).flatMap(BooleanValueConstraints::defaultValue),
+        required, recommended, multipleChoice);
       case DURATION -> DurationValueConstraints.create((ValueConstraintRules.DurationRules) rules,
         local.map(ValueConstraints::asDurationValueConstraints).flatMap(DurationValueConstraints::defaultValue),
         required, recommended, multipleChoice);
@@ -213,7 +217,7 @@ public final class ValueConstraintProjection
           && a.decimalPlace().equals(b.decimalPlace()) && sameNumber(a.minValue(), b.minValue())
           && sameNumber(a.maxValue(), b.maxValue());
       }
-      case DURATION, TEMPORAL -> storedRules(kind, stored).equals(storedRules(kind, effective));
+      case BOOLEAN, DURATION, TEMPORAL -> storedRules(kind, stored).equals(storedRules(kind, effective));
       case CONTROLLED_TERM -> {
         ControlledTermValueConstraints a = stored.asControlledTermValueConstraints();
         ControlledTermValueConstraints b = effective.asControlledTermValueConstraints();
@@ -277,6 +281,7 @@ public final class ValueConstraintProjection
         yield new ValueConstraintRules.NumericRules(number.numberType(), number.unitOfMeasure(),
           number.minValue(), number.maxValue(), number.decimalPlace());
       }
+      case BOOLEAN -> constraints.asBooleanValueConstraints().rules();
       case DURATION -> constraints.asDurationValueConstraints().rules();
       case TEMPORAL -> constraints.asTemporalValueConstraints().rules();
       case CONTROLLED_TERM -> {

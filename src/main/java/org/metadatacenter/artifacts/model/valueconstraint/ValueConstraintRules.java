@@ -89,6 +89,10 @@ public sealed interface ValueConstraintRules
     }
   }
 
+  record BooleanRules() implements ValueConstraintRules {
+    @Override public String datatype() { return org.metadatacenter.model.ModelNodeNames.XSD_BOOLEAN; }
+  }
+
   record DurationRules(Optional<String> minValue, Optional<String> maxValue,
     Optional<TemporalGranularity> coarsestGranularity, Optional<TemporalGranularity> finestGranularity)
     implements ValueConstraintRules
