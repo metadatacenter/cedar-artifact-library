@@ -29,7 +29,7 @@ import java.util.function.BiPredicate;
  * with {@code datatype} and typed {@code values} entries) and enforces strict publication
  * reproducibility:
  * <ul>
- *   <li>Every unpinned {@code ontology}, {@code branch}, and {@code valueSet} operand is resolved
+ *   <li>Every unpinned {@code ontology} and {@code branch} operand is resolved
  *       and pinned to its current release triple.</li>
  *   <li>Every pre-existing pin is preserved and verified via {@code pinExists(sourceAcronym, versionId)}.</li>
  *   <li>Explicit {@code class} operands without a pin are preserved as-is; if pinned, their pin is
@@ -62,7 +62,6 @@ public final class StrictValueConstraintFreezer {
   private static final String TYPE_ONTOLOGY = "ontology";
   private static final String TYPE_BRANCH = "branch";
   private static final String TYPE_CLASS = "class";
-  private static final String TYPE_VALUE_SET = "valueSet";
 
   private static final String SUPPORTED_SOURCE_SYSTEM = "bioportal";
 
@@ -137,7 +136,6 @@ public final class StrictValueConstraintFreezer {
     // A refresh may activate during publication. Repeated branches of the same ontology must
     // all see the first release resolved for this document.
     var ontologies = new java.util.HashMap<String, Optional<VersionSpec>>();
-    var collections = new java.util.HashMap<String, Optional<VersionSpec>>();
 
     for (int i = 0; i < values.size(); i++) {
       String entryPath = "/_valueConstraints/values/" + i;
@@ -153,9 +151,6 @@ public final class StrictValueConstraintFreezer {
         case TYPE_ONTOLOGY, TYPE_BRANCH ->
             planFreezeOrVerify(entry, operandType, entryPath, true,
                 name -> ontologies.computeIfAbsent(name, resolver::currentVersionByAcronym), pinExists, plannedPins);
-        case TYPE_VALUE_SET ->
-            planFreezeOrVerify(entry, operandType, entryPath, true,
-                name -> collections.computeIfAbsent(name, resolver::currentVersionByValueSetCollection), pinExists, plannedPins);
         case TYPE_CLASS ->
             planFreezeOrVerify(entry, operandType, entryPath, false,
                 ignored -> Optional.empty(), pinExists, plannedPins);
@@ -177,8 +172,8 @@ public final class StrictValueConstraintFreezer {
    *   <li>publication lifecycle ({@code bibo:status} transitioning from {@code bibo:draft} to
    *       {@code bibo:published}, and {@code pav:version} set to a valid version),</li>
    *   <li>last-modified provenance ({@code pav:lastUpdatedOn} and {@code oslc:modifiedBy}), and</li>
-   *   <li>permitted new version pins added to previously unpinned {@code ontology}, {@code branch},
-   *       and {@code valueSet} operands (with all such operands pinned in {@code candidate} and all
+   *   <li>permitted new version pins added to previously unpinned {@code ontology} and {@code branch}
+   *       operands (with all such operands pinned in {@code candidate} and all
    *       pre-existing pins unchanged).</li>
    * </ul>
    */
@@ -303,9 +298,8 @@ public final class StrictValueConstraintFreezer {
       return false;
     }
 
-    // Match the two independent resolver caches in freeze. Existing pins remain independent.
+    // Match the ontology resolver cache in freeze. Existing pins remain independent.
     var ontologyPins = new java.util.HashMap<String, JsonNode>();
-    var collectionPins = new java.util.HashMap<String, JsonNode>();
     for (int i = 0; i < draftValuesNode.size(); i++) {
       JsonNode draftEntryNode = draftValuesNode.get(i);
       JsonNode candidateEntryNode = candidateValuesNode.get(i);
@@ -319,9 +313,8 @@ public final class StrictValueConstraintFreezer {
         return false;
       }
       if (isUnpinned(draft.get(VERSION)) && !isUnpinned(candidate.get(VERSION))) {
-        var pins = TYPE_VALUE_SET.equals(draft.path(TYPE).asText()) ? collectionPins : ontologyPins;
         JsonNode pin = candidate.path(VERSION);
-        JsonNode prior = pins.putIfAbsent(draft.path(SOURCE_ACRONYM).asText(), pin);
+        JsonNode prior = ontologyPins.putIfAbsent(draft.path(SOURCE_ACRONYM).asText(), pin);
         if (prior != null && !prior.equals(pin)) {
           return false;
         }
@@ -348,7 +341,7 @@ public final class StrictValueConstraintFreezer {
     JsonNode candidateVersion = candidateEntry.get(VERSION);
 
     switch (operandType) {
-      case TYPE_ONTOLOGY, TYPE_BRANCH, TYPE_VALUE_SET -> {
+      case TYPE_ONTOLOGY, TYPE_BRANCH -> {
         if (!isSupportedSourceSystem(draftEntry) || nonBlankText(draftEntry, SOURCE_ACRONYM).isEmpty()) {
           return false;
         }

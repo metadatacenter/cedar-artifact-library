@@ -92,8 +92,6 @@ final class ValueConstraintRulesRenderer
       builder.withClassValueConstraint(cls.constraint());
     else if (operand instanceof CodedOperand.BranchOperand branch)
       builder.withBranchValueConstraint(branch.constraint());
-    else if (operand instanceof CodedOperand.ValueSetOperand valueSet)
-      builder.withValueSetValueConstraint(valueSet.constraint());
     LinkedHashMap<String, Object> field = new YamlArtifactRenderer(true).renderFieldSchemaArtifact(builder.build());
     Object values = field.get("values");
     if (!(values instanceof List<?> list) || list.size() != 1 || !(list.get(0) instanceof Map<?, ?>))

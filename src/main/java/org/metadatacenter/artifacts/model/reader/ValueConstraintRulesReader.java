@@ -52,7 +52,7 @@ final class ValueConstraintRulesReader
   /** Experimental spellings of the binding that the grammar does not accept. */
   static final Set<String> REJECTED_ALIASES = Set.of("value-domain", "valueDomain", "constraintIri", "constraintId");
   /** Coded entry kinds a later increment may add. Each is refused rather than read as something else. */
-  private static final Set<String> CODED_ENTRY_TYPES = Set.of("ontology", "class", "branch", "valueSet");
+  private static final Set<String> CODED_ENTRY_TYPES = Set.of("ontology", "class", "branch");
   /** The one string a coded entry's version may be. It means the latest version, as an absent version does. */
   private static final String LATEST_VERSION = "latest";
 
@@ -273,10 +273,10 @@ final class ValueConstraintRulesReader
     Object type = entry.get("type");
     if (type == null)
       throw new ValueConstraintParseException(ValueConstraintFailure.INVALID_RULE,
-        "a coded entry states its type: ontology, class, branch or valueSet", "type", entryPath);
+        "a coded entry states its type: ontology, class or branch", "type", entryPath);
     if (!(type instanceof String typeName) || !CODED_ENTRY_TYPES.contains(typeName))
       throw new ValueConstraintParseException(ValueConstraintFailure.UNSUPPORTED_OPERATOR,
-        "unsupported coded entry type \"" + type + "\"; should be ontology, class, branch or valueSet", "type",
+        "unsupported coded entry type \"" + type + "\"; should be ontology, class or branch", "type",
         entryPath);
     if (entry.get("termMaxDepth") instanceof Number depth && depth.longValue() < 0)
       throw new ValueConstraintParseException(ValueConstraintFailure.INVALID_RULE,
@@ -314,8 +314,6 @@ final class ValueConstraintRulesReader
       return new CodedOperand.ClassOperand(constraints.classes().get(0));
     if (!constraints.branches().isEmpty())
       return new CodedOperand.BranchOperand(constraints.branches().get(0));
-    if (!constraints.valueSets().isEmpty())
-      return new CodedOperand.ValueSetOperand(constraints.valueSets().get(0));
     throw new ValueConstraintParseException(ValueConstraintFailure.INVALID_RULE, "unreadable coded entry", "",
       entryPath);
   }

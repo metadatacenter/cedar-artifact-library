@@ -226,15 +226,14 @@ public class StrictValueConstraintFreezerTest {
     }
   }
 
-  @Test public void freezesUnpinnedBranchOntologyAndValueSetPreservingAllData() {
+  @Test public void freezesUnpinnedBranchAndOntologyPreservingAllData() {
     ObjectNode branch = branchOperand("CL", "bioportal");
     ObjectNode ontology = ontologyOperand("DOID");
-    ObjectNode valueSet = valueSetOperand("HRAVS");
-    ObjectNode doc = codedDraft(branch, ontology, valueSet);
+    ObjectNode doc = codedDraft(branch, ontology);
 
     StrictValueConstraintFreezer.freeze(
         doc,
-        resolverOf(Map.of("CL", CL_V, "DOID", DOID_V), Map.of("HRAVS", HRAVS_V)),
+        resolverOf(Map.of("CL", CL_V, "DOID", DOID_V), Map.of()),
         (acronym, id) -> false);
 
     ArrayNode values = (ArrayNode) doc.get("_valueConstraints").get("values");
@@ -251,12 +250,14 @@ public class StrictValueConstraintFreezerTest {
     assertFalse(frozenOntology.get("version").has("declaredVersion"));
     assertEquals("http://purl.obolibrary.org/obo/DOID_0001",
         frozenOntology.get("exclusions").get(0).asText());
+  }
 
-    ObjectNode frozenVs = (ObjectNode) values.get(2);
-    assertEquals(HRAVS_V.id(), frozenVs.get("version").get("id").asText());
-    assertFalse(frozenVs.get("version").has("effectiveDate"));
-    assertFalse(frozenVs.get("version").has("declaredVersion"));
-    assertEquals(40, frozenVs.get("termCount").asInt());
+  @Test public void rejectsValueSetOperand() {
+    ObjectNode doc = codedDraft(valueSetOperand("HRAVS"));
+    assertThrows(IllegalStateException.class, () -> StrictValueConstraintFreezer.freeze(
+        doc,
+        resolverOf(Map.of(), Map.of("HRAVS", HRAVS_V)),
+        (acronym, id) -> true));
   }
 
   @Test public void freezesEveryUnpinnedRepresentation() {
@@ -485,15 +486,13 @@ public class StrictValueConstraintFreezerTest {
     ObjectNode existingPinned = ontologyOperand("DOID");
     existingPinned.putObject("version").put("id", "existing-doid-pin");
     ObjectNode unpinnedBranch = branchOperand("CL", "bioportal");
-    ObjectNode latestVs = valueSetOperand("HRAVS");
-    latestVs.put("version", "latest");
     ObjectNode explicitClass = classOperand("CL", "ols");
-    ObjectNode draft = codedDraft(existingPinned, unpinnedBranch, latestVs, explicitClass);
+    ObjectNode draft = codedDraft(existingPinned, unpinnedBranch, explicitClass);
 
     ObjectNode candidate = publishCopy(draft, "1.0.0");
     StrictValueConstraintFreezer.freeze(
         candidate,
-        resolverOf(Map.of("CL", CL_V), Map.of("HRAVS", HRAVS_V)),
+        resolverOf(Map.of("CL", CL_V), Map.of()),
         (a, v) -> "DOID".equals(a) && "existing-doid-pin".equals(v));
 
     assertTrue(StrictValueConstraintFreezer.isFrozenPublication(draft, candidate));

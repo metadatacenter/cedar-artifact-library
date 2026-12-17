@@ -8,7 +8,6 @@ import org.metadatacenter.artifacts.model.core.fields.constraints.ClassValueCons
 import org.metadatacenter.artifacts.model.core.fields.constraints.NumericValueConstraints;
 import org.metadatacenter.artifacts.model.core.fields.constraints.OntologyValueConstraint;
 import org.metadatacenter.artifacts.model.core.fields.constraints.TextValueConstraints;
-import org.metadatacenter.artifacts.model.core.fields.constraints.ValueSetValueConstraint;
 
 import java.util.List;
 import java.util.Objects;
@@ -21,7 +20,7 @@ import java.util.Optional;
  * rule is a text field's length and pattern. A numeric rule is a numeric field's datatype, unit, inclusive bounds
  * and precision. Duration rules bound the amount and its permitted components.
  * Temporal rules may also specify precision and time-zone permission. A coded rule is a controlled-term field's
- * ontology, class, branch and value-set entries, kept in the order the definition lists them. None holds a default,
+ * ontology, class and branch entries, kept in the order the definition lists them. None holds a default,
  * a requiredness, a presentation or any other setting of a field.
  */
 public sealed interface ValueConstraintRules
@@ -178,11 +177,6 @@ public sealed interface ValueConstraintRules
     record BranchOperand(BranchValueConstraint constraint) implements CodedOperand
     {
       public BranchOperand { Objects.requireNonNull(constraint, "constraint"); }
-    }
-
-    record ValueSetOperand(ValueSetValueConstraint constraint) implements CodedOperand
-    {
-      public ValueSetOperand { Objects.requireNonNull(constraint, "constraint"); }
     }
   }
 

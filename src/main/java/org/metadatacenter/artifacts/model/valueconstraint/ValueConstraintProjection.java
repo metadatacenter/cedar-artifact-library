@@ -20,7 +20,6 @@ import org.metadatacenter.artifacts.model.core.fields.constraints.OntologyValueC
 import org.metadatacenter.artifacts.model.core.fields.constraints.TemporalValueConstraints;
 import org.metadatacenter.artifacts.model.core.fields.constraints.TextValueConstraints;
 import org.metadatacenter.artifacts.model.core.fields.constraints.ValueConstraints;
-import org.metadatacenter.artifacts.model.core.fields.constraints.ValueSetValueConstraint;
 import org.jspecify.annotations.Nullable;
 import org.metadatacenter.artifacts.model.valueconstraint.ValueConstraintBindings.BindableKind;
 
@@ -107,7 +106,6 @@ public final class ValueConstraintProjection
       case CONTROLLED_TERM -> {
         ValueConstraintRules.CodedRules coded = (ValueConstraintRules.CodedRules) rules;
         List<OntologyValueConstraint> ontologies = new ArrayList<>();
-        List<ValueSetValueConstraint> valueSets = new ArrayList<>();
         List<ClassValueConstraint> classes = new ArrayList<>();
         List<BranchValueConstraint> branches = new ArrayList<>();
         for (ValueConstraintRules.CodedOperand operand : coded.values()) {
@@ -117,12 +115,10 @@ public final class ValueConstraintProjection
             classes.add(c.constraint());
           else if (operand instanceof ValueConstraintRules.CodedOperand.BranchOperand b)
             branches.add(b.constraint());
-          else if (operand instanceof ValueConstraintRules.CodedOperand.ValueSetOperand v)
-            valueSets.add(v.constraint());
         }
         Optional<ControlledTermDefaultValue> defaultValue = local.map(ValueConstraints::asControlledTermValueConstraints)
           .flatMap(ControlledTermValueConstraints::defaultValue);
-        yield ControlledTermValueConstraints.create(ontologies, valueSets, classes, branches, defaultValue, List.of(),
+        yield ControlledTermValueConstraints.create(ontologies, List.of(), classes, branches, defaultValue, List.of(),
           required, recommended, multipleChoice);
       }
     };
@@ -288,7 +284,6 @@ public final class ValueConstraintProjection
         var terms = constraints.asControlledTermValueConstraints();
         List<ValueConstraintRules.CodedOperand> values = new ArrayList<>();
         terms.ontologies().forEach(v -> values.add(new ValueConstraintRules.CodedOperand.OntologyOperand(v)));
-        terms.valueSets().forEach(v -> values.add(new ValueConstraintRules.CodedOperand.ValueSetOperand(v)));
         terms.classes().forEach(v -> values.add(new ValueConstraintRules.CodedOperand.ClassOperand(v)));
         terms.branches().forEach(v -> values.add(new ValueConstraintRules.CodedOperand.BranchOperand(v)));
         yield new ValueConstraintRules.CodedRules(values);

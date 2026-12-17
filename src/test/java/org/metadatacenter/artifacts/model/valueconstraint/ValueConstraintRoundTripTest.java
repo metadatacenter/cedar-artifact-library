@@ -17,6 +17,7 @@ import org.metadatacenter.artifacts.model.core.fields.constraints.ControlledTerm
 import org.metadatacenter.artifacts.model.core.fields.constraints.NumericValueConstraints;
 import org.metadatacenter.artifacts.model.core.fields.constraints.TextValueConstraints;
 import org.metadatacenter.artifacts.model.reader.JsonArtifactReader;
+import org.metadatacenter.artifacts.model.reader.ValueConstraintParseException;
 import org.metadatacenter.artifacts.model.tools.YamlSerializer;
 import org.metadatacenter.artifacts.model.reader.YamlArtifactReader;
 import org.metadatacenter.artifacts.model.reader.YamlValueConstraintReader;
@@ -183,10 +184,6 @@ class ValueConstraintRoundTripTest
         - type: ontology
           sourceAcronym: UBERON
           sourceName: Uber Anatomy Ontology
-        - type: valueSet
-          sourceAcronym: HRAVS
-          termBaseIri: https://purl.humanatlas.io/vocab/hravs#HRAVS_1000161
-          termBaseLabel: Area unit
         - type: branch
           sourceAcronym: CL
           sourceName: Cell Ontology
@@ -199,13 +196,30 @@ class ValueConstraintRoundTripTest
     List<ValueConstraintRules.CodedOperand> values = ((ValueConstraintRules.CodedRules)artifact.rules()).values();
     assertTrue(values.get(0) instanceof ValueConstraintRules.CodedOperand.ClassOperand);
     assertTrue(values.get(1) instanceof ValueConstraintRules.CodedOperand.OntologyOperand);
-    assertTrue(values.get(2) instanceof ValueConstraintRules.CodedOperand.ValueSetOperand);
-    assertTrue(values.get(3) instanceof ValueConstraintRules.CodedOperand.BranchOperand);
+    assertTrue(values.get(2) instanceof ValueConstraintRules.CodedOperand.BranchOperand);
 
     LinkedHashMap<String, Object> rendered = new YamlValueConstraintRenderer(false).renderValueConstraintArtifact(
       artifact);
     assertEquals(artifact, new YamlValueConstraintReader().readValueConstraintArtifact(rendered));
     assertEquals(artifact, jsonDefinition(new JsonValueConstraintRenderer().renderValueConstraintArtifact(artifact)));
+  }
+
+  @Test
+  void rejectsValueSetCodedEntryInStandaloneDefinition()
+  {
+    String source = """
+      type: value-constraint
+      name: Unsupported value set
+      modelVersion: 1.7.0
+      datatype: iri
+      values:
+        - type: valueSet
+          sourceAcronym: HRAVS
+          termBaseIri: https://purl.humanatlas.io/vocab/hravs#HRAVS_1000161
+          termBaseLabel: Area unit
+      """;
+    ValueConstraintParseException thrown = assertThrows(ValueConstraintParseException.class, () -> definition(source));
+    assertEquals(ValueConstraintFailure.UNSUPPORTED_OPERATOR, thrown.failure());
   }
 
   // Bound fields in YAML

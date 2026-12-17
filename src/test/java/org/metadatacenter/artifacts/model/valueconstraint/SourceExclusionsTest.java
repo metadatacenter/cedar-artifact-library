@@ -516,7 +516,7 @@ class SourceExclusionsTest
       modelVersion: 1.7.0
       datatype: iri
       values:
-      """.formatted(DEFINITION_ID) + operand("ontology", CELL1) + operand("external", RED);
+      """.formatted(DEFINITION_ID) + operand("ontology", CELL1) + operand("cell");
   }
 
   private static String boundFieldYaml()
@@ -571,7 +571,8 @@ class SourceExclusionsTest
     ObjectNode asJson = jsonOf(resolved);
     JsonNode constraints = asJson.get("_valueConstraints");
     assertEquals(expectedEntry("ontology", CELL1), constraints.get("ontologies").get(0));
-    assertEquals(expectedEntry("external", RED), constraints.get("valueSets").get(0));
+    assertEquals(expectedEntry("cell"), constraints.get("classes").get(0));
+    assertTrue(constraints.get("valueSets").isEmpty());
 
     FieldSchemaArtifact snapshot = readJsonField(asJson);
     assertEquals(resolved, snapshot);
@@ -589,10 +590,10 @@ class SourceExclusionsTest
 
     ObjectNode dropped = asJson.deepCopy();
     ((ObjectNode)dropped.get("_valueConstraints").get("ontologies").get(0)).remove("exclusions");
-    ObjectNode moved = asJson.deepCopy();
-    ((ObjectNode)moved.get("_valueConstraints").get("valueSets").get(0)).putArray("exclusions").add(CELL1);
+    ObjectNode added = asJson.deepCopy();
+    ((ArrayNode)added.get("_valueConstraints").get("ontologies").get(0).get("exclusions")).add(RED);
 
-    for (ObjectNode altered : List.of(dropped, moved)) {
+    for (ObjectNode altered : List.of(dropped, added)) {
       FieldSchemaArtifact field = readJsonField(altered);
       ValueConstraintException thrown = assertThrows(ValueConstraintException.class,
         () -> ValueConstraintProjection.resolve(field, resolver));

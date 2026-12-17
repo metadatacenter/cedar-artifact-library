@@ -326,15 +326,19 @@ class StrictValueConstraintFreezerRefusalTest {
     pinned((ObjectNode) values.get(1), CL_RELEASE);
     assertTrue(StrictValueConstraintFreezer.isFrozenPublication(draft, candidate));
 
-    // A collection has its own releases. An explicit user pin is also independent.
-    for (ObjectNode other : List.of(operand("valueSet", "CL", "bioportal"), pinned(branch(), "earlier"))) {
-      draft = codedDraft(branch(), other);
-      candidate = published(draft);
-      values = (ArrayNode) rules(candidate).get("values");
-      pinned((ObjectNode) values.get(0), CL_RELEASE);
-      pinned((ObjectNode) values.get(1), "earlier");
-      assertTrue(StrictValueConstraintFreezer.isFrozenPublication(draft, candidate));
-    }
+    // An explicit user pin is independent of the release resolved for an unpinned operand.
+    draft = codedDraft(branch(), pinned(branch(), "earlier"));
+    candidate = published(draft);
+    values = (ArrayNode) rules(candidate).get("values");
+    pinned((ObjectNode) values.get(0), CL_RELEASE);
+    pinned((ObjectNode) values.get(1), "earlier");
+    assertTrue(StrictValueConstraintFreezer.isFrozenPublication(draft, candidate));
+
+    // A valueSet operand is not supported on standalone value constraints.
+    ObjectNode vsDraft = codedDraft(operand("valueSet", "CL", "bioportal"));
+    ObjectNode vsCandidate = published(vsDraft);
+    pinned((ObjectNode) rules(vsCandidate).get("values").get(0), CL_RELEASE);
+    assertFalse(StrictValueConstraintFreezer.isFrozenPublication(vsDraft, vsCandidate));
   }
 
   @Test void malformedReleaseMetadataCannotLeaveAPartiallyFrozenDocument() {
