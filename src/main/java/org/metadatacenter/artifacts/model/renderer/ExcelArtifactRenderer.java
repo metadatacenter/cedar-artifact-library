@@ -266,7 +266,7 @@ public class ExcelArtifactRenderer {
         TemporalFieldUi temporalFieldUi = fieldUi.asTemporalFieldUi(); // TODO Temporary until we use typed switch
         XsdTemporalDatatype temporalType = temporalValueConstraints.temporalType();
         return getTemporalFormatString(fieldKey, temporalType, temporalFieldUi.temporalGranularity(),
-            temporalFieldUi.inputTimeFormat(), temporalFieldUi.timezoneEnabled());
+            temporalFieldUi.inputTimeFormat());
 
       } else {
         return "";
@@ -606,9 +606,10 @@ public class ExcelArtifactRenderer {
     return numericFormatString;
   }
 
+  // Excel serial dates have no time zone. The format describes local date and time components only.
   private String getTemporalFormatString(String fieldKey, XsdTemporalDatatype temporalType,
                                          TemporalGranularity temporalGranularity,
-                                         Optional<InputTimeFormat> inputTimeFormat, Optional<Boolean> timeZoneEnabled) {
+                                         Optional<InputTimeFormat> inputTimeFormat) {
     String temporalFormatString = "";
 
     if (temporalType == XsdTemporalDatatype.DATETIME) {
@@ -690,8 +691,7 @@ public class ExcelArtifactRenderer {
       if (valueConstraints.isPresent()) {
         TemporalValueConstraints temporalValueConstraints = valueConstraints.get().asTemporalValueConstraints();
         String formatString = getTemporalFormatString(fieldKey, temporalValueConstraints.temporalType(),
-            temporalFieldUi.temporalGranularity(), temporalFieldUi.inputTimeFormat(),
-            temporalFieldUi.timezoneEnabled());
+            temporalFieldUi.temporalGranularity(), temporalFieldUi.inputTimeFormat());
         cellStyle.setDataFormat(dataFormat.getFormat(formatString));
       }
     }

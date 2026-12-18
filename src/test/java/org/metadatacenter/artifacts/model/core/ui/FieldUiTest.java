@@ -52,4 +52,13 @@ public class FieldUiTest
     assertEquals(valueRecommendation, fieldUi.valueRecommendationEnabled());
     assertEquals(hidden, fieldUi.hidden());
   }
+
+  @Test
+  @SuppressWarnings("deprecation")
+  void legacyRecommendationSettersCannotEnableUnsupportedFieldTypes() {
+    assertFalse(NumericFieldUi.builder().withValueRecommendationEnabled(true).build().valueRecommendationEnabled());
+    assertFalse(TemporalFieldUi.builder()
+      .withTemporalGranularity(org.metadatacenter.artifacts.model.core.fields.TemporalGranularity.DAY)
+      .withValueRecommendationEnabled(true).build().valueRecommendationEnabled());
+  }
 }

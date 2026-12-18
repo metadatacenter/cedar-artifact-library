@@ -54,7 +54,6 @@ public non-sealed interface TemporalFieldUi extends FieldUi
     private Optional<Boolean> timezoneEnabled = Optional.empty();
     private boolean hidden = false;
     private boolean continuePreviousLine = false;
-    private boolean valueRecommendationEnabled = false;
 
     private TemporalFieldUiBuilder()
     {
@@ -101,9 +100,11 @@ public non-sealed interface TemporalFieldUi extends FieldUi
       return this;
     }
 
-    public TemporalFieldUiBuilder withValueRecommendationEnabled(boolean valueRecommendationEnabled)
+    /** @deprecated Recommendations apply to text fields only. Retained as a no-op for existing callers. */
+    @Deprecated
+    @SuppressWarnings("InlineMeSuggester") // Inlining this no-op can drop evaluation of the caller's argument.
+    public TemporalFieldUiBuilder withValueRecommendationEnabled(boolean ignored)
     {
-      this.valueRecommendationEnabled = valueRecommendationEnabled;
       return this;
     }
 
