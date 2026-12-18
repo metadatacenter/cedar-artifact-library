@@ -56,14 +56,18 @@ public final class TemplateVersionFreezer {
   private static void freezeConstraints(ObjectNode valueConstraints,
                                         ControlledTermVersionFreezer.VersionResolver resolver) {
     freezeEntries(valueConstraints.get("ontologies"),
-        e -> textValue(e, "acronym").flatMap(resolver::currentVersionByAcronym));
+        e -> textValue(e, "acronym").flatMap(a -> resolver.currentVersionByAcronym(sourceSystem(e), a)));
     freezeEntries(valueConstraints.get("branches"),
-        e -> textValue(e, "acronym").flatMap(resolver::currentVersionByAcronym));
+        e -> textValue(e, "acronym").flatMap(a -> resolver.currentVersionByAcronym(sourceSystem(e), a)));
     freezeEntries(valueConstraints.get("classes"),
         e -> textValue(e, "uri").flatMap(TemplateVersionFreezer::parseUri)
             .flatMap(resolver::currentVersionByClassUri));
     freezeEntries(valueConstraints.get("valueSets"),
-        e -> textValue(e, "vsCollection").flatMap(resolver::currentVersionByValueSetCollection));
+        e -> textValue(e, "vsCollection").flatMap(c -> resolver.currentVersionByValueSetCollection(sourceSystem(e), c)));
+  }
+
+  private static String sourceSystem(ObjectNode entry) {
+    return textValue(entry, "sourceSystem").orElse("bioportal");
   }
 
   private static void freezeEntries(JsonNode entries, Function<ObjectNode, Optional<VersionSpec>> resolve) {

@@ -63,7 +63,17 @@ public final class StrictValueConstraintFreezer {
   private static final String TYPE_BRANCH = "branch";
   private static final String TYPE_CLASS = "class";
 
-  private static final String SUPPORTED_SOURCE_SYSTEM = "bioportal";
+  private static final String DEFAULT_SOURCE_SYSTEM = "bioportal";
+
+  /**
+   * Verifies that a pre-existing pin exists for a {@code (sourceSystem, sourceAcronym, versionId)} triple.
+   */
+  @FunctionalInterface
+  public interface PinVerifier {
+    boolean exists(String sourceSystem, String sourceAcronym, String versionId);
+  }
+
+  private record SourceKey(String sourceSystem, String acronym) {}
 
   private static final Set<String> VERSION_KEYS = Set.of(
       VERSION_ID, VERSION_EFFECTIVE_DATE, VERSION_DECLARED_VERSION);
@@ -76,20 +86,39 @@ public final class StrictValueConstraintFreezer {
   private StrictValueConstraintFreezer() {}
 
   /**
-   * Strictly freezes a standalone value-constraint JSON document in place.
+   * Strictly freezes a standalone value-constraint JSON document in place using a BioPortal-only
+   * pin verifier (legacy callers that verify pins by acronym alone).
+   */
+  public static void freeze(ObjectNode document,
+                            ControlledTermVersionFreezer.VersionResolver resolver,
+                            BiPredicate<String, String> pinExists) {
+    Objects.requireNonNull(pinExists, "pinExists");
+    freezeInternal(document, resolver, (sourceSystem, acronym, versionId) -> pinExists.test(acronym, versionId), true);
+  }
+
+  /**
+   * Strictly freezes a standalone value-constraint JSON document in place across any locally
+   * resolvable source system.
    *
    * <p>All operands are validated, verified, and resolved before any mutation is applied so that
    * any failure leaves {@code document} completely unchanged.
    *
    * @param document  the standalone value-constraint JSON document
-   * @param resolver  resolves unpinned sources to their current {@link VersionSpec}
-   * @param pinExists verifies pre-existing pins, receiving {@code (sourceAcronym, versionId)}
+   * @param resolver  resolves unpinned {@code (sourceSystem, sourceAcronym)} sources to their current {@link VersionSpec}
+   * @param pinExists verifies pre-existing pins, receiving {@code (sourceSystem, sourceAcronym, versionId)}
    * @throws IllegalStateException if any operand is unsupported, malformed, unresolvable, or fails
    *                               pin verification
    */
   public static void freeze(ObjectNode document,
                             ControlledTermVersionFreezer.VersionResolver resolver,
-                            BiPredicate<String, String> pinExists) {
+                            PinVerifier pinExists) {
+    freezeInternal(document, resolver, pinExists, false);
+  }
+
+  private static void freezeInternal(ObjectNode document,
+                                     ControlledTermVersionFreezer.VersionResolver resolver,
+                                     PinVerifier pinExists,
+                                     boolean bioPortalOnly) {
     Objects.requireNonNull(document, "document");
     Objects.requireNonNull(resolver, "resolver");
     Objects.requireNonNull(pinExists, "pinExists");
@@ -133,9 +162,9 @@ public final class StrictValueConstraintFreezer {
 
     ArrayNode values = (ArrayNode) valuesNode;
     List<PlannedPin> plannedPins = new ArrayList<>();
-    // A refresh may activate during publication. Repeated branches of the same ontology must
+    // A refresh may activate during publication. Repeated branches of the same source must
     // all see the first release resolved for this document.
-    var ontologies = new java.util.HashMap<String, Optional<VersionSpec>>();
+    var ontologies = new java.util.HashMap<SourceKey, Optional<VersionSpec>>();
 
     for (int i = 0; i < values.size(); i++) {
       String entryPath = "/_valueConstraints/values/" + i;
@@ -149,10 +178,11 @@ public final class StrictValueConstraintFreezer {
 
       switch (operandType) {
         case TYPE_ONTOLOGY, TYPE_BRANCH ->
-            planFreezeOrVerify(entry, operandType, entryPath, true,
-                name -> ontologies.computeIfAbsent(name, resolver::currentVersionByAcronym), pinExists, plannedPins);
+            planFreezeOrVerify(entry, operandType, entryPath, true, bioPortalOnly,
+                key -> ontologies.computeIfAbsent(key, k -> resolver.currentVersionByAcronym(k.sourceSystem(), k.acronym())),
+                pinExists, plannedPins);
         case TYPE_CLASS ->
-            planFreezeOrVerify(entry, operandType, entryPath, false,
+            planFreezeOrVerify(entry, operandType, entryPath, false, bioPortalOnly,
                 ignored -> Optional.empty(), pinExists, plannedPins);
         default -> throw new IllegalStateException(
             "Unsupported coded operand type '" + operandType + "' at " + entryPath);
@@ -220,8 +250,9 @@ public final class StrictValueConstraintFreezer {
       String operandType,
       String entryPath,
       boolean mustPin,
-      java.util.function.Function<String, Optional<VersionSpec>> resolverFn,
-      BiPredicate<String, String> pinExists,
+      boolean bioPortalOnly,
+      java.util.function.Function<SourceKey, Optional<VersionSpec>> resolverFn,
+      PinVerifier pinExists,
       List<PlannedPin> plannedPins) {
     JsonNode versionNode = entry.get(VERSION);
     if (isUnpinned(versionNode)) {
@@ -229,11 +260,14 @@ public final class StrictValueConstraintFreezer {
         // Explicit class term without a pin: preserve untouched.
         return;
       }
-      requireSupportedSourceSystem(entry, entryPath);
+      if (bioPortalOnly) {
+        requireBioPortalSourceSystem(entry, entryPath);
+      }
+      String sourceSystem = normalizedSourceSystem(entry);
       String acronym = requireNonBlankText(entry, SOURCE_ACRONYM, entryPath);
-      VersionSpec resolved = resolverFn.apply(acronym)
+      VersionSpec resolved = resolverFn.apply(new SourceKey(sourceSystem, acronym))
           .orElseThrow(() -> new IllegalStateException(
-              "Unable to resolve current version for " + operandType + " '" + acronym
+              "Unable to resolve current version for " + operandType + " '" + sourceSystem + ":" + acronym
                   + "' at " + entryPath));
       ObjectNode pin = versionNode(entry, resolved);
       if (!isValidNewPin(pin)) {
@@ -246,11 +280,14 @@ public final class StrictValueConstraintFreezer {
 
     // Pre-existing pin: validate shape, source system, and verify via predicate.
     String versionId = requireValidExistingPinId(versionNode, entryPath);
-    requireSupportedSourceSystem(entry, entryPath);
+    if (bioPortalOnly) {
+      requireBioPortalSourceSystem(entry, entryPath);
+    }
+    String sourceSystem = normalizedSourceSystem(entry);
     String acronym = requireNonBlankText(entry, SOURCE_ACRONYM, entryPath);
-    if (!pinExists.test(acronym, versionId)) {
+    if (!pinExists.exists(sourceSystem, acronym, versionId)) {
       throw new IllegalStateException(
-          "Pinned version '" + versionId + "' for " + operandType + " '" + acronym
+          "Pinned version '" + versionId + "' for " + operandType + " '" + sourceSystem + ":" + acronym
               + "' at " + entryPath + " does not exist");
     }
   }
@@ -299,7 +336,7 @@ public final class StrictValueConstraintFreezer {
     }
 
     // Match the ontology resolver cache in freeze. Existing pins remain independent.
-    var ontologyPins = new java.util.HashMap<String, JsonNode>();
+    var ontologyPins = new java.util.HashMap<SourceKey, JsonNode>();
     for (int i = 0; i < draftValuesNode.size(); i++) {
       JsonNode draftEntryNode = draftValuesNode.get(i);
       JsonNode candidateEntryNode = candidateValuesNode.get(i);
@@ -314,7 +351,8 @@ public final class StrictValueConstraintFreezer {
       }
       if (isUnpinned(draft.get(VERSION)) && !isUnpinned(candidate.get(VERSION))) {
         JsonNode pin = candidate.path(VERSION);
-        JsonNode prior = ontologyPins.putIfAbsent(draft.path(SOURCE_ACRONYM).asText(), pin);
+        SourceKey key = new SourceKey(normalizedSourceSystem(draft), draft.path(SOURCE_ACRONYM).asText());
+        JsonNode prior = ontologyPins.putIfAbsent(key, pin);
         if (prior != null && !prior.equals(pin)) {
           return false;
         }
@@ -342,7 +380,7 @@ public final class StrictValueConstraintFreezer {
 
     switch (operandType) {
       case TYPE_ONTOLOGY, TYPE_BRANCH -> {
-        if (!isSupportedSourceSystem(draftEntry) || nonBlankText(draftEntry, SOURCE_ACRONYM).isEmpty()) {
+        if (nonBlankText(draftEntry, SOURCE_ACRONYM).isEmpty()) {
           return false;
         }
         if (isUnpinned(draftVersion)) {
@@ -354,7 +392,7 @@ public final class StrictValueConstraintFreezer {
         if (isUnpinned(draftVersion)) {
           return Objects.equals(draftVersion, candidateVersion);
         }
-        if (!isSupportedSourceSystem(draftEntry) || nonBlankText(draftEntry, SOURCE_ACRONYM).isEmpty()) {
+        if (nonBlankText(draftEntry, SOURCE_ACRONYM).isEmpty()) {
           return false;
         }
         return isValidExistingPin(draftVersion) && Objects.equals(draftVersion, candidateVersion);
@@ -501,20 +539,20 @@ public final class StrictValueConstraintFreezer {
     return node.isTextual() && !TextPolicy.isBlank(node.asText());
   }
 
-  private static void requireSupportedSourceSystem(ObjectNode entry, String entryPath) {
+  private static String normalizedSourceSystem(ObjectNode entry) {
     JsonNode node = entry.get(SOURCE_SYSTEM);
-    if (node != null && (!node.isTextual() || !SUPPORTED_SOURCE_SYSTEM.equalsIgnoreCase(node.asText()))) {
+    if (node == null || !node.isTextual() || TextPolicy.isBlank(node.asText())) {
+      return DEFAULT_SOURCE_SYSTEM;
+    }
+    return node.asText().trim().toLowerCase(java.util.Locale.ROOT);
+  }
+
+  private static void requireBioPortalSourceSystem(ObjectNode entry, String entryPath) {
+    JsonNode node = entry.get(SOURCE_SYSTEM);
+    if (node != null && (!node.isTextual() || !DEFAULT_SOURCE_SYSTEM.equalsIgnoreCase(node.asText()))) {
       throw new IllegalStateException(
           "Unsupported sourceSystem '" + node.asText() + "' at " + entryPath + "/" + SOURCE_SYSTEM);
     }
-  }
-
-  private static boolean isSupportedSourceSystem(ObjectNode entry) {
-    JsonNode node = entry.get(SOURCE_SYSTEM);
-    if (node == null) {
-      return true;
-    }
-    return node.isTextual() && SUPPORTED_SOURCE_SYSTEM.equalsIgnoreCase(node.asText());
   }
 
   private static ObjectNode versionNode(ObjectNode parent, VersionSpec spec) {

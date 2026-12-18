@@ -262,7 +262,7 @@ class StrictValueConstraintFreezerRefusalTest {
         d -> entry(d, 0).remove("type"),
         d -> entry(d, 0).put("type", "future"),
         d -> entry(d, 0).remove("sourceAcronym"),
-        d -> entry(d, 0).put("sourceSystem", "ols"));
+        d -> entry(d, 0).put("sourceSystem", " "));
     for (Consumer<ObjectNode> change : unsound) {
       assertFalse(acceptsPublicationOf(change));
     }
@@ -306,7 +306,7 @@ class StrictValueConstraintFreezerRefusalTest {
     ObjectNode extraKeyPin = pinned(operand("class", "CL", null), "class-pin");
     version(extraKeyPin).put("source", "bioportal");
     List<ObjectNode> invalid = List.of(
-        pinned(operand("class", "CL", "ols"), "class-pin"),
+        pinned(operand("class", "CL", "   "), "class-pin"),
         pinned(operand("class", null, "bioportal"), "class-pin"),
         extraKeyPin,
         operand("class", "CL", "  "));

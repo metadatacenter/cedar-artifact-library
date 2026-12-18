@@ -425,6 +425,45 @@ public class StrictValueConstraintFreezerTest {
         blankSystem, resolverOf(Map.of("CL", CL_V), Map.of()), (a, v) -> true));
   }
 
+  @Test public void freezesAndVerifiesMultipleSourceSystemsIndependently() {
+    VersionSpec agroCl = new VersionSpec("eeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeee",
+        Optional.of("2026-10-01"), Optional.of("2026-10-01"));
+    ObjectNode bpBranch = branchOperand("CL", "bioportal");
+    ObjectNode agroBranch = branchOperand("CL", "agroportal");
+    ObjectNode pinnedFhir = ontologyOperand("v2-0006");
+    pinnedFhir.put("sourceSystem", "fhir");
+    pinnedFhir.putObject("version").put("id", "fhir-pin-1");
+
+    ObjectNode draft = codedDraft(bpBranch, agroBranch, pinnedFhir);
+    ObjectNode candidate = publishCopy(draft, "1.0.0");
+
+    ControlledTermVersionFreezer.VersionResolver multiResolver = new ControlledTermVersionFreezer.VersionResolver() {
+      @Override public Optional<VersionSpec> currentVersionByAcronym(String acronym) {
+        return Optional.empty();
+      }
+      @Override public Optional<VersionSpec> currentVersionByAcronym(String sourceSystem, String acronym) {
+        if ("bioportal".equals(sourceSystem) && "CL".equals(acronym)) return Optional.of(CL_V);
+        if ("agroportal".equals(sourceSystem) && "CL".equals(acronym)) return Optional.of(agroCl);
+        return Optional.empty();
+      }
+      @Override public Optional<VersionSpec> currentVersionByClassUri(java.net.URI classUri) {
+        return Optional.empty();
+      }
+      @Override public Optional<VersionSpec> currentVersionByValueSetCollection(String vsCollection) {
+        return Optional.empty();
+      }
+    };
+
+    StrictValueConstraintFreezer.freeze(candidate, multiResolver,
+        (system, acronym, versionId) -> "fhir".equals(system) && "v2-0006".equals(acronym) && "fhir-pin-1".equals(versionId));
+
+    ArrayNode values = (ArrayNode) candidate.get("_valueConstraints").get("values");
+    assertEquals(CL_V.id(), values.get(0).get("version").get("id").asText());
+    assertEquals(agroCl.id(), values.get(1).get("version").get("id").asText());
+    assertEquals("fhir-pin-1", values.get(2).get("version").get("id").asText());
+    assertTrue(StrictValueConstraintFreezer.isFrozenPublication(draft, candidate));
+  }
+
   @Test public void rejectsUnknownOperandsAndUnsupportedExcludeOperator() {
     ObjectNode futureOperand = mapper.createObjectNode();
     futureOperand.put("type", "future");
