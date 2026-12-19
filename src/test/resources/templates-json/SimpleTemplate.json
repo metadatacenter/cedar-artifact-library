@@ -2842,6 +2842,7 @@
       },
       "_valueConstraints" : {
         "ontologies" : [ {
+          "uri" : "https://data.bioontology.org/ontologies/DOID",
           "acronym" : "DOID",
           "name" : "Human Disease Ontology",
           "numTerms" : 18055

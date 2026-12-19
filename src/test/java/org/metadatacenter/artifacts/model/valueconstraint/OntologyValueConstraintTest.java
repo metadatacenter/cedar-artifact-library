@@ -52,17 +52,11 @@ class OntologyValueConstraintTest
     assertEquals(revision, jsonDefinition(source));
     var validator = new CedarValidator();
     assertTrue(validator.validateValueConstraint(source).canSave());
-    // YAML names a BioPortal ontology by its acronym, so it leaves out a BioPortal address for CL in any form,
-    // and the reader derives none.
-    boolean bioPortalAddressForAcronym = !uri.endsWith("CL-OLD") && uri.contains("bioontology.org");
     for (boolean compact : List.of(false, true)) {
       String document = YamlSerializer.getYAML(revision, compact, true);
-      assertEquals(!bioPortalAddressForAcronym, document.contains("sourceUri:"));
+      assertTrue(document.contains("sourceUri:") && document.contains(uri), document);
       var restored = new YamlValueConstraintReader(compact).readValueConstraintArtifact(yaml(document));
-      var restoredSource = new JsonValueConstraintRenderer().renderValueConstraintArtifact(restored);
-      assertEquals(bioPortalAddressForAcronym, restoredSource.at("/_valueConstraints/values/0/sourceUri").isMissingNode());
-      if (!bioPortalAddressForAcronym)
-        assertEquals(revision.rules(), restored.rules());
+      assertEquals(revision.rules(), restored.rules());
     }
 
     var bound = ValueConstraintProjection.project(field(BOUND_BRANCH), jsonDefinition(source));

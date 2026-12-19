@@ -1,7 +1,6 @@
 package org.metadatacenter.artifacts.model.yaml;
 
 import java.util.Set;
-import java.util.regex.Pattern;
 
 public class YamlConstants
 {
@@ -116,14 +115,8 @@ public class YamlConstants
   public static final String SOURCE_SYSTEM = "sourceSystem";     // backend; absent ⇒ bioportal
   public static final String SOURCE_NAME = "sourceName";         // source display name
   // An ontology's service address, which an entry may leave out. The reader reads an absent key as no
-  // address and derives none. YAML names a BioPortal ontology by its acronym, so the writer leaves out a
-  // BioPortal address for the entry's own acronym, in any of the forms the pattern below matches, and
-  // states an address outside BioPortal, such as one under purl.obolibrary.org.
+  // address and derives none, and the writer states the address an entry has, whatever its form.
   public static final String SOURCE_URI = "sourceUri";
-  // A BioPortal ontology address, over http or https, at data.bioontology.org or bioportal.bioontology.org.
-  // The one group is the acronym the address names.
-  public static final Pattern BIOPORTAL_ONTOLOGY_ADDRESS =
-    Pattern.compile("^https?://(?:data|bioportal)\\.bioontology\\.org/ontologies/([^/]+)$");
   public static final String TERM_BASE_IRI = "termBaseIri";      // branch/valueSet: the base of a term set
   public static final String TERM_BASE_LABEL = "termBaseLabel";  // branch/valueSet: the base's label
   public static final String TERM_MAX_DEPTH = "termMaxDepth";    // branch: how far below the base to descend

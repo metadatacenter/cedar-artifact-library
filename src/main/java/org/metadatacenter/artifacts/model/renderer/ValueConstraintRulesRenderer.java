@@ -14,7 +14,6 @@ import java.util.List;
 import java.util.Map;
 
 import static org.metadatacenter.artifacts.model.yaml.YamlConstants.INCLUDE_INACTIVE;
-import static org.metadatacenter.artifacts.model.yaml.YamlConstants.SOURCE_URI;
 import static org.metadatacenter.artifacts.model.yaml.YamlConstants.TYPE;
 
 /**
@@ -158,10 +157,6 @@ final class ValueConstraintRulesRenderer
     if (!(values instanceof List<?> list) || list.size() != 1 || !(list.get(0) instanceof Map<?, ?>))
       throw new ArtifactRenderException("A coded entry could not be written");
     Map<String, Object> entry = (Map<String, Object>) list.get(0);
-    // The YAML entry above follows the field rule and leaves out a BioPortal address for the entry's acronym.
-    // JSON states whatever address the entry states, so a stored address survives a JSON round trip.
-    if (format == Format.JSON && operand instanceof CodedOperand.OntologyOperand ontology)
-      ontology.constraint().uri().ifPresent(uri -> entry.put(SOURCE_URI, uri.toString()));
     return entry;
   }
 }

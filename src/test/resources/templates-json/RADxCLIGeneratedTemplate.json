@@ -2920,6 +2920,7 @@
             },
             "_valueConstraints" : {
               "ontologies" : [ {
+                "uri" : "https://bioportal.bioontology.org/ontologies/MESH",
                 "acronym" : "MESH",
                 "name" : "MESH"
               } ],

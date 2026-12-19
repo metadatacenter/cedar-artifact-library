@@ -245,14 +245,15 @@ public class YamlArtifactRoundTripTest
     roundTripField(original);
   }
 
-  @Test public void testRoundTripKeepsAnOntologyAddressOutsideBioPortal()
+  @Test public void testRoundTripKeepsAStatedOntologyAddress()
   {
-    // Some stored templates address an ontology by its OBO PURL, which the acronym cannot give, so the YAML
-    // states it. So it does for a BioPortal address naming another acronym.
-    for (String address : List.of("http://purl.obolibrary.org/obo/uberon.owl",
-      "https://data.bioontology.org/ontologies/UBERON-OLD")) {
-      ControlledTermField original = ControlledTermField.builder().withName("Anatomy")
-        .withOntologyValueConstraint(URI.create(address), "UBERON", "Uberon").build();
+    // The reader derives no address, so YAML states whatever address an entry has, in whatever form it
+    // was stored: a BioPortal address, or an OBO PURL as some stored templates hold.
+    for (String address : List.of("https://data.bioontology.org/ontologies/DOID",
+      "http://data.bioontology.org/ontologies/DOID", "https://bioportal.bioontology.org/ontologies/DOID",
+      "http://purl.obolibrary.org/obo/doid.owl", "https://data.bioontology.org/ontologies/DOID-OLD")) {
+      ControlledTermField original = ControlledTermField.builder().withName("Disease")
+        .withOntologyValueConstraint(URI.create(address), "DOID", "Disease").build();
 
       assertEquals(address, ontologyEntry(original).get("sourceUri"));
       roundTripField(original);
@@ -266,24 +267,6 @@ public class YamlArtifactRoundTripTest
 
     assertFalse(ontologyEntry(original).containsKey("sourceUri"));
     roundTripField(original);
-  }
-
-  @Test public void testRoundTripLeavesOutABioPortalOntologyAddress()
-  {
-    // YAML names a BioPortal ontology by its acronym, in whichever form its address was stored, and the
-    // reader derives no address, so the entry comes back without one.
-    for (String address : List.of("https://data.bioontology.org/ontologies/DOID",
-      "http://data.bioontology.org/ontologies/DOID", "https://bioportal.bioontology.org/ontologies/DOID",
-      "http://bioportal.bioontology.org/ontologies/DOID")) {
-      ControlledTermField original = ControlledTermField.builder().withName("Disease")
-        .withOntologyValueConstraint(URI.create(address), "DOID", "Disease").build();
-
-      LinkedHashMap<String, Object> rendering = yamlArtifactRenderer.renderFieldSchemaArtifact(original);
-      assertFalse(ontologyEntry(original).containsKey("sourceUri"), address);
-      FieldSchemaArtifact roundTripped = yamlArtifactReader.readFieldSchemaArtifact(rendering);
-      assertEquals(java.util.Optional.empty(),
-        roundTripped.valueConstraints().get().asControlledTermValueConstraints().ontologies().get(0).uri(), address);
-    }
   }
 
   @SuppressWarnings("unchecked")
