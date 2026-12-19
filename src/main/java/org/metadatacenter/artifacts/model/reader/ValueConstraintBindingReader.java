@@ -8,6 +8,7 @@ import org.metadatacenter.artifacts.model.core.SchemaArtifact;
 import org.metadatacenter.artifacts.model.core.Version;
 import org.metadatacenter.artifacts.model.core.fields.FieldInputType;
 import org.metadatacenter.artifacts.model.core.fields.constraints.ControlledTermValueConstraints;
+import org.metadatacenter.artifacts.model.core.fields.constraints.ValueConstraints;
 import org.metadatacenter.artifacts.model.valueconstraint.ModelVersions;
 import org.metadatacenter.artifacts.model.valueconstraint.ValueConstraintBinding;
 import org.metadatacenter.artifacts.model.valueconstraint.ValueConstraintBindings;
@@ -114,7 +115,8 @@ final class ValueConstraintBindingReader
   {
     JsonNode constraints = sourceNode.path("_valueConstraints");
     boolean controlledTerm = constraints.has("ontologies") || constraints.has("classes")
-      || constraints.has("branches") || constraints.has("valueSets");
+      || constraints.has("branches") || constraints.has("valueSets") || constraints.has("values")
+      || constraints.has("exclude");
     if (inputType != FieldInputType.TEXTFIELD && inputType != FieldInputType.NUMERIC
       && inputType != FieldInputType.TEMPORAL && inputType != FieldInputType.BOOLEAN && inputType != FieldInputType.DURATION)
       throw new ValueConstraintParseException(ValueConstraintFailure.UNSUPPORTED_FIELD_TYPE,
@@ -139,18 +141,29 @@ final class ValueConstraintBindingReader
   /** The field with its binding, with a model refusal reported as a parse one. */
   static FieldSchemaArtifact bind(FieldSchemaArtifact field, Optional<ValueConstraintBinding> binding, String path)
   {
-    if (binding.isEmpty())
+    return bind(field, binding, field.valueConstraints(), path);
+  }
+
+  /**
+   * The field with its binding and the given value constraints, with a model refusal reported as a parse one. A
+   * composed controlled-term snapshot is valid only on a bound field, so a reader builds that field without
+   * constraints and attaches the snapshot here together with its binding.
+   */
+  static FieldSchemaArtifact bind(FieldSchemaArtifact field, Optional<ValueConstraintBinding> binding,
+    Optional<ValueConstraints> valueConstraints, String path)
+  {
+    if (binding.isEmpty() && valueConstraints.equals(field.valueConstraints()))
       return field;
-    if (ValueConstraintBindings.kindOf(field).isEmpty())
+    if (binding.isPresent() && ValueConstraintBindings.kindOf(field).isEmpty())
       throw new ValueConstraintParseException(ValueConstraintFailure.UNSUPPORTED_FIELD_TYPE,
         "only a text, numeric, Boolean, duration, temporal or controlled-term field binds to a value constraint",
         ValueConstraintModel.YAML_CONSTRAINT, path);
-    if (binding.get().isResolved() && field.valueConstraints().orElse(null)
+    if (binding.isPresent() && binding.get().isResolved() && valueConstraints.orElse(null)
       instanceof ControlledTermValueConstraints coded && !coded.actions().isEmpty())
       throw new ValueConstraintParseException(ValueConstraintFailure.MIXED_INLINE_AND_BOUND,
         "a bound controlled-term field must not state legacy actions", "actions", path);
     try {
-      return field.withValueConstraintBinding(binding, field.valueConstraints());
+      return field.withValueConstraintBinding(binding, valueConstraints);
     } catch (ValueConstraintException e) {
       throw new ValueConstraintParseException(e.failure(), e.detail(), "", joined(path, e.path()));
     }
@@ -181,26 +194,37 @@ final class ValueConstraintBindingReader
 
   private static ValueConstraintReference reference(@Nullable Object rawId, @Nullable Object rawVersion, String path)
   {
+    return reference(rawId, rawVersion, path, "a binding");
+  }
+
+  /**
+   * The exact revision a binding or a coded rule's reference names, read from its id and version.
+   *
+   * @param noun how a message names the reference, such as {@code a binding} or {@code a reference}
+   */
+  static ValueConstraintReference reference(@Nullable Object rawId, @Nullable Object rawVersion, String path,
+    String noun)
+  {
     if (rawId == null)
-      throw malformed("a binding states the revision's id", ValueConstraintModel.REFERENCE_ID, path);
+      throw malformed(noun + " states the revision's id", ValueConstraintModel.REFERENCE_ID, path);
     if (!(rawId instanceof String idText) || idText.isBlank())
-      throw malformed("a binding's id is an IRI string", ValueConstraintModel.REFERENCE_ID, path);
+      throw malformed(noun + "'s id is an IRI string", ValueConstraintModel.REFERENCE_ID, path);
     URI id;
     try {
       id = IriSyntax.absolute(idText);
     } catch (URISyntaxException e) {
-      throw malformed("a binding's id is an absolute IRI, not " + idText, ValueConstraintModel.REFERENCE_ID, path);
+      throw malformed(noun + "'s id is an absolute IRI, not " + idText, ValueConstraintModel.REFERENCE_ID, path);
     }
     if (!ValueConstraintReference.isValueConstraintIri(id))
       throw new ValueConstraintParseException(ValueConstraintFailure.WRONG_REFERENCE_KIND,
-        "a binding's id identifies a value-constraint revision, not " + id, ValueConstraintModel.REFERENCE_ID, path);
+        noun + "'s id identifies a value-constraint revision, not " + id, ValueConstraintModel.REFERENCE_ID, path);
     if (rawVersion == null)
-      throw malformed("a binding states the revision's exact version", ValueConstraintModel.REFERENCE_VERSION, path);
+      throw malformed(noun + " states the revision's exact version", ValueConstraintModel.REFERENCE_VERSION, path);
     if (!(rawVersion instanceof String versionText))
-      throw malformed("a binding's version is a version string such as 1.2.2, not " + describe(rawVersion),
+      throw malformed(noun + "'s version is a version string such as 1.2.2, not " + describe(rawVersion),
         ValueConstraintModel.REFERENCE_VERSION, path);
     if (!Version.isValidVersion(versionText))
-      throw malformed("a binding names one exact version such as 1.2.2, not \"" + versionText + "\"",
+      throw malformed(noun + " names one exact version such as 1.2.2, not \"" + versionText + "\"",
         ValueConstraintModel.REFERENCE_VERSION, path);
     return new ValueConstraintReference(id, Version.fromString(versionText));
   }

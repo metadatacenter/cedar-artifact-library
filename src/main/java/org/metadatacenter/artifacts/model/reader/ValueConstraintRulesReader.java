@@ -12,7 +12,11 @@ import org.metadatacenter.artifacts.model.valueconstraint.ValueConstraintExcepti
 import org.metadatacenter.artifacts.model.valueconstraint.ValueConstraintFailure;
 import org.metadatacenter.artifacts.model.valueconstraint.ValueConstraintModel;
 import org.metadatacenter.artifacts.model.valueconstraint.ValueConstraintRules;
+import org.metadatacenter.artifacts.model.valueconstraint.ValueConstraintReference;
+import org.metadatacenter.artifacts.model.valueconstraint.ValueConstraintRules.AtomicCodedOperand;
 import org.metadatacenter.artifacts.model.valueconstraint.ValueConstraintRules.CodedOperand;
+import org.metadatacenter.artifacts.model.valueconstraint.ValueConstraintRules.CodedRules;
+import org.metadatacenter.model.ModelNodeNames;
 
 import java.math.BigDecimal;
 import java.math.BigInteger;
@@ -28,16 +32,22 @@ import java.util.Set;
  * keys, or the JSON document's {@code _valueConstraints} object.
  *
  * <p>The mapping holds {@code datatype} and the rule keys of that datatype's family. A key that belongs to a field,
- * such as a default or a requiredness flag, is refused, as is a rule key of another family. A coded entry is read
- * by the controlled-term field reader, so a definition accepts the entries an inline field accepts, with one
- * exception. An entry's {@code version} is absent, the string {@code latest} or a mapping that pins the entry. The
- * field reader takes any other value to mean the latest version, but a definition refuses it.
+ * such as a default or a requiredness flag, is refused, as is a rule key of another family. A coded rule states
+ * {@code values} and may state {@code exclude}. Each holds operands: an ontology, class or branch entry, a
+ * {@code reference} to an exact published value constraint, or an {@code intersection} of at least two of those.
+ * An ontology, class or branch entry is read by the controlled-term field reader, so a definition accepts the
+ * entries an inline field accepts, with two exceptions. An entry's {@code version} is absent, the string
+ * {@code latest} or a mapping that pins the entry, where the field reader takes any other value to mean the latest
+ * version. An ontology entry states no per-source {@code exclusions}, since {@code exclude} replaces them.
+ *
+ * <p>A bound field's composed snapshot holds the same operands, read by {@link #readSnapshot}, except that each
+ * reference also carries the referenced rules under {@code resolved}. A definition refuses that key.
  */
 final class ValueConstraintRulesReader
 {
   static final Set<String> STRING_KEYS = Set.of("minLength", "maxLength", "regex");
   static final Set<String> NUMERIC_KEYS = Set.of("unit", "minValue", "maxValue", "decimalPlaces");
-  static final Set<String> CODED_KEYS = Set.of("values", "includeInactive");
+  static final Set<String> CODED_KEYS = Set.of("values", "exclude", "includeInactive");
   static final Set<String> TEMPORAL_KEYS = Set.of("granularity", "timezoneEnabled");
   static final Set<String> DURATION_KEYS = Set.of("minValue", "maxValue", "coarsestGranularity", "finestGranularity");
   /** Every rule key of any family, with the datatype. A bound field states none of these. */
@@ -52,8 +62,29 @@ final class ValueConstraintRulesReader
     "classes", "branches", "valueSets", "booleanType", "durationType", "temporalType", "inputTimeFormat", "inputTimeZone", "temporalGranularity");
   /** Experimental spellings of the binding that the grammar does not accept. */
   static final Set<String> REJECTED_ALIASES = Set.of("value-domain", "valueDomain", "constraintIri", "constraintId");
-  /** Coded entry kinds a later increment may add. Each is refused rather than read as something else. */
-  private static final Set<String> CODED_ENTRY_TYPES = Set.of("ontology", "class", "branch");
+  private static final String VALUES = ModelNodeNames.VALUE_CONSTRAINTS_VALUES;
+  private static final String EXCLUDE = ModelNodeNames.VALUE_CONSTRAINTS_EXCLUDE;
+  private static final String INCLUDE_INACTIVE = ModelNodeNames.VALUE_CONSTRAINTS_INCLUDE_INACTIVE;
+  private static final String OF = ModelNodeNames.VALUE_CONSTRAINTS_OF;
+  private static final String RESOLVED = ModelNodeNames.VALUE_CONSTRAINTS_RESOLVED;
+  private static final String REFERENCE = ModelNodeNames.VALUE_CONSTRAINTS_OPERAND_REFERENCE;
+  private static final String INTERSECTION = ModelNodeNames.VALUE_CONSTRAINTS_OPERAND_INTERSECTION;
+  private static final String ONTOLOGY = ModelNodeNames.VALUE_CONSTRAINTS_OPERAND_ONTOLOGY;
+  private static final String EXCLUSIONS = ModelNodeNames.VALUE_CONSTRAINTS_EXCLUSIONS;
+  private static final String OPERAND_TYPES = "ontology, class, branch, reference or intersection";
+
+  /** Where coded rules are read: a standalone definition states them, a bound field's snapshot copies them. */
+  private enum Mode
+  {
+    DEFINITION, SNAPSHOT;
+
+    /** The reason a malformed rule is refused: an invalid rule in a definition, a malformed snapshot in a field. */
+    ValueConstraintFailure invalid()
+    {
+      return this == DEFINITION ? ValueConstraintFailure.INVALID_RULE : ValueConstraintFailure.MALFORMED_SNAPSHOT;
+    }
+  }
+
   /** The one string a coded entry's version may be. It means the latest version, as an absent version does. */
   private static final String LATEST_VERSION = "latest";
 
@@ -97,12 +128,7 @@ final class ValueConstraintRulesReader
       }
       if (datatype.equals(ValueConstraintModel.IRI_DATATYPE)) {
         requireFamily(rules, CODED_KEYS, datatype, basePath);
-        Object includeInactive = rules.get("includeInactive");
-        if (includeInactive != null && !(includeInactive instanceof Boolean))
-          throw new ValueConstraintParseException(ValueConstraintFailure.INVALID_RULE,
-            "\"includeInactive\" is a Boolean", "includeInactive", basePath);
-        return new ValueConstraintRules.CodedRules(readCodedEntries(rules.get("values"), basePath),
-          Boolean.TRUE.equals(includeInactive));
+        return readCoded(rules, basePath, Mode.DEFINITION);
       }
       if (isBoolean(datatype)) {
         requireFamily(rules, Set.of(), datatype, basePath);
@@ -146,9 +172,6 @@ final class ValueConstraintRulesReader
   /** Refuses a key that no definition may state, before any rule is read. */
   private static void classifyKey(String key, String basePath)
   {
-    if (key.equals("exclude"))
-      throw new ValueConstraintParseException(ValueConstraintFailure.UNSUPPORTED_OPERATOR,
-        "exclusion is not supported", key, basePath);
     if (REJECTED_ALIASES.contains(key))
       throw new ValueConstraintParseException(ValueConstraintFailure.REJECTED_ALIAS,
         "\"" + key + "\" is not part of the value-constraint grammar", key, basePath);
@@ -252,26 +275,54 @@ final class ValueConstraintRulesReader
     return Optional.of(text);
   }
 
-  private static List<CodedOperand> readCodedEntries(@Nullable Object rawValues, String basePath)
+  /**
+   * A bound controlled-term field's composed snapshot: its operands and whether it admits inactive terms. Each
+   * reference carries the referenced rules under {@code resolved}, so the snapshot is self-contained.
+   *
+   * @param snapshot the snapshot's {@code values}, {@code exclude} and {@code includeInactive}, and no other key
+   * @param basePath the JSON Pointer of the field's value constraints, ending in {@code /}
+   */
+  static CodedRules readSnapshot(Map<String, Object> snapshot, String basePath)
   {
-    if (rawValues == null)
-      throw new ValueConstraintParseException(ValueConstraintFailure.INVALID_RULE,
-        "a coded value constraint needs at least one entry", "values", basePath);
-    if (!(rawValues instanceof List<?> values))
-      throw new ValueConstraintParseException(ValueConstraintFailure.INVALID_RULE, "\"values\" is a list", "values",
-        basePath);
-    if (values.isEmpty())
-      throw new ValueConstraintParseException(ValueConstraintFailure.INVALID_RULE,
-        "a coded value constraint needs at least one entry", "values", basePath);
+    try {
+      return readCoded(snapshot, basePath, Mode.SNAPSHOT);
+    } catch (ValueConstraintException e) {
+      throw relocate(e, basePath);
+    }
+  }
+
+  /** The coded rule stated by {@code values}, an optional {@code exclude} and an optional {@code includeInactive}. */
+  private static CodedRules readCoded(Map<?, ?> rules, String basePath, Mode mode)
+  {
+    Object includeInactive = rules.get(INCLUDE_INACTIVE);
+    if (includeInactive != null && !(includeInactive instanceof Boolean))
+      throw new ValueConstraintParseException(mode.invalid(),
+        "\"" + INCLUDE_INACTIVE + "\" is a Boolean", INCLUDE_INACTIVE, basePath);
+    List<CodedOperand> values = readCodedOperands(rules.get(VALUES), VALUES, basePath, mode);
+    List<CodedOperand> exclude = rules.containsKey(EXCLUDE)
+      ? readCodedOperands(rules.get(EXCLUDE), EXCLUDE, basePath, mode) : List.of();
+    return new CodedRules(values, exclude, Boolean.TRUE.equals(includeInactive));
+  }
+
+  private static List<CodedOperand> readCodedOperands(@Nullable Object raw, String key, String basePath, Mode mode)
+  {
+    String nonEmpty = key.equals(VALUES) ? "a coded value constraint needs at least one entry"
+      : "\"" + EXCLUDE + "\" lists at least one operand; omit it to exclude nothing";
+    if (raw == null)
+      throw new ValueConstraintParseException(mode.invalid(), nonEmpty, key, basePath);
+    if (!(raw instanceof List<?> entries))
+      throw new ValueConstraintParseException(mode.invalid(), "\"" + key + "\" is a list", key, basePath);
+    if (entries.isEmpty())
+      throw new ValueConstraintParseException(mode.invalid(), nonEmpty, key, basePath);
 
     List<CodedOperand> operands = new ArrayList<>();
-    for (int i = 0; i < values.size(); i++)
-      operands.add(readCodedEntry(values.get(i), basePath + "values/" + i));
+    for (int i = 0; i < entries.size(); i++)
+      operands.add(readCodedEntry(entries.get(i), basePath + key + "/" + i, mode, false));
     return operands;
   }
 
   @SuppressWarnings("unchecked")
-  private static CodedOperand readCodedEntry(Object rawEntry, String entryPath)
+  private static CodedOperand readCodedEntry(Object rawEntry, String entryPath, Mode mode, boolean inIntersection)
   {
     if (!(rawEntry instanceof Map<?, ?> entry))
       throw new ValueConstraintParseException(ValueConstraintFailure.INVALID_RULE, "a coded entry is a mapping", "",
@@ -279,11 +330,24 @@ final class ValueConstraintRulesReader
     Object type = entry.get("type");
     if (type == null)
       throw new ValueConstraintParseException(ValueConstraintFailure.INVALID_RULE,
-        "a coded entry states its type: ontology, class or branch", "type", entryPath);
-    if (!(type instanceof String typeName) || !CODED_ENTRY_TYPES.contains(typeName))
+        "a coded entry states its type: " + OPERAND_TYPES, "type", entryPath);
+    if (!(type instanceof String typeName) || !ModelNodeNames.VALUE_CONSTRAINTS_OPERAND_TYPES.contains(typeName))
       throw new ValueConstraintParseException(ValueConstraintFailure.UNSUPPORTED_OPERATOR,
-        "unsupported coded entry type \"" + type + "\"; should be ontology, class or branch", "type",
-        entryPath);
+        "unsupported coded entry type \"" + type + "\"; should be " + OPERAND_TYPES, "type", entryPath);
+    if (typeName.equals(INTERSECTION)) {
+      if (inIntersection)
+        throw new ValueConstraintParseException(ValueConstraintFailure.UNSUPPORTED_OPERATOR,
+          "an intersection lists ontology, class, branch or reference operands, never another intersection", "type",
+          entryPath);
+      return readIntersection(entry, entryPath, mode);
+    }
+    if (typeName.equals(REFERENCE))
+      return readReference(entry, entryPath, mode);
+    if (typeName.equals(ONTOLOGY) && entry.containsKey(EXCLUSIONS))
+      throw new ValueConstraintParseException(mode == Mode.DEFINITION ? ValueConstraintFailure.FORBIDDEN_DEFINITION_KEY
+        : ValueConstraintFailure.MALFORMED_SNAPSHOT,
+        "a coded rule removes terms with \"" + EXCLUDE + "\"; per-source exclusions belong to an inline field",
+        EXCLUSIONS, entryPath);
     if (entry.get("termMaxDepth") instanceof Number depth && depth.longValue() < 0)
       throw new ValueConstraintParseException(ValueConstraintFailure.INVALID_RULE,
         "a branch depth must be zero, for unrestricted, or greater", "termMaxDepth", entryPath);
@@ -322,6 +386,63 @@ final class ValueConstraintRulesReader
       return new CodedOperand.BranchOperand(constraints.branches().get(0));
     throw new ValueConstraintParseException(ValueConstraintFailure.INVALID_RULE, "unreadable coded entry", "",
       entryPath);
+  }
+
+  /** An intersection: its type and at least two atomic operands under {@code of}, and nothing else. */
+  private static CodedOperand readIntersection(Map<?, ?> entry, String entryPath, Mode mode)
+  {
+    for (Object key : entry.keySet())
+      if (!"type".equals(key) && !OF.equals(key))
+        throw new ValueConstraintParseException(mode.invalid(),
+          "an intersection states only its type and \"" + OF + "\"", String.valueOf(key), entryPath);
+    Object raw = entry.get(OF);
+    if (!(raw instanceof List<?> operands))
+      throw new ValueConstraintParseException(mode.invalid(),
+        "an intersection lists its operands under \"" + OF + "\"", OF, entryPath);
+    if (operands.size() < 2)
+      throw new ValueConstraintParseException(mode.invalid(), "an intersection lists at least two operands", OF,
+        entryPath);
+    List<AtomicCodedOperand> atoms = new ArrayList<>(operands.size());
+    for (int j = 0; j < operands.size(); j++)
+      atoms.add((AtomicCodedOperand)readCodedEntry(operands.get(j), entryPath + "/" + OF + "/" + j, mode, true));
+    return new CodedOperand.IntersectionOperand(atoms);
+  }
+
+  /**
+   * A reference: its type and the exact {@code id} and {@code version} of a published value constraint. In a
+   * snapshot it also carries the referenced rules under {@code resolved}, which a definition refuses.
+   */
+  private static CodedOperand readReference(Map<?, ?> entry, String entryPath, Mode mode)
+  {
+    for (Object key : entry.keySet()) {
+      if ("type".equals(key) || ValueConstraintModel.REFERENCE_ID.equals(key)
+        || ValueConstraintModel.REFERENCE_VERSION.equals(key) || mode == Mode.SNAPSHOT && RESOLVED.equals(key))
+        continue;
+      if (RESOLVED.equals(key))
+        throw new ValueConstraintParseException(ValueConstraintFailure.FORBIDDEN_DEFINITION_KEY,
+          "a definition states a reference by its id and version; only a bound field's snapshot carries the "
+            + "referenced rules", RESOLVED, entryPath);
+      throw new ValueConstraintParseException(mode.invalid(),
+        "a reference states only its type, id and version", String.valueOf(key), entryPath);
+    }
+    ValueConstraintReference reference = ValueConstraintBindingReader.reference(
+      entry.get(ValueConstraintModel.REFERENCE_ID), entry.get(ValueConstraintModel.REFERENCE_VERSION), entryPath,
+      "a reference");
+    if (mode == Mode.DEFINITION)
+      return new CodedOperand.ReferenceOperand(reference);
+    if (!(entry.get(RESOLVED) instanceof Map<?, ?> resolved))
+      throw new ValueConstraintParseException(ValueConstraintFailure.MALFORMED_SNAPSHOT,
+        "a snapshot's reference carries the referenced rules under \"" + RESOLVED + "\"", RESOLVED, entryPath);
+    String resolvedPath = entryPath + "/" + RESOLVED + "/";
+    for (Object key : resolved.keySet())
+      if (!VALUES.equals(key) && !EXCLUDE.equals(key) && !INCLUDE_INACTIVE.equals(key))
+        throw new ValueConstraintParseException(ValueConstraintFailure.MALFORMED_SNAPSHOT,
+          "resolved rules state only values, exclude and includeInactive", String.valueOf(key), resolvedPath);
+    // A snapshot states every referenced revision's includeInactive, false included, so that it reads alone.
+    if (!(resolved.get(INCLUDE_INACTIVE) instanceof Boolean))
+      throw new ValueConstraintParseException(ValueConstraintFailure.MALFORMED_SNAPSHOT,
+        "resolved rules state \"" + INCLUDE_INACTIVE + "\" as a Boolean", INCLUDE_INACTIVE, resolvedPath);
+    return new CodedOperand.ReferenceOperand(reference, Optional.of(readCoded(resolved, resolvedPath, mode)));
   }
 
   /** A model refusal moved under the mapping's path, with its reason kept. */

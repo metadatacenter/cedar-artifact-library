@@ -11,6 +11,7 @@ import org.metadatacenter.artifacts.model.core.fields.XsdNumericDatatype;
 import org.metadatacenter.artifacts.model.core.fields.XsdTemporalDatatype;
 import org.metadatacenter.artifacts.model.core.fields.constraints.VersionSpec;
 import org.metadatacenter.artifacts.model.valueconstraint.ValueConstraintModel;
+import org.metadatacenter.artifacts.model.valueconstraint.ValueConstraintReference;
 import org.metadatacenter.model.ModelNodeNames;
 import org.metadatacenter.model.validation.TextPolicy;
 
@@ -27,11 +28,19 @@ import java.util.function.BiPredicate;
  *
  * <p>Unlike {@link TemplateVersionFreezer} (which walks legacy field/template JSON best-effort),
  * this freezer operates exclusively on standalone value-constraint JSON ({@code _valueConstraints}
- * with {@code datatype} and typed {@code values} entries) and enforces strict publication
- * reproducibility:
+ * with {@code datatype}, typed {@code values} operands and optional {@code exclude} operands) and
+ * enforces strict publication reproducibility:
  * <ul>
  *   <li>Every unpinned {@code ontology} and {@code branch} operand is resolved
- *       and pinned to its current release triple.</li>
+ *       and pinned to its current release triple, whether it appears in {@code values}, in
+ *       {@code exclude} or among an {@code intersection}'s {@code of} operands.</li>
+ *   <li>A {@code reference} operand already names one immutable published revision by its
+ *       {@code id} and {@code version}, so it is checked for that shape and left unchanged. Whether
+ *       the revision exists, is published and forms no cycle is for the caller's lifecycle to
+ *       establish.</li>
+ *   <li>An {@code intersection} lists at least two operands, none of them an intersection.</li>
+ *   <li>An {@code ontology} operand states no per-source {@code exclusions}; {@code exclude}
+ *       replaces them on a standalone definition.</li>
  *   <li>Every pre-existing pin is preserved and verified via {@code pinExists(sourceAcronym, versionId)}.</li>
  *   <li>Explicit {@code class} operands without a pin are preserved as-is; if pinned, their pin is
  *       verified.</li>
@@ -39,8 +48,8 @@ import java.util.function.BiPredicate;
  *       operand may state an {@code operator} of {@code is-a}, {@code descendant-of} or
  *       {@code descendant-leaf}. Both are preserved unchanged. Any other value, an {@code operator}
  *       on another operand, or {@code includeInactive} on a non-IRI datatype is refused.</li>
- *   <li>Unsupported source systems, unknown operand types, unsupported operators (such as
- *       {@code exclude}), malformed pins, and unresolvable releases fail atomically with
+ *   <li>Unsupported source systems, unknown operand types, nested intersections, malformed
+ *       references, malformed pins, and unresolvable releases fail atomically with
  *       {@link IllegalStateException}, leaving {@code document} untouched.</li>
  * </ul>
  */
@@ -66,9 +75,17 @@ public final class StrictValueConstraintFreezer {
   private static final String INCLUDE_INACTIVE = ModelNodeNames.VALUE_CONSTRAINTS_INCLUDE_INACTIVE;
   private static final String OPERATOR = ModelNodeNames.VALUE_CONSTRAINTS_OPERATOR;
 
-  private static final String TYPE_ONTOLOGY = "ontology";
-  private static final String TYPE_BRANCH = "branch";
-  private static final String TYPE_CLASS = "class";
+  private static final String TYPE_ONTOLOGY = ModelNodeNames.VALUE_CONSTRAINTS_OPERAND_ONTOLOGY;
+  private static final String TYPE_BRANCH = ModelNodeNames.VALUE_CONSTRAINTS_OPERAND_BRANCH;
+  private static final String TYPE_CLASS = ModelNodeNames.VALUE_CONSTRAINTS_OPERAND_CLASS;
+  private static final String TYPE_REFERENCE = ModelNodeNames.VALUE_CONSTRAINTS_OPERAND_REFERENCE;
+  private static final String TYPE_INTERSECTION = ModelNodeNames.VALUE_CONSTRAINTS_OPERAND_INTERSECTION;
+  private static final String OF = ModelNodeNames.VALUE_CONSTRAINTS_OF;
+  private static final String RESOLVED = ModelNodeNames.VALUE_CONSTRAINTS_RESOLVED;
+  private static final String EXCLUSIONS = ModelNodeNames.VALUE_CONSTRAINTS_EXCLUSIONS;
+  private static final Set<String> REFERENCE_KEYS = Set.of(TYPE, ValueConstraintModel.REFERENCE_ID,
+      ValueConstraintModel.REFERENCE_VERSION);
+  private static final Set<String> INTERSECTION_KEYS = Set.of(TYPE, OF);
 
   private static final String DEFAULT_SOURCE_SYSTEM = "bioportal";
 
@@ -142,18 +159,17 @@ public final class StrictValueConstraintFreezer {
     ObjectNode vc = (ObjectNode) vcNode;
 
     String datatype = requireNonBlankText(vc, ValueConstraintModel.DATATYPE, "/_valueConstraints");
-    if (vc.has(EXCLUDE)) {
-      throw new IllegalStateException("Unsupported operator 'exclude' at /_valueConstraints/exclude");
-    }
 
     if (isBooleanDatatype(datatype)) {
       if (vc.size() != 1) throw new IllegalStateException("A Boolean definition states only its datatype");
       return;
     }
     if (isLiteralDatatype(datatype)) {
-      if (vc.has(VALUES)) {
-        throw new IllegalStateException(
-            "Non-IRI datatype '" + datatype + "' must not contain 'values'");
+      for (String coded : List.of(VALUES, EXCLUDE)) {
+        if (vc.has(coded)) {
+          throw new IllegalStateException(
+              "Non-IRI datatype '" + datatype + "' must not contain '" + coded + "'");
+        }
       }
       if (vc.has(INCLUDE_INACTIVE)) {
         throw new IllegalStateException(
@@ -175,31 +191,83 @@ public final class StrictValueConstraintFreezer {
       throw new IllegalStateException("Coded value constraint requires a non-empty 'values' array");
     }
 
-    ArrayNode values = (ArrayNode) valuesNode;
+    JsonNode excludeNode = vc.get(EXCLUDE);
+    if (excludeNode != null && (!excludeNode.isArray() || excludeNode.isEmpty())) {
+      throw new IllegalStateException(
+          "'exclude' must be a non-empty array of operands at /_valueConstraints/exclude");
+    }
+
     List<PlannedPin> plannedPins = new ArrayList<>();
     // A refresh may activate during publication. Repeated branches of the same source must
-    // all see the first release resolved for this document.
+    // all see the first release resolved for this document, wherever they appear.
     var ontologies = new java.util.HashMap<SourceKey, Optional<VersionSpec>>();
+    OperandPlanner planner = new OperandPlanner(
+        key -> ontologies.computeIfAbsent(key, k -> resolver.currentVersionByAcronym(k.sourceSystem(), k.acronym())),
+        pinExists, bioPortalOnly, plannedPins);
+    planner.planOperands((ArrayNode) valuesNode, "/_valueConstraints/values");
+    if (excludeNode != null) {
+      planner.planOperands((ArrayNode) excludeNode, "/_valueConstraints/exclude");
+    }
 
-    for (int i = 0; i < values.size(); i++) {
-      String entryPath = "/_valueConstraints/values/" + i;
-      JsonNode rawEntry = values.get(i);
-      if (rawEntry == null || !rawEntry.isObject()) {
-        throw new IllegalStateException("Coded operand at " + entryPath + " must be an object");
+    // Commit phase: all checks and resolutions succeeded; apply pins atomically.
+    for (PlannedPin pin : plannedPins) {
+      pin.entry().set(VERSION, pin.versionNode());
+    }
+  }
+
+  /** Validates operands and plans their pins, without changing the document. */
+  private record OperandPlanner(java.util.function.Function<SourceKey, Optional<VersionSpec>> current,
+                                PinVerifier pinExists, boolean bioPortalOnly, List<PlannedPin> plannedPins) {
+
+    void planOperands(ArrayNode operands, String prefix) {
+      for (int i = 0; i < operands.size(); i++) {
+        String entryPath = prefix + "/" + i;
+        ObjectNode entry = requireOperandObject(operands.get(i), entryPath);
+        String operandType = requireNonBlankText(entry, TYPE, entryPath);
+        if (TYPE_INTERSECTION.equals(operandType)) {
+          planIntersection(entry, entryPath);
+        } else {
+          planAtom(entry, operandType, entryPath);
+        }
       }
-      ObjectNode entry = (ObjectNode) rawEntry;
-      String operandType = requireNonBlankText(entry, TYPE, entryPath);
+    }
+
+    private void planIntersection(ObjectNode intersection, String path) {
+      if (!hasOnlyKeys(intersection, INTERSECTION_KEYS)) {
+        throw new IllegalStateException("An intersection at " + path + " states only its type and 'of'");
+      }
+      JsonNode of = intersection.get(OF);
+      if (of == null || !of.isArray() || of.size() < 2) {
+        throw new IllegalStateException("An intersection at " + path + " lists at least two operands under 'of'");
+      }
+      for (int j = 0; j < of.size(); j++) {
+        String atomPath = path + "/" + OF + "/" + j;
+        ObjectNode atom = requireOperandObject(of.get(j), atomPath);
+        String atomType = requireNonBlankText(atom, TYPE, atomPath);
+        if (TYPE_INTERSECTION.equals(atomType)) {
+          throw new IllegalStateException("Unsupported nested intersection at " + atomPath);
+        }
+        planAtom(atom, atomType, atomPath);
+      }
+    }
+
+    private void planAtom(ObjectNode entry, String operandType, String entryPath) {
+      if (TYPE_REFERENCE.equals(operandType)) {
+        requireValidReference(entry, entryPath);
+        return;
+      }
       validateSourceSystemSyntax(entry, entryPath);
       if (!hasValidOperator(entry, operandType)) {
         throw new IllegalStateException("Invalid '" + OPERATOR + "' at " + entryPath + "/" + OPERATOR
             + "; only a branch states one, as is-a, descendant-of or descendant-leaf");
       }
-
+      if (entry.has(EXCLUSIONS)) {
+        throw new IllegalStateException("Per-source '" + EXCLUSIONS + "' at " + entryPath + "/" + EXCLUSIONS
+            + " are not part of a standalone definition; state the operands to remove under 'exclude'");
+      }
       switch (operandType) {
         case TYPE_ONTOLOGY, TYPE_BRANCH ->
-            planFreezeOrVerify(entry, operandType, entryPath, true, bioPortalOnly,
-                key -> ontologies.computeIfAbsent(key, k -> resolver.currentVersionByAcronym(k.sourceSystem(), k.acronym())),
-                pinExists, plannedPins);
+            planFreezeOrVerify(entry, operandType, entryPath, true, bioPortalOnly, current, pinExists, plannedPins);
         case TYPE_CLASS ->
             planFreezeOrVerify(entry, operandType, entryPath, false, bioPortalOnly,
                 ignored -> Optional.empty(), pinExists, plannedPins);
@@ -207,11 +275,55 @@ public final class StrictValueConstraintFreezer {
             "Unsupported coded operand type '" + operandType + "' at " + entryPath);
       }
     }
+  }
 
-    // Commit phase: all checks and resolutions succeeded; apply pins atomically.
-    for (PlannedPin pin : plannedPins) {
-      pin.entry().set(VERSION, pin.versionNode());
+  private static ObjectNode requireOperandObject(@Nullable JsonNode rawEntry, String entryPath) {
+    if (rawEntry == null || !rawEntry.isObject()) {
+      throw new IllegalStateException("Coded operand at " + entryPath + " must be an object");
     }
+    return (ObjectNode) rawEntry;
+  }
+
+  /**
+   * A reference names one published revision exactly: its type, an absolute value-constraint IRI
+   * and a full version, and nothing else. Resolved rules belong to a bound field's snapshot.
+   */
+  private static void requireValidReference(ObjectNode reference, String path) {
+    if (reference.has(RESOLVED)) {
+      throw new IllegalStateException("A definition's reference at " + path
+          + " states no resolved rules; only a bound field's snapshot carries them");
+    }
+    if (!isValidReference(reference)) {
+      throw new IllegalStateException("Malformed reference at " + path
+          + "; a reference states exactly a value-constraint id and a version such as 1.2.2");
+    }
+  }
+
+  private static boolean isValidReference(ObjectNode reference) {
+    if (!hasOnlyKeys(reference, REFERENCE_KEYS)) {
+      return false;
+    }
+    JsonNode id = reference.get(ValueConstraintModel.REFERENCE_ID);
+    JsonNode version = reference.get(ValueConstraintModel.REFERENCE_VERSION);
+    if (id == null || !id.isTextual() || version == null || !version.isTextual()
+        || !Version.isValidVersion(version.asText())) {
+      return false;
+    }
+    try {
+      return ValueConstraintReference.isValueConstraintIri(new java.net.URI(id.asText()));
+    } catch (java.net.URISyntaxException e) {
+      return false;
+    }
+  }
+
+  private static boolean hasOnlyKeys(ObjectNode node, Set<String> allowed) {
+    Iterator<String> names = node.fieldNames();
+    while (names.hasNext()) {
+      if (!allowed.contains(names.next())) {
+        return false;
+      }
+    }
+    return true;
   }
 
   /**
@@ -222,8 +334,9 @@ public final class StrictValueConstraintFreezer {
    *       {@code bibo:published}, and {@code pav:version} set to a valid version),</li>
    *   <li>last-modified provenance ({@code pav:lastUpdatedOn} and {@code oslc:modifiedBy}), and</li>
    *   <li>permitted new version pins added to previously unpinned {@code ontology} and {@code branch}
-   *       operands (with all such operands pinned in {@code candidate} and all
-   *       pre-existing pins unchanged).</li>
+   *       operands, in {@code values}, {@code exclude} and every intersection (with all such operands
+   *       pinned in {@code candidate} and all pre-existing pins unchanged). References are
+   *       unchanged.</li>
    * </ul>
    */
   public static boolean isFrozenPublication(@Nullable JsonNode currentDraft,
@@ -320,10 +433,6 @@ public final class StrictValueConstraintFreezer {
     ObjectNode draftVc = (ObjectNode) draftVcNode;
     ObjectNode candidateVc = (ObjectNode) candidateVcNode;
 
-    if (draftVc.has(EXCLUDE) || candidateVc.has(EXCLUDE)) {
-      return false;
-    }
-
     Optional<String> datatypeOpt = nonBlankText(draftVc, ValueConstraintModel.DATATYPE);
     if (datatypeOpt.isEmpty()
         || !isTextEqual(candidateVc.get(ValueConstraintModel.DATATYPE), datatypeOpt.get())) {
@@ -335,6 +444,7 @@ public final class StrictValueConstraintFreezer {
       return draftVc.size() == 1 && draftVc.equals(candidateVc);
     if (isLiteralDatatype(datatype)) {
       return !draftVc.has(VALUES) && !candidateVc.has(VALUES)
+          && !draftVc.has(EXCLUDE) && !candidateVc.has(EXCLUDE)
           && !draftVc.has(INCLUDE_INACTIVE) && !candidateVc.has(INCLUDE_INACTIVE)
           && draftVc.equals(candidateVc);
     }
@@ -346,41 +456,85 @@ public final class StrictValueConstraintFreezer {
       return false;
     }
 
-    if (!equalExceptKeys(draftVc, candidateVc, Set.of(VALUES))) {
-      return false;
-    }
-
-    JsonNode draftValuesNode = draftVc.get(VALUES);
-    JsonNode candidateValuesNode = candidateVc.get(VALUES);
-    if (draftValuesNode == null || candidateValuesNode == null
-        || !draftValuesNode.isArray() || !candidateValuesNode.isArray()
-        || draftValuesNode.isEmpty()
-        || draftValuesNode.size() != candidateValuesNode.size()) {
+    if (!equalExceptKeys(draftVc, candidateVc, Set.of(VALUES, EXCLUDE))) {
       return false;
     }
 
     // Match the ontology resolver cache in freeze. Existing pins remain independent.
     var ontologyPins = new java.util.HashMap<SourceKey, JsonNode>();
-    for (int i = 0; i < draftValuesNode.size(); i++) {
-      JsonNode draftEntryNode = draftValuesNode.get(i);
-      JsonNode candidateEntryNode = candidateValuesNode.get(i);
+    if (!isFrozenOperandList(draftVc.get(VALUES), candidateVc.get(VALUES), ontologyPins)) {
+      return false;
+    }
+    JsonNode draftExclude = draftVc.get(EXCLUDE);
+    JsonNode candidateExclude = candidateVc.get(EXCLUDE);
+    if (draftExclude == null || candidateExclude == null) {
+      return draftExclude == null && candidateExclude == null;
+    }
+    return isFrozenOperandList(draftExclude, candidateExclude, ontologyPins);
+  }
+
+  private static boolean isFrozenOperandList(@Nullable JsonNode draftNode, @Nullable JsonNode candidateNode,
+                                             java.util.Map<SourceKey, JsonNode> ontologyPins) {
+    if (draftNode == null || candidateNode == null || !draftNode.isArray() || !candidateNode.isArray()
+        || draftNode.isEmpty() || draftNode.size() != candidateNode.size()) {
+      return false;
+    }
+    for (int i = 0; i < draftNode.size(); i++) {
+      JsonNode draftEntryNode = draftNode.get(i);
+      JsonNode candidateEntryNode = candidateNode.get(i);
       if (draftEntryNode == null || candidateEntryNode == null
           || !draftEntryNode.isObject() || !candidateEntryNode.isObject()) {
         return false;
       }
       ObjectNode draft = (ObjectNode) draftEntryNode;
       ObjectNode candidate = (ObjectNode) candidateEntryNode;
-      if (!isFrozenOperand(draft, candidate)) {
-        return false;
-      }
-      if (isUnpinned(draft.get(VERSION)) && !isUnpinned(candidate.get(VERSION))) {
-        JsonNode pin = candidate.path(VERSION);
-        SourceKey key = new SourceKey(normalizedSourceSystem(draft), draft.path(SOURCE_ACRONYM).asText());
-        JsonNode prior = ontologyPins.putIfAbsent(key, pin);
-        if (prior != null && !prior.equals(pin)) {
+      if (TYPE_INTERSECTION.equals(nonBlankText(draft, TYPE).orElse(""))) {
+        if (!isFrozenIntersection(draft, candidate, ontologyPins)) {
           return false;
         }
+      } else if (!isFrozenAtom(draft, candidate, ontologyPins)) {
+        return false;
       }
+    }
+    return true;
+  }
+
+  private static boolean isFrozenIntersection(ObjectNode draft, ObjectNode candidate,
+                                              java.util.Map<SourceKey, JsonNode> ontologyPins) {
+    if (!hasOnlyKeys(draft, INTERSECTION_KEYS) || !equalExceptKeys(draft, candidate, Set.of(OF))) {
+      return false;
+    }
+    JsonNode draftOf = draft.get(OF);
+    JsonNode candidateOf = candidate.get(OF);
+    if (draftOf == null || candidateOf == null || !draftOf.isArray() || !candidateOf.isArray()
+        || draftOf.size() < 2 || draftOf.size() != candidateOf.size()) {
+      return false;
+    }
+    for (int j = 0; j < draftOf.size(); j++) {
+      JsonNode draftAtom = draftOf.get(j);
+      JsonNode candidateAtom = candidateOf.get(j);
+      if (draftAtom == null || candidateAtom == null || !draftAtom.isObject() || !candidateAtom.isObject()
+          || TYPE_INTERSECTION.equals(draftAtom.path(TYPE).asText())
+          || !isFrozenAtom((ObjectNode) draftAtom, (ObjectNode) candidateAtom, ontologyPins)) {
+        return false;
+      }
+    }
+    return true;
+  }
+
+  private static boolean isFrozenAtom(ObjectNode draft, ObjectNode candidate,
+                                      java.util.Map<SourceKey, JsonNode> ontologyPins) {
+    if (TYPE_REFERENCE.equals(nonBlankText(draft, TYPE).orElse(""))) {
+      return isValidReference(draft) && draft.equals(candidate);
+    }
+    if (draft.has(EXCLUSIONS) || !isFrozenOperand(draft, candidate)) {
+      return false;
+    }
+    if (isUnpinned(draft.get(VERSION)) && !isUnpinned(candidate.get(VERSION))) {
+      JsonNode pin = candidate.path(VERSION);
+      SourceKey key = new SourceKey(normalizedSourceSystem(draft), draft.path(SOURCE_ACRONYM).asText());
+      JsonNode prior = ontologyPins.putIfAbsent(key, pin);
+      return prior == null || prior.equals(pin);
     }
     return true;
   }

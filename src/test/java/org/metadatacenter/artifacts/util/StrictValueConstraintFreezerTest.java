@@ -88,7 +88,6 @@ public class StrictValueConstraintFreezerTest {
     ontology.put("sourceAcronym", acronym);
     ontology.put("sourceName", "Human Disease Ontology");
     ontology.put("sourceIri", "http://purl.obolibrary.org/obo/doid");
-    ontology.putArray("exclusions").add("http://purl.obolibrary.org/obo/DOID_0001");
     return ontology;
   }
 
@@ -248,8 +247,7 @@ public class StrictValueConstraintFreezerTest {
     assertEquals(DOID_V.id(), frozenOntology.get("version").get("id").asText());
     assertEquals("2026-08-01", frozenOntology.get("version").get("effectiveDate").asText());
     assertFalse(frozenOntology.get("version").has("declaredVersion"));
-    assertEquals("http://purl.obolibrary.org/obo/DOID_0001",
-        frozenOntology.get("exclusions").get(0).asText());
+    assertEquals("http://purl.obolibrary.org/obo/doid", frozenOntology.get("sourceIri").asText());
   }
 
   @Test public void rejectsValueSetOperand() {
@@ -464,7 +462,7 @@ public class StrictValueConstraintFreezerTest {
     assertTrue(StrictValueConstraintFreezer.isFrozenPublication(draft, candidate));
   }
 
-  @Test public void rejectsUnknownOperandsAndUnsupportedExcludeOperator() {
+  @Test public void rejectsUnknownOperandsAndMalformedCompositions() {
     ObjectNode futureOperand = mapper.createObjectNode();
     futureOperand.put("type", "future");
     futureOperand.put("sourceAcronym", "CL");

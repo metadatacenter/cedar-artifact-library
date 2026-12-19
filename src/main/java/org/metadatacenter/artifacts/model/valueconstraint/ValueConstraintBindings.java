@@ -26,7 +26,7 @@ import java.util.Optional;
  * field to a temporal rule and a controlled-term field to a coded rule. A field with an unresolved binding holds none of its source's rules, so
  * that an unresolved field is never mistaken for an unconstrained one or for a resolved one. A field with a
  * snapshot holds the rules beside its own settings and never legacy {@code actions} or literal choices, which no
- * definition supplies.
+ * definition supplies. Only a bound controlled-term field's snapshot holds a composed rule.
  */
 public final class ValueConstraintBindings
 {
@@ -87,8 +87,16 @@ public final class ValueConstraintBindings
     Optional<ValueConstraintBinding> binding)
   {
     Objects.requireNonNull(binding, "valueConstraintBinding");
-    if (binding.isEmpty())
+    if (binding.isEmpty()) {
+      // Composition is a definition's grammar. An inline field states flat entries only.
+      // A null component is left to the field record's own guard.
+      if (valueConstraints != null
+        && valueConstraints.orElse(null) instanceof ControlledTermValueConstraints coded && coded.isComposed())
+        throw new ValueConstraintException(ValueConstraintFailure.UNSUPPORTED_OPERATOR,
+          "an inline controlled-term field states flat entries; values and exclude belong to a bound field's snapshot",
+          "/values");
       return;
+    }
     ValueConstraintBinding bound = binding.get();
     ValueConstraints constraints = valueConstraints.orElseThrow(() -> new ValueConstraintException(
       ValueConstraintFailure.MALFORMED_SNAPSHOT, "a bound field must hold value constraints", "/_valueConstraints"));

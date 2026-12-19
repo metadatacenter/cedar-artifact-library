@@ -26,6 +26,7 @@ import org.metadatacenter.artifacts.model.core.fields.FieldInputType;
 
 import org.metadatacenter.artifacts.model.core.fields.InputTimeFormat;
 import org.metadatacenter.artifacts.model.core.fields.TemporalGranularity;
+import org.metadatacenter.artifacts.model.core.fields.constraints.ControlledTermValueConstraints;
 import org.metadatacenter.artifacts.model.core.fields.constraints.ValueConstraints;
 import org.metadatacenter.artifacts.model.core.ui.ElementUi;
 import org.metadatacenter.artifacts.model.core.ui.FieldUi;
@@ -438,12 +439,21 @@ public class JsonArtifactReader implements ArtifactReader<ObjectNode> {
     checkFieldSchemaArtifactJsonLdType(jsonLdTypes, path);
     Version declaredModelVersion = checkSchemaArtifactModelVersion(sourceNode, path);
 
+    // A composed snapshot is valid only together with its binding, which is attached after the field is built.
+    // The field is first built with empty controlled-term constraints, which select its type.
+    boolean composed = valueConstraints.orElse(null) instanceof ControlledTermValueConstraints coded
+        && coded.isComposed();
+    Optional<ValueConstraints> unboundConstraints = composed
+        ? Optional.of(ControlledTermValueConstraints.create(List.of(), List.of(), List.of(), List.of(),
+            Optional.empty(), List.of(), false, false, false))
+        : valueConstraints;
     FieldSchemaArtifact field = FieldSchemaArtifact.create(internalName, internalDescription, jsonLdContext,
         jsonLdTypes, jsonLdId, schemaOrgName, schemaOrgDescription, schemaOrgIdentifier, version, status,
         previousVersion, derivedFrom, isMultiInstance, minItems, maxItems, propertyUri, createdBy, modifiedBy,
-        createdOn, lastUpdatedOn, preferredLabel, alternateLabels, language, fieldUi, valueConstraints, annotations)
+        createdOn, lastUpdatedOn, preferredLabel, alternateLabels, language, fieldUi, unboundConstraints,
+        annotations)
         .withExtensions(SchemaExtensionReader.json(sourceNode));
-    field = ValueConstraintBindingReader.bind(field, valueConstraintBinding, fieldPath);
+    field = ValueConstraintBindingReader.bind(field, valueConstraintBinding, valueConstraints, fieldPath);
     ValueConstraintBindingReader.checkModelVersion(Optional.of(declaredModelVersion), field,
         SCHEMA_ORG_SCHEMA_VERSION, fieldPath);
     return field;

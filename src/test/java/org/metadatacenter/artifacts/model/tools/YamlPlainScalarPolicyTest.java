@@ -121,7 +121,7 @@ public class YamlPlainScalarPolicyTest
   {
     Set<String> values = new HashSet<>(YamlConstants.FIELD_TYPES);
     values.addAll(Set.of(TEMPLATE, ELEMENT, INSTANCE, ELEMENT_INSTANCE, ValueConstraintModel.TYPE, CLASS, VALUE, ONTOLOGY,
-      BRANCH, VALUE_SET));
+      BRANCH, VALUE_SET, REFERENCE, INTERSECTION));
     return values;
   }
 

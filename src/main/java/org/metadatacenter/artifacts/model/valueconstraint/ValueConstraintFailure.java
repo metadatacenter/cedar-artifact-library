@@ -26,7 +26,7 @@ public enum ValueConstraintFailure
   UNKNOWN_KEY("unknown-key"),
   /** An inconsistent or invalid rule, such as an inverted range, a negative depth or an empty set of values. */
   INVALID_RULE("invalid-rule"),
-  /** A composition operator or an unknown entry type, which this model does not evaluate. */
+  /** An unknown entry type, or an intersection nested in another, which this model does not evaluate. */
   UNSUPPORTED_OPERATOR("unsupported-operator"),
   /** An experimental spelling that the agreed grammar replaces. */
   REJECTED_ALIAS("rejected-alias"),
@@ -49,7 +49,9 @@ public enum ValueConstraintFailure
   /** Several previous occurrences could own the binding of a renamed field. */
   AMBIGUOUS_BINDING("ambiguous-binding"),
   /** A resolution that would exceed the configured dependency limit. */
-  DEPENDENCY_LIMIT("dependency-limit");
+  DEPENDENCY_LIMIT("dependency-limit"),
+  /** A value constraint that refers, directly or through others, to itself. */
+  DEPENDENCY_CYCLE("dependency-cycle");
 
   private final String code;
 

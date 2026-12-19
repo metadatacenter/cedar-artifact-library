@@ -43,18 +43,25 @@ import java.util.Set;
  * rule's {@code datatype}, {@code unit} and {@code decimalPlaces} become the field's {@code numberType},
  * {@code unitOfMeasure} and {@code decimalPlace}. A temporal rule's {@code datatype} becomes the field's
  * {@code temporalType}. Legacy revisions leave precision and zone on the field. New revisions own both,
- * while clock formatting stays on the field. Duration rules project their datatype as {@code durationType}. A coded
- * rule's entries become the field's grouped ontologies, classes, branches and value sets, with every pin intact.
+ * while clock formatting stays on the field. Duration rules project their datatype as {@code durationType}. A flat
+ * coded rule's entries become the field's grouped ontologies, classes and branches, with every pin intact. A
+ * composed coded rule keeps its {@code values} and {@code exclude} operands as stated, and each reference among
+ * them carries the referenced revision's rules, themselves resolved. The snapshot is therefore self-contained: it
+ * can be evaluated without access to any referenced revision, including one the template's readers cannot see.
  *
  * <p>Resolution never fetches anything. It asks the supplied {@link ValueConstraintResolver} once per distinct
- * revision, refuses a revision that is not the exact published one the binding identifies, and refuses a stored
- * snapshot that differs from the projection. A field with no binding passes through unchanged.
+ * revision, refuses a revision that is not the exact published one the binding or reference identifies, refuses a
+ * reference to a value constraint that is not coded or that refers back to itself, and refuses a stored snapshot
+ * that differs from the projection. A field with no binding passes through unchanged.
  */
 public final class ValueConstraintProjection
 {
   private ValueConstraintProjection() {}
 
-  /** The bounds a single resolution respects. */
+  /**
+   * The bounds a single resolution respects: the number of distinct value constraints it uses, bindings and
+   * references together, and the depth to which schemas, and references within coded rules, nest.
+   */
   public record Limits(int maxDependencies, int maxDepth)
   {
     public static final Limits DEFAULT = new Limits(256, 32);
@@ -105,6 +112,14 @@ public final class ValueConstraintProjection
       }
       case CONTROLLED_TERM -> {
         ValueConstraintRules.CodedRules coded = (ValueConstraintRules.CodedRules) rules;
+        if (coded.isComposed()) {
+          if (!coded.isSelfContained())
+            throw new ValueConstraintException(ValueConstraintFailure.UNRESOLVED_REFERENCE,
+              "a composed rule's references are resolved before it is projected", "/values");
+          yield ControlledTermValueConstraints.createComposed(coded,
+            local.map(ValueConstraints::asControlledTermValueConstraints)
+              .flatMap(ControlledTermValueConstraints::defaultValue), required, recommended, multipleChoice);
+        }
         List<OntologyValueConstraint> ontologies = new ArrayList<>();
         List<ClassValueConstraint> classes = new ArrayList<>();
         List<BranchValueConstraint> branches = new ArrayList<>();
@@ -130,12 +145,32 @@ public final class ValueConstraintProjection
    */
   public static FieldSchemaArtifact project(FieldSchemaArtifact field, ValueConstraintArtifact revision)
   {
-    return project(field, revision, "/");
+    return project(field, revision, ValueConstraintResolver.none());
+  }
+
+  /**
+   * The bound field with its effective rules from {@code revision}, with each reference of a composed coded rule
+   * resolved through {@code resolver}.
+   */
+  public static FieldSchemaArtifact project(FieldSchemaArtifact field, ValueConstraintArtifact revision,
+    ValueConstraintResolver resolver)
+  {
+    return new Session(resolver, Limits.DEFAULT).project(field, revision, "/");
   }
 
   /** Explicitly replace a resolved binding, validating the field's own default against the new revision. */
   public static FieldSchemaArtifact rebind(FieldSchemaArtifact field, ValueConstraintReference reference,
     ValueConstraintArtifact revision)
+  {
+    return rebind(field, reference, revision, ValueConstraintResolver.none());
+  }
+
+  /**
+   * Explicitly replace a resolved binding, with each reference of a composed coded rule resolved through
+   * {@code resolver}.
+   */
+  public static FieldSchemaArtifact rebind(FieldSchemaArtifact field, ValueConstraintReference reference,
+    ValueConstraintArtifact revision, ValueConstraintResolver resolver)
   {
     requireResolved(field);
     if (field.valueConstraintBinding().isEmpty())
@@ -143,34 +178,37 @@ public final class ValueConstraintProjection
     BindableKind kind = ValueConstraintBindings.kindOf(field).orElseThrow();
     checkRevision(reference, revision, kind, "/");
     if (field.valueConstraintBinding().get().reference().equals(reference))
-      return project(field, revision);
+      return project(field, revision, resolver);
     // Only a change of revision can introduce a new datatype while inheriting the old precision.
     // Continue reading stored datatype-only bindings with their original presentation.
     if (revision.rules() instanceof ValueConstraintRules.TemporalRules target && target.granularity().isEmpty()
       && !ValueConstraintRules.TemporalRules.compatible(target.temporalType(), field.fieldUi().asTemporalFieldUi().temporalGranularity()))
       throw new ValueConstraintException(ValueConstraintFailure.INCOMPATIBLE_DATATYPE,
         "The existing granularity is incompatible with " + target.datatype(), "/granularity");
-    ValueConstraints effective = effectiveConstraints(kind, revision.rules(), field.valueConstraints());
+    ValueConstraintRules rules = new Session(resolver, Limits.DEFAULT).rulesOf(reference, revision, "/");
+    ValueConstraints effective = effectiveConstraints(kind, rules, field.valueConstraints());
     return field.withValueConstraintBinding(Optional.of(ValueConstraintBinding.snapshot(reference)),
       Optional.of(effective));
   }
 
-  static FieldSchemaArtifact project(FieldSchemaArtifact field, ValueConstraintArtifact revision, String path)
+  /**
+   * The rules with every reference of a composed coded rule, at any depth, carrying the referenced revision's
+   * rules. Rules that hold no reference are returned unchanged.
+   */
+  public static ValueConstraintRules resolveRules(ValueConstraintRules rules, ValueConstraintResolver resolver)
   {
-    ValueConstraintBinding binding = field.valueConstraintBinding().orElseThrow(
-      () -> new IllegalArgumentException("the field has no binding to project"));
-    BindableKind kind = ValueConstraintBindings.kindOf(field).orElseThrow(() -> new ValueConstraintException(
-      ValueConstraintFailure.UNSUPPORTED_FIELD_TYPE, "the field type cannot bind", path));
-    checkRevision(binding.reference(), revision, kind, path);
-    ValueConstraints effective = effectiveConstraints(kind, revision.rules(), field.valueConstraints());
-    if (binding.isResolved()) {
-      if (!sameRules(kind, field.valueConstraints().orElse(null), effective))
-        throw new ValueConstraintException(ValueConstraintFailure.SNAPSHOT_MISMATCH,
-          "the field's stored rules differ from those of " + binding.reference(), path + "_valueConstraints");
-      return field;
-    }
-    return field.withValueConstraintBinding(Optional.of(ValueConstraintBinding.snapshot(binding.reference())),
-      Optional.of(effective));
+    return resolveRules(rules, resolver, Limits.DEFAULT);
+  }
+
+  public static ValueConstraintRules resolveRules(ValueConstraintRules rules, ValueConstraintResolver resolver,
+    Limits limits)
+  {
+    Objects.requireNonNull(rules, "rules");
+    Objects.requireNonNull(resolver, "resolver");
+    Objects.requireNonNull(limits, "limits");
+    if (!(rules instanceof ValueConstraintRules.CodedRules coded))
+      return rules;
+    return new Session(resolver, limits).resolveCoded(coded, "/", new LinkedHashSet<>(), 1);
   }
 
   /** Refuses a revision that is not exactly the published one the reference identifies or does not suit the field. */
@@ -219,7 +257,8 @@ public final class ValueConstraintProjection
         ControlledTermValueConstraints b = effective.asControlledTermValueConstraints();
         yield a.ontologies().equals(b.ontologies()) && a.classes().equals(b.classes())
           && a.branches().equals(b.branches()) && a.valueSets().equals(b.valueSets())
-          && a.actions().equals(b.actions()) && a.includeInactive() == b.includeInactive();
+          && a.actions().equals(b.actions()) && a.includeInactive() == b.includeInactive()
+          && a.values().equals(b.values()) && a.exclude().equals(b.exclude());
       }
     };
   }
@@ -282,6 +321,8 @@ public final class ValueConstraintProjection
       case TEMPORAL -> constraints.asTemporalValueConstraints().rules();
       case CONTROLLED_TERM -> {
         var terms = constraints.asControlledTermValueConstraints();
+        if (terms.isComposed())
+          yield terms.composedRules().orElseThrow();
         List<ValueConstraintRules.CodedOperand> values = new ArrayList<>();
         terms.ontologies().forEach(v -> values.add(new ValueConstraintRules.CodedOperand.OntologyOperand(v)));
         terms.classes().forEach(v -> values.add(new ValueConstraintRules.CodedOperand.ClassOperand(v)));
@@ -414,6 +455,9 @@ public final class ValueConstraintProjection
     private final Limits limits;
     private final Map<URI, Optional<ValueConstraintArtifact>> looked = new HashMap<>();
     private final Set<ValueConstraintReference> distinct = new LinkedHashSet<>();
+    private final Map<ValueConstraintReference, ValueConstraintRules.CodedRules> resolvedRules = new HashMap<>();
+    /** For each resolved reference, how deep the references within its rules nest: 0 when there are none. */
+    private final Map<ValueConstraintReference, Integer> heights = new HashMap<>();
 
     Session(ValueConstraintResolver resolver, Limits limits)
     {
@@ -468,6 +512,142 @@ public final class ValueConstraintProjection
         throw new ValueConstraintException(ValueConstraintFailure.DEPENDENCY_UNAVAILABLE,
           "the value constraint " + reference + " is not available", path + "constraint/id");
       return project(field, revision.get(), path);
+    }
+
+    FieldSchemaArtifact project(FieldSchemaArtifact field, ValueConstraintArtifact revision, String path)
+    {
+      ValueConstraintBinding binding = field.valueConstraintBinding().orElseThrow(
+        () -> new IllegalArgumentException("the field has no binding to project"));
+      BindableKind kind = ValueConstraintBindings.kindOf(field).orElseThrow(() -> new ValueConstraintException(
+        ValueConstraintFailure.UNSUPPORTED_FIELD_TYPE, "the field type cannot bind", path));
+      checkRevision(binding.reference(), revision, kind, path);
+      ValueConstraints effective = effectiveConstraints(kind, rulesOf(binding.reference(), revision, path),
+        field.valueConstraints());
+      if (binding.isResolved()) {
+        if (!sameRules(kind, field.valueConstraints().orElse(null), effective))
+          throw new ValueConstraintException(ValueConstraintFailure.SNAPSHOT_MISMATCH,
+            "the field's stored rules differ from those of " + binding.reference(), path + "_valueConstraints");
+        return field;
+      }
+      return field.withValueConstraintBinding(Optional.of(ValueConstraintBinding.snapshot(binding.reference())),
+        Optional.of(effective));
+    }
+
+    /** The bound revision's rules, with every reference of a coded rule resolved. */
+    ValueConstraintRules rulesOf(ValueConstraintReference bound, ValueConstraintArtifact revision, String path)
+    {
+      if (!(revision.rules() instanceof ValueConstraintRules.CodedRules coded)
+        || coded.references().findAny().isEmpty())
+        return revision.rules();
+      Set<ValueConstraintReference> chain = new LinkedHashSet<>();
+      chain.add(bound);
+      return resolveCoded(coded, path + "_valueConstraints/", chain, 1);
+    }
+
+    /**
+     * The coded rule with each of its references carrying the referenced revision's rules, resolved in turn.
+     *
+     * @param chain the references being resolved, outermost first, which no nested reference may repeat
+     * @param depth the nesting of this rule's own references: 1 for a reference the root rule states
+     */
+    ValueConstraintRules.CodedRules resolveCoded(ValueConstraintRules.CodedRules rules, String path,
+      Set<ValueConstraintReference> chain, int depth)
+    {
+      if (rules.references().findAny().isEmpty())
+        return rules;
+      return new ValueConstraintRules.CodedRules(resolveOperands(rules.values(), path + "values/", chain, depth),
+        resolveOperands(rules.exclude(), path + "exclude/", chain, depth), rules.includeInactive());
+    }
+
+    private List<ValueConstraintRules.CodedOperand> resolveOperands(List<ValueConstraintRules.CodedOperand> operands,
+      String prefix, Set<ValueConstraintReference> chain, int depth)
+    {
+      List<ValueConstraintRules.CodedOperand> resolved = new ArrayList<>(operands.size());
+      for (int i = 0; i < operands.size(); i++) {
+        ValueConstraintRules.CodedOperand operand = operands.get(i);
+        if (operand instanceof ValueConstraintRules.CodedOperand.IntersectionOperand intersection) {
+          List<ValueConstraintRules.AtomicCodedOperand> atoms = new ArrayList<>(intersection.of().size());
+          for (int j = 0; j < intersection.of().size(); j++)
+            atoms.add(resolveAtom(intersection.of().get(j), prefix + i + "/of/" + j + "/", chain, depth));
+          resolved.add(new ValueConstraintRules.CodedOperand.IntersectionOperand(atoms));
+        } else
+          resolved.add(resolveAtom((ValueConstraintRules.AtomicCodedOperand)operand, prefix + i + "/", chain,
+            depth));
+      }
+      return resolved;
+    }
+
+    private ValueConstraintRules.AtomicCodedOperand resolveAtom(ValueConstraintRules.AtomicCodedOperand atom,
+      String path, Set<ValueConstraintReference> chain, int depth)
+    {
+      if (!(atom instanceof ValueConstraintRules.CodedOperand.ReferenceOperand reference))
+        return atom;
+      return reference.withoutResolvedRules().withResolved(resolveReference(reference.reference(), path, chain,
+        depth));
+    }
+
+    /**
+     * The referenced revision's rules, resolved in turn. A reference this resolution has already resolved reuses its
+     * rules, provided their own nested references stay within the depth limit at this position.
+     */
+    private ValueConstraintRules.CodedRules resolveReference(ValueConstraintReference reference, String path,
+      Set<ValueConstraintReference> chain, int depth)
+    {
+      if (chain.contains(reference))
+        throw new ValueConstraintException(ValueConstraintFailure.DEPENDENCY_CYCLE,
+          reference + " refers, directly or through others, to itself", path + "id");
+      ValueConstraintRules.CodedRules known = resolvedRules.get(reference);
+      int height = known == null ? 0 : heights.getOrDefault(reference, 0);
+      if (depth + height > limits.maxDepth())
+        throw new ValueConstraintException(ValueConstraintFailure.DEPENDENCY_LIMIT,
+          "references nest deeper than " + limits.maxDepth(), operand(path));
+      if (known != null)
+        return known;
+      if (distinct.add(reference) && distinct.size() > limits.maxDependencies())
+        throw new ValueConstraintException(ValueConstraintFailure.DEPENDENCY_LIMIT,
+          "the resolution uses more than " + limits.maxDependencies() + " distinct value constraints", operand(path));
+      Optional<ValueConstraintArtifact> revision = looked.computeIfAbsent(reference.id(), resolver::lookup);
+      if (revision.isEmpty())
+        throw new ValueConstraintException(ValueConstraintFailure.DEPENDENCY_UNAVAILABLE,
+          "the value constraint " + reference + " is not available", path + "id");
+      ValueConstraintRules.CodedRules rules = checkReferenced(reference, revision.get(), path);
+      chain.add(reference);
+      try {
+        ValueConstraintRules.CodedRules resolved = resolveCoded(rules, path + "resolved/", chain, depth + 1);
+        resolvedRules.put(reference, resolved);
+        heights.put(reference, resolved.references()
+          .mapToInt(nested -> 1 + heights.getOrDefault(nested.reference(), 0)).max().orElse(0));
+        return resolved;
+      } finally {
+        chain.remove(reference);
+      }
+    }
+
+    /** The rules of the exact published coded revision a reference identifies, or a refusal. */
+    private static ValueConstraintRules.CodedRules checkReferenced(ValueConstraintReference reference,
+      ValueConstraintArtifact revision, String path)
+    {
+      if (!revision.jsonLdId().map(reference.id()::equals).orElse(false))
+        throw new ValueConstraintException(ValueConstraintFailure.DEPENDENCY_UNAVAILABLE,
+          "the supplied revision is not " + reference.id(), path + "id");
+      if (!revision.version().map(reference.version()::equals).orElse(false))
+        throw new ValueConstraintException(ValueConstraintFailure.VERSION_MISMATCH,
+          "the reference states version " + reference.version() + " but the revision is "
+            + revision.version().map(Object::toString).orElse("unversioned"), path + "version");
+      if (!revision.status().map(status -> status.isPublished()).orElse(false))
+        throw new ValueConstraintException(ValueConstraintFailure.NOT_PUBLISHED,
+          "a reference must identify a published revision", path + "id");
+      if (!(revision.rules() instanceof ValueConstraintRules.CodedRules rules))
+        throw new ValueConstraintException(ValueConstraintFailure.INCOMPATIBLE_DATATYPE,
+          "a coded rule refers only to a coded value constraint, not one of datatype " + revision.datatype(),
+          operand(path));
+      return rules;
+    }
+
+    /** The pointer to an operand, from the prefix its own keys extend. */
+    private static String operand(String path)
+    {
+      return path.endsWith("/") && path.length() > 1 ? path.substring(0, path.length() - 1) : path;
     }
 
     private LinkedHashMap<String, FieldSchemaArtifact> fields(ParentSchemaArtifact parent,

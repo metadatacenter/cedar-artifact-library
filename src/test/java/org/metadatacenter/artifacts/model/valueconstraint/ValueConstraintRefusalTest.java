@@ -264,19 +264,22 @@ class ValueConstraintRefusalTest
   @Test
   void definitionRefusesUnsupportedOperators()
   {
-    ObjectNode future = definitionJson(BRANCH_DEFINITION);
-    ((ObjectNode)rules(future).get("values").get(0)).put("type", "future");
-    refused(ValueConstraintFailure.UNSUPPORTED_OPERATOR, () -> jsonDefinition(future));
-
-    for (String operator : List.of("intersection", "union", "reference")) {
-      ObjectNode composed = definitionJson(BRANCH_DEFINITION);
-      ((ObjectNode)rules(composed).get("values").get(0)).put("type", operator);
-      refused(ValueConstraintFailure.UNSUPPORTED_OPERATOR, () -> jsonDefinition(composed));
+    for (String operator : List.of("future", "union", "valueSet", "resolvedReference")) {
+      ObjectNode unknown = definitionJson(BRANCH_DEFINITION);
+      ((ObjectNode)rules(unknown).get("values").get(0)).put("type", operator);
+      refused(ValueConstraintFailure.UNSUPPORTED_OPERATOR, () -> jsonDefinition(unknown));
     }
 
-    ObjectNode excluded = definitionJson(BRANCH_DEFINITION);
-    rules(excluded).putArray("exclude");
-    refused(ValueConstraintFailure.UNSUPPORTED_OPERATOR, () -> jsonDefinition(excluded));
+    // A supported operator with another operator's keys is malformed rather than unsupported.
+    for (String operator : List.of("intersection", "reference")) {
+      ObjectNode misshapen = definitionJson(BRANCH_DEFINITION);
+      ((ObjectNode)rules(misshapen).get("values").get(0)).put("type", operator);
+      refused(ValueConstraintFailure.INVALID_RULE, () -> jsonDefinition(misshapen));
+    }
+
+    ObjectNode emptyExclusion = definitionJson(BRANCH_DEFINITION);
+    rules(emptyExclusion).putArray("exclude");
+    refused(ValueConstraintFailure.INVALID_RULE, () -> jsonDefinition(emptyExclusion));
   }
 
   // Rules stage

@@ -24,6 +24,7 @@ import org.metadatacenter.artifacts.model.core.SchemaArtifact;
 import org.metadatacenter.artifacts.model.core.TemplateInstanceArtifact;
 import org.metadatacenter.artifacts.model.core.TemplateSchemaArtifact;
 import org.metadatacenter.artifacts.model.core.Version;
+import org.metadatacenter.artifacts.model.core.fields.constraints.ControlledTermValueConstraints;
 import org.metadatacenter.artifacts.model.core.fields.constraints.ValueConstraints;
 import org.metadatacenter.artifacts.model.tools.InstanceInflater;
 import org.metadatacenter.artifacts.model.valueconstraint.ModelVersions;
@@ -80,9 +81,14 @@ import static org.metadatacenter.model.ModelNodeNames.UI_SIZE;
 import static org.metadatacenter.model.ModelNodeNames.UI_HEIGHT;
 import static org.metadatacenter.model.ModelNodeNames.UI_WIDTH;
 import static org.metadatacenter.model.ModelNodeNames.VALUE_CONSTRAINTS;
+import static org.metadatacenter.model.ModelNodeNames.VALUE_CONSTRAINTS_BRANCHES;
+import static org.metadatacenter.model.ModelNodeNames.VALUE_CONSTRAINTS_CLASSES;
+import static org.metadatacenter.model.ModelNodeNames.VALUE_CONSTRAINTS_INCLUDE_INACTIVE;
 import static org.metadatacenter.model.ModelNodeNames.VALUE_CONSTRAINTS_MULTIPLE_CHOICE;
+import static org.metadatacenter.model.ModelNodeNames.VALUE_CONSTRAINTS_ONTOLOGIES;
 import static org.metadatacenter.model.ModelNodeNames.VALUE_CONSTRAINTS_RECOMMENDED_VALUE;
 import static org.metadatacenter.model.ModelNodeNames.VALUE_CONSTRAINTS_REQUIRED_VALUE;
+import static org.metadatacenter.model.ModelNodeNames.VALUE_CONSTRAINTS_VALUE_SETS;
 
 import static org.metadatacenter.artifacts.model.renderer.JsonLdContextRenderers.*;
 import static org.metadatacenter.artifacts.model.renderer.JsonSchemaArtifactPropertyRenderers.*;
@@ -421,6 +427,8 @@ public class JsonArtifactRenderer implements ArtifactRenderer<ObjectNode> {
       if (fieldSchemaArtifact.valueConstraints().isPresent()) {
         ValueConstraints valueConstraints = fieldSchemaArtifact.valueConstraints().get();
         ObjectNode valueConstraintRendering = MAPPER.valueToTree(valueConstraints);
+        if (valueConstraints instanceof ControlledTermValueConstraints coded && coded.isComposed())
+          renderComposedSnapshot(coded, valueConstraintRendering);
 
         // We render multiple choice for list, checkbox and radio fields only (even if false)
         if (fieldSchemaArtifact.fieldUi().isCheckbox()) {
@@ -1005,6 +1013,30 @@ public class JsonArtifactRenderer implements ArtifactRenderer<ObjectNode> {
    * A bound field's reference. JSON holds the effective rules beside it, so a field whose binding has not been
    * resolved has nothing truthful to write there and is refused.
    */
+  /**
+   * Writes a bound field's composed snapshot: its {@code values}, and its {@code exclude} when it excludes anything,
+   * after the grouped arrays. The grouped arrays stay, empty, since a validator recognizes a controlled-term field by
+   * them. {@code includeInactive} keeps its place among the field's settings and is written only when true.
+   */
+  private static void renderComposedSnapshot(ControlledTermValueConstraints coded, ObjectNode rendering) {
+    List<String> grouped = List.of(VALUE_CONSTRAINTS_ONTOLOGIES, VALUE_CONSTRAINTS_VALUE_SETS,
+        VALUE_CONSTRAINTS_CLASSES, VALUE_CONSTRAINTS_BRANCHES);
+    for (String group : grouped)
+      if (!rendering.has(group))
+        rendering.putArray(group);
+    ObjectNode composed = (ObjectNode) MAPPER.valueToTree(ValueConstraintRulesRenderer.renderCoded(
+        coded.composedRules().orElseThrow(), ValueConstraintRulesRenderer.Format.JSON));
+    composed.remove(VALUE_CONSTRAINTS_INCLUDE_INACTIVE);
+    ObjectNode original = rendering.deepCopy();
+    rendering.removeAll();
+    int remaining = grouped.size();
+    for (var entry : original.properties()) {
+      rendering.set(entry.getKey(), entry.getValue());
+      if (grouped.contains(entry.getKey()) && --remaining == 0)
+        rendering.setAll(composed);
+    }
+  }
+
   private ObjectNode renderValueConstraintReference(String fieldKey, ValueConstraintBinding binding) {
     if (!binding.isResolved())
       throw new ValueConstraintRenderException(ValueConstraintFailure.UNRESOLVED_REFERENCE,

@@ -19,8 +19,8 @@ import java.util.Optional;
  * <p>Each family reuses the vocabulary, defaults and consistency checks of the equivalent inline field. A string
  * rule is a text field's length and pattern. A numeric rule is a numeric field's datatype, unit, inclusive bounds
  * and precision. Duration rules bound the amount and its permitted components.
- * Temporal rules may also specify precision and time-zone permission. A coded rule is a controlled-term field's
- * ontology, class and branch entries, kept in the order the definition lists them. None holds a default,
+ * Temporal rules may also specify precision and time-zone permission. A coded rule is a union of operands, less an
+ * optional set of excluded operands, kept in the order the definition lists them. None holds a default,
  * a requiredness, a presentation or any other setting of a field.
  */
 public sealed interface ValueConstraintRules
@@ -141,27 +141,129 @@ public sealed interface ValueConstraintRules
   }
 
   /**
-   * A controlled-term field's entries, at least one, in the order the definition lists them, and whether the rule
-   * admits inactive terms. The flag's default is {@code false}.
+   * A coded rule: the union of its {@code values}, less every term its {@code exclude} operands admit, and whether
+   * the rule admits inactive terms.
+   *
+   * <p>{@code values} holds at least one operand and {@code exclude} may be empty. Each operand is atomic or a
+   * one-level intersection of atomic operands. An atomic operand is an ontology, class or branch entry, which wraps
+   * the inline field's entry unchanged, or a reference to one exact published coded value constraint. The order of
+   * both lists is the order the definition states. {@code includeInactive} defaults to {@code false}.
+   *
+   * <p>A rule is flat when it holds no reference, no intersection and no exclusion. A flat rule is the grammar of
+   * an inline field, and a bound field keeps it in the field's grouped arrays. A composed rule is kept as it is
+   * stated, with each reference carrying the referenced rules once a projection resolves it. A standalone
+   * definition never carries resolved rules, and no ontology entry of a coded rule states per-source exclusions.
    */
-  record CodedRules(List<CodedOperand> values, boolean includeInactive) implements ValueConstraintRules
+  record CodedRules(List<CodedOperand> values, List<CodedOperand> exclude, boolean includeInactive)
+    implements ValueConstraintRules
   {
-    /** The entries of a rule that admits no inactive term. */
+    /** The entries of a rule that admits no inactive term and excludes nothing. */
     public CodedRules(List<CodedOperand> values)
     {
-      this(values, false);
+      this(values, List.of(), false);
+    }
+
+    /** The entries of a rule that excludes nothing. */
+    public CodedRules(List<CodedOperand> values, boolean includeInactive)
+    {
+      this(values, List.of(), includeInactive);
     }
 
     public CodedRules
     {
       Objects.requireNonNull(values, "values");
+      Objects.requireNonNull(exclude, "exclude");
       values = List.copyOf(values);
+      exclude = List.copyOf(exclude);
       if (values.isEmpty())
         throw invalid("a coded value constraint needs at least one entry", "values");
-      for (int i = 0; i < values.size(); i++)
-        if (values.get(i) instanceof CodedOperand.BranchOperand branch && branch.constraint().maxDepth() < 0)
-          throw new ValueConstraintException(ValueConstraintFailure.INVALID_RULE,
-            "a branch depth must be zero, for unrestricted, or greater", "/values/" + i + "/termMaxDepth");
+      checkOperands(values, "/values/");
+      checkOperands(exclude, "/exclude/");
+    }
+
+    /** Whether the rule holds a reference, an intersection or an exclusion. */
+    public boolean isComposed()
+    {
+      return !exclude.isEmpty() || values.stream().anyMatch(operand -> !(operand instanceof AtomicCodedOperand)
+        || operand instanceof CodedOperand.ReferenceOperand);
+    }
+
+    /** Whether every reference, at any depth, carries the rules it refers to. */
+    public boolean isSelfContained()
+    {
+      return references().allMatch(reference -> reference.resolved().map(CodedRules::isSelfContained).orElse(false));
+    }
+
+    /** Whether any reference of this rule, in values, exclusions or intersections, carries resolved rules. */
+    public boolean hasResolvedReference()
+    {
+      return references().anyMatch(CodedOperand.ReferenceOperand::isResolved);
+    }
+
+    /** This rule's references, in values then exclusions, each intersection's in its own order. */
+    public java.util.stream.Stream<CodedOperand.ReferenceOperand> references()
+    {
+      return java.util.stream.Stream.concat(values.stream(), exclude.stream()).flatMap(CodedOperand::atoms)
+        .filter(CodedOperand.ReferenceOperand.class::isInstance).map(CodedOperand.ReferenceOperand.class::cast);
+    }
+
+    /**
+     * The JSON Pointer, relative to the rules, of the first reference that carries resolved rules, if any. A
+     * definition refuses such a reference.
+     */
+    public Optional<String> firstResolvedReference()
+    {
+      Optional<String> found = firstResolvedReference(values, "/values/");
+      return found.isPresent() ? found : firstResolvedReference(exclude, "/exclude/");
+    }
+
+    private static Optional<String> firstResolvedReference(List<CodedOperand> operands, String prefix)
+    {
+      for (int i = 0; i < operands.size(); i++) {
+        List<AtomicCodedOperand> atoms = operands.get(i).atoms().toList();
+        for (int j = 0; j < atoms.size(); j++)
+          if (atoms.get(j) instanceof CodedOperand.ReferenceOperand reference && reference.isResolved())
+            return Optional.of(prefix + i + (operands.get(i) instanceof CodedOperand.IntersectionOperand
+              ? "/of/" + j : "") + "/" + org.metadatacenter.model.ModelNodeNames.VALUE_CONSTRAINTS_RESOLVED);
+      }
+      return Optional.empty();
+    }
+
+    /** This rule with every reference, at any depth, stated without resolved rules. */
+    public CodedRules withoutResolvedRules()
+    {
+      return new CodedRules(unresolved(values), unresolved(exclude), includeInactive);
+    }
+
+    private static List<CodedOperand> unresolved(List<CodedOperand> operands)
+    {
+      List<CodedOperand> result = new java.util.ArrayList<>(operands.size());
+      for (CodedOperand operand : operands)
+        result.add(operand.withoutResolvedRules());
+      return result;
+    }
+
+    private static void checkOperands(List<CodedOperand> operands, String prefix)
+    {
+      for (int i = 0; i < operands.size(); i++) {
+        CodedOperand operand = operands.get(i);
+        if (operand instanceof CodedOperand.IntersectionOperand intersection)
+          for (int j = 0; j < intersection.of().size(); j++)
+            checkAtom(intersection.of().get(j), prefix + i + "/of/" + j);
+        else
+          checkAtom((AtomicCodedOperand)operand, prefix + i);
+      }
+    }
+
+    private static void checkAtom(AtomicCodedOperand atom, String path)
+    {
+      if (atom instanceof CodedOperand.BranchOperand branch && branch.constraint().maxDepth() < 0)
+        throw new ValueConstraintException(ValueConstraintFailure.INVALID_RULE,
+          "a branch depth must be zero, for unrestricted, or greater", path + "/termMaxDepth");
+      if (atom instanceof CodedOperand.OntologyOperand ontology && !ontology.constraint().exclusions().isEmpty())
+        throw new ValueConstraintException(ValueConstraintFailure.FORBIDDEN_DEFINITION_KEY,
+          "a coded rule removes terms with exclude; per-source exclusions belong to an inline field",
+          path + "/exclusions");
     }
 
     @Override public String datatype()
@@ -170,22 +272,107 @@ public sealed interface ValueConstraintRules
     }
   }
 
-  /** One positive entry of a coded rule. Each wraps the existing inline entry unchanged. */
-  sealed interface CodedOperand
+  /** One operand of a coded rule: an atomic operand or a one-level intersection of atomic operands. */
+  sealed interface CodedOperand permits AtomicCodedOperand, CodedOperand.IntersectionOperand
   {
-    record OntologyOperand(OntologyValueConstraint constraint) implements CodedOperand
+    /** The atomic operands this operand consists of: itself, or an intersection's operands in order. */
+    java.util.stream.Stream<AtomicCodedOperand> atoms();
+
+    /** This operand with every reference stated without resolved rules. */
+    CodedOperand withoutResolvedRules();
+
+    record OntologyOperand(OntologyValueConstraint constraint) implements AtomicCodedOperand
     {
       public OntologyOperand { Objects.requireNonNull(constraint, "constraint"); }
     }
 
-    record ClassOperand(ClassValueConstraint constraint) implements CodedOperand
+    record ClassOperand(ClassValueConstraint constraint) implements AtomicCodedOperand
     {
       public ClassOperand { Objects.requireNonNull(constraint, "constraint"); }
     }
 
-    record BranchOperand(BranchValueConstraint constraint) implements CodedOperand
+    record BranchOperand(BranchValueConstraint constraint) implements AtomicCodedOperand
     {
       public BranchOperand { Objects.requireNonNull(constraint, "constraint"); }
+    }
+
+    /**
+     * A reference to one exact published coded value constraint. A definition states only the reference. A bound
+     * field's snapshot also carries the referenced revision's rules, resolved in turn, so that the snapshot can be
+     * evaluated without access to the referenced revision.
+     */
+    record ReferenceOperand(ValueConstraintReference reference, Optional<CodedRules> resolved)
+      implements AtomicCodedOperand
+    {
+      /** A reference as a definition states it, without resolved rules. */
+      public ReferenceOperand(ValueConstraintReference reference)
+      {
+        this(reference, Optional.empty());
+      }
+
+      public ReferenceOperand
+      {
+        Objects.requireNonNull(reference, "reference");
+        Objects.requireNonNull(resolved, "resolved");
+      }
+
+      public boolean isResolved()
+      {
+        return resolved.isPresent();
+      }
+
+      /** This reference carrying the given rules of the revision it identifies. */
+      public ReferenceOperand withResolved(CodedRules rules)
+      {
+        return new ReferenceOperand(reference, Optional.of(Objects.requireNonNull(rules, "rules")));
+      }
+
+      @Override public ReferenceOperand withoutResolvedRules()
+      {
+        return resolved.isEmpty() ? this : new ReferenceOperand(reference);
+      }
+    }
+
+    /** The terms every listed atomic operand admits. It lists at least two and never nests another intersection. */
+    record IntersectionOperand(List<AtomicCodedOperand> of) implements CodedOperand
+    {
+      public IntersectionOperand
+      {
+        Objects.requireNonNull(of, "of");
+        of = List.copyOf(of);
+        if (of.size() < 2)
+          throw new ValueConstraintException(ValueConstraintFailure.INVALID_RULE,
+            "an intersection lists at least two operands", "/of");
+      }
+
+      @Override public java.util.stream.Stream<AtomicCodedOperand> atoms()
+      {
+        return of.stream();
+      }
+
+      @Override public IntersectionOperand withoutResolvedRules()
+      {
+        List<AtomicCodedOperand> atoms = new java.util.ArrayList<>(of.size());
+        for (AtomicCodedOperand atom : of)
+          atoms.add((AtomicCodedOperand)atom.withoutResolvedRules());
+        return new IntersectionOperand(atoms);
+      }
+    }
+  }
+
+  /** An operand that is not an intersection: an ontology, class or branch entry, or a reference. */
+  sealed interface AtomicCodedOperand extends CodedOperand
+    permits CodedOperand.OntologyOperand, CodedOperand.ClassOperand, CodedOperand.BranchOperand,
+    CodedOperand.ReferenceOperand
+  {
+    @Override default java.util.stream.Stream<AtomicCodedOperand> atoms()
+    {
+      return java.util.stream.Stream.of(this);
+    }
+
+    @Override default CodedOperand withoutResolvedRules()
+    {
+      return this;
     }
   }
 

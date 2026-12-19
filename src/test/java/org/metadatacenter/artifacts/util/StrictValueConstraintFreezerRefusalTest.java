@@ -240,13 +240,24 @@ class StrictValueConstraintFreezerRefusalTest {
 
   // --- isFrozenPublication: rules ---
 
-  @Test void rejectsAScopedExcludeEvenWhenEveryOperandIsPinned() {
+  @Test void acceptsAnExcludeThatThePublicationLeavesUnchanged() {
     ObjectNode draft = codedDraft(branch());
     rules(draft).putArray("exclude").add(operand("class", "CL", "bioportal"));
     ObjectNode candidate = published(draft);
     pinned(entry(candidate, 0), CL_RELEASE);
+    assertTrue(StrictValueConstraintFreezer.isFrozenPublication(draft, candidate));
 
-    assertFalse(StrictValueConstraintFreezer.isFrozenPublication(draft, candidate));
+    ObjectNode dropped = candidate.deepCopy();
+    rules(dropped).remove("exclude");
+    assertFalse(StrictValueConstraintFreezer.isFrozenPublication(draft, dropped));
+
+    ObjectNode added = candidate.deepCopy();
+    ((ArrayNode) rules(added).get("exclude")).add(pinned(operand("class", "CL", "bioportal"), "class-pin"));
+    assertFalse(StrictValueConstraintFreezer.isFrozenPublication(draft, added));
+
+    ObjectNode emptied = draft.deepCopy();
+    rules(emptied).putArray("exclude");
+    assertFalse(StrictValueConstraintFreezer.isFrozenPublication(emptied, published(emptied)));
   }
 
   @Test void rejectsRulesAndOperandsThatCannotBeComparedSoundly() {

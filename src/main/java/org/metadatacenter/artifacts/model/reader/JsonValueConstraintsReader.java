@@ -5,10 +5,14 @@ import org.metadatacenter.artifacts.model.core.fields.BooleanDefaultValue;
 import org.metadatacenter.artifacts.model.core.fields.DurationDefaultValue;
 import org.metadatacenter.artifacts.model.core.fields.constraints.BooleanValueConstraints;
 import org.metadatacenter.artifacts.model.core.fields.constraints.DurationValueConstraints;
+import org.metadatacenter.artifacts.model.valueconstraint.ValueConstraintFailure;
+import org.metadatacenter.artifacts.model.valueconstraint.ValueConstraintModel;
+import org.metadatacenter.artifacts.model.valueconstraint.ValueConstraintRules.CodedRules;
 import org.metadatacenter.artifacts.model.valueconstraint.ValueConstraintRules.TemporalRules;
 import org.metadatacenter.model.validation.TextPolicy;
 
 import com.fasterxml.jackson.databind.JsonNode;
+import com.fasterxml.jackson.databind.ObjectMapper;
 import com.fasterxml.jackson.databind.node.JsonNodeFactory;
 import com.fasterxml.jackson.databind.node.ObjectNode;
 import org.metadatacenter.artifacts.model.core.fields.ControlledTermDefaultValue;
@@ -42,6 +46,7 @@ import java.net.URI;
 import java.net.URISyntaxException;
 import java.util.ArrayList;
 import java.util.Arrays;
+import java.util.LinkedHashMap;
 import java.util.List;
 import java.util.Optional;
 
@@ -202,6 +207,9 @@ final class JsonValueConstraintsReader {
             defaultValue.isPresent() && defaultValue.get().isControlledTermDefaultValue() ?
                 Optional.of(defaultValue.get().asControlledTermDefaultValue()) :
                 Optional.empty();
+        if (vcNode.has(VALUE_CONSTRAINTS_VALUES) || vcNode.has(VALUE_CONSTRAINTS_EXCLUDE))
+          return Optional.of(readComposedSnapshot(sourceNode, vcNode, vcPath, ontologies, valueSets, classes, branches,
+              actions, controlledTermDefaultValue, requiredValue, recommendedValue, multipleChoice));
         return Optional.of(
             ControlledTermValueConstraints.create(ontologies, valueSets, classes, branches, controlledTermDefaultValue,
                 actions, requiredValue, recommendedValue, multipleChoice, readIncludeInactive(vcNode, vcPath)));
@@ -218,6 +226,40 @@ final class JsonValueConstraintsReader {
     }
   }
 
+
+  /**
+   * A bound controlled-term field's composed snapshot. An inline field states flat entries only, and a snapshot
+   * holds either grouped entries or a composed rule, never both.
+   */
+  @SuppressWarnings("unchecked")
+  private static ValueConstraints readComposedSnapshot(ObjectNode sourceNode, ObjectNode vcNode, String vcPath,
+      List<OntologyValueConstraint> ontologies, List<ValueSetValueConstraint> valueSets,
+      List<ClassValueConstraint> classes, List<BranchValueConstraint> branches,
+      List<ControlledTermValueConstraintsAction> actions, Optional<ControlledTermDefaultValue> defaultValue,
+      boolean requiredValue, boolean recommendedValue, boolean multipleChoice) {
+    String key = vcNode.has(VALUE_CONSTRAINTS_VALUES) ? VALUE_CONSTRAINTS_VALUES : VALUE_CONSTRAINTS_EXCLUDE;
+    if (!sourceNode.has(ValueConstraintModel.JSON_VALUE_CONSTRAINT_REF))
+      throw new ValueConstraintParseException(ValueConstraintFailure.UNSUPPORTED_OPERATOR,
+          "an inline controlled-term field states flat entries; values and exclude belong to a bound field's snapshot",
+          key, vcPath);
+    if (!ontologies.isEmpty() || !valueSets.isEmpty() || !classes.isEmpty() || !branches.isEmpty()
+        || !actions.isEmpty())
+      throw new ValueConstraintParseException(ValueConstraintFailure.MALFORMED_SNAPSHOT,
+          "a composed snapshot replaces the grouped entries and actions", key, vcPath);
+    if (!vcNode.has(VALUE_CONSTRAINTS_VALUES))
+      throw new ValueConstraintParseException(ValueConstraintFailure.MALFORMED_SNAPSHOT,
+          "excluded operands need operands to exclude from", VALUE_CONSTRAINTS_EXCLUDE, vcPath);
+    LinkedHashMap<String, Object> snapshot = new LinkedHashMap<>();
+    for (String ruleKey : List.of(VALUE_CONSTRAINTS_VALUES, VALUE_CONSTRAINTS_EXCLUDE,
+        VALUE_CONSTRAINTS_INCLUDE_INACTIVE))
+      if (vcNode.has(ruleKey))
+        snapshot.put(ruleKey, SNAPSHOT_MAPPER.convertValue(vcNode.get(ruleKey), Object.class));
+    CodedRules rules = ValueConstraintRulesReader.readSnapshot(snapshot, vcPath + "/");
+    return ControlledTermValueConstraints.createComposed(rules, defaultValue, requiredValue, recommendedValue,
+        multipleChoice);
+  }
+
+  private static final ObjectMapper SNAPSHOT_MAPPER = new ObjectMapper();
 
   static Optional<DefaultValue> readDefaultValue(ObjectNode sourceNode, String path, String fieldKey,
                                                   FieldInputType fieldInputType) {

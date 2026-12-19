@@ -101,6 +101,8 @@ public class YamlConstants
   public static final String CLASS = "class";
   public static final String BRANCH = "branch";
   public static final String VALUE_SET = "valueSet";
+  public static final String REFERENCE = "reference";
+  public static final String INTERSECTION = "intersection";
   public static final String LITERAL = "label";
   public static final String ACTION = "action";
   public static final String DELETE_ACTION = "delete";

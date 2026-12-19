@@ -229,10 +229,14 @@ public sealed interface ControlledTermField extends FieldSchemaArtifact
     {
       withFieldUi(fieldUiBuilder.build());
       withValueConstraints(valueConstraintsBuilder.build());
+      // A composed snapshot is valid only together with its binding, so it is attached with the binding.
+      boolean composed = valueConstraints.orElse(null) instanceof ControlledTermValueConstraints coded
+        && coded.isComposed();
       return create(internalName, internalDescription, jsonLdContext,
         jsonLdTypes, jsonLdId, nameToBuild(), description, identifier, version, status, previousVersion,
         derivedFrom, isMultiple, minItems, maxItems, propertyUri, createdBy, modifiedBy, createdOn, lastUpdatedOn,
-        preferredLabel, alternateLabels, language, fieldUiToBuild(), valueConstraints, annotations).withExtensions(extensions)
+        preferredLabel, alternateLabels, language, fieldUiToBuild(), composed ? Optional.empty() : valueConstraints,
+        annotations).withExtensions(extensions)
         .withValueConstraintBinding(valueConstraintBinding, valueConstraints);
     }
   }

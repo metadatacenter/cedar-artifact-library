@@ -16,6 +16,7 @@ import org.metadatacenter.artifacts.model.reader.ArtifactParseException;
 import org.metadatacenter.artifacts.model.reader.ArtifactSourceParser;
 import org.metadatacenter.artifacts.model.reader.JsonArtifactReader;
 import org.metadatacenter.artifacts.model.reader.JsonValueConstraintReader;
+import org.metadatacenter.artifacts.model.reader.ValueConstraintParseException;
 import org.metadatacenter.artifacts.model.reader.YamlArtifactReader;
 import org.metadatacenter.artifacts.model.reader.YamlValueConstraintReader;
 import org.metadatacenter.artifacts.model.renderer.JsonArtifactRenderer;
@@ -43,8 +44,9 @@ import static org.junit.jupiter.api.Assertions.assertThrows;
 import static org.junit.jupiter.api.Assertions.assertTrue;
 
 /**
- * Per-source exclusions on ontology and value-set entries, and the projection of each coded operand kind between
- * YAML and JSON. Every vector is synthetic and stated here.
+ * Per-source exclusions on an inline field's ontology and value-set entries, the projection of each coded operand
+ * kind between YAML and JSON, and the refusal of per-source exclusions on a standalone definition, which removes
+ * terms with {@code exclude} instead. Every vector is synthetic and stated here.
  */
 class SourceExclusionsTest
 {
@@ -505,7 +507,13 @@ class SourceExclusionsTest
 
   // Standalone definitions and bound projections
 
+  /** A definition that removes one term from an ontology by excluding it from the whole selection. */
   private static String definitionYaml()
+  {
+    return definitionHeader() + operand("ontology") + "exclude:\n" + operand("cell");
+  }
+
+  private static String definitionHeader()
   {
     return """
       type: value-constraint
@@ -516,7 +524,7 @@ class SourceExclusionsTest
       modelVersion: 1.7.0
       datatype: iri
       values:
-      """.formatted(DEFINITION_ID) + operand("ontology", CELL1) + operand("cell");
+      """.formatted(DEFINITION_ID);
   }
 
   private static String boundFieldYaml()
@@ -535,10 +543,41 @@ class SourceExclusionsTest
   }
 
   @Test
-  void standaloneDefinitionKeepsExclusionsInEveryForm()
+  void aStandaloneDefinitionRefusesPerSourceExclusionsInEveryForm()
+  {
+    for (String source : List.of(definitionHeader() + operand("ontology", CELL1) + operand("cell"),
+      definitionHeader() + operand("cell") + "exclude:\n" + operand("ontology", CELL1))) {
+      ValueConstraintParseException thrown = assertThrows(ValueConstraintParseException.class,
+        () -> new YamlValueConstraintReader().readValueConstraintArtifact(yaml(source)));
+      assertEquals(ValueConstraintFailure.FORBIDDEN_DEFINITION_KEY, thrown.failure());
+      assertEquals("exclusions", thrown.getFieldKey());
+    }
+
+    ObjectNode asJson = new JsonValueConstraintRenderer().renderValueConstraintArtifact(
+      new YamlValueConstraintReader().readValueConstraintArtifact(yaml(definitionYaml())));
+    ((ObjectNode)asJson.at("/_valueConstraints/values/0")).putArray("exclusions").add(CELL1);
+    ValueConstraintParseException thrown = assertThrows(ValueConstraintParseException.class,
+      () -> new JsonValueConstraintReader().readValueConstraintArtifact(asJson));
+    assertEquals(ValueConstraintFailure.FORBIDDEN_DEFINITION_KEY, thrown.failure());
+    assertEquals("/_valueConstraints/values/0", thrown.getPath());
+
+    // The model refuses the same rule however it is built.
+    OntologyValueConstraint scoped = new OntologyValueConstraint(URI.create("https://example.org/ontologies/SYN"),
+      "SYN", "Synthetic Cell Ontology", Optional.empty()).withExclusions(List.of(URI.create(CELL1)));
+    ValueConstraintException refused = assertThrows(ValueConstraintException.class,
+      () -> new ValueConstraintRules.CodedRules(List.of(new ValueConstraintRules.CodedOperand.OntologyOperand(scoped))));
+    assertEquals(ValueConstraintFailure.FORBIDDEN_DEFINITION_KEY, refused.failure());
+    assertEquals("/values/0/exclusions", refused.path());
+  }
+
+  @Test
+  void aStandaloneDefinitionStatesTheRemovalWithExcludeInEveryForm()
   {
     ValueConstraintArtifact definition = new YamlValueConstraintReader().readValueConstraintArtifact(
       yaml(definitionYaml()));
+    ValueConstraintRules.CodedRules rules = (ValueConstraintRules.CodedRules)definition.rules();
+    assertTrue(rules.isComposed());
+    assertTrue(rules.exclude().get(0) instanceof ValueConstraintRules.CodedOperand.ClassOperand);
 
     LinkedHashMap<String, Object> full = new YamlValueConstraintRenderer(false).renderValueConstraintArtifact(
       definition);
@@ -547,21 +586,23 @@ class SourceExclusionsTest
 
     LinkedHashMap<String, Object> compact = new YamlValueConstraintRenderer(true).renderValueConstraintArtifact(
       definition);
-    JsonNode expectedValues = tree(requireNonNull(full.get("values")));
-    assertEquals(expectedValues, tree(requireNonNull(compact.get("values"))));
     LinkedHashMap<String, Object> minimal = YamlValueConstraintRenderer.renderMinimal(definition);
-    assertEquals(expectedValues, tree(requireNonNull(minimal.get("values"))));
+    for (String key : List.of("values", "exclude")) {
+      JsonNode expected = tree(requireNonNull(full.get(key)));
+      assertEquals(expected, tree(requireNonNull(compact.get(key))), key);
+      assertEquals(expected, tree(requireNonNull(minimal.get(key))), key);
+    }
 
     // A standalone definition's JSON form spells its rules as the YAML form does.
     ObjectNode asJson = new JsonValueConstraintRenderer().renderValueConstraintArtifact(definition);
-    assertEquals(expectedValues, asJson.get("_valueConstraints").get("values"));
+    assertEquals(tree(full.get("exclude")), asJson.at("/_valueConstraints/exclude"));
     ValueConstraintArtifact fromJson = new JsonValueConstraintReader().readValueConstraintArtifact(asJson);
     assertEquals(definition, fromJson);
     assertEquals(tree(full), tree(new YamlValueConstraintRenderer(false).renderValueConstraintArtifact(fromJson)));
   }
 
   @Test
-  void boundProjectionCarriesExclusionsAndRoundTripsAsASnapshot()
+  void aBoundProjectionOfAnExclusionIsAComposedSnapshotThatRoundTrips()
   {
     ValueConstraintArtifact definition = new YamlValueConstraintReader().readValueConstraintArtifact(
       yaml(definitionYaml()));
@@ -570,9 +611,11 @@ class SourceExclusionsTest
     FieldSchemaArtifact resolved = ValueConstraintProjection.resolve(readYamlField(boundFieldYaml()), resolver);
     ObjectNode asJson = jsonOf(resolved);
     JsonNode constraints = asJson.get("_valueConstraints");
-    assertEquals(expectedEntry("ontology", CELL1), constraints.get("ontologies").get(0));
-    assertEquals(expectedEntry("cell"), constraints.get("classes").get(0));
-    assertTrue(constraints.get("valueSets").isEmpty());
+    for (String grouped : List.of("ontologies", "classes", "branches", "valueSets"))
+      assertTrue(constraints.get(grouped).isArray() && constraints.get(grouped).isEmpty(), grouped);
+    ObjectNode definitionJson = new JsonValueConstraintRenderer().renderValueConstraintArtifact(definition);
+    assertEquals(definitionJson.at("/_valueConstraints/values"), constraints.get("values"));
+    assertEquals(definitionJson.at("/_valueConstraints/exclude"), constraints.get("exclude"));
 
     FieldSchemaArtifact snapshot = readJsonField(asJson);
     assertEquals(resolved, snapshot);
@@ -581,7 +624,7 @@ class SourceExclusionsTest
   }
 
   @Test
-  void aSnapshotWithAlteredExclusionsIsRefused()
+  void aSnapshotWithAnAlteredExclusionIsRefused()
   {
     ValueConstraintArtifact definition = new YamlValueConstraintReader().readValueConstraintArtifact(
       yaml(definitionYaml()));
@@ -589,9 +632,9 @@ class SourceExclusionsTest
     ObjectNode asJson = jsonOf(ValueConstraintProjection.resolve(readYamlField(boundFieldYaml()), resolver));
 
     ObjectNode dropped = asJson.deepCopy();
-    ((ObjectNode)dropped.get("_valueConstraints").get("ontologies").get(0)).remove("exclusions");
+    ((ObjectNode)dropped.get("_valueConstraints")).remove("exclude");
     ObjectNode added = asJson.deepCopy();
-    ((ArrayNode)added.get("_valueConstraints").get("ontologies").get(0).get("exclusions")).add(RED);
+    ((ArrayNode)added.at("/_valueConstraints/exclude")).add(asJson.at("/_valueConstraints/values/0").deepCopy());
 
     for (ObjectNode altered : List.of(dropped, added)) {
       FieldSchemaArtifact field = readJsonField(altered);

@@ -82,6 +82,18 @@ public record ValueConstraintArtifact(Optional<URI> jsonLdId, String name, Strin
         throw new ValueConstraintException(ValueConstraintFailure.WRONG_REFERENCE_KIND,
           "a value constraint's IRI must identify a value-constraint revision, not " + id, "/@id");
     });
+    if (rules instanceof ValueConstraintRules.CodedRules coded) {
+      coded.firstResolvedReference().ifPresent(pointer -> {
+        throw new ValueConstraintException(ValueConstraintFailure.FORBIDDEN_DEFINITION_KEY,
+          "a definition states a reference by its id and version; only a bound field's snapshot carries the "
+            + "referenced rules", pointer);
+      });
+      jsonLdId.ifPresent(id -> {
+        if (coded.references().anyMatch(reference -> reference.reference().id().equals(id)))
+          throw new ValueConstraintException(ValueConstraintFailure.DEPENDENCY_CYCLE,
+            "a value constraint cannot refer to itself", "/values");
+      });
+    }
     previousVersion.ifPresent(id -> requireAbsolute(id, "previousVersion"));
     derivedFrom.ifPresent(id -> requireAbsolute(id, "derivedFrom"));
     alternateLabels = List.copyOf(alternateLabels);
