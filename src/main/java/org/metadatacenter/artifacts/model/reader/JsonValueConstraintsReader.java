@@ -534,7 +534,7 @@ final class JsonValueConstraintsReader {
 
 
   static OntologyValueConstraint readOntologyValueConstraint(ObjectNode sourceNode, String path) {
-    URI uri = readRequiredAbsoluteUri(sourceNode, path, VALUE_CONSTRAINTS_URI);
+    Optional<URI> uri = readAbsoluteUri(sourceNode, path, VALUE_CONSTRAINTS_URI);
     String acronym = readRequiredString(sourceNode, path, VALUE_CONSTRAINTS_ACRONYM);
     String name = readRequiredString(sourceNode, path, VALUE_CONSTRAINTS_NAME);
     Optional<Integer> numTerms = readInteger(sourceNode, path, VALUE_CONSTRAINTS_NUM_TERMS);

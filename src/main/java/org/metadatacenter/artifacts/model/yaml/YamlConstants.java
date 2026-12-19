@@ -115,12 +115,11 @@ public class YamlConstants
   // Value-constraint entry keys (VERSIONING-ROADMAP "The Model" §6). source* = the vocabulary, term* = the member.
   public static final String SOURCE_SYSTEM = "sourceSystem";     // backend; absent ⇒ bioportal
   public static final String SOURCE_NAME = "sourceName";         // source display name
-  // An ontology's service address. The reader derives BioPortal's address from the acronym when the
-  // key is absent, as the prefix below followed by the acronym. The writer leaves out every BioPortal
-  // address for the entry's own acronym, in any of the forms the pattern below matches, and states an
-  // address outside BioPortal, such as one under purl.obolibrary.org.
+  // An ontology's service address, which an entry may leave out. The reader reads an absent key as no
+  // address and derives none. YAML names a BioPortal ontology by its acronym, so the writer leaves out a
+  // BioPortal address for the entry's own acronym, in any of the forms the pattern below matches, and
+  // states an address outside BioPortal, such as one under purl.obolibrary.org.
   public static final String SOURCE_URI = "sourceUri";
-  public static final String DERIVED_ONTOLOGY_ADDRESS_PREFIX = "https://data.bioontology.org/ontologies/";
   // A BioPortal ontology address, over http or https, at data.bioontology.org or bioportal.bioontology.org.
   // The one group is the acronym the address names.
   public static final Pattern BIOPORTAL_ONTOLOGY_ADDRESS =

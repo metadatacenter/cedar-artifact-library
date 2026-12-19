@@ -116,6 +116,13 @@ class YamlTripComparisonTest
       differences.toString());
   }
 
+  @Test void ontologyAddressLostForAnotherAcronymIsUnexplained() throws Exception
+  {
+    var differences = YamlTripComparison.compareSchemas(ontology("https://data.bioontology.org/ontologies/OBO"),
+      json("{\"_valueConstraints\": {\"ontologies\": [{\"acronym\": \"OBI\"}]}}"));
+    assertEquals(List.of(Optional.<Family>empty()), families(differences));
+  }
+
   @Test void ontologyMovedToAnotherAcronymIsUnexplained() throws Exception
   {
     var differences = YamlTripComparison.compareSchemas(ontology("http://data.bioontology.org/ontologies/OBI"),
@@ -126,7 +133,7 @@ class YamlTripComparisonTest
   @Test void eachKnownFamilyIsRecognized() throws Exception
   {
     assertEquals(List.of(Optional.of(Family.ONTOLOGY_ADDRESS)), families(YamlTripComparison.compareSchemas(
-      ontology("http://data.bioontology.org/ontologies/OBI"), ontology("https://data.bioontology.org/ontologies/OBI"))));
+      ontology("http://data.bioontology.org/ontologies/OBI"), json("{\"_valueConstraints\": {\"ontologies\": [{\"acronym\": \"OBI\"}]}}"))));
     assertEquals(List.of(Optional.of(Family.UI_ENTRY_FILLED)), families(YamlTripComparison.compareSchemas(
       json("{\"_ui\": {\"propertyLabels\": {}}}"), json("{\"_ui\": {\"propertyLabels\": {\"Child\": \"Child\"}}}"))));
     assertEquals(List.of(Optional.of(Family.SCHEMA_TEXT)), families(YamlTripComparison.compareSchemas(
@@ -170,7 +177,7 @@ class YamlTripComparisonTest
 
   private static JsonNode ontology(String uri) throws Exception
   {
-    return json("{\"_valueConstraints\": {\"ontologies\": [{\"uri\": \"" + uri + "\"}]}}");
+    return json("{\"_valueConstraints\": {\"ontologies\": [{\"uri\": \"" + uri + "\", \"acronym\": \"OBI\"}]}}");
   }
 
   private static JsonNode json(String text) throws Exception { return MAPPER.readTree(text); }

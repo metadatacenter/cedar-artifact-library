@@ -337,7 +337,6 @@ Here, for example, is the builder being used to create a field with all four typ
     String name = "Disease";
     String description = "Please enter a disease";
 
-    URI ontologyUri = URI.create("https://data.bioontology.org/ontologies/DOID");
     String ontologyAcronym = "DOID";
     String ontologyName = "Human Disease Ontology";
     URI branchUri = URI.create("http://purl.bioontology.org/ontology/SNOMEDCT/64572001");
@@ -358,7 +357,7 @@ Here, for example, is the builder being used to create a field with all four typ
 
     ControlledTermField controlledTermField = ControlledTermField.builder().
       withName("Disease").
-      withOntologyValueConstraint(ontologyUri, ontologyAcronym, ontologyName).
+      withOntologyValueConstraint(ontologyAcronym, ontologyName).
       withBranchValueConstraint(branchUri, branchSource, branchAcronym, branchName, 3).
       withClassValueConstraint(classUri, classSource, classLabel, classPrefLabel, classValueType).
       withValueSetValueConstraint(valueSetUri, valueSetCollection, valueSetName).

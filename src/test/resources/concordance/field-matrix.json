@@ -32538,7 +32538,6 @@
     "json" : [ {
       "at" : [ "_valueConstraints", "ontologies" ],
       "set" : [ {
-        "uri" : "https://data.bioontology.org/ontologies/DOID",
         "acronym" : "DOID",
         "name" : "Disease Ontology"
       } ]
@@ -32546,7 +32545,6 @@
     "templateJson" : [ {
       "at" : [ "properties", "property-key", "_valueConstraints", "ontologies" ],
       "set" : [ {
-        "uri" : "https://data.bioontology.org/ontologies/DOID",
         "acronym" : "DOID",
         "name" : "Disease Ontology"
       } ]
@@ -32554,7 +32552,6 @@
     "elementJson" : [ {
       "at" : [ "properties", "property-key", "_valueConstraints", "ontologies" ],
       "set" : [ {
-        "uri" : "https://data.bioontology.org/ontologies/DOID",
         "acronym" : "DOID",
         "name" : "Disease Ontology"
       } ]
@@ -32854,7 +32851,6 @@
     "json" : [ {
       "at" : [ "_valueConstraints", "ontologies" ],
       "set" : [ {
-        "uri" : "https://data.bioontology.org/ontologies/DOID",
         "acronym" : "DOID",
         "name" : "Disease Ontology"
       } ]
@@ -32872,7 +32868,6 @@
     "templateJson" : [ {
       "at" : [ "properties", "property-key", "_valueConstraints", "ontologies" ],
       "set" : [ {
-        "uri" : "https://data.bioontology.org/ontologies/DOID",
         "acronym" : "DOID",
         "name" : "Disease Ontology"
       } ]
@@ -32890,7 +32885,6 @@
     "elementJson" : [ {
       "at" : [ "properties", "property-key", "_valueConstraints", "ontologies" ],
       "set" : [ {
-        "uri" : "https://data.bioontology.org/ontologies/DOID",
         "acronym" : "DOID",
         "name" : "Disease Ontology"
       } ]
@@ -32960,7 +32954,6 @@
     "json" : [ {
       "at" : [ "_valueConstraints", "ontologies" ],
       "set" : [ {
-        "uri" : "https://data.bioontology.org/ontologies/DOID",
         "acronym" : "DOID",
         "name" : "Disease Ontology",
         "iri" : "http://purl.obolibrary.org/obo/doid.owl",
@@ -32975,7 +32968,6 @@
     "templateJson" : [ {
       "at" : [ "properties", "property-key", "_valueConstraints", "ontologies" ],
       "set" : [ {
-        "uri" : "https://data.bioontology.org/ontologies/DOID",
         "acronym" : "DOID",
         "name" : "Disease Ontology",
         "iri" : "http://purl.obolibrary.org/obo/doid.owl",
@@ -32990,7 +32982,6 @@
     "elementJson" : [ {
       "at" : [ "properties", "property-key", "_valueConstraints", "ontologies" ],
       "set" : [ {
-        "uri" : "https://data.bioontology.org/ontologies/DOID",
         "acronym" : "DOID",
         "name" : "Disease Ontology",
         "iri" : "http://purl.obolibrary.org/obo/doid.owl",
@@ -33360,7 +33351,6 @@
     "json" : [ {
       "at" : [ "_valueConstraints", "ontologies" ],
       "set" : [ {
-        "uri" : "https://data.bioontology.org/ontologies/DOID",
         "acronym" : "DOID",
         "name" : "Disease Ontology",
         "iri" : "http://purl.obolibrary.org/obo/doid.owl",
@@ -33370,7 +33360,6 @@
     "templateJson" : [ {
       "at" : [ "properties", "property-key", "_valueConstraints", "ontologies" ],
       "set" : [ {
-        "uri" : "https://data.bioontology.org/ontologies/DOID",
         "acronym" : "DOID",
         "name" : "Disease Ontology",
         "iri" : "http://purl.obolibrary.org/obo/doid.owl",
@@ -33380,7 +33369,6 @@
     "elementJson" : [ {
       "at" : [ "properties", "property-key", "_valueConstraints", "ontologies" ],
       "set" : [ {
-        "uri" : "https://data.bioontology.org/ontologies/DOID",
         "acronym" : "DOID",
         "name" : "Disease Ontology",
         "iri" : "http://purl.obolibrary.org/obo/doid.owl",
@@ -33442,7 +33430,6 @@
     "json" : [ {
       "at" : [ "_valueConstraints", "ontologies" ],
       "set" : [ {
-        "uri" : "https://data.bioontology.org/ontologies/DOID",
         "acronym" : "DOID",
         "name" : "Disease Ontology",
         "iri" : "http://purl.obolibrary.org/obo/doid.owl",
@@ -33455,7 +33442,6 @@
     "templateJson" : [ {
       "at" : [ "properties", "property-key", "_valueConstraints", "ontologies" ],
       "set" : [ {
-        "uri" : "https://data.bioontology.org/ontologies/DOID",
         "acronym" : "DOID",
         "name" : "Disease Ontology",
         "iri" : "http://purl.obolibrary.org/obo/doid.owl",
@@ -33468,7 +33454,6 @@
     "elementJson" : [ {
       "at" : [ "properties", "property-key", "_valueConstraints", "ontologies" ],
       "set" : [ {
-        "uri" : "https://data.bioontology.org/ontologies/DOID",
         "acronym" : "DOID",
         "name" : "Disease Ontology",
         "iri" : "http://purl.obolibrary.org/obo/doid.owl",
@@ -33533,7 +33518,6 @@
     "json" : [ {
       "at" : [ "_valueConstraints", "ontologies" ],
       "set" : [ {
-        "uri" : "https://data.bioontology.org/ontologies/DOID",
         "acronym" : "DOID",
         "name" : "Disease Ontology",
         "iri" : "http://purl.obolibrary.org/obo/doid.owl",
@@ -33547,7 +33531,6 @@
     "templateJson" : [ {
       "at" : [ "properties", "property-key", "_valueConstraints", "ontologies" ],
       "set" : [ {
-        "uri" : "https://data.bioontology.org/ontologies/DOID",
         "acronym" : "DOID",
         "name" : "Disease Ontology",
         "iri" : "http://purl.obolibrary.org/obo/doid.owl",
@@ -33561,7 +33544,6 @@
     "elementJson" : [ {
       "at" : [ "properties", "property-key", "_valueConstraints", "ontologies" ],
       "set" : [ {
-        "uri" : "https://data.bioontology.org/ontologies/DOID",
         "acronym" : "DOID",
         "name" : "Disease Ontology",
         "iri" : "http://purl.obolibrary.org/obo/doid.owl",
@@ -33627,7 +33609,6 @@
     "json" : [ {
       "at" : [ "_valueConstraints", "ontologies" ],
       "set" : [ {
-        "uri" : "https://data.bioontology.org/ontologies/DOID",
         "acronym" : "DOID",
         "name" : "Disease Ontology",
         "iri" : "http://purl.obolibrary.org/obo/doid.owl",
@@ -33641,7 +33622,6 @@
     "templateJson" : [ {
       "at" : [ "properties", "property-key", "_valueConstraints", "ontologies" ],
       "set" : [ {
-        "uri" : "https://data.bioontology.org/ontologies/DOID",
         "acronym" : "DOID",
         "name" : "Disease Ontology",
         "iri" : "http://purl.obolibrary.org/obo/doid.owl",
@@ -33655,7 +33635,6 @@
     "elementJson" : [ {
       "at" : [ "properties", "property-key", "_valueConstraints", "ontologies" ],
       "set" : [ {
-        "uri" : "https://data.bioontology.org/ontologies/DOID",
         "acronym" : "DOID",
         "name" : "Disease Ontology",
         "iri" : "http://purl.obolibrary.org/obo/doid.owl",
@@ -54050,7 +54029,6 @@
     "json" : [ {
       "at" : [ "_valueConstraints", "ontologies" ],
       "set" : [ {
-        "uri" : "https://data.bioontology.org/ontologies/DOID",
         "acronym" : "DOID",
         "name" : "Disease Ontology",
         "iri" : "http://purl.obolibrary.org/obo/doid.owl",
@@ -54072,7 +54050,6 @@
     "json" : [ {
       "at" : [ "_valueConstraints", "ontologies" ],
       "set" : [ {
-        "uri" : "https://data.bioontology.org/ontologies/DOID",
         "acronym" : "DOID",
         "name" : "Disease Ontology",
         "iri" : "http://purl.obolibrary.org/obo/doid.owl",
@@ -54094,7 +54071,6 @@
     "json" : [ {
       "at" : [ "_valueConstraints", "ontologies" ],
       "set" : [ {
-        "uri" : "https://data.bioontology.org/ontologies/DOID",
         "acronym" : "DOID",
         "name" : "Disease Ontology",
         "iri" : "http://purl.obolibrary.org/obo/doid.owl",
@@ -54118,7 +54094,6 @@
     "json" : [ {
       "at" : [ "_valueConstraints", "ontologies" ],
       "set" : [ {
-        "uri" : "https://data.bioontology.org/ontologies/DOID",
         "acronym" : "DOID",
         "name" : "Disease Ontology",
         "iri" : "http://purl.obolibrary.org/obo/doid.owl",
@@ -55541,7 +55516,6 @@
     "json" : [ {
       "at" : [ "_valueConstraints", "ontologies" ],
       "set" : [ {
-        "uri" : "https://data.bioontology.org/ontologies/DOID",
         "acronym" : "DOID",
         "name" : "Disease Ontology",
         "iri" : null
@@ -55566,7 +55540,6 @@
     "json" : [ {
       "at" : [ "_valueConstraints", "ontologies" ],
       "set" : [ {
-        "uri" : "https://data.bioontology.org/ontologies/DOID",
         "acronym" : "DOID",
         "name" : "Disease Ontology",
         "iri" : ""

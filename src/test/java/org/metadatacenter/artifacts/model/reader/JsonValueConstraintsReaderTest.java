@@ -47,10 +47,35 @@ public class JsonValueConstraintsReaderTest
 
     OntologyValueConstraint result = JsonValueConstraintsReader.readOntologyValueConstraint(node, "/");
 
-    assertEquals(URI.create("https://data.bioontology.org/ontologies/DOID"), result.uri());
+    assertEquals(Optional.of(URI.create("https://data.bioontology.org/ontologies/DOID")), result.uri());
     assertEquals("DOID", result.acronym());
     assertEquals("Human Disease Ontology", result.name());
     assertEquals(15000, result.numTerms().get());
+  }
+
+  @Test public void testReadOntologyValueConstraintWithoutServiceAddress()
+  {
+    ObjectNode node = mapper.createObjectNode();
+    node.put("acronym", "DOID");
+    node.put("name", "Human Disease Ontology");
+    node.put("iri", "http://purl.obolibrary.org/obo/doid");
+    node.put("sourceSystem", "bioportal");
+
+    OntologyValueConstraint result = JsonValueConstraintsReader.readOntologyValueConstraint(node, "/");
+
+    assertEquals(Optional.empty(), result.uri());
+    assertEquals("DOID", result.acronym());
+    assertEquals(Optional.of(URI.create("http://purl.obolibrary.org/obo/doid")), result.iri());
+  }
+
+  @Test public void testReadOntologyValueConstraintRefusesARelativeServiceAddress()
+  {
+    ObjectNode node = mapper.createObjectNode();
+    node.put("uri", "ontologies/DOID");
+    node.put("acronym", "DOID");
+    node.put("name", "Human Disease Ontology");
+
+    assertThrows(ArtifactParseException.class, () -> JsonValueConstraintsReader.readOntologyValueConstraint(node, "/"));
   }
 
   // Source-explicit, version-pinned value constraints (VERSIONING-ROADMAP "The Model" §6) — additive and tolerant.
@@ -142,7 +167,7 @@ public class JsonValueConstraintsReaderTest
       .setSerializationInclusion(JsonInclude.Include.NON_ABSENT);
 
     OntologyValueConstraint pinned = new OntologyValueConstraint(
-      URI.create("https://data.bioontology.org/ontologies/DOID"), "DOID", "Human Disease Ontology",
+      Optional.of(URI.create("https://data.bioontology.org/ontologies/DOID")), "DOID", "Human Disease Ontology",
       Optional.of(19578), Optional.of(URI.create("http://purl.obolibrary.org/obo/doid")),
       Optional.of("BioPortal"),
       Optional.of(new VersionSpec("63ef56dff672", Optional.of("2026-07-01"), Optional.of("2026-06-30"))));

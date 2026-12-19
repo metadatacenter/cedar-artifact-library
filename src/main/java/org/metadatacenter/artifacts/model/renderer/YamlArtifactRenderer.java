@@ -1660,16 +1660,21 @@ public class YamlArtifactRenderer implements ArtifactRenderer<LinkedHashMap<Stri
     m.put(SOURCE_ACRONYM, o.acronym());
     m.put(SOURCE_NAME, o.name());
     o.iri().ifPresent(i -> m.put(SOURCE_IRI, i.toString()));
-    // The reader derives a BioPortal address from the acronym, so the service address is written only
-    // when it is not a BioPortal address for this acronym.
-    var bioPortalAddress = BIOPORTAL_ONTOLOGY_ADDRESS.matcher(o.uri().toString());
-    if (!bioPortalAddress.matches() || !bioPortalAddress.group(1).equals(o.acronym()))
-      m.put(SOURCE_URI, o.uri().toString());
+    // YAML names a BioPortal ontology by its acronym, so a service address is written only when the entry
+    // states one that is not a BioPortal address for this acronym.
+    o.uri().filter(uri -> !isBioPortalAddressFor(uri, o.acronym())).ifPresent(uri -> m.put(SOURCE_URI, uri.toString()));
     o.numTerms().ifPresent(n -> m.put(TERM_COUNT, n));
     o.version().ifPresent(v -> m.put(VERSION, renderVersionSpec(v)));
     o.links().ifPresent(l -> m.put("links", l.asMap()));
     putExclusions(m, o.exclusions());
     return m;
+  }
+
+  /** Whether the address is a BioPortal ontology address, in any form, that names the given acronym. */
+  static boolean isBioPortalAddressFor(URI address, String acronym)
+  {
+    var bioPortalAddress = BIOPORTAL_ONTOLOGY_ADDRESS.matcher(address.toString());
+    return bioPortalAddress.matches() && bioPortalAddress.group(1).equals(acronym);
   }
 
   /** States an entry's per-source exclusions in their order. An entry without exclusions states no key. */

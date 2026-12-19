@@ -35,7 +35,10 @@ final class YamlTripComparison
   {
     /** YAML does not carry a schema artifact's JSON Schema {@code title} and {@code description}. */
     SCHEMA_TEXT("schemaText"),
-    /** YAML names a BioPortal ontology by its acronym, and the reader rebuilds its address. */
+    /**
+     * YAML names a BioPortal ontology by its acronym and leaves out a BioPortal address for that acronym, which
+     * the reader does not rebuild, so the entry comes back with no {@code uri}.
+     */
     ONTOLOGY_ADDRESS("ontologyAddress"),
     /** YAML has no place for an absent {@code _ui} label or description entry, so the child's own fills it. */
     UI_ENTRY_FILLED("uiEntryFilled"),
@@ -178,9 +181,9 @@ final class YamlTripComparison
       return Optional.of(Family.SCHEMA_TEXT);
     if (endsWith(at, "_ui", "propertyLabels", "*") || endsWith(at, "_ui", "propertyDescriptions", "*"))
       return direct == null && isText(viaYaml) ? Optional.of(Family.UI_ENTRY_FILLED) : Optional.empty();
-    if (endsWith(at, "_valueConstraints", "ontologies", "*", "uri") && isText(direct) && isText(viaYaml)) {
+    if (endsWith(at, "_valueConstraints", "ontologies", "*", "uri") && isText(direct) && viaYaml == null) {
       var matcher = YamlConstants.BIOPORTAL_ONTOLOGY_ADDRESS.matcher(direct.asText());
-      if (matcher.matches() && viaYaml.asText().equals("https://data.bioontology.org/ontologies/" + matcher.group(1)))
+      if (matcher.matches() && matcher.group(1).equals(parent.path("acronym").asText()))
         return Optional.of(Family.ONTOLOGY_ADDRESS);
     }
     return Optional.empty();

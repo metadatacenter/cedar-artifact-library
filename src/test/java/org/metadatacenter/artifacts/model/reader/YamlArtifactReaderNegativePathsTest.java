@@ -411,7 +411,7 @@ public class YamlArtifactReaderNegativePathsTest
   private static LinkedHashMap<String, Object> controlledTermFieldPinnedTo(String versionId)
   {
     OntologyValueConstraint pinned = new OntologyValueConstraint(
-      URI.create("https://data.bioontology.org/ontologies/DOID"), "DOID", "Human Disease Ontology",
+      Optional.empty(), "DOID", "Human Disease Ontology",
       Optional.empty(), Optional.empty(), Optional.empty(),
       Optional.of(new VersionSpec("63ef56dff672", Optional.empty(), Optional.empty())));
     ControlledTermField field = ControlledTermField.builder().withName("Disease")
@@ -531,8 +531,7 @@ public class YamlArtifactReaderNegativePathsTest
   private static ControlledTermField everyKindField()
   {
     return ControlledTermField.builder().withName("Disease")
-      .withOntologyValueConstraint(URI.create("https://data.bioontology.org/ontologies/DOID"), "DOID",
-        "Human Disease Ontology")
+      .withOntologyValueConstraint("DOID", "Human Disease Ontology")
       .withClassValueConstraint(URI.create("http://purl.obolibrary.org/obo/DOID_530"), "DOID", "eyelid disease",
         "eyelid disease", ValueType.ONTOLOGY_CLASS)
       .withBranchValueConstraint(URI.create("http://purl.obolibrary.org/obo/DOID_4"), "Human Disease Ontology", "DOID",

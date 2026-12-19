@@ -58,8 +58,7 @@ public class RepeatedChildRoundTripTest
           .withMinItems(minItems).build(),
         LinkField.builder().withName("Home page").withIsMultiple(true).withMinItems(minItems).build(),
         ControlledTermField.builder().withName("Disease")
-          .withOntologyValueConstraint(URI.create("https://data.bioontology.org/ontologies/DOID"), "DOID",
-            "Human Disease Ontology")
+          .withOntologyValueConstraint("DOID", "Human Disease Ontology")
           .withIsMultiple(true).withMinItems(minItems).build());
 
       for (FieldSchemaArtifact field : fields) {
@@ -83,8 +82,7 @@ public class RepeatedChildRoundTripTest
       TextField.builder().withName("Keyword").withIsMultiple(true).build(),
       NumericField.builder().withName("Dose").withNumericType(XsdNumericDatatype.DECIMAL).withIsMultiple(true).build(),
       ControlledTermField.builder().withName("Disease")
-        .withOntologyValueConstraint(URI.create("https://data.bioontology.org/ontologies/DOID"), "DOID",
-          "Human Disease Ontology")
+        .withOntologyValueConstraint("DOID", "Human Disease Ontology")
         .withIsMultiple(true).build());
 
     for (FieldSchemaArtifact field : fields) {

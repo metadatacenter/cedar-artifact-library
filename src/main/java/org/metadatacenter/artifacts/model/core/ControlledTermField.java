@@ -122,6 +122,23 @@ public sealed interface ControlledTermField extends FieldSchemaArtifact
       return this;
     }
 
+    /** Adds an ontology entry named by its acronym, with no service address. */
+    public ControlledTermFieldBuilder withOntologyValueConstraint(String acronym, String name)
+    {
+      valueConstraintsBuilder.withOntologyValueConstraint(
+        new OntologyValueConstraint(acronym, name, Optional.empty()));
+      return this;
+    }
+
+    /** Adds an ontology entry named by its acronym, with no service address. */
+    public ControlledTermFieldBuilder withOntologyValueConstraint(String acronym, String name, Integer numTerms)
+    {
+      valueConstraintsBuilder.withOntologyValueConstraint(
+        new OntologyValueConstraint(acronym, name, Optional.of(numTerms)));
+      return this;
+    }
+
+    /** Adds an ontology entry that states the given service address, as a stored entry may. */
     public ControlledTermFieldBuilder withOntologyValueConstraint(URI uri, String acronym, String name)
     {
       valueConstraintsBuilder.withOntologyValueConstraint(
@@ -129,6 +146,7 @@ public sealed interface ControlledTermField extends FieldSchemaArtifact
       return this;
     }
 
+    /** Adds an ontology entry that states the given service address, as a stored entry may. */
     public ControlledTermFieldBuilder withOntologyValueConstraint(URI uri, String acronym, String name,
       Integer numTerms)
     {

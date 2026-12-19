@@ -3874,7 +3874,6 @@
       },
       "_valueConstraints" : {
         "ontologies" : [ {
-          "uri" : "https://data.bioontology.org/ontologies/ISO639-1",
           "acronym" : "ISO639-1",
           "name" : "ISO 639-1: Codes for the Representation of Names of Languages - Part 1: Two-letter codes for languages",
           "numTerms" : 2

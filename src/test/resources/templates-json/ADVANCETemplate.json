@@ -749,7 +749,6 @@
             },
             "_valueConstraints" : {
               "ontologies" : [ {
-                "uri" : "https://data.bioontology.org/ontologies/ENVTHES",
                 "acronym" : "ENVTHES",
                 "name" : "Thesaurus for long-term ecological research, monitoring, experiments",
                 "numTerms" : 2
@@ -1463,7 +1462,6 @@
           },
           "_valueConstraints" : {
             "ontologies" : [ {
-              "uri" : "https://data.bioontology.org/ontologies/ISO19115ROLES",
               "acronym" : "ISO19115ROLES",
               "name" : "ISO 19115 Role Codes",
               "numTerms" : 2

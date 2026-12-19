@@ -200,15 +200,14 @@ public class FieldConcordanceMatrixTest {
       else if (b instanceof ListField.ListFieldBuilder l) l.withOption("First", true).withOption("Second", false);
     }
     if (b instanceof ControlledTermField.ControlledTermFieldBuilder ct) {
-      if (feature.equals("ontology")) ct.withOntologyValueConstraint(URI.create("https://data.bioontology.org/ontologies/DOID"), "DOID", "Disease Ontology");
+      if (feature.equals("ontology")) ct.withOntologyValueConstraint("DOID", "Disease Ontology");
       if (feature.equals("class")) ct.withClassValueConstraint(URI.create("http://purl.obolibrary.org/obo/DOID_530"), "DOID",
         "eyelid disease", "eyelid disease", ValueType.ONTOLOGY_CLASS);
       if (feature.equals("branch")) ct.withBranchValueConstraint(URI.create("http://purl.obolibrary.org/obo/DOID_4"), "DOID",
         "DOID", "disease", 3);
       if (feature.equals("valueSet")) ct.withValueSetValueConstraint(URI.create("https://example.org/value-sets/colours"),
         "VS", "Colours");
-      if (feature.equals("actions")) ct.withOntologyValueConstraint(URI.create("https://data.bioontology.org/ontologies/DOID"), "DOID",
-          "Disease Ontology")
+      if (feature.equals("actions")) ct.withOntologyValueConstraint("DOID", "Disease Ontology")
         .withValueConstraintsAction(URI.create("http://purl.obolibrary.org/obo/DOID_530"), "DOID", ValueType.ONTOLOGY_CLASS,
           ValueConstraintsActionType.MOVE, URI.create("https://data.bioontology.org/ontologies/DOID"), 0);
     }
@@ -259,7 +258,7 @@ public class FieldConcordanceMatrixTest {
     var constraints = ControlledTermValueConstraints.builder();
     switch (sourceKind(feature)) {
       case "ontology" -> constraints.withOntologyValueConstraint(new OntologyValueConstraint(
-        URI.create("https://data.bioontology.org/ontologies/DOID"), "DOID", "Disease Ontology", Optional.empty(), iri,
+        Optional.empty(), "DOID", "Disease Ontology", Optional.empty(), iri,
         sourceSystem, version));
       case "class" -> constraints.withClassValueConstraint(new ClassValueConstraint(
         URI.create("http://purl.obolibrary.org/obo/DOID_530"), "DOID", "eyelid disease", "eyelid disease",
@@ -386,8 +385,10 @@ public class FieldConcordanceMatrixTest {
       expect(json, "/_valueConstraints/literals/0/selectedByDefault", "true");
       expect(json, "/_valueConstraints/literals/1/label", "Second");
     }
-    if (feature.equals("ontology") || feature.equals("actions"))
-      expect(json, "/_valueConstraints/ontologies/0/uri", "https://data.bioontology.org/ontologies/DOID");
+    if (feature.equals("ontology") || feature.equals("actions")) {
+      assertTrue(json.at("/_valueConstraints/ontologies/0/uri").isMissingNode(), "ontology uri");
+      expect(json, "/_valueConstraints/ontologies/0/acronym", "DOID");
+    }
     if (feature.equals("class")) expect(json, "/_valueConstraints/classes/0/uri", "http://purl.obolibrary.org/obo/DOID_530");
     if (feature.equals("branch")) {
       expect(json, "/_valueConstraints/branches/0/uri", "http://purl.obolibrary.org/obo/DOID_4");
@@ -402,9 +403,11 @@ public class FieldConcordanceMatrixTest {
       String kind = sourceKind(feature);
       String list = "/_valueConstraints/" + Map.of("ontology", "ontologies", "class", "classes", "branch", "branches",
         "valueSet", "valueSets").get(kind) + "/0";
-      expect(json, list + "/uri", requireNonNull(Map.of("ontology", "https://data.bioontology.org/ontologies/DOID",
-        "class", "http://purl.obolibrary.org/obo/DOID_530", "branch", "http://purl.obolibrary.org/obo/DOID_4",
-        "valueSet", "https://example.org/value-sets/colours").get(kind)));
+      if (kind.equals("ontology"))
+        assertTrue(json.at(list + "/uri").isMissingNode(), list + "/uri");
+      else
+        expect(json, list + "/uri", requireNonNull(Map.of("class", "http://purl.obolibrary.org/obo/DOID_530",
+          "branch", "http://purl.obolibrary.org/obo/DOID_4", "valueSet", "https://example.org/value-sets/colours").get(kind)));
       expect(json, list + "/iri", (kind.equals("valueSet") ? VALUE_SET_SOURCE_IRI : SOURCE_IRI).toString());
       expect(json, list + "/sourceSystem", SOURCE_SYSTEM);
       String form = versionForm(feature);

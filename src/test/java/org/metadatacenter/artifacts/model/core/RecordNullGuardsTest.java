@@ -73,7 +73,7 @@ public class RecordNullGuardsTest
   {
     VersionSpec version = new VersionSpec("2024-01", Optional.of("2024-01-01"), Optional.of("v1"));
     ConstraintLinks links = new ConstraintLinks("https://example.org/doid", "https://example.org/doid.png");
-    OntologyValueConstraint ontology = new OntologyValueConstraint(URI.create("https://data.bioontology.org/ontologies/DOID"),
+    OntologyValueConstraint ontology = new OntologyValueConstraint(Optional.of(URI.create("https://data.bioontology.org/ontologies/DOID")),
       "DOID", "Human Disease Ontology", Optional.of(10), Optional.of(URI.create("http://purl.obolibrary.org/obo/doid.owl")),
       Optional.of("BioPortal"), Optional.of(version), Optional.of(links));
     ClassValueConstraint term = new ClassValueConstraint(TERM, "DOID", "disease", "disease", ValueType.ONTOLOGY_CLASS,

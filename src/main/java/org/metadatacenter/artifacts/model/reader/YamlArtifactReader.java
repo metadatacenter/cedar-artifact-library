@@ -119,7 +119,6 @@ import static org.metadatacenter.artifacts.model.yaml.YamlConstants.SELECTED_BY_
 import static org.metadatacenter.artifacts.model.yaml.YamlConstants.SOURCE_ACRONYM;
 import static org.metadatacenter.artifacts.model.yaml.YamlConstants.SOURCE_IRI;
 import static org.metadatacenter.artifacts.model.yaml.YamlConstants.SOURCE_URI;
-import static org.metadatacenter.artifacts.model.yaml.YamlConstants.DERIVED_ONTOLOGY_ADDRESS_PREFIX;
 import static org.metadatacenter.artifacts.model.yaml.YamlConstants.SOURCE_SYSTEM;
 import static org.metadatacenter.artifacts.model.yaml.YamlConstants.SOURCE_NAME;
 import static org.metadatacenter.artifacts.model.yaml.YamlConstants.TERM_BASE_IRI;
@@ -388,7 +387,7 @@ public class YamlArtifactReader implements ArtifactReader<LinkedHashMap<String, 
    *   - type: ontology
    *     sourceAcronym: DOID
    *     sourceName: Human Disease Ontology
-   *     sourceUri: https://data.bioontology.org/ontologies/DOID
+   *     sourceIri: http://purl.obolibrary.org/obo/doid
    *   - type: branch
    *     sourceAcronym: DPCO
    *     sourceName: Diabetes Pharmacology Ontology
@@ -1805,7 +1804,7 @@ public class YamlArtifactReader implements ArtifactReader<LinkedHashMap<String, 
       String acronym = readRequiredString(entry, path, SOURCE_ACRONYM, false);
       String name = readRequiredString(entry, path, SOURCE_NAME, false);
       Optional<Integer> numTerms = readInteger(entry, path, TERM_COUNT);
-      URI uri = readAbsoluteUri(entry, path, SOURCE_URI).orElseGet(() -> deriveOntologyUri(acronym));
+      Optional<URI> uri = readAbsoluteUri(entry, path, SOURCE_URI);
       return new OntologyValueConstraint(uri, acronym, name, numTerms,
         readUri(entry, path, SOURCE_IRI), readString(entry, path, SOURCE_SYSTEM), readVersion(entry, path), readLinks(entry, path),
         readExclusions(entry, path));
@@ -1838,18 +1837,6 @@ public class YamlArtifactReader implements ArtifactReader<LinkedHashMap<String, 
       exclusions.add(exclusion);
     }
     return List.copyOf(exclusions);
-  }
-
-  /**
-   * Derive an ontology's service address from its acronym, for an entry that states none. The model, and
-   * the JSON Schema it renders to, require the address. BioPortal serves every ontology at
-   * {@code https://data.bioontology.org/ontologies/{ACRONYM}}, so the writer leaves out a BioPortal
-   * address for the entry's acronym, in whichever form it was stored, and states an address outside
-   * BioPortal, such as one under {@code purl.obolibrary.org}.
-   */
-  private static URI deriveOntologyUri(String acronym)
-  {
-    return URI.create(DERIVED_ONTOLOGY_ADDRESS_PREFIX + acronym);
   }
 
   private List<ClassValueConstraint> readClassValueConstraints(LinkedHashMap<String, Object> sourceNode, String path)

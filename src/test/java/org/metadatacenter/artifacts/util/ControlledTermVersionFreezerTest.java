@@ -44,7 +44,7 @@ public class ControlledTermVersionFreezerTest {
 
   @Test public void freezesUnpinnedOntologyEntryPreservingIdentityFields() {
     OntologyValueConstraint doid = new OntologyValueConstraint(
-        URI.create("https://data.bioontology.org/ontologies/DOID"), "DOID", "Human Disease Ontology",
+        Optional.empty(), "DOID", "Human Disease Ontology",
         Optional.of(19578), Optional.of(URI.create("http://purl.obolibrary.org/obo/doid")),
         Optional.of("BioPortal"), Optional.empty());
     ControlledTermValueConstraints vc =
@@ -63,7 +63,7 @@ public class ControlledTermVersionFreezerTest {
   @Test public void leavesAlreadyPinnedEntryUnchanged() {
     VersionSpec existingPin = new VersionSpec("oldpin", Optional.empty(), Optional.empty());
     OntologyValueConstraint doid = new OntologyValueConstraint(
-        URI.create("https://data.bioontology.org/ontologies/DOID"), "DOID", "n", Optional.empty(),
+        Optional.of(URI.create("https://data.bioontology.org/ontologies/DOID")), "DOID", "n", Optional.empty(),
         Optional.empty(), Optional.empty(), Optional.of(existingPin));
     ControlledTermValueConstraints vc =
         ControlledTermValueConstraints.builder().withOntologyValueConstraint(doid).build();

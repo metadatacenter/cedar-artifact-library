@@ -6,11 +6,20 @@
       "cee-template-087"
     ],
     "ontologyAddress": [
+      "template-023",
+      "template-029",
+      "template-030",
+      "template-038",
+      "template-040",
       "cee-template-021",
+      "cee-template-041",
       "cee-template-042",
       "cee-template-043",
       "cee-template-045",
-      "cee-template-071"
+      "cee-template-048",
+      "cee-template-071",
+      "cee-template-073",
+      "cee-template-075"
     ],
     "instanceCompletion": [
       "instance-002",

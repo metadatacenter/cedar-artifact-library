@@ -6,7 +6,6 @@ import org.metadatacenter.artifacts.model.core.fields.constraints.ConstraintLink
 import org.metadatacenter.artifacts.model.core.fields.constraints.OntologyValueConstraint;
 import org.metadatacenter.artifacts.model.renderer.YamlArtifactRenderer;
 
-import java.net.URI;
 import java.util.ArrayList;
 import java.util.LinkedHashMap;
 import java.util.List;
@@ -131,7 +130,7 @@ public class YamlKeyTrackingTest
   // as the TypeScript reader does.
   @Test public void readingConstraintLinksAsksForBothOfTheirKeys()
   {
-    OntologyValueConstraint ontology = new OntologyValueConstraint(URI.create("https://data.bioontology.org/ontologies/DOID"),
+    OntologyValueConstraint ontology = new OntologyValueConstraint(Optional.empty(),
       "DOID", "Human Disease Ontology", Optional.empty(), Optional.empty(), Optional.empty(), Optional.empty(),
       Optional.of(new ConstraintLinks("https://example.org/doid", null)));
     LinkedHashMap<String, Object> tracked = YamlKeyTracking.track(new YamlArtifactRenderer(false)

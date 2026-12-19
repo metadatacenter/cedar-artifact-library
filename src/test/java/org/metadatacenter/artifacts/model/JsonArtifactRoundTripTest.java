@@ -10,6 +10,7 @@ import org.metadatacenter.artifacts.model.core.fields.InputTimeFormat;
 import org.metadatacenter.artifacts.model.core.fields.TemporalGranularity;
 import org.metadatacenter.artifacts.model.core.fields.XsdNumericDatatype;
 import org.metadatacenter.artifacts.model.core.fields.XsdTemporalDatatype;
+import org.metadatacenter.artifacts.model.core.fields.constraints.OntologyValueConstraint;
 import org.metadatacenter.artifacts.model.core.fields.constraints.ValueType;
 import org.metadatacenter.artifacts.model.reader.JsonArtifactReader;
 import org.metadatacenter.artifacts.model.reader.JsonArtifactReaderTest;
@@ -21,6 +22,7 @@ import org.metadatacenter.model.validation.report.ValidationReport;
 import java.io.File;
 import java.io.IOException;
 import java.net.URI;
+import java.util.Optional;
 
 import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.junit.jupiter.api.Assertions.assertTrue;
@@ -211,6 +213,39 @@ public class JsonArtifactRoundTripTest
       .withTimeZoneEnabled(timeZoneEnabled).build();
 
     testRoundTripFieldSchemaArtifact(originalFieldSchemaArtifact);
+  }
+
+  @Test public void testRoundTripOntologyConstraintWithoutServiceAddress()
+  {
+    ControlledTermField original = ControlledTermField.builder().withName("Disease")
+      .withOntologyValueConstraint(new OntologyValueConstraint(Optional.empty(), "DOID", "Human Disease Ontology",
+        Optional.of(11000), Optional.of(URI.create("http://purl.obolibrary.org/obo/doid")), Optional.of("bioportal"),
+        Optional.empty()))
+      .build();
+
+    ObjectNode rendering = jsonArtifactRenderer.renderFieldSchemaArtifact(original);
+    ObjectNode ontology = (ObjectNode) rendering.at("/_valueConstraints/ontologies/0");
+    assertFalse(ontology.has("uri"), ontology.toString());
+    assertEquals("DOID", ontology.path("acronym").asText());
+    assertEquals("http://purl.obolibrary.org/obo/doid", ontology.path("iri").asText());
+    assertTrue(validateFieldSchemaArtifact(rendering));
+    assertEquals(original, artifactReader.readFieldSchemaArtifact(rendering));
+  }
+
+  @Test public void testRoundTripKeepsAStoredOntologyServiceAddress()
+  {
+    for (String address : java.util.List.of("https://data.bioontology.org/ontologies/DOID",
+      "http://purl.obolibrary.org/obo/doid.owl")) {
+      ControlledTermField original = ControlledTermField.builder().withName("Disease")
+        .withOntologyValueConstraint(URI.create(address), "DOID", "Human Disease Ontology").build();
+
+      ObjectNode rendering = jsonArtifactRenderer.renderFieldSchemaArtifact(original);
+      assertEquals(address, rendering.at("/_valueConstraints/ontologies/0/uri").asText());
+      assertTrue(validateFieldSchemaArtifact(rendering));
+      FieldSchemaArtifact reread = artifactReader.readFieldSchemaArtifact(rendering);
+      assertEquals(original, reread);
+      assertEquals(rendering, jsonArtifactRenderer.renderFieldSchemaArtifact(reread));
+    }
   }
 
   @Test public void testRoundTripControlledTermField()

@@ -1027,7 +1027,6 @@
         },
         "_valueConstraints" : {
           "ontologies" : [ {
-            "uri" : "https://data.bioontology.org/ontologies/MESH",
             "acronym" : "MESH",
             "name" : "MESH"
           } ],

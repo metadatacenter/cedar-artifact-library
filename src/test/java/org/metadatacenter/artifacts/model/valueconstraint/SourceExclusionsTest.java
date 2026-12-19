@@ -429,8 +429,8 @@ class SourceExclusionsTest
   @Test
   void entryRecordsRefuseRepeatedOrRelativeExclusions()
   {
-    assertThrows(IllegalStateException.class, () -> new OntologyValueConstraint(URI.create(
-      "https://example.org/ontologies/SYN"), "SYN", "Synthetic Cell Ontology", Optional.empty(), Optional.empty(),
+    assertThrows(IllegalStateException.class, () -> new OntologyValueConstraint(Optional.of(URI.create(
+      "https://example.org/ontologies/SYN")), "SYN", "Synthetic Cell Ontology", Optional.empty(), Optional.empty(),
       Optional.empty(), Optional.empty(), Optional.empty(), List.of(URI.create(CELL1), URI.create(CELL1))));
     assertThrows(IllegalStateException.class, () -> new ValueSetValueConstraint(URI.create(
       "https://example.org/sets/colours"), "VS", "Colours", Optional.empty(), Optional.empty(), Optional.empty(),
