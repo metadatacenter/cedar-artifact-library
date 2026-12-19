@@ -12,6 +12,7 @@ import java.util.List;
 import java.util.Map;
 
 import static org.metadatacenter.artifacts.model.yaml.YamlConstants.DERIVED_ONTOLOGY_ADDRESS_PREFIX;
+import static org.metadatacenter.artifacts.model.yaml.YamlConstants.INCLUDE_INACTIVE;
 import static org.metadatacenter.artifacts.model.yaml.YamlConstants.SOURCE_URI;
 
 /**
@@ -57,6 +58,9 @@ final class ValueConstraintRulesRenderer
       for (CodedOperand operand : coded.values())
         values.add(renderOperand(operand, format));
       rendering.put("values", values);
+      // False is the default and is left out, so a definition that predates the flag writes unchanged.
+      if (coded.includeInactive())
+        rendering.put(INCLUDE_INACTIVE, true);
     }
     return rendering;
   }

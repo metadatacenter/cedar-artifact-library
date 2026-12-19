@@ -11,6 +11,7 @@ import org.metadatacenter.artifacts.model.core.fields.XsdNumericDatatype;
 import org.metadatacenter.artifacts.model.core.fields.XsdTemporalDatatype;
 import org.metadatacenter.artifacts.model.core.fields.constraints.VersionSpec;
 import org.metadatacenter.artifacts.model.valueconstraint.ValueConstraintModel;
+import org.metadatacenter.model.ModelNodeNames;
 import org.metadatacenter.model.validation.TextPolicy;
 
 import java.util.ArrayList;
@@ -34,6 +35,10 @@ import java.util.function.BiPredicate;
  *   <li>Every pre-existing pin is preserved and verified via {@code pinExists(sourceAcronym, versionId)}.</li>
  *   <li>Explicit {@code class} operands without a pin are preserved as-is; if pinned, their pin is
  *       verified.</li>
+ *   <li>A coded definition may state a Boolean {@code includeInactive}, and a {@code branch}
+ *       operand may state an {@code operator} of {@code is-a}, {@code descendant-of} or
+ *       {@code descendant-leaf}. Both are preserved unchanged. Any other value, an {@code operator}
+ *       on another operand, or {@code includeInactive} on a non-IRI datatype is refused.</li>
  *   <li>Unsupported source systems, unknown operand types, unsupported operators (such as
  *       {@code exclude}), malformed pins, and unresolvable releases fail atomically with
  *       {@link IllegalStateException}, leaving {@code document} untouched.</li>
@@ -58,6 +63,8 @@ public final class StrictValueConstraintFreezer {
   private static final String VERSION_EFFECTIVE_DATE = "effectiveDate";
   private static final String VERSION_DECLARED_VERSION = "declaredVersion";
   private static final String LATEST = "latest";
+  private static final String INCLUDE_INACTIVE = ModelNodeNames.VALUE_CONSTRAINTS_INCLUDE_INACTIVE;
+  private static final String OPERATOR = ModelNodeNames.VALUE_CONSTRAINTS_OPERATOR;
 
   private static final String TYPE_ONTOLOGY = "ontology";
   private static final String TYPE_BRANCH = "branch";
@@ -148,11 +155,19 @@ public final class StrictValueConstraintFreezer {
         throw new IllegalStateException(
             "Non-IRI datatype '" + datatype + "' must not contain 'values'");
       }
+      if (vc.has(INCLUDE_INACTIVE)) {
+        throw new IllegalStateException(
+            "Non-IRI datatype '" + datatype + "' must not contain '" + INCLUDE_INACTIVE + "'");
+      }
       return;
     }
 
     if (!ValueConstraintModel.IRI_DATATYPE.equals(datatype)) {
       throw new IllegalStateException("Unsupported value-constraint datatype '" + datatype + "'");
+    }
+    if (!hasValidIncludeInactive(vc)) {
+      throw new IllegalStateException(
+          "'" + INCLUDE_INACTIVE + "' must be a Boolean at /_valueConstraints/" + INCLUDE_INACTIVE);
     }
 
     JsonNode valuesNode = vc.get(VALUES);
@@ -175,6 +190,10 @@ public final class StrictValueConstraintFreezer {
       ObjectNode entry = (ObjectNode) rawEntry;
       String operandType = requireNonBlankText(entry, TYPE, entryPath);
       validateSourceSystemSyntax(entry, entryPath);
+      if (!hasValidOperator(entry, operandType)) {
+        throw new IllegalStateException("Invalid '" + OPERATOR + "' at " + entryPath + "/" + OPERATOR
+            + "; only a branch states one, as is-a, descendant-of or descendant-leaf");
+      }
 
       switch (operandType) {
         case TYPE_ONTOLOGY, TYPE_BRANCH ->
@@ -315,10 +334,15 @@ public final class StrictValueConstraintFreezer {
     if (isBooleanDatatype(datatype))
       return draftVc.size() == 1 && draftVc.equals(candidateVc);
     if (isLiteralDatatype(datatype)) {
-      return !draftVc.has(VALUES) && !candidateVc.has(VALUES) && draftVc.equals(candidateVc);
+      return !draftVc.has(VALUES) && !candidateVc.has(VALUES)
+          && !draftVc.has(INCLUDE_INACTIVE) && !candidateVc.has(INCLUDE_INACTIVE)
+          && draftVc.equals(candidateVc);
     }
 
     if (!ValueConstraintModel.IRI_DATATYPE.equals(datatype)) {
+      return false;
+    }
+    if (!hasValidIncludeInactive(draftVc) || !hasValidIncludeInactive(candidateVc)) {
       return false;
     }
 
@@ -371,7 +395,7 @@ public final class StrictValueConstraintFreezer {
       return false;
     }
     String operandType = typeOpt.get();
-    if (!hasValidSourceSystemSyntax(draftEntry)) {
+    if (!hasValidSourceSystemSyntax(draftEntry) || !hasValidOperator(draftEntry, operandType)) {
       return false;
     }
 
@@ -425,6 +449,22 @@ public final class StrictValueConstraintFreezer {
       }
     }
     return true;
+  }
+
+  /** An absent flag means false. A present one must be a Boolean. */
+  private static boolean hasValidIncludeInactive(ObjectNode vc) {
+    JsonNode flag = vc.get(INCLUDE_INACTIVE);
+    return flag == null || flag.isBoolean();
+  }
+
+  /** Only a branch states an operator, and an absent one means is-a. A present one must be a defined token. */
+  private static boolean hasValidOperator(ObjectNode entry, String operandType) {
+    JsonNode operator = entry.get(OPERATOR);
+    if (operator == null) {
+      return true;
+    }
+    return TYPE_BRANCH.equals(operandType) && operator.isTextual()
+        && ModelNodeNames.VALUE_CONSTRAINTS_OPERATORS.contains(operator.asText());
   }
 
   private static boolean hasValidTypeIfPresent(ObjectNode document) {

@@ -119,7 +119,7 @@ public final class ValueConstraintProjection
         Optional<ControlledTermDefaultValue> defaultValue = local.map(ValueConstraints::asControlledTermValueConstraints)
           .flatMap(ControlledTermValueConstraints::defaultValue);
         yield ControlledTermValueConstraints.create(ontologies, List.of(), classes, branches, defaultValue, List.of(),
-          required, recommended, multipleChoice);
+          required, recommended, multipleChoice, coded.includeInactive());
       }
     };
   }
@@ -219,7 +219,7 @@ public final class ValueConstraintProjection
         ControlledTermValueConstraints b = effective.asControlledTermValueConstraints();
         yield a.ontologies().equals(b.ontologies()) && a.classes().equals(b.classes())
           && a.branches().equals(b.branches()) && a.valueSets().equals(b.valueSets())
-          && a.actions().equals(b.actions());
+          && a.actions().equals(b.actions()) && a.includeInactive() == b.includeInactive();
       }
     };
   }
@@ -286,7 +286,7 @@ public final class ValueConstraintProjection
         terms.ontologies().forEach(v -> values.add(new ValueConstraintRules.CodedOperand.OntologyOperand(v)));
         terms.classes().forEach(v -> values.add(new ValueConstraintRules.CodedOperand.ClassOperand(v)));
         terms.branches().forEach(v -> values.add(new ValueConstraintRules.CodedOperand.BranchOperand(v)));
-        yield new ValueConstraintRules.CodedRules(values);
+        yield new ValueConstraintRules.CodedRules(values, terms.includeInactive());
       }
     };
   }

@@ -1132,8 +1132,11 @@ public class YamlArtifactRenderer implements ArtifactRenderer<LinkedHashMap<Stri
       TemporalValueConstraints temporalValueConstraints = (TemporalValueConstraints)valueConstraints;
       rendering.put(DATATYPE, temporalValueConstraints.temporalType().toString());
       rendering.put(GRANULARITY, fieldUi.asTemporalFieldUi().temporalGranularity().toString());
-    } else if (valueConstraints instanceof ControlledTermValueConstraints)
+    } else if (valueConstraints instanceof ControlledTermValueConstraints controlledTerm) {
       rendering.put(DATATYPE, IRI);
+      if (controlledTerm.includeInactive())
+        rendering.put(INCLUDE_INACTIVE, true);
+    }
 
     if (valueConstraints.defaultValue().isPresent()) {
       DefaultValue defaultValue = valueConstraints.defaultValue().get();
@@ -1700,6 +1703,7 @@ public class YamlArtifactRenderer implements ArtifactRenderer<LinkedHashMap<Stri
     m.put(TERM_BASE_IRI, b.uri().toString());
     m.put(TERM_BASE_LABEL, b.name());
     m.put(TERM_MAX_DEPTH, b.maxDepth());
+    b.operator().ifPresent(o -> m.put(OPERATOR, o.getText()));
     b.version().ifPresent(v -> m.put(VERSION, renderVersionSpec(v)));
     b.links().ifPresent(l -> m.put("links", l.asMap()));
     return m;

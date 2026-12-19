@@ -140,6 +140,8 @@ public final class ValueConstraintBindings
           throw mixed("a bound controlled-term field must not state legacy actions", "actions");
         if (unresolved && coded.hasExplicitConstraints())
           throw mixed("an unresolved bound controlled-term field must not state values", "values");
+        if (unresolved && coded.includeInactive())
+          throw mixed("an unresolved bound controlled-term field must not state includeInactive", "includeInactive");
         if (!unresolved && !coded.hasExplicitConstraints())
           throw new ValueConstraintException(ValueConstraintFailure.MALFORMED_SNAPSHOT,
             "a bound controlled-term field's snapshot holds no entries", "/_valueConstraints");

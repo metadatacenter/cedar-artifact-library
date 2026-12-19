@@ -126,6 +126,8 @@ public class YamlConstants
   public static final String TERM_BASE_IRI = "termBaseIri";      // branch/valueSet: the base of a term set
   public static final String TERM_BASE_LABEL = "termBaseLabel";  // branch/valueSet: the base's label
   public static final String TERM_MAX_DEPTH = "termMaxDepth";    // branch: how far below the base to descend
+  public static final String OPERATOR = "operator";              // branch: which terms of the subtree it admits
+  public static final String INCLUDE_INACTIVE = "includeInactive"; // coded: whether inactive terms are admitted
   public static final String TERM_COUNT = "termCount";           // ontology/valueSet: number of terms
   public static final String EXCLUSIONS = "exclusions";          // ontology/valueSet: terms this source leaves out
   public static final String VERSION_ID = "id";                 // version triple: content-hash id

@@ -140,9 +140,18 @@ public sealed interface ValueConstraintRules
     }
   }
 
-  /** A controlled-term field's entries, at least one, in the order the definition lists them. */
-  record CodedRules(List<CodedOperand> values) implements ValueConstraintRules
+  /**
+   * A controlled-term field's entries, at least one, in the order the definition lists them, and whether the rule
+   * admits inactive terms. The flag's default is {@code false}.
+   */
+  record CodedRules(List<CodedOperand> values, boolean includeInactive) implements ValueConstraintRules
   {
+    /** The entries of a rule that admits no inactive term. */
+    public CodedRules(List<CodedOperand> values)
+    {
+      this(values, false);
+    }
+
     public CodedRules
     {
       Objects.requireNonNull(values, "values");

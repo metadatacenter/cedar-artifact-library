@@ -31,7 +31,7 @@ public class YamlPlainScalarPolicyTest
   @Test public void onlyTheCedarOwnedFieldsAreExempt()
   {
     assertEquals(Set.of(TYPE, MODEL_VERSION, STATUS, VERSION, DATATYPE, ACTION, GRANULARITY, COARSEST_GRANULARITY, FINEST_GRANULARITY, TERM_TYPE,
-      INPUT_TIME_FORMAT), YamlPlainScalarPolicy.exemptFields());
+      INPUT_TIME_FORMAT, OPERATOR), YamlPlainScalarPolicy.exemptFields());
   }
 
   @ParameterizedTest(name = "{0}: {1}") @MethodSource("closedVocabularyMembers")
@@ -92,6 +92,7 @@ public class YamlPlainScalarPolicyTest
       enumText(TemporalGranularity.values()).forEach(value -> members.add(Arguments.of(key, value)));
     Stream.of(CLASS, VALUE).forEach(value -> members.add(Arguments.of(TERM_TYPE, value)));
     enumText(InputTimeFormat.values()).forEach(value -> members.add(Arguments.of(INPUT_TIME_FORMAT, value)));
+    Stream.of("is-a", "descendant-of", "descendant-leaf").forEach(value -> members.add(Arguments.of(OPERATOR, value)));
     return members.build();
   }
 
@@ -110,6 +111,8 @@ public class YamlPlainScalarPolicyTest
       Arguments.of(GRANULARITY, "week"),
       Arguments.of(TERM_TYPE, "ontology"),
       Arguments.of(INPUT_TIME_FORMAT, "am/pm"),
+      Arguments.of(OPERATOR, "child-of"),
+      Arguments.of(OPERATOR, "descendent-of"),
       Arguments.of(VERSION, "1.0"),
       Arguments.of(MODEL_VERSION, "1.6.0-rc1"));
   }

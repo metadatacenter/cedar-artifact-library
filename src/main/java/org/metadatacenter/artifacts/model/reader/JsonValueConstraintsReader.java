@@ -20,6 +20,7 @@ import org.metadatacenter.artifacts.model.core.fields.TemporalDefaultValue;
 import org.metadatacenter.artifacts.model.core.fields.TextDefaultValue;
 import org.metadatacenter.artifacts.model.core.fields.XsdNumericDatatype;
 import org.metadatacenter.artifacts.model.core.fields.XsdTemporalDatatype;
+import org.metadatacenter.artifacts.model.core.fields.constraints.BranchOperator;
 import org.metadatacenter.artifacts.model.core.fields.constraints.BranchValueConstraint;
 import org.metadatacenter.artifacts.model.core.fields.constraints.ClassValueConstraint;
 import org.metadatacenter.artifacts.model.core.fields.constraints.ControlledTermValueConstraints;
@@ -158,10 +159,12 @@ final class JsonValueConstraintsReader {
         if (!numberType.isPresent()) {
           numberType = Optional.of(XsdNumericDatatype.DECIMAL); // Default to xsd:decimal if unspecifed
         }
+        rejectIncludeInactive(vcNode, vcPath);
         return Optional.of(
             NumericValueConstraints.create(numberType.get(), minValue, maxValue, decimalPlaces, unitOfMeasure,
                 numericDefaultValue, requiredValue, recommendedValue, multipleChoice));
       } else if (fieldInputType == FieldInputType.TEMPORAL) {
+        rejectIncludeInactive(vcNode, vcPath);
         if (vcNode.has("granularity"))
           throw new ArtifactParseException("Expected temporalGranularity", "granularity", vcPath);
         if (vcNode.has("temporalGranularity") || vcNode.has("timezoneEnabled")) {
@@ -182,6 +185,7 @@ final class JsonValueConstraintsReader {
                 requiredValue, recommendedValue, multipleChoice));
 
       } else if (fieldInputType.isIri()) {
+        rejectIncludeInactive(vcNode, vcPath);
         Optional<LinkDefaultValue> linkDefaultValue = defaultValue.isPresent() ?
             Optional.of(defaultValue.get().asLinkDefaultValue()) :
             Optional.empty();
@@ -200,8 +204,9 @@ final class JsonValueConstraintsReader {
                 Optional.empty();
         return Optional.of(
             ControlledTermValueConstraints.create(ontologies, valueSets, classes, branches, controlledTermDefaultValue,
-                actions, requiredValue, recommendedValue, multipleChoice));
+                actions, requiredValue, recommendedValue, multipleChoice, readIncludeInactive(vcNode, vcPath)));
       } else {
+        rejectIncludeInactive(vcNode, vcPath);
         Optional<TextDefaultValue> textDefaultValue = defaultValue.isPresent() ?
             Optional.of(defaultValue.get().asTextDefaultValue()) :
             Optional.empty();
@@ -560,7 +565,38 @@ final class JsonValueConstraintsReader {
     int maxDepth = readRequiredInt(sourceNode, path, VALUE_CONSTRAINTS_MAX_DEPTH);
 
     return new BranchValueConstraint(uri, source, acronym, name, maxDepth,
-        readIri(sourceNode, path), readSourceSystem(sourceNode, path), readVersionSpec(sourceNode, path), readLinks(sourceNode, path));
+        readIri(sourceNode, path), readSourceSystem(sourceNode, path), readVersionSpec(sourceNode, path),
+        readLinks(sourceNode, path), readBranchOperator(sourceNode, path));
+  }
+
+  /** A branch's hierarchy operator. Absent means is-a; a present operator is one of the defined tokens. */
+  private static Optional<BranchOperator> readBranchOperator(ObjectNode sourceNode, String path) {
+    JsonNode node = sourceNode.get(VALUE_CONSTRAINTS_OPERATOR);
+    if (node == null)
+      return Optional.empty();
+    if (!node.isTextual())
+      throw new ArtifactParseException("A branch operator is a string: is-a, descendant-of or descendant-leaf",
+          VALUE_CONSTRAINTS_OPERATOR, path);
+    return Optional.of(BranchOperator.fromText(node.asText()).orElseThrow(() -> new ArtifactParseException(
+        "Unknown branch operator \"" + node.asText() + "\"; should be is-a, descendant-of or descendant-leaf",
+        VALUE_CONSTRAINTS_OPERATOR, path)));
+  }
+
+  /** A controlled-term field's inactive-term flag. Absent means false; a present flag is a Boolean. */
+  private static boolean readIncludeInactive(ObjectNode vcNode, String vcPath) {
+    JsonNode node = vcNode.get(VALUE_CONSTRAINTS_INCLUDE_INACTIVE);
+    if (node == null)
+      return false;
+    if (!node.isBoolean())
+      throw new ArtifactParseException("Value must be boolean", VALUE_CONSTRAINTS_INCLUDE_INACTIVE, vcPath);
+    return node.booleanValue();
+  }
+
+  /** The inactive-term flag applies only to a controlled-term field. */
+  private static void rejectIncludeInactive(ObjectNode vcNode, String vcPath) {
+    if (vcNode.has(VALUE_CONSTRAINTS_INCLUDE_INACTIVE))
+      throw new ArtifactParseException("includeInactive applies only to a controlled-term field",
+          VALUE_CONSTRAINTS_INCLUDE_INACTIVE, vcPath);
   }
 
   /* The additive, source-explicit fields (VERSIONING-ROADMAP "The Model" §6). All optional and tolerant: a legacy

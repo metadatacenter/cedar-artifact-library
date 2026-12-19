@@ -37,12 +37,13 @@ final class ValueConstraintRulesReader
 {
   static final Set<String> STRING_KEYS = Set.of("minLength", "maxLength", "regex");
   static final Set<String> NUMERIC_KEYS = Set.of("unit", "minValue", "maxValue", "decimalPlaces");
-  static final Set<String> CODED_KEYS = Set.of("values");
+  static final Set<String> CODED_KEYS = Set.of("values", "includeInactive");
   static final Set<String> TEMPORAL_KEYS = Set.of("granularity", "timezoneEnabled");
   static final Set<String> DURATION_KEYS = Set.of("minValue", "maxValue", "coarsestGranularity", "finestGranularity");
   /** Every rule key of any family, with the datatype. A bound field states none of these. */
   static final Set<String> RULE_KEYS = Set.of(ValueConstraintModel.DATATYPE, "minLength", "maxLength", "regex",
-    "unit", "minValue", "maxValue", "decimalPlaces", "values", "exclude", "actions", "coarsestGranularity", "finestGranularity");
+    "unit", "minValue", "maxValue", "decimalPlaces", "values", "exclude", "actions", "coarsestGranularity", "finestGranularity",
+    "includeInactive");
   /** Keys that describe a field's use of a value constraint, never the value constraint itself. */
   static final Set<String> FIELD_LOCAL_KEYS = Set.of("requiredValue", "recommendedValue", "multipleChoice",
     "defaultValue", "default", "required", "recommended", "multiple", "isMultiple", "minItems", "maxItems", "hidden",
@@ -96,7 +97,12 @@ final class ValueConstraintRulesReader
       }
       if (datatype.equals(ValueConstraintModel.IRI_DATATYPE)) {
         requireFamily(rules, CODED_KEYS, datatype, basePath);
-        return new ValueConstraintRules.CodedRules(readCodedEntries(rules.get("values"), basePath));
+        Object includeInactive = rules.get("includeInactive");
+        if (includeInactive != null && !(includeInactive instanceof Boolean))
+          throw new ValueConstraintParseException(ValueConstraintFailure.INVALID_RULE,
+            "\"includeInactive\" is a Boolean", "includeInactive", basePath);
+        return new ValueConstraintRules.CodedRules(readCodedEntries(rules.get("values"), basePath),
+          Boolean.TRUE.equals(includeInactive));
       }
       if (isBoolean(datatype)) {
         requireFamily(rules, Set.of(), datatype, basePath);

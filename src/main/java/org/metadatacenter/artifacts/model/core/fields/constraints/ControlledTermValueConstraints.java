@@ -30,6 +30,13 @@ public non-sealed interface ControlledTermValueConstraints extends ValueConstrai
   @JsonInclude(JsonInclude.Include.NON_EMPTY)
   List<ControlledTermValueConstraintsAction> actions();
 
+  /**
+   * Whether the constraint admits inactive terms, such as retired or deprecated ones. The default is
+   * {@code false}, which the writers leave out, so a document that predates the flag writes unchanged.
+   */
+  @JsonInclude(JsonInclude.Include.NON_DEFAULT)
+  boolean includeInactive();
+
   default boolean hasExplicitConstraints() {
     return !ontologies().isEmpty() || !valueSets().isEmpty() || !classes().isEmpty() || !branches().isEmpty();
   }
@@ -40,8 +47,16 @@ public non-sealed interface ControlledTermValueConstraints extends ValueConstrai
     Optional<ControlledTermDefaultValue> defaultValue, List<ControlledTermValueConstraintsAction> actions,
     boolean requiredValue, boolean recommendedValue, boolean multipleChoice)
   {
+    return create(ontologies, valueSets, classes, branches, defaultValue, actions, requiredValue, recommendedValue,
+      multipleChoice, false);
+  }
+
+  static ValueConstraints create(List<OntologyValueConstraint> ontologies, List<ValueSetValueConstraint> valueSets, List<ClassValueConstraint> classes, List<BranchValueConstraint> branches,
+    Optional<ControlledTermDefaultValue> defaultValue, List<ControlledTermValueConstraintsAction> actions,
+    boolean requiredValue, boolean recommendedValue, boolean multipleChoice, boolean includeInactive)
+  {
     return new ControlledTermValueConstraintsRecord(ontologies, valueSets, classes, branches, actions,
-      defaultValue, requiredValue, recommendedValue, multipleChoice);
+      defaultValue, requiredValue, recommendedValue, multipleChoice, includeInactive);
   }
 
   static ControlledTermValueConstraintsBuilder builder()
@@ -65,6 +80,7 @@ public non-sealed interface ControlledTermValueConstraints extends ValueConstrai
     private boolean requiredValue = false;
     private boolean recommendedValue = false;
     private boolean multipleChoice = false;
+    private boolean includeInactive = false;
 
     private ControlledTermValueConstraintsBuilder()
     {
@@ -83,6 +99,7 @@ public non-sealed interface ControlledTermValueConstraints extends ValueConstrai
       this.requiredValue = controlledTermValueConstraints.requiredValue();
       this.recommendedValue = controlledTermValueConstraints.recommendedValue();
       this.multipleChoice = controlledTermValueConstraints.multipleChoice();
+      this.includeInactive = controlledTermValueConstraints.includeInactive();
     }
 
     public ControlledTermValueConstraintsBuilder withOntologyValueConstraint(OntologyValueConstraint constraint)
@@ -137,10 +154,16 @@ public non-sealed interface ControlledTermValueConstraints extends ValueConstrai
       return this;
     }
 
+    public ControlledTermValueConstraintsBuilder withIncludeInactive(boolean includeInactive)
+    {
+      this.includeInactive = includeInactive;
+      return this;
+    }
+
     public ControlledTermValueConstraints build()
     {
       return new ControlledTermValueConstraintsRecord(ontologies, valueSets, classes, branches, actions,
-        defaultValue, requiredValue, recommendedValue, multipleChoice);
+        defaultValue, requiredValue, recommendedValue, multipleChoice, includeInactive);
     }
   }
 }
@@ -149,7 +172,8 @@ record ControlledTermValueConstraintsRecord(List<OntologyValueConstraint> ontolo
                               List<ValueSetValueConstraint> valueSets, List<ClassValueConstraint> classes,
                               List<BranchValueConstraint> branches, List<ControlledTermValueConstraintsAction> actions,
                               Optional<ControlledTermDefaultValue> defaultValue,
-                              boolean requiredValue, boolean recommendedValue, boolean multipleChoice)
+                              boolean requiredValue, boolean recommendedValue, boolean multipleChoice,
+                              boolean includeInactive)
   implements ControlledTermValueConstraints {
 
   public ControlledTermValueConstraintsRecord

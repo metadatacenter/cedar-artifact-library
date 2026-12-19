@@ -34,6 +34,7 @@ import org.metadatacenter.artifacts.model.core.fields.TemporalGranularity;
 import org.metadatacenter.artifacts.model.core.fields.TextDefaultValue;
 import org.metadatacenter.artifacts.model.core.fields.XsdNumericDatatype;
 import org.metadatacenter.artifacts.model.core.fields.XsdTemporalDatatype;
+import org.metadatacenter.artifacts.model.core.fields.constraints.BranchOperator;
 import org.metadatacenter.artifacts.model.core.fields.constraints.BranchValueConstraint;
 import org.metadatacenter.artifacts.model.core.fields.constraints.ClassValueConstraint;
 import org.metadatacenter.artifacts.model.core.fields.constraints.ControlledTermValueConstraints;
@@ -124,6 +125,8 @@ import static org.metadatacenter.artifacts.model.yaml.YamlConstants.SOURCE_NAME;
 import static org.metadatacenter.artifacts.model.yaml.YamlConstants.TERM_BASE_IRI;
 import static org.metadatacenter.artifacts.model.yaml.YamlConstants.TERM_BASE_LABEL;
 import static org.metadatacenter.artifacts.model.yaml.YamlConstants.TERM_MAX_DEPTH;
+import static org.metadatacenter.artifacts.model.yaml.YamlConstants.OPERATOR;
+import static org.metadatacenter.artifacts.model.yaml.YamlConstants.INCLUDE_INACTIVE;
 import static org.metadatacenter.artifacts.model.yaml.YamlConstants.TERM_COUNT;
 import static org.metadatacenter.artifacts.model.yaml.YamlConstants.EXCLUSIONS;
 import static org.metadatacenter.artifacts.model.yaml.YamlConstants.VERSION_ID;
@@ -1296,7 +1299,7 @@ public class YamlArtifactReader implements ArtifactReader<LinkedHashMap<String, 
       Optional<ControlledTermDefaultValue> controlledTermDefaultValue = readControlledTermDefaultValue(sourceNode, path);
       return Optional.of(
         ControlledTermValueConstraints.create(ontologies, valueSets, classes, branches, controlledTermDefaultValue,
-          actions, requiredValue, recommendedValue, multipleChoice));
+          actions, requiredValue, recommendedValue, multipleChoice, readIncludeInactive(sourceNode, path)));
     } else {
       boolean isText = fieldInputType == FieldInputType.TEXTFIELD;
       boolean hasLength = isText || fieldInputType == FieldInputType.TEXTAREA;
@@ -1887,8 +1890,39 @@ public class YamlArtifactReader implements ArtifactReader<LinkedHashMap<String, 
       URI uri = readRequiredAbsoluteUri(entry, path, TERM_BASE_IRI);
       Optional<Integer> maxDepth = readInteger(entry, path, TERM_MAX_DEPTH);
       return new BranchValueConstraint(uri, ontologyName, acronym, termLabel, maxDepth.orElse(0),
-        readUri(entry, path, SOURCE_IRI), readString(entry, path, SOURCE_SYSTEM), readVersion(entry, path), readLinks(entry, path));
+        readUri(entry, path, SOURCE_IRI), readString(entry, path, SOURCE_SYSTEM), readVersion(entry, path), readLinks(entry, path),
+        readBranchOperator(entry, path));
     });
+  }
+
+  /**
+   * A branch's hierarchy operator. Absent means is-a; a present operator is one of the defined tokens. The key is
+   * looked up without tracking, so an entry that omits it asks for the same keys as before.
+   */
+  private Optional<BranchOperator> readBranchOperator(LinkedHashMap<String, Object> entry, String path)
+  {
+    if (!YamlKeyTracking.untracked(() -> entry.containsKey(OPERATOR)))
+      return Optional.empty();
+    Object value = entry.get(OPERATOR);
+    if (!(value instanceof String text))
+      throw new ArtifactParseException("A branch operator is a string: is-a, descendant-of or descendant-leaf",
+        OPERATOR, path);
+    return Optional.of(BranchOperator.fromText(text).orElseThrow(() -> new ArtifactParseException(
+      "Unknown branch operator \"" + text + "\"; should be is-a, descendant-of or descendant-leaf", OPERATOR, path)));
+  }
+
+  /**
+   * A controlled-term field's inactive-term flag. Absent means false; a present flag is a Boolean. The key is looked
+   * up without tracking, so a field that omits it asks for the same keys as before.
+   */
+  private boolean readIncludeInactive(LinkedHashMap<String, Object> sourceNode, String path)
+  {
+    if (!YamlKeyTracking.untracked(() -> sourceNode.containsKey(INCLUDE_INACTIVE)))
+      return false;
+    Object value = sourceNode.get(INCLUDE_INACTIVE);
+    if (!(value instanceof Boolean flag))
+      throw new ArtifactParseException("includeInactive is a Boolean", INCLUDE_INACTIVE, path);
+    return flag;
   }
 
   /** Reads the version triple: absent or a plain string ({@code latest}) ⇒ latest (empty); a map ⇒ a

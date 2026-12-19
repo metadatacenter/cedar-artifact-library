@@ -181,6 +181,13 @@ public sealed interface ControlledTermField extends FieldSchemaArtifact
       return this;
     }
 
+    /** Whether the field admits inactive terms, such as retired or deprecated ones. The default is false. */
+    public ControlledTermFieldBuilder withIncludeInactive(boolean includeInactive)
+    {
+      valueConstraintsBuilder.withIncludeInactive(includeInactive);
+      return this;
+    }
+
     /** Accepts a complete constraint, including source, version and public links. */
     public ControlledTermFieldBuilder withClassValueConstraint(ClassValueConstraint constraint)
     {

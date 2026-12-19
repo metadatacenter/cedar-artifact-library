@@ -4,6 +4,7 @@ import org.metadatacenter.artifacts.model.core.Version;
 import org.metadatacenter.artifacts.model.core.fields.InputTimeFormat;
 import org.metadatacenter.artifacts.model.core.fields.TemporalGranularity;
 import org.metadatacenter.artifacts.model.core.fields.XsdDatatype;
+import org.metadatacenter.artifacts.model.core.fields.constraints.BranchOperator;
 import org.metadatacenter.artifacts.model.core.fields.constraints.ValueConstraintsActionType;
 import org.metadatacenter.artifacts.model.valueconstraint.ValueConstraintModel;
 import org.metadatacenter.artifacts.model.yaml.YamlConstants;
@@ -75,6 +76,7 @@ final class YamlPlainScalarPolicy
     for (String key : Set.of(GRANULARITY, COARSEST_GRANULARITY, FINEST_GRANULARITY))
       exemptions.put(key, members(enumText(TemporalGranularity.values())));
     exemptions.put(TERM_TYPE, members(Set.of(CLASS, VALUE)));
+    exemptions.put(OPERATOR, members(enumText(BranchOperator.values())));
     exemptions.put(INPUT_TIME_FORMAT, members(enumText(InputTimeFormat.values())));
     return Map.copyOf(exemptions);
   }

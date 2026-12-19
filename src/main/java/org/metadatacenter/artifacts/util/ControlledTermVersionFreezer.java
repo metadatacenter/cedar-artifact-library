@@ -81,7 +81,7 @@ public final class ControlledTermVersionFreezer {
     return (ControlledTermValueConstraints) ControlledTermValueConstraints.create(
         ontologies, valueSets, classes, branches,
         constraints.defaultValue(), constraints.actions(), constraints.requiredValue(),
-        constraints.recommendedValue(), constraints.multipleChoice());
+        constraints.recommendedValue(), constraints.multipleChoice(), constraints.includeInactive());
   }
 
   private static OntologyValueConstraint freezeOntology(OntologyValueConstraint o, VersionResolver resolver) {
@@ -101,8 +101,7 @@ public final class ControlledTermVersionFreezer {
     }
     String sourceSystem = b.sourceSystem().orElse("bioportal");
     return resolver.currentVersionByAcronym(sourceSystem, b.acronym())
-        .map(v -> new BranchValueConstraint(b.uri(), b.source(), b.acronym(), b.name(), b.maxDepth(),
-            b.iri(), b.sourceSystem(), Optional.of(v), b.links()))
+        .map(v -> b.withVersion(Optional.of(v)))
         .orElse(b);
   }
 
