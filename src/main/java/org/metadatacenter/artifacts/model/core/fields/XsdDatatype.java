@@ -10,7 +10,7 @@ public enum XsdDatatype
 {
   STRING("xsd:string"), ANY_URI("xsd:anyURI"), DATE("xsd:date"), DATETIME("xsd:dateTime"), TIME("xsd:time"), DECIMAL(
   "xsd:decimal"), LONG("xsd:long"), BYTE("xsd:byte"), SHORT("xsd:short"), INT("xsd:int"), FLOAT("xsd:float"), DOUBLE(
-  "xsd:double");
+  "xsd:double"), BOOLEAN(org.metadatacenter.model.ModelNodeNames.XSD_BOOLEAN), DURATION(org.metadatacenter.model.ModelNodeNames.XSD_DURATION);
 
   private final String text;
 

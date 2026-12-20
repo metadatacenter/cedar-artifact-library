@@ -5,12 +5,12 @@
   <parent>
     <groupId>org.metadatacenter</groupId>
     <artifactId>cedar-parent</artifactId>
-    <version>3.0.9</version>
+    <version>3.0.10</version>
   </parent>
 
   <groupId>org.metadatacenter</groupId>
   <artifactId>cedar-artifact-library</artifactId>
-  <version>3.0.9</version>
+  <version>3.0.10</version>
   <packaging>jar</packaging>
 
   <name>CEDAR Artifact Library</name>
@@ -86,6 +86,7 @@
     <dependency>
       <groupId>com.networknt</groupId>
       <artifactId>json-schema-validator</artifactId>
+      <scope>test</scope>
     </dependency>
 
     <dependency>

@@ -11,6 +11,7 @@ import java.io.UncheckedIOException;
 import java.nio.file.Files;
 import java.nio.file.Path;
 
+import static java.util.Objects.requireNonNull;
 import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.junit.jupiter.api.Assertions.assertFalse;
 import static org.junit.jupiter.api.Assertions.assertInstanceOf;
@@ -21,7 +22,9 @@ public class YamlSerializerTest
 {
   @TempDir Path temporaryDirectory;
 
-  @Test public void rejectsNullArtifact()
+  @Test
+  @SuppressWarnings("NullAway") // Intentionally supply null to exercise the serializer guard.
+  public void rejectsNullArtifact()
   {
     ArtifactRenderException exception = assertThrows(ArtifactRenderException.class,
       () -> YamlSerializer.getYAML(null, false, false));
@@ -36,7 +39,7 @@ public class YamlSerializerTest
     ArtifactRenderException exception = assertThrows(ArtifactRenderException.class,
       () -> YamlSerializer.getYAML(unsupportedArtifact, false, false));
 
-    assertTrue(exception.getMessage().contains(UnsupportedArtifact.class.getName()));
+    assertTrue(requireNonNull(exception.getMessage()).contains(UnsupportedArtifact.class.getName()));
   }
 
   @Test public void saveYamlPropagatesFileWriteFailureWithContext()
@@ -46,7 +49,7 @@ public class YamlSerializerTest
     UncheckedIOException exception = assertThrows(UncheckedIOException.class,
       () -> YamlSerializer.saveYAML(artifact, false, false, temporaryDirectory));
 
-    assertTrue(exception.getMessage().contains(temporaryDirectory.toAbsolutePath().toString()));
+    assertTrue(requireNonNull(exception.getMessage()).contains(temporaryDirectory.toAbsolutePath().toString()));
     assertInstanceOf(IOException.class, exception.getCause());
   }
 

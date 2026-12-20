@@ -21,6 +21,7 @@ import java.util.Collections;
 import java.util.List;
 import java.util.Optional;
 
+import static java.util.Objects.requireNonNull;
 import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.junit.jupiter.api.Assertions.assertFalse;
 import static org.junit.jupiter.api.Assertions.assertTrue;
@@ -241,6 +242,6 @@ public class StatedNullTest
     assertEquals(plain, requiring);
     assertEquals(instance, unstated);
     assertEquals(InstanceInflater.inflate(requiring, instance), InstanceInflater.inflate(plain, instance));
-    assertEquals(Optional.empty(), instance.singleInstanceFieldInstances().get("Note").label());
+    assertEquals(Optional.empty(), requireNonNull(instance.singleInstanceFieldInstances().get("Note")).label());
   }
 }

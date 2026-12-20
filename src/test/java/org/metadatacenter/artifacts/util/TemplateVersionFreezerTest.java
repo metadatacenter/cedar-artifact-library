@@ -3,6 +3,7 @@ package org.metadatacenter.artifacts.util;
 import com.fasterxml.jackson.databind.ObjectMapper;
 import com.fasterxml.jackson.databind.node.ArrayNode;
 import com.fasterxml.jackson.databind.node.ObjectNode;
+import org.jspecify.annotations.Nullable;
 import org.junit.jupiter.api.Test;
 import org.metadatacenter.artifacts.model.core.fields.constraints.VersionSpec;
 
@@ -22,8 +23,8 @@ public class TemplateVersionFreezerTest {
   private static final VersionSpec DOID_V =
       new VersionSpec("63ef56dff672", Optional.of("2026-07-01"), Optional.of("2026-06-30"));
 
-  private ControlledTermVersionFreezer.VersionResolver resolver(String acronym, URI classUri,
-                                                                String vsCollection, VersionSpec v) {
+  private ControlledTermVersionFreezer.VersionResolver resolver(@Nullable String acronym, @Nullable URI classUri,
+                                                                @Nullable String vsCollection, VersionSpec v) {
     return new ControlledTermVersionFreezer.VersionResolver() {
       @Override public Optional<VersionSpec> currentVersionByAcronym(String a) {
         return a.equals(acronym) ? Optional.of(v) : Optional.empty();
@@ -53,6 +54,20 @@ public class TemplateVersionFreezerTest {
   private ObjectNode firstOntology(ObjectNode template) {
     return (ObjectNode) template.get("properties").get("diseaseField").get("_valueConstraints")
         .get("ontologies").get(0);
+  }
+
+  @Test public void mixedTemplatePublicationNeverChangesABoundSnapshot() {
+    ObjectNode template = templateWithOntologyField();
+    var properties = (ObjectNode) template.get("properties");
+    ObjectNode field = properties.putObject("bound");
+    field.putObject("_valueConstraintRef").put("id",
+        "https://repo.metadatacenter.org/value-constraints/10000000-0000-4000-8000-000000000001").put("version", "1.0.0");
+    URI term = URI.create("https://example.org/class");
+    field.putObject("_valueConstraints").putArray("classes").addObject().put("uri", term.toString());
+    ObjectNode snapshot = field.deepCopy();
+    TemplateVersionFreezer.freeze(template, resolver("DOID", term, null, DOID_V));
+    assertEquals(snapshot, field);
+    assertEquals(DOID_V.id(), firstOntology(template).at("/version/id").asText());
   }
 
   @Test public void freezesUnpinnedOntologyEntryInPlace() {

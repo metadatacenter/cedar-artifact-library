@@ -10,7 +10,10 @@ import org.metadatacenter.artifacts.model.core.AnnotationValue;
 import org.metadatacenter.artifacts.model.core.Annotations;
 import org.metadatacenter.artifacts.model.core.ElementInstanceArtifact;
 import org.metadatacenter.artifacts.model.core.ElementSchemaArtifact;
+import org.metadatacenter.artifacts.model.core.BooleanFieldInstance;
 import org.metadatacenter.artifacts.model.core.FieldInstanceArtifact;
+import org.metadatacenter.artifacts.model.core.TermProvenance;
+import org.metadatacenter.model.validation.TermProvenancePolicy;
 import org.metadatacenter.artifacts.model.core.FieldSchemaArtifact;
 import org.metadatacenter.artifacts.model.core.IriAnnotationValue;
 import org.metadatacenter.artifacts.model.core.IriFieldInstance;
@@ -23,8 +26,13 @@ import org.metadatacenter.artifacts.model.core.SchemaArtifact;
 import org.metadatacenter.artifacts.model.core.TemplateInstanceArtifact;
 import org.metadatacenter.artifacts.model.core.TemplateSchemaArtifact;
 import org.metadatacenter.artifacts.model.core.Version;
+import org.metadatacenter.artifacts.model.core.fields.constraints.ControlledTermValueConstraints;
 import org.metadatacenter.artifacts.model.core.fields.constraints.ValueConstraints;
 import org.metadatacenter.artifacts.model.tools.InstanceInflater;
+import org.metadatacenter.artifacts.model.valueconstraint.ModelVersions;
+import org.metadatacenter.artifacts.model.valueconstraint.ValueConstraintBinding;
+import org.metadatacenter.artifacts.model.valueconstraint.ValueConstraintFailure;
+import org.metadatacenter.artifacts.model.valueconstraint.ValueConstraintModel;
 import org.metadatacenter.model.ModelNodeNames;
 
 import java.net.URI;
@@ -75,9 +83,14 @@ import static org.metadatacenter.model.ModelNodeNames.UI_SIZE;
 import static org.metadatacenter.model.ModelNodeNames.UI_HEIGHT;
 import static org.metadatacenter.model.ModelNodeNames.UI_WIDTH;
 import static org.metadatacenter.model.ModelNodeNames.VALUE_CONSTRAINTS;
+import static org.metadatacenter.model.ModelNodeNames.VALUE_CONSTRAINTS_BRANCHES;
+import static org.metadatacenter.model.ModelNodeNames.VALUE_CONSTRAINTS_CLASSES;
+import static org.metadatacenter.model.ModelNodeNames.VALUE_CONSTRAINTS_INCLUDE_INACTIVE;
 import static org.metadatacenter.model.ModelNodeNames.VALUE_CONSTRAINTS_MULTIPLE_CHOICE;
+import static org.metadatacenter.model.ModelNodeNames.VALUE_CONSTRAINTS_ONTOLOGIES;
 import static org.metadatacenter.model.ModelNodeNames.VALUE_CONSTRAINTS_RECOMMENDED_VALUE;
 import static org.metadatacenter.model.ModelNodeNames.VALUE_CONSTRAINTS_REQUIRED_VALUE;
+import static org.metadatacenter.model.ModelNodeNames.VALUE_CONSTRAINTS_VALUE_SETS;
 
 import static org.metadatacenter.artifacts.model.renderer.JsonLdContextRenderers.*;
 import static org.metadatacenter.artifacts.model.renderer.JsonSchemaArtifactPropertyRenderers.*;
@@ -186,7 +199,7 @@ public class JsonArtifactRenderer implements ArtifactRenderer<ObjectNode> {
     addCoreSchemaOrgRendering(templateSchemaArtifact, rendering);
     addProvenanceRendering(templateSchemaArtifact, rendering);
     addVersionRendering(templateSchemaArtifact, rendering);
-    rendering.put(SCHEMA_ORG_SCHEMA_VERSION, MODEL_VERSION.toString());
+    rendering.put(SCHEMA_ORG_SCHEMA_VERSION, ModelVersions.requiredFor(templateSchemaArtifact).toString());
 
     if (templateSchemaArtifact.identifier().isPresent()) {
       String identifier = templateSchemaArtifact.identifier().get();
@@ -297,7 +310,7 @@ public class JsonArtifactRenderer implements ArtifactRenderer<ObjectNode> {
 
     addVersionRendering(elementSchemaArtifact, rendering);
 
-    rendering.put(SCHEMA_ORG_SCHEMA_VERSION, MODEL_VERSION.toString());
+    rendering.put(SCHEMA_ORG_SCHEMA_VERSION, ModelVersions.requiredFor(elementSchemaArtifact).toString());
 
     if (elementSchemaArtifact.hasAttributeValueField()) {
       rendering.put(JSON_SCHEMA_ADDITIONAL_PROPERTIES,
@@ -386,7 +399,14 @@ public class JsonArtifactRenderer implements ArtifactRenderer<ObjectNode> {
 
     addCoreJsonSchemaRendering(fieldSchemaArtifact, rendering);
 
-    rendering.put(UI, MAPPER.valueToTree(fieldSchemaArtifact.fieldUi()));
+    ObjectNode fieldUi = MAPPER.valueToTree(fieldSchemaArtifact.fieldUi());
+    if (fieldSchemaArtifact.valueConstraints().orElse(null) instanceof
+      org.metadatacenter.artifacts.model.core.fields.constraints.TemporalValueConstraints temporal
+      && temporal.temporalGranularity().isPresent()) {
+      fieldUi.remove("temporalGranularity");
+      fieldUi.remove("timezoneEnabled");
+    }
+    rendering.put(UI, fieldUi);
 
     // The model holds a static field's dimensions flat, but the canonical wire form nests
     // them as _ui._size {width, height} — the shape the CEDAR meta-schema requires (the
@@ -409,6 +429,8 @@ public class JsonArtifactRenderer implements ArtifactRenderer<ObjectNode> {
       if (fieldSchemaArtifact.valueConstraints().isPresent()) {
         ValueConstraints valueConstraints = fieldSchemaArtifact.valueConstraints().get();
         ObjectNode valueConstraintRendering = MAPPER.valueToTree(valueConstraints);
+        if (valueConstraints instanceof ControlledTermValueConstraints coded && coded.isComposed())
+          renderComposedSnapshot(coded, valueConstraintRendering);
 
         // We render multiple choice for list, checkbox and radio fields only (even if false)
         if (fieldSchemaArtifact.fieldUi().isCheckbox()) {
@@ -427,11 +449,17 @@ public class JsonArtifactRenderer implements ArtifactRenderer<ObjectNode> {
       if (fieldSchemaArtifact.hasIRIValue()) {
         rendering.put(JSON_SCHEMA_PROPERTIES, renderIRIFieldArtifactPropertiesJsonSchemaSpecification());
       } else {
-        rendering.put(JSON_SCHEMA_PROPERTIES, renderLiteralFieldArtifactPropertiesJsonSchemaSpecification());
+        if (fieldSchemaArtifact.fieldUi().isBoolean()) {
+          ObjectNode properties = rendering.putObject(JSON_SCHEMA_PROPERTIES);
+          properties.set(JSON_LD_TYPE, renderUriJsonSchemaTypeSpecification());
+          properties.putObject(JSON_LD_VALUE).putArray(JSON_SCHEMA_TYPE).add("boolean").add("null");
+        } else {
+          rendering.put(JSON_SCHEMA_PROPERTIES, renderLiteralFieldArtifactPropertiesJsonSchemaSpecification());
+        }
         rendering.put(JSON_SCHEMA_REQUIRED, MAPPER.createArrayNode());
         rendering.withArray(JSON_SCHEMA_REQUIRED).add(JSON_LD_VALUE);
 
-        if (fieldSchemaArtifact.fieldUi().isTemporal() || fieldSchemaArtifact.fieldUi().isNumeric()) {
+        if (fieldSchemaArtifact.fieldUi().isBoolean() || fieldSchemaArtifact.fieldUi().isTemporal() || fieldSchemaArtifact.fieldUi().isDuration() || fieldSchemaArtifact.fieldUi().isNumeric()) {
           rendering.withArray(JSON_SCHEMA_REQUIRED).add(JSON_LD_TYPE);
         }
       }
@@ -452,7 +480,7 @@ public class JsonArtifactRenderer implements ArtifactRenderer<ObjectNode> {
     }
 
     addVersionRendering(fieldSchemaArtifact, rendering);
-    rendering.put(SCHEMA_ORG_SCHEMA_VERSION, MODEL_VERSION.toString());
+    rendering.put(SCHEMA_ORG_SCHEMA_VERSION, ModelVersions.requiredFor(fieldSchemaArtifact).toString());
 
     rendering.put(JSON_SCHEMA_ADDITIONAL_PROPERTIES, false);
 
@@ -464,6 +492,10 @@ public class JsonArtifactRenderer implements ArtifactRenderer<ObjectNode> {
     }
 
     rendering.put(JSON_SCHEMA_SCHEMA, renderUri(JSON_SCHEMA_SCHEMA_URI));
+
+    if (fieldSchemaArtifact.valueConstraintBinding().isPresent())
+      rendering.set(ValueConstraintModel.JSON_VALUE_CONSTRAINT_REF,
+        renderValueConstraintReference(fieldKey, fieldSchemaArtifact.valueConstraintBinding().get()));
 
     if (fieldSchemaArtifact.annotations().isPresent()) {
       rendering.put(ANNOTATIONS, renderAnnotations(fieldSchemaArtifact.annotations().get()));
@@ -663,6 +695,8 @@ public class JsonArtifactRenderer implements ArtifactRenderer<ObjectNode> {
         objectNode.put(JSON_LD_ID, fieldInstanceArtifact.jsonLdIdIri().orElseThrow());
       }
 
+    } else if (fieldInstanceArtifact instanceof BooleanFieldInstance answer) {
+      objectNode.put(JSON_LD_VALUE, answer.booleanValue().orElse(null));
     } else if (fieldInstanceArtifact instanceof LiteralFieldInstance) {
       if (fieldInstanceArtifact.jsonLdValue().isEmpty()) {
         objectNode.putNull(JSON_LD_VALUE);
@@ -723,6 +757,17 @@ public class JsonArtifactRenderer implements ArtifactRenderer<ObjectNode> {
     } else if (keptNulls.contains(SKOS_PREFLABEL)) {
       objectNode.putNull(SKOS_PREFLABEL);
     }
+
+    // Where the term came from. JSON-only: no context maps these keys.
+    TermProvenance provenance = fieldInstanceArtifact.provenance();
+    provenance.sourceSystem().ifPresent(value -> objectNode.put(TermProvenancePolicy.SOURCE_SYSTEM, value));
+    provenance.sourceIri().ifPresent(value -> objectNode.put(TermProvenancePolicy.SOURCE_IRI, value));
+    provenance.version().ifPresent(version -> {
+      ObjectNode versionNode = objectNode.putObject(TermProvenancePolicy.VERSION);
+      versionNode.put(TermProvenancePolicy.VERSION_ID, version.id());
+      version.effectiveDate().ifPresent(value -> versionNode.put(TermProvenancePolicy.VERSION_EFFECTIVE_DATE, value));
+      version.declaredVersion().ifPresent(value -> versionNode.put(TermProvenancePolicy.VERSION_DECLARED_VERSION, value));
+    });
 
     return objectNode;
   }
@@ -974,6 +1019,45 @@ public class JsonArtifactRenderer implements ArtifactRenderer<ObjectNode> {
       }
     }
 
+    return rendering;
+  }
+
+  /**
+   * A bound field's reference. JSON holds the effective rules beside it, so a field whose binding has not been
+   * resolved has nothing truthful to write there and is refused.
+   */
+  /**
+   * Writes a bound field's composed snapshot: its {@code values}, and its {@code exclude} when it excludes anything,
+   * after the grouped arrays. The grouped arrays stay, empty, since a validator recognizes a controlled-term field by
+   * them. {@code includeInactive} keeps its place among the field's settings and is written only when true.
+   */
+  private static void renderComposedSnapshot(ControlledTermValueConstraints coded, ObjectNode rendering) {
+    List<String> grouped = List.of(VALUE_CONSTRAINTS_ONTOLOGIES, VALUE_CONSTRAINTS_VALUE_SETS,
+        VALUE_CONSTRAINTS_CLASSES, VALUE_CONSTRAINTS_BRANCHES);
+    for (String group : grouped)
+      if (!rendering.has(group))
+        rendering.putArray(group);
+    ObjectNode composed = (ObjectNode) MAPPER.valueToTree(ValueConstraintRulesRenderer.renderCoded(
+        coded.composedRules().orElseThrow(), ValueConstraintRulesRenderer.Format.JSON));
+    composed.remove(VALUE_CONSTRAINTS_INCLUDE_INACTIVE);
+    ObjectNode original = rendering.deepCopy();
+    rendering.removeAll();
+    int remaining = grouped.size();
+    for (var entry : original.properties()) {
+      rendering.set(entry.getKey(), entry.getValue());
+      if (grouped.contains(entry.getKey()) && --remaining == 0)
+        rendering.setAll(composed);
+    }
+  }
+
+  private ObjectNode renderValueConstraintReference(String fieldKey, ValueConstraintBinding binding) {
+    if (!binding.isResolved())
+      throw new ValueConstraintRenderException(ValueConstraintFailure.UNRESOLVED_REFERENCE,
+          "field \"" + fieldKey + "\" is bound to " + binding.reference()
+              + ", which has not been resolved; resolve it before writing JSON");
+    ObjectNode rendering = MAPPER.createObjectNode();
+    rendering.put(ValueConstraintModel.REFERENCE_ID, binding.reference().id().toString());
+    rendering.put(ValueConstraintModel.REFERENCE_VERSION, binding.reference().version().toString());
     return rendering;
   }
 

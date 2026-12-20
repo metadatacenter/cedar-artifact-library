@@ -298,7 +298,7 @@ class VersionFreezerEdgeCaseTest {
   }
 
   private static OntologyValueConstraint ontology(String acronym, Optional<VersionSpec> version) {
-    return new OntologyValueConstraint(URI.create("https://example.org/ontologies/" + acronym), acronym,
+    return new OntologyValueConstraint(Optional.of(URI.create("https://example.org/ontologies/" + acronym)), acronym,
         acronym + " ontology", Optional.of(10), Optional.of(URI.create("https://example.org/" + acronym)),
         Optional.of("local"), version);
   }

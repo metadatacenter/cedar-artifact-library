@@ -2,6 +2,7 @@ package org.metadatacenter.artifacts.model;
 
 import com.fasterxml.jackson.databind.JsonNode;
 import com.fasterxml.jackson.databind.ObjectMapper;
+import org.jspecify.annotations.Nullable;
 import org.junit.jupiter.api.Test;
 import org.metadatacenter.artifacts.model.YamlTripComparison.Difference;
 import org.metadatacenter.artifacts.model.YamlTripComparison.Family;
@@ -68,7 +69,7 @@ class YamlTripComparisonTest
       + "\"Site\": {\"enum\": [\"https://example.org/site\"]}}, \"required\": [\"Site\"]}}}}}}");
   }
 
-  private static JsonNode titled(String iri) throws Exception
+  private static JsonNode titled(@Nullable String iri) throws Exception
   {
     return json("{\"@context\": {" + (iri == null ? "" : "\"Title\": \"" + iri + "\"") + "}, \"Title\": {\"@value\": \"x\"}}");
   }
@@ -115,6 +116,13 @@ class YamlTripComparisonTest
       differences.toString());
   }
 
+  @Test void ontologyAddressLostThroughYamlIsUnexplained() throws Exception
+  {
+    var differences = YamlTripComparison.compareSchemas(ontology("https://data.bioontology.org/ontologies/OBI"),
+      json("{\"_valueConstraints\": {\"ontologies\": [{\"acronym\": \"OBI\"}]}}"));
+    assertEquals(List.of(Optional.<Family>empty()), families(differences));
+  }
+
   @Test void ontologyMovedToAnotherAcronymIsUnexplained() throws Exception
   {
     var differences = YamlTripComparison.compareSchemas(ontology("http://data.bioontology.org/ontologies/OBI"),
@@ -124,8 +132,6 @@ class YamlTripComparisonTest
 
   @Test void eachKnownFamilyIsRecognized() throws Exception
   {
-    assertEquals(List.of(Optional.of(Family.ONTOLOGY_ADDRESS)), families(YamlTripComparison.compareSchemas(
-      ontology("http://data.bioontology.org/ontologies/OBI"), ontology("https://data.bioontology.org/ontologies/OBI"))));
     assertEquals(List.of(Optional.of(Family.UI_ENTRY_FILLED)), families(YamlTripComparison.compareSchemas(
       json("{\"_ui\": {\"propertyLabels\": {}}}"), json("{\"_ui\": {\"propertyLabels\": {\"Child\": \"Child\"}}}"))));
     assertEquals(List.of(Optional.of(Family.SCHEMA_TEXT)), families(YamlTripComparison.compareSchemas(
@@ -169,7 +175,7 @@ class YamlTripComparisonTest
 
   private static JsonNode ontology(String uri) throws Exception
   {
-    return json("{\"_valueConstraints\": {\"ontologies\": [{\"uri\": \"" + uri + "\"}]}}");
+    return json("{\"_valueConstraints\": {\"ontologies\": [{\"uri\": \"" + uri + "\", \"acronym\": \"OBI\"}]}}");
   }
 
   private static JsonNode json(String text) throws Exception { return MAPPER.readTree(text); }

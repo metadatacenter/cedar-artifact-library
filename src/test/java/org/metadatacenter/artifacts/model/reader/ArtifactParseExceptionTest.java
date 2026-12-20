@@ -2,6 +2,8 @@ package org.metadatacenter.artifacts.model.reader;
 
 import org.junit.jupiter.api.Test;
 
+import java.util.Objects;
+
 import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.junit.jupiter.api.Assertions.assertTrue;
 
@@ -24,12 +26,13 @@ public class ArtifactParseExceptionTest
     // Consumers display ex.getMessage() to humans; both the offending field name and the path
     // to it must appear so the message is actionable.
     ArtifactParseException ex = new ArtifactParseException("bad value", "schema:name", "/template/foo");
-    assertTrue(ex.getMessage().contains("schema:name"),
-      "exception message missing field key. Got: " + ex.getMessage());
-    assertTrue(ex.getMessage().contains("/template/foo"),
-      "exception message missing path. Got: " + ex.getMessage());
-    assertTrue(ex.getMessage().contains("bad value"),
-      "exception message missing root cause. Got: " + ex.getMessage());
+    String message = Objects.requireNonNull(ex.getMessage());
+    assertTrue(message.contains("schema:name"),
+      "exception message missing field key. Got: " + message);
+    assertTrue(message.contains("/template/foo"),
+      "exception message missing path. Got: " + message);
+    assertTrue(message.contains("bad value"),
+      "exception message missing root cause. Got: " + message);
     // And the raw parse-error message is recoverable separately.
     assertEquals("bad value", ex.getParseErrorMessage());
   }

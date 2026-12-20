@@ -20,7 +20,16 @@ public sealed interface OrcidFieldInstance extends FieldInstanceArtifact, IriFie
   static OrcidFieldInstance create(List<URI> jsonLdTypes, Optional<URI> jsonLdId,
                                  Optional<String> label, Optional<String> notation, Optional<String> preferredLabel, Optional<String> language)
   {
-    return new OrcidFieldInstanceRecord(jsonLdTypes, jsonLdId, Optional.empty(), label, notation, preferredLabel, language);
+    return create(jsonLdTypes, jsonLdId, label, notation, preferredLabel, language, TermProvenance.NONE);
+  }
+
+  /** As above, recording where the term came from. */
+  static OrcidFieldInstance create(List<URI> jsonLdTypes, Optional<URI> jsonLdId,
+    Optional<String> label, Optional<String> notation, Optional<String> preferredLabel, Optional<String> language,
+    TermProvenance provenance)
+  {
+    return new OrcidFieldInstanceRecord(jsonLdTypes, jsonLdId, Optional.empty(), label, notation, preferredLabel, language,
+      provenance);
   }
 
   static OrcidFieldInstanceBuilder builder()
@@ -65,9 +74,16 @@ public sealed interface OrcidFieldInstance extends FieldInstanceArtifact, IriFie
       return this;
     }
 
+    /** Record where the term came from. */
+    public OrcidFieldInstanceBuilder withProvenance(TermProvenance provenance)
+    {
+      super.withProvenance(provenance);
+      return this;
+    }
+
     public OrcidFieldInstance build()
     {
-      return create(jsonLdTypes, jsonLdId, label, notation, preferredLabel, language);
+      return create(jsonLdTypes, jsonLdId, label, notation, preferredLabel, language, provenance);
     }
   }
 
@@ -75,7 +91,7 @@ public sealed interface OrcidFieldInstance extends FieldInstanceArtifact, IriFie
 
 record OrcidFieldInstanceRecord(List<URI> jsonLdTypes, Optional<URI> jsonLdId, Optional<String> jsonLdValue,
                               Optional<String> label, Optional<String> notation, Optional<String> preferredLabel,
-                              Optional<String> language)
+                              Optional<String> language, TermProvenance provenance)
     implements OrcidFieldInstance
 {
   public OrcidFieldInstanceRecord
@@ -88,6 +104,7 @@ record OrcidFieldInstanceRecord(List<URI> jsonLdTypes, Optional<URI> jsonLdId, O
     validateOptionalFieldNotNull(this, language, JSON_LD_LANGUAGE);
     validateOptionalFieldNotNull(this, notation, SKOS_NOTATION);
     validateOptionalFieldNotNull(this, preferredLabel, SKOS_PREFLABEL);
+    TermProvenance.requireTerm(this, provenance, jsonLdId);
     jsonLdTypes = List.copyOf(jsonLdTypes);
   }
 }

@@ -3,6 +3,7 @@ package org.metadatacenter.artifacts.model.core;
 import org.junit.jupiter.api.Test;
 import org.metadatacenter.artifacts.model.core.fields.EmailDefaultValue;
 
+import static java.util.Objects.requireNonNull;
 import static org.junit.jupiter.api.Assertions.assertDoesNotThrow;
 import static org.junit.jupiter.api.Assertions.assertThrows;
 import static org.junit.jupiter.api.Assertions.assertTrue;
@@ -34,7 +35,7 @@ public class EmailDefaultValueTest
   {
     IllegalStateException ex =
       assertThrows(IllegalStateException.class, () -> new EmailDefaultValue("not-an-email"));
-    assertTrue(ex.getMessage().contains("Not a valid e-mail address"), ex.getMessage());
+    assertTrue(requireNonNull(ex.getMessage()).contains("Not a valid e-mail address"), ex.getMessage());
   }
 
   @Test public void rejectsValueWithSpace()

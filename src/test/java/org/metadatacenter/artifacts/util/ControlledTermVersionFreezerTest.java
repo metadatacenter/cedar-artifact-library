@@ -1,5 +1,6 @@
 package org.metadatacenter.artifacts.util;
 
+import org.jspecify.annotations.Nullable;
 import org.junit.jupiter.api.Test;
 import org.metadatacenter.artifacts.model.core.fields.constraints.BranchValueConstraint;
 import org.metadatacenter.artifacts.model.core.fields.constraints.ClassValueConstraint;
@@ -24,8 +25,10 @@ public class ControlledTermVersionFreezerTest {
    * A resolver that resolves a single value space per lookup kind and nothing else. Any of the three
    * keys may be null to mean "resolves nothing of that kind".
    */
-  private static ControlledTermVersionFreezer.VersionResolver resolver(String acronym, URI classUri,
-                                                                        String vsCollection, VersionSpec v) {
+  private static ControlledTermVersionFreezer.VersionResolver resolver(@Nullable String acronym,
+                                                                        @Nullable URI classUri,
+                                                                        @Nullable String vsCollection,
+                                                                        VersionSpec v) {
     return new ControlledTermVersionFreezer.VersionResolver() {
       @Override public Optional<VersionSpec> currentVersionByAcronym(String a) {
         return a.equals(acronym) ? Optional.of(v) : Optional.empty();
@@ -41,7 +44,7 @@ public class ControlledTermVersionFreezerTest {
 
   @Test public void freezesUnpinnedOntologyEntryPreservingIdentityFields() {
     OntologyValueConstraint doid = new OntologyValueConstraint(
-        URI.create("https://data.bioontology.org/ontologies/DOID"), "DOID", "Human Disease Ontology",
+        Optional.empty(), "DOID", "Human Disease Ontology",
         Optional.of(19578), Optional.of(URI.create("http://purl.obolibrary.org/obo/doid")),
         Optional.of("BioPortal"), Optional.empty());
     ControlledTermValueConstraints vc =
@@ -60,7 +63,7 @@ public class ControlledTermVersionFreezerTest {
   @Test public void leavesAlreadyPinnedEntryUnchanged() {
     VersionSpec existingPin = new VersionSpec("oldpin", Optional.empty(), Optional.empty());
     OntologyValueConstraint doid = new OntologyValueConstraint(
-        URI.create("https://data.bioontology.org/ontologies/DOID"), "DOID", "n", Optional.empty(),
+        Optional.of(URI.create("https://data.bioontology.org/ontologies/DOID")), "DOID", "n", Optional.empty(),
         Optional.empty(), Optional.empty(), Optional.of(existingPin));
     ControlledTermValueConstraints vc =
         ControlledTermValueConstraints.builder().withOntologyValueConstraint(doid).build();

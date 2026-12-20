@@ -1,5 +1,7 @@
 package org.metadatacenter.artifacts.model;
 
+import org.jspecify.annotations.Nullable;
+
 import java.math.BigDecimal;
 import java.math.BigInteger;
 
@@ -14,7 +16,7 @@ final class BatteryNumbers
   private BatteryNumbers() {}
 
   /** Null when the two numbers are the same, otherwise how they differ. */
-  static String difference(Number original, Number regenerated)
+  static @Nullable String difference(Number original, Number regenerated)
   {
     if (isIntegral(original) != isIntegral(regenerated))
       return "number spelling differs: original=" + original + " <" + original.getClass().getSimpleName()

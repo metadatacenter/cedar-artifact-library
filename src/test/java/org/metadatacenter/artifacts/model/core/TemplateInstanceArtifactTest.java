@@ -6,6 +6,7 @@ import java.net.URI;
 import java.util.ArrayList;
 import java.util.List;
 
+import static java.util.Objects.requireNonNull;
 import static org.junit.jupiter.api.Assertions.assertEquals;
 
 public class TemplateInstanceArtifactTest
@@ -40,7 +41,7 @@ public class TemplateInstanceArtifactTest
     assertEquals(1, templateInstanceArtifact.multiInstanceFieldInstances().size());
     assertEquals(1, templateInstanceArtifact.singleInstanceElementInstances().size());
     assertEquals(0, templateInstanceArtifact.multiInstanceElementInstances().size());
-    assertEquals(2, templateInstanceArtifact.multiInstanceFieldInstances().get(textField2Name).size());
+    assertEquals(2, requireNonNull(templateInstanceArtifact.multiInstanceFieldInstances().get(textField2Name)).size());
     assertEquals(textField2Instance1, templateInstanceArtifact.multiInstanceFieldInstances().get(textField2Name).get(0));
     assertEquals(textField2Instance2, templateInstanceArtifact.multiInstanceFieldInstances().get(textField2Name).get(1));
     assertEquals(element1Instance, templateInstanceArtifact.singleInstanceElementInstances().get(element1Name));

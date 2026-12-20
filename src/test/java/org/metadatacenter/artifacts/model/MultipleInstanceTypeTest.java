@@ -17,6 +17,7 @@ import java.util.List;
 import java.util.Map;
 import java.util.Optional;
 
+import static java.util.Objects.requireNonNull;
 import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.junit.jupiter.api.Assertions.assertFalse;
 import static org.junit.jupiter.api.Assertions.assertThrows;
@@ -60,7 +61,7 @@ class MultipleInstanceTypeTest
     var instance = new JsonArtifactReader().readTemplateInstanceArtifact(source);
 
     assertEquals(List.of(URI.create(FIRST), URI.create(SECOND)),
-        instance.singleInstanceFieldInstances().get("field").jsonLdTypes());
+        requireNonNull(instance.singleInstanceFieldInstances().get("field")).jsonLdTypes());
     assertEquals(source.get("field"), new JsonArtifactRenderer().renderTemplateInstanceArtifact(instance).get("field"));
     for (boolean compact : List.of(false, true)) {
       var yaml = new YamlArtifactRenderer(compact).renderTemplateInstanceArtifact(instance);
@@ -78,7 +79,7 @@ class MultipleInstanceTypeTest
       var instance = new JsonArtifactReader().readTemplateInstanceArtifact(source);
 
       assertEquals(List.of(URI.create(xsdString)),
-          instance.singleInstanceFieldInstances().get("field").jsonLdTypes());
+          requireNonNull(instance.singleInstanceFieldInstances().get("field")).jsonLdTypes());
     }
   }
 
@@ -91,7 +92,7 @@ class MultipleInstanceTypeTest
     var instance = new YamlArtifactReader().readTemplateInstanceArtifact(yamlInstance(field));
 
     assertEquals(List.of(URI.create(FIRST), URI.create("http://www.w3.org/2001/XMLSchema#string")),
-        instance.singleInstanceFieldInstances().get("field").jsonLdTypes());
+        requireNonNull(instance.singleInstanceFieldInstances().get("field")).jsonLdTypes());
   }
 
   @Test void yamlReaderRefusesAnEmptyOrMalformedListOfDatatypes()
@@ -131,7 +132,7 @@ class MultipleInstanceTypeTest
     var instance = new JsonArtifactReader().readTemplateInstanceArtifact(source);
 
     assertEquals(List.of(URI.create(FIRST), URI.create(SECOND)),
-        instance.singleInstanceFieldInstances().get("field").jsonLdTypes());
+        requireNonNull(instance.singleInstanceFieldInstances().get("field")).jsonLdTypes());
     assertEquals(source.get("field"), new JsonArtifactRenderer().renderTemplateInstanceArtifact(instance).get("field"));
     var children = new YamlArtifactRenderer(false).renderTemplateInstanceArtifact(instance).get("children");
     assertFalse(children instanceof Map<?, ?> map && map.containsKey("field"));

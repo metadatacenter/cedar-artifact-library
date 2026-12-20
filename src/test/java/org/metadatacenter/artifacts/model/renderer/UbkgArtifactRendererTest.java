@@ -16,7 +16,9 @@ import org.metadatacenter.artifacts.model.core.fields.XsdTemporalDatatype;
 import org.metadatacenter.artifacts.ubkg.UbkgRendering;
 
 import java.net.URI;
+import java.util.LinkedHashMap;
 import java.util.Map;
+import java.util.Optional;
 import java.util.Set;
 import java.util.stream.Collectors;
 import java.util.stream.Stream;
@@ -35,7 +37,7 @@ public class UbkgArtifactRendererTest
   private static final URI FIELD_TYPE = URI.create("https://schema.metadatacenter.org/core/TemplateField");
   private static final URI TEMPLATE_ID = URI.create("https://repo.metadatacenter.org/templates/study");
   private static final Set<String> XSD_TYPES = Set.of("anyURI", "string", "boolean", "decimal", "integer", "long",
-    "byte", "short", "int", "float", "double", "time", "date", "dateTime");
+    "byte", "short", "int", "float", "double", "duration", "time", "date", "dateTime");
 
   @Test public void aNewRendererStartsWithTheCedarAndXsdTypeNodes()
   {
@@ -48,7 +50,7 @@ public class UbkgArtifactRendererTest
     assertEquals(Map.of(NODE_LABEL, "cedar:Field", NODE_DEFINITION, "A CEDAR field schema artifact"),
       rendering.getNode(FIELD_TYPE));
     assertEquals("xsd:anySimpleType", rendering.getNode(URI.create(XSD + "anySimpleType")).get(NODE_LABEL));
-    assertEquals(17, rendering.nodes().size());
+    assertEquals(18, rendering.nodes().size());
     // Every XSD datatype is a kind of anySimpleType, and nothing else has an edge yet.
     assertEquals(XSD_TYPES.stream().map(name -> URI.create(XSD + name)).collect(Collectors.toSet()),
       rendering.edges().keySet());
@@ -125,16 +127,16 @@ public class UbkgArtifactRendererTest
 
     assertEquals(Set.of(field(1)), rendering.getEdge(TEMPLATE_ID).get("has_field"));
     assertEquals(Set.of(field(1)), rendering.getEdge(otherTemplateId).get("has_field"));
-    assertEquals(17 + 3, rendering.nodes().size());
+    assertEquals(18 + 3, rendering.nodes().size());
   }
 
   @Test public void aTemplateOrFieldMissingWhatTheGraphNeedsIsRefused()
   {
     TemplateSchemaArtifact complete = template(Status.PUBLISHED);
     var cases = Map.of(
-      "Template Study has no JSON-LD identifier", TemplateSchemaArtifact.builder(complete).withJsonLdId(null).build(),
-      "Template Study has no version", TemplateSchemaArtifact.builder(complete).withVersion(null).build(),
-      "Template Study has no release status", TemplateSchemaArtifact.builder(complete).withStatus(null).build(),
+      "Template Study has no JSON-LD identifier", withMetadata(complete, Optional.empty(), complete.version(), complete.status()),
+      "Template Study has no version", withMetadata(complete, complete.jsonLdId(), Optional.empty(), complete.status()),
+      "Template Study has no release status", withMetadata(complete, complete.jsonLdId(), complete.version(), Optional.empty()),
       "Field Title has no JSON-LD identifier",
       template(Status.PUBLISHED, TextField.builder().withName("Title").build()));
     for (var entry : cases.entrySet()) {
@@ -144,6 +146,17 @@ public class UbkgArtifactRendererTest
     }
     assertThrows(IllegalArgumentException.class, () -> UbkgRendering.builder().build().getNode(TEMPLATE_ID));
     assertThrows(IllegalArgumentException.class, () -> UbkgRendering.builder().build().getEdge(TEMPLATE_ID));
+  }
+
+  private static TemplateSchemaArtifact withMetadata(TemplateSchemaArtifact template,
+    Optional<URI> jsonLdId, Optional<Version> version, Optional<Status> status)
+  {
+    return TemplateSchemaArtifact.create(new LinkedHashMap<>(template.jsonLdContext()), template.jsonLdTypes(),
+      jsonLdId, template.instanceJsonLdTypes(), template.name(), template.description(), template.identifier(),
+      version, status, template.previousVersion(), template.derivedFrom(), template.createdBy(), template.modifiedBy(),
+      template.createdOn(), template.lastUpdatedOn(), new LinkedHashMap<>(template.fieldSchemas()),
+      new LinkedHashMap<>(template.elementSchemas()), template.language(), template.templateUi(),
+      template.annotations(), template.internalName(), template.internalDescription());
   }
 
   private static URI field(int number)

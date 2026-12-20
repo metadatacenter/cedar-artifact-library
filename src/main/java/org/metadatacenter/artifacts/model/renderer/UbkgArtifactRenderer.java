@@ -2,6 +2,7 @@ package org.metadatacenter.artifacts.model.renderer;
 
 import org.metadatacenter.artifacts.model.core.fields.constraints.BranchValueConstraint;
 import org.metadatacenter.artifacts.model.core.fields.constraints.ControlledTermValueConstraints;
+import org.metadatacenter.artifacts.model.core.DurationFieldInstance;
 import org.metadatacenter.artifacts.model.core.ElementInstanceArtifact;
 import org.metadatacenter.artifacts.model.core.ElementSchemaArtifact;
 import org.metadatacenter.artifacts.model.core.FieldSchemaArtifact;
@@ -113,10 +114,14 @@ public class UbkgArtifactRenderer implements ArtifactRenderer<UbkgRendering.Buil
 
     ubkgRenderingBuilder.withEdge(fieldUri, RDFS_TYPE, FIELD_SCHEMA_ARTIFACT_TYPE_URI);
 
-    if (fieldSchemaArtifact.valueConstraints().isPresent()) {
+    if (fieldSchemaArtifact.fieldUi().isDuration()) {
+      ubkgRenderingBuilder.withEdge(fieldUri, HAS_DATATYPE_UBKG_PREDICATE, DurationFieldInstance.TYPE);
+    } else if (fieldSchemaArtifact.valueConstraints().isPresent()) {
       ValueConstraints valueConstraints = fieldSchemaArtifact.valueConstraints().get();
 
-      if (valueConstraints instanceof NumericValueConstraints) {
+      if (valueConstraints.isBooleanValueConstraint()) {
+        ubkgRenderingBuilder.withEdge(fieldUri, HAS_DATATYPE_UBKG_PREDICATE, XSD_BOOLEAN_URI);
+      } else if (valueConstraints instanceof NumericValueConstraints) {
         NumericValueConstraints numericValueConstraints = (NumericValueConstraints)valueConstraints;
         ubkgRenderingBuilder.withEdge(fieldUri, HAS_DATATYPE_UBKG_PREDICATE, numericValueConstraints.numberType().toUri());
       } else if (valueConstraints instanceof TemporalValueConstraints) {
@@ -175,6 +180,7 @@ public class UbkgArtifactRenderer implements ArtifactRenderer<UbkgRendering.Buil
     ubkgRenderingBuilder.withNode(XSD_INT_URI, "xsd:int", "Represents an int");
     ubkgRenderingBuilder.withNode(XSD_FLOAT_URI, "xsd:float", "Represents a float");
     ubkgRenderingBuilder.withNode(XSD_DOUBLE_URI, "xsd:double", "Represents a double");
+    ubkgRenderingBuilder.withNode(DurationFieldInstance.TYPE, "xsd:duration", "Represents a duration");
     ubkgRenderingBuilder.withNode(XSD_TIME_URI, "xsd:time", "Represents a time");
     ubkgRenderingBuilder.withNode(XSD_DATE_URI, "xsd:date", "Represents a date");
     ubkgRenderingBuilder.withNode(XSD_DATETIME_URI, "xsd:dateTime", "Represents a date time");
@@ -190,6 +196,7 @@ public class UbkgArtifactRenderer implements ArtifactRenderer<UbkgRendering.Buil
     ubkgRenderingBuilder.withEdge(XSD_INT_URI, RDFS_TYPE, XSD_ANY_SIMPLE_TYPE_URI);
     ubkgRenderingBuilder.withEdge(XSD_FLOAT_URI, RDFS_TYPE, XSD_ANY_SIMPLE_TYPE_URI);
     ubkgRenderingBuilder.withEdge(XSD_DOUBLE_URI, RDFS_TYPE, XSD_ANY_SIMPLE_TYPE_URI);
+    ubkgRenderingBuilder.withEdge(DurationFieldInstance.TYPE, RDFS_TYPE, XSD_ANY_SIMPLE_TYPE_URI);
     ubkgRenderingBuilder.withEdge(XSD_TIME_URI, RDFS_TYPE, XSD_ANY_SIMPLE_TYPE_URI);
     ubkgRenderingBuilder.withEdge(XSD_DATE_URI, RDFS_TYPE, XSD_ANY_SIMPLE_TYPE_URI);
     ubkgRenderingBuilder.withEdge(XSD_DATETIME_URI, RDFS_TYPE, XSD_ANY_SIMPLE_TYPE_URI);

@@ -8,7 +8,13 @@ import org.metadatacenter.artifacts.model.core.AnnotationValue;
 import org.metadatacenter.artifacts.model.core.Annotations;
 import org.metadatacenter.artifacts.model.core.ElementInstanceArtifact;
 import org.metadatacenter.artifacts.model.core.ElementSchemaArtifact;
+import org.metadatacenter.artifacts.model.core.BooleanFieldInstance;
+import org.metadatacenter.artifacts.model.core.DurationFieldInstance;
+import org.metadatacenter.model.validation.DurationPolicy;
 import org.metadatacenter.artifacts.model.core.FieldInstanceArtifact;
+import org.metadatacenter.artifacts.model.core.TermProvenance;
+import org.metadatacenter.artifacts.model.core.fields.constraints.VersionSpec;
+import org.metadatacenter.model.validation.TermProvenancePolicy;
 import org.metadatacenter.artifacts.model.core.FieldSchemaArtifact;
 import org.metadatacenter.artifacts.model.core.IriAnnotationValue;
 import org.metadatacenter.artifacts.model.core.LiteralAnnotationValue;
@@ -23,6 +29,7 @@ import org.metadatacenter.artifacts.model.core.fields.FieldInputType;
 
 import org.metadatacenter.artifacts.model.core.fields.InputTimeFormat;
 import org.metadatacenter.artifacts.model.core.fields.TemporalGranularity;
+import org.metadatacenter.artifacts.model.core.fields.constraints.ControlledTermValueConstraints;
 import org.metadatacenter.artifacts.model.core.fields.constraints.ValueConstraints;
 import org.metadatacenter.artifacts.model.core.ui.ElementUi;
 import org.metadatacenter.artifacts.model.core.ui.FieldUi;
@@ -30,11 +37,13 @@ import org.metadatacenter.artifacts.model.core.ui.NumericFieldUi;
 import org.metadatacenter.artifacts.model.core.ui.StaticFieldUi;
 import org.metadatacenter.artifacts.model.core.ui.TemplateUi;
 import org.metadatacenter.artifacts.model.core.ui.TemporalFieldUi;
+import org.metadatacenter.artifacts.model.valueconstraint.ValueConstraintBinding;
 
 import java.net.URI;
 import java.net.URISyntaxException;
 import java.time.OffsetDateTime;
 import java.util.ArrayList;
+import java.util.Collection;
 import java.util.Collections;
 import java.util.HashMap;
 import java.util.HashSet;
@@ -115,6 +124,7 @@ import static org.metadatacenter.model.ModelNodeValues.TIME_FORMATS;
 import static org.metadatacenter.model.core.CedarModelVocabulary.VALUE_LABEL;
 
 import static org.metadatacenter.artifacts.model.reader.JsonArtifactShapeChecks.*;
+import static org.metadatacenter.model.ModelNodeNames.SCHEMA_ORG_SCHEMA_VERSION;
 import static org.metadatacenter.artifacts.model.reader.JsonNodeReaders.*;
 import static org.metadatacenter.artifacts.model.reader.JsonValueConstraintsReader.*;
 
@@ -327,12 +337,16 @@ public class JsonArtifactReader implements ArtifactReader<ObjectNode> {
     checkArtifactJsonSchemaSchemaUri(sourceNode, path);
     checkArtifactJsonSchemaType(sourceNode, path, JSON_SCHEMA_OBJECT);
     checkTemplateSchemaArtifactJsonLdType(jsonLdTypes, path);
-    checkSchemaArtifactModelVersion(sourceNode, path);
+    Version declaredModelVersion = checkSchemaArtifactModelVersion(sourceNode, path);
 
-    return TemplateSchemaArtifact.create(jsonLdContext, jsonLdTypes, jsonLdId, instanceJsonLdType, name, description,
-        identifier, version, status, previousVersion, derivedFrom, createdBy, modifiedBy, createdOn, lastUpdatedOn,
-        fieldSchemas, elementSchemas, language, templateUi, annotations, internalName, internalDescription).withExtensions(SchemaExtensionReader.json(sourceNode))
+    TemplateSchemaArtifact template = TemplateSchemaArtifact.create(jsonLdContext, jsonLdTypes, jsonLdId,
+        instanceJsonLdType, name, description, identifier, version, status, previousVersion, derivedFrom, createdBy,
+        modifiedBy, createdOn, lastUpdatedOn, fieldSchemas, elementSchemas, language, templateUi, annotations,
+        internalName, internalDescription).withExtensions(SchemaExtensionReader.json(sourceNode))
         .withStoredValueRequirements(new StoredValueRequirements(storedValueRequired));
+    ValueConstraintBindingReader.checkModelVersion(Optional.of(declaredModelVersion), template,
+        SCHEMA_ORG_SCHEMA_VERSION, isRootPath(path) ? "/" : path);
+    return template;
   }
 
   private ElementSchemaArtifact readElementSchemaArtifact(ObjectNode sourceNode, String path, String childKey,
@@ -370,7 +384,7 @@ public class JsonArtifactReader implements ArtifactReader<ObjectNode> {
     checkArtifactJsonSchemaSchemaUri(sourceNode, path, isRootPath(path));
     checkArtifactJsonSchemaType(sourceNode, path, JSON_SCHEMA_OBJECT);
     checkElementSchemaArtifactJsonLdType(jsonLdTypes, path);
-    checkSchemaArtifactModelVersion(sourceNode, path);
+    Version declaredModelVersion = checkSchemaArtifactModelVersion(sourceNode, path);
 
     LinkedHashMap<String, List<String>> storedValueRequired = new LinkedHashMap<>();
     Map<String, String> childSchemaOrgNames = readNestedFieldAndElementSchemaArtifacts(sourceNode, path, fieldSchemas,
@@ -378,11 +392,15 @@ public class JsonArtifactReader implements ArtifactReader<ObjectNode> {
 
     ElementUi elementUi = readElementUi(sourceNode, path, UI, childSchemaOrgNames);
 
-    return ElementSchemaArtifact.create(internalName, internalDescription, jsonLdContext, jsonLdTypes, jsonLdId,
-        instanceJsonLdType, schemaOrgName, schemaOrgDescription, schemaOrgIdentifier, version, status, previousVersion,
-        derivedFrom, createdBy, modifiedBy, createdOn, lastUpdatedOn, preferredLabel, alternateLabels, fieldSchemas,
-        elementSchemas, isMultiInstance, minItems, maxItems, propertyUri, language, elementUi, annotations).withExtensions(SchemaExtensionReader.json(sourceNode))
+    ElementSchemaArtifact element = ElementSchemaArtifact.create(internalName, internalDescription, jsonLdContext,
+        jsonLdTypes, jsonLdId, instanceJsonLdType, schemaOrgName, schemaOrgDescription, schemaOrgIdentifier, version,
+        status, previousVersion, derivedFrom, createdBy, modifiedBy, createdOn, lastUpdatedOn, preferredLabel,
+        alternateLabels, fieldSchemas, elementSchemas, isMultiInstance, minItems, maxItems, propertyUri, language,
+        elementUi, annotations).withExtensions(SchemaExtensionReader.json(sourceNode))
         .withStoredValueRequirements(new StoredValueRequirements(storedValueRequired));
+    ValueConstraintBindingReader.checkModelVersion(Optional.of(declaredModelVersion), element,
+        SCHEMA_ORG_SCHEMA_VERSION, isRootPath(path) ? "/" : path);
+    return element;
   }
 
   private FieldSchemaArtifact readFieldSchemaArtifact(ObjectNode sourceNode, String path, String childKey,
@@ -413,18 +431,36 @@ public class JsonArtifactReader implements ArtifactReader<ObjectNode> {
     List<String> alternateLabels = readStringArray(sourceNode, path, SKOS_ALTLABEL);
     Optional<String> language = readLanguage(sourceNode, path);
     FieldUi fieldUi = readFieldUi(sourceNode, path, UI);
+    String fieldPath = isRootPath(path) ? "/" : path;
+    Optional<ValueConstraintBinding> valueConstraintBinding = ValueConstraintBindingReader.json(sourceNode, fieldPath);
+    if (valueConstraintBinding.isPresent())
+      ValueConstraintBindingReader.checkJsonField(sourceNode, fieldPath, fieldUi.inputType());
     Optional<ValueConstraints> valueConstraints = readValueConstraints(sourceNode, path, VALUE_CONSTRAINTS,
         fieldUi.inputType(), isMultiInstance, isStandalone);
     Optional<Annotations> annotations = readAnnotations(sourceNode, path, ANNOTATIONS);
 
     checkArtifactJsonSchemaSchemaUri(sourceNode, path, isRootPath(path));
     checkFieldSchemaArtifactJsonLdType(jsonLdTypes, path);
-    checkSchemaArtifactModelVersion(sourceNode, path);
+    Version declaredModelVersion = checkSchemaArtifactModelVersion(sourceNode, path);
 
-    return FieldSchemaArtifact.create(internalName, internalDescription, jsonLdContext, jsonLdTypes, jsonLdId,
-        schemaOrgName, schemaOrgDescription, schemaOrgIdentifier, version, status, previousVersion, derivedFrom,
-        isMultiInstance, minItems, maxItems, propertyUri, createdBy, modifiedBy, createdOn, lastUpdatedOn,
-        preferredLabel, alternateLabels, language, fieldUi, valueConstraints, annotations).withExtensions(SchemaExtensionReader.json(sourceNode));
+    // A composed snapshot is valid only together with its binding, which is attached after the field is built.
+    // The field is first built with empty controlled-term constraints, which select its type.
+    boolean composed = valueConstraints.orElse(null) instanceof ControlledTermValueConstraints coded
+        && coded.isComposed();
+    Optional<ValueConstraints> unboundConstraints = composed
+        ? Optional.of(ControlledTermValueConstraints.create(List.of(), List.of(), List.of(), List.of(),
+            Optional.empty(), List.of(), false, false, false))
+        : valueConstraints;
+    FieldSchemaArtifact field = FieldSchemaArtifact.create(internalName, internalDescription, jsonLdContext,
+        jsonLdTypes, jsonLdId, schemaOrgName, schemaOrgDescription, schemaOrgIdentifier, version, status,
+        previousVersion, derivedFrom, isMultiInstance, minItems, maxItems, propertyUri, createdBy, modifiedBy,
+        createdOn, lastUpdatedOn, preferredLabel, alternateLabels, language, fieldUi, unboundConstraints,
+        annotations)
+        .withExtensions(SchemaExtensionReader.json(sourceNode));
+    field = ValueConstraintBindingReader.bind(field, valueConstraintBinding, valueConstraints, fieldPath);
+    ValueConstraintBindingReader.checkModelVersion(Optional.of(declaredModelVersion), field,
+        SCHEMA_ORG_SCHEMA_VERSION, fieldPath);
+    return field;
   }
 
   private Map<String, String> readNestedFieldAndElementSchemaArtifacts(ObjectNode parentNode, String path,
@@ -680,12 +716,77 @@ public class JsonArtifactReader implements ArtifactReader<ObjectNode> {
    * value, or as an occurrence beside one that carries {@code @context}.
    */
   private static void refuseChildWithoutContext(ObjectNode sourceNode, String path) {
+    refuseChildWithoutContext(sourceNode, path, Set.of());
+  }
+
+  /** As above, where the object is a field value and {@code valueKeys} are keys a field value may also carry. */
+  private static void refuseChildWithoutContext(ObjectNode sourceNode, String path, Collection<String> valueKeys) {
     Iterator<String> keys = sourceNode.fieldNames();
     while (keys.hasNext()) {
       String key = keys.next();
-      if (!ReservedNames.isReservedName(key) && !VALUE_LABEL.equals(key))
+      if (!ReservedNames.isReservedName(key) && !VALUE_LABEL.equals(key) && !valueKeys.contains(key))
         throw new ArtifactParseException(CHILD_WITHOUT_CONTEXT, key, path);
     }
+  }
+
+  /**
+   * Where the term a field value holds came from: its {@code sourceSystem}, {@code sourceIri} and
+   * {@code version}. Each is optional, but none may be null, and they belong only beside an {@code @id}.
+   * The version is the triple a value constraint pins, always an object here: an instance records the
+   * release a term was picked from, never {@code latest}.
+   */
+  private static TermProvenance readTermProvenance(ObjectNode sourceNode, String path, boolean holdsTerm) {
+    for (String key : TermProvenancePolicy.KEYS) {
+      if (sourceNode.has(key) && !holdsTerm)
+        throw new ArtifactParseException("Vocabulary provenance requires a term @id", key, path);
+    }
+    Optional<String> sourceSystem = readProvenanceString(sourceNode, path, TermProvenancePolicy.SOURCE_SYSTEM);
+    Optional<String> sourceIri = readProvenanceString(sourceNode, path, TermProvenancePolicy.SOURCE_IRI);
+    validateFieldIri(sourceIri, TermProvenancePolicy.SOURCE_IRI, path);
+    Optional<VersionSpec> version = Optional.empty();
+    JsonNode versionNode = sourceNode.get(TermProvenancePolicy.VERSION);
+    if (versionNode != null) {
+      String versionPath = path + "/" + TermProvenancePolicy.VERSION;
+      if (!versionNode.isObject())
+        throw new ArtifactParseException("A term's version must be an object", TermProvenancePolicy.VERSION, path);
+      Iterator<String> keys = versionNode.fieldNames();
+      while (keys.hasNext()) {
+        String key = keys.next();
+        if (!Set.of(TermProvenancePolicy.VERSION_ID, TermProvenancePolicy.VERSION_EFFECTIVE_DATE,
+            TermProvenancePolicy.VERSION_DECLARED_VERSION).contains(key))
+          throw new ArtifactParseException("Unknown key in a term's version", key, versionPath);
+      }
+      ObjectNode versionObject = (ObjectNode) versionNode;
+      String id = readProvenanceString(versionObject, versionPath, TermProvenancePolicy.VERSION_ID)
+          .orElseThrow(() -> new ArtifactParseException("A term's version requires an id",
+              TermProvenancePolicy.VERSION_ID, versionPath));
+      if (TextPolicy.isBlank(id))
+        throw new ArtifactParseException("A version id must not be blank", TermProvenancePolicy.VERSION_ID, versionPath);
+      version = Optional.of(new VersionSpec(id,
+          readVersionLabel(versionObject, versionPath, TermProvenancePolicy.VERSION_EFFECTIVE_DATE),
+          readVersionLabel(versionObject, versionPath, TermProvenancePolicy.VERSION_DECLARED_VERSION)));
+    }
+    return TermProvenance.of(sourceSystem.orElse(null), sourceIri.orElse(null), version.orElse(null));
+  }
+
+  /** An optional provenance string: absent, or a string with at least one character. */
+  private static Optional<String> readProvenanceString(ObjectNode sourceNode, String path, String key) {
+    JsonNode node = sourceNode.get(key);
+    if (node == null) return Optional.empty();
+    if (!node.isTextual())
+      throw new ArtifactParseException("Value must be textual", key, path);
+    if (node.asText().isEmpty())
+      throw new ArtifactParseException("Expecting non-empty string value", key, path);
+    return Optional.of(node.asText());
+  }
+
+  /** An optional version label: absent, or a string, which may be empty, as a constraint's may. */
+  private static Optional<String> readVersionLabel(ObjectNode sourceNode, String path, String key) {
+    JsonNode node = sourceNode.get(key);
+    if (node == null) return Optional.empty();
+    if (!node.isTextual())
+      throw new ArtifactParseException("Value must be textual", key, path);
+    return Optional.of(node.asText());
   }
 
   /**
@@ -707,7 +808,7 @@ public class JsonArtifactReader implements ArtifactReader<ObjectNode> {
       JSON_LD_LANGUAGE);
 
   private FieldInstanceArtifact readFieldInstanceArtifact(ObjectNode sourceNode, String path) {
-    refuseChildWithoutContext(sourceNode, path);
+    refuseChildWithoutContext(sourceNode, path, TermProvenancePolicy.KEYS);
     if (sourceNode.has(JSON_LD_ID) && sourceNode.has(JSON_LD_VALUE))
       throw new ArtifactParseException("A field cannot contain both @id and @value", JSON_LD_VALUE, path);
     // A value may state a list of types, which JSON-LD and the value schema allow and the validator
@@ -720,11 +821,21 @@ public class JsonArtifactReader implements ArtifactReader<ObjectNode> {
     List<URI> jsonLdTypes = readUriArray(sourceNode, path, JSON_LD_TYPE);
     Optional<String> jsonLdId = readString(sourceNode, path, JSON_LD_ID);
     validateFieldIri(jsonLdId, JSON_LD_ID, path);
+    if (jsonLdTypes.contains(BooleanFieldInstance.TYPE)) {
+      JsonNode value = sourceNode.path(JSON_LD_VALUE);
+      if (!type.isTextual() || sourceNode.size() != 2 || !(value.isBoolean() || value.isNull()))
+        throw new ArtifactParseException("Expected only xsd:boolean and a Boolean or null value", JSON_LD_VALUE, path);
+      return BooleanFieldInstance.create(jsonLdTypes, value.isNull() ? Optional.empty() : Optional.of(value.booleanValue()));
+    }
     Optional<String> jsonLdValue = readPossiblyNullString(sourceNode, path, JSON_LD_VALUE);
+    if (DurationFieldInstance.hasDurationType(jsonLdTypes) && jsonLdValue.isPresent()
+        && !DurationPolicy.isValidLiteral(jsonLdValue.get()))
+      throw new ArtifactParseException("Invalid xsd:duration literal", JSON_LD_VALUE, path);
     Optional<String> rdfsLabel = readString(sourceNode, path, RDFS_LABEL);
     Optional<String> language = readString(sourceNode, path, JSON_LD_LANGUAGE);
     Optional<String> notation = readString(sourceNode, path, SKOS_NOTATION);
     Optional<String> preferredLabel = readString(sourceNode, path, SKOS_PREFLABEL);
+    TermProvenance provenance = readTermProvenance(sourceNode, path, jsonLdId.isPresent());
 
     // Whether the document wrote an @value key at all, which is the only thing distinguishing an
     // unfilled literal field from an unfilled controlled-term or link field once the value is gone.
@@ -736,10 +847,10 @@ public class JsonArtifactReader implements ArtifactReader<ObjectNode> {
         statedNulls.add(key);
 
     return FieldInstanceArtifact.createWithIri(jsonLdTypes, jsonLdId, jsonLdValue, rdfsLabel, notation, preferredLabel,
-        language, carriesValueKey, statedNulls);
+        language, carriesValueKey, statedNulls, provenance);
   }
 
-  private void validateFieldIri(Optional<String> value, String key, String path) {
+  private static void validateFieldIri(Optional<String> value, String key, String path) {
     if (value.isEmpty()) return;
     try {
       if (value.get().isEmpty()) throw new IllegalArgumentException("Empty IRI");
@@ -1083,6 +1194,21 @@ public class JsonArtifactReader implements ArtifactReader<ObjectNode> {
     return types;
   }
 
+  static ObjectNode effectiveTemporalUi(ObjectNode sourceNode, ObjectNode uiNode, String path) {
+    JsonNode rules = sourceNode.path(VALUE_CONSTRAINTS);
+    uiNode = uiNode.deepCopy();
+    for (String key : List.of(UI_TEMPORAL_GRANULARITY, UI_TIMEZONE_ENABLED)) {
+      if (rules.has(key)) {
+        if (uiNode.has(key) && !rules.path(key).equals(uiNode.path(key)))
+          throw new ArtifactParseException("Conflicting _ui/" + key + " and _valueConstraints/" + key, key, path);
+        if (rules.path(key).isNull())
+          throw new ArtifactParseException("Null temporal setting", key, path);
+        uiNode.set(key, rules.path(key));
+      }
+    }
+    return uiNode;
+  }
+
   private FieldUi readFieldUi(ObjectNode sourceNode, String path, String fieldKey) {
     ObjectNode uiNode = readChildNode(sourceNode, path, fieldKey);
     String uiPath = path + "/" + fieldKey;
@@ -1105,6 +1231,7 @@ public class JsonArtifactReader implements ArtifactReader<ObjectNode> {
     }
 
     if (fieldInputType.isTemporal()) {
+      uiNode = effectiveTemporalUi(sourceNode, uiNode, path);
       TemporalGranularity temporalGranularity = readTemporalGranularity(uiNode, uiPath, UI_TEMPORAL_GRANULARITY);
       Optional<InputTimeFormat> inputTimeFormat = readInputTimeFormat(uiNode, uiPath, UI_INPUT_TIME_FORMAT);
       Optional<Boolean> timeZoneEnabled = readOptionalBoolean(uiNode, uiPath, UI_TIMEZONE_ENABLED);

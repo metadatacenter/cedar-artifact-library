@@ -6,7 +6,7 @@ import java.util.List;
 import java.util.Optional;
 
 public abstract sealed class FieldInstanceArtifactBuilder permits TextFieldInstance.TextFieldInstanceBuilder,
-    TextAreaFieldInstance.TextAreaFieldInstanceBuilder, TemporalFieldInstance.TemporalFieldInstanceBuilder,
+    TextAreaFieldInstance.TextAreaFieldInstanceBuilder, BooleanFieldInstance.BooleanFieldInstanceBuilder, DurationFieldInstance.DurationFieldInstanceBuilder, TemporalFieldInstance.TemporalFieldInstanceBuilder,
     NumericFieldInstance.NumericFieldInstanceBuilder, ControlledTermFieldInstance.ControlledTermFieldInstanceBuilder,
     LinkFieldInstance.LinkFieldInstanceBuilder, RorFieldInstance.RorFieldInstanceBuilder,
     OrcidFieldInstance.OrcidFieldInstanceBuilder, PfasFieldInstance.PfasFieldInstanceBuilder,
@@ -23,6 +23,7 @@ public abstract sealed class FieldInstanceArtifactBuilder permits TextFieldInsta
   protected Optional<String> notation = Optional.empty();
   protected Optional<String> preferredLabel = Optional.empty();
   protected Optional<String> language = Optional.empty();
+  protected TermProvenance provenance = TermProvenance.NONE;
 
   protected FieldInstanceArtifactBuilder()
   {
@@ -37,6 +38,7 @@ public abstract sealed class FieldInstanceArtifactBuilder permits TextFieldInsta
     this.notation = fieldInstanceArtifact.notation();
     this.preferredLabel = fieldInstanceArtifact.preferredLabel();
     this.language = fieldInstanceArtifact.language();
+    this.provenance = fieldInstanceArtifact.provenance();
   }
 
   protected FieldInstanceArtifactBuilder withJsonLdType(URI jsonLdType)
@@ -73,6 +75,12 @@ public abstract sealed class FieldInstanceArtifactBuilder permits TextFieldInsta
   protected FieldInstanceArtifactBuilder withPreferredLabel(String preferredLabel)
   {
     this.preferredLabel = Optional.ofNullable(preferredLabel);
+    return this;
+  }
+
+  protected FieldInstanceArtifactBuilder withProvenance(TermProvenance provenance)
+  {
+    this.provenance = provenance == null ? TermProvenance.NONE : provenance;
     return this;
   }
 

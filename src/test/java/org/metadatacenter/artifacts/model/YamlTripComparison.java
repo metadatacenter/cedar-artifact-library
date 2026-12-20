@@ -4,7 +4,6 @@ import com.fasterxml.jackson.databind.JsonNode;
 import com.fasterxml.jackson.databind.ObjectMapper;
 import com.fasterxml.jackson.databind.node.ArrayNode;
 import com.fasterxml.jackson.databind.node.ObjectNode;
-import org.metadatacenter.artifacts.model.yaml.YamlConstants;
 
 import java.util.ArrayList;
 import java.util.HashSet;
@@ -35,8 +34,6 @@ final class YamlTripComparison
   {
     /** YAML does not carry a schema artifact's JSON Schema {@code title} and {@code description}. */
     SCHEMA_TEXT("schemaText"),
-    /** YAML names a BioPortal ontology by its acronym, and the reader rebuilds its address. */
-    ONTOLOGY_ADDRESS("ontologyAddress"),
     /** YAML has no place for an absent {@code _ui} label or description entry, so the child's own fills it. */
     UI_ENTRY_FILLED("uiEntryFilled"),
     /**
@@ -178,11 +175,6 @@ final class YamlTripComparison
       return Optional.of(Family.SCHEMA_TEXT);
     if (endsWith(at, "_ui", "propertyLabels", "*") || endsWith(at, "_ui", "propertyDescriptions", "*"))
       return direct == null && isText(viaYaml) ? Optional.of(Family.UI_ENTRY_FILLED) : Optional.empty();
-    if (endsWith(at, "_valueConstraints", "ontologies", "*", "uri") && isText(direct) && isText(viaYaml)) {
-      var matcher = YamlConstants.BIOPORTAL_ONTOLOGY_ADDRESS.matcher(direct.asText());
-      if (matcher.matches() && viaYaml.asText().equals("https://data.bioontology.org/ontologies/" + matcher.group(1)))
-        return Optional.of(Family.ONTOLOGY_ADDRESS);
-    }
     return Optional.empty();
   }
 

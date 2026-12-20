@@ -4,6 +4,9 @@ import org.metadatacenter.artifacts.model.core.fields.FieldInputType;
 import org.metadatacenter.artifacts.model.core.fields.constraints.TextValueConstraints;
 import org.metadatacenter.artifacts.model.core.fields.constraints.ValueConstraints;
 import org.metadatacenter.artifacts.model.core.ui.FieldUi;
+import org.metadatacenter.artifacts.model.valueconstraint.ValueConstraintBinding;
+import org.metadatacenter.artifacts.model.valueconstraint.ValueConstraintBindings;
+import org.metadatacenter.artifacts.model.valueconstraint.ValueConstraintReference;
 
 import java.net.URI;
 import java.time.OffsetDateTime;
@@ -18,6 +21,9 @@ import static org.metadatacenter.model.ModelNodeNames.JSON_SCHEMA_OBJECT;
 public sealed interface TextField extends FieldSchemaArtifact
 {
   @Override TextField withExtensions(SchemaExtensions extensions);
+
+  @Override TextField withValueConstraintBinding(Optional<ValueConstraintBinding> binding,
+    Optional<ValueConstraints> valueConstraints);
 
   static TextField create(LinkedHashMap<String, URI> jsonLdContext, List<URI> jsonLdTypes, Optional<URI> jsonLdId,
     String name, String description, Optional<String> identifier, Optional<Version> version, Optional<Status> status,
@@ -43,6 +49,7 @@ public sealed interface TextField extends FieldSchemaArtifact
   {
     private final FieldUi.Builder fieldUiBuilder;
     private final TextValueConstraints.TextValueConstraintsBuilder valueConstraintsBuilder;
+    private Optional<ValueConstraintBinding> valueConstraintBinding = Optional.empty();
 
     public TextFieldBuilder()
     {
@@ -52,6 +59,7 @@ public sealed interface TextField extends FieldSchemaArtifact
       this.valueConstraintsBuilder = TextValueConstraints.builder();
     }
 
+    /** A builder from an existing field. The field's binding, if any, carries over to what the builder builds. */
     public TextFieldBuilder(TextField textField)
     {
       super(textField);
@@ -59,6 +67,17 @@ public sealed interface TextField extends FieldSchemaArtifact
       this.valueConstraintsBuilder = textField.valueConstraints()
         .map(vc -> TextValueConstraints.builder(vc.asTextValueConstraints()))
         .orElseGet(TextValueConstraints::builder);
+      this.valueConstraintBinding = textField.valueConstraintBinding();
+    }
+
+    /**
+     * Binds the field to an exact published revision. The field states no length or pattern of its own; its
+     * effective rules come from the revision when a projection supplies it.
+     */
+    public TextFieldBuilder withValueConstraintBinding(ValueConstraintReference reference)
+    {
+      this.valueConstraintBinding = Optional.of(ValueConstraintBinding.unresolved(reference));
+      return this;
     }
 
     @Override public TextFieldBuilder withRequiredValue(boolean requiredValue)
@@ -122,7 +141,8 @@ public sealed interface TextField extends FieldSchemaArtifact
       return create(jsonLdContext, jsonLdTypes, jsonLdId, nameToBuild(), description, identifier, version, status,
         previousVersion, derivedFrom, isMultiple, minItems, maxItems, propertyUri, createdBy, modifiedBy, createdOn,
         lastUpdatedOn, preferredLabel, alternateLabels, language, fieldUiToBuild(), valueConstraints, annotations,
-        internalName, internalDescription).withExtensions(extensions);
+        internalName, internalDescription).withExtensions(extensions)
+        .withValueConstraintBinding(valueConstraintBinding, valueConstraints);
     }
   }
 }
@@ -135,7 +155,8 @@ record TextFieldRecord(LinkedHashMap<String, URI> jsonLdContext, List<URI> jsonL
                        Optional<OffsetDateTime> createdOn, Optional<OffsetDateTime> lastUpdatedOn,
                        Optional<String> preferredLabel, List<String> alternateLabels, Optional<String> language,
                        FieldUi fieldUi, Optional<ValueConstraints> valueConstraints, Optional<Annotations> annotations,
-                       String internalName, String internalDescription, SchemaExtensions extensions) implements TextField
+                       String internalName, String internalDescription, SchemaExtensions extensions,
+                       Optional<ValueConstraintBinding> valueConstraintBinding) implements TextField
 {
   public TextFieldRecord(LinkedHashMap<String, URI> jsonLdContext, List<URI> jsonLdTypes, Optional<URI> jsonLdId,
                        String name, String description, Optional<String> identifier, Optional<Version> version,
@@ -149,19 +170,29 @@ record TextFieldRecord(LinkedHashMap<String, URI> jsonLdContext, List<URI> jsonL
     this(jsonLdContext, jsonLdTypes, jsonLdId, name, description, identifier, version, status, previousVersion,
       derivedFrom, isMultiple, minItems, maxItems, propertyUri, createdBy, modifiedBy, createdOn, lastUpdatedOn,
       preferredLabel, alternateLabels, language, fieldUi, valueConstraints, annotations, internalName,
-      internalDescription, SchemaExtensions.empty());
+      internalDescription, SchemaExtensions.empty(), Optional.empty());
   }
 
   @Override public TextField withExtensions(SchemaExtensions extensions) {
     return new TextFieldRecord(jsonLdContext, jsonLdTypes, jsonLdId, name, description, identifier, version,
       status, previousVersion, derivedFrom, isMultiple, minItems, maxItems, propertyUri, createdBy, modifiedBy,
       createdOn, lastUpdatedOn, preferredLabel, alternateLabels, language, fieldUi, valueConstraints, annotations,
-      internalName, internalDescription, extensions);
+      internalName, internalDescription, extensions, valueConstraintBinding);
+  }
+
+  @Override public TextField withValueConstraintBinding(Optional<ValueConstraintBinding> valueConstraintBinding,
+    Optional<ValueConstraints> valueConstraints) {
+    return new TextFieldRecord(jsonLdContext, jsonLdTypes, jsonLdId, name, description, identifier, version,
+      status, previousVersion, derivedFrom, isMultiple, minItems, maxItems, propertyUri, createdBy, modifiedBy,
+      createdOn, lastUpdatedOn, preferredLabel, alternateLabels, language, fieldUi, valueConstraints, annotations,
+      internalName, internalDescription, extensions, valueConstraintBinding);
   }
 
   public TextFieldRecord
   {
     java.util.Objects.requireNonNull(extensions, "extensions");
+    ValueConstraintBindings.validate(ValueConstraintBindings.BindableKind.TEXT, valueConstraints,
+      valueConstraintBinding);
     FieldSchemaArtifactInvariants.validateMetadata(this, jsonLdId, description, identifier, version, status,
       previousVersion, derivedFrom, createdBy, modifiedBy, createdOn, lastUpdatedOn, internalName, internalDescription);
     FieldSchemaArtifactInvariants.validate(this, name, jsonLdContext, jsonLdTypes,

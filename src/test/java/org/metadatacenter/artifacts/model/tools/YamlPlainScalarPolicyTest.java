@@ -12,6 +12,7 @@ import org.metadatacenter.artifacts.model.core.fields.InputTimeFormat;
 import org.metadatacenter.artifacts.model.core.fields.TemporalGranularity;
 import org.metadatacenter.artifacts.model.core.fields.XsdDatatype;
 import org.metadatacenter.artifacts.model.core.fields.constraints.ValueConstraintsActionType;
+import org.metadatacenter.artifacts.model.valueconstraint.ValueConstraintModel;
 import org.metadatacenter.artifacts.model.yaml.YamlConstants;
 
 import java.util.HashSet;
@@ -27,10 +28,10 @@ public class YamlPlainScalarPolicyTest
 {
   private static final ObjectMapper YAML_READER = new ObjectMapper(new YAMLFactory());
 
-  @Test public void onlyTheNineCedarOwnedFieldsAreExempt()
+  @Test public void onlyTheCedarOwnedFieldsAreExempt()
   {
-    assertEquals(Set.of(TYPE, MODEL_VERSION, STATUS, VERSION, DATATYPE, ACTION, GRANULARITY, TERM_TYPE,
-      INPUT_TIME_FORMAT), YamlPlainScalarPolicy.exemptFields());
+    assertEquals(Set.of(TYPE, MODEL_VERSION, STATUS, VERSION, DATATYPE, ACTION, GRANULARITY, COARSEST_GRANULARITY, FINEST_GRANULARITY, TERM_TYPE,
+      INPUT_TIME_FORMAT, OPERATOR), YamlPlainScalarPolicy.exemptFields());
   }
 
   @ParameterizedTest(name = "{0}: {1}") @MethodSource("closedVocabularyMembers")
@@ -87,9 +88,11 @@ public class YamlPlainScalarPolicyTest
     enumText(XsdDatatype.values()).forEach(value -> members.add(Arguments.of(DATATYPE, value)));
     members.add(Arguments.of(DATATYPE, IRI));
     enumText(ValueConstraintsActionType.values()).forEach(value -> members.add(Arguments.of(ACTION, value)));
-    enumText(TemporalGranularity.values()).forEach(value -> members.add(Arguments.of(GRANULARITY, value)));
+    for (String key : Set.of(GRANULARITY, COARSEST_GRANULARITY, FINEST_GRANULARITY))
+      enumText(TemporalGranularity.values()).forEach(value -> members.add(Arguments.of(key, value)));
     Stream.of(CLASS, VALUE).forEach(value -> members.add(Arguments.of(TERM_TYPE, value)));
     enumText(InputTimeFormat.values()).forEach(value -> members.add(Arguments.of(INPUT_TIME_FORMAT, value)));
+    Stream.of("is-a", "descendant-of", "descendant-leaf").forEach(value -> members.add(Arguments.of(OPERATOR, value)));
     return members.build();
   }
 
@@ -108,6 +111,8 @@ public class YamlPlainScalarPolicyTest
       Arguments.of(GRANULARITY, "week"),
       Arguments.of(TERM_TYPE, "ontology"),
       Arguments.of(INPUT_TIME_FORMAT, "am/pm"),
+      Arguments.of(OPERATOR, "child-of"),
+      Arguments.of(OPERATOR, "descendent-of"),
       Arguments.of(VERSION, "1.0"),
       Arguments.of(MODEL_VERSION, "1.6.0-rc1"));
   }
@@ -115,7 +120,8 @@ public class YamlPlainScalarPolicyTest
   private static Set<String> typeValues()
   {
     Set<String> values = new HashSet<>(YamlConstants.FIELD_TYPES);
-    values.addAll(Set.of(TEMPLATE, ELEMENT, INSTANCE, ELEMENT_INSTANCE, CLASS, VALUE, ONTOLOGY, BRANCH, VALUE_SET));
+    values.addAll(Set.of(TEMPLATE, ELEMENT, INSTANCE, ELEMENT_INSTANCE, ValueConstraintModel.TYPE, CLASS, VALUE, ONTOLOGY,
+      BRANCH, VALUE_SET, REFERENCE, INTERSECTION));
     return values;
   }
 

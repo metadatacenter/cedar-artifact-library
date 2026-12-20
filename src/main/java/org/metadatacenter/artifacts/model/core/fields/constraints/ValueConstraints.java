@@ -7,7 +7,7 @@ import org.metadatacenter.artifacts.model.core.fields.DefaultValue;
 import java.util.Optional;
 
 public sealed interface ValueConstraints permits TextValueConstraints, NumericValueConstraints,
-  ControlledTermValueConstraints, TemporalValueConstraints, LinkValueConstraints, EmailValueConstraints,
+  ControlledTermValueConstraints, BooleanValueConstraints, DurationValueConstraints, TemporalValueConstraints, LinkValueConstraints, EmailValueConstraints,
   PhoneNumberValueConstraints
 {
   boolean requiredValue();
@@ -29,6 +29,11 @@ public sealed interface ValueConstraints permits TextValueConstraints, NumericVa
   @JsonIgnore
   default boolean isControlledTermValueConstraint() { return this instanceof ControlledTermValueConstraints; }
 
+  @JsonIgnore
+  default boolean isBooleanValueConstraint() { return this instanceof BooleanValueConstraints; }
+
+  @JsonIgnore
+  default boolean isDurationValueConstraint() { return this instanceof DurationValueConstraints; }
   @JsonIgnore
   default boolean isTemporalValueConstraint() { return this instanceof TemporalValueConstraints; }
 
@@ -73,6 +78,21 @@ public sealed interface ValueConstraints permits TextValueConstraints, NumericVa
       throw new ClassCastException("Cannot convert " + this.getClass().getName() + " to " + ControlledTermValueConstraints.class.getName());
   }
 
+  default BooleanValueConstraints asBooleanValueConstraints()
+  {
+    if (this instanceof BooleanValueConstraints)
+      return (BooleanValueConstraints)this;
+    else
+      throw new ClassCastException("Cannot convert " + this.getClass().getName() + " to " + BooleanValueConstraints.class.getName());
+  }
+
+  default DurationValueConstraints asDurationValueConstraints()
+  {
+    if (this instanceof DurationValueConstraints)
+      return (DurationValueConstraints)this;
+    else
+      throw new ClassCastException("Cannot convert " + this.getClass().getName() + " to " + DurationValueConstraints.class.getName());
+  }
   default TemporalValueConstraints asTemporalValueConstraints()
   {
     if (this instanceof TemporalValueConstraints)

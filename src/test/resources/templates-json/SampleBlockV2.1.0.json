@@ -635,6 +635,32 @@
         },
         "skos:notation" : {
           "type" : [ "string", "null" ]
+        },
+        "sourceSystem" : {
+          "type" : "string",
+          "minLength" : 1
+        },
+        "sourceIri" : {
+          "type" : "string",
+          "format" : "uri",
+          "minLength" : 1
+        },
+        "version" : {
+          "type" : "object",
+          "properties" : {
+            "id" : {
+              "type" : "string",
+              "minLength" : 1
+            },
+            "effectiveDate" : {
+              "type" : "string"
+            },
+            "declaredVersion" : {
+              "type" : "string"
+            }
+          },
+          "required" : [ "id" ],
+          "additionalProperties" : false
         }
       },
       "schema:name" : "Preparation protocol DOI",
@@ -794,6 +820,32 @@
         },
         "skos:notation" : {
           "type" : [ "string", "null" ]
+        },
+        "sourceSystem" : {
+          "type" : "string",
+          "minLength" : 1
+        },
+        "sourceIri" : {
+          "type" : "string",
+          "format" : "uri",
+          "minLength" : 1
+        },
+        "version" : {
+          "type" : "object",
+          "properties" : {
+            "id" : {
+              "type" : "string",
+              "minLength" : 1
+            },
+            "effectiveDate" : {
+              "type" : "string"
+            },
+            "declaredVersion" : {
+              "type" : "string"
+            }
+          },
+          "required" : [ "id" ],
+          "additionalProperties" : false
         }
       },
       "schema:name" : "Source storage duration unit",
@@ -953,6 +1005,32 @@
         },
         "skos:notation" : {
           "type" : [ "string", "null" ]
+        },
+        "sourceSystem" : {
+          "type" : "string",
+          "minLength" : 1
+        },
+        "sourceIri" : {
+          "type" : "string",
+          "format" : "uri",
+          "minLength" : 1
+        },
+        "version" : {
+          "type" : "object",
+          "properties" : {
+            "id" : {
+              "type" : "string",
+              "minLength" : 1
+            },
+            "effectiveDate" : {
+              "type" : "string"
+            },
+            "declaredVersion" : {
+              "type" : "string"
+            }
+          },
+          "required" : [ "id" ],
+          "additionalProperties" : false
         }
       },
       "schema:name" : "Tissue weight unit",
@@ -1112,6 +1190,32 @@
         },
         "skos:notation" : {
           "type" : [ "string", "null" ]
+        },
+        "sourceSystem" : {
+          "type" : "string",
+          "minLength" : 1
+        },
+        "sourceIri" : {
+          "type" : "string",
+          "format" : "uri",
+          "minLength" : 1
+        },
+        "version" : {
+          "type" : "object",
+          "properties" : {
+            "id" : {
+              "type" : "string",
+              "minLength" : 1
+            },
+            "effectiveDate" : {
+              "type" : "string"
+            },
+            "declaredVersion" : {
+              "type" : "string"
+            }
+          },
+          "required" : [ "id" ],
+          "additionalProperties" : false
         }
       },
       "schema:name" : "Volume unit",
@@ -1271,6 +1375,32 @@
         },
         "skos:notation" : {
           "type" : [ "string", "null" ]
+        },
+        "sourceSystem" : {
+          "type" : "string",
+          "minLength" : 1
+        },
+        "sourceIri" : {
+          "type" : "string",
+          "format" : "uri",
+          "minLength" : 1
+        },
+        "version" : {
+          "type" : "object",
+          "properties" : {
+            "id" : {
+              "type" : "string",
+              "minLength" : 1
+            },
+            "effectiveDate" : {
+              "type" : "string"
+            },
+            "declaredVersion" : {
+              "type" : "string"
+            }
+          },
+          "required" : [ "id" ],
+          "additionalProperties" : false
         }
       },
       "schema:name" : "Pathology distance unit",
@@ -1354,6 +1484,32 @@
         },
         "skos:notation" : {
           "type" : [ "string", "null" ]
+        },
+        "sourceSystem" : {
+          "type" : "string",
+          "minLength" : 1
+        },
+        "sourceIri" : {
+          "type" : "string",
+          "format" : "uri",
+          "minLength" : 1
+        },
+        "version" : {
+          "type" : "object",
+          "properties" : {
+            "id" : {
+              "type" : "string",
+              "minLength" : 1
+            },
+            "effectiveDate" : {
+              "type" : "string"
+            },
+            "declaredVersion" : {
+              "type" : "string"
+            }
+          },
+          "required" : [ "id" ],
+          "additionalProperties" : false
         }
       },
       "schema:name" : "Preparation medium",
@@ -1437,6 +1593,32 @@
         },
         "skos:notation" : {
           "type" : [ "string", "null" ]
+        },
+        "sourceSystem" : {
+          "type" : "string",
+          "minLength" : 1
+        },
+        "sourceIri" : {
+          "type" : "string",
+          "format" : "uri",
+          "minLength" : 1
+        },
+        "version" : {
+          "type" : "object",
+          "properties" : {
+            "id" : {
+              "type" : "string",
+              "minLength" : 1
+            },
+            "effectiveDate" : {
+              "type" : "string"
+            },
+            "declaredVersion" : {
+              "type" : "string"
+            }
+          },
+          "required" : [ "id" ],
+          "additionalProperties" : false
         }
       },
       "schema:name" : "Preparation condition",
@@ -1604,6 +1786,32 @@
         },
         "skos:notation" : {
           "type" : [ "string", "null" ]
+        },
+        "sourceSystem" : {
+          "type" : "string",
+          "minLength" : 1
+        },
+        "sourceIri" : {
+          "type" : "string",
+          "format" : "uri",
+          "minLength" : 1
+        },
+        "version" : {
+          "type" : "object",
+          "properties" : {
+            "id" : {
+              "type" : "string",
+              "minLength" : 1
+            },
+            "effectiveDate" : {
+              "type" : "string"
+            },
+            "declaredVersion" : {
+              "type" : "string"
+            }
+          },
+          "required" : [ "id" ],
+          "additionalProperties" : false
         }
       },
       "schema:name" : "Processing time unit",
@@ -1687,6 +1895,32 @@
         },
         "skos:notation" : {
           "type" : [ "string", "null" ]
+        },
+        "sourceSystem" : {
+          "type" : "string",
+          "minLength" : 1
+        },
+        "sourceIri" : {
+          "type" : "string",
+          "format" : "uri",
+          "minLength" : 1
+        },
+        "version" : {
+          "type" : "object",
+          "properties" : {
+            "id" : {
+              "type" : "string",
+              "minLength" : 1
+            },
+            "effectiveDate" : {
+              "type" : "string"
+            },
+            "declaredVersion" : {
+              "type" : "string"
+            }
+          },
+          "required" : [ "id" ],
+          "additionalProperties" : false
         }
       },
       "schema:name" : "Storage medium",
@@ -1770,6 +2004,32 @@
         },
         "skos:notation" : {
           "type" : [ "string", "null" ]
+        },
+        "sourceSystem" : {
+          "type" : "string",
+          "minLength" : 1
+        },
+        "sourceIri" : {
+          "type" : "string",
+          "format" : "uri",
+          "minLength" : 1
+        },
+        "version" : {
+          "type" : "object",
+          "properties" : {
+            "id" : {
+              "type" : "string",
+              "minLength" : 1
+            },
+            "effectiveDate" : {
+              "type" : "string"
+            },
+            "declaredVersion" : {
+              "type" : "string"
+            }
+          },
+          "required" : [ "id" ],
+          "additionalProperties" : false
         }
       },
       "schema:name" : "Storage method",

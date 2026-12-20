@@ -704,6 +704,32 @@
               },
               "skos:notation" : {
                 "type" : [ "string", "null" ]
+              },
+              "sourceSystem" : {
+                "type" : "string",
+                "minLength" : 1
+              },
+              "sourceIri" : {
+                "type" : "string",
+                "format" : "uri",
+                "minLength" : 1
+              },
+              "version" : {
+                "type" : "object",
+                "properties" : {
+                  "id" : {
+                    "type" : "string",
+                    "minLength" : 1
+                  },
+                  "effectiveDate" : {
+                    "type" : "string"
+                  },
+                  "declaredVersion" : {
+                    "type" : "string"
+                  }
+                },
+                "required" : [ "id" ],
+                "additionalProperties" : false
               }
             },
             "schema:name" : "Term",
@@ -777,6 +803,32 @@
               },
               "skos:notation" : {
                 "type" : [ "string", "null" ]
+              },
+              "sourceSystem" : {
+                "type" : "string",
+                "minLength" : 1
+              },
+              "sourceIri" : {
+                "type" : "string",
+                "format" : "uri",
+                "minLength" : 1
+              },
+              "version" : {
+                "type" : "object",
+                "properties" : {
+                  "id" : {
+                    "type" : "string",
+                    "minLength" : 1
+                  },
+                  "effectiveDate" : {
+                    "type" : "string"
+                  },
+                  "declaredVersion" : {
+                    "type" : "string"
+                  }
+                },
+                "required" : [ "id" ],
+                "additionalProperties" : false
               }
             },
             "schema:name" : "Link",
@@ -1311,6 +1363,7 @@
       "json" : {
         "@id" : "https://example.org/slot/instance",
         "schema:name" : "Rules instance",
+        "schema:description" : "",
         "slotchild" : {
           "@value" : "text"
         },
@@ -1381,7 +1434,6 @@
           "link" : "https://example.org/properties/link"
         },
         "schema:isBasedOn" : "https://example.org/slot/template",
-        "schema:description" : "",
         "pav:createdOn" : null,
         "pav:createdBy" : null,
         "pav:lastUpdatedOn" : null,

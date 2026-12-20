@@ -11,6 +11,9 @@ import org.metadatacenter.artifacts.model.core.fields.constraints.ValueConstrain
 import org.metadatacenter.artifacts.model.core.fields.constraints.ValueSetValueConstraint;
 import org.metadatacenter.artifacts.model.core.fields.constraints.ValueType;
 import org.metadatacenter.artifacts.model.core.ui.FieldUi;
+import org.metadatacenter.artifacts.model.valueconstraint.ValueConstraintBinding;
+import org.metadatacenter.artifacts.model.valueconstraint.ValueConstraintBindings;
+import org.metadatacenter.artifacts.model.valueconstraint.ValueConstraintReference;
 
 import java.net.URI;
 import java.time.OffsetDateTime;
@@ -25,6 +28,9 @@ import static org.metadatacenter.model.ModelNodeNames.JSON_SCHEMA_OBJECT;
 public sealed interface ControlledTermField extends FieldSchemaArtifact
 {
   @Override ControlledTermField withExtensions(SchemaExtensions extensions);
+
+  @Override ControlledTermField withValueConstraintBinding(Optional<ValueConstraintBinding> binding,
+    Optional<ValueConstraints> valueConstraints);
 
   static ControlledTermField create(String internalName, String internalDescription,
     LinkedHashMap<String, URI> jsonLdContext, List<URI> jsonLdTypes, Optional<URI> jsonLdId,
@@ -55,6 +61,7 @@ public sealed interface ControlledTermField extends FieldSchemaArtifact
   {
     private final FieldUi.Builder fieldUiBuilder;
     private final ControlledTermValueConstraints.ControlledTermValueConstraintsBuilder valueConstraintsBuilder;
+    private Optional<ValueConstraintBinding> valueConstraintBinding = Optional.empty();
 
     public ControlledTermFieldBuilder()
     {
@@ -64,6 +71,7 @@ public sealed interface ControlledTermField extends FieldSchemaArtifact
       this.fieldUiBuilder = FieldUi.builder().withInputType(FieldInputType.TEXTFIELD);
     }
 
+    /** A builder from an existing field. The field's binding, if any, carries over to what the builder builds. */
     public ControlledTermFieldBuilder(ControlledTermField controlledTermField)
     {
       super(controlledTermField);
@@ -71,6 +79,17 @@ public sealed interface ControlledTermField extends FieldSchemaArtifact
       this.valueConstraintsBuilder = controlledTermField.valueConstraints()
         .map(vc -> ControlledTermValueConstraints.builder(vc.asControlledTermValueConstraints()))
         .orElseGet(ControlledTermValueConstraints::builder);
+      this.valueConstraintBinding = controlledTermField.valueConstraintBinding();
+    }
+
+    /**
+     * Binds the field to an exact published revision. The field states no entries of its own; its effective
+     * entries come from the revision when a projection supplies it.
+     */
+    public ControlledTermFieldBuilder withValueConstraintBinding(ValueConstraintReference reference)
+    {
+      this.valueConstraintBinding = Optional.of(ValueConstraintBinding.unresolved(reference));
+      return this;
     }
 
     @Override public ControlledTermFieldBuilder withRequiredValue(boolean requiredValue)
@@ -103,6 +122,23 @@ public sealed interface ControlledTermField extends FieldSchemaArtifact
       return this;
     }
 
+    /** Adds an ontology entry named by its acronym, with no service address. */
+    public ControlledTermFieldBuilder withOntologyValueConstraint(String acronym, String name)
+    {
+      valueConstraintsBuilder.withOntologyValueConstraint(
+        new OntologyValueConstraint(acronym, name, Optional.empty()));
+      return this;
+    }
+
+    /** Adds an ontology entry named by its acronym, with no service address. */
+    public ControlledTermFieldBuilder withOntologyValueConstraint(String acronym, String name, Integer numTerms)
+    {
+      valueConstraintsBuilder.withOntologyValueConstraint(
+        new OntologyValueConstraint(acronym, name, Optional.of(numTerms)));
+      return this;
+    }
+
+    /** Adds an ontology entry that states the given service address, as a stored entry may. */
     public ControlledTermFieldBuilder withOntologyValueConstraint(URI uri, String acronym, String name)
     {
       valueConstraintsBuilder.withOntologyValueConstraint(
@@ -110,6 +146,7 @@ public sealed interface ControlledTermField extends FieldSchemaArtifact
       return this;
     }
 
+    /** Adds an ontology entry that states the given service address, as a stored entry may. */
     public ControlledTermFieldBuilder withOntologyValueConstraint(URI uri, String acronym, String name,
       Integer numTerms)
     {
@@ -162,6 +199,13 @@ public sealed interface ControlledTermField extends FieldSchemaArtifact
       return this;
     }
 
+    /** Whether the field admits inactive terms, such as retired or deprecated ones. The default is false. */
+    public ControlledTermFieldBuilder withIncludeInactive(boolean includeInactive)
+    {
+      valueConstraintsBuilder.withIncludeInactive(includeInactive);
+      return this;
+    }
+
     /** Accepts a complete constraint, including source, version and public links. */
     public ControlledTermFieldBuilder withClassValueConstraint(ClassValueConstraint constraint)
     {
@@ -203,10 +247,15 @@ public sealed interface ControlledTermField extends FieldSchemaArtifact
     {
       withFieldUi(fieldUiBuilder.build());
       withValueConstraints(valueConstraintsBuilder.build());
+      // A composed snapshot is valid only together with its binding, so it is attached with the binding.
+      boolean composed = valueConstraints.orElse(null) instanceof ControlledTermValueConstraints coded
+        && coded.isComposed();
       return create(internalName, internalDescription, jsonLdContext,
         jsonLdTypes, jsonLdId, nameToBuild(), description, identifier, version, status, previousVersion,
         derivedFrom, isMultiple, minItems, maxItems, propertyUri, createdBy, modifiedBy, createdOn, lastUpdatedOn,
-        preferredLabel, alternateLabels, language, fieldUiToBuild(), valueConstraints, annotations).withExtensions(extensions);
+        preferredLabel, alternateLabels, language, fieldUiToBuild(), composed ? Optional.empty() : valueConstraints,
+        annotations).withExtensions(extensions)
+        .withValueConstraintBinding(valueConstraintBinding, valueConstraints);
     }
   }
 }
@@ -222,7 +271,8 @@ record ControlledTermFieldRecord(String internalName, String internalDescription
                                  Optional<OffsetDateTime> createdOn, Optional<OffsetDateTime> lastUpdatedOn,
                                  Optional<String> preferredLabel, List<String> alternateLabels,
                                  Optional<String> language, FieldUi fieldUi, Optional<ValueConstraints> valueConstraints,
-                                 Optional<Annotations> annotations, SchemaExtensions extensions)
+                                 Optional<Annotations> annotations, SchemaExtensions extensions,
+                                 Optional<ValueConstraintBinding> valueConstraintBinding)
 implements ControlledTermField
 {
   public ControlledTermFieldRecord(String internalName, String internalDescription,
@@ -237,19 +287,29 @@ implements ControlledTermField
                                  Optional<String> preferredLabel, List<String> alternateLabels,
                                  Optional<String> language, FieldUi fieldUi, Optional<ValueConstraints> valueConstraints,
                                  Optional<Annotations> annotations) {
-    this(internalName, internalDescription, jsonLdContext, jsonLdTypes, jsonLdId, name, description, identifier, version, status, previousVersion, derivedFrom, isMultiple, minItems, maxItems, propertyUri, createdBy, modifiedBy, createdOn, lastUpdatedOn, preferredLabel, alternateLabels, language, fieldUi, valueConstraints, annotations, SchemaExtensions.empty());
+    this(internalName, internalDescription, jsonLdContext, jsonLdTypes, jsonLdId, name, description, identifier, version, status, previousVersion, derivedFrom, isMultiple, minItems, maxItems, propertyUri, createdBy, modifiedBy, createdOn, lastUpdatedOn, preferredLabel, alternateLabels, language, fieldUi, valueConstraints, annotations, SchemaExtensions.empty(), Optional.empty());
   }
 
   @Override public ControlledTermField withExtensions(SchemaExtensions extensions) {
     return new ControlledTermFieldRecord(internalName, internalDescription, jsonLdContext, jsonLdTypes, jsonLdId,
       name, description, identifier, version, status, previousVersion, derivedFrom, isMultiple, minItems, maxItems,
       propertyUri, createdBy, modifiedBy, createdOn, lastUpdatedOn, preferredLabel, alternateLabels, language,
-      fieldUi, valueConstraints, annotations, extensions);
+      fieldUi, valueConstraints, annotations, extensions, valueConstraintBinding);
+  }
+
+  @Override public ControlledTermField withValueConstraintBinding(
+    Optional<ValueConstraintBinding> valueConstraintBinding, Optional<ValueConstraints> valueConstraints) {
+    return new ControlledTermFieldRecord(internalName, internalDescription, jsonLdContext, jsonLdTypes, jsonLdId,
+      name, description, identifier, version, status, previousVersion, derivedFrom, isMultiple, minItems, maxItems,
+      propertyUri, createdBy, modifiedBy, createdOn, lastUpdatedOn, preferredLabel, alternateLabels, language,
+      fieldUi, valueConstraints, annotations, extensions, valueConstraintBinding);
   }
 
   public ControlledTermFieldRecord
   {
     java.util.Objects.requireNonNull(extensions, "extensions");
+    ValueConstraintBindings.validate(ValueConstraintBindings.BindableKind.CONTROLLED_TERM, valueConstraints,
+      valueConstraintBinding);
     FieldSchemaArtifactInvariants.validateMetadata(this, jsonLdId, description, identifier, version, status,
       previousVersion, derivedFrom, createdBy, modifiedBy, createdOn, lastUpdatedOn, internalName, internalDescription);
     FieldSchemaArtifactInvariants.validate(this, name, jsonLdContext, jsonLdTypes,

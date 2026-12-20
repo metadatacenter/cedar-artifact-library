@@ -1,7 +1,6 @@
 package org.metadatacenter.artifacts.model.yaml;
 
 import java.util.Set;
-import java.util.regex.Pattern;
 
 public class YamlConstants
 {
@@ -11,6 +10,8 @@ public class YamlConstants
   public static final String CONTROLLED_TERM_FIELD = "controlled-term-field";
   public static final String TEXT_AREA_FIELD = "text-area-field";
   public static final String NUMERIC_FIELD = "numeric-field";
+  public static final String BOOLEAN_FIELD = "boolean-field";
+  public static final String DURATION_FIELD = "duration-field";
   public static final String TEMPORAL_FIELD = "temporal-field";
   public static final String RADIO_FIELD = "radio-field";
   public static final String CHECKBOX_FIELD = "checkbox-field";
@@ -34,7 +35,7 @@ public class YamlConstants
   public static final String STATIC_YOUTUBE_FIELD = "static-youtube-video";
 
   public static final Set<String> FIELD_TYPES = Set.of(TEXT_FIELD, CONTROLLED_TERM_FIELD, TEXT_AREA_FIELD,
-    NUMERIC_FIELD, TEMPORAL_FIELD, RADIO_FIELD, CHECKBOX_FIELD, SINGLE_SELECT_LIST_FIELD, MULTI_SELECT_LIST_FIELD,
+    NUMERIC_FIELD, BOOLEAN_FIELD, DURATION_FIELD, TEMPORAL_FIELD, RADIO_FIELD, CHECKBOX_FIELD, SINGLE_SELECT_LIST_FIELD, MULTI_SELECT_LIST_FIELD,
     PHONE_FIELD, EMAIL_FIELD, ATTRIBUTE_VALUE_FIELD, STATIC_PAGE_BREAK, STATIC_SECTION_BREAK, STATIC_IMAGE,
     STATIC_RICH_TEXT, STATIC_YOUTUBE_FIELD, LINK_FIELD, ROR_FIELD, ORCID_FIELD, PFAS_FIELD, RRID_FIELD,
     NIH_GRANT_ID_FIELD, PUBMED_FIELD, DOI_FIELD);
@@ -72,6 +73,9 @@ public class YamlConstants
   public static final String DATATYPE = "datatype";
   public static final String IRI = "iri";
   public static final String GRANULARITY = "granularity";
+  public static final String TEMPORAL_RULES = "temporalRules";
+  public static final String COARSEST_GRANULARITY = "coarsestGranularity";
+  public static final String FINEST_GRANULARITY = "finestGranularity";
   public static final String INPUT_TIME_FORMAT = "inputTimeFormat";
   public static final String INPUT_TIME_ZONE = "inputTimeZone";
   public static final String UNIT = "unit";
@@ -96,6 +100,8 @@ public class YamlConstants
   public static final String CLASS = "class";
   public static final String BRANCH = "branch";
   public static final String VALUE_SET = "valueSet";
+  public static final String REFERENCE = "reference";
+  public static final String INTERSECTION = "intersection";
   public static final String LITERAL = "label";
   public static final String ACTION = "action";
   public static final String DELETE_ACTION = "delete";
@@ -108,20 +114,16 @@ public class YamlConstants
   // Value-constraint entry keys (VERSIONING-ROADMAP "The Model" §6). source* = the vocabulary, term* = the member.
   public static final String SOURCE_SYSTEM = "sourceSystem";     // backend; absent ⇒ bioportal
   public static final String SOURCE_NAME = "sourceName";         // source display name
-  // An ontology's service address. The reader derives BioPortal's address from the acronym when the
-  // key is absent, as the prefix below followed by the acronym. The writer leaves out every BioPortal
-  // address for the entry's own acronym, in any of the forms the pattern below matches, and states an
-  // address outside BioPortal, such as one under purl.obolibrary.org.
+  // An ontology's service address, which an entry may leave out. The reader reads an absent key as no
+  // address and derives none, and the writer states the address an entry has, whatever its form.
   public static final String SOURCE_URI = "sourceUri";
-  public static final String DERIVED_ONTOLOGY_ADDRESS_PREFIX = "https://data.bioontology.org/ontologies/";
-  // A BioPortal ontology address, over http or https, at data.bioontology.org or bioportal.bioontology.org.
-  // The one group is the acronym the address names.
-  public static final Pattern BIOPORTAL_ONTOLOGY_ADDRESS =
-    Pattern.compile("^https?://(?:data|bioportal)\\.bioontology\\.org/ontologies/([^/]+)$");
   public static final String TERM_BASE_IRI = "termBaseIri";      // branch/valueSet: the base of a term set
   public static final String TERM_BASE_LABEL = "termBaseLabel";  // branch/valueSet: the base's label
   public static final String TERM_MAX_DEPTH = "termMaxDepth";    // branch: how far below the base to descend
+  public static final String OPERATOR = "operator";              // branch: which terms of the subtree it admits
+  public static final String INCLUDE_INACTIVE = "includeInactive"; // coded: whether inactive terms are admitted
   public static final String TERM_COUNT = "termCount";           // ontology/valueSet: number of terms
+  public static final String EXCLUSIONS = "exclusions";          // ontology/valueSet: terms this source leaves out
   public static final String VERSION_ID = "id";                 // version triple: content-hash id
   public static final String VERSION_EFFECTIVE_DATE = "effectiveDate";
   public static final String VERSION_DECLARED_VERSION = "declaredVersion";

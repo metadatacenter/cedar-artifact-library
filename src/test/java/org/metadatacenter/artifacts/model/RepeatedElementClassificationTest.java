@@ -9,6 +9,7 @@ import org.metadatacenter.artifacts.model.reader.JsonArtifactReader;
 import org.metadatacenter.artifacts.model.reader.YamlArtifactReader;
 import org.metadatacenter.artifacts.model.renderer.JsonArtifactRenderer;
 import org.metadatacenter.artifacts.model.renderer.YamlArtifactRenderer;
+import static java.util.Objects.requireNonNull;
 import static org.junit.jupiter.api.Assertions.*;
 
 class RepeatedElementClassificationTest {
@@ -27,7 +28,7 @@ class RepeatedElementClassificationTest {
     for (boolean reverse : new boolean[] {false, true}) {
       var instance = new JsonArtifactReader().readTemplateInstanceArtifact(source(reverse));
       assertFalse(instance.multiInstanceFieldInstances().containsKey("items"));
-      assertEquals(2, instance.multiInstanceElementInstances().get("items").size());
+      assertEquals(2, requireNonNull(instance.multiInstanceElementInstances().get("items")).size());
       for (boolean compact : new boolean[] {false, true}) {
         var writer = new YamlArtifactRenderer(compact);
         var yaml = writer.renderTemplateInstanceArtifact(instance);

@@ -25,6 +25,7 @@ import java.util.ArrayList;
 import java.util.LinkedHashMap;
 import java.util.List;
 import java.util.Map;
+import java.util.Objects;
 import java.util.Optional;
 
 import static org.junit.jupiter.api.Assertions.assertEquals;
@@ -1304,9 +1305,9 @@ public class YamlArtifactRendererTest {
     YamlArtifactRenderer renderer = new YamlArtifactRenderer(false);
     LinkedHashMap<String, Object> rendering = renderer.renderTemplateInstanceArtifact(instance);
     @SuppressWarnings("unchecked")
-    LinkedHashMap<String, Object> children = (LinkedHashMap<String, Object>) rendering.get(CHILDREN);
+    LinkedHashMap<String, Object> children = (LinkedHashMap<String, Object>) Objects.requireNonNull(rendering.get(CHILDREN));
     @SuppressWarnings("unchecked")
-    LinkedHashMap<String, Object> diseaseField = (LinkedHashMap<String, Object>) children.get("Disease");
+    LinkedHashMap<String, Object> diseaseField = (LinkedHashMap<String, Object>) Objects.requireNonNull(children.get("Disease"));
 
     assertEquals("a label", diseaseField.get(LABEL));
     assertEquals("a notation", diseaseField.get(NOTATION));
@@ -1379,6 +1380,7 @@ public class YamlArtifactRendererTest {
     LinkedHashMap<String, Object> rendering = new YamlArtifactRenderer(true).renderFieldSchemaArtifact(field);
 
     Object emitted = rendering.get(DEFAULT);
+    assertNotNull(emitted, "DEFAULT key must be present");
     assertTrue(emitted instanceof Number,
         "plain-decimal default should land in the map as a Number; got "
             + emitted.getClass().getSimpleName() + " = " + emitted);

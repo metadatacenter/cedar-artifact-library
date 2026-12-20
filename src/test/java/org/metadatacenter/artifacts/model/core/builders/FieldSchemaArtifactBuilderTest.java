@@ -250,7 +250,7 @@ public class FieldSchemaArtifactBuilderTest {
     Assertions.assertEquals(FieldInputType.TEXTFIELD, controlledTermField.fieldUi().inputType());
     Assertions.assertEquals(name, controlledTermField.name());
     Assertions.assertEquals(description, controlledTermField.description());
-    Assertions.assertEquals(ontologyUri,
+    Assertions.assertEquals(java.util.Optional.of(ontologyUri),
         controlledTermField.valueConstraints().get().asControlledTermValueConstraints().ontologies().get(0).uri());
     Assertions.assertEquals(ontologyAcronym,
         controlledTermField.valueConstraints().get().asControlledTermValueConstraints().ontologies().get(0).acronym());
@@ -341,7 +341,7 @@ public class FieldSchemaArtifactBuilderTest {
     Assertions.assertEquals(FieldInputType.TEXTFIELD, clonedControlledTermField.fieldUi().inputType());
     Assertions.assertEquals(name, clonedControlledTermField.name());
     Assertions.assertEquals(description, clonedControlledTermField.description());
-    Assertions.assertEquals(ontologyUri,
+    Assertions.assertEquals(java.util.Optional.of(ontologyUri),
         clonedControlledTermField.valueConstraints().get().asControlledTermValueConstraints().ontologies().get(0).uri());
     Assertions.assertEquals(ontologyAcronym,
         clonedControlledTermField.valueConstraints().get().asControlledTermValueConstraints().ontologies().get(0).acronym());

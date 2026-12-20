@@ -2,6 +2,7 @@ package org.metadatacenter.artifacts.model.core;
 
 import org.junit.jupiter.api.Test;
 
+import static java.util.Objects.requireNonNull;
 import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.junit.jupiter.api.Assertions.assertThrows;
 import static org.junit.jupiter.api.Assertions.assertTrue;
@@ -43,7 +44,7 @@ public class ItemBoundsTest
     IllegalStateException e = assertThrows(IllegalStateException.class,
       () -> TextField.builder().withName("F").withMaxItems(-1).build());
 
-    assertTrue(e.getMessage().contains("maxItems must be zero or greater"), e.getMessage());
+    assertTrue(requireNonNull(e.getMessage()).contains("maxItems must be zero or greater"), e.getMessage());
   }
 
   @Test public void testNegativeMinItemsRejected()
@@ -51,7 +52,7 @@ public class ItemBoundsTest
     IllegalStateException e = assertThrows(IllegalStateException.class,
       () -> TextField.builder().withName("F").withMinItems(-1).build());
 
-    assertTrue(e.getMessage().contains("minItems must be zero or greater"), e.getMessage());
+    assertTrue(requireNonNull(e.getMessage()).contains("minItems must be zero or greater"), e.getMessage());
   }
 
   @Test public void testBoundedMaxItemsStillCheckedAgainstMinItems()
@@ -59,6 +60,7 @@ public class ItemBoundsTest
     IllegalStateException e = assertThrows(IllegalStateException.class,
       () -> TextField.builder().withName("F").withMinItems(3).withMaxItems(2).build());
 
-    assertTrue(e.getMessage().contains("minItems must be less than or equal to maxItems"), e.getMessage());
+    assertTrue(requireNonNull(e.getMessage()).contains("minItems must be less than or equal to maxItems"),
+      e.getMessage());
   }
 }

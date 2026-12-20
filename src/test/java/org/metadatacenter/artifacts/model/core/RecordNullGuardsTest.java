@@ -1,5 +1,6 @@
 package org.metadatacenter.artifacts.model.core;
 
+import org.jspecify.annotations.Nullable;
 import org.junit.jupiter.api.Test;
 import org.metadatacenter.artifacts.model.core.fields.InputTimeFormat;
 import org.metadatacenter.artifacts.model.core.fields.TemporalGranularity;
@@ -72,7 +73,7 @@ public class RecordNullGuardsTest
   {
     VersionSpec version = new VersionSpec("2024-01", Optional.of("2024-01-01"), Optional.of("v1"));
     ConstraintLinks links = new ConstraintLinks("https://example.org/doid", "https://example.org/doid.png");
-    OntologyValueConstraint ontology = new OntologyValueConstraint(URI.create("https://data.bioontology.org/ontologies/DOID"),
+    OntologyValueConstraint ontology = new OntologyValueConstraint(Optional.of(URI.create("https://data.bioontology.org/ontologies/DOID")),
       "DOID", "Human Disease Ontology", Optional.of(10), Optional.of(URI.create("http://purl.obolibrary.org/obo/doid.owl")),
       Optional.of("BioPortal"), Optional.of(version), Optional.of(links));
     ClassValueConstraint term = new ClassValueConstraint(TERM, "DOID", "disease", "disease", ValueType.ONTOLOGY_CLASS,
@@ -98,6 +99,8 @@ public class RecordNullGuardsTest
       TextAreaField.builder().withName("Notes").build(),
       NumericField.builder().withName("Count").withNumericType(XsdNumericDatatype.DECIMAL).withMinValue(1)
         .withDefaultValue(2).build(),
+      BooleanField.builder().withName("Frozen").withDefaultValue(false).build(),
+      DurationField.builder().withName("Elapsed").withDefaultValue("PT1H").build(),
       TemporalField.builder().withName("When").withTemporalType(XsdTemporalDatatype.DATETIME)
         .withTemporalGranularity(TemporalGranularity.SECOND).withInputTimeFormat(InputTimeFormat.TWENTY_FOUR_HOUR)
         .withTimeZoneEnabled(true).withDefaultValue("2024-01-01T00:00:00Z").build(),
@@ -130,6 +133,8 @@ public class RecordNullGuardsTest
       TextFieldInstance.builder().withValue("Heart").withLanguage("en").build(),
       TextAreaFieldInstance.builder().withValue("Long").build(),
       NumericFieldInstance.builder().withValue(2).withType(XsdNumericDatatype.DECIMAL).build(),
+      BooleanFieldInstance.builder().withValue(false).build(),
+      DurationFieldInstance.builder().withValue("PT1H").build(),
       TemporalFieldInstance.builder().withValue("2024-01-01").withType(XsdTemporalDatatype.DATE).build(),
       EmailFieldInstance.builder().withValue("someone@example.org").build(),
       PhoneNumberFieldInstance.builder().withValue("+1 650 555 0100").build(),
@@ -196,7 +201,8 @@ public class RecordNullGuardsTest
           guarded = false;
         } catch (InvocationTargetException refused) {
           Throwable cause = refused.getCause();
-          guarded = cause instanceof IllegalStateException && cause.getMessage().contains(" is null in ")
+          guarded = cause instanceof IllegalStateException && cause.getMessage() != null
+              && cause.getMessage().contains(" is null in ")
             || cause instanceof NullPointerException
               && (name.equals(cause.getMessage()) || (name + " must not be null").equals(cause.getMessage()));
           if (!guarded)
@@ -220,7 +226,7 @@ public class RecordNullGuardsTest
     return samples;
   }
 
-  private static void collect(Object value, Map<Class<?>, Record> samples, IdentityHashMap<Object, Boolean> seen)
+  private static void collect(@Nullable Object value, Map<Class<?>, Record> samples, IdentityHashMap<Object, Boolean> seen)
     throws Exception
   {
     if (value == null || seen.put(value, Boolean.TRUE) != null)

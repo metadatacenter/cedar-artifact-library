@@ -33,6 +33,7 @@ import org.metadatacenter.artifacts.model.renderer.YamlArtifactRenderer;
 import java.util.LinkedHashMap;
 import java.util.Optional;
 
+import static java.util.Objects.requireNonNull;
 import static org.metadatacenter.model.ModelNodeNames.MODEL_VERSION;
 
 import static org.junit.jupiter.api.Assertions.assertEquals;
@@ -300,7 +301,7 @@ public class YamlAsymmetryProbeTest
   @SuppressWarnings("unchecked")
   private LinkedHashMap<String, Object> renderedChildConfiguration(LinkedHashMap<String, Object> rendering, String key)
   {
-    for (Object child : (java.util.List<Object>) rendering.get("children")) {
+    for (Object child : (java.util.List<Object>) requireNonNull(rendering.get("children"))) {
       LinkedHashMap<String, Object> childRendering = (LinkedHashMap<String, Object>) child;
       if (key.equals(childRendering.get("key"))) {
         LinkedHashMap<String, Object> configuration =

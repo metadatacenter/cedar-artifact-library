@@ -11,6 +11,23 @@ class RdfArtifactRendererTest {
   private final TextField field = TextField.builder().withName("Date/year")
       .withPropertyUri(URI.create("https://example.org/date")).build();
 
+  @Test void booleanAnswersEmitTypedFactsAndClearedAnswersEmitNone() {
+    var template = TemplateSchemaArtifact.builder().withName("Test").withJsonLdId(templateId)
+      .withFieldSchema(BooleanField.builder().withName("Frozen").withDefaultValue(false)
+        .withPropertyUri(URI.create("https://example.org/frozen")).build()).build();
+    var record = TemplateInstanceArtifact.builder().withName("Record").withIsBasedOn(templateId)
+      .withJsonLdId(URI.create("https://example.org/record"));
+    for (boolean value : java.util.List.of(false, true)) {
+      var answer = BooleanFieldInstance.builder().withValue(value).build();
+      var instance = record.withSingleInstanceFieldInstance("Frozen", answer).build();
+      String facts = rdf.renderNQuads(template, instance);
+      assertTrue(facts.contains("<https://example.org/frozen> \"" + value + "\"^^<" + BooleanFieldInstance.TYPE + ">"), facts);
+      record.withoutSingleInstanceFieldInstance("Frozen");
+    }
+    var blank = record.withSingleInstanceFieldInstance("Frozen", BooleanFieldInstance.builder().build()).build();
+    assertFalse(rdf.renderNQuads(template, blank).contains("<https://example.org/frozen>"));
+  }
+
   @Test void completesSparseTemplateInstanceWithoutMutatingIt() {
     var template = TemplateSchemaArtifact.builder().withName("Test").withJsonLdId(templateId)
         .withFieldSchema(field).build();

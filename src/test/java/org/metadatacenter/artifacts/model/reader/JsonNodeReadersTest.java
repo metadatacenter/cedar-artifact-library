@@ -9,6 +9,7 @@ import org.metadatacenter.artifacts.model.core.fields.XsdDatatype;
 import java.net.URI;
 import java.util.ArrayList;
 import java.util.List;
+import java.util.Objects;
 import java.util.Optional;
 
 import static org.junit.jupiter.api.Assertions.assertEquals;
@@ -52,7 +53,7 @@ public class JsonNodeReadersTest
 
     ArtifactParseException ex = assertThrows(ArtifactParseException.class,
       () -> JsonNodeReaders.readVersion(node, "/", PAV_VERSION));
-    assertTrue(ex.getMessage().contains("not-a-version"),
+    assertTrue(Objects.requireNonNull(ex.getMessage()).contains("not-a-version"),
       "Exception message should mention the invalid version. Got: " + ex.getMessage());
   }
 
@@ -85,7 +86,7 @@ public class JsonNodeReadersTest
 
     ArtifactParseException ex = assertThrows(ArtifactParseException.class,
       () -> JsonNodeReaders.readModelVersion(node, "/"));
-    assertTrue(ex.getMessage().contains("garbage"),
+    assertTrue(Objects.requireNonNull(ex.getMessage()).contains("garbage"),
       "Exception message should mention the invalid version. Got: " + ex.getMessage());
   }
 

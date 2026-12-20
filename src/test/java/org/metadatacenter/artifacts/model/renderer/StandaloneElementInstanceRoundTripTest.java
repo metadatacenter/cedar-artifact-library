@@ -12,6 +12,7 @@ import org.metadatacenter.artifacts.model.reader.YamlArtifactReader;
 import java.net.URI;
 import java.util.LinkedHashMap;
 import java.util.List;
+import java.util.Objects;
 
 import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.junit.jupiter.api.Assertions.assertThrows;
@@ -60,13 +61,14 @@ public class StandaloneElementInstanceRoundTripTest
     assertEquals(original.description(), roundTripped.description());
     assertEquals(original.childKeys(), roundTripped.childKeys());
     assertEquals("Main St",
-      roundTripped.singleInstanceFieldInstances().get("street").jsonLdValue().orElseThrow());
+      Objects.requireNonNull(roundTripped.singleInstanceFieldInstances().get("street")).jsonLdValue().orElseThrow());
     assertEquals(List.of("home", "billing"),
-      roundTripped.multiInstanceFieldInstances().get("tags").stream()
+      Objects.requireNonNull(roundTripped.multiInstanceFieldInstances().get("tags")).stream()
         .map(f -> f.jsonLdValue().orElseThrow()).toList());
     assertEquals("n1",
-      roundTripped.singleInstanceElementInstances().get("inner")
-        .singleInstanceFieldInstances().get("note").jsonLdValue().orElseThrow());
+      Objects.requireNonNull(
+          Objects.requireNonNull(roundTripped.singleInstanceElementInstances().get("inner"))
+            .singleInstanceFieldInstances().get("note")).jsonLdValue().orElseThrow());
   }
 
   @Test public void yamlRoundTripPreservesAnEmptySkeleton()
@@ -104,12 +106,12 @@ public class StandaloneElementInstanceRoundTripTest
     LinkedHashMap<String, Object> rendering = renderer.renderElementInstanceArtifact(original);
 
     ElementInstanceArtifact roundTripped = new YamlArtifactReader().readElementInstanceArtifact(rendering);
-    List<ElementInstanceArtifact> entries = roundTripped.multiInstanceElementInstances().get("addresses");
+    List<ElementInstanceArtifact> entries = Objects.requireNonNull(roundTripped.multiInstanceElementInstances().get("addresses"));
     assertEquals(2, entries.size(), "both entries must survive; got: " + rendering);
     assertEquals(emptyEntry.jsonLdId(), entries.get(0).jsonLdId(),
       "the empty entry keeps its position and id; got: " + rendering);
     assertEquals("Second St",
-      entries.get(1).singleInstanceFieldInstances().get("street").jsonLdValue().orElseThrow());
+      Objects.requireNonNull(entries.get(1).singleInstanceFieldInstances().get("street")).jsonLdValue().orElseThrow());
     assertEquals(rendering, renderer.renderElementInstanceArtifact(roundTripped), "fixpoint");
   }
 
@@ -132,11 +134,11 @@ public class StandaloneElementInstanceRoundTripTest
     TemplateInstanceArtifact roundTripped =
       new YamlArtifactReader().readTemplateInstanceArtifact(rendering);
 
-    List<ElementInstanceArtifact> entries = roundTripped.multiInstanceElementInstances().get("addresses");
+    List<ElementInstanceArtifact> entries = Objects.requireNonNull(roundTripped.multiInstanceElementInstances().get("addresses"));
     assertEquals(2, entries.size(),
       "both entries must survive as elements, not collapse to fields; got: " + rendering);
     assertEquals("Main St",
-      entries.get(1).singleInstanceFieldInstances().get("street").jsonLdValue().orElseThrow());
+      Objects.requireNonNull(entries.get(1).singleInstanceFieldInstances().get("street")).jsonLdValue().orElseThrow());
   }
 
   @SuppressWarnings("unchecked")
@@ -159,10 +161,10 @@ public class StandaloneElementInstanceRoundTripTest
       new YamlArtifactRenderer(true).renderElementInstanceArtifact(original);
     LinkedHashMap<String, Object> full =
       new YamlArtifactRenderer(false).renderElementInstanceArtifact(original);
-    LinkedHashMap<String, Object> compactChild = (LinkedHashMap<String, Object>)
-      ((LinkedHashMap<String, Object>) compact.get("children")).get("address");
-    LinkedHashMap<String, Object> fullChild = (LinkedHashMap<String, Object>)
-      ((LinkedHashMap<String, Object>) full.get("children")).get("address");
+    LinkedHashMap<String, Object> compactChild = Objects.requireNonNull((LinkedHashMap<String, Object>)
+      ((LinkedHashMap<String, Object>) Objects.requireNonNull(compact.get("children"))).get("address"));
+    LinkedHashMap<String, Object> fullChild = Objects.requireNonNull((LinkedHashMap<String, Object>)
+      ((LinkedHashMap<String, Object>) Objects.requireNonNull(full.get("children"))).get("address"));
 
     assertEquals(rootId.toString(), compact.get("id"));
     assertFalse(compactChild.containsKey("id"));
@@ -185,10 +187,10 @@ public class StandaloneElementInstanceRoundTripTest
       new YamlArtifactRenderer(true).renderTemplateInstanceArtifact(original);
     LinkedHashMap<String, Object> full =
       new YamlArtifactRenderer(false).renderTemplateInstanceArtifact(original);
-    List<LinkedHashMap<String, Object>> compactEntries = (List<LinkedHashMap<String, Object>>)
-      ((LinkedHashMap<String, Object>) compact.get("children")).get("addresses");
-    List<LinkedHashMap<String, Object>> fullEntries = (List<LinkedHashMap<String, Object>>)
-      ((LinkedHashMap<String, Object>) full.get("children")).get("addresses");
+    List<LinkedHashMap<String, Object>> compactEntries = Objects.requireNonNull((List<LinkedHashMap<String, Object>>)
+      ((LinkedHashMap<String, Object>) Objects.requireNonNull(compact.get("children"))).get("addresses"));
+    List<LinkedHashMap<String, Object>> fullEntries = Objects.requireNonNull((List<LinkedHashMap<String, Object>>)
+      ((LinkedHashMap<String, Object>) Objects.requireNonNull(full.get("children"))).get("addresses"));
 
     assertEquals("element-instance", compactEntries.get(0).get("type"));
     assertFalse(compactEntries.get(0).containsKey("id"));

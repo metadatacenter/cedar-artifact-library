@@ -38,6 +38,7 @@ import java.util.LinkedHashMap;
 import java.util.List;
 import java.util.Optional;
 
+import static java.util.Objects.requireNonNull;
 import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.junit.jupiter.api.Assertions.assertFalse;
 import static org.junit.jupiter.api.Assertions.assertThrows;
@@ -189,8 +190,7 @@ public class YamlArtifactRoundTripTest
   @Test public void testRoundTripControlledTermFieldWithOntologyAndClass()
   {
     ControlledTermField original = ControlledTermField.builder().withName("Disease")
-      .withOntologyValueConstraint(URI.create("https://data.bioontology.org/ontologies/DOID"), "DOID",
-        "Human Disease Ontology")
+      .withOntologyValueConstraint("DOID", "Human Disease Ontology")
       .withClassValueConstraint(URI.create("http://purl.bioontology.org/ontology/LNC/LA19711-3"), "LOINC", "Human",
         "Human",
         org.metadatacenter.artifacts.model.core.fields.constraints.ValueType.ONTOLOGY_CLASS)
@@ -207,7 +207,7 @@ public class YamlArtifactRoundTripTest
     var system = java.util.Optional.of("future");
     var field = ControlledTermField.builder().withName("Linked constraints")
       .withOntologyValueConstraint(new org.metadatacenter.artifacts.model.core.fields.constraints.OntologyValueConstraint(
-          URI.create("https://example.org/api"), "TEST", "Test", java.util.Optional.of(2), source, system, pin, links))
+          java.util.Optional.of(URI.create("https://example.org/api")), "TEST", "Test", java.util.Optional.of(2), source, system, pin, links))
       .withBranchValueConstraint(new org.metadatacenter.artifacts.model.core.fields.constraints.BranchValueConstraint(
           URI.create("urn:root"), "Test", "TEST", "Root", 2, source, system, pin, links))
       .withClassValueConstraint(new org.metadatacenter.artifacts.model.core.fields.constraints.ClassValueConstraint(
@@ -235,7 +235,7 @@ public class YamlArtifactRoundTripTest
       "63ef56dff672b6a1d3f9f23201aae788bacac7f073b858e705b9a6624525dd8b",
       java.util.Optional.of("2026-07-01"), java.util.Optional.of("2026-06-30"));
     var frozen = new org.metadatacenter.artifacts.model.core.fields.constraints.OntologyValueConstraint(
-      URI.create("https://data.bioontology.org/ontologies/DOID"), "DOID", "Human Disease Ontology",
+      java.util.Optional.empty(), "DOID", "Human Disease Ontology",
       java.util.Optional.of(19578),
       java.util.Optional.of(URI.create("http://purl.obolibrary.org/obo/doid")),
       java.util.Optional.of("bioportal"), java.util.Optional.of(pinned));
@@ -245,43 +245,35 @@ public class YamlArtifactRoundTripTest
     roundTripField(original);
   }
 
-  @Test public void testRoundTripKeepsAnOntologyAddressOutsideBioPortal()
+  @Test public void testRoundTripKeepsAStatedOntologyAddress()
   {
-    // Some stored templates address an ontology by its OBO PURL. The reader derives a BioPortal address
-    // from the acronym, which would replace it, so the YAML states this one. So it does for a BioPortal
-    // address naming another acronym, which the acronym cannot give either.
-    for (String address : List.of("http://purl.obolibrary.org/obo/uberon.owl",
-      "https://data.bioontology.org/ontologies/UBERON-OLD")) {
-      ControlledTermField original = ControlledTermField.builder().withName("Anatomy")
-        .withOntologyValueConstraint(URI.create(address), "UBERON", "Uberon").build();
+    // The reader derives no address, so YAML states whatever address an entry has, in whatever form it
+    // was stored: a BioPortal address, or an OBO PURL as some stored templates hold.
+    for (String address : List.of("https://data.bioontology.org/ontologies/DOID",
+      "http://data.bioontology.org/ontologies/DOID", "https://bioportal.bioontology.org/ontologies/DOID",
+      "http://purl.obolibrary.org/obo/doid.owl", "https://data.bioontology.org/ontologies/DOID-OLD")) {
+      ControlledTermField original = ControlledTermField.builder().withName("Disease")
+        .withOntologyValueConstraint(URI.create(address), "DOID", "Disease").build();
 
       assertEquals(address, ontologyEntry(original).get("sourceUri"));
       roundTripField(original);
     }
   }
 
-  @Test public void testRoundTripRebuildsABioPortalOntologyAddressFromTheAcronym()
+  @Test public void testRoundTripKeepsAnOntologyWithoutAnAddress()
   {
-    // YAML names a BioPortal ontology by its acronym, in whichever form its address was stored.
-    for (String address : List.of("https://data.bioontology.org/ontologies/DOID",
-      "http://data.bioontology.org/ontologies/DOID", "https://bioportal.bioontology.org/ontologies/DOID",
-      "http://bioportal.bioontology.org/ontologies/DOID")) {
-      ControlledTermField original = ControlledTermField.builder().withName("Disease")
-        .withOntologyValueConstraint(URI.create(address), "DOID", "Disease").build();
+    ControlledTermField original = ControlledTermField.builder().withName("Disease")
+      .withOntologyValueConstraint("DOID", "Disease", 11000).build();
 
-      LinkedHashMap<String, Object> rendering = yamlArtifactRenderer.renderFieldSchemaArtifact(original);
-      assertFalse(ontologyEntry(original).containsKey("sourceUri"), address);
-      FieldSchemaArtifact roundTripped = yamlArtifactReader.readFieldSchemaArtifact(rendering);
-      assertEquals(URI.create("https://data.bioontology.org/ontologies/DOID"),
-        roundTripped.valueConstraints().get().asControlledTermValueConstraints().ontologies().get(0).uri());
-    }
+    assertFalse(ontologyEntry(original).containsKey("sourceUri"));
+    roundTripField(original);
   }
 
   @SuppressWarnings("unchecked")
   private java.util.Map<String, Object> ontologyEntry(FieldSchemaArtifact field)
   {
     LinkedHashMap<String, Object> rendering = yamlArtifactRenderer.renderFieldSchemaArtifact(field);
-    return (java.util.Map<String, Object>)((List<?>)rendering.get("values")).get(0);
+    return (java.util.Map<String, Object>)((List<?>)requireNonNull(rendering.get("values"))).get(0);
   }
 
   // -------- Schemas with child schemas --------
@@ -463,9 +455,9 @@ public class YamlArtifactRoundTripTest
 
     LinkedHashMap<String, Object> rendering = yamlArtifactRenderer.renderTemplateInstanceArtifact(original);
     @SuppressWarnings("unchecked")
-    LinkedHashMap<String, Object> children = (LinkedHashMap<String, Object>) rendering.get("children");
+    LinkedHashMap<String, Object> children = (LinkedHashMap<String, Object>) requireNonNull(rendering.get("children"));
     @SuppressWarnings("unchecked")
-    LinkedHashMap<String, Object> renderedAge = (LinkedHashMap<String, Object>) children.get("Age");
+    LinkedHashMap<String, Object> renderedAge = (LinkedHashMap<String, Object>) requireNonNull(children.get("Age"));
 
     assertEquals("42", renderedAge.get("value"));
     assertTrue(renderedAge.get("value") instanceof String,
@@ -655,7 +647,7 @@ public class YamlArtifactRoundTripTest
 
     LinkedHashMap<String, Object> rendering = yamlArtifactRenderer.renderTemplateInstanceArtifact(original);
     @SuppressWarnings("unchecked")
-    LinkedHashMap<String, Object> attributes = (LinkedHashMap<String, Object>) rendering.get("custom-attrs");
+    LinkedHashMap<String, Object> attributes = (LinkedHashMap<String, Object>) requireNonNull(rendering.get("custom-attrs"));
 
     assertFalse(attributes.containsKey("empty"), "an unset attribute must be omitted, not rendered as {}");
     assertTrue(attributes.containsKey("filled"));
@@ -683,7 +675,7 @@ public class YamlArtifactRoundTripTest
 
     IllegalArgumentException ex = assertThrows(IllegalArgumentException.class,
       () -> yamlArtifactReader.readTemplateInstanceArtifact(instance));
-    assertTrue(ex.getMessage().contains("already present"));
+    assertTrue(requireNonNull(ex.getMessage()).contains("already present"));
   }
 
   @Test public void testRoundTripElementInstanceWithAttributeValueFieldGroup()

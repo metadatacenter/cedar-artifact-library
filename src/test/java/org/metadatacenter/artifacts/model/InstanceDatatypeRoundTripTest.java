@@ -22,6 +22,7 @@ import java.util.List;
 import java.util.Map;
 import java.util.stream.Stream;
 
+import static java.util.Objects.requireNonNull;
 import static org.junit.jupiter.api.Assertions.assertEquals;
 
 /**
@@ -58,6 +59,7 @@ public class InstanceDatatypeRoundTripTest
     DATATYPES.put("xsd:date", "2026-10-22");
     DATATYPES.put("xsd:dateTime", "2026-10-22T08:00:00-07:00");
     DATATYPES.put("xsd:time", "08:00:00");
+    DATATYPES.put("xsd:duration", "P1DT2H");
     DATATYPES.put("xsd:decimal", "12.50");
     DATATYPES.put("xsd:long", "9000000000");
     DATATYPES.put("xsd:int", "42");
@@ -72,10 +74,10 @@ public class InstanceDatatypeRoundTripTest
 
   static {
     OTHER_XSD_DATATYPES.put("xsd:integer", "42");
-    OTHER_XSD_DATATYPES.put("xsd:boolean", "true");
+    OTHER_XSD_DATATYPES.put("xsd:token", "true");
     OTHER_XSD_DATATYPES.put("xsd:nonNegativeInteger", "3");
     OTHER_XSD_DATATYPES.put("xsd:gYear", "2026");
-    OTHER_XSD_DATATYPES.put("xsd:duration", "P1DT2H");
+    OTHER_XSD_DATATYPES.put("xsd:dayTimeDuration", "P1DT2H");
   }
 
   /** An IRI that begins as the XSD namespace does but lies outside it, since the namespace ends at the #. */
@@ -118,12 +120,12 @@ public class InstanceDatatypeRoundTripTest
 
   private static String valueOf(String datatype)
   {
-    return DATATYPES.containsKey(datatype) ? DATATYPES.get(datatype) : OTHER_XSD_DATATYPES.get(datatype);
+    return requireNonNull(DATATYPES.containsKey(datatype) ? DATATYPES.get(datatype) : OTHER_XSD_DATATYPES.get(datatype));
   }
 
   private static ObjectNode jsonInstance(String datatype, String position) throws Exception
   {
-    return jsonInstance(datatype, DATATYPES.get(datatype), position);
+    return jsonInstance(datatype, requireNonNull(DATATYPES.get(datatype)), position);
   }
 
   private static ObjectNode jsonInstance(String type, String value, String position) throws Exception
@@ -154,7 +156,9 @@ public class InstanceDatatypeRoundTripTest
   /** The datatype a YAML document states for the value F. */
   private static Object datatypeIn(Map<?, ?> yaml, String position)
   {
-    return ((Map<?, ?>) ((Map<?, ?>) yaml.get(parentKey(position))).get("F")).get("datatype");
+    var parent = (Map<?, ?>) requireNonNull(yaml.get(parentKey(position)));
+    var field = (Map<?, ?>) requireNonNull(parent.get("F"));
+    return requireNonNull(field.get("datatype"));
   }
 
   /** The datatype a written YAML document states for the value F, as the writer spelled it. */
@@ -176,8 +180,8 @@ public class InstanceDatatypeRoundTripTest
   {
     FieldInstanceArtifact value = position.equals("field")
       ? instance.singleInstanceFieldInstances().get("F")
-      : instance.attributeValueFieldInstanceGroups().get("A").get("F");
-    return value.jsonLdTypes();
+      : requireNonNull(instance.attributeValueFieldInstanceGroups().get("A")).get("F");
+    return requireNonNull(value).jsonLdTypes();
   }
 
   private static JsonNode typeOf(TemplateInstanceArtifact instance)
@@ -316,7 +320,7 @@ public class InstanceDatatypeRoundTripTest
     String position) throws Exception
   {
     TemplateInstanceArtifact instance = new JsonArtifactReader().readTemplateInstanceArtifact(
-      jsonInstance(spelling, OTHER_XSD_DATATYPES.get(datatype), position));
+      jsonInstance(spelling, requireNonNull(OTHER_XSD_DATATYPES.get(datatype)), position));
     assertEquals(datatype, typeOf(instance).asText());
 
     assertEquals(datatype, typeOf(throughYaml(instance)).asText());
@@ -327,7 +331,7 @@ public class InstanceDatatypeRoundTripTest
   public void anXsdDatatypeWithoutAConstantReadFromYamlIsWrittenPrefixed(String datatype, String spelling,
     String position) throws Exception
   {
-    assertEquals(datatype, typeOf(fromYaml(spelling, OTHER_XSD_DATATYPES.get(datatype), position)).asText());
+    assertEquals(datatype, typeOf(fromYaml(spelling, requireNonNull(OTHER_XSD_DATATYPES.get(datatype)), position)).asText());
   }
 
   @ParameterizedTest(name = "{0}")

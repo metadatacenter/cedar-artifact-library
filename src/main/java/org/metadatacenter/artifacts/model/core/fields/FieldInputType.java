@@ -16,6 +16,8 @@ public enum FieldInputType
   CHECKBOX(FIELD_INPUT_TYPE_CHECKBOX),
   LIST(FIELD_INPUT_TYPE_LIST),
   NUMERIC(FIELD_INPUT_TYPE_NUMERIC),
+  BOOLEAN(FIELD_INPUT_TYPE_BOOLEAN),
+  DURATION(FIELD_INPUT_TYPE_DURATION),
   TEMPORAL(FIELD_INPUT_TYPE_TEMPORAL),
   ATTRIBUTE_VALUE(FIELD_INPUT_TYPE_ATTRIBUTE_VALUE),
   PAGE_BREAK(FIELD_INPUT_TYPE_PAGE_BREAK),
@@ -43,6 +45,8 @@ public enum FieldInputType
     return this.text;
   }
 
+  public boolean isBoolean() { return this == BOOLEAN; }
+  public boolean isDuration() { return this == DURATION; }
   public boolean isTemporal() { return this == TEMPORAL; }
 
   public boolean isTextField() { return this == TEXTFIELD; }

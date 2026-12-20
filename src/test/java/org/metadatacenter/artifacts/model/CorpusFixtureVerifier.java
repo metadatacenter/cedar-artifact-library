@@ -28,6 +28,8 @@ import java.util.LinkedHashMap;
 import java.util.List;
 import java.util.Map;
 
+import static java.util.Objects.requireNonNull;
+
 /**
  * Checks that the Java-generated fixtures committed to the shared corpus are what this library writes
  * today.
@@ -462,14 +464,15 @@ public final class CorpusFixtureVerifier
   private static int compare(Path fixture, String rendered, List<String> stale, List<String> problems, boolean write)
     throws IOException
   {
+    Path parent = requireNonNull(fixture.getParent());
+    Path grandparent = requireNonNull(parent.getParent());
+    String name = grandparent.getFileName() + "/" + parent.getFileName() + "/" + fixture.getFileName();
     if (!Files.isRegularFile(fixture)) {
-      problems.add(fixture.getParent().getParent().getFileName() + "/" + fixture.getParent().getFileName() + "/"
-        + fixture.getFileName() + ": missing; every readable case records all three Java renderings");
+      problems.add(name + ": missing; every readable case records all three Java renderings");
       return 0;
     }
     if (!Files.readString(fixture).trim().equals(rendered.trim())) {
-      stale.add(fixture.getParent().getParent().getFileName() + "/" + fixture.getParent().getFileName() + "/"
-        + fixture.getFileName());
+      stale.add(name);
       if (write)
         Files.writeString(fixture, rendered.trim() + "\n");
     }

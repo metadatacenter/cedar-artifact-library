@@ -12,6 +12,7 @@ import org.metadatacenter.artifacts.model.renderer.YamlArtifactRenderer;
 import java.net.URI;
 import java.util.LinkedHashMap;
 
+import static java.util.Objects.requireNonNull;
 import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.junit.jupiter.api.Assertions.assertFalse;
 import static org.junit.jupiter.api.Assertions.assertTrue;
@@ -82,7 +83,7 @@ class ClassDisplayLabelRoundTripTest
   @SuppressWarnings("unchecked") private static LinkedHashMap<String, Object> classEntry(
     LinkedHashMap<String, Object> fieldRendering)
   {
-    var values = (java.util.List<LinkedHashMap<String, Object>>) fieldRendering.get("values");
+    var values = (java.util.List<LinkedHashMap<String, Object>>) requireNonNull(fieldRendering.get("values"));
     return values.get(0);
   }
 }

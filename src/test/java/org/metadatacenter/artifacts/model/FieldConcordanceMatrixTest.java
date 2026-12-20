@@ -5,6 +5,7 @@ import com.fasterxml.jackson.databind.ObjectMapper;
 import com.fasterxml.jackson.databind.node.ArrayNode;
 import com.fasterxml.jackson.databind.node.ObjectNode;
 import com.fasterxml.jackson.dataformat.yaml.YAMLFactory;
+import org.jspecify.annotations.Nullable;
 import org.junit.jupiter.api.Test;
 import org.metadatacenter.artifacts.model.core.*;
 import org.metadatacenter.artifacts.model.core.fields.*;
@@ -24,6 +25,7 @@ import java.util.function.Consumer;
 import java.util.function.Supplier;
 import java.util.function.UnaryOperator;
 
+import static java.util.Objects.requireNonNull;
 import static org.junit.jupiter.api.Assertions.*;
 
 /** Independent feature expectations plus live fixture verification; TS consumes these exact outputs. */
@@ -79,6 +81,8 @@ public class FieldConcordanceMatrixTest {
     types.put("richText", RichTextField::builder);
     types.put("sectionBreak", SectionBreakField::builder);
     types.put("pageBreak", PageBreakField::builder);
+    types.put("duration", DurationField::builder);
+    types.put("boolean", BooleanField::builder);
     return types;
   }
 
@@ -94,6 +98,7 @@ public class FieldConcordanceMatrixTest {
       settings.addAll(List.of("length-none", "length-zero", "length-min", "length-max", "length-both"));
     if (b instanceof TextField.TextFieldBuilder) settings.add("regex");
     if (b instanceof NumericField.NumericFieldBuilder) settings.addAll(List.of("numericBounds", "decimalPlaces", "unit"));
+    if (b instanceof DurationDefaultableFieldBuilder) settings.add("durationRange");
     if (b instanceof TemporalField.TemporalFieldBuilder) settings.add("timePrecision");
     if (b instanceof RadioField.RadioFieldBuilder || b instanceof CheckboxField.CheckboxFieldBuilder
         || b instanceof ListField.ListFieldBuilder) settings.add("options");
@@ -161,6 +166,8 @@ public class FieldConcordanceMatrixTest {
       if (b instanceof LiteralDefaultableFieldBuilder d) d.withDefaultValue("Example");
       else if (b instanceof IriDefaultableFieldBuilder d) d.withDefaultValue(URI.create("https://example.org/value"));
       else if (b instanceof NumericDefaultableFieldBuilder d) d.withDefaultValue(0);
+      else if (b instanceof BooleanDefaultableFieldBuilder d) d.withDefaultValue(false);
+      else if (b instanceof DurationDefaultableFieldBuilder d) d.withDefaultValue("PT90M");
       else if (b instanceof TemporalDefaultableFieldBuilder d) d.withDefaultValue("2026-09-09");
       else if (b instanceof ControlledTermDefaultableFieldBuilder d) d.withDefaultValue(URI.create("https://example.org/term"), "Term");
       else throw new IllegalArgumentException("Unsupported default");
@@ -182,6 +189,8 @@ public class FieldConcordanceMatrixTest {
     if (feature.equals("numericBounds")) ((NumericField.NumericFieldBuilder) b).withMinValue(1).withMaxValue(10.5);
     if (feature.equals("decimalPlaces")) ((NumericField.NumericFieldBuilder) b).withDecimalPlaces(2);
     if (feature.equals("unit")) ((NumericField.NumericFieldBuilder) b).withUnitOfMeasure("mg");
+    if (feature.equals("durationRange")) ((DurationField.DurationFieldBuilder)b).withMinValue("PT0S")
+      .withMaxValue("P2D").withCoarsestGranularity(TemporalGranularity.HOUR).withFinestGranularity(TemporalGranularity.MINUTE);
     if (feature.equals("timePrecision")) ((TemporalField.TemporalFieldBuilder) b).withTemporalType(XsdTemporalDatatype.DATETIME)
       .withTemporalGranularity(TemporalGranularity.SECOND).withInputTimeFormat(InputTimeFormat.TWENTY_FOUR_HOUR)
       .withTimeZoneEnabled(true);
@@ -191,15 +200,14 @@ public class FieldConcordanceMatrixTest {
       else if (b instanceof ListField.ListFieldBuilder l) l.withOption("First", true).withOption("Second", false);
     }
     if (b instanceof ControlledTermField.ControlledTermFieldBuilder ct) {
-      if (feature.equals("ontology")) ct.withOntologyValueConstraint(URI.create("https://data.bioontology.org/ontologies/DOID"), "DOID", "Disease Ontology");
+      if (feature.equals("ontology")) ct.withOntologyValueConstraint("DOID", "Disease Ontology");
       if (feature.equals("class")) ct.withClassValueConstraint(URI.create("http://purl.obolibrary.org/obo/DOID_530"), "DOID",
         "eyelid disease", "eyelid disease", ValueType.ONTOLOGY_CLASS);
       if (feature.equals("branch")) ct.withBranchValueConstraint(URI.create("http://purl.obolibrary.org/obo/DOID_4"), "DOID",
         "DOID", "disease", 3);
       if (feature.equals("valueSet")) ct.withValueSetValueConstraint(URI.create("https://example.org/value-sets/colours"),
         "VS", "Colours");
-      if (feature.equals("actions")) ct.withOntologyValueConstraint(URI.create("https://data.bioontology.org/ontologies/DOID"), "DOID",
-          "Disease Ontology")
+      if (feature.equals("actions")) ct.withOntologyValueConstraint("DOID", "Disease Ontology")
         .withValueConstraintsAction(URI.create("http://purl.obolibrary.org/obo/DOID_530"), "DOID", ValueType.ONTOLOGY_CLASS,
           ValueConstraintsActionType.MOVE, URI.create("https://data.bioontology.org/ontologies/DOID"), 0);
     }
@@ -211,9 +219,13 @@ public class FieldConcordanceMatrixTest {
     if (feature.startsWith("size-")) {
       Integer width = feature.contains("width") ? 320 : null;
       Integer height = feature.contains("height") ? 180 : null;
-      if (b instanceof ImageField.ImageFieldBuilder i) i.withWidth(width).withHeight(height);
-      else if (b instanceof YouTubeField.YouTubeFieldBuilder y) y.withWidth(width).withHeight(height);
-      else throw new IllegalArgumentException("Unsupported dimensions");
+      if (b instanceof ImageField.ImageFieldBuilder i) {
+        if (width != null) i.withWidth(width);
+        if (height != null) i.withHeight(height);
+      } else if (b instanceof YouTubeField.YouTubeFieldBuilder y) {
+        if (width != null) y.withWidth(width);
+        if (height != null) y.withHeight(height);
+      } else throw new IllegalArgumentException("Unsupported dimensions");
     }
     FieldSchemaArtifact field = b.build();
     return feature.contains("-version-") ? sourced((ControlledTermField) field, feature) : field;
@@ -246,7 +258,7 @@ public class FieldConcordanceMatrixTest {
     var constraints = ControlledTermValueConstraints.builder();
     switch (sourceKind(feature)) {
       case "ontology" -> constraints.withOntologyValueConstraint(new OntologyValueConstraint(
-        URI.create("https://data.bioontology.org/ontologies/DOID"), "DOID", "Disease Ontology", Optional.empty(), iri,
+        Optional.empty(), "DOID", "Disease Ontology", Optional.empty(), iri,
         sourceSystem, version));
       case "class" -> constraints.withClassValueConstraint(new ClassValueConstraint(
         URI.create("http://purl.obolibrary.org/obo/DOID_530"), "DOID", "eyelid disease", "eyelid disease",
@@ -330,6 +342,8 @@ public class FieldConcordanceMatrixTest {
       String input = json.at("/_ui/inputType").asText();
       JsonNode value = json.at("/_valueConstraints/defaultValue");
       if (input.equals("numeric")) assertEquals(0, value.intValue());
+      else if (input.equals("boolean")) assertTrue(value.isBoolean() && !value.booleanValue());
+      else if (input.equals("duration")) assertEquals("PT90M", value.asText());
       else if (input.equals("temporal")) assertEquals("2026-09-09", value.asText());
       else if (input.equals("textfield") && json.at("/properties").has("@id")) {
         expect(value, "/termUri", "https://example.org/term");
@@ -353,6 +367,13 @@ public class FieldConcordanceMatrixTest {
     }
     if (feature.equals("decimalPlaces")) expect(json, "/_valueConstraints/decimalPlace", "2");
     if (feature.equals("unit")) expect(json, "/_valueConstraints/unitOfMeasure", "mg");
+    if (feature.equals("durationRange")) {
+      expect(json, "/_valueConstraints/durationType", "xsd:duration");
+      expect(json, "/_valueConstraints/minValue", "PT0S");
+      expect(json, "/_valueConstraints/maxValue", "P2D");
+      expect(json, "/_valueConstraints/coarsestGranularity", "hour");
+      expect(json, "/_valueConstraints/finestGranularity", "minute");
+    }
     if (feature.equals("timePrecision")) {
       expect(json, "/_valueConstraints/temporalType", "xsd:dateTime");
       expect(json, "/_ui/temporalGranularity", "second");
@@ -364,8 +385,10 @@ public class FieldConcordanceMatrixTest {
       expect(json, "/_valueConstraints/literals/0/selectedByDefault", "true");
       expect(json, "/_valueConstraints/literals/1/label", "Second");
     }
-    if (feature.equals("ontology") || feature.equals("actions"))
-      expect(json, "/_valueConstraints/ontologies/0/uri", "https://data.bioontology.org/ontologies/DOID");
+    if (feature.equals("ontology") || feature.equals("actions")) {
+      assertTrue(json.at("/_valueConstraints/ontologies/0/uri").isMissingNode(), "ontology uri");
+      expect(json, "/_valueConstraints/ontologies/0/acronym", "DOID");
+    }
     if (feature.equals("class")) expect(json, "/_valueConstraints/classes/0/uri", "http://purl.obolibrary.org/obo/DOID_530");
     if (feature.equals("branch")) {
       expect(json, "/_valueConstraints/branches/0/uri", "http://purl.obolibrary.org/obo/DOID_4");
@@ -380,9 +403,11 @@ public class FieldConcordanceMatrixTest {
       String kind = sourceKind(feature);
       String list = "/_valueConstraints/" + Map.of("ontology", "ontologies", "class", "classes", "branch", "branches",
         "valueSet", "valueSets").get(kind) + "/0";
-      expect(json, list + "/uri", Map.of("ontology", "https://data.bioontology.org/ontologies/DOID",
-        "class", "http://purl.obolibrary.org/obo/DOID_530", "branch", "http://purl.obolibrary.org/obo/DOID_4",
-        "valueSet", "https://example.org/value-sets/colours").get(kind));
+      if (kind.equals("ontology"))
+        assertTrue(json.at(list + "/uri").isMissingNode(), list + "/uri");
+      else
+        expect(json, list + "/uri", requireNonNull(Map.of("class", "http://purl.obolibrary.org/obo/DOID_530",
+          "branch", "http://purl.obolibrary.org/obo/DOID_4", "valueSet", "https://example.org/value-sets/colours").get(kind)));
       expect(json, list + "/iri", (kind.equals("valueSet") ? VALUE_SET_SOURCE_IRI : SOURCE_IRI).toString());
       expect(json, list + "/sourceSystem", SOURCE_SYSTEM);
       String form = versionForm(feature);
@@ -483,7 +508,7 @@ public class FieldConcordanceMatrixTest {
       for (String feature : FEATURES) cases.add(renderCase(type, factory, feature));
       var b = factory.get();
       if (b instanceof LiteralDefaultableFieldBuilder || b instanceof IriDefaultableFieldBuilder || b instanceof NumericDefaultableFieldBuilder
-        || b instanceof TemporalDefaultableFieldBuilder || b instanceof ControlledTermDefaultableFieldBuilder)
+        || b instanceof BooleanDefaultableFieldBuilder || b instanceof DurationDefaultableFieldBuilder || b instanceof TemporalDefaultableFieldBuilder || b instanceof ControlledTermDefaultableFieldBuilder)
         cases.add(renderCase(type, factory, "default"));
       if (type.equals("image") || type.equals("youtube"))
         for (String size : List.of("size-none", "size-width", "size-height", "size-width-height")) cases.add(renderCase(type, factory, size));
@@ -565,8 +590,8 @@ public class FieldConcordanceMatrixTest {
     private final String feature;
     private Scope scope = Scope.FIELD;
     private String from;
-    private String readsAs;
-    private String mentioning;
+    private @Nullable String readsAs;
+    private @Nullable String mentioning;
     private final List<Consumer<ObjectNode>> json = new ArrayList<>();
     private final List<UnaryOperator<String>> yaml = new ArrayList<>();
 
@@ -587,7 +612,7 @@ public class FieldConcordanceMatrixTest {
     }
 
     /** Sets the value at a JSON pointer whose last segment is a key of an object. */
-    Input set(String pointer, Object value) {
+    Input set(String pointer, @Nullable Object value) {
       JsonNode node = value == null ? MAPPER.nullNode() : value instanceof JsonNode n ? n : MAPPER.valueToTree(value);
       json.add(document -> parent(document, pointer).set(key(pointer), node));
       return this;
@@ -599,7 +624,7 @@ public class FieldConcordanceMatrixTest {
     }
 
     /** Replaces lines of the YAML, which must occur exactly once, or removes them when the replacement is null. */
-    Input line(String lines, String replacement) {
+    Input line(String lines, @Nullable String replacement) {
       yaml.add(source -> {
         String text = "\n" + source;
         String needle = "\n" + lines + "\n";
@@ -976,12 +1001,12 @@ public class FieldConcordanceMatrixTest {
       if (json != null) {
         ObjectNode document = json;
         var refusal = assertThrows(Exception.class, () -> scope.readJson(document), id + ": the JSON reader refuses it");
-        if (input.mentioning != null) assertTrue(refusal.getMessage().contains(input.mentioning), id + ": " + refusal.getMessage());
+        if (input.mentioning != null) assertTrue(requireNonNull(refusal.getMessage()).contains(input.mentioning), id + ": " + refusal.getMessage());
       }
       if (yaml != null) {
         String document = yaml;
         var refusal = assertThrows(Exception.class, () -> scope.readYaml(document), id + ": the YAML reader refuses it");
-        if (input.mentioning != null) assertTrue(refusal.getMessage().contains(input.mentioning), id + ": " + refusal.getMessage());
+        if (input.mentioning != null) assertTrue(requireNonNull(refusal.getMessage()).contains(input.mentioning), id + ": " + refusal.getMessage());
       }
     } else {
       String expectedYaml = readsAs.get(scope.yaml).asText();

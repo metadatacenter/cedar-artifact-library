@@ -3,6 +3,7 @@ package org.metadatacenter.artifacts.util;
 import com.fasterxml.jackson.databind.JsonNode;
 import com.fasterxml.jackson.databind.ObjectMapper;
 import com.sun.net.httpserver.HttpServer;
+import org.jspecify.annotations.Nullable;
 import org.junit.jupiter.api.AfterEach;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Tag;
@@ -20,6 +21,7 @@ import java.util.ArrayList;
 import java.util.List;
 import java.util.Queue;
 
+import static java.util.Objects.requireNonNull;
 import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.junit.jupiter.api.Assertions.assertFalse;
 import static org.junit.jupiter.api.Assertions.assertThrows;
@@ -117,12 +119,12 @@ class TerminologyServerClientTest
     respond(500, "{}");
     RuntimeException status = assertThrows(RuntimeException.class,
       () -> client().getValuesFromTerminologyServer(diseaseBranch()));
-    assertTrue(status.getMessage().contains("Response code: 500"), status.getMessage());
+    assertTrue(requireNonNull(status.getMessage()).contains("Response code: 500"), status.getMessage());
 
     respond(200, "{\"collection\": [{\"@id\": \"http://purl.obolibrary.org/obo/DOID_1\"}]}");
     RuntimeException incomplete = assertThrows(RuntimeException.class,
       () -> client().getValuesFromTerminologyServer(diseaseBranch()));
-    assertTrue(incomplete.getMessage().contains("value returned with no prefLabel"), incomplete.getMessage());
+    assertTrue(requireNonNull(incomplete.getMessage()).contains("value returned with no prefLabel"), incomplete.getMessage());
   }
 
   private TerminologyServerClient client()
@@ -148,7 +150,7 @@ class TerminologyServerClientTest
   }
 
   /** A page of {@code count} values numbered from {@code first}, with the total the server reports. */
-  private static String page(int first, int count, Integer totalCount)
+  private static String page(int first, int count, @Nullable Integer totalCount)
   {
     StringBuilder collection = new StringBuilder();
     for (int i = first; i < first + count; i++) {

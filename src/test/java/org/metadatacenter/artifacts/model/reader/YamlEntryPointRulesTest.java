@@ -20,6 +20,7 @@ import java.util.Arrays;
 import java.util.LinkedHashMap;
 import java.util.List;
 import java.util.Map;
+import java.util.Objects;
 import java.util.Optional;
 
 import static org.junit.jupiter.api.Assertions.assertEquals;
@@ -61,7 +62,7 @@ public class YamlEntryPointRulesTest
   @SuppressWarnings("unchecked")
   private static LinkedHashMap<String, Object> child(LinkedHashMap<String, Object> parent, int index)
   {
-    return (LinkedHashMap<String, Object>) ((List<Object>) parent.get("children")).get(index);
+    return (LinkedHashMap<String, Object>) ((List<Object>) Objects.requireNonNull(parent.get("children"))).get(index);
   }
 
   /** The refusal as {@code key at path: message}. */
@@ -141,10 +142,10 @@ public class YamlEntryPointRulesTest
     field.put("value", null);
     field.put("label", "Unknown");
     LinkedHashMap<String, Object> yaml = RENDERER.renderTemplateInstanceArtifact(instance());
-    ((Map<String, Object>) yaml.get("children")).put("Title", field);
+    ((Map<String, Object>) Objects.requireNonNull(yaml.get("children"))).put("Title", field);
 
-    FieldInstanceArtifact read = new YamlArtifactReader().readTemplateInstanceArtifact(yaml)
-      .singleInstanceFieldInstances().get("Title");
+    FieldInstanceArtifact read = Objects.requireNonNull(new YamlArtifactReader().readTemplateInstanceArtifact(yaml)
+      .singleInstanceFieldInstances().get("Title"));
 
     assertEquals(Optional.of("Unknown"), read.label());
     assertEquals(Optional.empty(), read.jsonLdValue());
@@ -156,7 +157,7 @@ public class YamlEntryPointRulesTest
     field.put("value", null);
     field.put("language", "en");
     LinkedHashMap<String, Object> yaml = RENDERER.renderTemplateInstanceArtifact(instance());
-    ((Map<String, Object>) yaml.get("children")).put("Title", field);
+    ((Map<String, Object>) Objects.requireNonNull(yaml.get("children"))).put("Title", field);
 
     assertEquals("value at /children/Title: " + NULL,
       refusal(() -> new YamlArtifactReader().readTemplateInstanceArtifact(yaml)));
@@ -216,8 +217,9 @@ public class YamlEntryPointRulesTest
     LinkedHashMap<String, Object> extra = child(yaml, 1);
     extra.put("required", true);
     extra.put("recommended", true);
-    ((Map<String, Object>) extra.get("configuration")).put("required", true);
-    ((Map<String, Object>) extra.get("configuration")).put("recommended", true);
+    Map<String, Object> configuration = (Map<String, Object>) Objects.requireNonNull(extra.get("configuration"));
+    configuration.put("required", true);
+    configuration.put("recommended", true);
 
     FieldSchemaArtifact read = new YamlArtifactReader().readTemplateSchemaArtifact(yaml).getFieldSchemaArtifact("Extra");
 

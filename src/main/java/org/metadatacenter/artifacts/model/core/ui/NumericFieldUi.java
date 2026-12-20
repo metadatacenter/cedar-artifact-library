@@ -27,7 +27,6 @@ public non-sealed interface NumericFieldUi extends FieldUi
     private FieldInputType inputType = FieldInputType.NUMERIC;
     private boolean hidden = false;
     private boolean continuePreviousLine = false;
-    private boolean valueRecommendationEnabled;
 
     private NumericFieldUiBuilder()
     {
@@ -52,9 +51,11 @@ public non-sealed interface NumericFieldUi extends FieldUi
       return this;
     }
 
-    public NumericFieldUiBuilder withValueRecommendationEnabled(boolean valueRecommendationEnabled)
+    /** @deprecated Recommendations apply to text fields only. Retained as a no-op for existing callers. */
+    @Deprecated
+    @SuppressWarnings("InlineMeSuggester") // Inlining this no-op can drop evaluation of the caller's argument.
+    public NumericFieldUiBuilder withValueRecommendationEnabled(boolean ignored)
     {
-      this.valueRecommendationEnabled = valueRecommendationEnabled;
       return this;
     }
 

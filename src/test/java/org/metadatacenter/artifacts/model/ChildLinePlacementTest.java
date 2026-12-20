@@ -16,6 +16,7 @@ import org.yaml.snakeyaml.Yaml;
 import java.util.LinkedHashMap;
 import java.util.List;
 
+import static java.util.Objects.requireNonNull;
 import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.junit.jupiter.api.Assertions.assertFalse;
 import static org.junit.jupiter.api.Assertions.assertTrue;
@@ -138,7 +139,7 @@ public class ChildLinePlacementTest
   @SuppressWarnings("unchecked")
   private LinkedHashMap<String, Object> configurationOf(LinkedHashMap<String, Object> rendering, String childKey)
   {
-    for (Object child : (List<Object>) rendering.get("children")) {
+    for (Object child : (List<Object>) requireNonNull(rendering.get("children"))) {
       LinkedHashMap<String, Object> childMap = (LinkedHashMap<String, Object>) child;
       if (childKey.equals(childMap.get("key"))) {
         LinkedHashMap<String, Object> configuration = (LinkedHashMap<String, Object>) childMap.get("configuration");

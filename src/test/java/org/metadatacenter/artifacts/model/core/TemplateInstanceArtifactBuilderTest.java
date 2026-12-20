@@ -6,6 +6,7 @@ import java.net.URI;
 import java.util.LinkedHashMap;
 import java.util.Optional;
 
+import static java.util.Objects.requireNonNull;
 import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.junit.jupiter.api.Assertions.assertThrows;
 import static org.junit.jupiter.api.Assertions.assertTrue;
@@ -32,7 +33,7 @@ public class TemplateInstanceArtifactBuilderTest
 
     IllegalArgumentException ex = assertThrows(IllegalArgumentException.class,
       () -> builder.withSingleInstanceFieldInstance("f", literal("v2")));
-    assertTrue(ex.getMessage().contains("already present"));
+    assertTrue(requireNonNull(ex.getMessage()).contains("already present"));
   }
 
   @Test public void testRemoveChildThenReadd()
@@ -81,7 +82,7 @@ public class TemplateInstanceArtifactBuilderTest
 
     IllegalArgumentException ex = assertThrows(IllegalArgumentException.class,
       () -> minimalBuilder().withAttributeValueFieldGroup("attrs", group));
-    assertTrue(ex.getMessage().contains("reserved"));
+    assertTrue(requireNonNull(ex.getMessage()).contains("reserved"));
   }
 
   @Test public void testWithoutAttributeValueFieldGroupAllowsReadditionUnderSameName()
@@ -98,7 +99,8 @@ public class TemplateInstanceArtifactBuilderTest
       .withAttributeValueFieldGroup("custom", second)
       .build();
 
-    assertEquals("b", instance.attributeValueFieldInstanceGroups().get("custom").get("attr1").jsonLdValue().get());
+    assertEquals("b", requireNonNull(requireNonNull(instance.attributeValueFieldInstanceGroups().get("custom"))
+      .get("attr1")).jsonLdValue().get());
   }
 
   @Test public void testWithoutAttributeValueFieldGroupRejectsAbsentName()
@@ -106,6 +108,6 @@ public class TemplateInstanceArtifactBuilderTest
     TemplateInstanceArtifact.Builder builder = minimalBuilder();
     IllegalArgumentException ex = assertThrows(IllegalArgumentException.class,
       () -> builder.withoutAttributeValueFieldGroup("never-added"));
-    assertTrue(ex.getMessage().contains("not present"));
+    assertTrue(requireNonNull(ex.getMessage()).contains("not present"));
   }
 }

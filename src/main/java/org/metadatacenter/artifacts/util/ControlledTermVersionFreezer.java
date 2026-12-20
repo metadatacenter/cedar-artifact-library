@@ -37,14 +37,30 @@ public final class ControlledTermVersionFreezer {
    * endpoint; each method corresponds to how one kind of entry names its value space.
    */
   public interface VersionResolver {
-    /** By ontology acronym — ontology and branch entries. */
+    /** By ontology acronym (BioPortal default) — ontology and branch entries. */
     Optional<VersionSpec> currentVersionByAcronym(String acronym);
+
+    /**
+     * By explicit {@code (sourceSystem, acronym)} pair — ontology and branch entries.
+     * Defaults to {@link #currentVersionByAcronym(String)} for single-system resolvers.
+     */
+    default Optional<VersionSpec> currentVersionByAcronym(String sourceSystem, String acronym) {
+      return currentVersionByAcronym(acronym);
+    }
 
     /** By the class IRI — class entries; the resolver maps the IRI to its ontology. */
     Optional<VersionSpec> currentVersionByClassUri(URI classUri);
 
-    /** By value-set collection — value-set entries. */
+    /** By value-set collection (BioPortal default) — value-set entries. */
     Optional<VersionSpec> currentVersionByValueSetCollection(String vsCollection);
+
+    /**
+     * By explicit {@code (sourceSystem, vsCollection)} pair — value-set entries.
+     * Defaults to {@link #currentVersionByValueSetCollection(String)} for single-system resolvers.
+     */
+    default Optional<VersionSpec> currentVersionByValueSetCollection(String sourceSystem, String vsCollection) {
+      return currentVersionByValueSetCollection(vsCollection);
+    }
   }
 
   /**
@@ -65,16 +81,17 @@ public final class ControlledTermVersionFreezer {
     return (ControlledTermValueConstraints) ControlledTermValueConstraints.create(
         ontologies, valueSets, classes, branches,
         constraints.defaultValue(), constraints.actions(), constraints.requiredValue(),
-        constraints.recommendedValue(), constraints.multipleChoice());
+        constraints.recommendedValue(), constraints.multipleChoice(), constraints.includeInactive());
   }
 
   private static OntologyValueConstraint freezeOntology(OntologyValueConstraint o, VersionResolver resolver) {
     if (o.version().isPresent()) {
       return o; // already pinned — idempotent
     }
-    return resolver.currentVersionByAcronym(o.acronym())
+    String sourceSystem = o.sourceSystem().orElse("bioportal");
+    return resolver.currentVersionByAcronym(sourceSystem, o.acronym())
         .map(v -> new OntologyValueConstraint(o.uri(), o.acronym(), o.name(), o.numTerms(),
-            o.iri(), o.sourceSystem(), Optional.of(v), o.links()))
+            o.iri(), o.sourceSystem(), Optional.of(v), o.links(), o.exclusions()))
         .orElse(o); // cannot resolve — leave unpinned
   }
 
@@ -82,9 +99,9 @@ public final class ControlledTermVersionFreezer {
     if (b.version().isPresent()) {
       return b;
     }
-    return resolver.currentVersionByAcronym(b.acronym())
-        .map(v -> new BranchValueConstraint(b.uri(), b.source(), b.acronym(), b.name(), b.maxDepth(),
-            b.iri(), b.sourceSystem(), Optional.of(v), b.links()))
+    String sourceSystem = b.sourceSystem().orElse("bioportal");
+    return resolver.currentVersionByAcronym(sourceSystem, b.acronym())
+        .map(v -> b.withVersion(Optional.of(v)))
         .orElse(b);
   }
 
@@ -102,9 +119,10 @@ public final class ControlledTermVersionFreezer {
     if (vs.version().isPresent()) {
       return vs;
     }
-    return resolver.currentVersionByValueSetCollection(vs.vsCollection())
+    String sourceSystem = vs.sourceSystem().orElse("bioportal");
+    return resolver.currentVersionByValueSetCollection(sourceSystem, vs.vsCollection())
         .map(v -> new ValueSetValueConstraint(vs.uri(), vs.vsCollection(), vs.name(), vs.numTerms(),
-            vs.iri(), vs.sourceSystem(), Optional.of(v), vs.links()))
+            vs.iri(), vs.sourceSystem(), Optional.of(v), vs.links(), vs.exclusions()))
         .orElse(vs);
   }
 

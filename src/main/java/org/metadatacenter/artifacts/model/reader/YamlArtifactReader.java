@@ -1,5 +1,10 @@
 package org.metadatacenter.artifacts.model.reader;
 
+import org.metadatacenter.artifacts.model.core.fields.BooleanDefaultValue;
+import org.metadatacenter.artifacts.model.core.fields.DurationDefaultValue;
+import org.metadatacenter.artifacts.model.core.fields.constraints.BooleanValueConstraints;
+import org.metadatacenter.artifacts.model.core.fields.constraints.DurationValueConstraints;
+import org.metadatacenter.artifacts.model.valueconstraint.ValueConstraintRules.TemporalRules;
 import org.metadatacenter.model.validation.TextPolicy;
 
 import static org.metadatacenter.model.ModelNodeNames.TEMPLATE_INSTANCE_ARTIFACT_KEYWORDS;
@@ -9,8 +14,12 @@ import static org.metadatacenter.model.ModelNodeNames.ELEMENT_INSTANCE_ARTIFACT_
 import org.metadatacenter.artifacts.model.core.Annotations;
 import org.metadatacenter.artifacts.model.core.ElementInstanceArtifact;
 import org.metadatacenter.artifacts.model.core.ElementSchemaArtifact;
+import org.metadatacenter.artifacts.model.core.BooleanFieldInstance;
 import org.metadatacenter.artifacts.model.core.FieldInstanceArtifact;
+import org.metadatacenter.artifacts.model.core.TermProvenance;
+import org.metadatacenter.model.validation.TermProvenancePolicy;
 import org.metadatacenter.artifacts.model.core.FieldSchemaArtifact;
+import org.metadatacenter.artifacts.model.core.TemporalField;
 import org.metadatacenter.artifacts.model.core.SchemaArtifact;
 import org.metadatacenter.artifacts.model.core.Status;
 import org.metadatacenter.artifacts.model.core.TemplateInstanceArtifact;
@@ -27,6 +36,7 @@ import org.metadatacenter.artifacts.model.core.fields.TemporalGranularity;
 import org.metadatacenter.artifacts.model.core.fields.TextDefaultValue;
 import org.metadatacenter.artifacts.model.core.fields.XsdNumericDatatype;
 import org.metadatacenter.artifacts.model.core.fields.XsdTemporalDatatype;
+import org.metadatacenter.artifacts.model.core.fields.constraints.BranchOperator;
 import org.metadatacenter.artifacts.model.core.fields.constraints.BranchValueConstraint;
 import org.metadatacenter.artifacts.model.core.fields.constraints.ClassValueConstraint;
 import org.metadatacenter.artifacts.model.core.fields.constraints.ControlledTermValueConstraints;
@@ -48,6 +58,7 @@ import org.metadatacenter.artifacts.model.core.ui.NumericFieldUi;
 import org.metadatacenter.artifacts.model.core.ui.StaticFieldUi;
 import org.metadatacenter.artifacts.model.core.ui.TemplateUi;
 import org.metadatacenter.artifacts.model.core.ui.TemporalFieldUi;
+import org.metadatacenter.artifacts.model.valueconstraint.ValueConstraintBinding;
 import org.metadatacenter.model.ModelNodeNames;
 
 import java.net.URI;
@@ -87,6 +98,7 @@ import static org.metadatacenter.artifacts.model.yaml.YamlConstants.STATIC_PAGE_
 import static org.metadatacenter.artifacts.model.yaml.YamlConstants.STATIC_RICH_TEXT;
 import static org.metadatacenter.artifacts.model.yaml.YamlConstants.STATIC_SECTION_BREAK;
 import static org.metadatacenter.artifacts.model.yaml.YamlConstants.STATIC_YOUTUBE_FIELD;
+import static org.metadatacenter.artifacts.model.yaml.YamlConstants.BOOLEAN_FIELD;
 import static org.metadatacenter.artifacts.model.yaml.YamlConstants.CHECKBOX_FIELD;
 import static org.metadatacenter.artifacts.model.yaml.YamlConstants.CLASS;
 import static org.metadatacenter.artifacts.model.yaml.YamlConstants.DATATYPE;
@@ -109,13 +121,15 @@ import static org.metadatacenter.artifacts.model.yaml.YamlConstants.SELECTED_BY_
 import static org.metadatacenter.artifacts.model.yaml.YamlConstants.SOURCE_ACRONYM;
 import static org.metadatacenter.artifacts.model.yaml.YamlConstants.SOURCE_IRI;
 import static org.metadatacenter.artifacts.model.yaml.YamlConstants.SOURCE_URI;
-import static org.metadatacenter.artifacts.model.yaml.YamlConstants.DERIVED_ONTOLOGY_ADDRESS_PREFIX;
 import static org.metadatacenter.artifacts.model.yaml.YamlConstants.SOURCE_SYSTEM;
 import static org.metadatacenter.artifacts.model.yaml.YamlConstants.SOURCE_NAME;
 import static org.metadatacenter.artifacts.model.yaml.YamlConstants.TERM_BASE_IRI;
 import static org.metadatacenter.artifacts.model.yaml.YamlConstants.TERM_BASE_LABEL;
 import static org.metadatacenter.artifacts.model.yaml.YamlConstants.TERM_MAX_DEPTH;
+import static org.metadatacenter.artifacts.model.yaml.YamlConstants.OPERATOR;
+import static org.metadatacenter.artifacts.model.yaml.YamlConstants.INCLUDE_INACTIVE;
 import static org.metadatacenter.artifacts.model.yaml.YamlConstants.TERM_COUNT;
+import static org.metadatacenter.artifacts.model.yaml.YamlConstants.EXCLUSIONS;
 import static org.metadatacenter.artifacts.model.yaml.YamlConstants.VERSION_ID;
 import static org.metadatacenter.artifacts.model.yaml.YamlConstants.VERSION_EFFECTIVE_DATE;
 import static org.metadatacenter.artifacts.model.yaml.YamlConstants.VERSION_DECLARED_VERSION;
@@ -177,6 +191,7 @@ import static org.metadatacenter.artifacts.model.yaml.YamlConstants.SINGLE_SELEC
 import static org.metadatacenter.artifacts.model.yaml.YamlConstants.STATUS;
 import static org.metadatacenter.artifacts.model.yaml.YamlConstants.TEMPLATE;
 import static org.metadatacenter.artifacts.model.yaml.YamlConstants.TEMPORAL_FIELD;
+import static org.metadatacenter.artifacts.model.yaml.YamlConstants.TEMPORAL_RULES;
 import static org.metadatacenter.artifacts.model.yaml.YamlConstants.TEXT_AREA_FIELD;
 import static org.metadatacenter.artifacts.model.yaml.YamlConstants.TEXT_FIELD;
 import static org.metadatacenter.artifacts.model.yaml.YamlConstants.TYPE;
@@ -251,9 +266,10 @@ public class YamlArtifactReader implements ArtifactReader<LinkedHashMap<String, 
   /**
    * @param isCompact when {@code true}, accept compact-form YAML as authored against the
    *   matching {@link org.metadatacenter.artifacts.model.renderer.YamlArtifactRenderer}
-   *   compact output. Currently this means: tolerate an absent {@code modelVersion} key
-   *   and default it to {@link ModelNodeNames#MODEL_VERSION}. A present-but-wrong value
-   *   is still rejected.
+   *   compact output. Currently this means: tolerate an absent {@code modelVersion} key. A
+   *   present value is still checked against the version the artifact's content requires,
+   *   {@code 1.7.0} for one holding a value-constraint binding and
+   *   {@link ModelNodeNames#MODEL_VERSION} otherwise.
    */
   public YamlArtifactReader(boolean isCompact)
   {
@@ -313,8 +329,9 @@ public class YamlArtifactReader implements ArtifactReader<LinkedHashMap<String, 
     if (!artifactType.equals(TEMPLATE))
       throw new ArtifactParseException("invalid artifact type " + artifactType + "; should be " + TEMPLATE, TYPE, path);
 
-    checkSchemaArtifactModelVersion(sourceNode, path);
+    Optional<Version> declaredModelVersion = checkSchemaArtifactModelVersion(sourceNode, path);
     TemplateSchemaArtifact artifact = readTemplateSchemaArtifact(sourceNode, path);
+    ValueConstraintBindingReader.checkModelVersion(declaredModelVersion, artifact, MODEL_VERSION, path);
     YamlKeyTracking.requireUsed(sourceNode);
     return artifact;
   }
@@ -354,8 +371,9 @@ public class YamlArtifactReader implements ArtifactReader<LinkedHashMap<String, 
     if (!artifactType.equals(ELEMENT))
       throw new ArtifactParseException("invalid artifact type " + artifactType + "; should be " + ELEMENT, TYPE, path);
 
-    checkSchemaArtifactModelVersion(sourceNode, path);
+    Optional<Version> declaredModelVersion = checkSchemaArtifactModelVersion(sourceNode, path);
     ElementSchemaArtifact artifact = readElementSchemaArtifact(sourceNode, path);
+    ValueConstraintBindingReader.checkModelVersion(declaredModelVersion, artifact, MODEL_VERSION, path);
     YamlKeyTracking.requireUsed(sourceNode);
     return artifact;
   }
@@ -371,7 +389,7 @@ public class YamlArtifactReader implements ArtifactReader<LinkedHashMap<String, 
    *   - type: ontology
    *     sourceAcronym: DOID
    *     sourceName: Human Disease Ontology
-   *     sourceUri: https://data.bioontology.org/ontologies/DOID
+   *     sourceIri: http://purl.obolibrary.org/obo/doid
    *   - type: branch
    *     sourceAcronym: DPCO
    *     sourceName: Diabetes Pharmacology Ontology
@@ -392,8 +410,9 @@ public class YamlArtifactReader implements ArtifactReader<LinkedHashMap<String, 
     String path = "/";
     rejectNullAndEmptyValues(sourceNode, path, true);
 
-    checkSchemaArtifactModelVersion(sourceNode, path);
+    Optional<Version> declaredModelVersion = checkSchemaArtifactModelVersion(sourceNode, path);
     FieldSchemaArtifact artifact = readFieldSchemaArtifact(sourceNode, path);
+    ValueConstraintBindingReader.checkModelVersion(declaredModelVersion, artifact, MODEL_VERSION, path);
     YamlKeyTracking.requireUsed(sourceNode);
     return artifact;
   }
@@ -525,6 +544,10 @@ public class YamlArtifactReader implements ArtifactReader<LinkedHashMap<String, 
         Object type = map.get(TYPE);
         if (schema && key.equals("extensions") && type instanceof String schemaType
           && (schemaType.equals(TEMPLATE) || schemaType.equals(ELEMENT) || FIELD_TYPES.contains(schemaType))) continue;
+        if (!schema && key.equals(VALUE) && entry.getValue() == null) {
+          Object datatype = map.get(DATATYPE);
+          if (datatype instanceof String name && ValueConstraintRulesReader.isBoolean(name)) continue;
+        }
         // Retain the literal shape when a field has label metadata but an explicit null value.
         if (!schema && key.equals(VALUE) && entry.getValue() == null
           && (map.get(LABEL) instanceof String || map.get(PREF_LABEL) instanceof String
@@ -760,11 +783,21 @@ public class YamlArtifactReader implements ArtifactReader<LinkedHashMap<String, 
         throw new ArtifactParseException("Value must be a valid nonempty IRI", ID, path);
       }
     }
+    if (jsonLdTypes.contains(BooleanFieldInstance.TYPE)) {
+      Object value = sourceNode.get(VALUE);
+      if (!(sourceNode.get(DATATYPE) instanceof String) || !sourceNode.keySet().equals(Set.of(DATATYPE, VALUE))
+          || (value != null && !(value instanceof Boolean)))
+        throw new ArtifactParseException("Expected only xsd:boolean and a Boolean or null value", VALUE, path);
+      return BooleanFieldInstance.create(jsonLdTypes, Optional.ofNullable((Boolean)value));
+    }
+    if (!jsonLdTypes.isEmpty() && sourceNode.get(VALUE) instanceof Boolean)
+      throw new ArtifactParseException("Conflicting Boolean datatype", DATATYPE, path);
     Optional<String> jsonLdValue = readScalarAsString(sourceNode, path, VALUE);
     Optional<String> label = readString(sourceNode, path, LABEL, true);
     Optional<String> notation = readString(sourceNode, path, NOTATION, true);
     Optional<String> preferredLabel = readString(sourceNode, path, PREF_LABEL, true);
     Optional<String> language = readString(sourceNode, path, LANGUAGE);
+    TermProvenance provenance = readTermProvenance(sourceNode, path, jsonLdId.isPresent());
 
     // Say whether the document wrote a value key, rather than letting the overload assume it did.
     // A controlled-term field holding only a label writes no `value:`, and its sub-schema allows no
@@ -772,7 +805,44 @@ public class YamlArtifactReader implements ArtifactReader<LinkedHashMap<String, 
     // label — a shape that is neither of the two empty forms and one the field's own sub-schema
     // rejects.
     return FieldInstanceArtifact.createWithIri(jsonLdTypes, jsonLdId, jsonLdValue, label, notation,
-      preferredLabel, language, sourceNode.containsKey(VALUE));
+      preferredLabel, language, sourceNode.containsKey(VALUE), Set.of(), provenance);
+  }
+
+  /**
+   * Where the term a field value holds came from, as the JSON reader reads it: {@code sourceSystem},
+   * {@code sourceIri} and a {@code version} map, each optional, each beside an {@code id} only. The
+   * version is always a map here, since an instance records the release a term was picked from, and
+   * its labels must be strings: an unquoted date or number is refused rather than converted.
+   */
+  private TermProvenance readTermProvenance(LinkedHashMap<String, Object> sourceNode, String path, boolean holdsTerm)
+  {
+    for (String key : TermProvenancePolicy.KEYS) {
+      if (sourceNode.containsKey(key) && !holdsTerm)
+        throw new ArtifactParseException("Vocabulary provenance requires a term id", key, path);
+    }
+    Optional<String> sourceSystem = readString(sourceNode, path, SOURCE_SYSTEM, false);
+    Optional<String> sourceIri = readString(sourceNode, path, SOURCE_IRI, false);
+    if (sourceIri.isPresent()) {
+      try {
+        org.metadatacenter.model.validation.IriReference.toUri(sourceIri.get());
+      } catch (java.net.URISyntaxException | IllegalArgumentException e) {
+        throw new ArtifactParseException("Value must be a valid nonempty IRI", SOURCE_IRI, path);
+      }
+    }
+    Optional<VersionSpec> version = Optional.empty();
+    if (sourceNode.containsKey(VERSION)) {
+      if (!(sourceNode.get(VERSION) instanceof LinkedHashMap<?, ?>))
+        throw new ArtifactParseException("A term's version must be a map", VERSION, path);
+      @SuppressWarnings("unchecked")
+      LinkedHashMap<String, Object> versionMap = (LinkedHashMap<String, Object>) sourceNode.get(VERSION);
+      String versionPath = below(path, VERSION);
+      String id = readRequiredString(versionMap, versionPath, VERSION_ID, false);
+      if (TextPolicy.isBlank(id))
+        throw new ArtifactParseException("A version id must not be blank", VERSION_ID, versionPath);
+      version = Optional.of(new VersionSpec(id, readString(versionMap, versionPath, VERSION_EFFECTIVE_DATE),
+        readString(versionMap, versionPath, VERSION_DECLARED_VERSION)));
+    }
+    return TermProvenance.of(sourceSystem.orElse(null), sourceIri.orElse(null), version.orElse(null));
   }
 
   /**
@@ -977,7 +1047,9 @@ public class YamlArtifactReader implements ArtifactReader<LinkedHashMap<String, 
     @Nullable LinkedHashMap<String, Object> configNode = isRootPath(path) ? null
       : readChildNode(sourceNode, path, CONFIGURATION);
     FieldUi fieldUi = readFieldUi(sourceNode, path, fieldInputType, configNode);
-    Optional<ValueConstraints> valueConstraints = readValueConstraints(sourceNode, path, fieldInputType, configNode);
+    Optional<ValueConstraintBinding> valueConstraintBinding = ValueConstraintBindingReader.yaml(sourceNode, path);
+    Optional<ValueConstraints> valueConstraints = readValueConstraints(sourceNode, path, fieldInputType, configNode,
+      fieldUi, valueConstraintBinding.isPresent());
     Optional<String> preferredLabel = readString(sourceNode, path, PREF_LABEL);
     List<String> alternateLabels = readStringArray(sourceNode, path, ALT_LABEL);
     Optional<String> language = readString(sourceNode, path, LANGUAGE);
@@ -995,10 +1067,12 @@ public class YamlArtifactReader implements ArtifactReader<LinkedHashMap<String, 
     Optional<Integer> maxItems = bounded ? readInteger(configSource, path, MAX_ITEMS) : Optional.empty();
     Optional<URI> propertyUri = readAbsoluteUri(configSource, path, PROPERTY_IRI);
 
-    return FieldSchemaArtifact.create(internalName, internalDescription, jsonLdContext, jsonLdTypes, jsonLdId,
-      fieldName, description, identifier, version, status, previousVersion, derivedFrom, isMultiple, minItems, maxItems,
-      propertyUri, createdBy, modifiedBy, createdOn, lastUpdatedOn, preferredLabel, alternateLabels, language, fieldUi,
-      valueConstraints, annotations).withExtensions(SchemaExtensionReader.yaml(sourceNode));
+    FieldSchemaArtifact field = FieldSchemaArtifact.create(internalName, internalDescription, jsonLdContext,
+      jsonLdTypes, jsonLdId, fieldName, description, identifier, version, status, previousVersion, derivedFrom,
+      isMultiple, minItems, maxItems, propertyUri, createdBy, modifiedBy, createdOn, lastUpdatedOn, preferredLabel,
+      alternateLabels, language, fieldUi, valueConstraints, annotations)
+      .withExtensions(SchemaExtensionReader.yaml(sourceNode));
+    return ValueConstraintBindingReader.bind(field, valueConstraintBinding, path);
   }
 
   private TemplateUi readTemplateUi(LinkedHashMap<String, Object> sourceNode, String path,
@@ -1112,14 +1186,34 @@ public class YamlArtifactReader implements ArtifactReader<LinkedHashMap<String, 
     Optional<Integer> height = sized ? readIntegerFromConfigOrField(configNode, sourceNode, path, HEIGHT) : Optional.empty();
 
     if (fieldInputType.isTemporal()) {
-      TemporalGranularity temporalGranularity = readTemporalGranularity(sourceNode, path, GRANULARITY);
+
       Optional<InputTimeFormat> inputTimeFormat = readInputTimeFormat(sourceNode, path, INPUT_TIME_FORMAT);
       // A field may state that its values carry a time zone, state that they do not, or state nothing,
       // and its JSON keeps the three apart. The renderer writes the key whenever the field states it,
       // so an absent key states nothing, as an absent `timezoneEnabled` does in the JSON.
       Optional<Boolean> timeZoneEnabled = readOptionalBoolean(sourceNode, path, INPUT_TIME_ZONE);
 
-      return TemporalFieldUi.create(temporalGranularity, inputTimeFormat, timeZoneEnabled, hidden,
+      Optional<Boolean> zone = readOptionalBoolean(sourceNode, path, "timezoneEnabled");
+      if (sourceNode.containsKey("timezoneEnabled") && zone.isEmpty())
+        throw new ArtifactParseException("Expected Boolean timezoneEnabled", "timezoneEnabled", path);
+      if (zone.isPresent() && timeZoneEnabled.isPresent() && !zone.equals(timeZoneEnabled))
+        throw new ArtifactParseException("Conflicting inputTimeZone and timezoneEnabled", "timezoneEnabled", path);
+      // Both profiles use granularity. A date has no timezone key to identify the inline rule profile.
+      if (sourceNode.containsKey(TEMPORAL_RULES) && (!Boolean.TRUE.equals(sourceNode.get(TEMPORAL_RULES))
+        || sourceNode.containsKey("constraint") || zone.isPresent() || timeZoneEnabled.isPresent()))
+        throw new ArtifactParseException("Expected temporalRules: true only on inline fields without a timezone setting",
+          TEMPORAL_RULES, path);
+      if (sourceNode.containsKey("constraint") && !sourceNode.containsKey(GRANULARITY)) {
+        if (zone.isPresent() || timeZoneEnabled.isPresent())
+          throw new ArtifactParseException("Cannot override a bound timezone", "timezoneEnabled", path);
+        var builder = TemporalFieldUi.builder().withHidden(hidden).withContinuePreviousLine(continuePreviousLine);
+        inputTimeFormat.ifPresent(builder::withInputTimeFormat);
+        return builder.buildBound();
+      }
+      if (sourceNode.containsKey("constraint") && zone.isPresent())
+        throw new ArtifactParseException("Cannot override a bound timezone", "timezoneEnabled", path);
+      TemporalGranularity temporalGranularity = readTemporalGranularity(sourceNode, path, GRANULARITY);
+      return TemporalFieldUi.create(temporalGranularity, inputTimeFormat, zone.or(() -> timeZoneEnabled), hidden,
         continuePreviousLine);
     } else if (fieldInputType.isNumeric()) {
       return NumericFieldUi.create(hidden, continuePreviousLine);
@@ -1141,7 +1235,7 @@ public class YamlArtifactReader implements ArtifactReader<LinkedHashMap<String, 
    * {@code configuration:} sub-block (when this field is a child of a template or element).
    */
   private Optional<ValueConstraints> readValueConstraints(LinkedHashMap<String, Object> sourceNode, String path,
-    FieldInputType fieldInputType, @Nullable LinkedHashMap<String, Object> configNode)
+    FieldInputType fieldInputType, @Nullable LinkedHashMap<String, Object> configNode, FieldUi fieldUi, boolean bound)
   {
     // Only where the type records one, which is what the renderer now writes. Honouring a
     // requirement found on an attribute-value field in an older document would put one in the model
@@ -1177,7 +1271,26 @@ public class YamlArtifactReader implements ArtifactReader<LinkedHashMap<String, 
 
     // Each key below is read only for the field types that have it, so a document stating one for
     // another type, a unit on a text field say, is refused rather than read and dropped.
-    if (fieldInputType == FieldInputType.NUMERIC) {
+    if (fieldInputType.isBoolean()) {
+      if (!bound && !ValueConstraintRulesReader.isBoolean(readString(sourceNode, path, DATATYPE).orElse("")))
+        throw new ArtifactParseException("Expected xsd:boolean", DATATYPE, path);
+      Object value = sourceNode.get(DEFAULT);
+      if (sourceNode.containsKey(DEFAULT) && !(value instanceof Boolean))
+        throw new ArtifactParseException("Expected a Boolean default", DEFAULT, path);
+      return Optional.of(BooleanValueConstraints.create(new org.metadatacenter.artifacts.model.valueconstraint.ValueConstraintRules.BooleanRules(),
+        Optional.ofNullable((Boolean)value).map(BooleanDefaultValue::new), requiredValue, recommendedValue, false));
+    }
+    if (fieldInputType.isDuration()) {
+      if (!bound && !ValueConstraintRulesReader.isDuration(readString(sourceNode, path, DATATYPE).orElse("")))
+        throw new ArtifactParseException("Expected xsd:duration", DATATYPE, path);
+      for (String key : ValueConstraintRulesReader.DURATION_KEYS)
+        if (sourceNode.containsKey(key) && sourceNode.get(key) == null)
+          throw new ArtifactParseException("Expected a duration rule", key, path);
+      if (sourceNode.containsKey(DEFAULT) && sourceNode.get(DEFAULT) == null)
+        throw new ArtifactParseException("Expected a duration default", DEFAULT, path);
+      return Optional.of(DurationValueConstraints.create(ValueConstraintRulesReader.duration(sourceNode, path),
+        readString(sourceNode, path, DEFAULT).map(DurationDefaultValue::new), requiredValue, recommendedValue, false));
+    } else if (fieldInputType == FieldInputType.NUMERIC) {
       Optional<XsdNumericDatatype> numberType = readNumberType(sourceNode, path, DATATYPE);
       Optional<String> unitOfMeasure = readString(sourceNode, path, UNIT);
       Optional<Number> minValue = readNumber(sourceNode, path, MIN_VALUE);
@@ -1189,7 +1302,19 @@ public class YamlArtifactReader implements ArtifactReader<LinkedHashMap<String, 
     } else if (fieldInputType == FieldInputType.TEMPORAL) {
       Optional<XsdTemporalDatatype> temporalType = readTemporalType(sourceNode, path, DATATYPE);
       Optional<TemporalDefaultValue> temporalDefaultValue = readTemporalDefaultValue(sourceNode, path);
-      return Optional.of(TemporalValueConstraints.create(temporalType.orElse(XsdTemporalDatatype.DATETIME),
+      // A bound field states no datatype, which the binding reader has checked, so its temporal type is the
+      // placeholder its own presentation and default select until a projection supplies the revision's.
+      XsdTemporalDatatype placeholder = bound
+        ? TemporalField.unresolvedTemporalType(fieldUi.asTemporalFieldUi(), temporalDefaultValue)
+        : XsdTemporalDatatype.DATETIME;
+      if (sourceNode.containsKey("timezoneEnabled") || sourceNode.containsKey(TEMPORAL_RULES)) {
+        var ui = fieldUi.asTemporalFieldUi();
+        TemporalRules rules = new TemporalRules(temporalType.orElse(placeholder), Optional.of(ui.temporalGranularity()),
+          readOptionalBoolean(sourceNode, path, "timezoneEnabled"));
+        return Optional.of(TemporalValueConstraints.create(rules, temporalDefaultValue, requiredValue, recommendedValue,
+          multipleChoice));
+      }
+      return Optional.of(TemporalValueConstraints.create(temporalType.orElse(placeholder),
         temporalDefaultValue, requiredValue, recommendedValue, multipleChoice));
     } else if (fieldInputType.isIri()) {
       // LINK and the ext-* identifier fields (ROR, ORCID, PFAS, RRID, PubMed, NIH grant id,
@@ -1213,7 +1338,7 @@ public class YamlArtifactReader implements ArtifactReader<LinkedHashMap<String, 
       Optional<ControlledTermDefaultValue> controlledTermDefaultValue = readControlledTermDefaultValue(sourceNode, path);
       return Optional.of(
         ControlledTermValueConstraints.create(ontologies, valueSets, classes, branches, controlledTermDefaultValue,
-          actions, requiredValue, recommendedValue, multipleChoice));
+          actions, requiredValue, recommendedValue, multipleChoice, readIncludeInactive(sourceNode, path)));
     } else {
       boolean isText = fieldInputType == FieldInputType.TEXTFIELD;
       boolean hasLength = isText || fieldInputType == FieldInputType.TEXTAREA;
@@ -1421,6 +1546,8 @@ public class YamlArtifactReader implements ArtifactReader<LinkedHashMap<String, 
     if (inputTypeString.equals(CONTROLLED_TERM_FIELD)) return FieldInputType.TEXTFIELD;
     if (inputTypeString.equals(TEXT_AREA_FIELD)) return FieldInputType.TEXTAREA;
     if (inputTypeString.equals(NUMERIC_FIELD)) return FieldInputType.NUMERIC;
+    if (inputTypeString.equals(BOOLEAN_FIELD)) return FieldInputType.BOOLEAN;
+    if (inputTypeString.equals("duration-field")) return FieldInputType.DURATION;
     if (inputTypeString.equals(TEMPORAL_FIELD)) return FieldInputType.TEMPORAL;
     if (inputTypeString.equals(RADIO_FIELD)) return FieldInputType.RADIO;
     if (inputTypeString.equals(CHECKBOX_FIELD)) return FieldInputType.CHECKBOX;
@@ -1717,22 +1844,39 @@ public class YamlArtifactReader implements ArtifactReader<LinkedHashMap<String, 
       String acronym = readRequiredString(entry, path, SOURCE_ACRONYM, false);
       String name = readRequiredString(entry, path, SOURCE_NAME, false);
       Optional<Integer> numTerms = readInteger(entry, path, TERM_COUNT);
-      URI uri = readAbsoluteUri(entry, path, SOURCE_URI).orElseGet(() -> deriveOntologyUri(acronym));
+      Optional<URI> uri = readAbsoluteUri(entry, path, SOURCE_URI);
       return new OntologyValueConstraint(uri, acronym, name, numTerms,
-        readUri(entry, path, SOURCE_IRI), readString(entry, path, SOURCE_SYSTEM), readVersion(entry, path), readLinks(entry, path));
+        readUri(entry, path, SOURCE_IRI), readString(entry, path, SOURCE_SYSTEM), readVersion(entry, path), readLinks(entry, path),
+        readExclusions(entry, path));
     });
   }
 
   /**
-   * Derive an ontology's service address from its acronym, for an entry that states none. The model, and
-   * the JSON Schema it renders to, require the address. BioPortal serves every ontology at
-   * {@code https://data.bioontology.org/ontologies/{ACRONYM}}, so the writer leaves out a BioPortal
-   * address for the entry's acronym, in whichever form it was stored, and states an address outside
-   * BioPortal, such as one under {@code purl.obolibrary.org}.
+   * Read the per-source exclusion list of an ontology or value-set entry: distinct absolute term IRIs in document
+   * order. The key is looked up without tracking, so an entry that omits it asks for the same keys as before.
    */
-  private static URI deriveOntologyUri(String acronym)
+  private List<URI> readExclusions(LinkedHashMap<String, Object> entry, String path)
   {
-    return URI.create(DERIVED_ONTOLOGY_ADDRESS_PREFIX + acronym);
+    if (!YamlKeyTracking.untracked(() -> entry.containsKey(EXCLUSIONS)))
+      return List.of();
+    Object value = entry.get(EXCLUSIONS);
+    if (!(value instanceof List<?> items) || items.isEmpty())
+      throw new ArtifactParseException("Exclusions must be a non-empty list of IRIs", EXCLUSIONS, path);
+    List<URI> exclusions = new ArrayList<>();
+    for (int i = 0; i < items.size(); i++) {
+      if (!(items.get(i) instanceof String text))
+        throw new ArtifactParseException("Exclusion at index " + i + " must be an IRI string", EXCLUSIONS, path);
+      URI exclusion;
+      try {
+        exclusion = IriSyntax.absolute(text);
+      } catch (URISyntaxException e) {
+        throw new ArtifactParseException("Exclusion at index " + i + " must be an absolute IRI", EXCLUSIONS, path);
+      }
+      if (exclusions.contains(exclusion))
+        throw new ArtifactParseException("Exclusion " + exclusion + " is repeated", EXCLUSIONS, path);
+      exclusions.add(exclusion);
+    }
+    return List.copyOf(exclusions);
   }
 
   private List<ClassValueConstraint> readClassValueConstraints(LinkedHashMap<String, Object> sourceNode, String path)
@@ -1759,7 +1903,8 @@ public class YamlArtifactReader implements ArtifactReader<LinkedHashMap<String, 
       URI uri = readRequiredAbsoluteUri(entry, path, TERM_BASE_IRI);
       Optional<Integer> numTerms = readInteger(entry, path, TERM_COUNT);
       return new ValueSetValueConstraint(uri, acronym, name, numTerms,
-        readUri(entry, path, SOURCE_IRI), readString(entry, path, SOURCE_SYSTEM), readVersion(entry, path), readLinks(entry, path));
+        readUri(entry, path, SOURCE_IRI), readString(entry, path, SOURCE_SYSTEM), readVersion(entry, path), readLinks(entry, path),
+        readExclusions(entry, path));
     });
   }
 
@@ -1772,8 +1917,39 @@ public class YamlArtifactReader implements ArtifactReader<LinkedHashMap<String, 
       URI uri = readRequiredAbsoluteUri(entry, path, TERM_BASE_IRI);
       Optional<Integer> maxDepth = readInteger(entry, path, TERM_MAX_DEPTH);
       return new BranchValueConstraint(uri, ontologyName, acronym, termLabel, maxDepth.orElse(0),
-        readUri(entry, path, SOURCE_IRI), readString(entry, path, SOURCE_SYSTEM), readVersion(entry, path), readLinks(entry, path));
+        readUri(entry, path, SOURCE_IRI), readString(entry, path, SOURCE_SYSTEM), readVersion(entry, path), readLinks(entry, path),
+        readBranchOperator(entry, path));
     });
+  }
+
+  /**
+   * A branch's hierarchy operator. Absent means is-a; a present operator is one of the defined tokens. The key is
+   * looked up without tracking, so an entry that omits it asks for the same keys as before.
+   */
+  private Optional<BranchOperator> readBranchOperator(LinkedHashMap<String, Object> entry, String path)
+  {
+    if (!YamlKeyTracking.untracked(() -> entry.containsKey(OPERATOR)))
+      return Optional.empty();
+    Object value = entry.get(OPERATOR);
+    if (!(value instanceof String text))
+      throw new ArtifactParseException("A branch operator is a string: is-a, descendant-of or descendant-leaf",
+        OPERATOR, path);
+    return Optional.of(BranchOperator.fromText(text).orElseThrow(() -> new ArtifactParseException(
+      "Unknown branch operator \"" + text + "\"; should be is-a, descendant-of or descendant-leaf", OPERATOR, path)));
+  }
+
+  /**
+   * A controlled-term field's inactive-term flag. Absent means false; a present flag is a Boolean. The key is looked
+   * up without tracking, so a field that omits it asks for the same keys as before.
+   */
+  private boolean readIncludeInactive(LinkedHashMap<String, Object> sourceNode, String path)
+  {
+    if (!YamlKeyTracking.untracked(() -> sourceNode.containsKey(INCLUDE_INACTIVE)))
+      return false;
+    Object value = sourceNode.get(INCLUDE_INACTIVE);
+    if (!(value instanceof Boolean flag))
+      throw new ArtifactParseException("includeInactive is a Boolean", INCLUDE_INACTIVE, path);
+    return flag;
   }
 
   /** Reads the version triple: absent or a plain string ({@code latest}) ⇒ latest (empty); a map ⇒ a
@@ -1996,17 +2172,20 @@ public class YamlArtifactReader implements ArtifactReader<LinkedHashMap<String, 
 
       // The document states the model version it is written against. A writer states each child's
       // too, and a hand-written child may leave it to the document; one that states it states this one.
+      Optional<Version> declaredModelVersion = Optional.empty();
       if ((childType.equals(ELEMENT) || FIELD_TYPES.contains(childType)) && childNode.containsKey(MODEL_VERSION))
-        checkSchemaArtifactModelVersion(childNode, childPath);
+        declaredModelVersion = checkSchemaArtifactModelVersion(childNode, childPath);
 
       if (childType.equals(ELEMENT)) {
         ElementSchemaArtifact element = readElementSchemaArtifact(childNode, childPath);
+        ValueConstraintBindingReader.checkModelVersion(declaredModelVersion, element, MODEL_VERSION, childPath);
         elementSchemas.put(childKey, element);
         order.add(childKey);
         propertyLabels.put(childKey, overrideLabel != null ? overrideLabel : element.name());
         propertyDescriptions.put(childKey, overrideDescription != null ? overrideDescription : element.description());
       } else if (FIELD_TYPES.contains(childType)) {
         FieldSchemaArtifact field = readFieldSchemaArtifact(childNode, childPath);
+        ValueConstraintBindingReader.checkModelVersion(declaredModelVersion, field, MODEL_VERSION, childPath);
         fieldSchemas.put(childKey, field);
         order.add(childKey);
         propertyLabels.put(childKey, overrideLabel != null ? overrideLabel : field.name());
@@ -2017,17 +2196,22 @@ public class YamlArtifactReader implements ArtifactReader<LinkedHashMap<String, 
     }
   }
 
-  private void checkSchemaArtifactModelVersion(LinkedHashMap<String, Object> sourceNode, String path)
+  /**
+   * The model version the document states, when it is one the reader knows. Whether it is the one the artifact's
+   * content requires is checked once the artifact is read.
+   */
+  private Optional<Version> checkSchemaArtifactModelVersion(LinkedHashMap<String, Object> sourceNode, String path)
   {
     if (isCompact && !sourceNode.containsKey(MODEL_VERSION))
-      return;
+      return Optional.empty();
 
     Version artifactModelVersion = readRequiredVersion(sourceNode, path, MODEL_VERSION);
 
-    if (!artifactModelVersion.equals(modelVersion)) {
+    if (!ValueConstraintBindingReader.isKnownModelVersion(artifactModelVersion)) {
       throw new ArtifactParseException("Expecting model version " + modelVersion + ", got " + artifactModelVersion,
         MODEL_VERSION, path);
     }
+    return Optional.of(artifactModelVersion);
   }
 
 }

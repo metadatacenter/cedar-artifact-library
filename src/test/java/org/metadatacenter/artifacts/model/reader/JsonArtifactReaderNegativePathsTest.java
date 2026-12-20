@@ -26,6 +26,7 @@ import org.metadatacenter.artifacts.model.renderer.JsonArtifactRenderer;
 import java.net.URI;
 import java.util.List;
 import java.util.Map;
+import java.util.Objects;
 import java.util.function.Function;
 import java.util.function.Supplier;
 import java.util.stream.Stream;
@@ -97,7 +98,7 @@ public class JsonArtifactReaderNegativePathsTest
 
     ArtifactParseException ex = assertThrows(ArtifactParseException.class,
       () -> reader.readTemplateSchemaArtifact(node));
-    assertTrue(ex.getMessage().contains("template"));
+    assertTrue(Objects.requireNonNull(ex.getMessage()).contains("template"));
   }
 
   @Test public void testReadFieldThrowsOnMissingSchemaName()
@@ -368,7 +369,7 @@ public class JsonArtifactReaderNegativePathsTest
 
     ArtifactParseException ex = assertThrows(ArtifactParseException.class,
       () -> reader.readFieldSchemaArtifact(node));
-    assertTrue(ex.getMessage().contains("not-a-version"));
+    assertTrue(Objects.requireNonNull(ex.getMessage()).contains("not-a-version"));
   }
 
   @Test public void testReadTemplateInstanceThrowsOnMissingIsBasedOn()
@@ -391,7 +392,7 @@ public class JsonArtifactReaderNegativePathsTest
 
     ArtifactParseException ex = assertThrows(ArtifactParseException.class,
       () -> reader.readTemplateInstanceArtifact(node));
-    assertTrue(ex.getMessage().contains("Duplicate attribute-value"));
+    assertTrue(Objects.requireNonNull(ex.getMessage()).contains("Duplicate attribute-value"));
   }
 
   @Test public void testReadElementThrowsOnMissingProperties()
@@ -420,7 +421,7 @@ public class JsonArtifactReaderNegativePathsTest
 
     ArtifactParseException ex = assertThrows(ArtifactParseException.class,
       () -> JsonNodeReaders.readInteger(node, "/", "n"));
-    assertTrue(ex.getMessage().contains("integer"));
+    assertTrue(Objects.requireNonNull(ex.getMessage()).contains("integer"));
   }
 
   @Test public void testReadBooleanRejectsStringTrue()
@@ -430,7 +431,7 @@ public class JsonArtifactReaderNegativePathsTest
 
     ArtifactParseException ex = assertThrows(ArtifactParseException.class,
       () -> JsonNodeReaders.readBoolean(node, "/", "flag", false));
-    assertTrue(ex.getMessage().contains("boolean"));
+    assertTrue(Objects.requireNonNull(ex.getMessage()).contains("boolean"));
   }
 
   @Test public void testReadOffsetDateTimeRejectsMalformedString()
@@ -451,7 +452,7 @@ public class JsonArtifactReaderNegativePathsTest
 
     ArtifactParseException ex = assertThrows(ArtifactParseException.class,
       () -> reader.readTemplateSchemaArtifact(node));
-    assertTrue(ex.getMessage().toLowerCase().contains("properties"));
+    assertTrue(Objects.requireNonNull(ex.getMessage()).toLowerCase().contains("properties"));
   }
 
   @Test public void testReadFieldThrowsOnUnknownInputType()
@@ -461,7 +462,7 @@ public class JsonArtifactReaderNegativePathsTest
 
     ArtifactParseException ex = assertThrows(ArtifactParseException.class,
       () -> reader.readFieldSchemaArtifact(node));
-    assertTrue(ex.getMessage().contains("not-a-real-input-type"));
+    assertTrue(Objects.requireNonNull(ex.getMessage()).contains("not-a-real-input-type"));
   }
 
   @Test public void testReadFieldThrowsOnMissingUi()
@@ -499,7 +500,7 @@ public class JsonArtifactReaderNegativePathsTest
         parent.withObject("/properties").set(key, declaration);
         ArtifactParseException ex = assertThrows(ArtifactParseException.class,
             () -> reader.readTemplateSchemaArtifact(parent));
-        assertTrue(ex.getMessage().contains("reserved instance property name"), ex.getMessage());
+        assertTrue(Objects.requireNonNull(ex.getMessage()).contains("reserved instance property name"), ex.getMessage());
         assertTrue(ex.getPath().endsWith("/properties/" + key), ex.getMessage());
       }
     }
@@ -581,7 +582,7 @@ public class JsonArtifactReaderNegativePathsTest
 
     ArtifactParseException thrown = assertThrows(ArtifactParseException.class,
       () -> reader.readTemplateInstanceArtifact(instance));
-    assertTrue(thrown.getMessage().contains("empty string is not a URI"), thrown.getMessage());
+    assertTrue(Objects.requireNonNull(thrown.getMessage()).contains("empty string is not a URI"), thrown.getMessage());
   }
 
   @Test public void aRepeatedChildMixingElementAndFieldEntriesIsRefused() throws Exception
@@ -609,7 +610,7 @@ public class JsonArtifactReaderNegativePathsTest
     // Empty and identifier-only entries carry nothing of a field's, and stay occurrences of the element.
     var instance = reader.readTemplateInstanceArtifact(
         instanceWithItems("[" + element + ",{\"@id\":\"https://example.org/occurrence\"},{}]"));
-    assertEquals(3, instance.multiInstanceElementInstances().get("items").size());
+    assertEquals(3, Objects.requireNonNull(instance.multiInstanceElementInstances().get("items")).size());
   }
 
   @Test public void anObjectWithoutContextCarryingAChildIsRefused() throws Exception
@@ -651,9 +652,9 @@ public class JsonArtifactReaderNegativePathsTest
     String element = "{\"@context\":{\"f\":\"https://example.org/p\"},\"f\":{\"@value\":\"a\"}}";
     var instance = reader.readTemplateInstanceArtifact(
         instanceWithItems("[{\"@id\":\"https://example.org/occurrence\"}," + element + ",{}]"));
-    assertEquals(3, instance.multiInstanceElementInstances().get("items").size());
-    assertEquals("https://example.org/occurrence",
-        instance.multiInstanceElementInstances().get("items").get(0).jsonLdId().orElseThrow().toString());
+    var items = Objects.requireNonNull(instance.multiInstanceElementInstances().get("items"));
+    assertEquals(3, items.size());
+    assertEquals("https://example.org/occurrence", items.get(0).jsonLdId().orElseThrow().toString());
   }
 
   @Test public void whatSitsBesideAFieldValueStaysReadable() throws Exception
@@ -679,10 +680,12 @@ public class JsonArtifactReaderNegativePathsTest
 
     assertTrue(read.annotations().isPresent());
     assertEquals("v1",
-        read.attributeValueFieldInstanceGroups().get("Extra").get("Extra1").jsonLdValue().orElseThrow());
-    assertEquals("disease", read.singleInstanceFieldInstances().get("Term").label().orElseThrow());
-    assertEquals("a", read.singleInstanceFieldInstances().get("Legacy").jsonLdValue().orElseThrow());
-    assertEquals("a", read.singleInstanceElementInstances().get("Section").singleInstanceFieldInstances().get("f")
+        Objects.requireNonNull(Objects.requireNonNull(read.attributeValueFieldInstanceGroups().get("Extra")).get("Extra1"))
+            .jsonLdValue().orElseThrow());
+    assertEquals("disease", Objects.requireNonNull(read.singleInstanceFieldInstances().get("Term")).label().orElseThrow());
+    assertEquals("a", Objects.requireNonNull(read.singleInstanceFieldInstances().get("Legacy")).jsonLdValue().orElseThrow());
+    assertEquals("a", Objects.requireNonNull(
+            Objects.requireNonNull(read.singleInstanceElementInstances().get("Section")).singleInstanceFieldInstances().get("f"))
         .jsonLdValue().orElseThrow());
   }
 
@@ -734,6 +737,6 @@ public class JsonArtifactReaderNegativePathsTest
 
     ArtifactParseException thrown = assertThrows(ArtifactParseException.class,
       () -> reader.readFieldSchemaArtifact(field));
-    assertTrue(thrown.getMessage().contains("empty string is not a URI"), thrown.getMessage());
+    assertTrue(Objects.requireNonNull(thrown.getMessage()).contains("empty string is not a URI"), thrown.getMessage());
   }
 }

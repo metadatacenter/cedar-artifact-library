@@ -12,6 +12,8 @@ import com.fasterxml.jackson.datatype.jdk8.Jdk8Module;
 import org.metadatacenter.artifacts.model.core.*;
 import org.metadatacenter.artifacts.model.renderer.ArtifactRenderException;
 import org.metadatacenter.artifacts.model.renderer.YamlArtifactRenderer;
+import org.metadatacenter.artifacts.model.renderer.YamlValueConstraintRenderer;
+import org.metadatacenter.artifacts.model.valueconstraint.ValueConstraintArtifact;
 import org.metadatacenter.artifacts.util.TerminologyServerClient;
 
 import java.io.IOException;
@@ -130,7 +132,9 @@ public class YamlSerializer {
       throw new ArtifactRenderException("Cannot render a null artifact as YAML");
 
     LinkedHashMap<String, Object> yamlSerialized;
-    if (artifact instanceof FieldSchemaArtifact) {
+    if (artifact instanceof ValueConstraintArtifact constraint) {
+      yamlSerialized = new YamlValueConstraintRenderer(compactYaml).renderValueConstraintArtifact(constraint);
+    } else if (artifact instanceof FieldSchemaArtifact) {
       yamlSerialized = yamlArtifactRenderer.renderFieldSchemaArtifact((FieldSchemaArtifact) artifact);
     } else if (artifact instanceof ElementSchemaArtifact) {
       yamlSerialized = yamlArtifactRenderer.renderElementSchemaArtifact((ElementSchemaArtifact) artifact);

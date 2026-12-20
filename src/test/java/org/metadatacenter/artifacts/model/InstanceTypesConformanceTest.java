@@ -12,6 +12,7 @@ import java.nio.file.Files;
 import java.nio.file.Path;
 import java.util.*;
 import java.util.stream.IntStream;
+import static java.util.Objects.requireNonNull;
 import static org.junit.jupiter.api.Assertions.*;
 
 /** Live model, wire-format, schema-validator and shared TypeScript conformance checks. */
@@ -48,7 +49,7 @@ class InstanceTypesConformanceTest {
       assertEquals("true", report.getValidationStatus(), report.getErrors().toString());
       var read = READER.readTemplateSchemaArtifact(json);
       assertEquals(types, read.instanceJsonLdTypes());
-      assertEquals(types, read.elementSchemas().get("Element").instanceJsonLdTypes());
+      assertEquals(types, requireNonNull(read.elementSchemas().get("Element")).instanceJsonLdTypes());
       assertEquals(json, JSON.renderTemplateSchemaArtifact(read));
       assertEquals(types, TemplateSchemaArtifact.builder(template).build().instanceJsonLdTypes());
       assertEquals(types, ElementSchemaArtifact.builder(element).build().instanceJsonLdTypes());
@@ -59,7 +60,7 @@ class InstanceTypesConformanceTest {
         var yaml = writer.renderTemplateSchemaArtifact(template);
         var restored = new YamlArtifactReader(compact).readTemplateSchemaArtifact(yaml);
         assertEquals(types, restored.instanceJsonLdTypes());
-        assertEquals(types, restored.elementSchemas().get("Element").instanceJsonLdTypes());
+        assertEquals(types, requireNonNull(restored.elementSchemas().get("Element")).instanceJsonLdTypes());
         assertEquals(yaml, writer.renderTemplateSchemaArtifact(restored));
         if (!compact) assertEquals(json, JSON.renderTemplateSchemaArtifact(restored));
         if (count == 0) assertFalse(yaml.containsKey("instanceType"));
@@ -96,8 +97,14 @@ class InstanceTypesConformanceTest {
     assertEquals(Optional.of(TYPES.get(0)), template.instanceJsonLdType());
     assertThrows(UnsupportedOperationException.class, () -> template.instanceJsonLdTypes().clear());
     assertEquals(List.of(TYPES.get(1)), builder.withInstanceJsonLdType(TYPES.get(1)).build().instanceJsonLdTypes());
-    assertTrue(builder.withInstanceJsonLdType(null).build().instanceJsonLdTypes().isEmpty());
+    assertNullClearsInstanceType(builder);
     assertEquals(TYPES, template.instanceJsonLdTypes());
+  }
+
+  // The singleton setter accepts null to clear a previously configured type.
+  @SuppressWarnings("NullAway")
+  private static void assertNullClearsInstanceType(TemplateSchemaArtifact.Builder builder) {
+    assertTrue(builder.withInstanceJsonLdType(null).build().instanceJsonLdTypes().isEmpty());
   }
 
   @Test void rejectsMalformedAndDuplicateTypesInsteadOfDroppingThem() {

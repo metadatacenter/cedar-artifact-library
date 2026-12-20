@@ -1,5 +1,6 @@
 package org.metadatacenter.artifacts.model.renderer;
 
+import org.metadatacenter.model.validation.TermProvenancePolicy;
 import com.fasterxml.jackson.databind.node.ObjectNode;
 import org.metadatacenter.artifacts.model.core.ChildSchemaArtifact;
 import org.metadatacenter.artifacts.model.core.ValidationHelper;
@@ -78,6 +79,9 @@ final class JsonSchemaSpecRenderers {
     rendering.put(JSON_LD_ID, renderUriJsonSchemaTypeSpecification());
     rendering.put(RDFS_LABEL, renderStringOrNullJsonSchemaTypeSpecification());
     rendering.put(SKOS_NOTATION, renderStringOrNullJsonSchemaTypeSpecification());
+    // Where a filled term came from: optional, and never mapped in the field's @context.
+    for (String key : TermProvenancePolicy.KEYS)
+      rendering.set(key, TermProvenancePolicy.declaration(key));
 
     return rendering;
   }

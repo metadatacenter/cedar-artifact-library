@@ -6,11 +6,11 @@ import org.metadatacenter.artifacts.model.core.fields.constraints.ConstraintLink
 import org.metadatacenter.artifacts.model.core.fields.constraints.OntologyValueConstraint;
 import org.metadatacenter.artifacts.model.renderer.YamlArtifactRenderer;
 
-import java.net.URI;
 import java.util.ArrayList;
 import java.util.LinkedHashMap;
 import java.util.List;
 import java.util.Map;
+import java.util.Objects;
 import java.util.Optional;
 import java.util.Set;
 
@@ -45,7 +45,7 @@ public class YamlKeyTrackingTest
   @SuppressWarnings("unchecked")
   private static Map<String, Object> at(Map<String, Object> map, String key)
   {
-    return (Map<String, Object>) map.get(key);
+    return (Map<String, Object>) Objects.requireNonNull(map.get(key));
   }
 
   @Test public void trackingATrackedDocumentReturnsItUnchanged()
@@ -63,7 +63,7 @@ public class YamlKeyTrackingTest
     assertEquals(1, at(tracked, "c/d~e").getOrDefault("x", 0));
     assertEquals(0, at(tracked, "c/d~e").getOrDefault("w", 0));
     @SuppressWarnings("unchecked")
-    Map<String, Object> entry = (Map<String, Object>) ((List<Object>) tracked.get("list")).get(0);
+    Map<String, Object> entry = (Map<String, Object>) ((List<Object>) Objects.requireNonNull(tracked.get("list"))).get(0);
     entry.containsKey("z");
 
     assertEquals(Map.of("", Set.of("a", "b", "c/d~e", "list"), "/c~1d~0e", Set.of("x", "w"), "/list/0", Set.of("z")),
@@ -119,7 +119,7 @@ public class YamlKeyTrackingTest
     at(tracked, "c/d~e").keySet();
     YamlKeyTracking.use(YamlKeyTracking.untracked(() -> {
       @SuppressWarnings("unchecked")
-      Map<String, Object> entry = (Map<String, Object>) ((List<Object>) tracked.get("list")).get(0);
+      Map<String, Object> entry = (Map<String, Object>) ((List<Object>) Objects.requireNonNull(tracked.get("list"))).get(0);
       return entry;
     }), "z");
 
@@ -130,7 +130,7 @@ public class YamlKeyTrackingTest
   // as the TypeScript reader does.
   @Test public void readingConstraintLinksAsksForBothOfTheirKeys()
   {
-    OntologyValueConstraint ontology = new OntologyValueConstraint(URI.create("https://data.bioontology.org/ontologies/DOID"),
+    OntologyValueConstraint ontology = new OntologyValueConstraint(Optional.empty(),
       "DOID", "Human Disease Ontology", Optional.empty(), Optional.empty(), Optional.empty(), Optional.empty(),
       Optional.of(new ConstraintLinks("https://example.org/doid", null)));
     LinkedHashMap<String, Object> tracked = YamlKeyTracking.track(new YamlArtifactRenderer(false)

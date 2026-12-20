@@ -8,7 +8,9 @@ import org.metadatacenter.artifacts.model.core.ui.StaticFieldUi;
 import org.metadatacenter.artifacts.model.core.ui.TemporalFieldUi;
 import org.metadatacenter.artifacts.util.TerminologyServerClient;
 import org.metadatacenter.artifacts.util.TerminologyValue;
-import org.metadatacenter.model.ModelNodeNames;
+import org.metadatacenter.artifacts.model.valueconstraint.ModelVersions;
+import org.metadatacenter.artifacts.model.valueconstraint.ValueConstraintModel;
+import org.metadatacenter.artifacts.model.valueconstraint.ValueConstraintReference;
 
 import java.net.URI;
 import java.time.OffsetDateTime;
@@ -33,7 +35,6 @@ public class YamlArtifactRenderer implements ArtifactRenderer<LinkedHashMap<Stri
   }
   private final boolean isCompact;
   private final @Nullable TerminologyServerClient terminologyServerClient;
-  private final Version modelVersion = Version.fromString(ModelNodeNames.MODEL_VERSION);
 
   public YamlArtifactRenderer(boolean isCompact, @Nullable TerminologyServerClient terminologyServerClient)
   {
@@ -643,6 +644,12 @@ public class YamlArtifactRenderer implements ArtifactRenderer<LinkedHashMap<Stri
   {
     LinkedHashMap<String, Object> fieldInstanceArtifactRendering = new LinkedHashMap<>();
 
+    if (fieldInstanceArtifact instanceof BooleanFieldInstance answer) {
+      fieldInstanceArtifactRendering.put(DATATYPE, "xsd:boolean");
+      fieldInstanceArtifactRendering.put(VALUE, answer.booleanValue().orElse(null));
+      return fieldInstanceArtifactRendering;
+    }
+
     // An unset field instance — no @value, no @id, no label/notation/prefLabel — is omitted
     // from YAML entirely: it renders to an empty map here and the parent renderer elides the
     // child. No `{}`, no `value: null`, and not even a bare datatype seed (the datatype is
@@ -692,6 +699,13 @@ public class YamlArtifactRenderer implements ArtifactRenderer<LinkedHashMap<Stri
     if (fieldInstanceArtifact.language().isPresent())
       fieldInstanceArtifactRendering.put(LANGUAGE, fieldInstanceArtifact.language().get());
 
+    // Where the term came from, under the JSON key names. The version is rendered as a value
+    // constraint's is, so its dates and declared label stay quoted strings.
+    TermProvenance provenance = fieldInstanceArtifact.provenance();
+    provenance.sourceSystem().ifPresent(value -> fieldInstanceArtifactRendering.put(SOURCE_SYSTEM, value));
+    provenance.sourceIri().ifPresent(value -> fieldInstanceArtifactRendering.put(SOURCE_IRI, value));
+    provenance.version().ifPresent(version -> fieldInstanceArtifactRendering.put(VERSION, renderVersionSpec(version)));
+
     return fieldInstanceArtifactRendering;
   }
 
@@ -735,7 +749,15 @@ public class YamlArtifactRenderer implements ArtifactRenderer<LinkedHashMap<Stri
       rendering.put(ALT_LABEL, alternateLabelRendering);
     }
 
-    if (fieldSchemaArtifact.valueConstraints().isPresent()) {
+    if (fieldSchemaArtifact.valueConstraints().isPresent() && fieldSchemaArtifact.valueConstraintBinding().isPresent()) {
+      // A bound field's rules are its value constraint's, named by its constraint key. Only its own default is
+      // written.
+      LinkedHashMap<String, Object> coreRendering = new LinkedHashMap<>();
+      renderCoreValueConstraints(fieldSchemaArtifact.valueConstraints().get(), fieldSchemaArtifact.fieldUi(),
+        coreRendering);
+      if (coreRendering.containsKey(DEFAULT))
+        rendering.put(DEFAULT, coreRendering.get(DEFAULT));
+    } else if (fieldSchemaArtifact.valueConstraints().isPresent()) {
       ValueConstraints valueConstraints = fieldSchemaArtifact.valueConstraints().get();
       renderCoreValueConstraints(valueConstraints, fieldSchemaArtifact.fieldUi(), rendering);
 
@@ -749,14 +771,23 @@ public class YamlArtifactRenderer implements ArtifactRenderer<LinkedHashMap<Stri
 
     if (fieldSchemaArtifact.fieldUi().isTemporal()) {
       TemporalFieldUi templateUi = fieldSchemaArtifact.fieldUi().asTemporalFieldUi();
-      rendering.put(GRANULARITY, templateUi.temporalGranularity().toString());
+      boolean shared = templateUi.awaitingRules() || fieldSchemaArtifact.valueConstraints()
+        .map(vc -> vc.asTemporalValueConstraints().temporalGranularity().isPresent()).orElse(false);
+      boolean emitRules = !shared || fieldSchemaArtifact.valueConstraintBinding().isEmpty();
+      if (emitRules) {
+        rendering.put(GRANULARITY, templateUi.temporalGranularity().toString());
+        // Without a timezone key a migrated date would read back as a legacy UI setting.
+        if (shared && templateUi.timezoneEnabled().isEmpty())
+          rendering.put(TEMPORAL_RULES, true);
+      }
       if (!templateUi.temporalGranularity().isYear() && !templateUi.temporalGranularity().isMonth()
         && !templateUi.temporalGranularity().isDay() && templateUi.inputTimeFormat().isPresent()) {
         rendering.put(INPUT_TIME_FORMAT, templateUi.inputTimeFormat().get().toString());
       }
       // Written as the field states it, false included, and left out when the field states nothing,
       // as the JSON leaves it out.
-      templateUi.timezoneEnabled().ifPresent(timezoneEnabled -> rendering.put(INPUT_TIME_ZONE, timezoneEnabled));
+      if (emitRules)
+        templateUi.timezoneEnabled().ifPresent(zone -> rendering.put(shared ? "timezoneEnabled" : INPUT_TIME_ZONE, zone));
     }
 
     if (fieldSchemaArtifact.isStatic()) {
@@ -981,7 +1012,10 @@ public class YamlArtifactRenderer implements ArtifactRenderer<LinkedHashMap<Stri
     List<TerminologyValue> values = terminologyServerClient.getValuesFromTerminologyServer(
       controlledTermValueConstraints);
 
+    // An excluded term is left out of this ontology's expansion only.
     for (TerminologyValue value : values) {
+      if (ontologyValueConstraint.exclusions().contains(value.uri()))
+        continue;
       ClassValueConstraint classValueConstraint = new ClassValueConstraint(value.uri(),
         ontologyValueConstraint.acronym(), value.prefLabel(), value.prefLabel(), ValueType.ONTOLOGY_CLASS);
       classValueConstraints.add(classValueConstraint);
@@ -1027,7 +1061,10 @@ public class YamlArtifactRenderer implements ArtifactRenderer<LinkedHashMap<Stri
     List<TerminologyValue> values = terminologyServerClient.getValuesFromTerminologyServer(
       controlledTermValueConstraints);
 
+    // An excluded term is left out of this value set's expansion only.
     for (TerminologyValue value : values) {
+      if (valueSetValueConstraint.exclusions().contains(value.uri()))
+        continue;
       ClassValueConstraint classValueConstraint = new ClassValueConstraint(value.uri(),
         valueSetValueConstraint.vsCollection(), value.prefLabel(), value.prefLabel(), ValueType.VALUE);
       classValueConstraints.add(classValueConstraint);
@@ -1091,15 +1128,22 @@ public class YamlArtifactRenderer implements ArtifactRenderer<LinkedHashMap<Stri
   private void renderCoreValueConstraints(ValueConstraints valueConstraints, FieldUi fieldUi,
     LinkedHashMap<String, Object> rendering)
   {
-    if (valueConstraints instanceof NumericValueConstraints) {
+    if (valueConstraints instanceof BooleanValueConstraints bool) {
+      rendering.putAll(ValueConstraintRulesRenderer.render(bool.rules()));
+    } else if (valueConstraints instanceof DurationValueConstraints duration) {
+      rendering.putAll(ValueConstraintRulesRenderer.render(duration.rules()));
+    } else if (valueConstraints instanceof NumericValueConstraints) {
       NumericValueConstraints numericValueConstraints = (NumericValueConstraints)valueConstraints;
       rendering.put(DATATYPE, numericValueConstraints.numberType().toString());
     } else if (valueConstraints instanceof TemporalValueConstraints) {
       TemporalValueConstraints temporalValueConstraints = (TemporalValueConstraints)valueConstraints;
       rendering.put(DATATYPE, temporalValueConstraints.temporalType().toString());
       rendering.put(GRANULARITY, fieldUi.asTemporalFieldUi().temporalGranularity().toString());
-    } else if (valueConstraints instanceof ControlledTermValueConstraints)
+    } else if (valueConstraints instanceof ControlledTermValueConstraints controlledTerm) {
       rendering.put(DATATYPE, IRI);
+      if (controlledTerm.includeInactive())
+        rendering.put(INCLUDE_INACTIVE, true);
+    }
 
     if (valueConstraints.defaultValue().isPresent()) {
       DefaultValue defaultValue = valueConstraints.defaultValue().get();
@@ -1127,6 +1171,10 @@ public class YamlArtifactRenderer implements ArtifactRenderer<LinkedHashMap<Stri
         // Link / ext-* identifier default: a bare URI under `default:` (the reader reads it
         // back via readLinkDefaultValue).
         rendering.put(DEFAULT, defaultValue.asLinkDefaultValue().value().toString());
+      } else if (defaultValue.isBooleanDefaultValue()) {
+        rendering.put(DEFAULT, defaultValue.asBooleanDefaultValue().value());
+      } else if (defaultValue.isDurationDefaultValue()) {
+        rendering.put(DEFAULT, defaultValue.asDurationDefaultValue().value());
       } else if (defaultValue.isTemporalDefaultValue()) {
         rendering.put(DEFAULT, defaultValue.asTemporalDefaultValue().value());
       }
@@ -1332,6 +1380,15 @@ public class YamlArtifactRenderer implements ArtifactRenderer<LinkedHashMap<Stri
     if (schemaArtifact.identifier().isPresent())
       rendering.put(IDENTIFIER, schemaArtifact.identifier().get());
 
+    // A bound field names the exact revision its rules come from, in every form, in place of the rules.
+    if (schemaArtifact instanceof FieldSchemaArtifact field && field.valueConstraintBinding().isPresent()) {
+      ValueConstraintReference reference = field.valueConstraintBinding().get().reference();
+      LinkedHashMap<String, Object> constraintRendering = new LinkedHashMap<>();
+      constraintRendering.put(ValueConstraintModel.REFERENCE_ID, reference.id().toString());
+      constraintRendering.put(ValueConstraintModel.REFERENCE_VERSION, reference.version().toString());
+      rendering.put(ValueConstraintModel.YAML_CONSTRAINT, constraintRendering);
+    }
+
     // Compact YAML names the artifact represented by the document, but not repository-assigned
     // identities below that root. Full YAML retains identity at every depth.
     if ((!isCompact || isDocumentRoot) && schemaArtifact.jsonLdId().isPresent())
@@ -1344,7 +1401,7 @@ public class YamlArtifactRenderer implements ArtifactRenderer<LinkedHashMap<Stri
       rendering.put(VERSION, schemaArtifact.version().get().toString());
 
     if (!isCompact)
-      rendering.put(MODEL_VERSION, modelVersion.toString());
+      rendering.put(MODEL_VERSION, ModelVersions.requiredFor(schemaArtifact).toString());
   }
 
   private void addArtifactProvenanceRendering(SchemaArtifact schemaArtifact, LinkedHashMap<String, Object> rendering)
@@ -1431,6 +1488,10 @@ public class YamlArtifactRenderer implements ArtifactRenderer<LinkedHashMap<Stri
         return DOI_FIELD;
       case NUMERIC:
         return NUMERIC_FIELD;
+      case BOOLEAN:
+        return BOOLEAN_FIELD;
+      case DURATION:
+        return DURATION_FIELD;
       case TEMPORAL:
         return TEMPORAL_FIELD;
       case ATTRIBUTE_VALUE:
@@ -1606,15 +1667,20 @@ public class YamlArtifactRenderer implements ArtifactRenderer<LinkedHashMap<Stri
     m.put(SOURCE_ACRONYM, o.acronym());
     m.put(SOURCE_NAME, o.name());
     o.iri().ifPresent(i -> m.put(SOURCE_IRI, i.toString()));
-    // The reader derives a BioPortal address from the acronym, so the service address is written only
-    // when it is not a BioPortal address for this acronym.
-    var bioPortalAddress = BIOPORTAL_ONTOLOGY_ADDRESS.matcher(o.uri().toString());
-    if (!bioPortalAddress.matches() || !bioPortalAddress.group(1).equals(o.acronym()))
-      m.put(SOURCE_URI, o.uri().toString());
+    // The reader derives no address, so an address the entry states is written, whatever its form.
+    o.uri().ifPresent(uri -> m.put(SOURCE_URI, uri.toString()));
     o.numTerms().ifPresent(n -> m.put(TERM_COUNT, n));
     o.version().ifPresent(v -> m.put(VERSION, renderVersionSpec(v)));
     o.links().ifPresent(l -> m.put("links", l.asMap()));
+    putExclusions(m, o.exclusions());
     return m;
+  }
+
+  /** States an entry's per-source exclusions in their order. An entry without exclusions states no key. */
+  private static void putExclusions(LinkedHashMap<String, Object> m, List<URI> exclusions)
+  {
+    if (!exclusions.isEmpty())
+      m.put(EXCLUSIONS, exclusions.stream().map(URI::toString).toList());
   }
 
   /**
@@ -1641,6 +1707,7 @@ public class YamlArtifactRenderer implements ArtifactRenderer<LinkedHashMap<Stri
     m.put(TERM_BASE_IRI, b.uri().toString());
     m.put(TERM_BASE_LABEL, b.name());
     m.put(TERM_MAX_DEPTH, b.maxDepth());
+    b.operator().ifPresent(o -> m.put(OPERATOR, o.getText()));
     b.version().ifPresent(v -> m.put(VERSION, renderVersionSpec(v)));
     b.links().ifPresent(l -> m.put("links", l.asMap()));
     return m;
@@ -1669,6 +1736,7 @@ public class YamlArtifactRenderer implements ArtifactRenderer<LinkedHashMap<Stri
     vs.numTerms().ifPresent(n -> m.put(TERM_COUNT, n));
     vs.version().ifPresent(v -> m.put(VERSION, renderVersionSpec(v)));
     vs.links().ifPresent(l -> m.put("links", l.asMap()));
+    putExclusions(m, vs.exclusions());
     return m;
   }
 

@@ -215,7 +215,7 @@ TemplateSchemaArtifact templateSchemaArtifact = TemplateSchemaArtifact.builder()
 The sealed `FieldSchemaArtifact` hierarchy currently contains these field types:
 
 <!-- field-types:start -->
-- General inputs: `TextField`, `TextAreaField`, `TemporalField`, `NumericField`,
+- General inputs: `TextField`, `TextAreaField`, `BooleanField`, `DurationField`, `TemporalField`, `NumericField`,
   `ControlledTermField`, `RadioField`, `CheckboxField`, `ListField`, `LinkField`, `PhoneNumberField`,
   `EmailField`, and `AttributeValueField`.
 - Static content: `PageBreakField`, `SectionBreakField`, `ImageField`, `YouTubeField`, and `RichTextField`.
@@ -273,7 +273,37 @@ An example numeric field representing the percentage of a treatment completed an
       build();
 ```
 
+### Creating Boolean Fields
+
+A Boolean answer is a native `true` or `false`. Use `booleanValue()` to read it. A completed blank has
+`@type` set to `xsd:boolean` and `@value` set to null. Completing an existing record leaves blanks unanswered
+even when the field has a default. TSV exports write `false` for a negative default and leave an unset cell empty.
+
+<!-- readme-test: compile -->
+```java
+    BooleanField frozen = BooleanField.builder().withName("Frozen").withDefaultValue(false).build();
+    BooleanFieldInstance no = BooleanFieldInstance.builder().withValue(false).build();
+    BooleanFieldInstance blank = BooleanFieldInstance.builder().build();
+```
+
+### Creating Duration Fields
+
+A duration stores one `xsd:duration` literal. This example accepts nonnegative amounts expressible in whole hours and minutes. Both `PT90M` and `PT1H30M` qualify and retain their spelling.
+
+<!-- readme-test: compile -->
+```java
+    DurationField duration = DurationField.builder()
+      .withName("Procedure duration")
+      .withMinValue("PT0S")
+      .withCoarsestGranularity(TemporalGranularity.HOUR)
+      .withFinestGranularity(TemporalGranularity.MINUTE)
+      .withDefaultValue("PT90M")
+      .build();
+```
+
 ### Creating Temporal Fields
+
+Use `withTemporalRules` for precision and time-zone rules stored with the constraints. The individual presentation setters below preserve the legacy field format. Clock format stays on the field.
 
 The `TemporalField` builder can be used to create a CEDAR temporal field.
 
@@ -307,7 +337,6 @@ Here, for example, is the builder being used to create a field with all four typ
     String name = "Disease";
     String description = "Please enter a disease";
 
-    URI ontologyUri = URI.create("https://data.bioontology.org/ontologies/DOID");
     String ontologyAcronym = "DOID";
     String ontologyName = "Human Disease Ontology";
     URI branchUri = URI.create("http://purl.bioontology.org/ontology/SNOMEDCT/64572001");
@@ -328,7 +357,7 @@ Here, for example, is the builder being used to create a field with all four typ
 
     ControlledTermField controlledTermField = ControlledTermField.builder().
       withName("Disease").
-      withOntologyValueConstraint(ontologyUri, ontologyAcronym, ontologyName).
+      withOntologyValueConstraint(ontologyAcronym, ontologyName).
       withBranchValueConstraint(branchUri, branchSource, branchAcronym, branchName, 3).
       withClassValueConstraint(classUri, classSource, classLabel, classPrefLabel, classValueType).
       withValueSetValueConstraint(valueSetUri, valueSetCollection, valueSetName).

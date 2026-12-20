@@ -6310,6 +6310,32 @@
           },
           "skos:notation" : {
             "type" : [ "string", "null" ]
+          },
+          "sourceSystem" : {
+            "type" : "string",
+            "minLength" : 1
+          },
+          "sourceIri" : {
+            "type" : "string",
+            "format" : "uri",
+            "minLength" : 1
+          },
+          "version" : {
+            "type" : "object",
+            "properties" : {
+              "id" : {
+                "type" : "string",
+                "minLength" : 1
+              },
+              "effectiveDate" : {
+                "type" : "string"
+              },
+              "declaredVersion" : {
+                "type" : "string"
+              }
+            },
+            "required" : [ "id" ],
+            "additionalProperties" : false
           }
         },
         "schema:name" : "Field",
@@ -6633,6 +6659,32 @@
               },
               "skos:notation" : {
                 "type" : [ "string", "null" ]
+              },
+              "sourceSystem" : {
+                "type" : "string",
+                "minLength" : 1
+              },
+              "sourceIri" : {
+                "type" : "string",
+                "format" : "uri",
+                "minLength" : 1
+              },
+              "version" : {
+                "type" : "object",
+                "properties" : {
+                  "id" : {
+                    "type" : "string",
+                    "minLength" : 1
+                  },
+                  "effectiveDate" : {
+                    "type" : "string"
+                  },
+                  "declaredVersion" : {
+                    "type" : "string"
+                  }
+                },
+                "required" : [ "id" ],
+                "additionalProperties" : false
               }
             },
             "schema:name" : "Field",
@@ -6787,6 +6839,32 @@
               },
               "skos:notation" : {
                 "type" : [ "string", "null" ]
+              },
+              "sourceSystem" : {
+                "type" : "string",
+                "minLength" : 1
+              },
+              "sourceIri" : {
+                "type" : "string",
+                "format" : "uri",
+                "minLength" : 1
+              },
+              "version" : {
+                "type" : "object",
+                "properties" : {
+                  "id" : {
+                    "type" : "string",
+                    "minLength" : 1
+                  },
+                  "effectiveDate" : {
+                    "type" : "string"
+                  },
+                  "declaredVersion" : {
+                    "type" : "string"
+                  }
+                },
+                "required" : [ "id" ],
+                "additionalProperties" : false
               }
             },
             "schema:name" : "Field",
@@ -6881,6 +6959,32 @@
           },
           "skos:notation" : {
             "type" : [ "string", "null" ]
+          },
+          "sourceSystem" : {
+            "type" : "string",
+            "minLength" : 1
+          },
+          "sourceIri" : {
+            "type" : "string",
+            "format" : "uri",
+            "minLength" : 1
+          },
+          "version" : {
+            "type" : "object",
+            "properties" : {
+              "id" : {
+                "type" : "string",
+                "minLength" : 1
+              },
+              "effectiveDate" : {
+                "type" : "string"
+              },
+              "declaredVersion" : {
+                "type" : "string"
+              }
+            },
+            "required" : [ "id" ],
+            "additionalProperties" : false
           }
         },
         "schema:name" : "Field",
@@ -7200,6 +7304,32 @@
               },
               "skos:notation" : {
                 "type" : [ "string", "null" ]
+              },
+              "sourceSystem" : {
+                "type" : "string",
+                "minLength" : 1
+              },
+              "sourceIri" : {
+                "type" : "string",
+                "format" : "uri",
+                "minLength" : 1
+              },
+              "version" : {
+                "type" : "object",
+                "properties" : {
+                  "id" : {
+                    "type" : "string",
+                    "minLength" : 1
+                  },
+                  "effectiveDate" : {
+                    "type" : "string"
+                  },
+                  "declaredVersion" : {
+                    "type" : "string"
+                  }
+                },
+                "required" : [ "id" ],
+                "additionalProperties" : false
               }
             },
             "schema:name" : "Field",
@@ -7350,6 +7480,32 @@
               },
               "skos:notation" : {
                 "type" : [ "string", "null" ]
+              },
+              "sourceSystem" : {
+                "type" : "string",
+                "minLength" : 1
+              },
+              "sourceIri" : {
+                "type" : "string",
+                "format" : "uri",
+                "minLength" : 1
+              },
+              "version" : {
+                "type" : "object",
+                "properties" : {
+                  "id" : {
+                    "type" : "string",
+                    "minLength" : 1
+                  },
+                  "effectiveDate" : {
+                    "type" : "string"
+                  },
+                  "declaredVersion" : {
+                    "type" : "string"
+                  }
+                },
+                "required" : [ "id" ],
+                "additionalProperties" : false
               }
             },
             "schema:name" : "Field",
@@ -7444,6 +7600,32 @@
           },
           "skos:notation" : {
             "type" : [ "string", "null" ]
+          },
+          "sourceSystem" : {
+            "type" : "string",
+            "minLength" : 1
+          },
+          "sourceIri" : {
+            "type" : "string",
+            "format" : "uri",
+            "minLength" : 1
+          },
+          "version" : {
+            "type" : "object",
+            "properties" : {
+              "id" : {
+                "type" : "string",
+                "minLength" : 1
+              },
+              "effectiveDate" : {
+                "type" : "string"
+              },
+              "declaredVersion" : {
+                "type" : "string"
+              }
+            },
+            "required" : [ "id" ],
+            "additionalProperties" : false
           }
         },
         "schema:name" : "Field",
@@ -7763,6 +7945,32 @@
               },
               "skos:notation" : {
                 "type" : [ "string", "null" ]
+              },
+              "sourceSystem" : {
+                "type" : "string",
+                "minLength" : 1
+              },
+              "sourceIri" : {
+                "type" : "string",
+                "format" : "uri",
+                "minLength" : 1
+              },
+              "version" : {
+                "type" : "object",
+                "properties" : {
+                  "id" : {
+                    "type" : "string",
+                    "minLength" : 1
+                  },
+                  "effectiveDate" : {
+                    "type" : "string"
+                  },
+                  "declaredVersion" : {
+                    "type" : "string"
+                  }
+                },
+                "required" : [ "id" ],
+                "additionalProperties" : false
               }
             },
             "schema:name" : "Field",
@@ -7913,6 +8121,32 @@
               },
               "skos:notation" : {
                 "type" : [ "string", "null" ]
+              },
+              "sourceSystem" : {
+                "type" : "string",
+                "minLength" : 1
+              },
+              "sourceIri" : {
+                "type" : "string",
+                "format" : "uri",
+                "minLength" : 1
+              },
+              "version" : {
+                "type" : "object",
+                "properties" : {
+                  "id" : {
+                    "type" : "string",
+                    "minLength" : 1
+                  },
+                  "effectiveDate" : {
+                    "type" : "string"
+                  },
+                  "declaredVersion" : {
+                    "type" : "string"
+                  }
+                },
+                "required" : [ "id" ],
+                "additionalProperties" : false
               }
             },
             "schema:name" : "Field",
@@ -8007,6 +8241,32 @@
           },
           "skos:notation" : {
             "type" : [ "string", "null" ]
+          },
+          "sourceSystem" : {
+            "type" : "string",
+            "minLength" : 1
+          },
+          "sourceIri" : {
+            "type" : "string",
+            "format" : "uri",
+            "minLength" : 1
+          },
+          "version" : {
+            "type" : "object",
+            "properties" : {
+              "id" : {
+                "type" : "string",
+                "minLength" : 1
+              },
+              "effectiveDate" : {
+                "type" : "string"
+              },
+              "declaredVersion" : {
+                "type" : "string"
+              }
+            },
+            "required" : [ "id" ],
+            "additionalProperties" : false
           }
         },
         "schema:name" : "Field",
@@ -8326,6 +8586,32 @@
               },
               "skos:notation" : {
                 "type" : [ "string", "null" ]
+              },
+              "sourceSystem" : {
+                "type" : "string",
+                "minLength" : 1
+              },
+              "sourceIri" : {
+                "type" : "string",
+                "format" : "uri",
+                "minLength" : 1
+              },
+              "version" : {
+                "type" : "object",
+                "properties" : {
+                  "id" : {
+                    "type" : "string",
+                    "minLength" : 1
+                  },
+                  "effectiveDate" : {
+                    "type" : "string"
+                  },
+                  "declaredVersion" : {
+                    "type" : "string"
+                  }
+                },
+                "required" : [ "id" ],
+                "additionalProperties" : false
               }
             },
             "schema:name" : "Field",
@@ -8476,6 +8762,32 @@
               },
               "skos:notation" : {
                 "type" : [ "string", "null" ]
+              },
+              "sourceSystem" : {
+                "type" : "string",
+                "minLength" : 1
+              },
+              "sourceIri" : {
+                "type" : "string",
+                "format" : "uri",
+                "minLength" : 1
+              },
+              "version" : {
+                "type" : "object",
+                "properties" : {
+                  "id" : {
+                    "type" : "string",
+                    "minLength" : 1
+                  },
+                  "effectiveDate" : {
+                    "type" : "string"
+                  },
+                  "declaredVersion" : {
+                    "type" : "string"
+                  }
+                },
+                "required" : [ "id" ],
+                "additionalProperties" : false
               }
             },
             "schema:name" : "Field",
@@ -8570,6 +8882,32 @@
           },
           "skos:notation" : {
             "type" : [ "string", "null" ]
+          },
+          "sourceSystem" : {
+            "type" : "string",
+            "minLength" : 1
+          },
+          "sourceIri" : {
+            "type" : "string",
+            "format" : "uri",
+            "minLength" : 1
+          },
+          "version" : {
+            "type" : "object",
+            "properties" : {
+              "id" : {
+                "type" : "string",
+                "minLength" : 1
+              },
+              "effectiveDate" : {
+                "type" : "string"
+              },
+              "declaredVersion" : {
+                "type" : "string"
+              }
+            },
+            "required" : [ "id" ],
+            "additionalProperties" : false
           }
         },
         "schema:name" : "Field",
@@ -8889,6 +9227,32 @@
               },
               "skos:notation" : {
                 "type" : [ "string", "null" ]
+              },
+              "sourceSystem" : {
+                "type" : "string",
+                "minLength" : 1
+              },
+              "sourceIri" : {
+                "type" : "string",
+                "format" : "uri",
+                "minLength" : 1
+              },
+              "version" : {
+                "type" : "object",
+                "properties" : {
+                  "id" : {
+                    "type" : "string",
+                    "minLength" : 1
+                  },
+                  "effectiveDate" : {
+                    "type" : "string"
+                  },
+                  "declaredVersion" : {
+                    "type" : "string"
+                  }
+                },
+                "required" : [ "id" ],
+                "additionalProperties" : false
               }
             },
             "schema:name" : "Field",
@@ -9039,6 +9403,32 @@
               },
               "skos:notation" : {
                 "type" : [ "string", "null" ]
+              },
+              "sourceSystem" : {
+                "type" : "string",
+                "minLength" : 1
+              },
+              "sourceIri" : {
+                "type" : "string",
+                "format" : "uri",
+                "minLength" : 1
+              },
+              "version" : {
+                "type" : "object",
+                "properties" : {
+                  "id" : {
+                    "type" : "string",
+                    "minLength" : 1
+                  },
+                  "effectiveDate" : {
+                    "type" : "string"
+                  },
+                  "declaredVersion" : {
+                    "type" : "string"
+                  }
+                },
+                "required" : [ "id" ],
+                "additionalProperties" : false
               }
             },
             "schema:name" : "Field",
@@ -9133,6 +9523,32 @@
           },
           "skos:notation" : {
             "type" : [ "string", "null" ]
+          },
+          "sourceSystem" : {
+            "type" : "string",
+            "minLength" : 1
+          },
+          "sourceIri" : {
+            "type" : "string",
+            "format" : "uri",
+            "minLength" : 1
+          },
+          "version" : {
+            "type" : "object",
+            "properties" : {
+              "id" : {
+                "type" : "string",
+                "minLength" : 1
+              },
+              "effectiveDate" : {
+                "type" : "string"
+              },
+              "declaredVersion" : {
+                "type" : "string"
+              }
+            },
+            "required" : [ "id" ],
+            "additionalProperties" : false
           }
         },
         "schema:name" : "Field",
@@ -9452,6 +9868,32 @@
               },
               "skos:notation" : {
                 "type" : [ "string", "null" ]
+              },
+              "sourceSystem" : {
+                "type" : "string",
+                "minLength" : 1
+              },
+              "sourceIri" : {
+                "type" : "string",
+                "format" : "uri",
+                "minLength" : 1
+              },
+              "version" : {
+                "type" : "object",
+                "properties" : {
+                  "id" : {
+                    "type" : "string",
+                    "minLength" : 1
+                  },
+                  "effectiveDate" : {
+                    "type" : "string"
+                  },
+                  "declaredVersion" : {
+                    "type" : "string"
+                  }
+                },
+                "required" : [ "id" ],
+                "additionalProperties" : false
               }
             },
             "schema:name" : "Field",
@@ -9602,6 +10044,32 @@
               },
               "skos:notation" : {
                 "type" : [ "string", "null" ]
+              },
+              "sourceSystem" : {
+                "type" : "string",
+                "minLength" : 1
+              },
+              "sourceIri" : {
+                "type" : "string",
+                "format" : "uri",
+                "minLength" : 1
+              },
+              "version" : {
+                "type" : "object",
+                "properties" : {
+                  "id" : {
+                    "type" : "string",
+                    "minLength" : 1
+                  },
+                  "effectiveDate" : {
+                    "type" : "string"
+                  },
+                  "declaredVersion" : {
+                    "type" : "string"
+                  }
+                },
+                "required" : [ "id" ],
+                "additionalProperties" : false
               }
             },
             "schema:name" : "Field",
@@ -9696,6 +10164,32 @@
           },
           "skos:notation" : {
             "type" : [ "string", "null" ]
+          },
+          "sourceSystem" : {
+            "type" : "string",
+            "minLength" : 1
+          },
+          "sourceIri" : {
+            "type" : "string",
+            "format" : "uri",
+            "minLength" : 1
+          },
+          "version" : {
+            "type" : "object",
+            "properties" : {
+              "id" : {
+                "type" : "string",
+                "minLength" : 1
+              },
+              "effectiveDate" : {
+                "type" : "string"
+              },
+              "declaredVersion" : {
+                "type" : "string"
+              }
+            },
+            "required" : [ "id" ],
+            "additionalProperties" : false
           }
         },
         "schema:name" : "Field",
@@ -10015,6 +10509,32 @@
               },
               "skos:notation" : {
                 "type" : [ "string", "null" ]
+              },
+              "sourceSystem" : {
+                "type" : "string",
+                "minLength" : 1
+              },
+              "sourceIri" : {
+                "type" : "string",
+                "format" : "uri",
+                "minLength" : 1
+              },
+              "version" : {
+                "type" : "object",
+                "properties" : {
+                  "id" : {
+                    "type" : "string",
+                    "minLength" : 1
+                  },
+                  "effectiveDate" : {
+                    "type" : "string"
+                  },
+                  "declaredVersion" : {
+                    "type" : "string"
+                  }
+                },
+                "required" : [ "id" ],
+                "additionalProperties" : false
               }
             },
             "schema:name" : "Field",
@@ -10165,6 +10685,32 @@
               },
               "skos:notation" : {
                 "type" : [ "string", "null" ]
+              },
+              "sourceSystem" : {
+                "type" : "string",
+                "minLength" : 1
+              },
+              "sourceIri" : {
+                "type" : "string",
+                "format" : "uri",
+                "minLength" : 1
+              },
+              "version" : {
+                "type" : "object",
+                "properties" : {
+                  "id" : {
+                    "type" : "string",
+                    "minLength" : 1
+                  },
+                  "effectiveDate" : {
+                    "type" : "string"
+                  },
+                  "declaredVersion" : {
+                    "type" : "string"
+                  }
+                },
+                "required" : [ "id" ],
+                "additionalProperties" : false
               }
             },
             "schema:name" : "Field",
@@ -10259,6 +10805,32 @@
           },
           "skos:notation" : {
             "type" : [ "string", "null" ]
+          },
+          "sourceSystem" : {
+            "type" : "string",
+            "minLength" : 1
+          },
+          "sourceIri" : {
+            "type" : "string",
+            "format" : "uri",
+            "minLength" : 1
+          },
+          "version" : {
+            "type" : "object",
+            "properties" : {
+              "id" : {
+                "type" : "string",
+                "minLength" : 1
+              },
+              "effectiveDate" : {
+                "type" : "string"
+              },
+              "declaredVersion" : {
+                "type" : "string"
+              }
+            },
+            "required" : [ "id" ],
+            "additionalProperties" : false
           }
         },
         "schema:name" : "Field",
@@ -10578,6 +11150,32 @@
               },
               "skos:notation" : {
                 "type" : [ "string", "null" ]
+              },
+              "sourceSystem" : {
+                "type" : "string",
+                "minLength" : 1
+              },
+              "sourceIri" : {
+                "type" : "string",
+                "format" : "uri",
+                "minLength" : 1
+              },
+              "version" : {
+                "type" : "object",
+                "properties" : {
+                  "id" : {
+                    "type" : "string",
+                    "minLength" : 1
+                  },
+                  "effectiveDate" : {
+                    "type" : "string"
+                  },
+                  "declaredVersion" : {
+                    "type" : "string"
+                  }
+                },
+                "required" : [ "id" ],
+                "additionalProperties" : false
               }
             },
             "schema:name" : "Field",
@@ -10728,6 +11326,32 @@
               },
               "skos:notation" : {
                 "type" : [ "string", "null" ]
+              },
+              "sourceSystem" : {
+                "type" : "string",
+                "minLength" : 1
+              },
+              "sourceIri" : {
+                "type" : "string",
+                "format" : "uri",
+                "minLength" : 1
+              },
+              "version" : {
+                "type" : "object",
+                "properties" : {
+                  "id" : {
+                    "type" : "string",
+                    "minLength" : 1
+                  },
+                  "effectiveDate" : {
+                    "type" : "string"
+                  },
+                  "declaredVersion" : {
+                    "type" : "string"
+                  }
+                },
+                "required" : [ "id" ],
+                "additionalProperties" : false
               }
             },
             "schema:name" : "Field",
@@ -10822,6 +11446,32 @@
           },
           "skos:notation" : {
             "type" : [ "string", "null" ]
+          },
+          "sourceSystem" : {
+            "type" : "string",
+            "minLength" : 1
+          },
+          "sourceIri" : {
+            "type" : "string",
+            "format" : "uri",
+            "minLength" : 1
+          },
+          "version" : {
+            "type" : "object",
+            "properties" : {
+              "id" : {
+                "type" : "string",
+                "minLength" : 1
+              },
+              "effectiveDate" : {
+                "type" : "string"
+              },
+              "declaredVersion" : {
+                "type" : "string"
+              }
+            },
+            "required" : [ "id" ],
+            "additionalProperties" : false
           }
         },
         "schema:name" : "Field",
@@ -11141,6 +11791,32 @@
               },
               "skos:notation" : {
                 "type" : [ "string", "null" ]
+              },
+              "sourceSystem" : {
+                "type" : "string",
+                "minLength" : 1
+              },
+              "sourceIri" : {
+                "type" : "string",
+                "format" : "uri",
+                "minLength" : 1
+              },
+              "version" : {
+                "type" : "object",
+                "properties" : {
+                  "id" : {
+                    "type" : "string",
+                    "minLength" : 1
+                  },
+                  "effectiveDate" : {
+                    "type" : "string"
+                  },
+                  "declaredVersion" : {
+                    "type" : "string"
+                  }
+                },
+                "required" : [ "id" ],
+                "additionalProperties" : false
               }
             },
             "schema:name" : "Field",
@@ -11291,6 +11967,32 @@
               },
               "skos:notation" : {
                 "type" : [ "string", "null" ]
+              },
+              "sourceSystem" : {
+                "type" : "string",
+                "minLength" : 1
+              },
+              "sourceIri" : {
+                "type" : "string",
+                "format" : "uri",
+                "minLength" : 1
+              },
+              "version" : {
+                "type" : "object",
+                "properties" : {
+                  "id" : {
+                    "type" : "string",
+                    "minLength" : 1
+                  },
+                  "effectiveDate" : {
+                    "type" : "string"
+                  },
+                  "declaredVersion" : {
+                    "type" : "string"
+                  }
+                },
+                "required" : [ "id" ],
+                "additionalProperties" : false
               }
             },
             "schema:name" : "Field",
@@ -13480,6 +14182,1123 @@
       "templateCompactYaml" : "type: template\nname: \"Matrix\"\ndescription: \"Matrix template\"\nid: \"https://example.org/templates/matrix\"\nchildren:\n  - key: \"property-key\"\n    type: static-page-break\n    name: \"Field\"\n    description: \"Field help\"\n    configuration:\n      overrideLabel: \"Display label\"\n      overrideDescription: \"Display description\"\n",
       "elementYaml" : "type: element\nname: \"Matrix element\"\ndescription: \"Matrix element\"\nid: \"https://example.org/template-elements/matrix\"\nstatus: draft\nversion: 0.0.1\nmodelVersion: 1.6.0\nchildren:\n  - key: \"property-key\"\n    type: static-page-break\n    name: \"Field\"\n    description: \"Field help\"\n    id: \"https://example.org/fields/field\"\n    status: draft\n    version: 0.0.1\n    modelVersion: 1.6.0\n    configuration:\n      overrideLabel: \"Display label\"\n      overrideDescription: \"Display description\"\n",
       "elementCompactYaml" : "type: element\nname: \"Matrix element\"\ndescription: \"Matrix element\"\nid: \"https://example.org/template-elements/matrix\"\nchildren:\n  - key: \"property-key\"\n    type: static-page-break\n    name: \"Field\"\n    description: \"Field help\"\n    configuration:\n      overrideLabel: \"Display label\"\n      overrideDescription: \"Display description\"\n"
+    },
+    "duration" : {
+      "json" : {
+        "@id" : "https://example.org/fields/field",
+        "@type" : "https://schema.metadatacenter.org/core/TemplateField",
+        "@context" : {
+          "xsd" : "http://www.w3.org/2001/XMLSchema#",
+          "pav" : "http://purl.org/pav/",
+          "bibo" : "http://purl.org/ontology/bibo/",
+          "oslc" : "http://open-services.net/ns/core#",
+          "schema" : "http://schema.org/",
+          "skos" : "http://www.w3.org/2004/02/skos/core#",
+          "schema:name" : {
+            "@type" : "xsd:string"
+          },
+          "schema:description" : {
+            "@type" : "xsd:string"
+          },
+          "skos:prefLabel" : {
+            "@type" : "xsd:string"
+          },
+          "skos:altLabel" : {
+            "@type" : "xsd:string"
+          },
+          "pav:createdOn" : {
+            "@type" : "xsd:dateTime"
+          },
+          "pav:createdBy" : {
+            "@type" : "@id"
+          },
+          "pav:lastUpdatedOn" : {
+            "@type" : "xsd:dateTime"
+          },
+          "oslc:modifiedBy" : {
+            "@type" : "@id"
+          }
+        },
+        "type" : "object",
+        "title" : "Field field schema",
+        "description" : "Field field schema generated by the CEDAR Artifact Library",
+        "_ui" : {
+          "inputType" : "duration"
+        },
+        "_valueConstraints" : {
+          "requiredValue" : false,
+          "durationType" : "xsd:duration"
+        },
+        "properties" : {
+          "@type" : {
+            "type" : "string",
+            "format" : "uri"
+          },
+          "rdfs:label" : {
+            "type" : [ "string", "null" ]
+          },
+          "@value" : {
+            "type" : [ "string", "null" ]
+          },
+          "@language" : {
+            "type" : [ "string", "null" ],
+            "minLength" : 1
+          }
+        },
+        "required" : [ "@value", "@type" ],
+        "schema:name" : "Field",
+        "schema:description" : "Field help",
+        "pav:createdOn" : null,
+        "pav:createdBy" : null,
+        "pav:lastUpdatedOn" : null,
+        "oslc:modifiedBy" : null,
+        "pav:version" : "0.0.1",
+        "bibo:status" : "bibo:draft",
+        "schema:schemaVersion" : "1.6.0",
+        "additionalProperties" : false,
+        "$schema" : "http://json-schema.org/draft-04/schema#"
+      },
+      "templateJson" : {
+        "@id" : "https://example.org/templates/matrix",
+        "@type" : "https://schema.metadatacenter.org/core/Template",
+        "@context" : {
+          "xsd" : "http://www.w3.org/2001/XMLSchema#",
+          "pav" : "http://purl.org/pav/",
+          "bibo" : "http://purl.org/ontology/bibo/",
+          "oslc" : "http://open-services.net/ns/core#",
+          "schema" : "http://schema.org/",
+          "schema:name" : {
+            "@type" : "xsd:string"
+          },
+          "schema:description" : {
+            "@type" : "xsd:string"
+          },
+          "pav:createdOn" : {
+            "@type" : "xsd:dateTime"
+          },
+          "pav:createdBy" : {
+            "@type" : "@id"
+          },
+          "pav:lastUpdatedOn" : {
+            "@type" : "xsd:dateTime"
+          },
+          "oslc:modifiedBy" : {
+            "@type" : "@id"
+          }
+        },
+        "type" : "object",
+        "title" : "Matrix template schema",
+        "description" : "Matrix template schema generated by the CEDAR Artifact Library",
+        "_ui" : {
+          "order" : [ "property-key" ],
+          "propertyLabels" : {
+            "property-key" : "Display label"
+          },
+          "propertyDescriptions" : {
+            "property-key" : "Display description"
+          }
+        },
+        "properties" : {
+          "@context" : {
+            "type" : "object",
+            "properties" : {
+              "_annotations" : {
+                "type" : "string",
+                "enum" : [ "@nest" ]
+              },
+              "rdfs" : {
+                "type" : "string",
+                "format" : "uri",
+                "enum" : [ "http://www.w3.org/2000/01/rdf-schema#" ]
+              },
+              "xsd" : {
+                "type" : "string",
+                "format" : "uri",
+                "enum" : [ "http://www.w3.org/2001/XMLSchema#" ]
+              },
+              "pav" : {
+                "type" : "string",
+                "format" : "uri",
+                "enum" : [ "http://purl.org/pav/" ]
+              },
+              "schema" : {
+                "type" : "string",
+                "format" : "uri",
+                "enum" : [ "http://schema.org/" ]
+              },
+              "oslc" : {
+                "type" : "string",
+                "format" : "uri",
+                "enum" : [ "http://open-services.net/ns/core#" ]
+              },
+              "skos" : {
+                "type" : "string",
+                "format" : "uri",
+                "enum" : [ "http://www.w3.org/2004/02/skos/core#" ]
+              },
+              "rdfs:label" : {
+                "type" : "object",
+                "properties" : {
+                  "@type" : {
+                    "type" : "string",
+                    "enum" : [ "xsd:string" ]
+                  }
+                }
+              },
+              "schema:isBasedOn" : {
+                "type" : "object",
+                "properties" : {
+                  "@type" : {
+                    "type" : "string",
+                    "enum" : [ "@id" ]
+                  }
+                }
+              },
+              "schema:name" : {
+                "type" : "object",
+                "properties" : {
+                  "@type" : {
+                    "type" : "string",
+                    "enum" : [ "xsd:string" ]
+                  }
+                }
+              },
+              "schema:description" : {
+                "type" : "object",
+                "properties" : {
+                  "@type" : {
+                    "type" : "string",
+                    "enum" : [ "xsd:string" ]
+                  }
+                }
+              },
+              "pav:derivedFrom" : {
+                "type" : "object",
+                "properties" : {
+                  "@type" : {
+                    "type" : "string",
+                    "enum" : [ "@id" ]
+                  }
+                }
+              },
+              "pav:createdOn" : {
+                "type" : "object",
+                "properties" : {
+                  "@type" : {
+                    "type" : "string",
+                    "enum" : [ "xsd:dateTime" ]
+                  }
+                }
+              },
+              "pav:createdBy" : {
+                "type" : "object",
+                "properties" : {
+                  "@type" : {
+                    "type" : "string",
+                    "enum" : [ "@id" ]
+                  }
+                }
+              },
+              "pav:lastUpdatedOn" : {
+                "type" : "object",
+                "properties" : {
+                  "@type" : {
+                    "type" : "string",
+                    "enum" : [ "xsd:dateTime" ]
+                  }
+                }
+              },
+              "oslc:modifiedBy" : {
+                "type" : "object",
+                "properties" : {
+                  "@type" : {
+                    "type" : "string",
+                    "enum" : [ "@id" ]
+                  }
+                }
+              },
+              "skos:notation" : {
+                "type" : "object",
+                "properties" : {
+                  "@type" : {
+                    "type" : "string",
+                    "enum" : [ "xsd:string" ]
+                  }
+                }
+              }
+            },
+            "required" : [ "xsd", "pav", "schema", "oslc", "schema:isBasedOn", "schema:name", "schema:description", "pav:createdOn", "pav:createdBy", "pav:lastUpdatedOn", "oslc:modifiedBy" ],
+            "additionalProperties" : false
+          },
+          "@id" : {
+            "type" : [ "string", "null" ],
+            "format" : "uri"
+          },
+          "@type" : {
+            "oneOf" : [ {
+              "type" : "string",
+              "format" : "uri"
+            }, {
+              "type" : "array",
+              "minItems" : 1,
+              "items" : {
+                "type" : "string",
+                "format" : "uri"
+              },
+              "uniqueItems" : true
+            } ]
+          },
+          "schema:isBasedOn" : {
+            "type" : "string",
+            "format" : "uri"
+          },
+          "schema:name" : {
+            "type" : "string",
+            "minLength" : 1
+          },
+          "schema:description" : {
+            "type" : "string"
+          },
+          "pav:derivedFrom" : {
+            "type" : "string",
+            "format" : "uri"
+          },
+          "pav:createdOn" : {
+            "type" : [ "string", "null" ],
+            "format" : "date-time"
+          },
+          "pav:createdBy" : {
+            "type" : [ "string", "null" ],
+            "format" : "uri"
+          },
+          "pav:lastUpdatedOn" : {
+            "type" : [ "string", "null" ],
+            "format" : "date-time"
+          },
+          "oslc:modifiedBy" : {
+            "type" : [ "string", "null" ],
+            "format" : "uri"
+          },
+          "_annotations" : {
+            "type" : "object",
+            "patternProperties" : {
+              "^.+$" : {
+                "oneOf" : [ {
+                  "type" : "object",
+                  "properties" : {
+                    "@id" : {
+                      "type" : "string",
+                      "format" : "uri"
+                    }
+                  },
+                  "additionalProperties" : false
+                }, {
+                  "type" : "object",
+                  "properties" : {
+                    "@value" : {
+                      "type" : [ "string", "number", "boolean", "null" ]
+                    }
+                  },
+                  "additionalProperties" : false
+                } ]
+              }
+            },
+            "additionalProperties" : false
+          },
+          "property-key" : {
+            "@id" : "https://example.org/fields/field",
+            "@type" : "https://schema.metadatacenter.org/core/TemplateField",
+            "@context" : {
+              "xsd" : "http://www.w3.org/2001/XMLSchema#",
+              "pav" : "http://purl.org/pav/",
+              "bibo" : "http://purl.org/ontology/bibo/",
+              "oslc" : "http://open-services.net/ns/core#",
+              "schema" : "http://schema.org/",
+              "skos" : "http://www.w3.org/2004/02/skos/core#",
+              "schema:name" : {
+                "@type" : "xsd:string"
+              },
+              "schema:description" : {
+                "@type" : "xsd:string"
+              },
+              "skos:prefLabel" : {
+                "@type" : "xsd:string"
+              },
+              "skos:altLabel" : {
+                "@type" : "xsd:string"
+              },
+              "pav:createdOn" : {
+                "@type" : "xsd:dateTime"
+              },
+              "pav:createdBy" : {
+                "@type" : "@id"
+              },
+              "pav:lastUpdatedOn" : {
+                "@type" : "xsd:dateTime"
+              },
+              "oslc:modifiedBy" : {
+                "@type" : "@id"
+              }
+            },
+            "type" : "object",
+            "title" : "Field field schema",
+            "description" : "Field field schema generated by the CEDAR Artifact Library",
+            "_ui" : {
+              "inputType" : "duration"
+            },
+            "_valueConstraints" : {
+              "requiredValue" : false,
+              "durationType" : "xsd:duration"
+            },
+            "properties" : {
+              "@type" : {
+                "type" : "string",
+                "format" : "uri"
+              },
+              "rdfs:label" : {
+                "type" : [ "string", "null" ]
+              },
+              "@value" : {
+                "type" : [ "string", "null" ]
+              },
+              "@language" : {
+                "type" : [ "string", "null" ],
+                "minLength" : 1
+              }
+            },
+            "required" : [ "@value", "@type" ],
+            "schema:name" : "Field",
+            "schema:description" : "Field help",
+            "pav:createdOn" : null,
+            "pav:createdBy" : null,
+            "pav:lastUpdatedOn" : null,
+            "oslc:modifiedBy" : null,
+            "pav:version" : "0.0.1",
+            "bibo:status" : "bibo:draft",
+            "schema:schemaVersion" : "1.6.0",
+            "additionalProperties" : false,
+            "$schema" : "http://json-schema.org/draft-04/schema#"
+          }
+        },
+        "required" : [ "@context", "@id", "schema:isBasedOn", "schema:name", "schema:description", "pav:createdOn", "pav:createdBy", "pav:lastUpdatedOn", "oslc:modifiedBy", "property-key" ],
+        "additionalProperties" : false,
+        "schema:name" : "Matrix",
+        "schema:description" : "Matrix template",
+        "pav:createdOn" : null,
+        "pav:createdBy" : null,
+        "pav:lastUpdatedOn" : null,
+        "oslc:modifiedBy" : null,
+        "pav:version" : "0.0.1",
+        "bibo:status" : "bibo:draft",
+        "schema:schemaVersion" : "1.6.0",
+        "$schema" : "http://json-schema.org/draft-04/schema#"
+      },
+      "elementJson" : {
+        "@id" : "https://example.org/template-elements/matrix",
+        "@type" : "https://schema.metadatacenter.org/core/TemplateElement",
+        "@context" : {
+          "xsd" : "http://www.w3.org/2001/XMLSchema#",
+          "pav" : "http://purl.org/pav/",
+          "bibo" : "http://purl.org/ontology/bibo/",
+          "oslc" : "http://open-services.net/ns/core#",
+          "schema" : "http://schema.org/",
+          "schema:name" : {
+            "@type" : "xsd:string"
+          },
+          "schema:description" : {
+            "@type" : "xsd:string"
+          },
+          "pav:createdOn" : {
+            "@type" : "xsd:dateTime"
+          },
+          "pav:createdBy" : {
+            "@type" : "@id"
+          },
+          "pav:lastUpdatedOn" : {
+            "@type" : "xsd:dateTime"
+          },
+          "oslc:modifiedBy" : {
+            "@type" : "@id"
+          }
+        },
+        "type" : "object",
+        "title" : "Matrix element element schema",
+        "description" : "Matrix element element schema generated by the CEDAR Artifact Library",
+        "_ui" : {
+          "order" : [ "property-key" ],
+          "propertyLabels" : {
+            "property-key" : "Display label"
+          },
+          "propertyDescriptions" : {
+            "property-key" : "Display description"
+          }
+        },
+        "properties" : {
+          "@context" : {
+            "type" : "object",
+            "properties" : { },
+            "additionalProperties" : false
+          },
+          "@id" : {
+            "type" : [ "string", "null" ],
+            "format" : "uri"
+          },
+          "@type" : {
+            "oneOf" : [ {
+              "type" : "string",
+              "format" : "uri"
+            }, {
+              "type" : "array",
+              "minItems" : 1,
+              "items" : {
+                "type" : "string",
+                "format" : "uri"
+              },
+              "uniqueItems" : true
+            } ]
+          },
+          "property-key" : {
+            "@id" : "https://example.org/fields/field",
+            "@type" : "https://schema.metadatacenter.org/core/TemplateField",
+            "@context" : {
+              "xsd" : "http://www.w3.org/2001/XMLSchema#",
+              "pav" : "http://purl.org/pav/",
+              "bibo" : "http://purl.org/ontology/bibo/",
+              "oslc" : "http://open-services.net/ns/core#",
+              "schema" : "http://schema.org/",
+              "skos" : "http://www.w3.org/2004/02/skos/core#",
+              "schema:name" : {
+                "@type" : "xsd:string"
+              },
+              "schema:description" : {
+                "@type" : "xsd:string"
+              },
+              "skos:prefLabel" : {
+                "@type" : "xsd:string"
+              },
+              "skos:altLabel" : {
+                "@type" : "xsd:string"
+              },
+              "pav:createdOn" : {
+                "@type" : "xsd:dateTime"
+              },
+              "pav:createdBy" : {
+                "@type" : "@id"
+              },
+              "pav:lastUpdatedOn" : {
+                "@type" : "xsd:dateTime"
+              },
+              "oslc:modifiedBy" : {
+                "@type" : "@id"
+              }
+            },
+            "type" : "object",
+            "title" : "Field field schema",
+            "description" : "Field field schema generated by the CEDAR Artifact Library",
+            "_ui" : {
+              "inputType" : "duration"
+            },
+            "_valueConstraints" : {
+              "requiredValue" : false,
+              "durationType" : "xsd:duration"
+            },
+            "properties" : {
+              "@type" : {
+                "type" : "string",
+                "format" : "uri"
+              },
+              "rdfs:label" : {
+                "type" : [ "string", "null" ]
+              },
+              "@value" : {
+                "type" : [ "string", "null" ]
+              },
+              "@language" : {
+                "type" : [ "string", "null" ],
+                "minLength" : 1
+              }
+            },
+            "required" : [ "@value", "@type" ],
+            "schema:name" : "Field",
+            "schema:description" : "Field help",
+            "pav:createdOn" : null,
+            "pav:createdBy" : null,
+            "pav:lastUpdatedOn" : null,
+            "oslc:modifiedBy" : null,
+            "pav:version" : "0.0.1",
+            "bibo:status" : "bibo:draft",
+            "schema:schemaVersion" : "1.6.0",
+            "additionalProperties" : false,
+            "$schema" : "http://json-schema.org/draft-04/schema#"
+          }
+        },
+        "required" : [ "@context", "@id", "property-key" ],
+        "schema:name" : "Matrix element",
+        "schema:description" : "Matrix element",
+        "pav:createdOn" : null,
+        "pav:createdBy" : null,
+        "pav:lastUpdatedOn" : null,
+        "oslc:modifiedBy" : null,
+        "pav:version" : "0.0.1",
+        "bibo:status" : "bibo:draft",
+        "schema:schemaVersion" : "1.6.0",
+        "additionalProperties" : false,
+        "$schema" : "http://json-schema.org/draft-04/schema#"
+      },
+      "yaml" : "type: duration-field\nname: \"Field\"\ndescription: \"Field help\"\nid: \"https://example.org/fields/field\"\nstatus: draft\nversion: 0.0.1\nmodelVersion: 1.6.0\ndatatype: xsd:duration\n",
+      "compactYaml" : "type: duration-field\nname: \"Field\"\ndescription: \"Field help\"\nid: \"https://example.org/fields/field\"\ndatatype: xsd:duration\n",
+      "templateYaml" : "type: template\nname: \"Matrix\"\ndescription: \"Matrix template\"\nid: \"https://example.org/templates/matrix\"\nstatus: draft\nversion: 0.0.1\nmodelVersion: 1.6.0\nchildren:\n  - key: \"property-key\"\n    type: duration-field\n    name: \"Field\"\n    description: \"Field help\"\n    id: \"https://example.org/fields/field\"\n    status: draft\n    version: 0.0.1\n    modelVersion: 1.6.0\n    datatype: xsd:duration\n    configuration:\n      overrideLabel: \"Display label\"\n      overrideDescription: \"Display description\"\n",
+      "templateCompactYaml" : "type: template\nname: \"Matrix\"\ndescription: \"Matrix template\"\nid: \"https://example.org/templates/matrix\"\nchildren:\n  - key: \"property-key\"\n    type: duration-field\n    name: \"Field\"\n    description: \"Field help\"\n    datatype: xsd:duration\n    configuration:\n      overrideLabel: \"Display label\"\n      overrideDescription: \"Display description\"\n",
+      "elementYaml" : "type: element\nname: \"Matrix element\"\ndescription: \"Matrix element\"\nid: \"https://example.org/template-elements/matrix\"\nstatus: draft\nversion: 0.0.1\nmodelVersion: 1.6.0\nchildren:\n  - key: \"property-key\"\n    type: duration-field\n    name: \"Field\"\n    description: \"Field help\"\n    id: \"https://example.org/fields/field\"\n    status: draft\n    version: 0.0.1\n    modelVersion: 1.6.0\n    datatype: xsd:duration\n    configuration:\n      overrideLabel: \"Display label\"\n      overrideDescription: \"Display description\"\n",
+      "elementCompactYaml" : "type: element\nname: \"Matrix element\"\ndescription: \"Matrix element\"\nid: \"https://example.org/template-elements/matrix\"\nchildren:\n  - key: \"property-key\"\n    type: duration-field\n    name: \"Field\"\n    description: \"Field help\"\n    datatype: xsd:duration\n    configuration:\n      overrideLabel: \"Display label\"\n      overrideDescription: \"Display description\"\n"
+    },
+    "boolean" : {
+      "json" : {
+        "@id" : "https://example.org/fields/field",
+        "@type" : "https://schema.metadatacenter.org/core/TemplateField",
+        "@context" : {
+          "xsd" : "http://www.w3.org/2001/XMLSchema#",
+          "pav" : "http://purl.org/pav/",
+          "bibo" : "http://purl.org/ontology/bibo/",
+          "oslc" : "http://open-services.net/ns/core#",
+          "schema" : "http://schema.org/",
+          "skos" : "http://www.w3.org/2004/02/skos/core#",
+          "schema:name" : {
+            "@type" : "xsd:string"
+          },
+          "schema:description" : {
+            "@type" : "xsd:string"
+          },
+          "skos:prefLabel" : {
+            "@type" : "xsd:string"
+          },
+          "skos:altLabel" : {
+            "@type" : "xsd:string"
+          },
+          "pav:createdOn" : {
+            "@type" : "xsd:dateTime"
+          },
+          "pav:createdBy" : {
+            "@type" : "@id"
+          },
+          "pav:lastUpdatedOn" : {
+            "@type" : "xsd:dateTime"
+          },
+          "oslc:modifiedBy" : {
+            "@type" : "@id"
+          }
+        },
+        "type" : "object",
+        "title" : "Field field schema",
+        "description" : "Field field schema generated by the CEDAR Artifact Library",
+        "_ui" : {
+          "inputType" : "boolean"
+        },
+        "_valueConstraints" : {
+          "requiredValue" : false,
+          "booleanType" : "xsd:boolean"
+        },
+        "properties" : {
+          "@type" : {
+            "type" : "string",
+            "format" : "uri"
+          },
+          "@value" : {
+            "type" : [ "boolean", "null" ]
+          }
+        },
+        "required" : [ "@value", "@type" ],
+        "schema:name" : "Field",
+        "schema:description" : "Field help",
+        "pav:createdOn" : null,
+        "pav:createdBy" : null,
+        "pav:lastUpdatedOn" : null,
+        "oslc:modifiedBy" : null,
+        "pav:version" : "0.0.1",
+        "bibo:status" : "bibo:draft",
+        "schema:schemaVersion" : "1.6.0",
+        "additionalProperties" : false,
+        "$schema" : "http://json-schema.org/draft-04/schema#"
+      },
+      "templateJson" : {
+        "@id" : "https://example.org/templates/matrix",
+        "@type" : "https://schema.metadatacenter.org/core/Template",
+        "@context" : {
+          "xsd" : "http://www.w3.org/2001/XMLSchema#",
+          "pav" : "http://purl.org/pav/",
+          "bibo" : "http://purl.org/ontology/bibo/",
+          "oslc" : "http://open-services.net/ns/core#",
+          "schema" : "http://schema.org/",
+          "schema:name" : {
+            "@type" : "xsd:string"
+          },
+          "schema:description" : {
+            "@type" : "xsd:string"
+          },
+          "pav:createdOn" : {
+            "@type" : "xsd:dateTime"
+          },
+          "pav:createdBy" : {
+            "@type" : "@id"
+          },
+          "pav:lastUpdatedOn" : {
+            "@type" : "xsd:dateTime"
+          },
+          "oslc:modifiedBy" : {
+            "@type" : "@id"
+          }
+        },
+        "type" : "object",
+        "title" : "Matrix template schema",
+        "description" : "Matrix template schema generated by the CEDAR Artifact Library",
+        "_ui" : {
+          "order" : [ "property-key" ],
+          "propertyLabels" : {
+            "property-key" : "Display label"
+          },
+          "propertyDescriptions" : {
+            "property-key" : "Display description"
+          }
+        },
+        "properties" : {
+          "@context" : {
+            "type" : "object",
+            "properties" : {
+              "_annotations" : {
+                "type" : "string",
+                "enum" : [ "@nest" ]
+              },
+              "rdfs" : {
+                "type" : "string",
+                "format" : "uri",
+                "enum" : [ "http://www.w3.org/2000/01/rdf-schema#" ]
+              },
+              "xsd" : {
+                "type" : "string",
+                "format" : "uri",
+                "enum" : [ "http://www.w3.org/2001/XMLSchema#" ]
+              },
+              "pav" : {
+                "type" : "string",
+                "format" : "uri",
+                "enum" : [ "http://purl.org/pav/" ]
+              },
+              "schema" : {
+                "type" : "string",
+                "format" : "uri",
+                "enum" : [ "http://schema.org/" ]
+              },
+              "oslc" : {
+                "type" : "string",
+                "format" : "uri",
+                "enum" : [ "http://open-services.net/ns/core#" ]
+              },
+              "skos" : {
+                "type" : "string",
+                "format" : "uri",
+                "enum" : [ "http://www.w3.org/2004/02/skos/core#" ]
+              },
+              "rdfs:label" : {
+                "type" : "object",
+                "properties" : {
+                  "@type" : {
+                    "type" : "string",
+                    "enum" : [ "xsd:string" ]
+                  }
+                }
+              },
+              "schema:isBasedOn" : {
+                "type" : "object",
+                "properties" : {
+                  "@type" : {
+                    "type" : "string",
+                    "enum" : [ "@id" ]
+                  }
+                }
+              },
+              "schema:name" : {
+                "type" : "object",
+                "properties" : {
+                  "@type" : {
+                    "type" : "string",
+                    "enum" : [ "xsd:string" ]
+                  }
+                }
+              },
+              "schema:description" : {
+                "type" : "object",
+                "properties" : {
+                  "@type" : {
+                    "type" : "string",
+                    "enum" : [ "xsd:string" ]
+                  }
+                }
+              },
+              "pav:derivedFrom" : {
+                "type" : "object",
+                "properties" : {
+                  "@type" : {
+                    "type" : "string",
+                    "enum" : [ "@id" ]
+                  }
+                }
+              },
+              "pav:createdOn" : {
+                "type" : "object",
+                "properties" : {
+                  "@type" : {
+                    "type" : "string",
+                    "enum" : [ "xsd:dateTime" ]
+                  }
+                }
+              },
+              "pav:createdBy" : {
+                "type" : "object",
+                "properties" : {
+                  "@type" : {
+                    "type" : "string",
+                    "enum" : [ "@id" ]
+                  }
+                }
+              },
+              "pav:lastUpdatedOn" : {
+                "type" : "object",
+                "properties" : {
+                  "@type" : {
+                    "type" : "string",
+                    "enum" : [ "xsd:dateTime" ]
+                  }
+                }
+              },
+              "oslc:modifiedBy" : {
+                "type" : "object",
+                "properties" : {
+                  "@type" : {
+                    "type" : "string",
+                    "enum" : [ "@id" ]
+                  }
+                }
+              },
+              "skos:notation" : {
+                "type" : "object",
+                "properties" : {
+                  "@type" : {
+                    "type" : "string",
+                    "enum" : [ "xsd:string" ]
+                  }
+                }
+              }
+            },
+            "required" : [ "xsd", "pav", "schema", "oslc", "schema:isBasedOn", "schema:name", "schema:description", "pav:createdOn", "pav:createdBy", "pav:lastUpdatedOn", "oslc:modifiedBy" ],
+            "additionalProperties" : false
+          },
+          "@id" : {
+            "type" : [ "string", "null" ],
+            "format" : "uri"
+          },
+          "@type" : {
+            "oneOf" : [ {
+              "type" : "string",
+              "format" : "uri"
+            }, {
+              "type" : "array",
+              "minItems" : 1,
+              "items" : {
+                "type" : "string",
+                "format" : "uri"
+              },
+              "uniqueItems" : true
+            } ]
+          },
+          "schema:isBasedOn" : {
+            "type" : "string",
+            "format" : "uri"
+          },
+          "schema:name" : {
+            "type" : "string",
+            "minLength" : 1
+          },
+          "schema:description" : {
+            "type" : "string"
+          },
+          "pav:derivedFrom" : {
+            "type" : "string",
+            "format" : "uri"
+          },
+          "pav:createdOn" : {
+            "type" : [ "string", "null" ],
+            "format" : "date-time"
+          },
+          "pav:createdBy" : {
+            "type" : [ "string", "null" ],
+            "format" : "uri"
+          },
+          "pav:lastUpdatedOn" : {
+            "type" : [ "string", "null" ],
+            "format" : "date-time"
+          },
+          "oslc:modifiedBy" : {
+            "type" : [ "string", "null" ],
+            "format" : "uri"
+          },
+          "_annotations" : {
+            "type" : "object",
+            "patternProperties" : {
+              "^.+$" : {
+                "oneOf" : [ {
+                  "type" : "object",
+                  "properties" : {
+                    "@id" : {
+                      "type" : "string",
+                      "format" : "uri"
+                    }
+                  },
+                  "additionalProperties" : false
+                }, {
+                  "type" : "object",
+                  "properties" : {
+                    "@value" : {
+                      "type" : [ "string", "number", "boolean", "null" ]
+                    }
+                  },
+                  "additionalProperties" : false
+                } ]
+              }
+            },
+            "additionalProperties" : false
+          },
+          "property-key" : {
+            "@id" : "https://example.org/fields/field",
+            "@type" : "https://schema.metadatacenter.org/core/TemplateField",
+            "@context" : {
+              "xsd" : "http://www.w3.org/2001/XMLSchema#",
+              "pav" : "http://purl.org/pav/",
+              "bibo" : "http://purl.org/ontology/bibo/",
+              "oslc" : "http://open-services.net/ns/core#",
+              "schema" : "http://schema.org/",
+              "skos" : "http://www.w3.org/2004/02/skos/core#",
+              "schema:name" : {
+                "@type" : "xsd:string"
+              },
+              "schema:description" : {
+                "@type" : "xsd:string"
+              },
+              "skos:prefLabel" : {
+                "@type" : "xsd:string"
+              },
+              "skos:altLabel" : {
+                "@type" : "xsd:string"
+              },
+              "pav:createdOn" : {
+                "@type" : "xsd:dateTime"
+              },
+              "pav:createdBy" : {
+                "@type" : "@id"
+              },
+              "pav:lastUpdatedOn" : {
+                "@type" : "xsd:dateTime"
+              },
+              "oslc:modifiedBy" : {
+                "@type" : "@id"
+              }
+            },
+            "type" : "object",
+            "title" : "Field field schema",
+            "description" : "Field field schema generated by the CEDAR Artifact Library",
+            "_ui" : {
+              "inputType" : "boolean"
+            },
+            "_valueConstraints" : {
+              "requiredValue" : false,
+              "booleanType" : "xsd:boolean"
+            },
+            "properties" : {
+              "@type" : {
+                "type" : "string",
+                "format" : "uri"
+              },
+              "@value" : {
+                "type" : [ "boolean", "null" ]
+              }
+            },
+            "required" : [ "@value", "@type" ],
+            "schema:name" : "Field",
+            "schema:description" : "Field help",
+            "pav:createdOn" : null,
+            "pav:createdBy" : null,
+            "pav:lastUpdatedOn" : null,
+            "oslc:modifiedBy" : null,
+            "pav:version" : "0.0.1",
+            "bibo:status" : "bibo:draft",
+            "schema:schemaVersion" : "1.6.0",
+            "additionalProperties" : false,
+            "$schema" : "http://json-schema.org/draft-04/schema#"
+          }
+        },
+        "required" : [ "@context", "@id", "schema:isBasedOn", "schema:name", "schema:description", "pav:createdOn", "pav:createdBy", "pav:lastUpdatedOn", "oslc:modifiedBy", "property-key" ],
+        "additionalProperties" : false,
+        "schema:name" : "Matrix",
+        "schema:description" : "Matrix template",
+        "pav:createdOn" : null,
+        "pav:createdBy" : null,
+        "pav:lastUpdatedOn" : null,
+        "oslc:modifiedBy" : null,
+        "pav:version" : "0.0.1",
+        "bibo:status" : "bibo:draft",
+        "schema:schemaVersion" : "1.6.0",
+        "$schema" : "http://json-schema.org/draft-04/schema#"
+      },
+      "elementJson" : {
+        "@id" : "https://example.org/template-elements/matrix",
+        "@type" : "https://schema.metadatacenter.org/core/TemplateElement",
+        "@context" : {
+          "xsd" : "http://www.w3.org/2001/XMLSchema#",
+          "pav" : "http://purl.org/pav/",
+          "bibo" : "http://purl.org/ontology/bibo/",
+          "oslc" : "http://open-services.net/ns/core#",
+          "schema" : "http://schema.org/",
+          "schema:name" : {
+            "@type" : "xsd:string"
+          },
+          "schema:description" : {
+            "@type" : "xsd:string"
+          },
+          "pav:createdOn" : {
+            "@type" : "xsd:dateTime"
+          },
+          "pav:createdBy" : {
+            "@type" : "@id"
+          },
+          "pav:lastUpdatedOn" : {
+            "@type" : "xsd:dateTime"
+          },
+          "oslc:modifiedBy" : {
+            "@type" : "@id"
+          }
+        },
+        "type" : "object",
+        "title" : "Matrix element element schema",
+        "description" : "Matrix element element schema generated by the CEDAR Artifact Library",
+        "_ui" : {
+          "order" : [ "property-key" ],
+          "propertyLabels" : {
+            "property-key" : "Display label"
+          },
+          "propertyDescriptions" : {
+            "property-key" : "Display description"
+          }
+        },
+        "properties" : {
+          "@context" : {
+            "type" : "object",
+            "properties" : { },
+            "additionalProperties" : false
+          },
+          "@id" : {
+            "type" : [ "string", "null" ],
+            "format" : "uri"
+          },
+          "@type" : {
+            "oneOf" : [ {
+              "type" : "string",
+              "format" : "uri"
+            }, {
+              "type" : "array",
+              "minItems" : 1,
+              "items" : {
+                "type" : "string",
+                "format" : "uri"
+              },
+              "uniqueItems" : true
+            } ]
+          },
+          "property-key" : {
+            "@id" : "https://example.org/fields/field",
+            "@type" : "https://schema.metadatacenter.org/core/TemplateField",
+            "@context" : {
+              "xsd" : "http://www.w3.org/2001/XMLSchema#",
+              "pav" : "http://purl.org/pav/",
+              "bibo" : "http://purl.org/ontology/bibo/",
+              "oslc" : "http://open-services.net/ns/core#",
+              "schema" : "http://schema.org/",
+              "skos" : "http://www.w3.org/2004/02/skos/core#",
+              "schema:name" : {
+                "@type" : "xsd:string"
+              },
+              "schema:description" : {
+                "@type" : "xsd:string"
+              },
+              "skos:prefLabel" : {
+                "@type" : "xsd:string"
+              },
+              "skos:altLabel" : {
+                "@type" : "xsd:string"
+              },
+              "pav:createdOn" : {
+                "@type" : "xsd:dateTime"
+              },
+              "pav:createdBy" : {
+                "@type" : "@id"
+              },
+              "pav:lastUpdatedOn" : {
+                "@type" : "xsd:dateTime"
+              },
+              "oslc:modifiedBy" : {
+                "@type" : "@id"
+              }
+            },
+            "type" : "object",
+            "title" : "Field field schema",
+            "description" : "Field field schema generated by the CEDAR Artifact Library",
+            "_ui" : {
+              "inputType" : "boolean"
+            },
+            "_valueConstraints" : {
+              "requiredValue" : false,
+              "booleanType" : "xsd:boolean"
+            },
+            "properties" : {
+              "@type" : {
+                "type" : "string",
+                "format" : "uri"
+              },
+              "@value" : {
+                "type" : [ "boolean", "null" ]
+              }
+            },
+            "required" : [ "@value", "@type" ],
+            "schema:name" : "Field",
+            "schema:description" : "Field help",
+            "pav:createdOn" : null,
+            "pav:createdBy" : null,
+            "pav:lastUpdatedOn" : null,
+            "oslc:modifiedBy" : null,
+            "pav:version" : "0.0.1",
+            "bibo:status" : "bibo:draft",
+            "schema:schemaVersion" : "1.6.0",
+            "additionalProperties" : false,
+            "$schema" : "http://json-schema.org/draft-04/schema#"
+          }
+        },
+        "required" : [ "@context", "@id", "property-key" ],
+        "schema:name" : "Matrix element",
+        "schema:description" : "Matrix element",
+        "pav:createdOn" : null,
+        "pav:createdBy" : null,
+        "pav:lastUpdatedOn" : null,
+        "oslc:modifiedBy" : null,
+        "pav:version" : "0.0.1",
+        "bibo:status" : "bibo:draft",
+        "schema:schemaVersion" : "1.6.0",
+        "additionalProperties" : false,
+        "$schema" : "http://json-schema.org/draft-04/schema#"
+      },
+      "yaml" : "type: boolean-field\nname: \"Field\"\ndescription: \"Field help\"\nid: \"https://example.org/fields/field\"\nstatus: draft\nversion: 0.0.1\nmodelVersion: 1.6.0\ndatatype: xsd:boolean\n",
+      "compactYaml" : "type: boolean-field\nname: \"Field\"\ndescription: \"Field help\"\nid: \"https://example.org/fields/field\"\ndatatype: xsd:boolean\n",
+      "templateYaml" : "type: template\nname: \"Matrix\"\ndescription: \"Matrix template\"\nid: \"https://example.org/templates/matrix\"\nstatus: draft\nversion: 0.0.1\nmodelVersion: 1.6.0\nchildren:\n  - key: \"property-key\"\n    type: boolean-field\n    name: \"Field\"\n    description: \"Field help\"\n    id: \"https://example.org/fields/field\"\n    status: draft\n    version: 0.0.1\n    modelVersion: 1.6.0\n    datatype: xsd:boolean\n    configuration:\n      overrideLabel: \"Display label\"\n      overrideDescription: \"Display description\"\n",
+      "templateCompactYaml" : "type: template\nname: \"Matrix\"\ndescription: \"Matrix template\"\nid: \"https://example.org/templates/matrix\"\nchildren:\n  - key: \"property-key\"\n    type: boolean-field\n    name: \"Field\"\n    description: \"Field help\"\n    datatype: xsd:boolean\n    configuration:\n      overrideLabel: \"Display label\"\n      overrideDescription: \"Display description\"\n",
+      "elementYaml" : "type: element\nname: \"Matrix element\"\ndescription: \"Matrix element\"\nid: \"https://example.org/template-elements/matrix\"\nstatus: draft\nversion: 0.0.1\nmodelVersion: 1.6.0\nchildren:\n  - key: \"property-key\"\n    type: boolean-field\n    name: \"Field\"\n    description: \"Field help\"\n    id: \"https://example.org/fields/field\"\n    status: draft\n    version: 0.0.1\n    modelVersion: 1.6.0\n    datatype: xsd:boolean\n    configuration:\n      overrideLabel: \"Display label\"\n      overrideDescription: \"Display description\"\n",
+      "elementCompactYaml" : "type: element\nname: \"Matrix element\"\ndescription: \"Matrix element\"\nid: \"https://example.org/template-elements/matrix\"\nchildren:\n  - key: \"property-key\"\n    type: boolean-field\n    name: \"Field\"\n    description: \"Field help\"\n    datatype: xsd:boolean\n    configuration:\n      overrideLabel: \"Display label\"\n      overrideDescription: \"Display description\"\n"
     }
   },
   "cases" : [ {
@@ -31421,7 +33240,6 @@
     "json" : [ {
       "at" : [ "_valueConstraints", "ontologies" ],
       "set" : [ {
-        "uri" : "https://data.bioontology.org/ontologies/DOID",
         "acronym" : "DOID",
         "name" : "Disease Ontology"
       } ]
@@ -31429,7 +33247,6 @@
     "templateJson" : [ {
       "at" : [ "properties", "property-key", "_valueConstraints", "ontologies" ],
       "set" : [ {
-        "uri" : "https://data.bioontology.org/ontologies/DOID",
         "acronym" : "DOID",
         "name" : "Disease Ontology"
       } ]
@@ -31437,7 +33254,6 @@
     "elementJson" : [ {
       "at" : [ "properties", "property-key", "_valueConstraints", "ontologies" ],
       "set" : [ {
-        "uri" : "https://data.bioontology.org/ontologies/DOID",
         "acronym" : "DOID",
         "name" : "Disease Ontology"
       } ]
@@ -31737,7 +33553,6 @@
     "json" : [ {
       "at" : [ "_valueConstraints", "ontologies" ],
       "set" : [ {
-        "uri" : "https://data.bioontology.org/ontologies/DOID",
         "acronym" : "DOID",
         "name" : "Disease Ontology"
       } ]
@@ -31755,7 +33570,6 @@
     "templateJson" : [ {
       "at" : [ "properties", "property-key", "_valueConstraints", "ontologies" ],
       "set" : [ {
-        "uri" : "https://data.bioontology.org/ontologies/DOID",
         "acronym" : "DOID",
         "name" : "Disease Ontology"
       } ]
@@ -31773,7 +33587,6 @@
     "elementJson" : [ {
       "at" : [ "properties", "property-key", "_valueConstraints", "ontologies" ],
       "set" : [ {
-        "uri" : "https://data.bioontology.org/ontologies/DOID",
         "acronym" : "DOID",
         "name" : "Disease Ontology"
       } ]
@@ -31843,7 +33656,6 @@
     "json" : [ {
       "at" : [ "_valueConstraints", "ontologies" ],
       "set" : [ {
-        "uri" : "https://data.bioontology.org/ontologies/DOID",
         "acronym" : "DOID",
         "name" : "Disease Ontology",
         "iri" : "http://purl.obolibrary.org/obo/doid.owl",
@@ -31858,7 +33670,6 @@
     "templateJson" : [ {
       "at" : [ "properties", "property-key", "_valueConstraints", "ontologies" ],
       "set" : [ {
-        "uri" : "https://data.bioontology.org/ontologies/DOID",
         "acronym" : "DOID",
         "name" : "Disease Ontology",
         "iri" : "http://purl.obolibrary.org/obo/doid.owl",
@@ -31873,7 +33684,6 @@
     "elementJson" : [ {
       "at" : [ "properties", "property-key", "_valueConstraints", "ontologies" ],
       "set" : [ {
-        "uri" : "https://data.bioontology.org/ontologies/DOID",
         "acronym" : "DOID",
         "name" : "Disease Ontology",
         "iri" : "http://purl.obolibrary.org/obo/doid.owl",
@@ -32243,7 +34053,6 @@
     "json" : [ {
       "at" : [ "_valueConstraints", "ontologies" ],
       "set" : [ {
-        "uri" : "https://data.bioontology.org/ontologies/DOID",
         "acronym" : "DOID",
         "name" : "Disease Ontology",
         "iri" : "http://purl.obolibrary.org/obo/doid.owl",
@@ -32253,7 +34062,6 @@
     "templateJson" : [ {
       "at" : [ "properties", "property-key", "_valueConstraints", "ontologies" ],
       "set" : [ {
-        "uri" : "https://data.bioontology.org/ontologies/DOID",
         "acronym" : "DOID",
         "name" : "Disease Ontology",
         "iri" : "http://purl.obolibrary.org/obo/doid.owl",
@@ -32263,7 +34071,6 @@
     "elementJson" : [ {
       "at" : [ "properties", "property-key", "_valueConstraints", "ontologies" ],
       "set" : [ {
-        "uri" : "https://data.bioontology.org/ontologies/DOID",
         "acronym" : "DOID",
         "name" : "Disease Ontology",
         "iri" : "http://purl.obolibrary.org/obo/doid.owl",
@@ -32325,7 +34132,6 @@
     "json" : [ {
       "at" : [ "_valueConstraints", "ontologies" ],
       "set" : [ {
-        "uri" : "https://data.bioontology.org/ontologies/DOID",
         "acronym" : "DOID",
         "name" : "Disease Ontology",
         "iri" : "http://purl.obolibrary.org/obo/doid.owl",
@@ -32338,7 +34144,6 @@
     "templateJson" : [ {
       "at" : [ "properties", "property-key", "_valueConstraints", "ontologies" ],
       "set" : [ {
-        "uri" : "https://data.bioontology.org/ontologies/DOID",
         "acronym" : "DOID",
         "name" : "Disease Ontology",
         "iri" : "http://purl.obolibrary.org/obo/doid.owl",
@@ -32351,7 +34156,6 @@
     "elementJson" : [ {
       "at" : [ "properties", "property-key", "_valueConstraints", "ontologies" ],
       "set" : [ {
-        "uri" : "https://data.bioontology.org/ontologies/DOID",
         "acronym" : "DOID",
         "name" : "Disease Ontology",
         "iri" : "http://purl.obolibrary.org/obo/doid.owl",
@@ -32416,7 +34220,6 @@
     "json" : [ {
       "at" : [ "_valueConstraints", "ontologies" ],
       "set" : [ {
-        "uri" : "https://data.bioontology.org/ontologies/DOID",
         "acronym" : "DOID",
         "name" : "Disease Ontology",
         "iri" : "http://purl.obolibrary.org/obo/doid.owl",
@@ -32430,7 +34233,6 @@
     "templateJson" : [ {
       "at" : [ "properties", "property-key", "_valueConstraints", "ontologies" ],
       "set" : [ {
-        "uri" : "https://data.bioontology.org/ontologies/DOID",
         "acronym" : "DOID",
         "name" : "Disease Ontology",
         "iri" : "http://purl.obolibrary.org/obo/doid.owl",
@@ -32444,7 +34246,6 @@
     "elementJson" : [ {
       "at" : [ "properties", "property-key", "_valueConstraints", "ontologies" ],
       "set" : [ {
-        "uri" : "https://data.bioontology.org/ontologies/DOID",
         "acronym" : "DOID",
         "name" : "Disease Ontology",
         "iri" : "http://purl.obolibrary.org/obo/doid.owl",
@@ -32510,7 +34311,6 @@
     "json" : [ {
       "at" : [ "_valueConstraints", "ontologies" ],
       "set" : [ {
-        "uri" : "https://data.bioontology.org/ontologies/DOID",
         "acronym" : "DOID",
         "name" : "Disease Ontology",
         "iri" : "http://purl.obolibrary.org/obo/doid.owl",
@@ -32524,7 +34324,6 @@
     "templateJson" : [ {
       "at" : [ "properties", "property-key", "_valueConstraints", "ontologies" ],
       "set" : [ {
-        "uri" : "https://data.bioontology.org/ontologies/DOID",
         "acronym" : "DOID",
         "name" : "Disease Ontology",
         "iri" : "http://purl.obolibrary.org/obo/doid.owl",
@@ -32538,7 +34337,6 @@
     "elementJson" : [ {
       "at" : [ "properties", "property-key", "_valueConstraints", "ontologies" ],
       "set" : [ {
-        "uri" : "https://data.bioontology.org/ontologies/DOID",
         "acronym" : "DOID",
         "name" : "Disease Ontology",
         "iri" : "http://purl.obolibrary.org/obo/doid.owl",
@@ -50038,6 +51836,2891 @@
       "at" : [ "properties", "property-key", "description" ],
       "set" : "Field field schema generated by the CEDAR Artifact Library"
     } ]
+  }, {
+    "id" : "duration/baseline",
+    "type" : "duration",
+    "feature" : "baseline",
+    "json" : [ ],
+    "templateJson" : [ ],
+    "elementJson" : [ ],
+    "yaml" : {
+      "keep" : [ 9, 0 ],
+      "lines" : [ ]
+    },
+    "compactYaml" : {
+      "keep" : [ 6, 0 ],
+      "lines" : [ ]
+    },
+    "templateYaml" : {
+      "keep" : [ 21, 0 ],
+      "lines" : [ ]
+    },
+    "templateCompactYaml" : {
+      "keep" : [ 14, 0 ],
+      "lines" : [ ]
+    },
+    "elementYaml" : {
+      "keep" : [ 21, 0 ],
+      "lines" : [ ]
+    },
+    "elementCompactYaml" : {
+      "keep" : [ 14, 0 ],
+      "lines" : [ ]
+    },
+    "elementJsonFromYaml" : [ ],
+    "templateJsonFromYaml" : [ ],
+    "jsonFromCompactYaml" : [ ],
+    "jsonFromYaml" : [ ],
+    "templateJsonFromCompactYaml" : [ {
+      "at" : [ "properties", "property-key", "pav:version" ],
+      "remove" : true
+    }, {
+      "at" : [ "properties", "property-key", "bibo:status" ],
+      "remove" : true
+    }, {
+      "at" : [ "properties", "property-key", "@id" ],
+      "set" : null
+    } ],
+    "elementJsonFromCompactYaml" : [ {
+      "at" : [ "properties", "property-key", "pav:version" ],
+      "remove" : true
+    }, {
+      "at" : [ "properties", "property-key", "bibo:status" ],
+      "remove" : true
+    }, {
+      "at" : [ "properties", "property-key", "@id" ],
+      "set" : null
+    } ]
+  }, {
+    "id" : "duration/identifier",
+    "type" : "duration",
+    "feature" : "identifier",
+    "json" : [ {
+      "at" : [ "schema:identifier" ],
+      "set" : "ID-42"
+    } ],
+    "templateJson" : [ {
+      "at" : [ "properties", "property-key", "schema:identifier" ],
+      "set" : "ID-42"
+    } ],
+    "elementJson" : [ {
+      "at" : [ "properties", "property-key", "schema:identifier" ],
+      "set" : "ID-42"
+    } ],
+    "yaml" : {
+      "keep" : [ 3, 6 ],
+      "lines" : [ "identifier: \"ID-42\"" ]
+    },
+    "compactYaml" : {
+      "keep" : [ 3, 3 ],
+      "lines" : [ "identifier: \"ID-42\"" ]
+    },
+    "templateYaml" : {
+      "keep" : [ 12, 9 ],
+      "lines" : [ "    identifier: \"ID-42\"" ]
+    },
+    "templateCompactYaml" : {
+      "keep" : [ 9, 5 ],
+      "lines" : [ "    identifier: \"ID-42\"" ]
+    },
+    "elementYaml" : {
+      "keep" : [ 12, 9 ],
+      "lines" : [ "    identifier: \"ID-42\"" ]
+    },
+    "elementCompactYaml" : {
+      "keep" : [ 9, 5 ],
+      "lines" : [ "    identifier: \"ID-42\"" ]
+    },
+    "elementJsonFromYaml" : [ ],
+    "templateJsonFromYaml" : [ ],
+    "jsonFromCompactYaml" : [ ],
+    "jsonFromYaml" : [ ],
+    "templateJsonFromCompactYaml" : [ {
+      "at" : [ "properties", "property-key", "pav:version" ],
+      "remove" : true
+    }, {
+      "at" : [ "properties", "property-key", "bibo:status" ],
+      "remove" : true
+    }, {
+      "at" : [ "properties", "property-key", "@id" ],
+      "set" : null
+    } ],
+    "elementJsonFromCompactYaml" : [ {
+      "at" : [ "properties", "property-key", "pav:version" ],
+      "remove" : true
+    }, {
+      "at" : [ "properties", "property-key", "bibo:status" ],
+      "remove" : true
+    }, {
+      "at" : [ "properties", "property-key", "@id" ],
+      "set" : null
+    } ]
+  }, {
+    "id" : "duration/language",
+    "type" : "duration",
+    "feature" : "language",
+    "json" : [ {
+      "at" : [ "@context", "@language" ],
+      "set" : "fr"
+    } ],
+    "templateJson" : [ {
+      "at" : [ "properties", "property-key", "@context", "@language" ],
+      "set" : "fr"
+    } ],
+    "elementJson" : [ {
+      "at" : [ "properties", "property-key", "@context", "@language" ],
+      "set" : "fr"
+    } ],
+    "yaml" : {
+      "keep" : [ 1, 8 ],
+      "lines" : [ "language: \"fr\"" ]
+    },
+    "compactYaml" : {
+      "keep" : [ 1, 5 ],
+      "lines" : [ "language: \"fr\"" ]
+    },
+    "templateYaml" : {
+      "keep" : [ 10, 11 ],
+      "lines" : [ "    language: \"fr\"" ]
+    },
+    "templateCompactYaml" : {
+      "keep" : [ 7, 7 ],
+      "lines" : [ "    language: \"fr\"" ]
+    },
+    "elementYaml" : {
+      "keep" : [ 10, 11 ],
+      "lines" : [ "    language: \"fr\"" ]
+    },
+    "elementCompactYaml" : {
+      "keep" : [ 7, 7 ],
+      "lines" : [ "    language: \"fr\"" ]
+    },
+    "elementJsonFromYaml" : [ ],
+    "templateJsonFromYaml" : [ ],
+    "jsonFromCompactYaml" : [ ],
+    "jsonFromYaml" : [ ],
+    "templateJsonFromCompactYaml" : [ {
+      "at" : [ "properties", "property-key", "pav:version" ],
+      "remove" : true
+    }, {
+      "at" : [ "properties", "property-key", "bibo:status" ],
+      "remove" : true
+    }, {
+      "at" : [ "properties", "property-key", "@id" ],
+      "set" : null
+    } ],
+    "elementJsonFromCompactYaml" : [ {
+      "at" : [ "properties", "property-key", "pav:version" ],
+      "remove" : true
+    }, {
+      "at" : [ "properties", "property-key", "bibo:status" ],
+      "remove" : true
+    }, {
+      "at" : [ "properties", "property-key", "@id" ],
+      "set" : null
+    } ]
+  }, {
+    "id" : "duration/annotations",
+    "type" : "duration",
+    "feature" : "annotations",
+    "json" : [ {
+      "at" : [ "_annotations" ],
+      "set" : {
+        "note" : {
+          "@value" : "Résumé – preserved"
+        },
+        "reference" : {
+          "@id" : "https://example.org/reference"
+        }
+      }
+    } ],
+    "templateJson" : [ {
+      "at" : [ "properties", "property-key", "_annotations" ],
+      "set" : {
+        "note" : {
+          "@value" : "Résumé – preserved"
+        },
+        "reference" : {
+          "@id" : "https://example.org/reference"
+        }
+      }
+    } ],
+    "elementJson" : [ {
+      "at" : [ "properties", "property-key", "_annotations" ],
+      "set" : {
+        "note" : {
+          "@value" : "Résumé – preserved"
+        },
+        "reference" : {
+          "@id" : "https://example.org/reference"
+        }
+      }
+    } ],
+    "yaml" : {
+      "keep" : [ 8, 1 ],
+      "lines" : [ "annotations:", "  note:", "    value: \"Résumé – preserved\"", "  reference:", "    id: \"https://example.org/reference\"" ]
+    },
+    "compactYaml" : {
+      "keep" : [ 5, 1 ],
+      "lines" : [ "annotations:", "  note:", "    value: \"Résumé – preserved\"", "  reference:", "    id: \"https://example.org/reference\"" ]
+    },
+    "templateYaml" : {
+      "keep" : [ 17, 4 ],
+      "lines" : [ "    annotations:", "      note:", "        value: \"Résumé – preserved\"", "      reference:", "        id: \"https://example.org/reference\"" ]
+    },
+    "templateCompactYaml" : {
+      "keep" : [ 10, 4 ],
+      "lines" : [ "    annotations:", "      note:", "        value: \"Résumé – preserved\"", "      reference:", "        id: \"https://example.org/reference\"" ]
+    },
+    "elementYaml" : {
+      "keep" : [ 17, 4 ],
+      "lines" : [ "    annotations:", "      note:", "        value: \"Résumé – preserved\"", "      reference:", "        id: \"https://example.org/reference\"" ]
+    },
+    "elementCompactYaml" : {
+      "keep" : [ 10, 4 ],
+      "lines" : [ "    annotations:", "      note:", "        value: \"Résumé – preserved\"", "      reference:", "        id: \"https://example.org/reference\"" ]
+    },
+    "elementJsonFromYaml" : [ ],
+    "templateJsonFromYaml" : [ ],
+    "jsonFromCompactYaml" : [ ],
+    "jsonFromYaml" : [ ],
+    "templateJsonFromCompactYaml" : [ {
+      "at" : [ "properties", "property-key", "pav:version" ],
+      "remove" : true
+    }, {
+      "at" : [ "properties", "property-key", "bibo:status" ],
+      "remove" : true
+    }, {
+      "at" : [ "properties", "property-key", "@id" ],
+      "set" : null
+    } ],
+    "elementJsonFromCompactYaml" : [ {
+      "at" : [ "properties", "property-key", "pav:version" ],
+      "remove" : true
+    }, {
+      "at" : [ "properties", "property-key", "bibo:status" ],
+      "remove" : true
+    }, {
+      "at" : [ "properties", "property-key", "@id" ],
+      "set" : null
+    } ]
+  }, {
+    "id" : "duration/labels",
+    "type" : "duration",
+    "feature" : "labels",
+    "json" : [ {
+      "at" : [ "skos:prefLabel" ],
+      "set" : "Preferred"
+    }, {
+      "at" : [ "skos:altLabel" ],
+      "set" : [ "Alternate", "Autre" ]
+    } ],
+    "templateJson" : [ {
+      "at" : [ "properties", "property-key", "skos:prefLabel" ],
+      "set" : "Preferred"
+    }, {
+      "at" : [ "properties", "property-key", "skos:altLabel" ],
+      "set" : [ "Alternate", "Autre" ]
+    } ],
+    "elementJson" : [ {
+      "at" : [ "properties", "property-key", "skos:prefLabel" ],
+      "set" : "Preferred"
+    }, {
+      "at" : [ "properties", "property-key", "skos:altLabel" ],
+      "set" : [ "Alternate", "Autre" ]
+    } ],
+    "yaml" : {
+      "keep" : [ 7, 2 ],
+      "lines" : [ "prefLabel: \"Preferred\"", "altLabels:", "  - \"Alternate\"", "  - \"Autre\"" ]
+    },
+    "compactYaml" : {
+      "keep" : [ 4, 2 ],
+      "lines" : [ "prefLabel: \"Preferred\"", "altLabels:", "  - \"Alternate\"", "  - \"Autre\"" ]
+    },
+    "templateYaml" : {
+      "keep" : [ 16, 5 ],
+      "lines" : [ "    prefLabel: \"Preferred\"", "    altLabels:", "      - \"Alternate\"", "      - \"Autre\"" ]
+    },
+    "templateCompactYaml" : {
+      "keep" : [ 9, 5 ],
+      "lines" : [ "    prefLabel: \"Preferred\"", "    altLabels:", "      - \"Alternate\"", "      - \"Autre\"" ]
+    },
+    "elementYaml" : {
+      "keep" : [ 16, 5 ],
+      "lines" : [ "    prefLabel: \"Preferred\"", "    altLabels:", "      - \"Alternate\"", "      - \"Autre\"" ]
+    },
+    "elementCompactYaml" : {
+      "keep" : [ 9, 5 ],
+      "lines" : [ "    prefLabel: \"Preferred\"", "    altLabels:", "      - \"Alternate\"", "      - \"Autre\"" ]
+    },
+    "elementJsonFromYaml" : [ ],
+    "templateJsonFromYaml" : [ ],
+    "jsonFromCompactYaml" : [ ],
+    "jsonFromYaml" : [ ],
+    "templateJsonFromCompactYaml" : [ {
+      "at" : [ "properties", "property-key", "pav:version" ],
+      "remove" : true
+    }, {
+      "at" : [ "properties", "property-key", "bibo:status" ],
+      "remove" : true
+    }, {
+      "at" : [ "properties", "property-key", "@id" ],
+      "set" : null
+    } ],
+    "elementJsonFromCompactYaml" : [ {
+      "at" : [ "properties", "property-key", "pav:version" ],
+      "remove" : true
+    }, {
+      "at" : [ "properties", "property-key", "bibo:status" ],
+      "remove" : true
+    }, {
+      "at" : [ "properties", "property-key", "@id" ],
+      "set" : null
+    } ]
+  }, {
+    "id" : "duration/version",
+    "type" : "duration",
+    "feature" : "version",
+    "json" : [ {
+      "at" : [ "pav:version" ],
+      "set" : "2.3.4"
+    } ],
+    "templateJson" : [ {
+      "at" : [ "properties", "property-key", "pav:version" ],
+      "set" : "2.3.4"
+    } ],
+    "elementJson" : [ {
+      "at" : [ "properties", "property-key", "pav:version" ],
+      "set" : "2.3.4"
+    } ],
+    "yaml" : {
+      "keep" : [ 5, 3 ],
+      "lines" : [ "version: 2.3.4" ]
+    },
+    "compactYaml" : {
+      "keep" : [ 6, 0 ],
+      "lines" : [ ]
+    },
+    "templateYaml" : {
+      "keep" : [ 14, 6 ],
+      "lines" : [ "    version: 2.3.4" ]
+    },
+    "templateCompactYaml" : {
+      "keep" : [ 14, 0 ],
+      "lines" : [ ]
+    },
+    "elementYaml" : {
+      "keep" : [ 14, 6 ],
+      "lines" : [ "    version: 2.3.4" ]
+    },
+    "elementCompactYaml" : {
+      "keep" : [ 14, 0 ],
+      "lines" : [ ]
+    },
+    "elementJsonFromYaml" : [ ],
+    "templateJsonFromYaml" : [ ],
+    "jsonFromCompactYaml" : [ {
+      "at" : [ "pav:version" ],
+      "set" : "0.0.1"
+    } ],
+    "jsonFromYaml" : [ ],
+    "templateJsonFromCompactYaml" : [ {
+      "at" : [ "properties", "property-key", "pav:version" ],
+      "remove" : true
+    }, {
+      "at" : [ "properties", "property-key", "bibo:status" ],
+      "remove" : true
+    }, {
+      "at" : [ "properties", "property-key", "@id" ],
+      "set" : null
+    } ],
+    "elementJsonFromCompactYaml" : [ {
+      "at" : [ "properties", "property-key", "pav:version" ],
+      "remove" : true
+    }, {
+      "at" : [ "properties", "property-key", "bibo:status" ],
+      "remove" : true
+    }, {
+      "at" : [ "properties", "property-key", "@id" ],
+      "set" : null
+    } ]
+  }, {
+    "id" : "duration/published",
+    "type" : "duration",
+    "feature" : "published",
+    "json" : [ {
+      "at" : [ "pav:version" ],
+      "set" : "2.3.4"
+    }, {
+      "at" : [ "bibo:status" ],
+      "set" : "bibo:published"
+    } ],
+    "templateJson" : [ {
+      "at" : [ "properties", "property-key", "pav:version" ],
+      "set" : "2.3.4"
+    }, {
+      "at" : [ "properties", "property-key", "bibo:status" ],
+      "set" : "bibo:published"
+    } ],
+    "elementJson" : [ {
+      "at" : [ "properties", "property-key", "pav:version" ],
+      "set" : "2.3.4"
+    }, {
+      "at" : [ "properties", "property-key", "bibo:status" ],
+      "set" : "bibo:published"
+    } ],
+    "yaml" : {
+      "keep" : [ 4, 3 ],
+      "lines" : [ "status: published", "version: 2.3.4" ]
+    },
+    "compactYaml" : {
+      "keep" : [ 6, 0 ],
+      "lines" : [ ]
+    },
+    "templateYaml" : {
+      "keep" : [ 13, 6 ],
+      "lines" : [ "    status: published", "    version: 2.3.4" ]
+    },
+    "templateCompactYaml" : {
+      "keep" : [ 14, 0 ],
+      "lines" : [ ]
+    },
+    "elementYaml" : {
+      "keep" : [ 13, 6 ],
+      "lines" : [ "    status: published", "    version: 2.3.4" ]
+    },
+    "elementCompactYaml" : {
+      "keep" : [ 14, 0 ],
+      "lines" : [ ]
+    },
+    "elementJsonFromYaml" : [ ],
+    "templateJsonFromYaml" : [ ],
+    "jsonFromCompactYaml" : [ {
+      "at" : [ "pav:version" ],
+      "set" : "0.0.1"
+    }, {
+      "at" : [ "bibo:status" ],
+      "set" : "bibo:draft"
+    } ],
+    "jsonFromYaml" : [ ],
+    "templateJsonFromCompactYaml" : [ {
+      "at" : [ "properties", "property-key", "pav:version" ],
+      "remove" : true
+    }, {
+      "at" : [ "properties", "property-key", "bibo:status" ],
+      "remove" : true
+    }, {
+      "at" : [ "properties", "property-key", "@id" ],
+      "set" : null
+    } ],
+    "elementJsonFromCompactYaml" : [ {
+      "at" : [ "properties", "property-key", "pav:version" ],
+      "remove" : true
+    }, {
+      "at" : [ "properties", "property-key", "bibo:status" ],
+      "remove" : true
+    }, {
+      "at" : [ "properties", "property-key", "@id" ],
+      "set" : null
+    } ]
+  }, {
+    "id" : "duration/derivedFrom",
+    "type" : "duration",
+    "feature" : "derivedFrom",
+    "json" : [ {
+      "at" : [ "pav:derivedFrom" ],
+      "set" : "https://example.org/fields/source"
+    } ],
+    "templateJson" : [ {
+      "at" : [ "properties", "property-key", "pav:derivedFrom" ],
+      "set" : "https://example.org/fields/source"
+    } ],
+    "elementJson" : [ {
+      "at" : [ "properties", "property-key", "pav:derivedFrom" ],
+      "set" : "https://example.org/fields/source"
+    } ],
+    "yaml" : {
+      "keep" : [ 8, 1 ],
+      "lines" : [ "derivedFrom: \"https://example.org/fields/source\"" ]
+    },
+    "compactYaml" : {
+      "keep" : [ 6, 0 ],
+      "lines" : [ ]
+    },
+    "templateYaml" : {
+      "keep" : [ 17, 4 ],
+      "lines" : [ "    derivedFrom: \"https://example.org/fields/source\"" ]
+    },
+    "templateCompactYaml" : {
+      "keep" : [ 14, 0 ],
+      "lines" : [ ]
+    },
+    "elementYaml" : {
+      "keep" : [ 17, 4 ],
+      "lines" : [ "    derivedFrom: \"https://example.org/fields/source\"" ]
+    },
+    "elementCompactYaml" : {
+      "keep" : [ 14, 0 ],
+      "lines" : [ ]
+    },
+    "elementJsonFromYaml" : [ ],
+    "templateJsonFromYaml" : [ ],
+    "jsonFromCompactYaml" : [ {
+      "at" : [ "pav:derivedFrom" ],
+      "remove" : true
+    } ],
+    "jsonFromYaml" : [ ],
+    "templateJsonFromCompactYaml" : [ {
+      "at" : [ "properties", "property-key", "pav:version" ],
+      "remove" : true
+    }, {
+      "at" : [ "properties", "property-key", "bibo:status" ],
+      "remove" : true
+    }, {
+      "at" : [ "properties", "property-key", "pav:derivedFrom" ],
+      "remove" : true
+    }, {
+      "at" : [ "properties", "property-key", "@id" ],
+      "set" : null
+    } ],
+    "elementJsonFromCompactYaml" : [ {
+      "at" : [ "properties", "property-key", "pav:version" ],
+      "remove" : true
+    }, {
+      "at" : [ "properties", "property-key", "bibo:status" ],
+      "remove" : true
+    }, {
+      "at" : [ "properties", "property-key", "pav:derivedFrom" ],
+      "remove" : true
+    }, {
+      "at" : [ "properties", "property-key", "@id" ],
+      "set" : null
+    } ]
+  }, {
+    "id" : "duration/previousVersion",
+    "type" : "duration",
+    "feature" : "previousVersion",
+    "json" : [ {
+      "at" : [ "pav:previousVersion" ],
+      "set" : "https://example.org/fields/previous"
+    } ],
+    "templateJson" : [ {
+      "at" : [ "properties", "property-key", "pav:previousVersion" ],
+      "set" : "https://example.org/fields/previous"
+    } ],
+    "elementJson" : [ {
+      "at" : [ "properties", "property-key", "pav:previousVersion" ],
+      "set" : "https://example.org/fields/previous"
+    } ],
+    "yaml" : {
+      "keep" : [ 8, 1 ],
+      "lines" : [ "previousVersion: \"https://example.org/fields/previous\"" ]
+    },
+    "compactYaml" : {
+      "keep" : [ 6, 0 ],
+      "lines" : [ ]
+    },
+    "templateYaml" : {
+      "keep" : [ 17, 4 ],
+      "lines" : [ "    previousVersion: \"https://example.org/fields/previous\"" ]
+    },
+    "templateCompactYaml" : {
+      "keep" : [ 14, 0 ],
+      "lines" : [ ]
+    },
+    "elementYaml" : {
+      "keep" : [ 17, 4 ],
+      "lines" : [ "    previousVersion: \"https://example.org/fields/previous\"" ]
+    },
+    "elementCompactYaml" : {
+      "keep" : [ 14, 0 ],
+      "lines" : [ ]
+    },
+    "elementJsonFromYaml" : [ ],
+    "templateJsonFromYaml" : [ ],
+    "jsonFromCompactYaml" : [ {
+      "at" : [ "pav:previousVersion" ],
+      "remove" : true
+    } ],
+    "jsonFromYaml" : [ ],
+    "templateJsonFromCompactYaml" : [ {
+      "at" : [ "properties", "property-key", "pav:version" ],
+      "remove" : true
+    }, {
+      "at" : [ "properties", "property-key", "bibo:status" ],
+      "remove" : true
+    }, {
+      "at" : [ "properties", "property-key", "pav:previousVersion" ],
+      "remove" : true
+    }, {
+      "at" : [ "properties", "property-key", "@id" ],
+      "set" : null
+    } ],
+    "elementJsonFromCompactYaml" : [ {
+      "at" : [ "properties", "property-key", "pav:version" ],
+      "remove" : true
+    }, {
+      "at" : [ "properties", "property-key", "bibo:status" ],
+      "remove" : true
+    }, {
+      "at" : [ "properties", "property-key", "pav:previousVersion" ],
+      "remove" : true
+    }, {
+      "at" : [ "properties", "property-key", "@id" ],
+      "set" : null
+    } ]
+  }, {
+    "id" : "duration/provenance",
+    "type" : "duration",
+    "feature" : "provenance",
+    "json" : [ {
+      "at" : [ "pav:createdOn" ],
+      "set" : "2026-01-01T01:02:03Z"
+    }, {
+      "at" : [ "pav:createdBy" ],
+      "set" : "https://example.org/users/creator"
+    }, {
+      "at" : [ "pav:lastUpdatedOn" ],
+      "set" : "2026-02-01T04:05:06Z"
+    }, {
+      "at" : [ "oslc:modifiedBy" ],
+      "set" : "https://example.org/users/editor"
+    } ],
+    "templateJson" : [ {
+      "at" : [ "properties", "property-key", "pav:createdOn" ],
+      "set" : "2026-01-01T01:02:03Z"
+    }, {
+      "at" : [ "properties", "property-key", "pav:createdBy" ],
+      "set" : "https://example.org/users/creator"
+    }, {
+      "at" : [ "properties", "property-key", "pav:lastUpdatedOn" ],
+      "set" : "2026-02-01T04:05:06Z"
+    }, {
+      "at" : [ "properties", "property-key", "oslc:modifiedBy" ],
+      "set" : "https://example.org/users/editor"
+    } ],
+    "elementJson" : [ {
+      "at" : [ "properties", "property-key", "pav:createdOn" ],
+      "set" : "2026-01-01T01:02:03Z"
+    }, {
+      "at" : [ "properties", "property-key", "pav:createdBy" ],
+      "set" : "https://example.org/users/creator"
+    }, {
+      "at" : [ "properties", "property-key", "pav:lastUpdatedOn" ],
+      "set" : "2026-02-01T04:05:06Z"
+    }, {
+      "at" : [ "properties", "property-key", "oslc:modifiedBy" ],
+      "set" : "https://example.org/users/editor"
+    } ],
+    "yaml" : {
+      "keep" : [ 8, 1 ],
+      "lines" : [ "createdOn: \"2026-01-01T01:02:03Z\"", "createdBy: \"https://example.org/users/creator\"", "modifiedOn: \"2026-02-01T04:05:06Z\"", "modifiedBy: \"https://example.org/users/editor\"" ]
+    },
+    "compactYaml" : {
+      "keep" : [ 6, 0 ],
+      "lines" : [ ]
+    },
+    "templateYaml" : {
+      "keep" : [ 17, 4 ],
+      "lines" : [ "    createdOn: \"2026-01-01T01:02:03Z\"", "    createdBy: \"https://example.org/users/creator\"", "    modifiedOn: \"2026-02-01T04:05:06Z\"", "    modifiedBy: \"https://example.org/users/editor\"" ]
+    },
+    "templateCompactYaml" : {
+      "keep" : [ 14, 0 ],
+      "lines" : [ ]
+    },
+    "elementYaml" : {
+      "keep" : [ 17, 4 ],
+      "lines" : [ "    createdOn: \"2026-01-01T01:02:03Z\"", "    createdBy: \"https://example.org/users/creator\"", "    modifiedOn: \"2026-02-01T04:05:06Z\"", "    modifiedBy: \"https://example.org/users/editor\"" ]
+    },
+    "elementCompactYaml" : {
+      "keep" : [ 14, 0 ],
+      "lines" : [ ]
+    },
+    "elementJsonFromYaml" : [ ],
+    "templateJsonFromYaml" : [ ],
+    "jsonFromCompactYaml" : [ {
+      "at" : [ "pav:createdOn" ],
+      "set" : null
+    }, {
+      "at" : [ "pav:createdBy" ],
+      "set" : null
+    }, {
+      "at" : [ "pav:lastUpdatedOn" ],
+      "set" : null
+    }, {
+      "at" : [ "oslc:modifiedBy" ],
+      "set" : null
+    } ],
+    "jsonFromYaml" : [ ],
+    "templateJsonFromCompactYaml" : [ {
+      "at" : [ "properties", "property-key", "pav:version" ],
+      "remove" : true
+    }, {
+      "at" : [ "properties", "property-key", "bibo:status" ],
+      "remove" : true
+    }, {
+      "at" : [ "properties", "property-key", "@id" ],
+      "set" : null
+    }, {
+      "at" : [ "properties", "property-key", "pav:createdOn" ],
+      "set" : null
+    }, {
+      "at" : [ "properties", "property-key", "pav:createdBy" ],
+      "set" : null
+    }, {
+      "at" : [ "properties", "property-key", "pav:lastUpdatedOn" ],
+      "set" : null
+    }, {
+      "at" : [ "properties", "property-key", "oslc:modifiedBy" ],
+      "set" : null
+    } ],
+    "elementJsonFromCompactYaml" : [ {
+      "at" : [ "properties", "property-key", "pav:version" ],
+      "remove" : true
+    }, {
+      "at" : [ "properties", "property-key", "bibo:status" ],
+      "remove" : true
+    }, {
+      "at" : [ "properties", "property-key", "@id" ],
+      "set" : null
+    }, {
+      "at" : [ "properties", "property-key", "pav:createdOn" ],
+      "set" : null
+    }, {
+      "at" : [ "properties", "property-key", "pav:createdBy" ],
+      "set" : null
+    }, {
+      "at" : [ "properties", "property-key", "pav:lastUpdatedOn" ],
+      "set" : null
+    }, {
+      "at" : [ "properties", "property-key", "oslc:modifiedBy" ],
+      "set" : null
+    } ]
+  }, {
+    "id" : "duration/allMetadata",
+    "type" : "duration",
+    "feature" : "allMetadata",
+    "json" : [ {
+      "at" : [ "@context", "@language" ],
+      "set" : "fr"
+    }, {
+      "at" : [ "pav:createdOn" ],
+      "set" : "2026-01-01T01:02:03Z"
+    }, {
+      "at" : [ "pav:createdBy" ],
+      "set" : "https://example.org/users/creator"
+    }, {
+      "at" : [ "pav:lastUpdatedOn" ],
+      "set" : "2026-02-01T04:05:06Z"
+    }, {
+      "at" : [ "oslc:modifiedBy" ],
+      "set" : "https://example.org/users/editor"
+    }, {
+      "at" : [ "skos:prefLabel" ],
+      "set" : "Preferred"
+    }, {
+      "at" : [ "skos:altLabel" ],
+      "set" : [ "Alternate", "Autre" ]
+    }, {
+      "at" : [ "pav:version" ],
+      "set" : "2.3.4"
+    }, {
+      "at" : [ "pav:previousVersion" ],
+      "set" : "https://example.org/fields/previous"
+    }, {
+      "at" : [ "pav:derivedFrom" ],
+      "set" : "https://example.org/fields/source"
+    }, {
+      "at" : [ "schema:identifier" ],
+      "set" : "ID-42"
+    }, {
+      "at" : [ "_annotations" ],
+      "set" : {
+        "note" : {
+          "@value" : "Résumé – preserved"
+        },
+        "reference" : {
+          "@id" : "https://example.org/reference"
+        }
+      }
+    } ],
+    "templateJson" : [ {
+      "at" : [ "properties", "property-key", "@context", "@language" ],
+      "set" : "fr"
+    }, {
+      "at" : [ "properties", "property-key", "pav:createdOn" ],
+      "set" : "2026-01-01T01:02:03Z"
+    }, {
+      "at" : [ "properties", "property-key", "pav:createdBy" ],
+      "set" : "https://example.org/users/creator"
+    }, {
+      "at" : [ "properties", "property-key", "pav:lastUpdatedOn" ],
+      "set" : "2026-02-01T04:05:06Z"
+    }, {
+      "at" : [ "properties", "property-key", "oslc:modifiedBy" ],
+      "set" : "https://example.org/users/editor"
+    }, {
+      "at" : [ "properties", "property-key", "skos:prefLabel" ],
+      "set" : "Preferred"
+    }, {
+      "at" : [ "properties", "property-key", "skos:altLabel" ],
+      "set" : [ "Alternate", "Autre" ]
+    }, {
+      "at" : [ "properties", "property-key", "pav:version" ],
+      "set" : "2.3.4"
+    }, {
+      "at" : [ "properties", "property-key", "pav:previousVersion" ],
+      "set" : "https://example.org/fields/previous"
+    }, {
+      "at" : [ "properties", "property-key", "pav:derivedFrom" ],
+      "set" : "https://example.org/fields/source"
+    }, {
+      "at" : [ "properties", "property-key", "schema:identifier" ],
+      "set" : "ID-42"
+    }, {
+      "at" : [ "properties", "property-key", "_annotations" ],
+      "set" : {
+        "note" : {
+          "@value" : "Résumé – preserved"
+        },
+        "reference" : {
+          "@id" : "https://example.org/reference"
+        }
+      }
+    } ],
+    "elementJson" : [ {
+      "at" : [ "properties", "property-key", "@context", "@language" ],
+      "set" : "fr"
+    }, {
+      "at" : [ "properties", "property-key", "pav:createdOn" ],
+      "set" : "2026-01-01T01:02:03Z"
+    }, {
+      "at" : [ "properties", "property-key", "pav:createdBy" ],
+      "set" : "https://example.org/users/creator"
+    }, {
+      "at" : [ "properties", "property-key", "pav:lastUpdatedOn" ],
+      "set" : "2026-02-01T04:05:06Z"
+    }, {
+      "at" : [ "properties", "property-key", "oslc:modifiedBy" ],
+      "set" : "https://example.org/users/editor"
+    }, {
+      "at" : [ "properties", "property-key", "skos:prefLabel" ],
+      "set" : "Preferred"
+    }, {
+      "at" : [ "properties", "property-key", "skos:altLabel" ],
+      "set" : [ "Alternate", "Autre" ]
+    }, {
+      "at" : [ "properties", "property-key", "pav:version" ],
+      "set" : "2.3.4"
+    }, {
+      "at" : [ "properties", "property-key", "pav:previousVersion" ],
+      "set" : "https://example.org/fields/previous"
+    }, {
+      "at" : [ "properties", "property-key", "pav:derivedFrom" ],
+      "set" : "https://example.org/fields/source"
+    }, {
+      "at" : [ "properties", "property-key", "schema:identifier" ],
+      "set" : "ID-42"
+    }, {
+      "at" : [ "properties", "property-key", "_annotations" ],
+      "set" : {
+        "note" : {
+          "@value" : "Résumé – preserved"
+        },
+        "reference" : {
+          "@id" : "https://example.org/reference"
+        }
+      }
+    } ],
+    "yaml" : {
+      "keep" : [ 1, 1 ],
+      "lines" : [ "language: \"fr\"", "name: \"Field\"", "description: \"Field help\"", "identifier: \"ID-42\"", "id: \"https://example.org/fields/field\"", "status: draft", "version: 2.3.4", "modelVersion: 1.6.0", "prefLabel: \"Preferred\"", "altLabels:", "  - \"Alternate\"", "  - \"Autre\"", "datatype: xsd:duration", "previousVersion: \"https://example.org/fields/previous\"", "derivedFrom: \"https://example.org/fields/source\"", "createdOn: \"2026-01-01T01:02:03Z\"", "createdBy: \"https://example.org/users/creator\"", "modifiedOn: \"2026-02-01T04:05:06Z\"", "modifiedBy: \"https://example.org/users/editor\"", "annotations:", "  note:", "    value: \"Résumé – preserved\"", "  reference:", "    id: \"https://example.org/reference\"" ]
+    },
+    "compactYaml" : {
+      "keep" : [ 1, 1 ],
+      "lines" : [ "language: \"fr\"", "name: \"Field\"", "description: \"Field help\"", "identifier: \"ID-42\"", "id: \"https://example.org/fields/field\"", "prefLabel: \"Preferred\"", "altLabels:", "  - \"Alternate\"", "  - \"Autre\"", "datatype: xsd:duration", "annotations:", "  note:", "    value: \"Résumé – preserved\"", "  reference:", "    id: \"https://example.org/reference\"" ]
+    },
+    "templateYaml" : {
+      "keep" : [ 10, 4 ],
+      "lines" : [ "    language: \"fr\"", "    name: \"Field\"", "    description: \"Field help\"", "    identifier: \"ID-42\"", "    id: \"https://example.org/fields/field\"", "    status: draft", "    version: 2.3.4", "    modelVersion: 1.6.0", "    prefLabel: \"Preferred\"", "    altLabels:", "      - \"Alternate\"", "      - \"Autre\"", "    datatype: xsd:duration", "    previousVersion: \"https://example.org/fields/previous\"", "    derivedFrom: \"https://example.org/fields/source\"", "    createdOn: \"2026-01-01T01:02:03Z\"", "    createdBy: \"https://example.org/users/creator\"", "    modifiedOn: \"2026-02-01T04:05:06Z\"", "    modifiedBy: \"https://example.org/users/editor\"", "    annotations:", "      note:", "        value: \"Résumé – preserved\"", "      reference:", "        id: \"https://example.org/reference\"" ]
+    },
+    "templateCompactYaml" : {
+      "keep" : [ 7, 4 ],
+      "lines" : [ "    language: \"fr\"", "    name: \"Field\"", "    description: \"Field help\"", "    identifier: \"ID-42\"", "    prefLabel: \"Preferred\"", "    altLabels:", "      - \"Alternate\"", "      - \"Autre\"", "    datatype: xsd:duration", "    annotations:", "      note:", "        value: \"Résumé – preserved\"", "      reference:", "        id: \"https://example.org/reference\"" ]
+    },
+    "elementYaml" : {
+      "keep" : [ 10, 4 ],
+      "lines" : [ "    language: \"fr\"", "    name: \"Field\"", "    description: \"Field help\"", "    identifier: \"ID-42\"", "    id: \"https://example.org/fields/field\"", "    status: draft", "    version: 2.3.4", "    modelVersion: 1.6.0", "    prefLabel: \"Preferred\"", "    altLabels:", "      - \"Alternate\"", "      - \"Autre\"", "    datatype: xsd:duration", "    previousVersion: \"https://example.org/fields/previous\"", "    derivedFrom: \"https://example.org/fields/source\"", "    createdOn: \"2026-01-01T01:02:03Z\"", "    createdBy: \"https://example.org/users/creator\"", "    modifiedOn: \"2026-02-01T04:05:06Z\"", "    modifiedBy: \"https://example.org/users/editor\"", "    annotations:", "      note:", "        value: \"Résumé – preserved\"", "      reference:", "        id: \"https://example.org/reference\"" ]
+    },
+    "elementCompactYaml" : {
+      "keep" : [ 7, 4 ],
+      "lines" : [ "    language: \"fr\"", "    name: \"Field\"", "    description: \"Field help\"", "    identifier: \"ID-42\"", "    prefLabel: \"Preferred\"", "    altLabels:", "      - \"Alternate\"", "      - \"Autre\"", "    datatype: xsd:duration", "    annotations:", "      note:", "        value: \"Résumé – preserved\"", "      reference:", "        id: \"https://example.org/reference\"" ]
+    },
+    "elementJsonFromYaml" : [ ],
+    "templateJsonFromYaml" : [ ],
+    "jsonFromCompactYaml" : [ {
+      "at" : [ "pav:previousVersion" ],
+      "remove" : true
+    }, {
+      "at" : [ "pav:derivedFrom" ],
+      "remove" : true
+    }, {
+      "at" : [ "pav:createdOn" ],
+      "set" : null
+    }, {
+      "at" : [ "pav:createdBy" ],
+      "set" : null
+    }, {
+      "at" : [ "pav:lastUpdatedOn" ],
+      "set" : null
+    }, {
+      "at" : [ "oslc:modifiedBy" ],
+      "set" : null
+    }, {
+      "at" : [ "pav:version" ],
+      "set" : "0.0.1"
+    } ],
+    "jsonFromYaml" : [ ],
+    "templateJsonFromCompactYaml" : [ {
+      "at" : [ "properties", "property-key", "pav:version" ],
+      "remove" : true
+    }, {
+      "at" : [ "properties", "property-key", "bibo:status" ],
+      "remove" : true
+    }, {
+      "at" : [ "properties", "property-key", "pav:previousVersion" ],
+      "remove" : true
+    }, {
+      "at" : [ "properties", "property-key", "pav:derivedFrom" ],
+      "remove" : true
+    }, {
+      "at" : [ "properties", "property-key", "@id" ],
+      "set" : null
+    }, {
+      "at" : [ "properties", "property-key", "pav:createdOn" ],
+      "set" : null
+    }, {
+      "at" : [ "properties", "property-key", "pav:createdBy" ],
+      "set" : null
+    }, {
+      "at" : [ "properties", "property-key", "pav:lastUpdatedOn" ],
+      "set" : null
+    }, {
+      "at" : [ "properties", "property-key", "oslc:modifiedBy" ],
+      "set" : null
+    } ],
+    "elementJsonFromCompactYaml" : [ {
+      "at" : [ "properties", "property-key", "pav:version" ],
+      "remove" : true
+    }, {
+      "at" : [ "properties", "property-key", "bibo:status" ],
+      "remove" : true
+    }, {
+      "at" : [ "properties", "property-key", "pav:previousVersion" ],
+      "remove" : true
+    }, {
+      "at" : [ "properties", "property-key", "pav:derivedFrom" ],
+      "remove" : true
+    }, {
+      "at" : [ "properties", "property-key", "@id" ],
+      "set" : null
+    }, {
+      "at" : [ "properties", "property-key", "pav:createdOn" ],
+      "set" : null
+    }, {
+      "at" : [ "properties", "property-key", "pav:createdBy" ],
+      "set" : null
+    }, {
+      "at" : [ "properties", "property-key", "pav:lastUpdatedOn" ],
+      "set" : null
+    }, {
+      "at" : [ "properties", "property-key", "oslc:modifiedBy" ],
+      "set" : null
+    } ]
+  }, {
+    "id" : "duration/schemaText",
+    "type" : "duration",
+    "feature" : "schemaText",
+    "json" : [ {
+      "at" : [ "description" ],
+      "set" : "Custom schema description"
+    } ],
+    "templateJson" : [ {
+      "at" : [ "properties", "property-key", "description" ],
+      "set" : "Custom schema description"
+    } ],
+    "elementJson" : [ {
+      "at" : [ "properties", "property-key", "description" ],
+      "set" : "Custom schema description"
+    } ],
+    "yaml" : {
+      "keep" : [ 9, 0 ],
+      "lines" : [ ]
+    },
+    "compactYaml" : {
+      "keep" : [ 6, 0 ],
+      "lines" : [ ]
+    },
+    "templateYaml" : {
+      "keep" : [ 21, 0 ],
+      "lines" : [ ]
+    },
+    "templateCompactYaml" : {
+      "keep" : [ 14, 0 ],
+      "lines" : [ ]
+    },
+    "elementYaml" : {
+      "keep" : [ 21, 0 ],
+      "lines" : [ ]
+    },
+    "elementCompactYaml" : {
+      "keep" : [ 14, 0 ],
+      "lines" : [ ]
+    },
+    "elementJsonFromYaml" : [ {
+      "at" : [ "properties", "property-key", "description" ],
+      "set" : "Field field schema generated by the CEDAR Artifact Library"
+    } ],
+    "templateJsonFromYaml" : [ {
+      "at" : [ "properties", "property-key", "description" ],
+      "set" : "Field field schema generated by the CEDAR Artifact Library"
+    } ],
+    "jsonFromCompactYaml" : [ {
+      "at" : [ "description" ],
+      "set" : "Field field schema generated by the CEDAR Artifact Library"
+    } ],
+    "jsonFromYaml" : [ {
+      "at" : [ "description" ],
+      "set" : "Field field schema generated by the CEDAR Artifact Library"
+    } ],
+    "templateJsonFromCompactYaml" : [ {
+      "at" : [ "properties", "property-key", "pav:version" ],
+      "remove" : true
+    }, {
+      "at" : [ "properties", "property-key", "bibo:status" ],
+      "remove" : true
+    }, {
+      "at" : [ "properties", "property-key", "@id" ],
+      "set" : null
+    }, {
+      "at" : [ "properties", "property-key", "description" ],
+      "set" : "Field field schema generated by the CEDAR Artifact Library"
+    } ],
+    "elementJsonFromCompactYaml" : [ {
+      "at" : [ "properties", "property-key", "pav:version" ],
+      "remove" : true
+    }, {
+      "at" : [ "properties", "property-key", "bibo:status" ],
+      "remove" : true
+    }, {
+      "at" : [ "properties", "property-key", "@id" ],
+      "set" : null
+    }, {
+      "at" : [ "properties", "property-key", "description" ],
+      "set" : "Field field schema generated by the CEDAR Artifact Library"
+    } ]
+  }, {
+    "id" : "duration/default",
+    "type" : "duration",
+    "feature" : "default",
+    "json" : [ {
+      "at" : [ "_valueConstraints", "defaultValue" ],
+      "set" : "PT90M"
+    } ],
+    "templateJson" : [ {
+      "at" : [ "properties", "property-key", "_valueConstraints", "defaultValue" ],
+      "set" : "PT90M"
+    } ],
+    "elementJson" : [ {
+      "at" : [ "properties", "property-key", "_valueConstraints", "defaultValue" ],
+      "set" : "PT90M"
+    } ],
+    "yaml" : {
+      "keep" : [ 8, 1 ],
+      "lines" : [ "default: \"PT90M\"" ]
+    },
+    "compactYaml" : {
+      "keep" : [ 5, 1 ],
+      "lines" : [ "default: \"PT90M\"" ]
+    },
+    "templateYaml" : {
+      "keep" : [ 17, 4 ],
+      "lines" : [ "    default: \"PT90M\"" ]
+    },
+    "templateCompactYaml" : {
+      "keep" : [ 10, 4 ],
+      "lines" : [ "    default: \"PT90M\"" ]
+    },
+    "elementYaml" : {
+      "keep" : [ 17, 4 ],
+      "lines" : [ "    default: \"PT90M\"" ]
+    },
+    "elementCompactYaml" : {
+      "keep" : [ 10, 4 ],
+      "lines" : [ "    default: \"PT90M\"" ]
+    },
+    "elementJsonFromYaml" : [ ],
+    "templateJsonFromYaml" : [ ],
+    "jsonFromCompactYaml" : [ ],
+    "jsonFromYaml" : [ ],
+    "templateJsonFromCompactYaml" : [ {
+      "at" : [ "properties", "property-key", "pav:version" ],
+      "remove" : true
+    }, {
+      "at" : [ "properties", "property-key", "bibo:status" ],
+      "remove" : true
+    }, {
+      "at" : [ "properties", "property-key", "@id" ],
+      "set" : null
+    } ],
+    "elementJsonFromCompactYaml" : [ {
+      "at" : [ "properties", "property-key", "pav:version" ],
+      "remove" : true
+    }, {
+      "at" : [ "properties", "property-key", "bibo:status" ],
+      "remove" : true
+    }, {
+      "at" : [ "properties", "property-key", "@id" ],
+      "set" : null
+    } ]
+  }, {
+    "id" : "duration/durationRange",
+    "type" : "duration",
+    "feature" : "durationRange",
+    "json" : [ {
+      "at" : [ "_valueConstraints", "minValue" ],
+      "set" : "PT0S"
+    }, {
+      "at" : [ "_valueConstraints", "maxValue" ],
+      "set" : "P2D"
+    }, {
+      "at" : [ "_valueConstraints", "coarsestGranularity" ],
+      "set" : "hour"
+    }, {
+      "at" : [ "_valueConstraints", "finestGranularity" ],
+      "set" : "minute"
+    } ],
+    "templateJson" : [ {
+      "at" : [ "properties", "property-key", "_valueConstraints", "minValue" ],
+      "set" : "PT0S"
+    }, {
+      "at" : [ "properties", "property-key", "_valueConstraints", "maxValue" ],
+      "set" : "P2D"
+    }, {
+      "at" : [ "properties", "property-key", "_valueConstraints", "coarsestGranularity" ],
+      "set" : "hour"
+    }, {
+      "at" : [ "properties", "property-key", "_valueConstraints", "finestGranularity" ],
+      "set" : "minute"
+    } ],
+    "elementJson" : [ {
+      "at" : [ "properties", "property-key", "_valueConstraints", "minValue" ],
+      "set" : "PT0S"
+    }, {
+      "at" : [ "properties", "property-key", "_valueConstraints", "maxValue" ],
+      "set" : "P2D"
+    }, {
+      "at" : [ "properties", "property-key", "_valueConstraints", "coarsestGranularity" ],
+      "set" : "hour"
+    }, {
+      "at" : [ "properties", "property-key", "_valueConstraints", "finestGranularity" ],
+      "set" : "minute"
+    } ],
+    "yaml" : {
+      "keep" : [ 8, 1 ],
+      "lines" : [ "minValue: \"PT0S\"", "maxValue: \"P2D\"", "coarsestGranularity: hour", "finestGranularity: minute" ]
+    },
+    "compactYaml" : {
+      "keep" : [ 5, 1 ],
+      "lines" : [ "minValue: \"PT0S\"", "maxValue: \"P2D\"", "coarsestGranularity: hour", "finestGranularity: minute" ]
+    },
+    "templateYaml" : {
+      "keep" : [ 17, 4 ],
+      "lines" : [ "    minValue: \"PT0S\"", "    maxValue: \"P2D\"", "    coarsestGranularity: hour", "    finestGranularity: minute" ]
+    },
+    "templateCompactYaml" : {
+      "keep" : [ 10, 4 ],
+      "lines" : [ "    minValue: \"PT0S\"", "    maxValue: \"P2D\"", "    coarsestGranularity: hour", "    finestGranularity: minute" ]
+    },
+    "elementYaml" : {
+      "keep" : [ 17, 4 ],
+      "lines" : [ "    minValue: \"PT0S\"", "    maxValue: \"P2D\"", "    coarsestGranularity: hour", "    finestGranularity: minute" ]
+    },
+    "elementCompactYaml" : {
+      "keep" : [ 10, 4 ],
+      "lines" : [ "    minValue: \"PT0S\"", "    maxValue: \"P2D\"", "    coarsestGranularity: hour", "    finestGranularity: minute" ]
+    },
+    "elementJsonFromYaml" : [ ],
+    "templateJsonFromYaml" : [ ],
+    "jsonFromCompactYaml" : [ ],
+    "jsonFromYaml" : [ ],
+    "templateJsonFromCompactYaml" : [ {
+      "at" : [ "properties", "property-key", "pav:version" ],
+      "remove" : true
+    }, {
+      "at" : [ "properties", "property-key", "bibo:status" ],
+      "remove" : true
+    }, {
+      "at" : [ "properties", "property-key", "@id" ],
+      "set" : null
+    } ],
+    "elementJsonFromCompactYaml" : [ {
+      "at" : [ "properties", "property-key", "pav:version" ],
+      "remove" : true
+    }, {
+      "at" : [ "properties", "property-key", "bibo:status" ],
+      "remove" : true
+    }, {
+      "at" : [ "properties", "property-key", "@id" ],
+      "set" : null
+    } ]
+  }, {
+    "id" : "duration/required",
+    "type" : "duration",
+    "feature" : "required",
+    "json" : [ ],
+    "templateJson" : [ {
+      "at" : [ "properties", "property-key", "_valueConstraints", "requiredValue" ],
+      "set" : true
+    } ],
+    "elementJson" : [ {
+      "at" : [ "properties", "property-key", "_valueConstraints", "requiredValue" ],
+      "set" : true
+    } ],
+    "yaml" : {
+      "keep" : [ 9, 0 ],
+      "lines" : [ ]
+    },
+    "compactYaml" : {
+      "keep" : [ 6, 0 ],
+      "lines" : [ ]
+    },
+    "templateYaml" : {
+      "keep" : [ 18, 3 ],
+      "lines" : [ "      required: true" ]
+    },
+    "templateCompactYaml" : {
+      "keep" : [ 11, 3 ],
+      "lines" : [ "      required: true" ]
+    },
+    "elementYaml" : {
+      "keep" : [ 18, 3 ],
+      "lines" : [ "      required: true" ]
+    },
+    "elementCompactYaml" : {
+      "keep" : [ 11, 3 ],
+      "lines" : [ "      required: true" ]
+    },
+    "elementJsonFromYaml" : [ ],
+    "templateJsonFromYaml" : [ ],
+    "jsonFromCompactYaml" : [ ],
+    "jsonFromYaml" : [ ],
+    "templateJsonFromCompactYaml" : [ {
+      "at" : [ "properties", "property-key", "pav:version" ],
+      "remove" : true
+    }, {
+      "at" : [ "properties", "property-key", "bibo:status" ],
+      "remove" : true
+    }, {
+      "at" : [ "properties", "property-key", "@id" ],
+      "set" : null
+    } ],
+    "elementJsonFromCompactYaml" : [ {
+      "at" : [ "properties", "property-key", "pav:version" ],
+      "remove" : true
+    }, {
+      "at" : [ "properties", "property-key", "bibo:status" ],
+      "remove" : true
+    }, {
+      "at" : [ "properties", "property-key", "@id" ],
+      "set" : null
+    } ]
+  }, {
+    "id" : "duration/recommended",
+    "type" : "duration",
+    "feature" : "recommended",
+    "json" : [ ],
+    "templateJson" : [ {
+      "at" : [ "properties", "property-key", "_valueConstraints", "recommendedValue" ],
+      "set" : true
+    } ],
+    "elementJson" : [ {
+      "at" : [ "properties", "property-key", "_valueConstraints", "recommendedValue" ],
+      "set" : true
+    } ],
+    "yaml" : {
+      "keep" : [ 9, 0 ],
+      "lines" : [ ]
+    },
+    "compactYaml" : {
+      "keep" : [ 6, 0 ],
+      "lines" : [ ]
+    },
+    "templateYaml" : {
+      "keep" : [ 18, 3 ],
+      "lines" : [ "      recommended: true" ]
+    },
+    "templateCompactYaml" : {
+      "keep" : [ 11, 3 ],
+      "lines" : [ "      recommended: true" ]
+    },
+    "elementYaml" : {
+      "keep" : [ 18, 3 ],
+      "lines" : [ "      recommended: true" ]
+    },
+    "elementCompactYaml" : {
+      "keep" : [ 11, 3 ],
+      "lines" : [ "      recommended: true" ]
+    },
+    "elementJsonFromYaml" : [ ],
+    "templateJsonFromYaml" : [ ],
+    "jsonFromCompactYaml" : [ ],
+    "jsonFromYaml" : [ ],
+    "templateJsonFromCompactYaml" : [ {
+      "at" : [ "properties", "property-key", "pav:version" ],
+      "remove" : true
+    }, {
+      "at" : [ "properties", "property-key", "bibo:status" ],
+      "remove" : true
+    }, {
+      "at" : [ "properties", "property-key", "@id" ],
+      "set" : null
+    } ],
+    "elementJsonFromCompactYaml" : [ {
+      "at" : [ "properties", "property-key", "pav:version" ],
+      "remove" : true
+    }, {
+      "at" : [ "properties", "property-key", "bibo:status" ],
+      "remove" : true
+    }, {
+      "at" : [ "properties", "property-key", "@id" ],
+      "set" : null
+    } ]
+  }, {
+    "id" : "duration/hidden",
+    "type" : "duration",
+    "feature" : "hidden",
+    "json" : [ {
+      "at" : [ "_ui", "hidden" ],
+      "set" : true
+    } ],
+    "templateJson" : [ {
+      "at" : [ "properties", "property-key", "_ui", "hidden" ],
+      "set" : true
+    } ],
+    "elementJson" : [ {
+      "at" : [ "properties", "property-key", "_ui", "hidden" ],
+      "set" : true
+    } ],
+    "yaml" : {
+      "keep" : [ 8, 1 ],
+      "lines" : [ "hidden: true" ]
+    },
+    "compactYaml" : {
+      "keep" : [ 5, 1 ],
+      "lines" : [ "hidden: true" ]
+    },
+    "templateYaml" : {
+      "keep" : [ 18, 3 ],
+      "lines" : [ "      hidden: true" ]
+    },
+    "templateCompactYaml" : {
+      "keep" : [ 11, 3 ],
+      "lines" : [ "      hidden: true" ]
+    },
+    "elementYaml" : {
+      "keep" : [ 18, 3 ],
+      "lines" : [ "      hidden: true" ]
+    },
+    "elementCompactYaml" : {
+      "keep" : [ 11, 3 ],
+      "lines" : [ "      hidden: true" ]
+    },
+    "elementJsonFromYaml" : [ ],
+    "templateJsonFromYaml" : [ ],
+    "jsonFromCompactYaml" : [ ],
+    "jsonFromYaml" : [ ],
+    "templateJsonFromCompactYaml" : [ {
+      "at" : [ "properties", "property-key", "pav:version" ],
+      "remove" : true
+    }, {
+      "at" : [ "properties", "property-key", "bibo:status" ],
+      "remove" : true
+    }, {
+      "at" : [ "properties", "property-key", "@id" ],
+      "set" : null
+    } ],
+    "elementJsonFromCompactYaml" : [ {
+      "at" : [ "properties", "property-key", "pav:version" ],
+      "remove" : true
+    }, {
+      "at" : [ "properties", "property-key", "bibo:status" ],
+      "remove" : true
+    }, {
+      "at" : [ "properties", "property-key", "@id" ],
+      "set" : null
+    } ]
+  }, {
+    "id" : "duration/continuePreviousLine",
+    "type" : "duration",
+    "feature" : "continuePreviousLine",
+    "json" : [ {
+      "at" : [ "_ui", "continuePreviousLine" ],
+      "set" : true
+    } ],
+    "templateJson" : [ {
+      "at" : [ "properties", "property-key", "_ui", "continuePreviousLine" ],
+      "set" : true
+    } ],
+    "elementJson" : [ {
+      "at" : [ "properties", "property-key", "_ui", "continuePreviousLine" ],
+      "set" : true
+    } ],
+    "yaml" : {
+      "keep" : [ 8, 1 ],
+      "lines" : [ "continuePreviousLine: true" ]
+    },
+    "compactYaml" : {
+      "keep" : [ 5, 1 ],
+      "lines" : [ "continuePreviousLine: true" ]
+    },
+    "templateYaml" : {
+      "keep" : [ 20, 1 ],
+      "lines" : [ "      continuePreviousLine: true" ]
+    },
+    "templateCompactYaml" : {
+      "keep" : [ 13, 1 ],
+      "lines" : [ "      continuePreviousLine: true" ]
+    },
+    "elementYaml" : {
+      "keep" : [ 20, 1 ],
+      "lines" : [ "      continuePreviousLine: true" ]
+    },
+    "elementCompactYaml" : {
+      "keep" : [ 13, 1 ],
+      "lines" : [ "      continuePreviousLine: true" ]
+    },
+    "elementJsonFromYaml" : [ ],
+    "templateJsonFromYaml" : [ ],
+    "jsonFromCompactYaml" : [ ],
+    "jsonFromYaml" : [ ],
+    "templateJsonFromCompactYaml" : [ {
+      "at" : [ "properties", "property-key", "pav:version" ],
+      "remove" : true
+    }, {
+      "at" : [ "properties", "property-key", "bibo:status" ],
+      "remove" : true
+    }, {
+      "at" : [ "properties", "property-key", "@id" ],
+      "set" : null
+    } ],
+    "elementJsonFromCompactYaml" : [ {
+      "at" : [ "properties", "property-key", "pav:version" ],
+      "remove" : true
+    }, {
+      "at" : [ "properties", "property-key", "bibo:status" ],
+      "remove" : true
+    }, {
+      "at" : [ "properties", "property-key", "@id" ],
+      "set" : null
+    } ]
+  }, {
+    "id" : "boolean/baseline",
+    "type" : "boolean",
+    "feature" : "baseline",
+    "json" : [ ],
+    "templateJson" : [ ],
+    "elementJson" : [ ],
+    "yaml" : {
+      "keep" : [ 9, 0 ],
+      "lines" : [ ]
+    },
+    "compactYaml" : {
+      "keep" : [ 6, 0 ],
+      "lines" : [ ]
+    },
+    "templateYaml" : {
+      "keep" : [ 21, 0 ],
+      "lines" : [ ]
+    },
+    "templateCompactYaml" : {
+      "keep" : [ 14, 0 ],
+      "lines" : [ ]
+    },
+    "elementYaml" : {
+      "keep" : [ 21, 0 ],
+      "lines" : [ ]
+    },
+    "elementCompactYaml" : {
+      "keep" : [ 14, 0 ],
+      "lines" : [ ]
+    },
+    "elementJsonFromYaml" : [ ],
+    "templateJsonFromYaml" : [ ],
+    "jsonFromCompactYaml" : [ ],
+    "jsonFromYaml" : [ ],
+    "templateJsonFromCompactYaml" : [ {
+      "at" : [ "properties", "property-key", "pav:version" ],
+      "remove" : true
+    }, {
+      "at" : [ "properties", "property-key", "bibo:status" ],
+      "remove" : true
+    }, {
+      "at" : [ "properties", "property-key", "@id" ],
+      "set" : null
+    } ],
+    "elementJsonFromCompactYaml" : [ {
+      "at" : [ "properties", "property-key", "pav:version" ],
+      "remove" : true
+    }, {
+      "at" : [ "properties", "property-key", "bibo:status" ],
+      "remove" : true
+    }, {
+      "at" : [ "properties", "property-key", "@id" ],
+      "set" : null
+    } ]
+  }, {
+    "id" : "boolean/identifier",
+    "type" : "boolean",
+    "feature" : "identifier",
+    "json" : [ {
+      "at" : [ "schema:identifier" ],
+      "set" : "ID-42"
+    } ],
+    "templateJson" : [ {
+      "at" : [ "properties", "property-key", "schema:identifier" ],
+      "set" : "ID-42"
+    } ],
+    "elementJson" : [ {
+      "at" : [ "properties", "property-key", "schema:identifier" ],
+      "set" : "ID-42"
+    } ],
+    "yaml" : {
+      "keep" : [ 3, 6 ],
+      "lines" : [ "identifier: \"ID-42\"" ]
+    },
+    "compactYaml" : {
+      "keep" : [ 3, 3 ],
+      "lines" : [ "identifier: \"ID-42\"" ]
+    },
+    "templateYaml" : {
+      "keep" : [ 12, 9 ],
+      "lines" : [ "    identifier: \"ID-42\"" ]
+    },
+    "templateCompactYaml" : {
+      "keep" : [ 9, 5 ],
+      "lines" : [ "    identifier: \"ID-42\"" ]
+    },
+    "elementYaml" : {
+      "keep" : [ 12, 9 ],
+      "lines" : [ "    identifier: \"ID-42\"" ]
+    },
+    "elementCompactYaml" : {
+      "keep" : [ 9, 5 ],
+      "lines" : [ "    identifier: \"ID-42\"" ]
+    },
+    "elementJsonFromYaml" : [ ],
+    "templateJsonFromYaml" : [ ],
+    "jsonFromCompactYaml" : [ ],
+    "jsonFromYaml" : [ ],
+    "templateJsonFromCompactYaml" : [ {
+      "at" : [ "properties", "property-key", "pav:version" ],
+      "remove" : true
+    }, {
+      "at" : [ "properties", "property-key", "bibo:status" ],
+      "remove" : true
+    }, {
+      "at" : [ "properties", "property-key", "@id" ],
+      "set" : null
+    } ],
+    "elementJsonFromCompactYaml" : [ {
+      "at" : [ "properties", "property-key", "pav:version" ],
+      "remove" : true
+    }, {
+      "at" : [ "properties", "property-key", "bibo:status" ],
+      "remove" : true
+    }, {
+      "at" : [ "properties", "property-key", "@id" ],
+      "set" : null
+    } ]
+  }, {
+    "id" : "boolean/language",
+    "type" : "boolean",
+    "feature" : "language",
+    "json" : [ {
+      "at" : [ "@context", "@language" ],
+      "set" : "fr"
+    } ],
+    "templateJson" : [ {
+      "at" : [ "properties", "property-key", "@context", "@language" ],
+      "set" : "fr"
+    } ],
+    "elementJson" : [ {
+      "at" : [ "properties", "property-key", "@context", "@language" ],
+      "set" : "fr"
+    } ],
+    "yaml" : {
+      "keep" : [ 1, 8 ],
+      "lines" : [ "language: \"fr\"" ]
+    },
+    "compactYaml" : {
+      "keep" : [ 1, 5 ],
+      "lines" : [ "language: \"fr\"" ]
+    },
+    "templateYaml" : {
+      "keep" : [ 10, 11 ],
+      "lines" : [ "    language: \"fr\"" ]
+    },
+    "templateCompactYaml" : {
+      "keep" : [ 7, 7 ],
+      "lines" : [ "    language: \"fr\"" ]
+    },
+    "elementYaml" : {
+      "keep" : [ 10, 11 ],
+      "lines" : [ "    language: \"fr\"" ]
+    },
+    "elementCompactYaml" : {
+      "keep" : [ 7, 7 ],
+      "lines" : [ "    language: \"fr\"" ]
+    },
+    "elementJsonFromYaml" : [ ],
+    "templateJsonFromYaml" : [ ],
+    "jsonFromCompactYaml" : [ ],
+    "jsonFromYaml" : [ ],
+    "templateJsonFromCompactYaml" : [ {
+      "at" : [ "properties", "property-key", "pav:version" ],
+      "remove" : true
+    }, {
+      "at" : [ "properties", "property-key", "bibo:status" ],
+      "remove" : true
+    }, {
+      "at" : [ "properties", "property-key", "@id" ],
+      "set" : null
+    } ],
+    "elementJsonFromCompactYaml" : [ {
+      "at" : [ "properties", "property-key", "pav:version" ],
+      "remove" : true
+    }, {
+      "at" : [ "properties", "property-key", "bibo:status" ],
+      "remove" : true
+    }, {
+      "at" : [ "properties", "property-key", "@id" ],
+      "set" : null
+    } ]
+  }, {
+    "id" : "boolean/annotations",
+    "type" : "boolean",
+    "feature" : "annotations",
+    "json" : [ {
+      "at" : [ "_annotations" ],
+      "set" : {
+        "note" : {
+          "@value" : "Résumé – preserved"
+        },
+        "reference" : {
+          "@id" : "https://example.org/reference"
+        }
+      }
+    } ],
+    "templateJson" : [ {
+      "at" : [ "properties", "property-key", "_annotations" ],
+      "set" : {
+        "note" : {
+          "@value" : "Résumé – preserved"
+        },
+        "reference" : {
+          "@id" : "https://example.org/reference"
+        }
+      }
+    } ],
+    "elementJson" : [ {
+      "at" : [ "properties", "property-key", "_annotations" ],
+      "set" : {
+        "note" : {
+          "@value" : "Résumé – preserved"
+        },
+        "reference" : {
+          "@id" : "https://example.org/reference"
+        }
+      }
+    } ],
+    "yaml" : {
+      "keep" : [ 8, 1 ],
+      "lines" : [ "annotations:", "  note:", "    value: \"Résumé – preserved\"", "  reference:", "    id: \"https://example.org/reference\"" ]
+    },
+    "compactYaml" : {
+      "keep" : [ 5, 1 ],
+      "lines" : [ "annotations:", "  note:", "    value: \"Résumé – preserved\"", "  reference:", "    id: \"https://example.org/reference\"" ]
+    },
+    "templateYaml" : {
+      "keep" : [ 17, 4 ],
+      "lines" : [ "    annotations:", "      note:", "        value: \"Résumé – preserved\"", "      reference:", "        id: \"https://example.org/reference\"" ]
+    },
+    "templateCompactYaml" : {
+      "keep" : [ 10, 4 ],
+      "lines" : [ "    annotations:", "      note:", "        value: \"Résumé – preserved\"", "      reference:", "        id: \"https://example.org/reference\"" ]
+    },
+    "elementYaml" : {
+      "keep" : [ 17, 4 ],
+      "lines" : [ "    annotations:", "      note:", "        value: \"Résumé – preserved\"", "      reference:", "        id: \"https://example.org/reference\"" ]
+    },
+    "elementCompactYaml" : {
+      "keep" : [ 10, 4 ],
+      "lines" : [ "    annotations:", "      note:", "        value: \"Résumé – preserved\"", "      reference:", "        id: \"https://example.org/reference\"" ]
+    },
+    "elementJsonFromYaml" : [ ],
+    "templateJsonFromYaml" : [ ],
+    "jsonFromCompactYaml" : [ ],
+    "jsonFromYaml" : [ ],
+    "templateJsonFromCompactYaml" : [ {
+      "at" : [ "properties", "property-key", "pav:version" ],
+      "remove" : true
+    }, {
+      "at" : [ "properties", "property-key", "bibo:status" ],
+      "remove" : true
+    }, {
+      "at" : [ "properties", "property-key", "@id" ],
+      "set" : null
+    } ],
+    "elementJsonFromCompactYaml" : [ {
+      "at" : [ "properties", "property-key", "pav:version" ],
+      "remove" : true
+    }, {
+      "at" : [ "properties", "property-key", "bibo:status" ],
+      "remove" : true
+    }, {
+      "at" : [ "properties", "property-key", "@id" ],
+      "set" : null
+    } ]
+  }, {
+    "id" : "boolean/labels",
+    "type" : "boolean",
+    "feature" : "labels",
+    "json" : [ {
+      "at" : [ "skos:prefLabel" ],
+      "set" : "Preferred"
+    }, {
+      "at" : [ "skos:altLabel" ],
+      "set" : [ "Alternate", "Autre" ]
+    } ],
+    "templateJson" : [ {
+      "at" : [ "properties", "property-key", "skos:prefLabel" ],
+      "set" : "Preferred"
+    }, {
+      "at" : [ "properties", "property-key", "skos:altLabel" ],
+      "set" : [ "Alternate", "Autre" ]
+    } ],
+    "elementJson" : [ {
+      "at" : [ "properties", "property-key", "skos:prefLabel" ],
+      "set" : "Preferred"
+    }, {
+      "at" : [ "properties", "property-key", "skos:altLabel" ],
+      "set" : [ "Alternate", "Autre" ]
+    } ],
+    "yaml" : {
+      "keep" : [ 7, 2 ],
+      "lines" : [ "prefLabel: \"Preferred\"", "altLabels:", "  - \"Alternate\"", "  - \"Autre\"" ]
+    },
+    "compactYaml" : {
+      "keep" : [ 4, 2 ],
+      "lines" : [ "prefLabel: \"Preferred\"", "altLabels:", "  - \"Alternate\"", "  - \"Autre\"" ]
+    },
+    "templateYaml" : {
+      "keep" : [ 16, 5 ],
+      "lines" : [ "    prefLabel: \"Preferred\"", "    altLabels:", "      - \"Alternate\"", "      - \"Autre\"" ]
+    },
+    "templateCompactYaml" : {
+      "keep" : [ 9, 5 ],
+      "lines" : [ "    prefLabel: \"Preferred\"", "    altLabels:", "      - \"Alternate\"", "      - \"Autre\"" ]
+    },
+    "elementYaml" : {
+      "keep" : [ 16, 5 ],
+      "lines" : [ "    prefLabel: \"Preferred\"", "    altLabels:", "      - \"Alternate\"", "      - \"Autre\"" ]
+    },
+    "elementCompactYaml" : {
+      "keep" : [ 9, 5 ],
+      "lines" : [ "    prefLabel: \"Preferred\"", "    altLabels:", "      - \"Alternate\"", "      - \"Autre\"" ]
+    },
+    "elementJsonFromYaml" : [ ],
+    "templateJsonFromYaml" : [ ],
+    "jsonFromCompactYaml" : [ ],
+    "jsonFromYaml" : [ ],
+    "templateJsonFromCompactYaml" : [ {
+      "at" : [ "properties", "property-key", "pav:version" ],
+      "remove" : true
+    }, {
+      "at" : [ "properties", "property-key", "bibo:status" ],
+      "remove" : true
+    }, {
+      "at" : [ "properties", "property-key", "@id" ],
+      "set" : null
+    } ],
+    "elementJsonFromCompactYaml" : [ {
+      "at" : [ "properties", "property-key", "pav:version" ],
+      "remove" : true
+    }, {
+      "at" : [ "properties", "property-key", "bibo:status" ],
+      "remove" : true
+    }, {
+      "at" : [ "properties", "property-key", "@id" ],
+      "set" : null
+    } ]
+  }, {
+    "id" : "boolean/version",
+    "type" : "boolean",
+    "feature" : "version",
+    "json" : [ {
+      "at" : [ "pav:version" ],
+      "set" : "2.3.4"
+    } ],
+    "templateJson" : [ {
+      "at" : [ "properties", "property-key", "pav:version" ],
+      "set" : "2.3.4"
+    } ],
+    "elementJson" : [ {
+      "at" : [ "properties", "property-key", "pav:version" ],
+      "set" : "2.3.4"
+    } ],
+    "yaml" : {
+      "keep" : [ 5, 3 ],
+      "lines" : [ "version: 2.3.4" ]
+    },
+    "compactYaml" : {
+      "keep" : [ 6, 0 ],
+      "lines" : [ ]
+    },
+    "templateYaml" : {
+      "keep" : [ 14, 6 ],
+      "lines" : [ "    version: 2.3.4" ]
+    },
+    "templateCompactYaml" : {
+      "keep" : [ 14, 0 ],
+      "lines" : [ ]
+    },
+    "elementYaml" : {
+      "keep" : [ 14, 6 ],
+      "lines" : [ "    version: 2.3.4" ]
+    },
+    "elementCompactYaml" : {
+      "keep" : [ 14, 0 ],
+      "lines" : [ ]
+    },
+    "elementJsonFromYaml" : [ ],
+    "templateJsonFromYaml" : [ ],
+    "jsonFromCompactYaml" : [ {
+      "at" : [ "pav:version" ],
+      "set" : "0.0.1"
+    } ],
+    "jsonFromYaml" : [ ],
+    "templateJsonFromCompactYaml" : [ {
+      "at" : [ "properties", "property-key", "pav:version" ],
+      "remove" : true
+    }, {
+      "at" : [ "properties", "property-key", "bibo:status" ],
+      "remove" : true
+    }, {
+      "at" : [ "properties", "property-key", "@id" ],
+      "set" : null
+    } ],
+    "elementJsonFromCompactYaml" : [ {
+      "at" : [ "properties", "property-key", "pav:version" ],
+      "remove" : true
+    }, {
+      "at" : [ "properties", "property-key", "bibo:status" ],
+      "remove" : true
+    }, {
+      "at" : [ "properties", "property-key", "@id" ],
+      "set" : null
+    } ]
+  }, {
+    "id" : "boolean/published",
+    "type" : "boolean",
+    "feature" : "published",
+    "json" : [ {
+      "at" : [ "pav:version" ],
+      "set" : "2.3.4"
+    }, {
+      "at" : [ "bibo:status" ],
+      "set" : "bibo:published"
+    } ],
+    "templateJson" : [ {
+      "at" : [ "properties", "property-key", "pav:version" ],
+      "set" : "2.3.4"
+    }, {
+      "at" : [ "properties", "property-key", "bibo:status" ],
+      "set" : "bibo:published"
+    } ],
+    "elementJson" : [ {
+      "at" : [ "properties", "property-key", "pav:version" ],
+      "set" : "2.3.4"
+    }, {
+      "at" : [ "properties", "property-key", "bibo:status" ],
+      "set" : "bibo:published"
+    } ],
+    "yaml" : {
+      "keep" : [ 4, 3 ],
+      "lines" : [ "status: published", "version: 2.3.4" ]
+    },
+    "compactYaml" : {
+      "keep" : [ 6, 0 ],
+      "lines" : [ ]
+    },
+    "templateYaml" : {
+      "keep" : [ 13, 6 ],
+      "lines" : [ "    status: published", "    version: 2.3.4" ]
+    },
+    "templateCompactYaml" : {
+      "keep" : [ 14, 0 ],
+      "lines" : [ ]
+    },
+    "elementYaml" : {
+      "keep" : [ 13, 6 ],
+      "lines" : [ "    status: published", "    version: 2.3.4" ]
+    },
+    "elementCompactYaml" : {
+      "keep" : [ 14, 0 ],
+      "lines" : [ ]
+    },
+    "elementJsonFromYaml" : [ ],
+    "templateJsonFromYaml" : [ ],
+    "jsonFromCompactYaml" : [ {
+      "at" : [ "pav:version" ],
+      "set" : "0.0.1"
+    }, {
+      "at" : [ "bibo:status" ],
+      "set" : "bibo:draft"
+    } ],
+    "jsonFromYaml" : [ ],
+    "templateJsonFromCompactYaml" : [ {
+      "at" : [ "properties", "property-key", "pav:version" ],
+      "remove" : true
+    }, {
+      "at" : [ "properties", "property-key", "bibo:status" ],
+      "remove" : true
+    }, {
+      "at" : [ "properties", "property-key", "@id" ],
+      "set" : null
+    } ],
+    "elementJsonFromCompactYaml" : [ {
+      "at" : [ "properties", "property-key", "pav:version" ],
+      "remove" : true
+    }, {
+      "at" : [ "properties", "property-key", "bibo:status" ],
+      "remove" : true
+    }, {
+      "at" : [ "properties", "property-key", "@id" ],
+      "set" : null
+    } ]
+  }, {
+    "id" : "boolean/derivedFrom",
+    "type" : "boolean",
+    "feature" : "derivedFrom",
+    "json" : [ {
+      "at" : [ "pav:derivedFrom" ],
+      "set" : "https://example.org/fields/source"
+    } ],
+    "templateJson" : [ {
+      "at" : [ "properties", "property-key", "pav:derivedFrom" ],
+      "set" : "https://example.org/fields/source"
+    } ],
+    "elementJson" : [ {
+      "at" : [ "properties", "property-key", "pav:derivedFrom" ],
+      "set" : "https://example.org/fields/source"
+    } ],
+    "yaml" : {
+      "keep" : [ 8, 1 ],
+      "lines" : [ "derivedFrom: \"https://example.org/fields/source\"" ]
+    },
+    "compactYaml" : {
+      "keep" : [ 6, 0 ],
+      "lines" : [ ]
+    },
+    "templateYaml" : {
+      "keep" : [ 17, 4 ],
+      "lines" : [ "    derivedFrom: \"https://example.org/fields/source\"" ]
+    },
+    "templateCompactYaml" : {
+      "keep" : [ 14, 0 ],
+      "lines" : [ ]
+    },
+    "elementYaml" : {
+      "keep" : [ 17, 4 ],
+      "lines" : [ "    derivedFrom: \"https://example.org/fields/source\"" ]
+    },
+    "elementCompactYaml" : {
+      "keep" : [ 14, 0 ],
+      "lines" : [ ]
+    },
+    "elementJsonFromYaml" : [ ],
+    "templateJsonFromYaml" : [ ],
+    "jsonFromCompactYaml" : [ {
+      "at" : [ "pav:derivedFrom" ],
+      "remove" : true
+    } ],
+    "jsonFromYaml" : [ ],
+    "templateJsonFromCompactYaml" : [ {
+      "at" : [ "properties", "property-key", "pav:version" ],
+      "remove" : true
+    }, {
+      "at" : [ "properties", "property-key", "bibo:status" ],
+      "remove" : true
+    }, {
+      "at" : [ "properties", "property-key", "pav:derivedFrom" ],
+      "remove" : true
+    }, {
+      "at" : [ "properties", "property-key", "@id" ],
+      "set" : null
+    } ],
+    "elementJsonFromCompactYaml" : [ {
+      "at" : [ "properties", "property-key", "pav:version" ],
+      "remove" : true
+    }, {
+      "at" : [ "properties", "property-key", "bibo:status" ],
+      "remove" : true
+    }, {
+      "at" : [ "properties", "property-key", "pav:derivedFrom" ],
+      "remove" : true
+    }, {
+      "at" : [ "properties", "property-key", "@id" ],
+      "set" : null
+    } ]
+  }, {
+    "id" : "boolean/previousVersion",
+    "type" : "boolean",
+    "feature" : "previousVersion",
+    "json" : [ {
+      "at" : [ "pav:previousVersion" ],
+      "set" : "https://example.org/fields/previous"
+    } ],
+    "templateJson" : [ {
+      "at" : [ "properties", "property-key", "pav:previousVersion" ],
+      "set" : "https://example.org/fields/previous"
+    } ],
+    "elementJson" : [ {
+      "at" : [ "properties", "property-key", "pav:previousVersion" ],
+      "set" : "https://example.org/fields/previous"
+    } ],
+    "yaml" : {
+      "keep" : [ 8, 1 ],
+      "lines" : [ "previousVersion: \"https://example.org/fields/previous\"" ]
+    },
+    "compactYaml" : {
+      "keep" : [ 6, 0 ],
+      "lines" : [ ]
+    },
+    "templateYaml" : {
+      "keep" : [ 17, 4 ],
+      "lines" : [ "    previousVersion: \"https://example.org/fields/previous\"" ]
+    },
+    "templateCompactYaml" : {
+      "keep" : [ 14, 0 ],
+      "lines" : [ ]
+    },
+    "elementYaml" : {
+      "keep" : [ 17, 4 ],
+      "lines" : [ "    previousVersion: \"https://example.org/fields/previous\"" ]
+    },
+    "elementCompactYaml" : {
+      "keep" : [ 14, 0 ],
+      "lines" : [ ]
+    },
+    "elementJsonFromYaml" : [ ],
+    "templateJsonFromYaml" : [ ],
+    "jsonFromCompactYaml" : [ {
+      "at" : [ "pav:previousVersion" ],
+      "remove" : true
+    } ],
+    "jsonFromYaml" : [ ],
+    "templateJsonFromCompactYaml" : [ {
+      "at" : [ "properties", "property-key", "pav:version" ],
+      "remove" : true
+    }, {
+      "at" : [ "properties", "property-key", "bibo:status" ],
+      "remove" : true
+    }, {
+      "at" : [ "properties", "property-key", "pav:previousVersion" ],
+      "remove" : true
+    }, {
+      "at" : [ "properties", "property-key", "@id" ],
+      "set" : null
+    } ],
+    "elementJsonFromCompactYaml" : [ {
+      "at" : [ "properties", "property-key", "pav:version" ],
+      "remove" : true
+    }, {
+      "at" : [ "properties", "property-key", "bibo:status" ],
+      "remove" : true
+    }, {
+      "at" : [ "properties", "property-key", "pav:previousVersion" ],
+      "remove" : true
+    }, {
+      "at" : [ "properties", "property-key", "@id" ],
+      "set" : null
+    } ]
+  }, {
+    "id" : "boolean/provenance",
+    "type" : "boolean",
+    "feature" : "provenance",
+    "json" : [ {
+      "at" : [ "pav:createdOn" ],
+      "set" : "2026-01-01T01:02:03Z"
+    }, {
+      "at" : [ "pav:createdBy" ],
+      "set" : "https://example.org/users/creator"
+    }, {
+      "at" : [ "pav:lastUpdatedOn" ],
+      "set" : "2026-02-01T04:05:06Z"
+    }, {
+      "at" : [ "oslc:modifiedBy" ],
+      "set" : "https://example.org/users/editor"
+    } ],
+    "templateJson" : [ {
+      "at" : [ "properties", "property-key", "pav:createdOn" ],
+      "set" : "2026-01-01T01:02:03Z"
+    }, {
+      "at" : [ "properties", "property-key", "pav:createdBy" ],
+      "set" : "https://example.org/users/creator"
+    }, {
+      "at" : [ "properties", "property-key", "pav:lastUpdatedOn" ],
+      "set" : "2026-02-01T04:05:06Z"
+    }, {
+      "at" : [ "properties", "property-key", "oslc:modifiedBy" ],
+      "set" : "https://example.org/users/editor"
+    } ],
+    "elementJson" : [ {
+      "at" : [ "properties", "property-key", "pav:createdOn" ],
+      "set" : "2026-01-01T01:02:03Z"
+    }, {
+      "at" : [ "properties", "property-key", "pav:createdBy" ],
+      "set" : "https://example.org/users/creator"
+    }, {
+      "at" : [ "properties", "property-key", "pav:lastUpdatedOn" ],
+      "set" : "2026-02-01T04:05:06Z"
+    }, {
+      "at" : [ "properties", "property-key", "oslc:modifiedBy" ],
+      "set" : "https://example.org/users/editor"
+    } ],
+    "yaml" : {
+      "keep" : [ 8, 1 ],
+      "lines" : [ "createdOn: \"2026-01-01T01:02:03Z\"", "createdBy: \"https://example.org/users/creator\"", "modifiedOn: \"2026-02-01T04:05:06Z\"", "modifiedBy: \"https://example.org/users/editor\"" ]
+    },
+    "compactYaml" : {
+      "keep" : [ 6, 0 ],
+      "lines" : [ ]
+    },
+    "templateYaml" : {
+      "keep" : [ 17, 4 ],
+      "lines" : [ "    createdOn: \"2026-01-01T01:02:03Z\"", "    createdBy: \"https://example.org/users/creator\"", "    modifiedOn: \"2026-02-01T04:05:06Z\"", "    modifiedBy: \"https://example.org/users/editor\"" ]
+    },
+    "templateCompactYaml" : {
+      "keep" : [ 14, 0 ],
+      "lines" : [ ]
+    },
+    "elementYaml" : {
+      "keep" : [ 17, 4 ],
+      "lines" : [ "    createdOn: \"2026-01-01T01:02:03Z\"", "    createdBy: \"https://example.org/users/creator\"", "    modifiedOn: \"2026-02-01T04:05:06Z\"", "    modifiedBy: \"https://example.org/users/editor\"" ]
+    },
+    "elementCompactYaml" : {
+      "keep" : [ 14, 0 ],
+      "lines" : [ ]
+    },
+    "elementJsonFromYaml" : [ ],
+    "templateJsonFromYaml" : [ ],
+    "jsonFromCompactYaml" : [ {
+      "at" : [ "pav:createdOn" ],
+      "set" : null
+    }, {
+      "at" : [ "pav:createdBy" ],
+      "set" : null
+    }, {
+      "at" : [ "pav:lastUpdatedOn" ],
+      "set" : null
+    }, {
+      "at" : [ "oslc:modifiedBy" ],
+      "set" : null
+    } ],
+    "jsonFromYaml" : [ ],
+    "templateJsonFromCompactYaml" : [ {
+      "at" : [ "properties", "property-key", "pav:version" ],
+      "remove" : true
+    }, {
+      "at" : [ "properties", "property-key", "bibo:status" ],
+      "remove" : true
+    }, {
+      "at" : [ "properties", "property-key", "@id" ],
+      "set" : null
+    }, {
+      "at" : [ "properties", "property-key", "pav:createdOn" ],
+      "set" : null
+    }, {
+      "at" : [ "properties", "property-key", "pav:createdBy" ],
+      "set" : null
+    }, {
+      "at" : [ "properties", "property-key", "pav:lastUpdatedOn" ],
+      "set" : null
+    }, {
+      "at" : [ "properties", "property-key", "oslc:modifiedBy" ],
+      "set" : null
+    } ],
+    "elementJsonFromCompactYaml" : [ {
+      "at" : [ "properties", "property-key", "pav:version" ],
+      "remove" : true
+    }, {
+      "at" : [ "properties", "property-key", "bibo:status" ],
+      "remove" : true
+    }, {
+      "at" : [ "properties", "property-key", "@id" ],
+      "set" : null
+    }, {
+      "at" : [ "properties", "property-key", "pav:createdOn" ],
+      "set" : null
+    }, {
+      "at" : [ "properties", "property-key", "pav:createdBy" ],
+      "set" : null
+    }, {
+      "at" : [ "properties", "property-key", "pav:lastUpdatedOn" ],
+      "set" : null
+    }, {
+      "at" : [ "properties", "property-key", "oslc:modifiedBy" ],
+      "set" : null
+    } ]
+  }, {
+    "id" : "boolean/allMetadata",
+    "type" : "boolean",
+    "feature" : "allMetadata",
+    "json" : [ {
+      "at" : [ "@context", "@language" ],
+      "set" : "fr"
+    }, {
+      "at" : [ "pav:createdOn" ],
+      "set" : "2026-01-01T01:02:03Z"
+    }, {
+      "at" : [ "pav:createdBy" ],
+      "set" : "https://example.org/users/creator"
+    }, {
+      "at" : [ "pav:lastUpdatedOn" ],
+      "set" : "2026-02-01T04:05:06Z"
+    }, {
+      "at" : [ "oslc:modifiedBy" ],
+      "set" : "https://example.org/users/editor"
+    }, {
+      "at" : [ "skos:prefLabel" ],
+      "set" : "Preferred"
+    }, {
+      "at" : [ "skos:altLabel" ],
+      "set" : [ "Alternate", "Autre" ]
+    }, {
+      "at" : [ "pav:version" ],
+      "set" : "2.3.4"
+    }, {
+      "at" : [ "pav:previousVersion" ],
+      "set" : "https://example.org/fields/previous"
+    }, {
+      "at" : [ "pav:derivedFrom" ],
+      "set" : "https://example.org/fields/source"
+    }, {
+      "at" : [ "schema:identifier" ],
+      "set" : "ID-42"
+    }, {
+      "at" : [ "_annotations" ],
+      "set" : {
+        "note" : {
+          "@value" : "Résumé – preserved"
+        },
+        "reference" : {
+          "@id" : "https://example.org/reference"
+        }
+      }
+    } ],
+    "templateJson" : [ {
+      "at" : [ "properties", "property-key", "@context", "@language" ],
+      "set" : "fr"
+    }, {
+      "at" : [ "properties", "property-key", "pav:createdOn" ],
+      "set" : "2026-01-01T01:02:03Z"
+    }, {
+      "at" : [ "properties", "property-key", "pav:createdBy" ],
+      "set" : "https://example.org/users/creator"
+    }, {
+      "at" : [ "properties", "property-key", "pav:lastUpdatedOn" ],
+      "set" : "2026-02-01T04:05:06Z"
+    }, {
+      "at" : [ "properties", "property-key", "oslc:modifiedBy" ],
+      "set" : "https://example.org/users/editor"
+    }, {
+      "at" : [ "properties", "property-key", "skos:prefLabel" ],
+      "set" : "Preferred"
+    }, {
+      "at" : [ "properties", "property-key", "skos:altLabel" ],
+      "set" : [ "Alternate", "Autre" ]
+    }, {
+      "at" : [ "properties", "property-key", "pav:version" ],
+      "set" : "2.3.4"
+    }, {
+      "at" : [ "properties", "property-key", "pav:previousVersion" ],
+      "set" : "https://example.org/fields/previous"
+    }, {
+      "at" : [ "properties", "property-key", "pav:derivedFrom" ],
+      "set" : "https://example.org/fields/source"
+    }, {
+      "at" : [ "properties", "property-key", "schema:identifier" ],
+      "set" : "ID-42"
+    }, {
+      "at" : [ "properties", "property-key", "_annotations" ],
+      "set" : {
+        "note" : {
+          "@value" : "Résumé – preserved"
+        },
+        "reference" : {
+          "@id" : "https://example.org/reference"
+        }
+      }
+    } ],
+    "elementJson" : [ {
+      "at" : [ "properties", "property-key", "@context", "@language" ],
+      "set" : "fr"
+    }, {
+      "at" : [ "properties", "property-key", "pav:createdOn" ],
+      "set" : "2026-01-01T01:02:03Z"
+    }, {
+      "at" : [ "properties", "property-key", "pav:createdBy" ],
+      "set" : "https://example.org/users/creator"
+    }, {
+      "at" : [ "properties", "property-key", "pav:lastUpdatedOn" ],
+      "set" : "2026-02-01T04:05:06Z"
+    }, {
+      "at" : [ "properties", "property-key", "oslc:modifiedBy" ],
+      "set" : "https://example.org/users/editor"
+    }, {
+      "at" : [ "properties", "property-key", "skos:prefLabel" ],
+      "set" : "Preferred"
+    }, {
+      "at" : [ "properties", "property-key", "skos:altLabel" ],
+      "set" : [ "Alternate", "Autre" ]
+    }, {
+      "at" : [ "properties", "property-key", "pav:version" ],
+      "set" : "2.3.4"
+    }, {
+      "at" : [ "properties", "property-key", "pav:previousVersion" ],
+      "set" : "https://example.org/fields/previous"
+    }, {
+      "at" : [ "properties", "property-key", "pav:derivedFrom" ],
+      "set" : "https://example.org/fields/source"
+    }, {
+      "at" : [ "properties", "property-key", "schema:identifier" ],
+      "set" : "ID-42"
+    }, {
+      "at" : [ "properties", "property-key", "_annotations" ],
+      "set" : {
+        "note" : {
+          "@value" : "Résumé – preserved"
+        },
+        "reference" : {
+          "@id" : "https://example.org/reference"
+        }
+      }
+    } ],
+    "yaml" : {
+      "keep" : [ 1, 1 ],
+      "lines" : [ "language: \"fr\"", "name: \"Field\"", "description: \"Field help\"", "identifier: \"ID-42\"", "id: \"https://example.org/fields/field\"", "status: draft", "version: 2.3.4", "modelVersion: 1.6.0", "prefLabel: \"Preferred\"", "altLabels:", "  - \"Alternate\"", "  - \"Autre\"", "datatype: xsd:boolean", "previousVersion: \"https://example.org/fields/previous\"", "derivedFrom: \"https://example.org/fields/source\"", "createdOn: \"2026-01-01T01:02:03Z\"", "createdBy: \"https://example.org/users/creator\"", "modifiedOn: \"2026-02-01T04:05:06Z\"", "modifiedBy: \"https://example.org/users/editor\"", "annotations:", "  note:", "    value: \"Résumé – preserved\"", "  reference:", "    id: \"https://example.org/reference\"" ]
+    },
+    "compactYaml" : {
+      "keep" : [ 1, 1 ],
+      "lines" : [ "language: \"fr\"", "name: \"Field\"", "description: \"Field help\"", "identifier: \"ID-42\"", "id: \"https://example.org/fields/field\"", "prefLabel: \"Preferred\"", "altLabels:", "  - \"Alternate\"", "  - \"Autre\"", "datatype: xsd:boolean", "annotations:", "  note:", "    value: \"Résumé – preserved\"", "  reference:", "    id: \"https://example.org/reference\"" ]
+    },
+    "templateYaml" : {
+      "keep" : [ 10, 4 ],
+      "lines" : [ "    language: \"fr\"", "    name: \"Field\"", "    description: \"Field help\"", "    identifier: \"ID-42\"", "    id: \"https://example.org/fields/field\"", "    status: draft", "    version: 2.3.4", "    modelVersion: 1.6.0", "    prefLabel: \"Preferred\"", "    altLabels:", "      - \"Alternate\"", "      - \"Autre\"", "    datatype: xsd:boolean", "    previousVersion: \"https://example.org/fields/previous\"", "    derivedFrom: \"https://example.org/fields/source\"", "    createdOn: \"2026-01-01T01:02:03Z\"", "    createdBy: \"https://example.org/users/creator\"", "    modifiedOn: \"2026-02-01T04:05:06Z\"", "    modifiedBy: \"https://example.org/users/editor\"", "    annotations:", "      note:", "        value: \"Résumé – preserved\"", "      reference:", "        id: \"https://example.org/reference\"" ]
+    },
+    "templateCompactYaml" : {
+      "keep" : [ 7, 4 ],
+      "lines" : [ "    language: \"fr\"", "    name: \"Field\"", "    description: \"Field help\"", "    identifier: \"ID-42\"", "    prefLabel: \"Preferred\"", "    altLabels:", "      - \"Alternate\"", "      - \"Autre\"", "    datatype: xsd:boolean", "    annotations:", "      note:", "        value: \"Résumé – preserved\"", "      reference:", "        id: \"https://example.org/reference\"" ]
+    },
+    "elementYaml" : {
+      "keep" : [ 10, 4 ],
+      "lines" : [ "    language: \"fr\"", "    name: \"Field\"", "    description: \"Field help\"", "    identifier: \"ID-42\"", "    id: \"https://example.org/fields/field\"", "    status: draft", "    version: 2.3.4", "    modelVersion: 1.6.0", "    prefLabel: \"Preferred\"", "    altLabels:", "      - \"Alternate\"", "      - \"Autre\"", "    datatype: xsd:boolean", "    previousVersion: \"https://example.org/fields/previous\"", "    derivedFrom: \"https://example.org/fields/source\"", "    createdOn: \"2026-01-01T01:02:03Z\"", "    createdBy: \"https://example.org/users/creator\"", "    modifiedOn: \"2026-02-01T04:05:06Z\"", "    modifiedBy: \"https://example.org/users/editor\"", "    annotations:", "      note:", "        value: \"Résumé – preserved\"", "      reference:", "        id: \"https://example.org/reference\"" ]
+    },
+    "elementCompactYaml" : {
+      "keep" : [ 7, 4 ],
+      "lines" : [ "    language: \"fr\"", "    name: \"Field\"", "    description: \"Field help\"", "    identifier: \"ID-42\"", "    prefLabel: \"Preferred\"", "    altLabels:", "      - \"Alternate\"", "      - \"Autre\"", "    datatype: xsd:boolean", "    annotations:", "      note:", "        value: \"Résumé – preserved\"", "      reference:", "        id: \"https://example.org/reference\"" ]
+    },
+    "elementJsonFromYaml" : [ ],
+    "templateJsonFromYaml" : [ ],
+    "jsonFromCompactYaml" : [ {
+      "at" : [ "pav:previousVersion" ],
+      "remove" : true
+    }, {
+      "at" : [ "pav:derivedFrom" ],
+      "remove" : true
+    }, {
+      "at" : [ "pav:createdOn" ],
+      "set" : null
+    }, {
+      "at" : [ "pav:createdBy" ],
+      "set" : null
+    }, {
+      "at" : [ "pav:lastUpdatedOn" ],
+      "set" : null
+    }, {
+      "at" : [ "oslc:modifiedBy" ],
+      "set" : null
+    }, {
+      "at" : [ "pav:version" ],
+      "set" : "0.0.1"
+    } ],
+    "jsonFromYaml" : [ ],
+    "templateJsonFromCompactYaml" : [ {
+      "at" : [ "properties", "property-key", "pav:version" ],
+      "remove" : true
+    }, {
+      "at" : [ "properties", "property-key", "bibo:status" ],
+      "remove" : true
+    }, {
+      "at" : [ "properties", "property-key", "pav:previousVersion" ],
+      "remove" : true
+    }, {
+      "at" : [ "properties", "property-key", "pav:derivedFrom" ],
+      "remove" : true
+    }, {
+      "at" : [ "properties", "property-key", "@id" ],
+      "set" : null
+    }, {
+      "at" : [ "properties", "property-key", "pav:createdOn" ],
+      "set" : null
+    }, {
+      "at" : [ "properties", "property-key", "pav:createdBy" ],
+      "set" : null
+    }, {
+      "at" : [ "properties", "property-key", "pav:lastUpdatedOn" ],
+      "set" : null
+    }, {
+      "at" : [ "properties", "property-key", "oslc:modifiedBy" ],
+      "set" : null
+    } ],
+    "elementJsonFromCompactYaml" : [ {
+      "at" : [ "properties", "property-key", "pav:version" ],
+      "remove" : true
+    }, {
+      "at" : [ "properties", "property-key", "bibo:status" ],
+      "remove" : true
+    }, {
+      "at" : [ "properties", "property-key", "pav:previousVersion" ],
+      "remove" : true
+    }, {
+      "at" : [ "properties", "property-key", "pav:derivedFrom" ],
+      "remove" : true
+    }, {
+      "at" : [ "properties", "property-key", "@id" ],
+      "set" : null
+    }, {
+      "at" : [ "properties", "property-key", "pav:createdOn" ],
+      "set" : null
+    }, {
+      "at" : [ "properties", "property-key", "pav:createdBy" ],
+      "set" : null
+    }, {
+      "at" : [ "properties", "property-key", "pav:lastUpdatedOn" ],
+      "set" : null
+    }, {
+      "at" : [ "properties", "property-key", "oslc:modifiedBy" ],
+      "set" : null
+    } ]
+  }, {
+    "id" : "boolean/schemaText",
+    "type" : "boolean",
+    "feature" : "schemaText",
+    "json" : [ {
+      "at" : [ "description" ],
+      "set" : "Custom schema description"
+    } ],
+    "templateJson" : [ {
+      "at" : [ "properties", "property-key", "description" ],
+      "set" : "Custom schema description"
+    } ],
+    "elementJson" : [ {
+      "at" : [ "properties", "property-key", "description" ],
+      "set" : "Custom schema description"
+    } ],
+    "yaml" : {
+      "keep" : [ 9, 0 ],
+      "lines" : [ ]
+    },
+    "compactYaml" : {
+      "keep" : [ 6, 0 ],
+      "lines" : [ ]
+    },
+    "templateYaml" : {
+      "keep" : [ 21, 0 ],
+      "lines" : [ ]
+    },
+    "templateCompactYaml" : {
+      "keep" : [ 14, 0 ],
+      "lines" : [ ]
+    },
+    "elementYaml" : {
+      "keep" : [ 21, 0 ],
+      "lines" : [ ]
+    },
+    "elementCompactYaml" : {
+      "keep" : [ 14, 0 ],
+      "lines" : [ ]
+    },
+    "elementJsonFromYaml" : [ {
+      "at" : [ "properties", "property-key", "description" ],
+      "set" : "Field field schema generated by the CEDAR Artifact Library"
+    } ],
+    "templateJsonFromYaml" : [ {
+      "at" : [ "properties", "property-key", "description" ],
+      "set" : "Field field schema generated by the CEDAR Artifact Library"
+    } ],
+    "jsonFromCompactYaml" : [ {
+      "at" : [ "description" ],
+      "set" : "Field field schema generated by the CEDAR Artifact Library"
+    } ],
+    "jsonFromYaml" : [ {
+      "at" : [ "description" ],
+      "set" : "Field field schema generated by the CEDAR Artifact Library"
+    } ],
+    "templateJsonFromCompactYaml" : [ {
+      "at" : [ "properties", "property-key", "pav:version" ],
+      "remove" : true
+    }, {
+      "at" : [ "properties", "property-key", "bibo:status" ],
+      "remove" : true
+    }, {
+      "at" : [ "properties", "property-key", "@id" ],
+      "set" : null
+    }, {
+      "at" : [ "properties", "property-key", "description" ],
+      "set" : "Field field schema generated by the CEDAR Artifact Library"
+    } ],
+    "elementJsonFromCompactYaml" : [ {
+      "at" : [ "properties", "property-key", "pav:version" ],
+      "remove" : true
+    }, {
+      "at" : [ "properties", "property-key", "bibo:status" ],
+      "remove" : true
+    }, {
+      "at" : [ "properties", "property-key", "@id" ],
+      "set" : null
+    }, {
+      "at" : [ "properties", "property-key", "description" ],
+      "set" : "Field field schema generated by the CEDAR Artifact Library"
+    } ]
+  }, {
+    "id" : "boolean/default",
+    "type" : "boolean",
+    "feature" : "default",
+    "json" : [ {
+      "at" : [ "_valueConstraints", "defaultValue" ],
+      "set" : false
+    } ],
+    "templateJson" : [ {
+      "at" : [ "properties", "property-key", "_valueConstraints", "defaultValue" ],
+      "set" : false
+    } ],
+    "elementJson" : [ {
+      "at" : [ "properties", "property-key", "_valueConstraints", "defaultValue" ],
+      "set" : false
+    } ],
+    "yaml" : {
+      "keep" : [ 8, 1 ],
+      "lines" : [ "default: false" ]
+    },
+    "compactYaml" : {
+      "keep" : [ 5, 1 ],
+      "lines" : [ "default: false" ]
+    },
+    "templateYaml" : {
+      "keep" : [ 17, 4 ],
+      "lines" : [ "    default: false" ]
+    },
+    "templateCompactYaml" : {
+      "keep" : [ 10, 4 ],
+      "lines" : [ "    default: false" ]
+    },
+    "elementYaml" : {
+      "keep" : [ 17, 4 ],
+      "lines" : [ "    default: false" ]
+    },
+    "elementCompactYaml" : {
+      "keep" : [ 10, 4 ],
+      "lines" : [ "    default: false" ]
+    },
+    "elementJsonFromYaml" : [ ],
+    "templateJsonFromYaml" : [ ],
+    "jsonFromCompactYaml" : [ ],
+    "jsonFromYaml" : [ ],
+    "templateJsonFromCompactYaml" : [ {
+      "at" : [ "properties", "property-key", "pav:version" ],
+      "remove" : true
+    }, {
+      "at" : [ "properties", "property-key", "bibo:status" ],
+      "remove" : true
+    }, {
+      "at" : [ "properties", "property-key", "@id" ],
+      "set" : null
+    } ],
+    "elementJsonFromCompactYaml" : [ {
+      "at" : [ "properties", "property-key", "pav:version" ],
+      "remove" : true
+    }, {
+      "at" : [ "properties", "property-key", "bibo:status" ],
+      "remove" : true
+    }, {
+      "at" : [ "properties", "property-key", "@id" ],
+      "set" : null
+    } ]
+  }, {
+    "id" : "boolean/required",
+    "type" : "boolean",
+    "feature" : "required",
+    "json" : [ ],
+    "templateJson" : [ {
+      "at" : [ "properties", "property-key", "_valueConstraints", "requiredValue" ],
+      "set" : true
+    } ],
+    "elementJson" : [ {
+      "at" : [ "properties", "property-key", "_valueConstraints", "requiredValue" ],
+      "set" : true
+    } ],
+    "yaml" : {
+      "keep" : [ 9, 0 ],
+      "lines" : [ ]
+    },
+    "compactYaml" : {
+      "keep" : [ 6, 0 ],
+      "lines" : [ ]
+    },
+    "templateYaml" : {
+      "keep" : [ 18, 3 ],
+      "lines" : [ "      required: true" ]
+    },
+    "templateCompactYaml" : {
+      "keep" : [ 11, 3 ],
+      "lines" : [ "      required: true" ]
+    },
+    "elementYaml" : {
+      "keep" : [ 18, 3 ],
+      "lines" : [ "      required: true" ]
+    },
+    "elementCompactYaml" : {
+      "keep" : [ 11, 3 ],
+      "lines" : [ "      required: true" ]
+    },
+    "elementJsonFromYaml" : [ ],
+    "templateJsonFromYaml" : [ ],
+    "jsonFromCompactYaml" : [ ],
+    "jsonFromYaml" : [ ],
+    "templateJsonFromCompactYaml" : [ {
+      "at" : [ "properties", "property-key", "pav:version" ],
+      "remove" : true
+    }, {
+      "at" : [ "properties", "property-key", "bibo:status" ],
+      "remove" : true
+    }, {
+      "at" : [ "properties", "property-key", "@id" ],
+      "set" : null
+    } ],
+    "elementJsonFromCompactYaml" : [ {
+      "at" : [ "properties", "property-key", "pav:version" ],
+      "remove" : true
+    }, {
+      "at" : [ "properties", "property-key", "bibo:status" ],
+      "remove" : true
+    }, {
+      "at" : [ "properties", "property-key", "@id" ],
+      "set" : null
+    } ]
+  }, {
+    "id" : "boolean/recommended",
+    "type" : "boolean",
+    "feature" : "recommended",
+    "json" : [ ],
+    "templateJson" : [ {
+      "at" : [ "properties", "property-key", "_valueConstraints", "recommendedValue" ],
+      "set" : true
+    } ],
+    "elementJson" : [ {
+      "at" : [ "properties", "property-key", "_valueConstraints", "recommendedValue" ],
+      "set" : true
+    } ],
+    "yaml" : {
+      "keep" : [ 9, 0 ],
+      "lines" : [ ]
+    },
+    "compactYaml" : {
+      "keep" : [ 6, 0 ],
+      "lines" : [ ]
+    },
+    "templateYaml" : {
+      "keep" : [ 18, 3 ],
+      "lines" : [ "      recommended: true" ]
+    },
+    "templateCompactYaml" : {
+      "keep" : [ 11, 3 ],
+      "lines" : [ "      recommended: true" ]
+    },
+    "elementYaml" : {
+      "keep" : [ 18, 3 ],
+      "lines" : [ "      recommended: true" ]
+    },
+    "elementCompactYaml" : {
+      "keep" : [ 11, 3 ],
+      "lines" : [ "      recommended: true" ]
+    },
+    "elementJsonFromYaml" : [ ],
+    "templateJsonFromYaml" : [ ],
+    "jsonFromCompactYaml" : [ ],
+    "jsonFromYaml" : [ ],
+    "templateJsonFromCompactYaml" : [ {
+      "at" : [ "properties", "property-key", "pav:version" ],
+      "remove" : true
+    }, {
+      "at" : [ "properties", "property-key", "bibo:status" ],
+      "remove" : true
+    }, {
+      "at" : [ "properties", "property-key", "@id" ],
+      "set" : null
+    } ],
+    "elementJsonFromCompactYaml" : [ {
+      "at" : [ "properties", "property-key", "pav:version" ],
+      "remove" : true
+    }, {
+      "at" : [ "properties", "property-key", "bibo:status" ],
+      "remove" : true
+    }, {
+      "at" : [ "properties", "property-key", "@id" ],
+      "set" : null
+    } ]
+  }, {
+    "id" : "boolean/hidden",
+    "type" : "boolean",
+    "feature" : "hidden",
+    "json" : [ {
+      "at" : [ "_ui", "hidden" ],
+      "set" : true
+    } ],
+    "templateJson" : [ {
+      "at" : [ "properties", "property-key", "_ui", "hidden" ],
+      "set" : true
+    } ],
+    "elementJson" : [ {
+      "at" : [ "properties", "property-key", "_ui", "hidden" ],
+      "set" : true
+    } ],
+    "yaml" : {
+      "keep" : [ 8, 1 ],
+      "lines" : [ "hidden: true" ]
+    },
+    "compactYaml" : {
+      "keep" : [ 5, 1 ],
+      "lines" : [ "hidden: true" ]
+    },
+    "templateYaml" : {
+      "keep" : [ 18, 3 ],
+      "lines" : [ "      hidden: true" ]
+    },
+    "templateCompactYaml" : {
+      "keep" : [ 11, 3 ],
+      "lines" : [ "      hidden: true" ]
+    },
+    "elementYaml" : {
+      "keep" : [ 18, 3 ],
+      "lines" : [ "      hidden: true" ]
+    },
+    "elementCompactYaml" : {
+      "keep" : [ 11, 3 ],
+      "lines" : [ "      hidden: true" ]
+    },
+    "elementJsonFromYaml" : [ ],
+    "templateJsonFromYaml" : [ ],
+    "jsonFromCompactYaml" : [ ],
+    "jsonFromYaml" : [ ],
+    "templateJsonFromCompactYaml" : [ {
+      "at" : [ "properties", "property-key", "pav:version" ],
+      "remove" : true
+    }, {
+      "at" : [ "properties", "property-key", "bibo:status" ],
+      "remove" : true
+    }, {
+      "at" : [ "properties", "property-key", "@id" ],
+      "set" : null
+    } ],
+    "elementJsonFromCompactYaml" : [ {
+      "at" : [ "properties", "property-key", "pav:version" ],
+      "remove" : true
+    }, {
+      "at" : [ "properties", "property-key", "bibo:status" ],
+      "remove" : true
+    }, {
+      "at" : [ "properties", "property-key", "@id" ],
+      "set" : null
+    } ]
+  }, {
+    "id" : "boolean/continuePreviousLine",
+    "type" : "boolean",
+    "feature" : "continuePreviousLine",
+    "json" : [ {
+      "at" : [ "_ui", "continuePreviousLine" ],
+      "set" : true
+    } ],
+    "templateJson" : [ {
+      "at" : [ "properties", "property-key", "_ui", "continuePreviousLine" ],
+      "set" : true
+    } ],
+    "elementJson" : [ {
+      "at" : [ "properties", "property-key", "_ui", "continuePreviousLine" ],
+      "set" : true
+    } ],
+    "yaml" : {
+      "keep" : [ 8, 1 ],
+      "lines" : [ "continuePreviousLine: true" ]
+    },
+    "compactYaml" : {
+      "keep" : [ 5, 1 ],
+      "lines" : [ "continuePreviousLine: true" ]
+    },
+    "templateYaml" : {
+      "keep" : [ 20, 1 ],
+      "lines" : [ "      continuePreviousLine: true" ]
+    },
+    "templateCompactYaml" : {
+      "keep" : [ 13, 1 ],
+      "lines" : [ "      continuePreviousLine: true" ]
+    },
+    "elementYaml" : {
+      "keep" : [ 20, 1 ],
+      "lines" : [ "      continuePreviousLine: true" ]
+    },
+    "elementCompactYaml" : {
+      "keep" : [ 13, 1 ],
+      "lines" : [ "      continuePreviousLine: true" ]
+    },
+    "elementJsonFromYaml" : [ ],
+    "templateJsonFromYaml" : [ ],
+    "jsonFromCompactYaml" : [ ],
+    "jsonFromYaml" : [ ],
+    "templateJsonFromCompactYaml" : [ {
+      "at" : [ "properties", "property-key", "pav:version" ],
+      "remove" : true
+    }, {
+      "at" : [ "properties", "property-key", "bibo:status" ],
+      "remove" : true
+    }, {
+      "at" : [ "properties", "property-key", "@id" ],
+      "set" : null
+    } ],
+    "elementJsonFromCompactYaml" : [ {
+      "at" : [ "properties", "property-key", "pav:version" ],
+      "remove" : true
+    }, {
+      "at" : [ "properties", "property-key", "bibo:status" ],
+      "remove" : true
+    }, {
+      "at" : [ "properties", "property-key", "@id" ],
+      "set" : null
+    } ]
   } ],
   "inputs" : [ {
     "id" : "controlledTerm/ontology-version-latest",
@@ -50048,7 +54731,6 @@
     "json" : [ {
       "at" : [ "_valueConstraints", "ontologies" ],
       "set" : [ {
-        "uri" : "https://data.bioontology.org/ontologies/DOID",
         "acronym" : "DOID",
         "name" : "Disease Ontology",
         "iri" : "http://purl.obolibrary.org/obo/doid.owl",
@@ -50070,7 +54752,6 @@
     "json" : [ {
       "at" : [ "_valueConstraints", "ontologies" ],
       "set" : [ {
-        "uri" : "https://data.bioontology.org/ontologies/DOID",
         "acronym" : "DOID",
         "name" : "Disease Ontology",
         "iri" : "http://purl.obolibrary.org/obo/doid.owl",
@@ -50092,7 +54773,6 @@
     "json" : [ {
       "at" : [ "_valueConstraints", "ontologies" ],
       "set" : [ {
-        "uri" : "https://data.bioontology.org/ontologies/DOID",
         "acronym" : "DOID",
         "name" : "Disease Ontology",
         "iri" : "http://purl.obolibrary.org/obo/doid.owl",
@@ -50116,7 +54796,6 @@
     "json" : [ {
       "at" : [ "_valueConstraints", "ontologies" ],
       "set" : [ {
-        "uri" : "https://data.bioontology.org/ontologies/DOID",
         "acronym" : "DOID",
         "name" : "Disease Ontology",
         "iri" : "http://purl.obolibrary.org/obo/doid.owl",
@@ -51539,7 +56218,6 @@
     "json" : [ {
       "at" : [ "_valueConstraints", "ontologies" ],
       "set" : [ {
-        "uri" : "https://data.bioontology.org/ontologies/DOID",
         "acronym" : "DOID",
         "name" : "Disease Ontology",
         "iri" : null
@@ -51564,7 +56242,6 @@
     "json" : [ {
       "at" : [ "_valueConstraints", "ontologies" ],
       "set" : [ {
-        "uri" : "https://data.bioontology.org/ontologies/DOID",
         "acronym" : "DOID",
         "name" : "Disease Ontology",
         "iri" : ""

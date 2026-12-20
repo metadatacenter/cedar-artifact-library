@@ -7,6 +7,7 @@ import com.fasterxml.jackson.databind.json.JsonMapper;
 import com.fasterxml.jackson.databind.node.ArrayNode;
 import com.fasterxml.jackson.databind.node.ObjectNode;
 import com.fasterxml.jackson.databind.node.TextNode;
+import org.jspecify.annotations.Nullable;
 import org.junit.jupiter.api.Test;
 import org.metadatacenter.artifacts.model.core.AttributeValueField;
 import org.metadatacenter.artifacts.model.core.ControlledTermField;
@@ -46,6 +47,7 @@ import java.util.Set;
 import java.util.TreeMap;
 import java.util.function.Predicate;
 
+import static java.util.Objects.requireNonNull;
 import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.junit.jupiter.api.Assertions.assertTrue;
 
@@ -102,8 +104,8 @@ public class RuleConcordanceMatrixTest {
    * Where a rule applies: an artifact of a kind, and the value it holds there, which a case replaces
    * with its input wherever that value occurs as a key or a string.
    */
-  private record Position(String rule, String name, String base, String slot, AttributeValueFieldParent parent,
-                          String sibling) {}
+  private record Position(String rule, String name, String base, String slot, @Nullable AttributeValueFieldParent parent,
+                          @Nullable String sibling) {}
 
   private static final List<Position> POSITIONS = List.of(
       new Position("names", "template child key", "template", "slotchild", null, null),
@@ -326,8 +328,8 @@ public class RuleConcordanceMatrixTest {
       case "template" -> validator.validateTemplate(document);
       case "element" -> validator.validateTemplateElement(document);
       case "field", "staticField" -> validator.validateTemplateField(document);
-      case "templateInstance" -> validator.validateTemplateInstance(document, bases.get("template").json());
-      case "elementInstance" -> validator.validateElementInstance(document, bases.get("element").json());
+      case "templateInstance" -> validator.validateTemplateInstance(document, requireNonNull(bases.get("template")).json());
+      case "elementInstance" -> validator.validateElementInstance(document, requireNonNull(bases.get("element")).json());
       default -> throw new IllegalArgumentException(base);
     };
   }
@@ -406,7 +408,7 @@ public class RuleConcordanceMatrixTest {
   }
 
   private static String resolve(Position position, String input) {
-    if (input.equals(SIBLING)) return position.sibling();
+    if (input.equals(SIBLING)) return requireNonNull(position.sibling());
     if (input.equals(DUPLICATE)) return "slotattrtwo";
     return input;
   }
@@ -438,7 +440,7 @@ public class RuleConcordanceMatrixTest {
     for (Position position : POSITIONS) {
       ArrayNode cases = positions.addObject().put("rule", position.rule()).put("name", position.name())
           .put("base", position.base()).put("slot", position.slot()).putArray("cases");
-      Base base = bases.get(position.base());
+      Base base = requireNonNull(bases.get(position.base()));
       assertTrue(holds(base.json(), position.slot()), position.name() + ": the JSON holds the slot");
       boolean inYaml = holds(MAPPER.valueToTree(base.yaml()), position.slot());
       for (String input : inputs(position)) {

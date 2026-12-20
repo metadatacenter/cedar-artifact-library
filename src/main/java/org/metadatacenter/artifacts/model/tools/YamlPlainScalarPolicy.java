@@ -4,7 +4,9 @@ import org.metadatacenter.artifacts.model.core.Version;
 import org.metadatacenter.artifacts.model.core.fields.InputTimeFormat;
 import org.metadatacenter.artifacts.model.core.fields.TemporalGranularity;
 import org.metadatacenter.artifacts.model.core.fields.XsdDatatype;
+import org.metadatacenter.artifacts.model.core.fields.constraints.BranchOperator;
 import org.metadatacenter.artifacts.model.core.fields.constraints.ValueConstraintsActionType;
+import org.metadatacenter.artifacts.model.valueconstraint.ValueConstraintModel;
 import org.metadatacenter.artifacts.model.yaml.YamlConstants;
 
 import java.util.HashMap;
@@ -23,7 +25,7 @@ final class YamlPlainScalarPolicy
   private static final YamlScalarQuotingChecker QUOTING_CHECKER = new YamlScalarQuotingChecker();
   private static final Map<String, Predicate<String>> EXEMPTIONS = buildExemptions();
   private static final Pattern QUOTED_MAPPING_VALUE = Pattern.compile(
-    "(?m)^(\\s*(?:- )?)(type|modelVersion|status|version|datatype|action|granularity|termType|inputTimeFormat): \\\"([^\\\"\\\\]*)\\\"(\\r?)$");
+    "(?m)^(\\s*(?:- )?)(" + String.join("|", EXEMPTIONS.keySet()) + "): \\\"([^\\\"\\\\]*)\\\"(\\r?)$");
 
   private YamlPlainScalarPolicy()
   {
@@ -71,8 +73,10 @@ final class YamlPlainScalarPolicy
     exemptions.put(VERSION, Version::isValidVersion);
     exemptions.put(DATATYPE, members(datatypeValues()));
     exemptions.put(ACTION, members(enumText(ValueConstraintsActionType.values())));
-    exemptions.put(GRANULARITY, members(enumText(TemporalGranularity.values())));
+    for (String key : Set.of(GRANULARITY, COARSEST_GRANULARITY, FINEST_GRANULARITY))
+      exemptions.put(key, members(enumText(TemporalGranularity.values())));
     exemptions.put(TERM_TYPE, members(Set.of(CLASS, VALUE)));
+    exemptions.put(OPERATOR, members(enumText(BranchOperator.values())));
     exemptions.put(INPUT_TIME_FORMAT, members(enumText(InputTimeFormat.values())));
     return Map.copyOf(exemptions);
   }
@@ -80,7 +84,8 @@ final class YamlPlainScalarPolicy
   private static Set<String> typeValues()
   {
     Set<String> values = new HashSet<>(YamlConstants.FIELD_TYPES);
-    values.addAll(Set.of(TEMPLATE, ELEMENT, INSTANCE, ELEMENT_INSTANCE, CLASS, VALUE, ONTOLOGY, BRANCH, VALUE_SET));
+    values.addAll(Set.of(TEMPLATE, ELEMENT, INSTANCE, ELEMENT_INSTANCE, ValueConstraintModel.TYPE, CLASS, VALUE, ONTOLOGY,
+      BRANCH, VALUE_SET, REFERENCE, INTERSECTION));
     return Set.copyOf(values);
   }
 

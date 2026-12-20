@@ -6,6 +6,7 @@ import org.metadatacenter.artifacts.model.reader.YamlArtifactReader;
 import java.net.URI;
 import java.util.LinkedHashMap;
 import java.util.List;
+import java.util.Objects;
 import static org.junit.jupiter.api.Assertions.*;
 
 class YamlAttributeGroupNamesTest
@@ -47,12 +48,12 @@ class YamlAttributeGroupNamesTest
       .withSingleInstanceElementInstance("Element", element).build();
     for (boolean compact : List.of(false, true)) {
       var yaml = new YamlArtifactRenderer(compact).renderTemplateInstanceArtifact(instance);
-      var result = new YamlArtifactReader().readTemplateInstanceArtifact(yaml)
-        .singleInstanceElementInstances().get("Element");
+      var result = Objects.requireNonNull(new YamlArtifactReader().readTemplateInstanceArtifact(yaml)
+        .singleInstanceElementInstances().get("Element"));
       assertEquals(element.attributeValueFieldInstanceGroups().keySet(), result.attributeValueFieldInstanceGroups().keySet());
-      var group = result.attributeValueFieldInstanceGroups().get("annotations");
+      var group = Objects.requireNonNull(result.attributeValueFieldInstanceGroups().get("annotations"));
       assertEquals(values().keySet(), group.keySet());
-      assertEquals("kept", group.get("answer").jsonLdValue().orElseThrow());
+      assertEquals("kept", Objects.requireNonNull(group.get("answer")).jsonLdValue().orElseThrow());
       if (!compact) assertEquals(element.jsonLdId(), result.jsonLdId());
     }
   }

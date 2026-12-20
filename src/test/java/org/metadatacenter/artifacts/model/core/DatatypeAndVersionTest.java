@@ -6,6 +6,7 @@ import org.metadatacenter.artifacts.model.core.fields.XsdNumericDatatype;
 import org.metadatacenter.artifacts.model.core.fields.XsdTemporalDatatype;
 import org.metadatacenter.artifacts.model.core.fields.constraints.ValueType;
 
+import static java.util.Objects.requireNonNull;
 import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.junit.jupiter.api.Assertions.assertFalse;
 import static org.junit.jupiter.api.Assertions.assertThrows;
@@ -20,7 +21,7 @@ public class DatatypeAndVersionTest
   {
     IllegalArgumentException ex = assertThrows(IllegalArgumentException.class,
       () -> ValueType.fromString("definitely-not-a-value-type"));
-    assertTrue(ex.getMessage().contains("definitely-not-a-value-type"));
+    assertTrue(requireNonNull(ex.getMessage()).contains("definitely-not-a-value-type"));
   }
 
   @Test public void testXsdNumericDatatypeRoundTrip()

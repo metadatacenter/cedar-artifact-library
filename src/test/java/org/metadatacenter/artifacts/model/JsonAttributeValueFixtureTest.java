@@ -19,6 +19,7 @@ import java.util.LinkedHashMap;
 import java.util.List;
 import java.util.Map;
 
+import static java.util.Objects.requireNonNull;
 import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.junit.jupiter.api.Assertions.assertFalse;
 import static org.junit.jupiter.api.Assertions.assertNotNull;
@@ -101,7 +102,7 @@ public class JsonAttributeValueFixtureTest
       assertEquals(List.copyOf(group.getValue().keySet()), List.copyOf(actualAttributes.keySet()));
 
       for (Map.Entry<String, String> attribute : group.getValue().entrySet()) {
-        assertEquals(attribute.getValue(), actualAttributes.get(attribute.getKey()).jsonLdValue().orElseThrow());
+        assertEquals(attribute.getValue(), requireNonNull(actualAttributes.get(attribute.getKey())).jsonLdValue().orElseThrow());
         assertEquals(URI.create(context.get(attribute.getKey()).asText()),
           instance.jsonLdContext().get(attribute.getKey()));
         assertFalse(instance.singleInstanceFieldInstances().containsKey(attribute.getKey()));

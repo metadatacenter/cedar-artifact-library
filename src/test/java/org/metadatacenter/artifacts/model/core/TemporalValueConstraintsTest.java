@@ -4,6 +4,7 @@ import org.junit.jupiter.api.Test;
 import org.metadatacenter.artifacts.model.core.fields.XsdTemporalDatatype;
 import org.metadatacenter.artifacts.model.core.fields.constraints.TemporalValueConstraints;
 
+import static java.util.Objects.requireNonNull;
 import static org.junit.jupiter.api.Assertions.assertDoesNotThrow;
 import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.junit.jupiter.api.Assertions.assertThrows;
@@ -61,7 +62,7 @@ public class TemporalValueConstraintsTest
   {
     IllegalStateException ex =
       assertThrows(IllegalStateException.class, () -> build(XsdTemporalDatatype.DATE, "12:00:00"));
-    assertTrue(ex.getMessage().contains("xsd:date"), ex.getMessage());
+    assertTrue(requireNonNull(ex.getMessage()).contains("xsd:date"), ex.getMessage());
   }
 
   @Test public void acceptsTimeAtEveryGranularityWithOptionalOffset()

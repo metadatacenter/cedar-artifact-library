@@ -12,6 +12,7 @@ import java.util.LinkedHashMap;
 import java.util.List;
 import java.util.Map;
 
+import static java.util.Objects.requireNonNull;
 import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.junit.jupiter.api.Assertions.assertThrows;
 import static org.junit.jupiter.api.Assertions.assertTrue;
@@ -50,7 +51,7 @@ public class RecordInvariantsTest
 
   private static String refusal(Executable action)
   {
-    return assertThrows(IllegalStateException.class, action).getMessage();
+    return requireNonNull(assertThrows(IllegalStateException.class, action).getMessage());
   }
 
   private static TemplateInstanceArtifact instance()

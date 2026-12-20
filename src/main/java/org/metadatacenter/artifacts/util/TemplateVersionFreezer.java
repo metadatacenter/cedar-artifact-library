@@ -32,14 +32,15 @@ public final class TemplateVersionFreezer {
   private static final String VALUE_CONSTRAINTS = "_valueConstraints";
   private static final String VERSION = "version";
 
-  /** Freezes every unpinned controlled-term constraint in {@code document}, in place. */
+  /** Freezes unpinned inline controlled-term constraints, preserving referenced snapshots. */
   public static void freeze(JsonNode document, ControlledTermVersionFreezer.VersionResolver resolver) {
     if (document == null) {
       return;
     }
     if (document.isObject()) {
       JsonNode vc = document.get(VALUE_CONSTRAINTS);
-      if (vc != null && vc.isObject()) {
+      if (vc != null && vc.isObject() && !document.hasNonNull(
+          org.metadatacenter.artifacts.model.valueconstraint.ValueConstraintModel.JSON_VALUE_CONSTRAINT_REF)) {
         freezeConstraints((ObjectNode) vc, resolver);
       }
       for (JsonNode child : document) {
@@ -55,14 +56,18 @@ public final class TemplateVersionFreezer {
   private static void freezeConstraints(ObjectNode valueConstraints,
                                         ControlledTermVersionFreezer.VersionResolver resolver) {
     freezeEntries(valueConstraints.get("ontologies"),
-        e -> textValue(e, "acronym").flatMap(resolver::currentVersionByAcronym));
+        e -> textValue(e, "acronym").flatMap(a -> resolver.currentVersionByAcronym(sourceSystem(e), a)));
     freezeEntries(valueConstraints.get("branches"),
-        e -> textValue(e, "acronym").flatMap(resolver::currentVersionByAcronym));
+        e -> textValue(e, "acronym").flatMap(a -> resolver.currentVersionByAcronym(sourceSystem(e), a)));
     freezeEntries(valueConstraints.get("classes"),
         e -> textValue(e, "uri").flatMap(TemplateVersionFreezer::parseUri)
             .flatMap(resolver::currentVersionByClassUri));
     freezeEntries(valueConstraints.get("valueSets"),
-        e -> textValue(e, "vsCollection").flatMap(resolver::currentVersionByValueSetCollection));
+        e -> textValue(e, "vsCollection").flatMap(c -> resolver.currentVersionByValueSetCollection(sourceSystem(e), c)));
+  }
+
+  private static String sourceSystem(ObjectNode entry) {
+    return textValue(entry, "sourceSystem").orElse("bioportal");
   }
 
   private static void freezeEntries(JsonNode entries, Function<ObjectNode, Optional<VersionSpec>> resolve) {

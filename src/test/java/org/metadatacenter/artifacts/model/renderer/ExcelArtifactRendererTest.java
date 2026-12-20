@@ -14,6 +14,7 @@ import org.apache.poi.ss.usermodel.WorkbookFactory;
 import org.apache.poi.xssf.usermodel.XSSFDataValidation;
 import org.apache.poi.xssf.usermodel.XSSFSheet;
 import org.apache.poi.xssf.usermodel.XSSFWorkbook;
+import org.jspecify.annotations.Nullable;
 import org.junit.jupiter.api.Tag;
 import org.junit.jupiter.api.Test;
 import org.metadatacenter.artifacts.model.core.AttributeValueField;
@@ -65,6 +66,7 @@ import java.util.ArrayList;
 import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
+import java.util.Objects;
 import java.util.Set;
 import java.util.function.Function;
 import static org.junit.jupiter.api.Assertions.*;
@@ -73,13 +75,15 @@ import static org.junit.jupiter.api.Assertions.*;
 class ExcelArtifactRendererTest {
   private static final URI TEMPLATE_ID = URI.create("https://repo.metadatacenter.org/templates/study");
   private static final String EOL = System.lineSeparator();
+  private static final TerminologyServerClient UNUSED_CLIENT =
+      new TerminologyServerClient("http://127.0.0.1:0", "unused");
 
   @Test void exactDefaultsSurviveWorkbookRoundTrip() throws Exception {
     for (String value : new String[]{"1.5", "0.1", "9223372036854775807", "0.10000000000000001", "1e400"}) {
       var field = NumericField.builder().withName("Number").withNumericType(XsdNumericDatatype.DECIMAL)
           .withDefaultValue(new BigDecimal(value)).build();
       var template = TemplateSchemaArtifact.builder().withName("Numbers").withJsonLdId(java.net.URI.create("urn:test:numbers")).withFieldSchema(field).build();
-      try (var workbook = new ExcelArtifactRenderer(null).render(template, 0, 0)) {
+      try (var workbook = new ExcelArtifactRenderer(UNUSED_CLIENT).render(template, 0, 0)) {
         var bytes = new ByteArrayOutputStream();
         workbook.write(bytes);
         try (var reloaded = WorkbookFactory.create(new ByteArrayInputStream(bytes.toByteArray()))) {
@@ -106,7 +110,7 @@ class ExcelArtifactRendererTest {
             .withFieldSchema(TextField.builder().withName("Street").build()).build())
         .withFieldSchema(NumericField.builder().withName("Count").withNumericType(XsdNumericDatatype.INT).build())
         .build();
-    try (var workbook = reopen(new ExcelArtifactRenderer(null).render(template, 2, 1))) {
+    try (var workbook = reopen(new ExcelArtifactRenderer(UNUSED_CLIENT).render(template, 2, 1))) {
       assertEquals("Study", workbook.getSheetName(0));
       Row header = workbook.getSheetAt(0).getRow(1);
       // Only the template's own fields become columns; an element's fields do not appear.
@@ -124,7 +128,7 @@ class ExcelArtifactRendererTest {
       assertEquals(FillPatternType.SOLID_FOREGROUND, style.getFillPattern());
       assertEquals(IndexedColors.LIGHT_CORNFLOWER_BLUE.getIndex(), style.getFillForegroundColor());
       // Validations start on the row after the header.
-      var validation = validationsByColumn(workbook.getSheetAt(0)).get(4);
+      var validation = Objects.requireNonNull(validationsByColumn(workbook.getSheetAt(0)).get(4));
       var region = validation.getRegions().getCellRangeAddress(0);
       assertEquals(2, region.getFirstRow());
       assertEquals(1000, region.getLastRow());
@@ -157,24 +161,24 @@ class ExcelArtifactRendererTest {
     try (var workbook = render(template)) {
       var validations = validationsByColumn(workbook.getSheetAt(0));
 
-      assertValidation(validations.get(0), ValidationType.TEXT_LENGTH, OperatorType.BETWEEN, "2", "10",
+      assertValidation(Objects.requireNonNull(validations.get(0)), ValidationType.TEXT_LENGTH, OperatorType.BETWEEN, "2", "10",
           "Value should have a minimum of 2 characters and a maximum of 10");
-      assertValidation(validations.get(1), ValidationType.TEXT_LENGTH, OperatorType.LESS_OR_EQUAL, "3", "",
+      assertValidation(Objects.requireNonNull(validations.get(1)), ValidationType.TEXT_LENGTH, OperatorType.LESS_OR_EQUAL, "3", "",
           "Value should have a maximum of 3 characters");
-      assertValidation(validations.get(2), ValidationType.INTEGER, OperatorType.BETWEEN, "1", "9",
+      assertValidation(Objects.requireNonNull(validations.get(2)), ValidationType.INTEGER, OperatorType.BETWEEN, "1", "9",
           "Value should be between 1 and 9");
-      assertValidation(validations.get(3), ValidationType.INTEGER, OperatorType.BETWEEN,
+      assertValidation(Objects.requireNonNull(validations.get(3)), ValidationType.INTEGER, OperatorType.BETWEEN,
           String.valueOf(Integer.MIN_VALUE), String.valueOf(Integer.MAX_VALUE), "Value should be a number");
       // A bound admits a value equal to it, and the message says so.
-      assertValidation(validations.get(4), ValidationType.DECIMAL, OperatorType.GREATER_OR_EQUAL, "0.5", "",
+      assertValidation(Objects.requireNonNull(validations.get(4)), ValidationType.DECIMAL, OperatorType.GREATER_OR_EQUAL, "0.5", "",
           "Value should be at least 0.5");
-      assertValidation(validations.get(5), ValidationType.DECIMAL, OperatorType.LESS_OR_EQUAL, "2.5", "",
+      assertValidation(Objects.requireNonNull(validations.get(5)), ValidationType.DECIMAL, OperatorType.LESS_OR_EQUAL, "2.5", "",
           "Value should be at most 2.5");
-      assertValidation(validations.get(6), ValidationType.DECIMAL, OperatorType.BETWEEN,
+      assertValidation(Objects.requireNonNull(validations.get(6)), ValidationType.DECIMAL, OperatorType.BETWEEN,
           String.valueOf(-Float.MAX_VALUE), String.valueOf(Float.MAX_VALUE), "Value should be a number");
-      assertValidation(validations.get(7), ValidationType.DATE, OperatorType.BETWEEN, "Date(1, 1, 1)",
+      assertValidation(Objects.requireNonNull(validations.get(7)), ValidationType.DATE, OperatorType.BETWEEN, "Date(1, 1, 1)",
           "Date(9999,12,31)", "yyyy/m/d");
-      assertValidation(validations.get(8), ValidationType.TIME, OperatorType.BETWEEN, "TIME(0,0,0)",
+      assertValidation(Objects.requireNonNull(validations.get(8)), ValidationType.TIME, OperatorType.BETWEEN, "TIME(0,0,0)",
           "TIME(23,59,59)", "hh:mm");
       // Free text, a text area, an email, a phone number, a link and a controlled term with no
       // value space have no rule a spreadsheet can check.
@@ -188,7 +192,7 @@ class ExcelArtifactRendererTest {
         .withFieldSchema(TextField.builder().withName("Code").withMinLength(5).withDefaultValue("ABCDE").build())
         .build();
     try (var workbook = render(template)) {
-      assertValidation(validationsByColumn(workbook.getSheetAt(0)).get(0), ValidationType.TEXT_LENGTH,
+      assertValidation(Objects.requireNonNull(validationsByColumn(workbook.getSheetAt(0)).get(0)), ValidationType.TEXT_LENGTH,
           OperatorType.GREATER_OR_EQUAL, "5", "", "Value should have a minimum of 5 characters");
       assertEquals("ABCDE", workbook.getSheetAt(0).getRow(1).getCell(0).getStringCellValue());
     }
@@ -209,10 +213,11 @@ class ExcelArtifactRendererTest {
       assertEquals(List.of("Yes"), columnTexts(workbook.getSheet("Sheet0"), 0));
 
       var validations = validationsByColumn(workbook.getSheetAt(0));
-      assertConstraint(validations.get(0), ValidationType.LIST, OperatorType.BETWEEN, "'Colour'!$A$1:$A$2", null);
-      assertConstraint(validations.get(1), ValidationType.LIST, OperatorType.BETWEEN, "'Size'!$A$1:$A$2", null);
-      assertConstraint(validations.get(2), ValidationType.LIST, OperatorType.BETWEEN, "'Sheet0'!$A$1:$A$1", null);
-      assertTrue(validations.get(0).getShowErrorBox());
+      var colourValidation = Objects.requireNonNull(validations.get(0));
+      assertConstraint(colourValidation, ValidationType.LIST, OperatorType.BETWEEN, "'Colour'!$A$1:$A$2", null);
+      assertConstraint(Objects.requireNonNull(validations.get(1)), ValidationType.LIST, OperatorType.BETWEEN, "'Size'!$A$1:$A$2", null);
+      assertConstraint(Objects.requireNonNull(validations.get(2)), ValidationType.LIST, OperatorType.BETWEEN, "'Sheet0'!$A$1:$A$1", null);
+      assertTrue(colourValidation.getShowErrorBox());
     }
   }
 
@@ -244,7 +249,7 @@ class ExcelArtifactRendererTest {
         assertTrue(Set.of("http://purl.obolibrary.org/obo/DOID_1", "http://purl.obolibrary.org/obo/DOID_3")
             .contains(values.getRow(0).getCell(1).getStringCellValue()));
         assertEquals("http://purl.obolibrary.org/obo/DOID_2", values.getRow(1).getCell(1).getStringCellValue());
-        assertConstraint(validationsByColumn(workbook.getSheetAt(0)).get(0), ValidationType.LIST,
+        assertConstraint(Objects.requireNonNull(validationsByColumn(workbook.getSheetAt(0)).get(0)), ValidationType.LIST,
             OperatorType.BETWEEN, "'Disease'!$A$1:$A$2", null);
       }
     } finally {
@@ -253,7 +258,7 @@ class ExcelArtifactRendererTest {
   }
 
   @Test void aTemporalColumnShowsAndExplainsItsFieldsFormat() throws Exception {
-    record Case(XsdTemporalDatatype type, TemporalGranularity granularity, InputTimeFormat timeFormat,
+    record Case(XsdTemporalDatatype type, TemporalGranularity granularity, @Nullable InputTimeFormat timeFormat,
                 int validationType, String format) {}
     var cases = List.of(
         new Case(XsdTemporalDatatype.DATETIME, TemporalGranularity.YEAR, null, ValidationType.DATE, "yyyy"),
@@ -278,11 +283,12 @@ class ExcelArtifactRendererTest {
     for (Case c : cases) {
       var field = TemporalField.builder().withName("When").withTemporalType(c.type())
           .withTemporalGranularity(c.granularity());
-      if (c.timeFormat() != null) field.withInputTimeFormat(c.timeFormat());
+      InputTimeFormat timeFormat = c.timeFormat();
+      if (timeFormat != null) field.withInputTimeFormat(timeFormat);
       try (var workbook = render(template().withFieldSchema(field.build()).build())) {
         var sheet = workbook.getSheetAt(0);
         assertEquals(c.format(), sheet.getColumnStyle(0).getDataFormatString(), c.toString());
-        var validation = validationsByColumn(sheet).get(0);
+        var validation = Objects.requireNonNull(validationsByColumn(sheet).get(0));
         assertEquals(c.validationType(), validation.getValidationConstraint().getValidationType(), c.toString());
         assertEquals(c.format(), validation.getErrorBoxText(), c.toString());
       }
@@ -290,7 +296,7 @@ class ExcelArtifactRendererTest {
   }
 
   @Test void aNumericColumnShowsTheDecimalPlacesAndUnitItsFieldStates() throws Exception {
-    record Case(XsdNumericDatatype type, Integer decimalPlaces, String unit, String format) {}
+    record Case(XsdNumericDatatype type, @Nullable Integer decimalPlaces, @Nullable String unit, String format) {}
     var cases = List.of(
         new Case(XsdNumericDatatype.DECIMAL, 2, null, "0.00"),
         new Case(XsdNumericDatatype.DOUBLE, 3, null, "0.000"),
@@ -304,12 +310,25 @@ class ExcelArtifactRendererTest {
         new Case(XsdNumericDatatype.LONG, null, null, ""));
     for (Case c : cases) {
       var field = NumericField.builder().withName("Measure").withNumericType(c.type());
-      if (c.decimalPlaces() != null) field.withDecimalPlaces(c.decimalPlaces());
-      if (c.unit() != null) field.withUnitOfMeasure(c.unit());
+      Integer decimalPlaces = c.decimalPlaces();
+      if (decimalPlaces != null) field.withDecimalPlaces(decimalPlaces);
+      String unit = c.unit();
+      if (unit != null) field.withUnitOfMeasure(unit);
       try (var workbook = render(template().withFieldSchema(field.build()).build())) {
         assertEquals(c.format(), workbook.getSheetAt(0).getColumnStyle(0).getDataFormatString(), c.toString());
       }
     }
+  }
+
+  @Test void booleanDefaultIsANativeCellAndPlainTsv() throws Exception {
+    var template = template().withFieldSchema(org.metadatacenter.artifacts.model.core.BooleanField.builder()
+      .withName("Frozen").withDefaultValue(false).build()).build();
+    try (var workbook = render(template)) {
+      var cell = workbook.getSheetAt(0).getRow(1).getCell(0);
+      assertEquals(CellType.BOOLEAN, cell.getCellType());
+      assertEquals(false, cell.getBooleanCellValue());
+    }
+    assertEquals("Frozen" + EOL + "false" + EOL, tsv(template));
   }
 
   @Test void defaultsFillTheFirstRowBelowTheHeader() throws Exception {
@@ -465,7 +484,7 @@ class ExcelArtifactRendererTest {
 
   @Test void aTemplateWithoutAnIdentifierIsRefused() {
     var template = TemplateSchemaArtifact.builder().withName("Study").build();
-    var refusal = assertThrows(RuntimeException.class, () -> new ExcelArtifactRenderer(null).render(template, 0, 0));
+    var refusal = assertThrows(RuntimeException.class, () -> new ExcelArtifactRenderer(UNUSED_CLIENT).render(template, 0, 0));
     assertEquals("template Study has no field @id", refusal.getMessage());
   }
 
@@ -474,12 +493,12 @@ class ExcelArtifactRendererTest {
   }
 
   private static XSSFWorkbook render(TemplateSchemaArtifact template) throws IOException {
-    return reopen(new ExcelArtifactRenderer(null).render(template, 0, 0));
+    return reopen(new ExcelArtifactRenderer(UNUSED_CLIENT).render(template, 0, 0));
   }
 
   /** The TSV that {@code Template2Tsv} writes: the template's sheet, flattened. */
   private static String tsv(TemplateSchemaArtifact template) throws IOException {
-    try (var workbook = new ExcelArtifactRenderer(null).render(template, 0, 0)) {
+    try (var workbook = new ExcelArtifactRenderer(UNUSED_CLIENT).render(template, 0, 0)) {
       return SpreadSheetUtil.convertSheetToTsv(workbook.getSheetAt(0)).toString();
     }
   }
@@ -501,7 +520,7 @@ class ExcelArtifactRendererTest {
   }
 
   private static void assertConstraint(XSSFDataValidation validation, int type, int operator, String formula1,
-                                       String formula2) {
+                                       @Nullable String formula2) {
     var constraint = validation.getValidationConstraint();
     assertEquals(type, constraint.getValidationType());
     if (type != ValidationType.LIST) assertEquals(operator, constraint.getOperator());

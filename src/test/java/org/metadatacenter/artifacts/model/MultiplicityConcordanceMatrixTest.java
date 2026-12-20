@@ -36,6 +36,7 @@ import java.util.List;
 import java.util.Map;
 import java.util.Optional;
 
+import static java.util.Objects.requireNonNull;
 import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.junit.jupiter.api.Assertions.assertFalse;
 import static org.junit.jupiter.api.Assertions.assertThrows;
@@ -144,8 +145,8 @@ public class MultiplicityConcordanceMatrixTest {
   @SuppressWarnings("unchecked")
   private static Map<String, Object> yamlChild(Map<String, Object> yaml, String container) {
     Map<String, Object> parent = container.equals("template") ? yaml
-        : ((List<Map<String, Object>>) yaml.get("children")).get(0);
-    return ((List<Map<String, Object>>) parent.get("children")).get(0);
+        : ((List<Map<String, Object>>) requireNonNull(yaml.get("children"))).get(0);
+    return ((List<Map<String, Object>>) requireNonNull(parent.get("children"))).get(0);
   }
 
   /** The configuration the YAML gives the child, or an empty map when it gives none. */
@@ -187,7 +188,7 @@ public class MultiplicityConcordanceMatrixTest {
 
     LinkedHashMap<String, Object> expected = parseYaml(yaml);
     Map<String, Object> child = yamlChild(expected, container);
-    Map<String, Object> configuration = (Map<String, Object>) child.get("configuration");
+    Map<String, Object> configuration = (Map<String, Object>) requireNonNull(child.get("configuration"));
     configuration.remove("minItems");
     if (configuration.isEmpty()) child.remove("configuration");
     assertEquals(expected, parseYaml(stated), id + ": the YAML less its lower bound");
@@ -300,7 +301,7 @@ public class MultiplicityConcordanceMatrixTest {
     // which each reader must take as 0.
     boolean minAbsent = multiple && min.isEmpty();
     ObjectNode stated = minAbsent ? ((ObjectNode) bounds).deepCopy() : null;
-    if (minAbsent) {
+    if (stated != null) {
       stated.remove("minItems");
       ObjectNode statedJson = withBounds(bases.get(baseKey), container, stated);
       assertFalse(schemaAt(statedJson, container).has("minItems"), id + ": the stated JSON has no lower bound");
@@ -328,7 +329,7 @@ public class MultiplicityConcordanceMatrixTest {
     // What the Template Editor stores for "no upper bound": the same child stating a maximum of 0,
     // which a reader takes in and a writer leaves out.
     if (max.equals(Optional.of(ValidationHelper.UNBOUNDED_MAX_ITEMS))) {
-      ObjectNode stored = (minAbsent ? stated : (ObjectNode) bounds).deepCopy()
+      ObjectNode stored = (stated != null ? stated : (ObjectNode) bounds).deepCopy()
           .put("maxItems", ValidationHelper.UNBOUNDED_MAX_ITEMS);
       assertEquals(templateJson, JSON.renderTemplateSchemaArtifact(new JsonArtifactReader().readTemplateSchemaArtifact(
           withBounds(bases.get(baseKey), container, stored))), id + ": a stored maximum of 0 is written as none");
@@ -356,7 +357,7 @@ public class MultiplicityConcordanceMatrixTest {
     RuntimeException refusal = assertThrows(RuntimeException.class,
         () -> new JsonArtifactReader().readTemplateSchemaArtifact(templateJson), id + ": the reader refuses it");
     // An attribute-value field admits no minimum; any other child refuses a maximum below its minimum.
-    assertTrue(refusal instanceof IllegalStateException && refusal.getMessage().startsWith(kind.name().startsWith("attribute")
+    assertTrue(refusal instanceof IllegalStateException && requireNonNull(refusal.getMessage()).startsWith(kind.name().startsWith("attribute")
         ? "minItems must be zero in attribute-value field" : "minItems must be less than or equal to maxItems"),
         id + ": " + refusal);
     ObjectNode result = MAPPER.createObjectNode().put("id", id).put("base", baseKey).put("container", container)
