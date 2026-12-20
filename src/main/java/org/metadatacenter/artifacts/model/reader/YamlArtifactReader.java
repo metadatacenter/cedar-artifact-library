@@ -16,6 +16,8 @@ import org.metadatacenter.artifacts.model.core.ElementInstanceArtifact;
 import org.metadatacenter.artifacts.model.core.ElementSchemaArtifact;
 import org.metadatacenter.artifacts.model.core.BooleanFieldInstance;
 import org.metadatacenter.artifacts.model.core.FieldInstanceArtifact;
+import org.metadatacenter.artifacts.model.core.TermProvenance;
+import org.metadatacenter.model.validation.TermProvenancePolicy;
 import org.metadatacenter.artifacts.model.core.FieldSchemaArtifact;
 import org.metadatacenter.artifacts.model.core.TemporalField;
 import org.metadatacenter.artifacts.model.core.SchemaArtifact;
@@ -795,6 +797,7 @@ public class YamlArtifactReader implements ArtifactReader<LinkedHashMap<String, 
     Optional<String> notation = readString(sourceNode, path, NOTATION, true);
     Optional<String> preferredLabel = readString(sourceNode, path, PREF_LABEL, true);
     Optional<String> language = readString(sourceNode, path, LANGUAGE);
+    TermProvenance provenance = readTermProvenance(sourceNode, path, jsonLdId.isPresent());
 
     // Say whether the document wrote a value key, rather than letting the overload assume it did.
     // A controlled-term field holding only a label writes no `value:`, and its sub-schema allows no
@@ -802,7 +805,44 @@ public class YamlArtifactReader implements ArtifactReader<LinkedHashMap<String, 
     // label — a shape that is neither of the two empty forms and one the field's own sub-schema
     // rejects.
     return FieldInstanceArtifact.createWithIri(jsonLdTypes, jsonLdId, jsonLdValue, label, notation,
-      preferredLabel, language, sourceNode.containsKey(VALUE));
+      preferredLabel, language, sourceNode.containsKey(VALUE), Set.of(), provenance);
+  }
+
+  /**
+   * Where the term a field value holds came from, as the JSON reader reads it: {@code sourceSystem},
+   * {@code sourceIri} and a {@code version} map, each optional, each beside an {@code id} only. The
+   * version is always a map here, since an instance records the release a term was picked from, and
+   * its labels must be strings: an unquoted date or number is refused rather than converted.
+   */
+  private TermProvenance readTermProvenance(LinkedHashMap<String, Object> sourceNode, String path, boolean holdsTerm)
+  {
+    for (String key : TermProvenancePolicy.KEYS) {
+      if (sourceNode.containsKey(key) && !holdsTerm)
+        throw new ArtifactParseException("Vocabulary provenance requires a term id", key, path);
+    }
+    Optional<String> sourceSystem = readString(sourceNode, path, SOURCE_SYSTEM, false);
+    Optional<String> sourceIri = readString(sourceNode, path, SOURCE_IRI, false);
+    if (sourceIri.isPresent()) {
+      try {
+        org.metadatacenter.model.validation.IriReference.toUri(sourceIri.get());
+      } catch (java.net.URISyntaxException | IllegalArgumentException e) {
+        throw new ArtifactParseException("Value must be a valid nonempty IRI", SOURCE_IRI, path);
+      }
+    }
+    Optional<VersionSpec> version = Optional.empty();
+    if (sourceNode.containsKey(VERSION)) {
+      if (!(sourceNode.get(VERSION) instanceof LinkedHashMap<?, ?>))
+        throw new ArtifactParseException("A term's version must be a map", VERSION, path);
+      @SuppressWarnings("unchecked")
+      LinkedHashMap<String, Object> versionMap = (LinkedHashMap<String, Object>) sourceNode.get(VERSION);
+      String versionPath = below(path, VERSION);
+      String id = readRequiredString(versionMap, versionPath, VERSION_ID, false);
+      if (TextPolicy.isBlank(id))
+        throw new ArtifactParseException("A version id must not be blank", VERSION_ID, versionPath);
+      version = Optional.of(new VersionSpec(id, readString(versionMap, versionPath, VERSION_EFFECTIVE_DATE),
+        readString(versionMap, versionPath, VERSION_DECLARED_VERSION)));
+    }
+    return TermProvenance.of(sourceSystem.orElse(null), sourceIri.orElse(null), version.orElse(null));
   }
 
   /**

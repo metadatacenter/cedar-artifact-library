@@ -1055,6 +1055,32 @@
             },
             "skos:notation" : {
               "type" : [ "string", "null" ]
+            },
+            "sourceSystem" : {
+              "type" : "string",
+              "minLength" : 1
+            },
+            "sourceIri" : {
+              "type" : "string",
+              "format" : "uri",
+              "minLength" : 1
+            },
+            "version" : {
+              "type" : "object",
+              "properties" : {
+                "id" : {
+                  "type" : "string",
+                  "minLength" : 1
+                },
+                "effectiveDate" : {
+                  "type" : "string"
+                },
+                "declaredVersion" : {
+                  "type" : "string"
+                }
+              },
+              "required" : [ "id" ],
+              "additionalProperties" : false
             }
           },
           "schema:name" : "Child",
@@ -1456,6 +1482,32 @@
                 },
                 "skos:notation" : {
                   "type" : [ "string", "null" ]
+                },
+                "sourceSystem" : {
+                  "type" : "string",
+                  "minLength" : 1
+                },
+                "sourceIri" : {
+                  "type" : "string",
+                  "format" : "uri",
+                  "minLength" : 1
+                },
+                "version" : {
+                  "type" : "object",
+                  "properties" : {
+                    "id" : {
+                      "type" : "string",
+                      "minLength" : 1
+                    },
+                    "effectiveDate" : {
+                      "type" : "string"
+                    },
+                    "declaredVersion" : {
+                      "type" : "string"
+                    }
+                  },
+                  "required" : [ "id" ],
+                  "additionalProperties" : false
                 }
               },
               "schema:name" : "Child",
@@ -1803,6 +1855,32 @@
             },
             "skos:notation" : {
               "type" : [ "string", "null" ]
+            },
+            "sourceSystem" : {
+              "type" : "string",
+              "minLength" : 1
+            },
+            "sourceIri" : {
+              "type" : "string",
+              "format" : "uri",
+              "minLength" : 1
+            },
+            "version" : {
+              "type" : "object",
+              "properties" : {
+                "id" : {
+                  "type" : "string",
+                  "minLength" : 1
+                },
+                "effectiveDate" : {
+                  "type" : "string"
+                },
+                "declaredVersion" : {
+                  "type" : "string"
+                }
+              },
+              "required" : [ "id" ],
+              "additionalProperties" : false
             }
           },
           "schema:name" : "Child",
@@ -2200,6 +2278,32 @@
                 },
                 "skos:notation" : {
                   "type" : [ "string", "null" ]
+                },
+                "sourceSystem" : {
+                  "type" : "string",
+                  "minLength" : 1
+                },
+                "sourceIri" : {
+                  "type" : "string",
+                  "format" : "uri",
+                  "minLength" : 1
+                },
+                "version" : {
+                  "type" : "object",
+                  "properties" : {
+                    "id" : {
+                      "type" : "string",
+                      "minLength" : 1
+                    },
+                    "effectiveDate" : {
+                      "type" : "string"
+                    },
+                    "declaredVersion" : {
+                      "type" : "string"
+                    }
+                  },
+                  "required" : [ "id" ],
+                  "additionalProperties" : false
                 }
               },
               "schema:name" : "Child",
@@ -5382,6 +5486,7 @@
   "sparseInstance" : {
     "@id" : null,
     "schema:name" : "Matrix instance",
+    "schema:description" : "",
     "@context" : {
       "rdfs" : "http://www.w3.org/2000/01/rdf-schema#",
       "xsd" : "http://www.w3.org/2001/XMLSchema#",
@@ -5421,7 +5526,6 @@
       }
     },
     "schema:isBasedOn" : "https://example.org/templates/multiplicity",
-    "schema:description" : "",
     "pav:createdOn" : null,
     "pav:createdBy" : null,
     "pav:lastUpdatedOn" : null,

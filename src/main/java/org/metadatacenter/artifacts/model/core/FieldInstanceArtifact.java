@@ -21,7 +21,7 @@ public sealed interface FieldInstanceArtifact extends ChildInstanceArtifact perm
                                       Optional<String> jsonLdValue, Optional<String> label, Optional<String> notation,
                                       Optional<String> preferredLabel, Optional<String> language) {
     return new FieldInstanceArtifactRecord(jsonLdTypes, jsonLdId, jsonLdValue, label, notation,
-        preferredLabel, language, true, jsonLdId.map(URI::toString), StatedNulls.NONE);
+        preferredLabel, language, true, jsonLdId.map(URI::toString), StatedNulls.NONE, TermProvenance.NONE);
   }
 
   /**
@@ -38,7 +38,7 @@ public sealed interface FieldInstanceArtifact extends ChildInstanceArtifact perm
                                       Optional<String> preferredLabel, Optional<String> language,
                                       boolean carriesValueKey) {
     return new FieldInstanceArtifactRecord(jsonLdTypes, jsonLdId, jsonLdValue, label, notation,
-        preferredLabel, language, carriesValueKey, jsonLdId.map(URI::toString), StatedNulls.NONE);
+        preferredLabel, language, carriesValueKey, jsonLdId.map(URI::toString), StatedNulls.NONE, TermProvenance.NONE);
   }
 
   /** Construct a field preserving its exact RDF IRI spelling, including valid Unicode separators. */
@@ -53,10 +53,20 @@ public sealed interface FieldInstanceArtifact extends ChildInstanceArtifact perm
   static FieldInstanceArtifact createWithIri(List<URI> jsonLdTypes, Optional<String> jsonLdIdIri,
       Optional<String> jsonLdValue, Optional<String> label, Optional<String> notation,
       Optional<String> preferredLabel, Optional<String> language, boolean carriesValueKey, Set<String> statedNulls) {
+    return createWithIri(jsonLdTypes, jsonLdIdIri, jsonLdValue, label, notation, preferredLabel, language,
+        carriesValueKey, statedNulls, TermProvenance.NONE);
+  }
+
+  /** As above, recording where the term the value holds came from. */
+  static FieldInstanceArtifact createWithIri(List<URI> jsonLdTypes, Optional<String> jsonLdIdIri,
+      Optional<String> jsonLdValue, Optional<String> label, Optional<String> notation,
+      Optional<String> preferredLabel, Optional<String> language, boolean carriesValueKey, Set<String> statedNulls,
+      TermProvenance provenance) {
     // A plain duration literal identifies its own kind. Keep the generic transport record
     // for enriched literals so that labels, language and explicitly null keys survive.
     if (carriesValueKey && DurationFieldInstance.hasDurationType(jsonLdTypes) && jsonLdIdIri.isEmpty()
-        && label.isEmpty() && notation.isEmpty() && preferredLabel.isEmpty() && language.isEmpty() && statedNulls.isEmpty())
+        && label.isEmpty() && notation.isEmpty() && preferredLabel.isEmpty() && language.isEmpty() && statedNulls.isEmpty()
+        && provenance.isEmpty())
       return DurationFieldInstance.create(jsonLdTypes, jsonLdValue);
     Optional<URI> transportId = jsonLdIdIri.map(value -> {
       if (value.isEmpty()) throw new IllegalArgumentException("An empty string is not a field IRI");
@@ -64,7 +74,7 @@ public sealed interface FieldInstanceArtifact extends ChildInstanceArtifact perm
       catch (java.net.URISyntaxException e) { throw new IllegalArgumentException("Invalid field IRI", e); }
     });
     return new FieldInstanceArtifactRecord(jsonLdTypes, transportId, jsonLdValue, label, notation,
-        preferredLabel, language, carriesValueKey, jsonLdIdIri, StatedNulls.of(statedNulls));
+        preferredLabel, language, carriesValueKey, jsonLdIdIri, StatedNulls.of(statedNulls), provenance);
   }
 
   /** Exact RDF identifier. Use this for identity and serialization; jsonLdId() is a URI view. */
@@ -86,6 +96,15 @@ public sealed interface FieldInstanceArtifact extends ChildInstanceArtifact perm
   Optional<String> preferredLabel();
 
   Optional<String> language();
+
+  /**
+   * Where the term this value holds came from: the {@code sourceSystem}, {@code sourceIri} and
+   * {@code version} keys beside its IRI. None for a literal value and for a term filled before provenance
+   * was recorded.
+   */
+  default TermProvenance provenance() {
+    return TermProvenance.NONE;
+  }
 
   /**
    * Whether the document this was read from wrote an {@code @value} key, null or otherwise.
@@ -126,7 +145,7 @@ public sealed interface FieldInstanceArtifact extends ChildInstanceArtifact perm
 record FieldInstanceArtifactRecord(List<URI> jsonLdTypes, Optional<URI> jsonLdId, Optional<String> jsonLdValue,
                                    Optional<String> label, Optional<String> notation, Optional<String> preferredLabel,
                                    Optional<String> language, boolean carriesValueKey, Optional<String> jsonLdIdIri,
-                                   @JsonIgnore StatedNulls statedNulls)
+                                   @JsonIgnore StatedNulls statedNulls, TermProvenance provenance)
     implements FieldInstanceArtifact {
   public FieldInstanceArtifactRecord {
     validateListFieldNotNull(this, jsonLdTypes, JSON_LD_TYPE);
@@ -138,12 +157,13 @@ record FieldInstanceArtifactRecord(List<URI> jsonLdTypes, Optional<URI> jsonLdId
     validateOptionalFieldNotNull(this, notation, SKOS_NOTATION);
     validateOptionalFieldNotNull(this, preferredLabel, SKOS_PREFLABEL);
     java.util.Objects.requireNonNull(statedNulls, "statedNulls");
+    TermProvenance.requireTerm(this, provenance, jsonLdIdIri);
     jsonLdTypes = List.copyOf(jsonLdTypes);
   }
 
   @Override public FieldInstanceArtifact keepingStatedNulls(Collection<String> required) {
     StatedNulls kept = statedNulls.keeping(required);
     return kept == statedNulls ? this : new FieldInstanceArtifactRecord(jsonLdTypes, jsonLdId, jsonLdValue, label,
-        notation, preferredLabel, language, carriesValueKey, jsonLdIdIri, kept);
+        notation, preferredLabel, language, carriesValueKey, jsonLdIdIri, kept, provenance);
   }
 }

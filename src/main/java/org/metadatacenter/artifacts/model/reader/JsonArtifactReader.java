@@ -12,6 +12,9 @@ import org.metadatacenter.artifacts.model.core.BooleanFieldInstance;
 import org.metadatacenter.artifacts.model.core.DurationFieldInstance;
 import org.metadatacenter.model.validation.DurationPolicy;
 import org.metadatacenter.artifacts.model.core.FieldInstanceArtifact;
+import org.metadatacenter.artifacts.model.core.TermProvenance;
+import org.metadatacenter.artifacts.model.core.fields.constraints.VersionSpec;
+import org.metadatacenter.model.validation.TermProvenancePolicy;
 import org.metadatacenter.artifacts.model.core.FieldSchemaArtifact;
 import org.metadatacenter.artifacts.model.core.IriAnnotationValue;
 import org.metadatacenter.artifacts.model.core.LiteralAnnotationValue;
@@ -40,6 +43,7 @@ import java.net.URI;
 import java.net.URISyntaxException;
 import java.time.OffsetDateTime;
 import java.util.ArrayList;
+import java.util.Collection;
 import java.util.Collections;
 import java.util.HashMap;
 import java.util.HashSet;
@@ -712,12 +716,77 @@ public class JsonArtifactReader implements ArtifactReader<ObjectNode> {
    * value, or as an occurrence beside one that carries {@code @context}.
    */
   private static void refuseChildWithoutContext(ObjectNode sourceNode, String path) {
+    refuseChildWithoutContext(sourceNode, path, Set.of());
+  }
+
+  /** As above, where the object is a field value and {@code valueKeys} are keys a field value may also carry. */
+  private static void refuseChildWithoutContext(ObjectNode sourceNode, String path, Collection<String> valueKeys) {
     Iterator<String> keys = sourceNode.fieldNames();
     while (keys.hasNext()) {
       String key = keys.next();
-      if (!ReservedNames.isReservedName(key) && !VALUE_LABEL.equals(key))
+      if (!ReservedNames.isReservedName(key) && !VALUE_LABEL.equals(key) && !valueKeys.contains(key))
         throw new ArtifactParseException(CHILD_WITHOUT_CONTEXT, key, path);
     }
+  }
+
+  /**
+   * Where the term a field value holds came from: its {@code sourceSystem}, {@code sourceIri} and
+   * {@code version}. Each is optional, but none may be null, and they belong only beside an {@code @id}.
+   * The version is the triple a value constraint pins, always an object here: an instance records the
+   * release a term was picked from, never {@code latest}.
+   */
+  private static TermProvenance readTermProvenance(ObjectNode sourceNode, String path, boolean holdsTerm) {
+    for (String key : TermProvenancePolicy.KEYS) {
+      if (sourceNode.has(key) && !holdsTerm)
+        throw new ArtifactParseException("Vocabulary provenance requires a term @id", key, path);
+    }
+    Optional<String> sourceSystem = readProvenanceString(sourceNode, path, TermProvenancePolicy.SOURCE_SYSTEM);
+    Optional<String> sourceIri = readProvenanceString(sourceNode, path, TermProvenancePolicy.SOURCE_IRI);
+    validateFieldIri(sourceIri, TermProvenancePolicy.SOURCE_IRI, path);
+    Optional<VersionSpec> version = Optional.empty();
+    JsonNode versionNode = sourceNode.get(TermProvenancePolicy.VERSION);
+    if (versionNode != null) {
+      String versionPath = path + "/" + TermProvenancePolicy.VERSION;
+      if (!versionNode.isObject())
+        throw new ArtifactParseException("A term's version must be an object", TermProvenancePolicy.VERSION, path);
+      Iterator<String> keys = versionNode.fieldNames();
+      while (keys.hasNext()) {
+        String key = keys.next();
+        if (!Set.of(TermProvenancePolicy.VERSION_ID, TermProvenancePolicy.VERSION_EFFECTIVE_DATE,
+            TermProvenancePolicy.VERSION_DECLARED_VERSION).contains(key))
+          throw new ArtifactParseException("Unknown key in a term's version", key, versionPath);
+      }
+      ObjectNode versionObject = (ObjectNode) versionNode;
+      String id = readProvenanceString(versionObject, versionPath, TermProvenancePolicy.VERSION_ID)
+          .orElseThrow(() -> new ArtifactParseException("A term's version requires an id",
+              TermProvenancePolicy.VERSION_ID, versionPath));
+      if (TextPolicy.isBlank(id))
+        throw new ArtifactParseException("A version id must not be blank", TermProvenancePolicy.VERSION_ID, versionPath);
+      version = Optional.of(new VersionSpec(id,
+          readVersionLabel(versionObject, versionPath, TermProvenancePolicy.VERSION_EFFECTIVE_DATE),
+          readVersionLabel(versionObject, versionPath, TermProvenancePolicy.VERSION_DECLARED_VERSION)));
+    }
+    return TermProvenance.of(sourceSystem.orElse(null), sourceIri.orElse(null), version.orElse(null));
+  }
+
+  /** An optional provenance string: absent, or a string with at least one character. */
+  private static Optional<String> readProvenanceString(ObjectNode sourceNode, String path, String key) {
+    JsonNode node = sourceNode.get(key);
+    if (node == null) return Optional.empty();
+    if (!node.isTextual())
+      throw new ArtifactParseException("Value must be textual", key, path);
+    if (node.asText().isEmpty())
+      throw new ArtifactParseException("Expecting non-empty string value", key, path);
+    return Optional.of(node.asText());
+  }
+
+  /** An optional version label: absent, or a string, which may be empty, as a constraint's may. */
+  private static Optional<String> readVersionLabel(ObjectNode sourceNode, String path, String key) {
+    JsonNode node = sourceNode.get(key);
+    if (node == null) return Optional.empty();
+    if (!node.isTextual())
+      throw new ArtifactParseException("Value must be textual", key, path);
+    return Optional.of(node.asText());
   }
 
   /**
@@ -739,7 +808,7 @@ public class JsonArtifactReader implements ArtifactReader<ObjectNode> {
       JSON_LD_LANGUAGE);
 
   private FieldInstanceArtifact readFieldInstanceArtifact(ObjectNode sourceNode, String path) {
-    refuseChildWithoutContext(sourceNode, path);
+    refuseChildWithoutContext(sourceNode, path, TermProvenancePolicy.KEYS);
     if (sourceNode.has(JSON_LD_ID) && sourceNode.has(JSON_LD_VALUE))
       throw new ArtifactParseException("A field cannot contain both @id and @value", JSON_LD_VALUE, path);
     // A value may state a list of types, which JSON-LD and the value schema allow and the validator
@@ -766,6 +835,7 @@ public class JsonArtifactReader implements ArtifactReader<ObjectNode> {
     Optional<String> language = readString(sourceNode, path, JSON_LD_LANGUAGE);
     Optional<String> notation = readString(sourceNode, path, SKOS_NOTATION);
     Optional<String> preferredLabel = readString(sourceNode, path, SKOS_PREFLABEL);
+    TermProvenance provenance = readTermProvenance(sourceNode, path, jsonLdId.isPresent());
 
     // Whether the document wrote an @value key at all, which is the only thing distinguishing an
     // unfilled literal field from an unfilled controlled-term or link field once the value is gone.
@@ -777,10 +847,10 @@ public class JsonArtifactReader implements ArtifactReader<ObjectNode> {
         statedNulls.add(key);
 
     return FieldInstanceArtifact.createWithIri(jsonLdTypes, jsonLdId, jsonLdValue, rdfsLabel, notation, preferredLabel,
-        language, carriesValueKey, statedNulls);
+        language, carriesValueKey, statedNulls, provenance);
   }
 
-  private void validateFieldIri(Optional<String> value, String key, String path) {
+  private static void validateFieldIri(Optional<String> value, String key, String path) {
     if (value.isEmpty()) return;
     try {
       if (value.get().isEmpty()) throw new IllegalArgumentException("Empty IRI");

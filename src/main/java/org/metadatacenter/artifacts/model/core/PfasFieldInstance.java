@@ -20,7 +20,16 @@ public sealed interface PfasFieldInstance extends FieldInstanceArtifact, IriFiel
   static PfasFieldInstance create(List<URI> jsonLdTypes, Optional<URI> jsonLdId,
                                    Optional<String> label, Optional<String> notation, Optional<String> preferredLabel, Optional<String> language)
   {
-    return new PfasFieldInstanceRecord(jsonLdTypes, jsonLdId, Optional.empty(), label, notation, preferredLabel, language);
+    return create(jsonLdTypes, jsonLdId, label, notation, preferredLabel, language, TermProvenance.NONE);
+  }
+
+  /** As above, recording where the term came from. */
+  static PfasFieldInstance create(List<URI> jsonLdTypes, Optional<URI> jsonLdId,
+    Optional<String> label, Optional<String> notation, Optional<String> preferredLabel, Optional<String> language,
+    TermProvenance provenance)
+  {
+    return new PfasFieldInstanceRecord(jsonLdTypes, jsonLdId, Optional.empty(), label, notation, preferredLabel, language,
+      provenance);
   }
 
   static PfasFieldInstanceBuilder builder()
@@ -65,9 +74,16 @@ public sealed interface PfasFieldInstance extends FieldInstanceArtifact, IriFiel
       return this;
     }
 
+    /** Record where the term came from. */
+    public PfasFieldInstanceBuilder withProvenance(TermProvenance provenance)
+    {
+      super.withProvenance(provenance);
+      return this;
+    }
+
     public PfasFieldInstance build()
     {
-      return create(jsonLdTypes, jsonLdId, label, notation, preferredLabel, language);
+      return create(jsonLdTypes, jsonLdId, label, notation, preferredLabel, language, provenance);
     }
   }
 
@@ -75,7 +91,7 @@ public sealed interface PfasFieldInstance extends FieldInstanceArtifact, IriFiel
 
 record PfasFieldInstanceRecord(List<URI> jsonLdTypes, Optional<URI> jsonLdId, Optional<String> jsonLdValue,
                                 Optional<String> label, Optional<String> notation, Optional<String> preferredLabel,
-                                Optional<String> language)
+                                Optional<String> language, TermProvenance provenance)
     implements PfasFieldInstance
 {
   public PfasFieldInstanceRecord
@@ -88,6 +104,7 @@ record PfasFieldInstanceRecord(List<URI> jsonLdTypes, Optional<URI> jsonLdId, Op
     validateOptionalFieldNotNull(this, language, JSON_LD_LANGUAGE);
     validateOptionalFieldNotNull(this, notation, SKOS_NOTATION);
     validateOptionalFieldNotNull(this, preferredLabel, SKOS_PREFLABEL);
+    TermProvenance.requireTerm(this, provenance, jsonLdId);
     jsonLdTypes = List.copyOf(jsonLdTypes);
   }
 }

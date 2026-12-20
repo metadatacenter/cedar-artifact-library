@@ -12,6 +12,8 @@ import org.metadatacenter.artifacts.model.core.ElementInstanceArtifact;
 import org.metadatacenter.artifacts.model.core.ElementSchemaArtifact;
 import org.metadatacenter.artifacts.model.core.BooleanFieldInstance;
 import org.metadatacenter.artifacts.model.core.FieldInstanceArtifact;
+import org.metadatacenter.artifacts.model.core.TermProvenance;
+import org.metadatacenter.model.validation.TermProvenancePolicy;
 import org.metadatacenter.artifacts.model.core.FieldSchemaArtifact;
 import org.metadatacenter.artifacts.model.core.IriAnnotationValue;
 import org.metadatacenter.artifacts.model.core.IriFieldInstance;
@@ -755,6 +757,17 @@ public class JsonArtifactRenderer implements ArtifactRenderer<ObjectNode> {
     } else if (keptNulls.contains(SKOS_PREFLABEL)) {
       objectNode.putNull(SKOS_PREFLABEL);
     }
+
+    // Where the term came from. JSON-only: no context maps these keys.
+    TermProvenance provenance = fieldInstanceArtifact.provenance();
+    provenance.sourceSystem().ifPresent(value -> objectNode.put(TermProvenancePolicy.SOURCE_SYSTEM, value));
+    provenance.sourceIri().ifPresent(value -> objectNode.put(TermProvenancePolicy.SOURCE_IRI, value));
+    provenance.version().ifPresent(version -> {
+      ObjectNode versionNode = objectNode.putObject(TermProvenancePolicy.VERSION);
+      versionNode.put(TermProvenancePolicy.VERSION_ID, version.id());
+      version.effectiveDate().ifPresent(value -> versionNode.put(TermProvenancePolicy.VERSION_EFFECTIVE_DATE, value));
+      version.declaredVersion().ifPresent(value -> versionNode.put(TermProvenancePolicy.VERSION_DECLARED_VERSION, value));
+    });
 
     return objectNode;
   }

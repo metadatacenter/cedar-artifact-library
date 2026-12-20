@@ -20,16 +20,23 @@ public sealed interface ControlledTermFieldInstance extends FieldInstanceArtifac
   static ControlledTermFieldInstance create(List<URI> jsonLdTypes, Optional<URI> jsonLdId,
     Optional<String> label, Optional<String> notation, Optional<String> preferredLabel, Optional<String> language)
   {
-    return new ControlledTermFieldInstanceRecord(jsonLdTypes, jsonLdId, Optional.empty(), label, notation, preferredLabel, language, jsonLdId.map(URI::toString));
+    return new ControlledTermFieldInstanceRecord(jsonLdTypes, jsonLdId, Optional.empty(), label, notation, preferredLabel, language, jsonLdId.map(URI::toString), TermProvenance.NONE);
   }
 
   /** Construct a controlled term without rewriting the lexical RDF identifier. */
   static ControlledTermFieldInstance createWithIri(List<URI> types, Optional<String> iri,
       Optional<String> label, Optional<String> notation, Optional<String> preferredLabel, Optional<String> language) {
+    return createWithIri(types, iri, label, notation, preferredLabel, language, TermProvenance.NONE);
+  }
+
+  /** As above, recording where the term came from. */
+  static ControlledTermFieldInstance createWithIri(List<URI> types, Optional<String> iri,
+      Optional<String> label, Optional<String> notation, Optional<String> preferredLabel, Optional<String> language,
+      TermProvenance provenance) {
     var field = FieldInstanceArtifact.createWithIri(types, iri, Optional.empty(), label, notation,
         preferredLabel, language, false);
     return new ControlledTermFieldInstanceRecord(types, field.jsonLdId(), Optional.empty(), label,
-        notation, preferredLabel, language, iri);
+        notation, preferredLabel, language, iri, provenance);
   }
 
   static ControlledTermFieldInstanceBuilder builder()
@@ -84,9 +91,16 @@ public sealed interface ControlledTermFieldInstance extends FieldInstanceArtifac
       return this;
     }
 
+    /** Record where the term came from. */
+    public ControlledTermFieldInstanceBuilder withProvenance(TermProvenance provenance)
+    {
+      super.withProvenance(provenance);
+      return this;
+    }
+
     public ControlledTermFieldInstance build()
     {
-      return createWithIri(jsonLdTypes, iriValue, label, notation, preferredLabel, language);
+      return createWithIri(jsonLdTypes, iriValue, label, notation, preferredLabel, language, provenance);
     }
   }
 
@@ -94,7 +108,7 @@ public sealed interface ControlledTermFieldInstance extends FieldInstanceArtifac
 
 record ControlledTermFieldInstanceRecord(List<URI> jsonLdTypes, Optional<URI> jsonLdId, Optional<String> jsonLdValue,
                                Optional<String> label, Optional<String> notation, Optional<String> preferredLabel,
-                               Optional<String> language, Optional<String> jsonLdIdIri)
+                               Optional<String> language, Optional<String> jsonLdIdIri, TermProvenance provenance)
   implements ControlledTermFieldInstance
 {
   public ControlledTermFieldInstanceRecord
@@ -108,6 +122,7 @@ record ControlledTermFieldInstanceRecord(List<URI> jsonLdTypes, Optional<URI> js
     validateOptionalFieldNotNull(this, language, JSON_LD_LANGUAGE);
     validateOptionalFieldNotNull(this, notation, SKOS_NOTATION);
     validateOptionalFieldNotNull(this, preferredLabel, SKOS_PREFLABEL);
+    TermProvenance.requireTerm(this, provenance, jsonLdId);
     jsonLdTypes = List.copyOf(jsonLdTypes);
   }
 }

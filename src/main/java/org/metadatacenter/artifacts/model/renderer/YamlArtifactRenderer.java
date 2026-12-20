@@ -699,6 +699,13 @@ public class YamlArtifactRenderer implements ArtifactRenderer<LinkedHashMap<Stri
     if (fieldInstanceArtifact.language().isPresent())
       fieldInstanceArtifactRendering.put(LANGUAGE, fieldInstanceArtifact.language().get());
 
+    // Where the term came from, under the JSON key names. The version is rendered as a value
+    // constraint's is, so its dates and declared label stay quoted strings.
+    TermProvenance provenance = fieldInstanceArtifact.provenance();
+    provenance.sourceSystem().ifPresent(value -> fieldInstanceArtifactRendering.put(SOURCE_SYSTEM, value));
+    provenance.sourceIri().ifPresent(value -> fieldInstanceArtifactRendering.put(SOURCE_IRI, value));
+    provenance.version().ifPresent(version -> fieldInstanceArtifactRendering.put(VERSION, renderVersionSpec(version)));
+
     return fieldInstanceArtifactRendering;
   }
 

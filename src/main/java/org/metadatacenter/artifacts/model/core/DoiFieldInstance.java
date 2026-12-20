@@ -20,7 +20,16 @@ public sealed interface DoiFieldInstance extends FieldInstanceArtifact, IriField
   static DoiFieldInstance create(List<URI> jsonLdTypes, Optional<URI> jsonLdId,
                                   Optional<String> label, Optional<String> notation, Optional<String> preferredLabel, Optional<String> language)
   {
-    return new DoiFieldInstanceRecord(jsonLdTypes, jsonLdId, Optional.empty(), label, notation, preferredLabel, language);
+    return create(jsonLdTypes, jsonLdId, label, notation, preferredLabel, language, TermProvenance.NONE);
+  }
+
+  /** As above, recording where the term came from. */
+  static DoiFieldInstance create(List<URI> jsonLdTypes, Optional<URI> jsonLdId,
+    Optional<String> label, Optional<String> notation, Optional<String> preferredLabel, Optional<String> language,
+    TermProvenance provenance)
+  {
+    return new DoiFieldInstanceRecord(jsonLdTypes, jsonLdId, Optional.empty(), label, notation, preferredLabel, language,
+      provenance);
   }
 
   static DoiFieldInstanceBuilder builder()
@@ -65,9 +74,16 @@ public sealed interface DoiFieldInstance extends FieldInstanceArtifact, IriField
       return this;
     }
 
+    /** Record where the term came from. */
+    public DoiFieldInstanceBuilder withProvenance(TermProvenance provenance)
+    {
+      super.withProvenance(provenance);
+      return this;
+    }
+
     public DoiFieldInstance build()
     {
-      return create(jsonLdTypes, jsonLdId, label, notation, preferredLabel, language);
+      return create(jsonLdTypes, jsonLdId, label, notation, preferredLabel, language, provenance);
     }
   }
 
@@ -75,7 +91,7 @@ public sealed interface DoiFieldInstance extends FieldInstanceArtifact, IriField
 
 record DoiFieldInstanceRecord(List<URI> jsonLdTypes, Optional<URI> jsonLdId, Optional<String> jsonLdValue,
                                Optional<String> label, Optional<String> notation, Optional<String> preferredLabel,
-                               Optional<String> language)
+                               Optional<String> language, TermProvenance provenance)
     implements DoiFieldInstance
 {
   public DoiFieldInstanceRecord
@@ -88,6 +104,7 @@ record DoiFieldInstanceRecord(List<URI> jsonLdTypes, Optional<URI> jsonLdId, Opt
     validateOptionalFieldNotNull(this, language, JSON_LD_LANGUAGE);
     validateOptionalFieldNotNull(this, notation, SKOS_NOTATION);
     validateOptionalFieldNotNull(this, preferredLabel, SKOS_PREFLABEL);
+    TermProvenance.requireTerm(this, provenance, jsonLdId);
     jsonLdTypes = List.copyOf(jsonLdTypes);
   }
 }

@@ -1,5 +1,6 @@
 package org.metadatacenter.artifacts.model;
 
+import org.metadatacenter.model.validation.TermProvenancePolicy;
 import com.fasterxml.jackson.databind.JsonNode;
 import com.fasterxml.jackson.databind.node.ArrayNode;
 import com.fasterxml.jackson.databind.node.ObjectNode;
@@ -34,7 +35,8 @@ final class SourceRenderingComparison
      * The JSON Schema the writer derives from the model is written afresh: every {@code required} and
      * {@code additionalProperties}, the schema of each JSON-LD keyword property such as {@code @type},
      * {@code @language} or {@code schema:name}, the prefix and term definitions of an artifact's own
-     * {@code @context}, and the value schema of a static field.
+     * {@code @context}, the value schema of a static field, and the optional provenance declarations,
+     * {@code sourceSystem}, {@code sourceIri} and {@code version}, of an IRI-valued field.
      */
     GENERATED_SCHEMA("generatedSchema"),
     /** A value constraint stated at its default, {@code false}, an empty list or an empty default, is left out. */
@@ -145,6 +147,9 @@ final class SourceRenderingComparison
     if (isSchema(parent) && (key.equals("required") || key.equals("additionalProperties")))
       return Optional.of(Family.GENERATED_SCHEMA);
     if (parentKey.equals("properties") && isKeyword(key) && !key.equals("@context"))
+      return Optional.of(Family.GENERATED_SCHEMA);
+    if (parentKey.equals("properties") && TermProvenancePolicy.KEYS.contains(key) && source == null
+      && grandparentObject(ancestors).map(field -> field.path("@type").asText().endsWith("/TemplateField")).orElse(false))
       return Optional.of(Family.GENERATED_SCHEMA);
     if (parentKey.equals("@context") && grandparentObject(ancestors).map(o -> o.has("$schema")).orElse(false))
       return Optional.of(Family.GENERATED_SCHEMA);

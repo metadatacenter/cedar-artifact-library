@@ -665,6 +665,32 @@
             },
             "skos:notation" : {
               "type" : [ "string", "null" ]
+            },
+            "sourceSystem" : {
+              "type" : "string",
+              "minLength" : 1
+            },
+            "sourceIri" : {
+              "type" : "string",
+              "format" : "uri",
+              "minLength" : 1
+            },
+            "version" : {
+              "type" : "object",
+              "properties" : {
+                "id" : {
+                  "type" : "string",
+                  "minLength" : 1
+                },
+                "effectiveDate" : {
+                  "type" : "string"
+                },
+                "declaredVersion" : {
+                  "type" : "string"
+                }
+              },
+              "required" : [ "id" ],
+              "additionalProperties" : false
             }
           },
           "schema:name" : "Online locator",
@@ -773,6 +799,32 @@
               },
               "skos:notation" : {
                 "type" : [ "string", "null" ]
+              },
+              "sourceSystem" : {
+                "type" : "string",
+                "minLength" : 1
+              },
+              "sourceIri" : {
+                "type" : "string",
+                "format" : "uri",
+                "minLength" : 1
+              },
+              "version" : {
+                "type" : "object",
+                "properties" : {
+                  "id" : {
+                    "type" : "string",
+                    "minLength" : 1
+                  },
+                  "effectiveDate" : {
+                    "type" : "string"
+                  },
+                  "declaredVersion" : {
+                    "type" : "string"
+                  }
+                },
+                "required" : [ "id" ],
+                "additionalProperties" : false
               }
             },
             "schema:name" : "keyword",
@@ -1079,6 +1131,32 @@
             },
             "skos:notation" : {
               "type" : [ "string", "null" ]
+            },
+            "sourceSystem" : {
+              "type" : "string",
+              "minLength" : 1
+            },
+            "sourceIri" : {
+              "type" : "string",
+              "format" : "uri",
+              "minLength" : 1
+            },
+            "version" : {
+              "type" : "object",
+              "properties" : {
+                "id" : {
+                  "type" : "string",
+                  "minLength" : 1
+                },
+                "effectiveDate" : {
+                  "type" : "string"
+                },
+                "declaredVersion" : {
+                  "type" : "string"
+                }
+              },
+              "required" : [ "id" ],
+              "additionalProperties" : false
             }
           },
           "schema:name" : "Responsible organization",
@@ -1250,6 +1328,32 @@
                   },
                   "skos:notation" : {
                     "type" : [ "string", "null" ]
+                  },
+                  "sourceSystem" : {
+                    "type" : "string",
+                    "minLength" : 1
+                  },
+                  "sourceIri" : {
+                    "type" : "string",
+                    "format" : "uri",
+                    "minLength" : 1
+                  },
+                  "version" : {
+                    "type" : "object",
+                    "properties" : {
+                      "id" : {
+                        "type" : "string",
+                        "minLength" : 1
+                      },
+                      "effectiveDate" : {
+                        "type" : "string"
+                      },
+                      "declaredVersion" : {
+                        "type" : "string"
+                      }
+                    },
+                    "required" : [ "id" ],
+                    "additionalProperties" : false
                   }
                 },
                 "schema:name" : "Organization type",
@@ -1502,6 +1606,32 @@
             },
             "skos:notation" : {
               "type" : [ "string", "null" ]
+            },
+            "sourceSystem" : {
+              "type" : "string",
+              "minLength" : 1
+            },
+            "sourceIri" : {
+              "type" : "string",
+              "format" : "uri",
+              "minLength" : 1
+            },
+            "version" : {
+              "type" : "object",
+              "properties" : {
+                "id" : {
+                  "type" : "string",
+                  "minLength" : 1
+                },
+                "effectiveDate" : {
+                  "type" : "string"
+                },
+                "declaredVersion" : {
+                  "type" : "string"
+                }
+              },
+              "required" : [ "id" ],
+              "additionalProperties" : false
             }
           },
           "schema:name" : "Responsible Person Role",
@@ -1645,6 +1775,32 @@
             },
             "skos:notation" : {
               "type" : [ "string", "null" ]
+            },
+            "sourceSystem" : {
+              "type" : "string",
+              "minLength" : 1
+            },
+            "sourceIri" : {
+              "type" : "string",
+              "format" : "uri",
+              "minLength" : 1
+            },
+            "version" : {
+              "type" : "object",
+              "properties" : {
+                "id" : {
+                  "type" : "string",
+                  "minLength" : 1
+                },
+                "effectiveDate" : {
+                  "type" : "string"
+                },
+                "declaredVersion" : {
+                  "type" : "string"
+                }
+              },
+              "required" : [ "id" ],
+              "additionalProperties" : false
             }
           },
           "schema:name" : "orcid",
@@ -2008,6 +2164,32 @@
                 },
                 "skos:notation" : {
                   "type" : [ "string", "null" ]
+                },
+                "sourceSystem" : {
+                  "type" : "string",
+                  "minLength" : 1
+                },
+                "sourceIri" : {
+                  "type" : "string",
+                  "format" : "uri",
+                  "minLength" : 1
+                },
+                "version" : {
+                  "type" : "object",
+                  "properties" : {
+                    "id" : {
+                      "type" : "string",
+                      "minLength" : 1
+                    },
+                    "effectiveDate" : {
+                      "type" : "string"
+                    },
+                    "declaredVersion" : {
+                      "type" : "string"
+                    }
+                  },
+                  "required" : [ "id" ],
+                  "additionalProperties" : false
                 }
               },
               "schema:name" : "Funding source",
@@ -2190,6 +2372,32 @@
             },
             "skos:notation" : {
               "type" : [ "string", "null" ]
+            },
+            "sourceSystem" : {
+              "type" : "string",
+              "minLength" : 1
+            },
+            "sourceIri" : {
+              "type" : "string",
+              "format" : "uri",
+              "minLength" : 1
+            },
+            "version" : {
+              "type" : "object",
+              "properties" : {
+                "id" : {
+                  "type" : "string",
+                  "minLength" : 1
+                },
+                "effectiveDate" : {
+                  "type" : "string"
+                },
+                "declaredVersion" : {
+                  "type" : "string"
+                }
+              },
+              "required" : [ "id" ],
+              "additionalProperties" : false
             }
           },
           "schema:name" : "Funding agency",
@@ -2445,6 +2653,32 @@
             },
             "skos:notation" : {
               "type" : [ "string", "null" ]
+            },
+            "sourceSystem" : {
+              "type" : "string",
+              "minLength" : 1
+            },
+            "sourceIri" : {
+              "type" : "string",
+              "format" : "uri",
+              "minLength" : 1
+            },
+            "version" : {
+              "type" : "object",
+              "properties" : {
+                "id" : {
+                  "type" : "string",
+                  "minLength" : 1
+                },
+                "effectiveDate" : {
+                  "type" : "string"
+                },
+                "declaredVersion" : {
+                  "type" : "string"
+                }
+              },
+              "required" : [ "id" ],
+              "additionalProperties" : false
             }
           },
           "schema:name" : "Data availability",
@@ -2654,6 +2888,32 @@
                 },
                 "skos:notation" : {
                   "type" : [ "string", "null" ]
+                },
+                "sourceSystem" : {
+                  "type" : "string",
+                  "minLength" : 1
+                },
+                "sourceIri" : {
+                  "type" : "string",
+                  "format" : "uri",
+                  "minLength" : 1
+                },
+                "version" : {
+                  "type" : "object",
+                  "properties" : {
+                    "id" : {
+                      "type" : "string",
+                      "minLength" : 1
+                    },
+                    "effectiveDate" : {
+                      "type" : "string"
+                    },
+                    "declaredVersion" : {
+                      "type" : "string"
+                    }
+                  },
+                  "required" : [ "id" ],
+                  "additionalProperties" : false
                 }
               },
               "schema:name" : "License",
@@ -2834,6 +3094,32 @@
             },
             "skos:notation" : {
               "type" : [ "string", "null" ]
+            },
+            "sourceSystem" : {
+              "type" : "string",
+              "minLength" : 1
+            },
+            "sourceIri" : {
+              "type" : "string",
+              "format" : "uri",
+              "minLength" : 1
+            },
+            "version" : {
+              "type" : "object",
+              "properties" : {
+                "id" : {
+                  "type" : "string",
+                  "minLength" : 1
+                },
+                "effectiveDate" : {
+                  "type" : "string"
+                },
+                "declaredVersion" : {
+                  "type" : "string"
+                }
+              },
+              "required" : [ "id" ],
+              "additionalProperties" : false
             }
           },
           "schema:name" : "Willingness to share data",
@@ -3144,6 +3430,32 @@
                   },
                   "skos:notation" : {
                     "type" : [ "string", "null" ]
+                  },
+                  "sourceSystem" : {
+                    "type" : "string",
+                    "minLength" : 1
+                  },
+                  "sourceIri" : {
+                    "type" : "string",
+                    "format" : "uri",
+                    "minLength" : 1
+                  },
+                  "version" : {
+                    "type" : "object",
+                    "properties" : {
+                      "id" : {
+                        "type" : "string",
+                        "minLength" : 1
+                      },
+                      "effectiveDate" : {
+                        "type" : "string"
+                      },
+                      "declaredVersion" : {
+                        "type" : "string"
+                      }
+                    },
+                    "required" : [ "id" ],
+                    "additionalProperties" : false
                   }
                 },
                 "schema:name" : "Motivation to launch monitoring scheme",
@@ -3481,6 +3793,32 @@
                 },
                 "skos:notation" : {
                   "type" : [ "string", "null" ]
+                },
+                "sourceSystem" : {
+                  "type" : "string",
+                  "minLength" : 1
+                },
+                "sourceIri" : {
+                  "type" : "string",
+                  "format" : "uri",
+                  "minLength" : 1
+                },
+                "version" : {
+                  "type" : "object",
+                  "properties" : {
+                    "id" : {
+                      "type" : "string",
+                      "minLength" : 1
+                    },
+                    "effectiveDate" : {
+                      "type" : "string"
+                    },
+                    "declaredVersion" : {
+                      "type" : "string"
+                    }
+                  },
+                  "required" : [ "id" ],
+                  "additionalProperties" : false
                 }
               },
               "schema:name" : "Scope of monitoring",
@@ -3791,6 +4129,32 @@
                 },
                 "skos:notation" : {
                   "type" : [ "string", "null" ]
+                },
+                "sourceSystem" : {
+                  "type" : "string",
+                  "minLength" : 1
+                },
+                "sourceIri" : {
+                  "type" : "string",
+                  "format" : "uri",
+                  "minLength" : 1
+                },
+                "version" : {
+                  "type" : "object",
+                  "properties" : {
+                    "id" : {
+                      "type" : "string",
+                      "minLength" : 1
+                    },
+                    "effectiveDate" : {
+                      "type" : "string"
+                    },
+                    "declaredVersion" : {
+                      "type" : "string"
+                    }
+                  },
+                  "required" : [ "id" ],
+                  "additionalProperties" : false
                 }
               },
               "schema:name" : "Type of data collected",
@@ -4158,6 +4522,32 @@
                   },
                   "skos:notation" : {
                     "type" : [ "string", "null" ]
+                  },
+                  "sourceSystem" : {
+                    "type" : "string",
+                    "minLength" : 1
+                  },
+                  "sourceIri" : {
+                    "type" : "string",
+                    "format" : "uri",
+                    "minLength" : 1
+                  },
+                  "version" : {
+                    "type" : "object",
+                    "properties" : {
+                      "id" : {
+                        "type" : "string",
+                        "minLength" : 1
+                      },
+                      "effectiveDate" : {
+                        "type" : "string"
+                      },
+                      "declaredVersion" : {
+                        "type" : "string"
+                      }
+                    },
+                    "required" : [ "id" ],
+                    "additionalProperties" : false
                   }
                 },
                 "schema:name" : "Biodiversity threats and pressures addressed",
@@ -4374,6 +4764,32 @@
             },
             "skos:notation" : {
               "type" : [ "string", "null" ]
+            },
+            "sourceSystem" : {
+              "type" : "string",
+              "minLength" : 1
+            },
+            "sourceIri" : {
+              "type" : "string",
+              "format" : "uri",
+              "minLength" : 1
+            },
+            "version" : {
+              "type" : "object",
+              "properties" : {
+                "id" : {
+                  "type" : "string",
+                  "minLength" : 1
+                },
+                "effectiveDate" : {
+                  "type" : "string"
+                },
+                "declaredVersion" : {
+                  "type" : "string"
+                }
+              },
+              "required" : [ "id" ],
+              "additionalProperties" : false
             }
           },
           "schema:name" : "Traning / expert knowledge required to take part in data collection",
@@ -4997,6 +5413,32 @@
               },
               "skos:notation" : {
                 "type" : [ "string", "null" ]
+              },
+              "sourceSystem" : {
+                "type" : "string",
+                "minLength" : 1
+              },
+              "sourceIri" : {
+                "type" : "string",
+                "format" : "uri",
+                "minLength" : 1
+              },
+              "version" : {
+                "type" : "object",
+                "properties" : {
+                  "id" : {
+                    "type" : "string",
+                    "minLength" : 1
+                  },
+                  "effectiveDate" : {
+                    "type" : "string"
+                  },
+                  "declaredVersion" : {
+                    "type" : "string"
+                  }
+                },
+                "required" : [ "id" ],
+                "additionalProperties" : false
               }
             },
             "schema:name" : "Geographical scope",
@@ -5078,6 +5520,32 @@
             },
             "skos:notation" : {
               "type" : [ "string", "null" ]
+            },
+            "sourceSystem" : {
+              "type" : "string",
+              "minLength" : 1
+            },
+            "sourceIri" : {
+              "type" : "string",
+              "format" : "uri",
+              "minLength" : 1
+            },
+            "version" : {
+              "type" : "object",
+              "properties" : {
+                "id" : {
+                  "type" : "string",
+                  "minLength" : 1
+                },
+                "effectiveDate" : {
+                  "type" : "string"
+                },
+                "declaredVersion" : {
+                  "type" : "string"
+                }
+              },
+              "required" : [ "id" ],
+              "additionalProperties" : false
             }
           },
           "schema:name" : "Country",
@@ -5158,6 +5626,32 @@
             },
             "skos:notation" : {
               "type" : [ "string", "null" ]
+            },
+            "sourceSystem" : {
+              "type" : "string",
+              "minLength" : 1
+            },
+            "sourceIri" : {
+              "type" : "string",
+              "format" : "uri",
+              "minLength" : 1
+            },
+            "version" : {
+              "type" : "object",
+              "properties" : {
+                "id" : {
+                  "type" : "string",
+                  "minLength" : 1
+                },
+                "effectiveDate" : {
+                  "type" : "string"
+                },
+                "declaredVersion" : {
+                  "type" : "string"
+                }
+              },
+              "required" : [ "id" ],
+              "additionalProperties" : false
             }
           },
           "schema:name" : "Biogeographic region",
@@ -5380,6 +5874,32 @@
             },
             "skos:notation" : {
               "type" : [ "string", "null" ]
+            },
+            "sourceSystem" : {
+              "type" : "string",
+              "minLength" : 1
+            },
+            "sourceIri" : {
+              "type" : "string",
+              "format" : "uri",
+              "minLength" : 1
+            },
+            "version" : {
+              "type" : "object",
+              "properties" : {
+                "id" : {
+                  "type" : "string",
+                  "minLength" : 1
+                },
+                "effectiveDate" : {
+                  "type" : "string"
+                },
+                "declaredVersion" : {
+                  "type" : "string"
+                }
+              },
+              "required" : [ "id" ],
+              "additionalProperties" : false
             }
           },
           "schema:name" : "Sampling sites located in protected areas",
@@ -5636,6 +6156,32 @@
             },
             "skos:notation" : {
               "type" : [ "string", "null" ]
+            },
+            "sourceSystem" : {
+              "type" : "string",
+              "minLength" : 1
+            },
+            "sourceIri" : {
+              "type" : "string",
+              "format" : "uri",
+              "minLength" : 1
+            },
+            "version" : {
+              "type" : "object",
+              "properties" : {
+                "id" : {
+                  "type" : "string",
+                  "minLength" : 1
+                },
+                "effectiveDate" : {
+                  "type" : "string"
+                },
+                "declaredVersion" : {
+                  "type" : "string"
+                }
+              },
+              "required" : [ "id" ],
+              "additionalProperties" : false
             }
           },
           "schema:name" : "Habitat classification authority",
@@ -6409,6 +6955,32 @@
             },
             "skos:notation" : {
               "type" : [ "string", "null" ]
+            },
+            "sourceSystem" : {
+              "type" : "string",
+              "minLength" : 1
+            },
+            "sourceIri" : {
+              "type" : "string",
+              "format" : "uri",
+              "minLength" : 1
+            },
+            "version" : {
+              "type" : "object",
+              "properties" : {
+                "id" : {
+                  "type" : "string",
+                  "minLength" : 1
+                },
+                "effectiveDate" : {
+                  "type" : "string"
+                },
+                "declaredVersion" : {
+                  "type" : "string"
+                }
+              },
+              "required" : [ "id" ],
+              "additionalProperties" : false
             }
           },
           "schema:name" : "Experimental design",
@@ -6625,6 +7197,32 @@
                 },
                 "skos:notation" : {
                   "type" : [ "string", "null" ]
+                },
+                "sourceSystem" : {
+                  "type" : "string",
+                  "minLength" : 1
+                },
+                "sourceIri" : {
+                  "type" : "string",
+                  "format" : "uri",
+                  "minLength" : 1
+                },
+                "version" : {
+                  "type" : "object",
+                  "properties" : {
+                    "id" : {
+                      "type" : "string",
+                      "minLength" : 1
+                    },
+                    "effectiveDate" : {
+                      "type" : "string"
+                    },
+                    "declaredVersion" : {
+                      "type" : "string"
+                    }
+                  },
+                  "required" : [ "id" ],
+                  "additionalProperties" : false
                 }
               },
               "schema:name" : "Site selection",
@@ -7016,6 +7614,32 @@
             },
             "skos:notation" : {
               "type" : [ "string", "null" ]
+            },
+            "sourceSystem" : {
+              "type" : "string",
+              "minLength" : 1
+            },
+            "sourceIri" : {
+              "type" : "string",
+              "format" : "uri",
+              "minLength" : 1
+            },
+            "version" : {
+              "type" : "object",
+              "properties" : {
+                "id" : {
+                  "type" : "string",
+                  "minLength" : 1
+                },
+                "effectiveDate" : {
+                  "type" : "string"
+                },
+                "declaredVersion" : {
+                  "type" : "string"
+                }
+              },
+              "required" : [ "id" ],
+              "additionalProperties" : false
             }
           },
           "schema:name" : "Detection probability",
@@ -7381,6 +8005,32 @@
                 },
                 "skos:notation" : {
                   "type" : [ "string", "null" ]
+                },
+                "sourceSystem" : {
+                  "type" : "string",
+                  "minLength" : 1
+                },
+                "sourceIri" : {
+                  "type" : "string",
+                  "format" : "uri",
+                  "minLength" : 1
+                },
+                "version" : {
+                  "type" : "object",
+                  "properties" : {
+                    "id" : {
+                      "type" : "string",
+                      "minLength" : 1
+                    },
+                    "effectiveDate" : {
+                      "type" : "string"
+                    },
+                    "declaredVersion" : {
+                      "type" : "string"
+                    }
+                  },
+                  "required" : [ "id" ],
+                  "additionalProperties" : false
                 }
               },
               "schema:name" : "Changes in monitoring procedure during monitoring scheme lifetime",
