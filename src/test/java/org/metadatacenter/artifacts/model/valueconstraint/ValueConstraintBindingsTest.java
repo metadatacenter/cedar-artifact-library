@@ -3,11 +3,13 @@ package org.metadatacenter.artifacts.model.valueconstraint;
 import org.jspecify.annotations.Nullable;
 import org.junit.jupiter.api.Test;
 import org.metadatacenter.artifacts.model.core.Version;
+import org.metadatacenter.artifacts.model.core.fields.TemporalGranularity;
 import org.metadatacenter.artifacts.model.core.fields.XsdNumericDatatype;
 import org.metadatacenter.artifacts.model.core.fields.XsdTemporalDatatype;
 import org.metadatacenter.artifacts.model.core.fields.constraints.ClassValueConstraint;
 import org.metadatacenter.artifacts.model.core.fields.constraints.ControlledTermValueConstraints;
 import org.metadatacenter.artifacts.model.core.fields.constraints.ControlledTermValueConstraintsAction;
+import org.metadatacenter.artifacts.model.core.fields.constraints.DurationValueConstraints;
 import org.metadatacenter.artifacts.model.core.fields.constraints.NumericValueConstraints;
 import org.metadatacenter.artifacts.model.core.fields.constraints.TemporalValueConstraints;
 import org.metadatacenter.artifacts.model.core.fields.constraints.TextValueConstraints;
@@ -112,6 +114,20 @@ class ValueConstraintBindingsTest
   }
 
   @Test
+  void durationBoundsAndGranularitiesBelongToTheSnapshot()
+  {
+    accepted(BindableKind.DURATION, DurationValueConstraints.builder().build(), UNRESOLVED);
+    for (DurationValueConstraints rule : List.of(
+      DurationValueConstraints.builder().withMinValue("P1D").build(),
+      DurationValueConstraints.builder().withMaxValue("P7D").build(),
+      DurationValueConstraints.builder().withCoarsestGranularity(TemporalGranularity.DAY).build(),
+      DurationValueConstraints.builder().withFinestGranularity(TemporalGranularity.HOUR).build())) {
+      refused(ValueConstraintFailure.MIXED_INLINE_AND_BOUND, "/durationType", BindableKind.DURATION, rule, UNRESOLVED);
+      accepted(BindableKind.DURATION, rule, SNAPSHOT);
+    }
+  }
+
+  @Test
   void aBoundTemporalFieldMustHoldTemporalConstraints()
   {
     refused(ValueConstraintFailure.MALFORMED_SNAPSHOT, "/_valueConstraints", BindableKind.TEMPORAL,
@@ -133,6 +149,10 @@ class ValueConstraintBindingsTest
       .build();
 
     accepted(BindableKind.CONTROLLED_TERM, entries, SNAPSHOT);
+    accepted(BindableKind.CONTROLLED_TERM,
+      ControlledTermValueConstraints.builder(entries).withIncludeInactive(true).build(), SNAPSHOT);
+    refused(ValueConstraintFailure.MIXED_INLINE_AND_BOUND, "/includeInactive", BindableKind.CONTROLLED_TERM,
+      ControlledTermValueConstraints.builder().withIncludeInactive(true).build(), UNRESOLVED);
     accepted(BindableKind.CONTROLLED_TERM, empty, UNRESOLVED);
     refused(ValueConstraintFailure.MIXED_INLINE_AND_BOUND, "/actions", BindableKind.CONTROLLED_TERM, withAction,
       SNAPSHOT);

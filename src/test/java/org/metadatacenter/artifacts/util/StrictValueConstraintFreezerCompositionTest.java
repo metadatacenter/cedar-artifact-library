@@ -344,6 +344,28 @@ class StrictValueConstraintFreezerCompositionTest
   // Publication
 
   @Test
+  void malformedRulesAndOperandsOnEitherSideAreRejectedWithoutThrowing()
+  {
+    ObjectNode draft = composedDraft();
+    ObjectNode frozen = draft.deepCopy();
+    freeze(frozen, EVERY_SOURCE);
+    ObjectNode candidate = published(frozen);
+    assertTrue(StrictValueConstraintFreezer.isFrozenPublication(draft, candidate));
+    assertFalse(StrictValueConstraintFreezer.isFrozenPublication(draft.deepCopy().put("_valueConstraints", "invalid"),
+      candidate));
+    assertFalse(StrictValueConstraintFreezer.isFrozenPublication(draft,
+      candidate.deepCopy().put("_valueConstraints", "invalid")));
+    for (String key : List.of("/values", "/exclude")) {
+      ObjectNode malformedDraft = draft.deepCopy();
+      array(malformedDraft, key).set(0, MAPPER.nullNode());
+      assertFalse(StrictValueConstraintFreezer.isFrozenPublication(malformedDraft, candidate), key);
+      ObjectNode malformedCandidate = candidate.deepCopy();
+      array(malformedCandidate, key).set(0, MAPPER.nullNode());
+      assertFalse(StrictValueConstraintFreezer.isFrozenPublication(draft, malformedCandidate), key);
+    }
+  }
+
+  @Test
   void aPublicationMayOnlyAddPinsToAComposition()
   {
     ObjectNode draft = composedDraft();
