@@ -190,6 +190,16 @@ class StrictValueConstraintFreezerCompositionTest
   // Freezing
 
   @Test
+  void definitionReferencesExplainWhyAFieldSnapshotIsRejected()
+  {
+    ObjectNode draft = composedDraft();
+    at(draft, "/exclude/1").putObject("resolved").putArray("values").add(neuron());
+    var error = assertThrows(IllegalStateException.class, () -> StrictValueConstraintFreezer.freeze(draft,
+        resolverOf(Map.of("CL", CL_V, "DOID", DOID_V)), (source, pin) -> true));
+    assertTrue(error.getMessage().contains("bound field"), error.getMessage());
+  }
+
+  @Test
   void freezesEverySourceInsideIntersectionsAndExcludeAndLeavesReferences()
   {
     ObjectNode doc = composedDraft();
@@ -293,6 +303,7 @@ class StrictValueConstraintFreezerCompositionTest
       d -> at(d, "/exclude/1").put("version", "1.1"),
       d -> at(d, "/exclude/1").put("id", "https://repo.metadatacenter.org/templates/" + "x"),
       d -> at(d, "/exclude/1").put("id", "10000000-0000-4000-8000-000000000005"),
+      d -> at(d, "/exclude/1").put("id", "https://example.org/invalid iri"),
       d -> at(d, "/exclude/1").put("label", "Withdrawn"),
       d -> at(d, "/exclude/1").putObject("resolved").putArray("values").add(neuron()),
       d -> at(d, "/values/0/of/1").put("id", 4),
@@ -333,6 +344,28 @@ class StrictValueConstraintFreezerCompositionTest
   // Publication
 
   @Test
+  void malformedRulesAndOperandsOnEitherSideAreRejectedWithoutThrowing()
+  {
+    ObjectNode draft = composedDraft();
+    ObjectNode frozen = draft.deepCopy();
+    freeze(frozen, EVERY_SOURCE);
+    ObjectNode candidate = published(frozen);
+    assertTrue(StrictValueConstraintFreezer.isFrozenPublication(draft, candidate));
+    assertFalse(StrictValueConstraintFreezer.isFrozenPublication(draft.deepCopy().put("_valueConstraints", "invalid"),
+      candidate));
+    assertFalse(StrictValueConstraintFreezer.isFrozenPublication(draft,
+      candidate.deepCopy().put("_valueConstraints", "invalid")));
+    for (String key : List.of("/values", "/exclude")) {
+      ObjectNode malformedDraft = draft.deepCopy();
+      array(malformedDraft, key).set(0, MAPPER.nullNode());
+      assertFalse(StrictValueConstraintFreezer.isFrozenPublication(malformedDraft, candidate), key);
+      ObjectNode malformedCandidate = candidate.deepCopy();
+      array(malformedCandidate, key).set(0, MAPPER.nullNode());
+      assertFalse(StrictValueConstraintFreezer.isFrozenPublication(draft, malformedCandidate), key);
+    }
+  }
+
+  @Test
   void aPublicationMayOnlyAddPinsToAComposition()
   {
     ObjectNode draft = composedDraft();
@@ -353,6 +386,17 @@ class StrictValueConstraintFreezerCompositionTest
       c -> ((ArrayNode)rules(c).get("values")).insert(0, at(c, "/exclude/1").deepCopy()),
       c -> rules(c).set("exclude", rules(c).get("values").deepCopy()),
       c -> rules(c).put("includeInactive", true),
+      // Do not change the operator or its arity, even if every operand is independently valid.
+      c -> at(c, "/values/0").put("type", "union"),
+      c -> at(c, "/values/0").put("includeInactive", true),
+      c -> at(c, "/values/0").remove("of"),
+      c -> at(c, "/values/0").putObject("of"),
+      c -> array(c, "/values/0/of").add(reference(WITHDRAWN_ID, "1.1.0")),
+      c -> array(c, "/values/0/of").remove(1),
+      c -> array(c, "/values/0/of").set(1, reference(WITHDRAWN_ID, "1.1.0")),
+      // An unpinned explicit class must stay unpinned, even for the same ontology as the branch.
+      c -> pinned(at(c, "/values/1"), CL_V),
+      c -> pinned(at(c, "/values/0"), CL_V),
       // Pins are complete and one source has one release throughout.
       c -> at(c, "/exclude/0").remove("version"),
       c -> at(c, "/values/0/of/0").remove("version"),
