@@ -25,6 +25,7 @@ import java.util.stream.Stream;
 import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.junit.jupiter.api.Assertions.assertFalse;
 import static org.junit.jupiter.api.Assertions.assertNotSame;
+import static org.junit.jupiter.api.Assertions.assertThrows;
 import static org.junit.jupiter.api.Assertions.assertTrue;
 
 /** Edge cases and invariants beyond the freezer happy-path tests. */
@@ -133,7 +134,7 @@ class VersionFreezerEdgeCaseTest {
     ControlledTermValueConstraints frozen = ControlledTermVersionFreezer.freeze(input, resolver);
 
     assertEquals(List.of("DOID", "DOID"), resolver.acronyms);
-    assertEquals(List.of(CLASS_URI), resolver.classUris);
+    assertEquals(List.of("local|DOID source|" + CLASS_URI), resolver.classes);
     assertEquals(List.of("HRAVS"), resolver.collections);
     assertTrue(frozen.ontologies().get(0).version().isPresent());
     assertTrue(frozen.branches().get(0).version().isPresent());
@@ -141,7 +142,7 @@ class VersionFreezerEdgeCaseTest {
     assertTrue(frozen.valueSets().get(0).version().isPresent());
   }
 
-  // Eight cases: missing and blank natural keys for all four entry collections.
+  // Six cases: missing and blank natural keys. A class entry without its keys is refused instead.
   @ParameterizedTest(name = "{0}: {1}")
   @MethodSource("missingAndBlankKeys")
   void missingOrBlankLookupKeysAreIgnored(String collection, String key, String value) {
@@ -160,7 +161,6 @@ class VersionFreezerEdgeCaseTest {
     return Stream.of(
         Arguments.of("ontologies", "acronym", null), Arguments.of("ontologies", "acronym", "  "),
         Arguments.of("branches", "acronym", null), Arguments.of("branches", "acronym", "  "),
-        Arguments.of("classes", "uri", null), Arguments.of("classes", "uri", "  "),
         Arguments.of("valueSets", "vsCollection", null), Arguments.of("valueSets", "vsCollection", "  "));
   }
 
@@ -239,13 +239,13 @@ class VersionFreezerEdgeCaseTest {
   }
 
   @Test
-  void anInvalidClassUriIsLeftUnpinnedRatherThanBreakingPublication() {
+  void anInvalidClassUriIsRefusedRatherThanPublishedUnpinned() {
     ObjectNode document = documentWithEntry("classes");
     ObjectNode classEntry = entry(document, "classes");
-    classEntry.put("uri", "not a URI because it contains spaces");
+    classEntry.put("source", "DOID").put("uri", "not a URI because it contains spaces");
     TrackingResolver resolver = new TrackingResolver(true);
 
-    TemplateVersionFreezer.freeze(document, resolver);
+    assertThrows(IllegalStateException.class, () -> TemplateVersionFreezer.freeze(document, resolver));
 
     assertFalse(classEntry.has("version"));
     assertEquals(0, resolver.totalCalls());
@@ -329,7 +329,7 @@ class VersionFreezerEdgeCaseTest {
   private static final class TrackingResolver extends EmptyResolver {
     private final boolean resolves;
     private final List<String> acronyms = new ArrayList<>();
-    private final List<URI> classUris = new ArrayList<>();
+    private final List<String> classes = new ArrayList<>();
     private final List<String> collections = new ArrayList<>();
 
     private TrackingResolver(boolean resolves) { this.resolves = resolves; }
@@ -339,8 +339,8 @@ class VersionFreezerEdgeCaseTest {
       return resolves ? Optional.of(CURRENT) : Optional.empty();
     }
 
-    @Override public Optional<VersionSpec> currentVersionByClassUri(URI classUri) {
-      classUris.add(classUri);
+    @Override public Optional<VersionSpec> currentVersionByClass(String system, String acronym, URI classUri) {
+      classes.add(system + "|" + acronym + "|" + classUri);
       return resolves ? Optional.of(CURRENT) : Optional.empty();
     }
 
@@ -349,6 +349,6 @@ class VersionFreezerEdgeCaseTest {
       return resolves ? Optional.of(CURRENT) : Optional.empty();
     }
 
-    private int totalCalls() { return acronyms.size() + classUris.size() + collections.size(); }
+    private int totalCalls() { return acronyms.size() + classes.size() + collections.size(); }
   }
 }

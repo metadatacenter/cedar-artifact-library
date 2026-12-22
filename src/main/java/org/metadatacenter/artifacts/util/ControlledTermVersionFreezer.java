@@ -6,6 +6,7 @@ import org.metadatacenter.artifacts.model.core.fields.constraints.ControlledTerm
 import org.metadatacenter.artifacts.model.core.fields.constraints.OntologyValueConstraint;
 import org.metadatacenter.artifacts.model.core.fields.constraints.ValueSetValueConstraint;
 import org.metadatacenter.artifacts.model.core.fields.constraints.VersionSpec;
+import org.metadatacenter.model.validation.TextPolicy;
 
 import java.net.URI;
 import java.util.List;
@@ -24,10 +25,11 @@ import java.util.Optional;
  * resolver cannot resolve is left unpinned rather than guessed.
  *
  * The four entry kinds identify their value space differently, so the resolver takes the identifier
- * natural to each: an <b>acronym</b> for ontology and branch entries, the <b>class IRI</b> for class
- * entries (its ontology is derivable from the IRI's namespace), and the <b>value-set collection</b>
- * for value-set entries. Mapping those to an ontology/collection version is the resolver's job — the
- * terminology-server knowledge lives there, not here.
+ * natural to each: an <b>acronym</b> for ontology and branch entries, the <b>selected source and class
+ * IRI</b> for class entries, and the <b>value-set collection</b> for value-set entries. A class IRI alone
+ * does not identify a source, because an ontology can import another's classes. Mapping those to an
+ * ontology/collection version is the resolver's job — the terminology-server knowledge lives there, not
+ * here.
  */
 public final class ControlledTermVersionFreezer {
 
@@ -57,8 +59,22 @@ public final class ControlledTermVersionFreezer {
       return currentVersionByAcronym(acronym);
     }
 
-    /** By the class IRI — class entries; the resolver maps the IRI to its ontology. */
-    Optional<VersionSpec> currentVersionByClassUri(URI classUri);
+    /**
+     * By the class IRI alone. No freezer calls this: the source that owns the IRI's namespace need not be
+     * the source an entry selects, so its release cannot pin the entry. Existing resolvers may implement it.
+     */
+    default Optional<VersionSpec> currentVersionByClassUri(URI classUri) {
+      return Optional.empty();
+    }
+
+    /**
+     * By the selected source and the exact class IRI — class entries. A resolver returns the current release
+     * of {@code (sourceSystem, acronym)} only when that same release holds {@code classUri}, both read in one
+     * lookup. The default resolves nothing, since neither the source nor the IRI alone establishes that.
+     */
+    default Optional<VersionSpec> currentVersionByClass(String sourceSystem, String acronym, URI classUri) {
+      return Optional.empty();
+    }
 
     /** By value-set collection (BioPortal default) — value-set entries. */
     Optional<VersionSpec> currentVersionByValueSetCollection(String vsCollection);
@@ -136,7 +152,7 @@ public final class ControlledTermVersionFreezer {
     if (currentOnly(c.sourceSystem().orElse("bioportal"), classAcronym(c.source()), c.iri(), resolver))
       return new ClassValueConstraint(c.uri(), c.source(), c.label(), c.prefLabel(), c.type(), c.iri(),
           Optional.of(CURRENT_SOURCE), Optional.empty(), c.links());
-    return resolver.currentVersionByClassUri(c.uri())
+    return currentClassVersion(c.sourceSystem().orElse("bioportal"), c.source(), c.uri(), resolver)
         .map(v -> new ClassValueConstraint(c.uri(), c.source(), c.label(), c.prefLabel(), c.type(),
             c.iri(), c.sourceSystem(), Optional.of(v), c.links()))
         .orElse(c);
@@ -156,6 +172,19 @@ public final class ControlledTermVersionFreezer {
         .orElse(vs);
   }
 
+  /**
+   * The current release of the source a class entry selects, when that release holds the class. An entry
+   * that names no source is refused, because its IRI cannot supply one.
+   */
+  static Optional<VersionSpec> currentClassVersion(String system, String source, URI classUri,
+                                                   VersionResolver resolver) {
+    String acronym = classAcronym(source);
+    if (TextPolicy.isBlank(acronym))
+      throw new IllegalStateException("No source is selected for class " + classUri);
+    return resolver.currentVersionByClass(system, acronym, classUri);
+  }
+
+  /** The acronym a class entry's source states, given directly or as a BioPortal ontology URL. */
   static String classAcronym(String source) {
     for (String prefix : List.of("https://data.bioontology.org/ontologies/", "http://data.bioontology.org/ontologies/")) {
       if (source.startsWith(prefix)) return source.substring(prefix.length());
