@@ -125,6 +125,44 @@ public class StrictValueConstraintFreezerTest {
     return doc;
   }
 
+  @Test void reviewedCurrentSourcesAreDurableAndDoNotRelaxOtherPins() throws Exception {
+    var resolver = new ControlledTermVersionFreezer.VersionResolver() {
+      public boolean servesUnversioned(String system, String acronym) { return true; }
+      public Optional<VersionSpec> currentVersionByAcronym(String acronym) { return Optional.of(CL_V); }
+      public Optional<VersionSpec> currentVersionByClassUri(URI uri) { return Optional.empty(); }
+      public Optional<VersionSpec> currentVersionByValueSetCollection(String collection) { return Optional.empty(); }
+    };
+    var draft = codedDraft(branchOperand("GAZ", null), branchOperand("CL", null));
+    var doc = draft.deepCopy();
+    StrictValueConstraintFreezer.freeze(doc, resolver, (system, acronym, pin) -> false);
+    doc.put("bibo:status", "bibo:published").put("pav:version", "1.0.0");
+    assertTrue(StrictValueConstraintFreezer.isFrozenPublication(draft, doc));
+    var gaz = (ObjectNode)doc.at("/_valueConstraints/values/0");
+    assertEquals("bioportal-current", gaz.path("sourceSystem").asText());
+    assertFalse(gaz.has("version"));
+    assertEquals(CL_V.id(), doc.at("/_valueConstraints/values/1/version/id").asText());
+    gaz.put("sourceAcronym", "OTHER");
+    assertFalse(StrictValueConstraintFreezer.isFrozenPublication(draft, doc));
+    var leaves = codedDraft(branchOperand("HHEARVS", "bioportal-current").put("operator", "descendant-leaf"));
+    assertThrows(IllegalStateException.class,
+        () -> StrictValueConstraintFreezer.freeze(leaves, resolver, (system, acronym, pin) -> true));
+    var pinned = branchOperand("HHEARVS", "bioportal-current");
+    pinned.putObject("version").put("id", "missing");
+    var invalid = codedDraft(branchOperand("GAZ", null), pinned);
+    var before = invalid.deepCopy();
+    assertThrows(IllegalStateException.class,
+        () -> StrictValueConstraintFreezer.freeze(invalid, resolver, (system, acronym, pin) -> true));
+    assertEquals(before, invalid);
+    var template = mapper.readTree("""
+        {"properties":{"field":{"_valueConstraints":{"branches":[{"acronym":"HHEARVS"}],
+         "ontologies":[{"acronym":"GAZ","version":{"id":"original"}}]}}}}
+        """);
+    TemplateVersionFreezer.freeze(template, resolver);
+    TemplateVersionFreezer.freeze(template, resolver);
+    assertEquals("bioportal-current", template.at("/properties/field/_valueConstraints/branches/0/sourceSystem").asText());
+    assertEquals("original", template.at("/properties/field/_valueConstraints/ontologies/0/version/id").asText());
+  }
+
   private ObjectNode stringDraft() {
     ObjectNode doc = draftEnvelope("000000000001", "Specimen identifier");
     ObjectNode vc = doc.putObject("_valueConstraints");

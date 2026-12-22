@@ -26,7 +26,7 @@ import java.util.function.BiPredicate;
 /**
  * Strict freeze-on-publish for standalone {@code ValueConstraint} JSON documents.
  *
- * <p>Unlike {@link TemplateVersionFreezer} (which walks legacy field/template JSON best-effort),
+ * <p>Unlike {@link TemplateVersionFreezer} (which walks field and template JSON),
  * this freezer operates exclusively on standalone value-constraint JSON ({@code _valueConstraints}
  * with {@code datatype}, typed {@code values} operands and optional {@code exclude} operands) and
  * enforces strict publication reproducibility:
@@ -105,7 +105,15 @@ public final class StrictValueConstraintFreezer {
   private static final Set<String> MUTABLE_PUBLICATION_KEYS = Set.of(
       BIBO_STATUS, PAV_VERSION, PAV_LAST_UPDATED_ON, OSLC_MODIFIED_BY, VALUE_CONSTRAINTS);
 
-  private record PlannedPin(ObjectNode entry, ObjectNode versionNode) {}
+  private record PlannedPin(ObjectNode entry, java.util.Optional<ObjectNode> versionNode) {
+    void apply() {
+      if (versionNode.isPresent()) entry.set(VERSION, versionNode.get());
+      else {
+        entry.remove(VERSION);
+        entry.put(SOURCE_SYSTEM, ControlledTermVersionFreezer.CURRENT_SOURCE);
+      }
+    }
+  }
 
   private StrictValueConstraintFreezer() {}
 
@@ -203,7 +211,7 @@ public final class StrictValueConstraintFreezer {
     var ontologies = new java.util.HashMap<SourceKey, Optional<VersionSpec>>();
     OperandPlanner planner = new OperandPlanner(
         key -> ontologies.computeIfAbsent(key, k -> resolver.currentVersionByAcronym(k.sourceSystem(), k.acronym())),
-        pinExists, bioPortalOnly, plannedPins);
+        pinExists, bioPortalOnly, plannedPins, resolver);
     planner.planOperands((ArrayNode) valuesNode, "/_valueConstraints/values");
     if (excludeNode != null) {
       planner.planOperands((ArrayNode) excludeNode, "/_valueConstraints/exclude");
@@ -211,13 +219,14 @@ public final class StrictValueConstraintFreezer {
 
     // Commit phase: all checks and resolutions succeeded; apply pins atomically.
     for (PlannedPin pin : plannedPins) {
-      pin.entry().set(VERSION, pin.versionNode());
+      pin.apply();
     }
   }
 
   /** Validates operands and plans their pins, without changing the document. */
   private record OperandPlanner(java.util.function.Function<SourceKey, Optional<VersionSpec>> current,
-                                PinVerifier pinExists, boolean bioPortalOnly, List<PlannedPin> plannedPins) {
+                                PinVerifier pinExists, boolean bioPortalOnly, List<PlannedPin> plannedPins,
+                                ControlledTermVersionFreezer.VersionResolver resolver) {
 
     void planOperands(ArrayNode operands, String prefix) {
       for (int i = 0; i < operands.size(); i++) {
@@ -264,6 +273,20 @@ public final class StrictValueConstraintFreezer {
       if (entry.has(EXCLUSIONS)) {
         throw new IllegalStateException("Per-source '" + EXCLUSIONS + "' at " + entryPath + "/" + EXCLUSIONS
             + " are not part of a standalone definition; state the operands to remove under 'exclude'");
+      }
+      if (TYPE_ONTOLOGY.equals(operandType) || TYPE_BRANCH.equals(operandType) || TYPE_CLASS.equals(operandType)) {
+        String system = normalizedSourceSystem(entry);
+        String acronym = entry.path(SOURCE_ACRONYM).asText("");
+        if (isUnpinned(entry.get(VERSION)) && !bioPortalOnly
+            && ControlledTermVersionFreezer.reviewedSource(system, acronym)
+            && resolver.servesUnversioned(system, acronym)) {
+          if (entry.has("sourceIri")) throw new IllegalStateException("Unverified source identity at " + entryPath);
+          TemplateVersionFreezer.requireSupportedOperator(entry, acronym);
+          plannedPins.add(new PlannedPin(entry, Optional.empty()));
+          return;
+        }
+        if (ControlledTermVersionFreezer.CURRENT_SOURCE.equals(system))
+          throw new IllegalStateException("Cannot confirm unversioned source at " + entryPath);
       }
       switch (operandType) {
         case TYPE_ONTOLOGY, TYPE_BRANCH ->
@@ -406,7 +429,7 @@ public final class StrictValueConstraintFreezer {
         throw new IllegalStateException(
             "Invalid release metadata for " + operandType + " '" + acronym + "' at " + entryPath);
       }
-      plannedPins.add(new PlannedPin(entry, pin));
+      plannedPins.add(new PlannedPin(entry, Optional.of(pin)));
       return;
     }
 
@@ -540,6 +563,18 @@ public final class StrictValueConstraintFreezer {
   }
 
   private static boolean isFrozenOperand(ObjectNode draftEntry, ObjectNode candidateEntry) {
+    if (ControlledTermVersionFreezer.CURRENT_SOURCE.equals(normalizedSourceSystem(candidateEntry))) {
+      return hasValidSourceSystemSyntax(draftEntry)
+          && ControlledTermVersionFreezer.reviewedSource(normalizedSourceSystem(draftEntry),
+              draftEntry.path(SOURCE_ACRONYM).asText(""))
+          && Set.of(TYPE_CLASS, TYPE_ONTOLOGY, TYPE_BRANCH).contains(draftEntry.path(TYPE).asText(""))
+          && hasValidOperator(draftEntry, draftEntry.path(TYPE).asText(""))
+          && !draftEntry.has("sourceIri") && isUnpinned(draftEntry.get(VERSION))
+          && !candidateEntry.has(VERSION)
+          && ControlledTermVersionFreezer.CURRENT_SOURCE.equals(candidateEntry.path(SOURCE_SYSTEM).asText())
+          && equalExceptKeys(draftEntry, candidateEntry, Set.of(VERSION, SOURCE_SYSTEM));
+    }
+    if (ControlledTermVersionFreezer.CURRENT_SOURCE.equals(normalizedSourceSystem(draftEntry))) return false;
     if (!equalExceptKeys(draftEntry, candidateEntry, Set.of(VERSION))) {
       return false;
     }

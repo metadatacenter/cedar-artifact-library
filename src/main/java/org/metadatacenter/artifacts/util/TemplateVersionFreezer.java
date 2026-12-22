@@ -11,21 +11,8 @@ import java.util.Optional;
 import java.util.function.Function;
 
 /**
- * Freeze-on-publish over a whole template/element document (VERSIONING-ROADMAP "The Model" §7). Walks the template
- * JSON, finds every field's {@code _valueConstraints}, and stamps each <b>unpinned</b> controlled-term
- * entry with its current version triple — so a published template locks its vocabulary state instead
- * of drifting with "latest".
- *
- * The walk is deliberately <b>surgical</b>: it only <i>adds</i> a {@code version} object to entries
- * that are semantically unpinned and that the resolver can resolve. It never reshapes, reorders, or
- * removes anything else, so a published document is byte-identical to before except for the added pins — critical for
- * a publish path that must not disturb existing content. An entry already carrying a {@code version},
- * or one the resolver cannot resolve, is left untouched (idempotent, and safely a no-op when the
- * resolver serves nothing — e.g. the terminology local store is off).
- *
- * Mutates the given node in place. The per-entry freeze rule and the injected resolver mirror
- * {@link ControlledTermVersionFreezer}; this variant operates on raw JSON, which is the form a
- * template takes in the publish pipeline.
+ * Freeze inline controlled terms at publication. Verify existing pins and reviewed current sources
+ * without rewriting bound snapshots. A publishing resolver must reject unresolved required pins.
  */
 public final class TemplateVersionFreezer {
 
@@ -39,9 +26,10 @@ public final class TemplateVersionFreezer {
     }
     if (document.isObject()) {
       JsonNode vc = document.get(VALUE_CONSTRAINTS);
-      if (vc != null && vc.isObject() && !document.hasNonNull(
-          org.metadatacenter.artifacts.model.valueconstraint.ValueConstraintModel.JSON_VALUE_CONSTRAINT_REF)) {
-        freezeConstraints((ObjectNode) vc, resolver);
+      if (vc instanceof ObjectNode constraints) {
+        boolean bound = document.hasNonNull(
+            org.metadatacenter.artifacts.model.valueconstraint.ValueConstraintModel.JSON_VALUE_CONSTRAINT_REF);
+        freezeConstraints(constraints, resolver, bound);
       }
       for (JsonNode child : document) {
         freeze(child, resolver); // nested fields live under "properties", elements nest arbitrarily deep
@@ -54,16 +42,79 @@ public final class TemplateVersionFreezer {
   }
 
   private static void freezeConstraints(ObjectNode valueConstraints,
-                                        ControlledTermVersionFreezer.VersionResolver resolver) {
+                                        ControlledTermVersionFreezer.VersionResolver resolver, boolean bound) {
+    verifyOperands(valueConstraints, resolver);
+    for (String group : java.util.List.of("ontologies", "branches", "classes", "valueSets")) {
+      for (JsonNode node : valueConstraints.path(group)) {
+        if (!(node instanceof ObjectNode entry)) continue;
+        String system = sourceSystem(entry);
+        String acronym = textValue(entry, switch (group) {
+          case "classes" -> "source";
+          case "valueSets" -> "vsCollection";
+          default -> "acronym";
+        }).orElse("");
+        if (group.equals("classes") || group.equals("valueSets"))
+          acronym = ControlledTermVersionFreezer.classAcronym(acronym);
+        if (isUnpinned(entry) && !group.equals("valueSets")
+            && ControlledTermVersionFreezer.reviewedSource(system, acronym)
+            && resolver.servesUnversioned(system, acronym)) {
+          if (entry.has("iri")) throw new IllegalStateException("Unverified source identity for " + acronym);
+          requireSupportedOperator(entry, acronym);
+          if (!bound) {
+            entry.remove(VERSION);
+            entry.put("sourceSystem", ControlledTermVersionFreezer.CURRENT_SOURCE);
+          }
+        } else if (ControlledTermVersionFreezer.CURRENT_SOURCE.equalsIgnoreCase(system.trim())) {
+          throw new IllegalStateException("Cannot confirm unversioned source " + acronym);
+        } else if (!isUnpinned(entry)) {
+          resolver.verifyExistingPin(system, acronym, entry.path(VERSION).path("id").textValue());
+        }
+      }
+    }
+    if (bound) return;
     freezeEntries(valueConstraints.get("ontologies"),
         e -> textValue(e, "acronym").flatMap(a -> resolver.currentVersionByAcronym(sourceSystem(e), a)));
     freezeEntries(valueConstraints.get("branches"),
         e -> textValue(e, "acronym").flatMap(a -> resolver.currentVersionByAcronym(sourceSystem(e), a)));
     freezeEntries(valueConstraints.get("classes"),
-        e -> textValue(e, "uri").flatMap(TemplateVersionFreezer::parseUri)
-            .flatMap(resolver::currentVersionByClassUri));
+        e -> {
+          String acronym = ControlledTermVersionFreezer.classAcronym(e.path("source").asText(""));
+          if (ControlledTermVersionFreezer.reviewedSource(sourceSystem(e), acronym))
+            return resolver.currentVersionByAcronym(sourceSystem(e), acronym);
+          return textValue(e, "uri").flatMap(TemplateVersionFreezer::parseUri)
+              .flatMap(resolver::currentVersionByClassUri);
+        });
     freezeEntries(valueConstraints.get("valueSets"),
         e -> textValue(e, "vsCollection").flatMap(c -> resolver.currentVersionByValueSetCollection(sourceSystem(e), c)));
+  }
+
+  // Published references carry immutable composed caches. Check both sides of a rule, including
+  // resolved references and intersections, without treating a reference revision as a source pin.
+  private static void verifyOperands(JsonNode node, ControlledTermVersionFreezer.VersionResolver resolver) {
+    if (node.isArray()) {
+      for (JsonNode child : node) verifyOperands(child, resolver);
+    } else if (node instanceof ObjectNode entry) {
+      if (entry.has("sourceAcronym")) {
+        String acronym = entry.path("sourceAcronym").asText("");
+        String system = sourceSystem(entry);
+        if (ControlledTermVersionFreezer.CURRENT_SOURCE.equalsIgnoreCase(system.trim())) {
+          if (!isUnpinned(entry) || entry.has("sourceIri")
+              || !ControlledTermVersionFreezer.reviewedSource(system, acronym)
+              || !resolver.servesUnversioned(system, acronym))
+            throw new IllegalStateException("Cannot confirm unversioned source " + acronym);
+          requireSupportedOperator(entry, acronym);
+        } else if (!isUnpinned(entry)) {
+          resolver.verifyExistingPin(system, acronym, entry.path(VERSION).path("id").textValue());
+        }
+      }
+      for (String key : java.util.List.of("values", "of", "exclude", "resolved"))
+        if (entry.has(key)) verifyOperands(entry.get(key), resolver);
+    }
+  }
+
+  static void requireSupportedOperator(ObjectNode entry, String acronym) {
+    if ("HHEARVS".equals(acronym) && "descendant-leaf".equals(entry.path("operator").textValue()))
+      throw new IllegalStateException("Incomplete HHEARVS coverage cannot establish leaf status");
   }
 
   private static String sourceSystem(ObjectNode entry) {
@@ -75,7 +126,8 @@ public final class TemplateVersionFreezer {
       return;
     }
     for (JsonNode entry : entries) {
-      if (entry.isObject() && isUnpinned((ObjectNode) entry)) {
+      if (entry.isObject() && isUnpinned((ObjectNode) entry)
+          && !ControlledTermVersionFreezer.CURRENT_SOURCE.equals(sourceSystem((ObjectNode) entry))) {
         resolve.apply((ObjectNode) entry)
             .ifPresent(v -> ((ObjectNode) entry).set(VERSION, versionNode((ObjectNode) entry, v)));
       }
