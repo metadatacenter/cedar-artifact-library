@@ -88,6 +88,19 @@ class ArtifactSourceParserTest {
   }
 
   /**
+   * Repeating a large scalar through aliases stays well below both SnakeYAML's code-point limit and
+   * the million-node limit, yet would expand to hundreds of megabytes on serialization. The parser
+   * caps expanded scalar and key text at twice SnakeYAML's code-point limit.
+   */
+  @Test void scalarAliasTextAmplificationIsRefused() {
+    String big = "x".repeat(100_000);
+    String yaml = "a: &big \"" + big + "\"\nb: [" + "*big,".repeat(100) + "*big]\n";
+    IOException refused = assertThrows(IOException.class, () -> ArtifactSourceParser.yaml(yaml));
+    String message = Objects.requireNonNull(refused.getMessage());
+    assertTrue(message.contains("alias expansion limit"), message);
+  }
+
+  /**
    * The JSON source's limit on a number's length is Jackson's, and YAML has none. SnakeYAML resolves a plain
    * scalar of at most 1,024 characters by its spelling and reads a longer one as text, so a number past that
    * length is a string. A tagged one is still a number.
