@@ -441,7 +441,7 @@ public class ExcelArtifactRenderer {
       Sheet valueSheet = createSheet(workbook, proposedSheetName);
       String sheetName = valueSheet.getSheetName();
       int numberOfValues = values.keySet().size();
-      String formula = "'" + sheetName + "'!$A$1:$A$" + numberOfValues;
+      String formula = "'" + sheetName.replace("'", "''") + "'!$A$1:$A$" + numberOfValues;
 
       int rowNumber = 0;
       for (String preferredLabel : values.keySet()) {
@@ -592,7 +592,7 @@ public class ExcelArtifactRenderer {
     String numericFormatString = "";
 
     if (fractional && decimalPlaces.isPresent()) {
-      int places = decimalPlaces.get();
+      int places = Math.max(0, Math.min(15, decimalPlaces.get()));
       numericFormatString = places == 0 ? "0" : "0." + "0".repeat(places);
     }
 

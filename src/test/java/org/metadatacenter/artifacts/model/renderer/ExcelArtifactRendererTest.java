@@ -221,6 +221,17 @@ class ExcelArtifactRendererTest {
     }
   }
 
+  @Test void apostrophesInOptionSheetNamesAreEscapedInExcelFormulas() throws Exception {
+    var template = template()
+        .withFieldSchema(ListField.builder().withName("Patient's Status").withOption("Active").withOption("Closed").build())
+        .build();
+    try (var workbook = render(template)) {
+      var validations = validationsByColumn(workbook.getSheetAt(0));
+      assertConstraint(Objects.requireNonNull(validations.get(0)), ValidationType.LIST, OperatorType.BETWEEN,
+          "'Patient''s Status'!$A$1:$A$2", null);
+    }
+  }
+
   @Test void aControlledTermColumnOffersTheValuesTheTerminologyServerReturns() throws Exception {
     var requests = new ArrayList<String>();
     var server = HttpServer.create(new InetSocketAddress(InetAddress.getLoopbackAddress(), 0), 0);

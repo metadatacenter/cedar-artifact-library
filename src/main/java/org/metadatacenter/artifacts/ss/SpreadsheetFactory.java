@@ -19,18 +19,19 @@ public class SpreadsheetFactory
 
   public static void writeWorkbook(Workbook workbook, File file)
   {
-    try {
-      OutputStream outputStream = new FileOutputStream(file);
+    try (OutputStream outputStream = new FileOutputStream(file)) {
       workbook.write(outputStream);
     } catch (FileNotFoundException e) {
-      throw new RuntimeException("error " + e.getMessage() + " opening file " + file.getAbsolutePath());
+      throw new RuntimeException("error " + e.getMessage() + " opening file " + file.getAbsolutePath(), e);
     } catch (IOException e) {
-      throw new RuntimeException("error " + e.getMessage() + " writing file " + file.getAbsolutePath());
+      throw new RuntimeException("error " + e.getMessage() + " writing file " + file.getAbsolutePath(), e);
     }
   }
 
   public static Workbook loadWorkbookFromDocument(String path) throws Exception
   {
-    return org.apache.poi.ss.usermodel.WorkbookFactory.create(new FileInputStream(path));
+    try (FileInputStream inputStream = new FileInputStream(path)) {
+      return org.apache.poi.ss.usermodel.WorkbookFactory.create(inputStream);
+    }
   }
 }

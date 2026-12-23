@@ -131,7 +131,7 @@ public class SpreadSheetUtil
     Drawing drawingPatriarch = cell.getSheet().createDrawingPatriarch();
     CreationHelper creationHelper = cell.getSheet().getWorkbook().getCreationHelper();
     ClientAnchor clientAnchor = creationHelper.createClientAnchor();
-    String wrappedText = WordUtils.wrap(commentText, 80);
+    String wrappedText = WordUtils.wrap(commentText == null ? "" : commentText, 80);
     int numberOfNewLines = (int)wrappedText.chars().filter(ch -> ch == '\n').count();
 
     clientAnchor.setCol1(cell.getColumnIndex());
@@ -158,11 +158,19 @@ public class SpreadSheetUtil
   public static StringBuffer convertSheetToFlatFile(Sheet sheet, String separator)
   {
     StringBuffer data = new StringBuffer();
+    Row firstRow = sheet.getRow(0);
+    if (firstRow == null) {
+      return data;
+    }
     int rowCount = sheet.getLastRowNum();
-    int colCount = sheet.getRow(0).getLastCellNum();
+    int colCount = Math.max(0, (int) firstRow.getLastCellNum());
 
     for (int i = 0; i <= rowCount; i++) {
       Row row = sheet.getRow(i);
+      if (row == null) {
+        data.append(System.lineSeparator());
+        continue;
+      }
       boolean firstVisibleColumn = true;
       for (int j = 0; j < colCount; j++) {
         if (!sheet.isColumnHidden(j)) {
