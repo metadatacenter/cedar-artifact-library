@@ -29,12 +29,14 @@ import org.metadatacenter.artifacts.model.core.TemplateInstanceArtifact;
 import org.metadatacenter.artifacts.model.core.TemplateSchemaArtifact;
 import org.metadatacenter.artifacts.model.core.Version;
 import org.metadatacenter.artifacts.model.core.fields.constraints.ControlledTermValueConstraints;
+import org.metadatacenter.artifacts.model.core.fields.constraints.NumericValueConstraints;
 import org.metadatacenter.artifacts.model.core.fields.constraints.ValueConstraints;
 import org.metadatacenter.artifacts.model.tools.InstanceInflater;
 import org.metadatacenter.artifacts.model.valueconstraint.ModelVersions;
 import org.metadatacenter.artifacts.model.valueconstraint.ValueConstraintBinding;
 import org.metadatacenter.artifacts.model.valueconstraint.ValueConstraintFailure;
 import org.metadatacenter.artifacts.model.valueconstraint.ValueConstraintModel;
+import org.metadatacenter.artifacts.util.DecimalText;
 import org.metadatacenter.model.ModelNodeNames;
 
 import java.net.URI;
@@ -88,6 +90,8 @@ import static org.metadatacenter.model.ModelNodeNames.VALUE_CONSTRAINTS;
 import static org.metadatacenter.model.ModelNodeNames.VALUE_CONSTRAINTS_BRANCHES;
 import static org.metadatacenter.model.ModelNodeNames.VALUE_CONSTRAINTS_CLASSES;
 import static org.metadatacenter.model.ModelNodeNames.VALUE_CONSTRAINTS_INCLUDE_INACTIVE;
+import static org.metadatacenter.model.ModelNodeNames.VALUE_CONSTRAINTS_MAX_NUMBER_VALUE;
+import static org.metadatacenter.model.ModelNodeNames.VALUE_CONSTRAINTS_MIN_NUMBER_VALUE;
 import static org.metadatacenter.model.ModelNodeNames.VALUE_CONSTRAINTS_MULTIPLE_CHOICE;
 import static org.metadatacenter.model.ModelNodeNames.VALUE_CONSTRAINTS_ONTOLOGIES;
 import static org.metadatacenter.model.ModelNodeNames.VALUE_CONSTRAINTS_RECOMMENDED_VALUE;
@@ -400,6 +404,12 @@ public class JsonArtifactRenderer implements ArtifactRenderer<ObjectNode> {
       if (fieldSchemaArtifact.valueConstraints().isPresent()) {
         ValueConstraints valueConstraints = fieldSchemaArtifact.valueConstraints().get();
         ObjectNode valueConstraintRendering = MAPPER.valueToTree(valueConstraints);
+        if (valueConstraints instanceof NumericValueConstraints numeric) {
+          numeric.minValue().ifPresent(value -> valueConstraintRendering
+            .set(VALUE_CONSTRAINTS_MIN_NUMBER_VALUE, MAPPER.valueToTree(DecimalText.number(value))));
+          numeric.maxValue().ifPresent(value -> valueConstraintRendering
+            .set(VALUE_CONSTRAINTS_MAX_NUMBER_VALUE, MAPPER.valueToTree(DecimalText.number(value))));
+        }
         if (valueConstraints instanceof ControlledTermValueConstraints coded && coded.isComposed())
           renderComposedSnapshot(coded, valueConstraintRendering);
 

@@ -1,12 +1,16 @@
 package org.metadatacenter.artifacts.model;
 
 import org.junit.jupiter.api.Test;
+import org.junit.jupiter.params.ParameterizedTest;
+import org.junit.jupiter.params.provider.CsvSource;
 import org.metadatacenter.artifacts.model.core.NumericField;
+import org.metadatacenter.artifacts.model.core.fields.NumericDefaultValue;
 import org.metadatacenter.artifacts.model.core.fields.XsdNumericDatatype;
 import org.metadatacenter.artifacts.model.reader.JsonArtifactReader;
 import org.metadatacenter.artifacts.model.reader.YamlArtifactReader;
 import org.metadatacenter.artifacts.model.renderer.JsonArtifactRenderer;
 import org.metadatacenter.artifacts.model.renderer.YamlArtifactRenderer;
+import org.metadatacenter.artifacts.model.tools.YamlSerializer;
 import org.metadatacenter.model.validation.NumericPolicy;
 import static org.junit.jupiter.api.Assertions.*;
 
@@ -47,6 +51,24 @@ class ExactNumericPreservationTest {
         assertEquals(0, NumericPolicy.compare(value.toString(), read.maxValue().orElseThrow().toString()));
       }
     }
+  }
+
+  /** A bound stored as 1E+1 is served as 10, and the text is what the TypeScript library writes. */
+  @ParameterizedTest
+  @CsvSource({"1E+1,10", "1.5E+2,150", "10.0,10", "1.10,1.1", "1.5E-7,0.00000015", "0.0,0", "-2.50,-2.5",
+    "1e21,1000000000000000000000", "1E+1000,1E+1000"})
+  void writesOnePlainSpellingOfANumber(String stated, String written) {
+    Number number = NumericPolicy.number(stated);
+    var field = NumericField.builder().withName("Plain").withNumericType(XsdNumericDatatype.DECIMAL)
+        .withDefaultValue(number).withMinValue(number).withMaxValue(number).build();
+    String yaml = YamlSerializer.getYAML(field, false, true);
+    for (String key : new String[] {"default", "minValue", "maxValue"})
+      assertTrue(yaml.contains("\n" + key + ": " + written + "\n"), yaml);
+    var constraints = new JsonArtifactRenderer().renderFieldSchemaArtifact(field).get("_valueConstraints");
+    assertEquals(written, constraints.get("defaultValue").asText());
+    if (!written.contains("."))
+      assertEquals(written, constraints.get("minValue").toString());
+    assertEquals(new NumericDefaultValue(NumericPolicy.number(written)), new NumericDefaultValue(number));
   }
 
   @Test void rejectsNonFiniteDefaults() {

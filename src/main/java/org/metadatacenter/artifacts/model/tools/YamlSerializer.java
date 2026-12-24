@@ -14,6 +14,7 @@ import org.metadatacenter.artifacts.model.renderer.ArtifactRenderException;
 import org.metadatacenter.artifacts.model.renderer.YamlArtifactRenderer;
 import org.metadatacenter.artifacts.model.renderer.YamlValueConstraintRenderer;
 import org.metadatacenter.artifacts.model.valueconstraint.ValueConstraintArtifact;
+import org.metadatacenter.artifacts.util.DecimalText;
 import org.metadatacenter.artifacts.util.TerminologyServerClient;
 
 import java.io.IOException;
@@ -69,6 +70,7 @@ public class YamlSerializer {
     SimpleModule module = new SimpleModule();
     module.addSerializer(Double.class, new CustomDoubleSerializer());
     module.addSerializer(Float.class, new CustomFloatSerializer());
+    module.addSerializer(BigDecimal.class, new CustomDecimalSerializer());
     YAML_OBJECT_MAPPER.registerModule(module);
     YAML_OBJECT_MAPPER_FULL_QUOTES.registerModule(module);
   }
@@ -97,6 +99,14 @@ public class YamlSerializer {
       // Comparing a float to intValue promotes the truncated integer back to float;
       // 2147483648f then equals Integer.MAX_VALUE and used to serialize one less.
       gen.writeNumber(new BigDecimal(value.toString()).stripTrailingZeros().toPlainString());
+    }
+  }
+
+  // Jackson writes a decimal with an exponent where its scale is negative, as a bound read from 10.0 is.
+  private static class CustomDecimalSerializer extends JsonSerializer<BigDecimal> {
+    @Override
+    public void serialize(BigDecimal value, JsonGenerator gen, SerializerProvider serializers) throws IOException {
+      gen.writeNumber(DecimalText.of(value));
     }
   }
 

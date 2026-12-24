@@ -4,10 +4,10 @@ import org.metadatacenter.artifacts.model.core.ControlledTermField;
 import org.metadatacenter.artifacts.model.valueconstraint.ValueConstraintModel;
 import org.metadatacenter.artifacts.model.valueconstraint.ValueConstraintRules;
 import org.metadatacenter.artifacts.model.valueconstraint.ValueConstraintRules.CodedOperand;
+import org.metadatacenter.artifacts.util.DecimalText;
 
 import org.metadatacenter.model.ModelNodeNames;
 
-import java.math.BigDecimal;
 import java.util.ArrayList;
 import java.util.LinkedHashMap;
 import java.util.List;
@@ -50,8 +50,8 @@ final class ValueConstraintRulesRenderer
       }
       case ValueConstraintRules.NumericRules numeric -> {
         numeric.unit().ifPresent(value -> rendering.put("unit", value));
-        numeric.minValue().ifPresent(value -> rendering.put("minValue", plain(value)));
-        numeric.maxValue().ifPresent(value -> rendering.put("maxValue", plain(value)));
+        numeric.minValue().ifPresent(value -> rendering.put("minValue", DecimalText.number(value)));
+        numeric.maxValue().ifPresent(value -> rendering.put("maxValue", DecimalText.number(value)));
         numeric.decimalPlaces().ifPresent(value -> rendering.put("decimalPlaces", value));
       }
       case ValueConstraintRules.TemporalRules temporal -> {
@@ -106,26 +106,6 @@ final class ValueConstraintRulesRenderer
     for (CodedOperand operand : operands)
       rendering.add(renderOperand(operand, format));
     return rendering;
-  }
-
-  /** A whole number as an integer and any other number as written, so that {@code 0} is not written {@code 0.0}. */
-  private static Number plain(Number value)
-  {
-    if (value instanceof Integer || value instanceof Long)
-      return value;
-    BigDecimal decimal = new BigDecimal(value.toString());
-    if (decimal.signum() == 0 || decimal.stripTrailingZeros().scale() <= 0) {
-      try {
-        return decimal.intValueExact();
-      } catch (ArithmeticException e) {
-        try {
-          return decimal.longValueExact();
-        } catch (ArithmeticException tooLarge) {
-          return decimal;
-        }
-      }
-    }
-    return value;
   }
 
   @SuppressWarnings("unchecked")
