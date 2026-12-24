@@ -713,7 +713,7 @@ reconstruction of CEDAR field order, empty fields or attribute-group membership.
 
 To build the code in this repository you must have the following items installed:
 
-+ [Java 17](http://www.oracle.com/technetwork/java/javase/downloads/index.html)
++ [Java 21](https://adoptium.net/temurin/releases/?version=21)
 + A tool for checking out a [Git](http://git-scm.com/) repository.
 + Apache's [Maven](http://maven.apache.org/index.html).
 

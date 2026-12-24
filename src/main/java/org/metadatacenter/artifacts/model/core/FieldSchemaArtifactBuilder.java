@@ -14,6 +14,7 @@ import java.util.Optional;
 import org.jspecify.annotations.Nullable;
 
 import static org.metadatacenter.model.ModelNodeNames.SCHEMA_ORG_NAME;
+import static org.metadatacenter.model.ModelNodeNames.STATIC_FIELD_SCHEMA_ARTIFACT_TYPE_URI;
 import static org.metadatacenter.model.ModelNodeNames.UI;
 
 public abstract sealed class FieldSchemaArtifactBuilder<SELF extends FieldSchemaArtifactBuilder<SELF>>
@@ -67,62 +68,34 @@ public abstract sealed class FieldSchemaArtifactBuilder<SELF extends FieldSchema
   }
 
   static public FieldSchemaArtifactBuilder builder(FieldSchemaArtifact fieldSchemaArtifact) {
-    // TODO Use sealed pattern switch when adopted (Java 21+)
-    if (fieldSchemaArtifact instanceof TextField tf) {
-      return new TextField.TextFieldBuilder(tf);
-    } else if (fieldSchemaArtifact instanceof TextAreaField tf) {
-      return new TextAreaField.TextAreaFieldBuilder(tf);
-    } else if (fieldSchemaArtifact instanceof BooleanField tf) {
-      return new BooleanField.BooleanFieldBuilder(tf);
-    } else if (fieldSchemaArtifact instanceof DurationField tf) {
-      return new DurationField.DurationFieldBuilder(tf);
-    } else if (fieldSchemaArtifact instanceof TemporalField tf) {
-      return new TemporalField.TemporalFieldBuilder(tf);
-    } else if (fieldSchemaArtifact instanceof RadioField rf) {
-      return new RadioField.RadioFieldBuilder(rf);
-    } else if (fieldSchemaArtifact instanceof PhoneNumberField pf) {
-      return new PhoneNumberField.PhoneNumberFieldBuilder(pf);
-    } else if (fieldSchemaArtifact instanceof NumericField nf) {
-      return new NumericField.NumericFieldBuilder(nf);
-    } else if (fieldSchemaArtifact instanceof ListField lf) {
-      return new ListField.ListFieldBuilder(lf);
-    } else if (fieldSchemaArtifact instanceof LinkField lf) {
-      return new LinkField.LinkFieldBuilder(lf);
-    } else if (fieldSchemaArtifact instanceof EmailField ef) {
-      return new EmailField.EmailFieldBuilder(ef);
-    } else if (fieldSchemaArtifact instanceof ControlledTermField ctf) {
-      return new ControlledTermField.ControlledTermFieldBuilder(ctf);
-    } else if (fieldSchemaArtifact instanceof CheckboxField cf) {
-      return new CheckboxField.CheckboxFieldBuilder(cf);
-    } else if (fieldSchemaArtifact instanceof AttributeValueField avf) {
-      return new AttributeValueField.AttributeValueFieldBuilder(avf);
-    } else if (fieldSchemaArtifact instanceof PageBreakField pf) {
-      return new PageBreakField.PageBreakFieldBuilder(pf);
-    } else if (fieldSchemaArtifact instanceof SectionBreakField sf) {
-      return new SectionBreakField.SectionBreakFieldBuilder(sf);
-    } else if (fieldSchemaArtifact instanceof ImageField imgf) {
-      return new ImageField.ImageFieldBuilder(imgf);
-    } else if (fieldSchemaArtifact instanceof YouTubeField yf) {
-      return new YouTubeField.YouTubeFieldBuilder(yf);
-    } else if (fieldSchemaArtifact instanceof RichTextField rtf) {
-      return new RichTextField.RichTextFieldBuilder(rtf);
-    } else if (fieldSchemaArtifact instanceof RorField rf) {
-      return new RorField.RorFieldBuilder(rf);
-    } else if (fieldSchemaArtifact instanceof OrcidField of) {
-      return new OrcidField.OrcidFieldBuilder(of);
-    } else if (fieldSchemaArtifact instanceof PfasField pf) {
-      return new PfasField.PfasFieldBuilder(pf);
-    } else if (fieldSchemaArtifact instanceof RridField rf) {
-      return new RridField.RridFieldBuilder(rf);
-    } else if (fieldSchemaArtifact instanceof PubMedField pmf) {
-      return new PubMedField.PubMedFieldBuilder(pmf);
-    } else if (fieldSchemaArtifact instanceof NihGrantIdField ngf) {
-      return new NihGrantIdField.NihGrantIdFieldBuilder(ngf);
-    } else if (fieldSchemaArtifact instanceof DoiField df) {
-      return new DoiField.DoiFieldBuilder(df);
-    } else {
-      throw new IllegalArgumentException("class " + fieldSchemaArtifact.getClass().getName() + " has no known builder");
-    }
+    return switch (fieldSchemaArtifact) {
+      case TextField tf -> new TextField.TextFieldBuilder(tf);
+      case TextAreaField tf -> new TextAreaField.TextAreaFieldBuilder(tf);
+      case BooleanField tf -> new BooleanField.BooleanFieldBuilder(tf);
+      case DurationField tf -> new DurationField.DurationFieldBuilder(tf);
+      case TemporalField tf -> new TemporalField.TemporalFieldBuilder(tf);
+      case RadioField rf -> new RadioField.RadioFieldBuilder(rf);
+      case PhoneNumberField pf -> new PhoneNumberField.PhoneNumberFieldBuilder(pf);
+      case NumericField nf -> new NumericField.NumericFieldBuilder(nf);
+      case ListField lf -> new ListField.ListFieldBuilder(lf);
+      case LinkField lf -> new LinkField.LinkFieldBuilder(lf);
+      case EmailField ef -> new EmailField.EmailFieldBuilder(ef);
+      case ControlledTermField ctf -> new ControlledTermField.ControlledTermFieldBuilder(ctf);
+      case CheckboxField cf -> new CheckboxField.CheckboxFieldBuilder(cf);
+      case AttributeValueField avf -> new AttributeValueField.AttributeValueFieldBuilder(avf);
+      case PageBreakField pf -> new PageBreakField.PageBreakFieldBuilder(pf);
+      case SectionBreakField sf -> new SectionBreakField.SectionBreakFieldBuilder(sf);
+      case ImageField imgf -> new ImageField.ImageFieldBuilder(imgf);
+      case YouTubeField yf -> new YouTubeField.YouTubeFieldBuilder(yf);
+      case RichTextField rtf -> new RichTextField.RichTextFieldBuilder(rtf);
+      case RorField rf -> new RorField.RorFieldBuilder(rf);
+      case OrcidField of -> new OrcidField.OrcidFieldBuilder(of);
+      case PfasField pf -> new PfasField.PfasFieldBuilder(pf);
+      case RridField rf -> new RridField.RridFieldBuilder(rf);
+      case PubMedField pmf -> new PubMedField.PubMedFieldBuilder(pmf);
+      case NihGrantIdField ngf -> new NihGrantIdField.NihGrantIdFieldBuilder(ngf);
+      case DoiField df -> new DoiField.DoiFieldBuilder(df);
+    };
   }
 
   public abstract FieldSchemaArtifact build();
@@ -286,8 +259,18 @@ public abstract sealed class FieldSchemaArtifactBuilder<SELF extends FieldSchema
       throw new IllegalArgumentException("null alternate labels passed to builder");
     }
 
+    if (!mayRepeatAlternateLabels()) {
+      BuilderChecks.requireDistinctAlternateLabels(alternateLabels);
+    }
+
     this.alternateLabels = alternateLabels;
     return self();
+  }
+
+  /** Whether the validator lets this type of field state an alternate label twice. */
+  private boolean mayRepeatAlternateLabels() {
+    return this instanceof AttributeValueField.AttributeValueFieldBuilder
+      || jsonLdTypes.contains(STATIC_FIELD_SCHEMA_ARTIFACT_TYPE_URI);
   }
 
   public SELF withVersion(Version version) {

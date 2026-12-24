@@ -360,12 +360,14 @@ public non-sealed interface ElementSchemaArtifact extends SchemaArtifact, ChildS
 
     public Builder withAlternateLabels(List<String> alternateLabels)
     {
+      BuilderChecks.requireDistinctAlternateLabels(alternateLabels);
       this.alternateLabels = new ArrayList<>(alternateLabels);
       return this;
     }
 
     public Builder withFieldSchema(String fieldKey, FieldSchemaArtifact fieldSchemaArtifact)
     {
+      BuilderChecks.requireChildName(fieldKey);
       if (this.fieldSchemas.containsKey(fieldKey) || this.elementSchemas.containsKey(fieldKey))
         throw new IllegalArgumentException("Element already has a child " + fieldKey);
 
@@ -383,6 +385,7 @@ public non-sealed interface ElementSchemaArtifact extends SchemaArtifact, ChildS
 
     public Builder withFieldSchema(String fieldKey, FieldSchemaArtifact fieldSchemaArtifact, String propertyLabel)
     {
+      BuilderChecks.requireChildName(fieldKey);
       if (this.fieldSchemas.containsKey(fieldKey) || this.elementSchemas.containsKey(fieldKey))
         throw new IllegalArgumentException("Element already has a child " + fieldKey);
 
@@ -395,6 +398,7 @@ public non-sealed interface ElementSchemaArtifact extends SchemaArtifact, ChildS
     public Builder withFieldSchema(String fieldKey, FieldSchemaArtifact fieldSchemaArtifact, String propertyLabel,
       String propertyDescription)
     {
+      BuilderChecks.requireChildName(fieldKey);
       if (this.fieldSchemas.containsKey(fieldKey) || this.elementSchemas.containsKey(fieldKey))
         throw new IllegalArgumentException("Element already has a child " + fieldKey);
 
@@ -418,6 +422,7 @@ public non-sealed interface ElementSchemaArtifact extends SchemaArtifact, ChildS
 
     public Builder withElementSchema(String elementKey, ElementSchemaArtifact elementSchemaArtifact)
     {
+      BuilderChecks.requireChildName(elementKey);
       if (this.fieldSchemas.containsKey(elementKey) || this.elementSchemas.containsKey(elementKey))
         throw new IllegalArgumentException("Element already has a child " + elementKey);
 
@@ -436,6 +441,7 @@ public non-sealed interface ElementSchemaArtifact extends SchemaArtifact, ChildS
     public Builder withElementSchema(String elementKey, ElementSchemaArtifact elementSchemaArtifact,
       String propertyLabel)
     {
+      BuilderChecks.requireChildName(elementKey);
       if (this.fieldSchemas.containsKey(elementKey) || this.elementSchemas.containsKey(elementKey))
         throw new IllegalArgumentException("Element already has a child " + elementKey);
 
@@ -448,6 +454,7 @@ public non-sealed interface ElementSchemaArtifact extends SchemaArtifact, ChildS
     public Builder withElementSchema(String elementKey, ElementSchemaArtifact elementSchemaArtifact,
                                      String propertyLabel, String propertyDescription)
     {
+      BuilderChecks.requireChildName(elementKey);
       if (this.fieldSchemas.containsKey(elementKey) || this.elementSchemas.containsKey(elementKey))
         throw new IllegalArgumentException("Element already has a child " + elementKey);
 

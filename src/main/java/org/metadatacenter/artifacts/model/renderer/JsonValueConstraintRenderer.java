@@ -59,10 +59,10 @@ public final class JsonValueConstraintRenderer
       ObjectNode annotationsRendering = rendering.putObject("_annotations");
       for (Map.Entry<String, AnnotationValue> entry : annotations.annotations().entrySet()) {
         ObjectNode body = annotationsRendering.putObject(entry.getKey());
-        if (entry.getValue() instanceof LiteralAnnotationValue literal)
-          body.put("@value", literal.getValue());
-        else if (entry.getValue() instanceof IriAnnotationValue iri)
-          body.put("@id", iri.getValue().toString());
+        switch (entry.getValue()) {
+          case LiteralAnnotationValue literal -> body.put("@value", literal.getValue());
+          case IriAnnotationValue iri -> body.put("@id", iri.getValue().toString());
+        }
       }
     });
     return rendering;

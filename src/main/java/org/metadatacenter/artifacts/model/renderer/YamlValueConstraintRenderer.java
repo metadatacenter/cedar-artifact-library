@@ -85,10 +85,10 @@ public final class YamlValueConstraintRenderer
       LinkedHashMap<String, Object> annotationsRendering = new LinkedHashMap<>();
       for (Map.Entry<String, AnnotationValue> entry : annotations.annotations().entrySet()) {
         LinkedHashMap<String, Object> body = new LinkedHashMap<>();
-        if (entry.getValue() instanceof LiteralAnnotationValue literal)
-          body.put(VALUE, literal.getValue());
-        else if (entry.getValue() instanceof IriAnnotationValue iri)
-          body.put(ID, iri.getValue().toString());
+        switch (entry.getValue()) {
+          case LiteralAnnotationValue literal -> body.put(VALUE, literal.getValue());
+          case IriAnnotationValue iri -> body.put(ID, iri.getValue().toString());
+        }
         annotationsRendering.put(entry.getKey(), body);
       }
       rendering.put(ANNOTATIONS, annotationsRendering);

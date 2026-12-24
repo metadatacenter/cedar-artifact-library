@@ -124,12 +124,12 @@ public final class ValueConstraintProjection
         List<ClassValueConstraint> classes = new ArrayList<>();
         List<BranchValueConstraint> branches = new ArrayList<>();
         for (ValueConstraintRules.CodedOperand operand : coded.values()) {
-          if (operand instanceof ValueConstraintRules.CodedOperand.OntologyOperand o)
-            ontologies.add(o.constraint());
-          else if (operand instanceof ValueConstraintRules.CodedOperand.ClassOperand c)
-            classes.add(c.constraint());
-          else if (operand instanceof ValueConstraintRules.CodedOperand.BranchOperand b)
-            branches.add(b.constraint());
+          switch (operand) {
+            case ValueConstraintRules.CodedOperand.OntologyOperand o -> ontologies.add(o.constraint());
+            case ValueConstraintRules.CodedOperand.ClassOperand c -> classes.add(c.constraint());
+            case ValueConstraintRules.CodedOperand.BranchOperand b -> branches.add(b.constraint());
+            default -> { }
+          }
         }
         Optional<ControlledTermDefaultValue> defaultValue = local.map(ValueConstraints::asControlledTermValueConstraints)
           .flatMap(ControlledTermValueConstraints::defaultValue);
@@ -420,11 +420,14 @@ public final class ValueConstraintProjection
 
   private static void collectOccurrences(SchemaArtifact artifact, String path, Map<String, FieldSchemaArtifact> into)
   {
-    if (artifact instanceof FieldSchemaArtifact field)
-      into.put(path, field);
-    else if (artifact instanceof ParentSchemaArtifact parent)
-      for (Map.Entry<String, ChildSchemaArtifact> child : parent.getChildSchemas().entrySet())
-        collectOccurrences(child.getValue(), path + "children/" + escape(child.getKey()) + "/", into);
+    switch (artifact) {
+      case FieldSchemaArtifact field -> into.put(path, field);
+      case ParentSchemaArtifact parent -> {
+        for (Map.Entry<String, ChildSchemaArtifact> child : parent.getChildSchemas().entrySet())
+          collectOccurrences(child.getValue(), path + "children/" + escape(child.getKey()) + "/", into);
+      }
+      default -> { }
+    }
   }
 
   private interface BindingVisitor
@@ -434,12 +437,17 @@ public final class ValueConstraintProjection
 
   private static void walkBindings(SchemaArtifact artifact, String path, BindingVisitor visitor)
   {
-    if (artifact instanceof FieldSchemaArtifact field) {
-      if (field.valueConstraintBinding().isPresent())
-        visitor.visit(field, path);
-    } else if (artifact instanceof ParentSchemaArtifact parent)
-      for (Map.Entry<String, ChildSchemaArtifact> child : parent.getChildSchemas().entrySet())
-        walkBindings(child.getValue(), path + "children/" + escape(child.getKey()) + "/", visitor);
+    switch (artifact) {
+      case FieldSchemaArtifact field -> {
+        if (field.valueConstraintBinding().isPresent())
+          visitor.visit(field, path);
+      }
+      case ParentSchemaArtifact parent -> {
+        for (Map.Entry<String, ChildSchemaArtifact> child : parent.getChildSchemas().entrySet())
+          walkBindings(child.getValue(), path + "children/" + escape(child.getKey()) + "/", visitor);
+      }
+      default -> { }
+    }
   }
 
   private static String escape(String key)
@@ -470,13 +478,12 @@ public final class ValueConstraintProjection
       if (depth > limits.maxDepth())
         throw new ValueConstraintException(ValueConstraintFailure.DEPENDENCY_LIMIT,
           "the schema nests deeper than " + limits.maxDepth(), path);
-      if (artifact instanceof FieldSchemaArtifact field)
-        return field(field, path);
-      if (artifact instanceof TemplateSchemaArtifact template)
-        return template(template, path, depth);
-      if (artifact instanceof ElementSchemaArtifact element)
-        return element(element, path, depth);
-      return artifact;
+      return switch (artifact) {
+        case FieldSchemaArtifact field -> field(field, path);
+        case TemplateSchemaArtifact template -> template(template, path, depth);
+        case ElementSchemaArtifact element -> element(element, path, depth);
+        case null, default -> artifact;
+      };
     }
 
     private FieldSchemaArtifact field(FieldSchemaArtifact field, String path)

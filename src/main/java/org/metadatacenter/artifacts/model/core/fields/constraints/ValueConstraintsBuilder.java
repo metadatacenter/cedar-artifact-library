@@ -15,26 +15,17 @@ public sealed interface ValueConstraintsBuilder permits
 
   static ValueConstraintsBuilder builder(ValueConstraints valueConstraints)
   {
-    if (valueConstraints instanceof TextValueConstraints)
-      return TextValueConstraints.builder(valueConstraints.asTextValueConstraints());
-    else if (valueConstraints instanceof NumericValueConstraints)
-      return NumericValueConstraints.builder(valueConstraints.asNumericValueConstraints());
-    else if (valueConstraints instanceof ControlledTermValueConstraints)
-      return ControlledTermValueConstraints.builder(valueConstraints.asControlledTermValueConstraints());
-    else if (valueConstraints instanceof BooleanValueConstraints)
-      return BooleanValueConstraints.builder(valueConstraints.asBooleanValueConstraints());
-    else if (valueConstraints instanceof DurationValueConstraints)
-      return DurationValueConstraints.builder(valueConstraints.asDurationValueConstraints());
-    else if (valueConstraints instanceof TemporalValueConstraints)
-      return TemporalValueConstraints.builder(valueConstraints.asTemporalValueConstraints());
-    else if (valueConstraints instanceof LinkValueConstraints)
-      return LinkValueConstraints.builder(valueConstraints.asLinkValueConstraints());
-    else if (valueConstraints instanceof EmailValueConstraints)
-      return EmailValueConstraints.builder(valueConstraints.asEmailValueConstraints());
-    else if (valueConstraints instanceof PhoneNumberValueConstraints)
-      return PhoneNumberValueConstraints.builder(valueConstraints.asPhoneNumberValueConstraints());
-    else
-      throw new IllegalArgumentException("class " + valueConstraints.getClass().getName() + " has no known builder");
+    return switch (valueConstraints) {
+      case TextValueConstraints text -> TextValueConstraints.builder(text);
+      case NumericValueConstraints numeric -> NumericValueConstraints.builder(numeric);
+      case ControlledTermValueConstraints controlledTerm -> ControlledTermValueConstraints.builder(controlledTerm);
+      case BooleanValueConstraints bool -> BooleanValueConstraints.builder(bool);
+      case DurationValueConstraints duration -> DurationValueConstraints.builder(duration);
+      case TemporalValueConstraints temporal -> TemporalValueConstraints.builder(temporal);
+      case LinkValueConstraints link -> LinkValueConstraints.builder(link);
+      case EmailValueConstraints email -> EmailValueConstraints.builder(email);
+      case PhoneNumberValueConstraints phoneNumber -> PhoneNumberValueConstraints.builder(phoneNumber);
+    };
   }
 
   ValueConstraints build();

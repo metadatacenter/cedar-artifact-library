@@ -2,7 +2,10 @@ package org.metadatacenter.artifacts.model.core.fields.constraints;
 
 import org.metadatacenter.artifacts.model.core.fields.XsdNumericDatatype;
 import org.metadatacenter.artifacts.model.core.fields.NumericDefaultValue;
+import org.metadatacenter.model.validation.NumericPolicy;
 
+import java.math.BigDecimal;
+import java.util.Objects;
 import java.util.Optional;
 
 import static org.metadatacenter.artifacts.model.core.ValidationHelper.validateXsdNumericDatatypeFieldNotNull;
@@ -151,5 +154,27 @@ record NumericValueConstraintsRecord(XsdNumericDatatype numberType,
     ConstraintConsistency.number(constraints, "maxValue", maxValue);
     decimalPlace.ifPresent(value -> constraints.put("decimalPlace", value));
     ConstraintConsistency.validate(field, defaultValue.map(value -> value.value().toString()));
+  }
+
+  // The bounds are compared as decimals. A reader chooses the Number class itself, so a bound built as Long 7 comes
+  // back as Integer 7, and JSON writes a number without its trailing zeros, so 1.10 comes back as 1.1.
+  @Override public boolean equals(Object o)
+  {
+    return this == o || o instanceof NumericValueConstraintsRecord other && numberType == other.numberType
+      && decimal(minValue).equals(decimal(other.minValue)) && decimal(maxValue).equals(decimal(other.maxValue))
+      && decimalPlace.equals(other.decimalPlace) && unitOfMeasure.equals(other.unitOfMeasure)
+      && defaultValue.equals(other.defaultValue) && requiredValue == other.requiredValue
+      && recommendedValue == other.recommendedValue && multipleChoice == other.multipleChoice;
+  }
+
+  @Override public int hashCode()
+  {
+    return Objects.hash(numberType, decimal(minValue), decimal(maxValue), decimalPlace, unitOfMeasure, defaultValue,
+      requiredValue, recommendedValue, multipleChoice);
+  }
+
+  private static Optional<BigDecimal> decimal(Optional<Number> bound)
+  {
+    return bound.map(value -> NumericPolicy.parse(value.toString()).stripTrailingZeros());
   }
 }

@@ -276,6 +276,7 @@ public non-sealed interface TemplateSchemaArtifact extends SchemaArtifact, Paren
     }
 
     public Builder withFieldSchema(String fieldKey, FieldSchemaArtifact fieldSchemaArtifact) {
+      BuilderChecks.requireChildName(fieldKey);
       if (this.fieldSchemas.containsKey(fieldKey) || this.elementSchemas.containsKey(fieldKey)) {
         throw new IllegalArgumentException("Template already has a child " + fieldKey);
       }
@@ -292,6 +293,7 @@ public non-sealed interface TemplateSchemaArtifact extends SchemaArtifact, Paren
     }
 
     public Builder withFieldSchema(String fieldKey, FieldSchemaArtifact fieldSchemaArtifact, String propertyLabel) {
+      BuilderChecks.requireChildName(fieldKey);
       if (this.fieldSchemas.containsKey(fieldKey) || this.elementSchemas.containsKey(fieldKey)) {
         throw new IllegalArgumentException("Template already has a child " + fieldKey);
       }
@@ -304,6 +306,7 @@ public non-sealed interface TemplateSchemaArtifact extends SchemaArtifact, Paren
 
     public Builder withFieldSchema(String fieldKey, FieldSchemaArtifact fieldSchemaArtifact, String propertyLabel,
                                    String propertyDescription) {
+      BuilderChecks.requireChildName(fieldKey);
       if (this.fieldSchemas.containsKey(fieldKey) || this.elementSchemas.containsKey(fieldKey)) {
         throw new IllegalArgumentException("Template already has a child " + fieldKey);
       }
@@ -326,6 +329,7 @@ public non-sealed interface TemplateSchemaArtifact extends SchemaArtifact, Paren
 
 
     public Builder withElementSchema(String elementKey, ElementSchemaArtifact elementSchemaArtifact) {
+      BuilderChecks.requireChildName(elementKey);
       if (this.fieldSchemas.containsKey(elementKey) || this.elementSchemas.containsKey(elementKey)) {
         throw new IllegalArgumentException("Template already has a child " + elementKey);
       }
@@ -343,6 +347,7 @@ public non-sealed interface TemplateSchemaArtifact extends SchemaArtifact, Paren
 
     public Builder withElementSchema(String elementKey, ElementSchemaArtifact elementSchemaArtifact,
                                      String propertyLabel) {
+      BuilderChecks.requireChildName(elementKey);
       if (this.fieldSchemas.containsKey(elementKey) || this.elementSchemas.containsKey(elementKey)) {
         throw new IllegalArgumentException("Template already has a child " + elementKey);
       }
@@ -356,6 +361,7 @@ public non-sealed interface TemplateSchemaArtifact extends SchemaArtifact, Paren
     public Builder withElementSchema(String elementKey, ElementSchemaArtifact elementSchemaArtifact,
                                      String propertyLabel,
                                      String propertyDescription) {
+      BuilderChecks.requireChildName(elementKey);
       if (this.fieldSchemas.containsKey(elementKey) || this.elementSchemas.containsKey(elementKey)) {
         throw new IllegalArgumentException("Template already has a child " + elementKey);
       }
@@ -409,6 +415,10 @@ public non-sealed interface TemplateSchemaArtifact extends SchemaArtifact, Paren
     }
 
     public Builder withAnnotations(Annotations annotations) {
+      if (annotations != null) {
+        BuilderChecks.requireTemplateAnnotationNames(annotations);
+      }
+
       this.annotations = Optional.ofNullable(annotations);
       return this;
     }

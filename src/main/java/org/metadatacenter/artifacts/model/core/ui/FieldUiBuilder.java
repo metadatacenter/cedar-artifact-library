@@ -1,7 +1,5 @@
 package org.metadatacenter.artifacts.model.core.ui;
 
-import org.metadatacenter.artifacts.model.core.fields.FieldInputType;
-
 public sealed interface FieldUiBuilder permits FieldUi.Builder, TemporalFieldUi.TemporalFieldUiBuilder,
   NumericFieldUi.NumericFieldUiBuilder, StaticFieldUi.PageBreakFieldUiBuilder,
   StaticFieldUi.SectionBreakFieldUiBuilder, StaticFieldUi.RichTextFieldUiBuilder,
@@ -10,25 +8,20 @@ public sealed interface FieldUiBuilder permits FieldUi.Builder, TemporalFieldUi.
 {
   static FieldUiBuilder builder(FieldUi fieldUi)
   {
-    if (fieldUi instanceof TemporalFieldUi)
-      return TemporalFieldUi.builder(fieldUi.asTemporalFieldUi());
-    else if (fieldUi instanceof NumericFieldUi)
-      return NumericFieldUi.builder(fieldUi.asNumericFieldUi());
-    else if (fieldUi instanceof StaticFieldUi) {
-      StaticFieldUi staticFieldUi = fieldUi.asStaticFieldUi();
-      if (staticFieldUi.inputType() == FieldInputType.PAGE_BREAK)
-        return StaticFieldUi.pageBreakFieldUiBuilder(staticFieldUi);
-      else if (staticFieldUi.inputType() == FieldInputType.SECTION_BREAK)
-        return StaticFieldUi.sectionBreakFieldUiBuilder(staticFieldUi);
-      else if (staticFieldUi.inputType() == FieldInputType.RICHTEXT)
-        return StaticFieldUi.richTextFieldUiBuilder(staticFieldUi);
-      else if (staticFieldUi.inputType() == FieldInputType.IMAGE)
-        return StaticFieldUi.imageFieldUiBuilder(staticFieldUi);
-      else if (staticFieldUi.inputType() == FieldInputType.YOUTUBE)
-        return StaticFieldUi.youTubeFieldUiBuilder(staticFieldUi);
-      throw new IllegalArgumentException("class " + fieldUi.getClass().getName() + " has no known static builder");
-    } else
-      return FieldUi.builder(fieldUi);
+    return switch (fieldUi) {
+      case TemporalFieldUi temporal -> TemporalFieldUi.builder(temporal);
+      case NumericFieldUi numeric -> NumericFieldUi.builder(numeric);
+      case StaticFieldUi staticField -> switch (staticField.inputType()) {
+        case PAGE_BREAK -> StaticFieldUi.pageBreakFieldUiBuilder(staticField);
+        case SECTION_BREAK -> StaticFieldUi.sectionBreakFieldUiBuilder(staticField);
+        case RICHTEXT -> StaticFieldUi.richTextFieldUiBuilder(staticField);
+        case IMAGE -> StaticFieldUi.imageFieldUiBuilder(staticField);
+        case YOUTUBE -> StaticFieldUi.youTubeFieldUiBuilder(staticField);
+        default ->
+          throw new IllegalArgumentException("class " + fieldUi.getClass().getName() + " has no known static builder");
+      };
+      case FieldUiRecord general -> FieldUi.builder(general);
+    };
   }
 
   FieldUi build();

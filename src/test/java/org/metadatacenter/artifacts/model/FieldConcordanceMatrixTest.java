@@ -94,7 +94,8 @@ public class FieldConcordanceMatrixTest {
    */
   private static List<String> settings(FieldSchemaArtifactBuilder<?> b) {
     List<String> settings = new ArrayList<>();
-    if (b instanceof TextField.TextFieldBuilder || b instanceof TextAreaField.TextAreaFieldBuilder)
+    if (b instanceof TextField.TextFieldBuilder || b instanceof TextAreaField.TextAreaFieldBuilder
+        || b instanceof EmailField.EmailFieldBuilder || b instanceof PhoneNumberField.PhoneNumberFieldBuilder)
       settings.addAll(List.of("length-none", "length-zero", "length-min", "length-max", "length-both"));
     if (b instanceof TextField.TextFieldBuilder) settings.add("regex");
     if (b instanceof NumericField.NumericFieldBuilder) settings.addAll(List.of("numericBounds", "decimalPlaces", "unit"));
@@ -141,7 +142,19 @@ public class FieldConcordanceMatrixTest {
     return feature.equals(name) || feature.equals("allMetadata") && !name.equals("published") && !name.equals("schemaText");
   }
 
+  /**
+   * An attribute-value field with a display setting its builder refuses. The validator refuses it too,
+   * but a stored one can still be read and written, and both libraries must do that alike.
+   */
+  private static FieldSchemaArtifact storedAttributeValue(Supplier<FieldSchemaArtifactBuilder<?>> factory, String setting) {
+    ObjectNode json = JSON.renderFieldSchemaArtifact(build(factory, "baseline"));
+    ((ObjectNode) json.at("/items/_ui")).put(setting, true);
+    return new JsonArtifactReader().readFieldSchemaArtifact(json);
+  }
+
   private static FieldSchemaArtifact build(Supplier<FieldSchemaArtifactBuilder<?>> factory, String feature) {
+    if (factory.get() instanceof AttributeValueField.AttributeValueFieldBuilder && Set.of("hidden", "continuePreviousLine").contains(feature))
+      return storedAttributeValue(factory, feature);
     var b = factory.get().withName("Field").withDescription(feature.equals("emptyDescription") ? "" : "Field help")
       .withJsonLdId(URI.create("https://example.org/fields/field"));
     if (has(feature, "identifier")) b.withIdentifier("ID-42");
@@ -181,6 +194,12 @@ public class FieldConcordanceMatrixTest {
         if (min != null) t.withMinLength(min);
         if (max != null) t.withMaxLength(max);
       } else if (b instanceof TextAreaField.TextAreaFieldBuilder t) {
+        if (min != null) t.withMinLength(min);
+        if (max != null) t.withMaxLength(max);
+      } else if (b instanceof EmailField.EmailFieldBuilder t) {
+        if (min != null) t.withMinLength(min);
+        if (max != null) t.withMaxLength(max);
+      } else if (b instanceof PhoneNumberField.PhoneNumberFieldBuilder t) {
         if (min != null) t.withMinLength(min);
         if (max != null) t.withMaxLength(max);
       }

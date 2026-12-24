@@ -6,6 +6,7 @@ import org.metadatacenter.artifacts.model.core.fields.constraints.*;
 import org.metadatacenter.artifacts.model.core.ui.FieldUi;
 import org.metadatacenter.artifacts.model.core.ui.StaticFieldUi;
 import org.metadatacenter.artifacts.model.core.ui.TemporalFieldUi;
+import org.metadatacenter.artifacts.util.DecimalText;
 import org.metadatacenter.artifacts.util.TerminologyServerClient;
 import org.metadatacenter.artifacts.util.TerminologyValue;
 import org.metadatacenter.artifacts.model.valueconstraint.ModelVersions;
@@ -1128,21 +1129,21 @@ public class YamlArtifactRenderer implements ArtifactRenderer<LinkedHashMap<Stri
   private void renderCoreValueConstraints(ValueConstraints valueConstraints, FieldUi fieldUi,
     LinkedHashMap<String, Object> rendering)
   {
-    if (valueConstraints instanceof BooleanValueConstraints bool) {
-      rendering.putAll(ValueConstraintRulesRenderer.render(bool.rules()));
-    } else if (valueConstraints instanceof DurationValueConstraints duration) {
-      rendering.putAll(ValueConstraintRulesRenderer.render(duration.rules()));
-    } else if (valueConstraints instanceof NumericValueConstraints) {
-      NumericValueConstraints numericValueConstraints = (NumericValueConstraints)valueConstraints;
-      rendering.put(DATATYPE, numericValueConstraints.numberType().toString());
-    } else if (valueConstraints instanceof TemporalValueConstraints) {
-      TemporalValueConstraints temporalValueConstraints = (TemporalValueConstraints)valueConstraints;
-      rendering.put(DATATYPE, temporalValueConstraints.temporalType().toString());
-      rendering.put(GRANULARITY, fieldUi.asTemporalFieldUi().temporalGranularity().toString());
-    } else if (valueConstraints instanceof ControlledTermValueConstraints controlledTerm) {
-      rendering.put(DATATYPE, IRI);
-      if (controlledTerm.includeInactive())
-        rendering.put(INCLUDE_INACTIVE, true);
+    switch (valueConstraints) {
+      case BooleanValueConstraints bool -> rendering.putAll(ValueConstraintRulesRenderer.render(bool.rules()));
+      case DurationValueConstraints duration -> rendering.putAll(ValueConstraintRulesRenderer.render(duration.rules()));
+      case NumericValueConstraints numericValueConstraints ->
+          rendering.put(DATATYPE, numericValueConstraints.numberType().toString());
+      case TemporalValueConstraints temporalValueConstraints -> {
+        rendering.put(DATATYPE, temporalValueConstraints.temporalType().toString());
+        rendering.put(GRANULARITY, fieldUi.asTemporalFieldUi().temporalGranularity().toString());
+      }
+      case ControlledTermValueConstraints controlledTerm -> {
+        rendering.put(DATATYPE, IRI);
+        if (controlledTerm.includeInactive())
+          rendering.put(INCLUDE_INACTIVE, true);
+      }
+      default -> { }
     }
 
     if (valueConstraints.defaultValue().isPresent()) {
@@ -1152,14 +1153,7 @@ public class YamlArtifactRenderer implements ArtifactRenderer<LinkedHashMap<Stri
         if (!textDefaultValue.value().isEmpty())
           rendering.put(DEFAULT, textDefaultValue.value());
       } else if (defaultValue.isNumericDefaultValue()) {
-        NumericDefaultValue numericDefaultValue = defaultValue.asNumericDefaultValue();
-        // Compact YAML aesthetic: render plain numeric defaults unquoted (e.g.
-        // `default: 42`) and reserve quotes for values whose YAML auto-typing would
-        // change them on a subsequent read (leading-zero forms like '010', exponential
-        // notation like '1e3', etc.). The library's reader accepts either form and
-        // normalises to canonical string at the model boundary, so the round trip is
-        // safe in both directions; this only affects display.
-        rendering.put(DEFAULT, renderNumericLiteralForYaml(numericDefaultValue.value().toString()));
+        rendering.put(DEFAULT, DecimalText.number(defaultValue.asNumericDefaultValue().value()));
       } else if (defaultValue.isControlledTermDefaultValue()) {
         ControlledTermDefaultValue controlledTermDefaultValue = defaultValue.asControlledTermDefaultValue();
         LinkedHashMap<String, Object> defaultRendering = new LinkedHashMap<>();
@@ -1184,10 +1178,10 @@ public class YamlArtifactRenderer implements ArtifactRenderer<LinkedHashMap<Stri
       NumericValueConstraints numericValueConstraints = (NumericValueConstraints)valueConstraints;
 
       if (numericValueConstraints.minValue().isPresent())
-        rendering.put(MIN_VALUE, numericValueConstraints.minValue().get());
+        rendering.put(MIN_VALUE, DecimalText.number(numericValueConstraints.minValue().get()));
 
       if (numericValueConstraints.maxValue().isPresent())
-        rendering.put(MAX_VALUE, numericValueConstraints.maxValue().get());
+        rendering.put(MAX_VALUE, DecimalText.number(numericValueConstraints.maxValue().get()));
 
       if (numericValueConstraints.decimalPlace().isPresent())
         rendering.put(DECIMAL_PLACES, numericValueConstraints.decimalPlace().get());
@@ -1220,26 +1214,27 @@ public class YamlArtifactRenderer implements ArtifactRenderer<LinkedHashMap<Stri
       String childKey = childSchemaArtifactEntry.getKey();
       ChildSchemaArtifact childSchemaArtifact = childSchemaArtifactEntry.getValue();
 
-      if (childSchemaArtifact instanceof FieldSchemaArtifact) {
-        FieldSchemaArtifact fieldSchemaArtifact = (FieldSchemaArtifact)childSchemaArtifact;
-        LinkedHashMap<String, Object> fieldSchemaRendering = renderFieldSchemaArtifact(childKey, fieldSchemaArtifact);
+      switch (childSchemaArtifact) {
+        case FieldSchemaArtifact fieldSchemaArtifact -> {
+          LinkedHashMap<String, Object> fieldSchemaRendering = renderFieldSchemaArtifact(childKey, fieldSchemaArtifact);
 
-        LinkedHashMap<String, Object> fieldConfigurationRendering = renderFieldConfiguration(parentSchemaArtifact,
-          childKey, fieldSchemaArtifact);
-        if (!fieldConfigurationRendering.isEmpty())
-          fieldSchemaRendering.put(CONFIGURATION, fieldConfigurationRendering);
+          LinkedHashMap<String, Object> fieldConfigurationRendering = renderFieldConfiguration(parentSchemaArtifact,
+            childKey, fieldSchemaArtifact);
+          if (!fieldConfigurationRendering.isEmpty())
+            fieldSchemaRendering.put(CONFIGURATION, fieldConfigurationRendering);
 
-        childSchemasRendering.add(fieldSchemaRendering);
-      } else if (childSchemaArtifact instanceof ElementSchemaArtifact) {
-        ElementSchemaArtifact elementSchemaArtifact = (ElementSchemaArtifact)childSchemaArtifact;
-        LinkedHashMap<String, Object> elementSchemaRendering = renderElementSchemaArtifact(childKey,
-          elementSchemaArtifact);
-        LinkedHashMap<String, Object> elementConfigurationRendering = renderElementConfiguration(parentSchemaArtifact,
-          childKey, elementSchemaArtifact);
-        if (!elementConfigurationRendering.isEmpty())
-          elementSchemaRendering.put(CONFIGURATION, elementConfigurationRendering);
+          childSchemasRendering.add(fieldSchemaRendering);
+        }
+        case ElementSchemaArtifact elementSchemaArtifact -> {
+          LinkedHashMap<String, Object> elementSchemaRendering = renderElementSchemaArtifact(childKey,
+            elementSchemaArtifact);
+          LinkedHashMap<String, Object> elementConfigurationRendering = renderElementConfiguration(parentSchemaArtifact,
+            childKey, elementSchemaArtifact);
+          if (!elementConfigurationRendering.isEmpty())
+            elementSchemaRendering.put(CONFIGURATION, elementConfigurationRendering);
 
-        childSchemasRendering.add(elementSchemaRendering);
+          childSchemasRendering.add(elementSchemaRendering);
+        }
       }
     }
 
@@ -1553,12 +1548,11 @@ public class YamlArtifactRenderer implements ArtifactRenderer<LinkedHashMap<Stri
       AnnotationValue annotationValue = annotationValueEntry.getValue();
       LinkedHashMap<String, Object> annotationRendering = new LinkedHashMap<>();
 
-      if (annotationValue instanceof LiteralAnnotationValue) {
-        LiteralAnnotationValue literalAnnotationValue = (LiteralAnnotationValue)annotationValue;
-        annotationRendering.put(VALUE, literalAnnotationValue.getValue());
-      } else if (annotationValue instanceof IriAnnotationValue) {
-        IriAnnotationValue iriAnnotationValue = (IriAnnotationValue)annotationValue;
-        annotationRendering.put(ID, iriAnnotationValue.getValue().toString());
+      switch (annotationValue) {
+        case LiteralAnnotationValue literalAnnotationValue ->
+            annotationRendering.put(VALUE, literalAnnotationValue.getValue());
+        case IriAnnotationValue iriAnnotationValue ->
+            annotationRendering.put(ID, iriAnnotationValue.getValue().toString());
       }
       annotationsRendering.put(annotationName, annotationRendering);
     }
@@ -1569,40 +1563,6 @@ public class YamlArtifactRenderer implements ArtifactRenderer<LinkedHashMap<Stri
   private String renderOffsetDateTime(OffsetDateTime offsetDateTime)
   {
     return TimestampPolicy.format(offsetDateTime);
-  }
-
-  /**
-   * Decide how to emit a numeric schema default in YAML output.
-   *
-   * <p>Returns the parsed {@link Number} (Long or BigDecimal) when the canonical string
-   * representation is round-trip-safe under SnakeYAML's auto-typing — i.e. a bare
-   * integer or a plain decimal with no leading zeros, no exponential notation, no
-   * trailing-dot weirdness. The YAML serializer then emits a bare number, which is
-   * the readable form a human would write.
-   *
-   * <p>Returns the input {@link String} unchanged for everything else. The library's
-   * YAML serializer has {@code ALWAYS_QUOTE_NUMBERS_AS_STRINGS} enabled, so a
-   * String that looks numeric stays quoted in the output — preserving its
-   * string-ness across a subsequent read (which is what the pathological forms
-   * need: a Java String "010" must not round-trip as octal Integer 8).
-   *
-   * <p>Instance values do not use this conversion: their JSON-LD {@code @value}
-   * is string-valued and YAML preserves that same scalar type.
-   */
-  private static Object renderNumericLiteralForYaml(String canonical)
-  {
-    // Plain integer: optional sign, no leading zeros except just "0".
-    if (canonical.matches("-?(0|[1-9]\\d*)")) {
-      try { return Long.parseLong(canonical); }
-      catch (NumberFormatException e) { /* fall through — out of long range */ }
-    }
-    // Plain decimal: digits, dot, digits; no leading zeros on the integer part.
-    if (canonical.matches("-?(0|[1-9]\\d*)\\.\\d+")) {
-      try { return new java.math.BigDecimal(canonical); }
-      catch (NumberFormatException e) { /* fall through */ }
-    }
-    // Anything else stays String-typed and the YAML serializer will quote it.
-    return canonical;
   }
 
   /** The pinned version triple {@code {id, effectiveDate?, declaredVersion?}}; absent version omits the

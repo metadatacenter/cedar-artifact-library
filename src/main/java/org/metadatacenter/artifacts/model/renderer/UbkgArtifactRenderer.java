@@ -1,5 +1,6 @@
 package org.metadatacenter.artifacts.model.renderer;
 
+import org.metadatacenter.artifacts.model.core.fields.constraints.BooleanValueConstraints;
 import org.metadatacenter.artifacts.model.core.fields.constraints.BranchValueConstraint;
 import org.metadatacenter.artifacts.model.core.fields.constraints.ControlledTermValueConstraints;
 import org.metadatacenter.artifacts.model.core.DurationFieldInstance;
@@ -119,23 +120,18 @@ public class UbkgArtifactRenderer implements ArtifactRenderer<UbkgRendering.Buil
     } else if (fieldSchemaArtifact.valueConstraints().isPresent()) {
       ValueConstraints valueConstraints = fieldSchemaArtifact.valueConstraints().get();
 
-      if (valueConstraints.isBooleanValueConstraint()) {
-        ubkgRenderingBuilder.withEdge(fieldUri, HAS_DATATYPE_UBKG_PREDICATE, XSD_BOOLEAN_URI);
-      } else if (valueConstraints instanceof NumericValueConstraints) {
-        NumericValueConstraints numericValueConstraints = (NumericValueConstraints)valueConstraints;
-        ubkgRenderingBuilder.withEdge(fieldUri, HAS_DATATYPE_UBKG_PREDICATE, numericValueConstraints.numberType().toUri());
-      } else if (valueConstraints instanceof TemporalValueConstraints) {
-        TemporalValueConstraints temporalValueConstraints = (TemporalValueConstraints)valueConstraints;
-        ubkgRenderingBuilder.withEdge(fieldUri, HAS_DATATYPE_UBKG_PREDICATE, temporalValueConstraints.temporalType().toUri());
-      } else if (valueConstraints instanceof ControlledTermValueConstraints) {
-        ControlledTermValueConstraints controlledTermValueConstraints = (ControlledTermValueConstraints)valueConstraints;
-        ubkgRenderingBuilder.withEdge(fieldUri, HAS_DATATYPE_UBKG_PREDICATE, XSD_ANY_URI);
+      URI datatype = switch (valueConstraints) {
+        case BooleanValueConstraints bool -> XSD_BOOLEAN_URI;
+        case NumericValueConstraints numeric -> numeric.numberType().toUri();
+        case TemporalValueConstraints temporal -> temporal.temporalType().toUri();
+        case ControlledTermValueConstraints controlledTerm -> XSD_ANY_URI;
+        default -> XSD_STRING_URI;
+      };
+      ubkgRenderingBuilder.withEdge(fieldUri, HAS_DATATYPE_UBKG_PREDICATE, datatype);
 
-        for (BranchValueConstraint branchValueConstraint : controlledTermValueConstraints.branches())
+      if (valueConstraints instanceof ControlledTermValueConstraints controlledTerm)
+        for (BranchValueConstraint branchValueConstraint : controlledTerm.branches())
           ubkgRenderingBuilder.withEdge(fieldUri, HAS_VALUESET_UBKG_PREDICATE, branchValueConstraint.uri());
-
-      } else
-        ubkgRenderingBuilder.withEdge(fieldUri, HAS_DATATYPE_UBKG_PREDICATE, XSD_STRING_URI);
     }
 
     return ubkgRenderingBuilder;

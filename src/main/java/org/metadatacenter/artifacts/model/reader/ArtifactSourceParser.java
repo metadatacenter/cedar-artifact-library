@@ -39,7 +39,7 @@ public final class ArtifactSourceParser {
       var parser = new Yaml(new SafeConstructor(loading), new Representer(dumping), dumping, loading,
           new CoreResolver());
       Node root = parser.compose(new StringReader(source));
-      Object result = new Values().read(root);
+      Object result = new Values(2L * loading.getCodePointLimit()).read(root);
       if (!(result instanceof LinkedHashMap<?, ?>)) throw new IllegalArgumentException("Expected a YAML mapping");
       @SuppressWarnings("unchecked") var map = (LinkedHashMap<String, Object>) result;
       return map;
@@ -59,9 +59,11 @@ public final class ArtifactSourceParser {
 
   /** The source text of each number and boolean a parsed YAML mapping holds, by key. */
   static Map<String, Map.Entry<Object, String>> spellings(Map<?, ?> mapping) {
-    if (mapping instanceof Mapping parsed) return parsed.spellings;
-    if (mapping instanceof YamlKeyTracking.Tracked tracked) return tracked.spellings;
-    return Map.of();
+    return switch (mapping) {
+      case Mapping parsed -> parsed.spellings;
+      case YamlKeyTracking.Tracked tracked -> tracked.spellings;
+      case null, default -> Map.of();
+    };
   }
 
   /** A YAML mapping that also keeps the source text of each number and boolean it holds. */
@@ -83,6 +85,17 @@ public final class ArtifactSourceParser {
   private static final class Values {
     private final Set<Node> active = Collections.newSetFromMap(new IdentityHashMap<>());
     private int remaining = 1_000_000;
+    private long remainingText;
+
+    Values(long textLimit) {
+      this.remainingText = textLimit;
+    }
+
+    private void chargeText(String text) {
+      remainingText -= text.length();
+      if (remainingText < 0)
+        throw new IllegalArgumentException("YAML alias expansion limit exceeded");
+    }
 
     @Nullable Object read(@Nullable Node node) {
       if (node == null) return null;
@@ -96,6 +109,7 @@ public final class ArtifactSourceParser {
             if (!Set.of(Tag.STR, Tag.NULL, Tag.BOOL, Tag.INT, Tag.FLOAT).contains(key.getTag()))
               throw new IllegalArgumentException("Unsupported artifact YAML key tag: " + key.getTag());
             String name = key.getValue();
+            chargeText(name);
             if (result.containsKey(name)) throw new IllegalArgumentException("Duplicate mapping key: " + name);
             Object value = read(pair.getValueNode());
             result.put(name, value);
@@ -111,6 +125,7 @@ public final class ArtifactSourceParser {
         }
         if (node instanceof ScalarNode scalar) {
           String value = scalar.getValue();
+          chargeText(value);
           Tag tag = scalar.getTag();
           if (Tag.STR.equals(tag)) return value;
           if (Tag.NULL.equals(tag) && value.matches("~|null|Null|NULL|")) return null;

@@ -595,47 +595,46 @@ public class YamlArtifactReader implements ArtifactReader<LinkedHashMap<String, 
       Object rawValue = entry.getValue();
       String childPath = below(path, childKey);
 
-      if (rawValue instanceof List<?>) {
-        // Multi-instance: every entry is a map, and every entry is of the first entry's kind, element
-        // or field instance. The entry point has already refused an empty list, so the list has a
-        // first entry.
-        List<?> list = (List<?>) rawValue;
-        for (int i = 0; i < list.size(); i++)
-          if (!(list.get(i) instanceof LinkedHashMap<?, ?>))
-            throw new ArtifactParseException("Expected map entries in multi-instance list", childKey,
-              childPath + "[" + i + "]");
-        boolean isElement = isElementInstanceMap((LinkedHashMap<String, Object>) list.get(0));
-        for (int i = 1; i < list.size(); i++)
-          if (isElementInstanceMap((LinkedHashMap<String, Object>) list.get(i)) != isElement)
-            throw new ArtifactParseException("A repeated child mixes element and field entries", childKey,
-              childPath + "[" + i + "]");
-        if (isElement) {
-          List<ElementInstanceArtifact> elements = new ArrayList<>();
-          for (Object e : list)
-            elements.add(readElementInstanceArtifact((LinkedHashMap<String, Object>) e, childPath));
-          acc.multiElement(childKey, elements);
-        } else {
-          List<FieldInstanceArtifact> fields = new ArrayList<>();
-          for (Object f : list)
-            fields.add(readFieldInstanceArtifact((LinkedHashMap<String, Object>) f, childPath));
-          acc.multiField(childKey, fields);
+      switch (rawValue) {
+        case List<?> list -> {
+          // Multi-instance: every entry is a map, and every entry is of the first entry's kind, element
+          // or field instance. The entry point has already refused an empty list, so the list has a
+          // first entry.
+          for (int i = 0; i < list.size(); i++)
+            if (!(list.get(i) instanceof LinkedHashMap<?, ?>))
+              throw new ArtifactParseException("Expected map entries in multi-instance list", childKey,
+                childPath + "[" + i + "]");
+          boolean isElement = isElementInstanceMap((LinkedHashMap<String, Object>) list.get(0));
+          for (int i = 1; i < list.size(); i++)
+            if (isElementInstanceMap((LinkedHashMap<String, Object>) list.get(i)) != isElement)
+              throw new ArtifactParseException("A repeated child mixes element and field entries", childKey,
+                childPath + "[" + i + "]");
+          if (isElement) {
+            List<ElementInstanceArtifact> elements = new ArrayList<>();
+            for (Object e : list)
+              elements.add(readElementInstanceArtifact((LinkedHashMap<String, Object>) e, childPath));
+            acc.multiElement(childKey, elements);
+          } else {
+            List<FieldInstanceArtifact> fields = new ArrayList<>();
+            for (Object f : list)
+              fields.add(readFieldInstanceArtifact((LinkedHashMap<String, Object>) f, childPath));
+            acc.multiField(childKey, fields);
+          }
         }
-      } else if (rawValue instanceof LinkedHashMap<?, ?>) {
-        LinkedHashMap<String, Object> mapValue = (LinkedHashMap<String, Object>) rawValue;
-        if (isElementInstanceMap(mapValue)) {
-          acc.singleElement(childKey, readElementInstanceArtifact(mapValue, childPath));
-        } else {
-          acc.singleField(childKey, readFieldInstanceArtifact(mapValue, childPath));
+        case LinkedHashMap<?, ?> ignored -> {
+          LinkedHashMap<String, Object> mapValue = (LinkedHashMap<String, Object>) rawValue;
+          if (isElementInstanceMap(mapValue)) {
+            acc.singleElement(childKey, readElementInstanceArtifact(mapValue, childPath));
+          } else {
+            acc.singleField(childKey, readFieldInstanceArtifact(mapValue, childPath));
+          }
         }
-      } else if (rawValue == null) {
         // null is never a valid value. rejectNullAndEmptyValues refuses it at the entry point, along
         // with an empty mapping ({}) and an empty list ([]), and this states the same rule locally.
         // A field slot with no value is written by leaving its key out.
-        throw new ArtifactParseException(
-          "null is not a valid child instance; omit the key of an empty field slot",
-          childKey, path);
-      } else {
-        throw new ArtifactParseException(
+        case null -> throw new ArtifactParseException(
+          "null is not a valid child instance; omit the key of an empty field slot", childKey, path);
+        default -> throw new ArtifactParseException(
           "Expected map or list value for child instance, got " + rawValue.getClass(), childKey, path);
       }
     }
@@ -876,12 +875,13 @@ public class YamlArtifactReader implements ArtifactReader<LinkedHashMap<String, 
     Object raw = sourceNode.get(fieldKey);
     if (raw == null)
       return Optional.empty();
-    if (raw instanceof String s)
-      return Optional.of(s);
-    if (raw instanceof Number || raw instanceof Boolean)
-      return Optional.of(ArtifactSourceParser.spelling(sourceNode, fieldKey).orElse(raw.toString()));
-    throw new ArtifactParseException("Expecting a scalar value (string, number, or boolean), got "
-      + raw.getClass(), fieldKey, path);
+    return switch (raw) {
+      case String text -> Optional.of(text);
+      case Object scalar when scalar instanceof Number || scalar instanceof Boolean ->
+          Optional.of(ArtifactSourceParser.spelling(sourceNode, fieldKey).orElse(scalar.toString()));
+      default -> throw new ArtifactParseException("Expecting a scalar value (string, number, or boolean), got "
+        + raw.getClass(), fieldKey, path);
+    };
   }
 
   /**
@@ -1341,7 +1341,8 @@ public class YamlArtifactReader implements ArtifactReader<LinkedHashMap<String, 
           actions, requiredValue, recommendedValue, multipleChoice, readIncludeInactive(sourceNode, path)));
     } else {
       boolean isText = fieldInputType == FieldInputType.TEXTFIELD;
-      boolean hasLength = isText || fieldInputType == FieldInputType.TEXTAREA;
+      boolean hasLength = isText || fieldInputType == FieldInputType.TEXTAREA
+        || fieldInputType == FieldInputType.EMAIL || fieldInputType == FieldInputType.PHONE_NUMBER;
       boolean isChoice = fieldInputType == FieldInputType.RADIO || fieldInputType == FieldInputType.CHECKBOX
         || fieldInputType == FieldInputType.LIST;
       Optional<Integer> minLength = hasLength ? readInteger(sourceNode, path, MIN_LENGTH) : Optional.empty();
@@ -1631,9 +1632,12 @@ public class YamlArtifactReader implements ArtifactReader<LinkedHashMap<String, 
       if (opt.isEmpty()) return Optional.empty();
       raw = opt.get();
     }
-    if (raw instanceof String) return Optional.of((String) raw);
-    if (raw instanceof Enum<?>) return Optional.of(raw.toString());
-    throw new ArtifactParseException("Expecting string or enum value, got " + raw.getClass(), fieldKey, path);
+    return switch (raw) {
+      case String text -> Optional.of(text);
+      case Enum<?> constant -> Optional.of(constant.toString());
+      default ->
+          throw new ArtifactParseException("Expecting string or enum value, got " + raw.getClass(), fieldKey, path);
+    };
   }
 
   // A number type and a temporal type match ignoring case, as each enum's fromString does.
@@ -1690,17 +1694,19 @@ public class YamlArtifactReader implements ArtifactReader<LinkedHashMap<String, 
     if (rawValue == null)
       throw new ArtifactParseException("Expecting URI field", fieldKey, path);
 
-    if (rawValue instanceof URI)
-      return (URI)rawValue;
-    else if (rawValue instanceof String) {
-      rejectEmptyUri((String)rawValue, fieldKey, path, true);
-      try {
-        return IriSyntax.uri((String)rawValue);
-      } catch (URISyntaxException e) {
-        throw new ArtifactParseException("Invalid URI " + rawValue, fieldKey, path);
+    switch (rawValue) {
+      case URI uri -> { return uri; }
+      case String text -> {
+        rejectEmptyUri(text, fieldKey, path, true);
+        try {
+          return IriSyntax.uri(text);
+        } catch (URISyntaxException e) {
+          throw new ArtifactParseException("Invalid URI " + rawValue, fieldKey, path);
+        }
       }
-    } else
-      throw new ArtifactParseException("Expecting URI or string value, got " + rawValue.getClass(), fieldKey, path);
+      default ->
+          throw new ArtifactParseException("Expecting URI or string value, got " + rawValue.getClass(), fieldKey, path);
+    }
   }
 
   /**
@@ -1744,17 +1750,19 @@ public class YamlArtifactReader implements ArtifactReader<LinkedHashMap<String, 
     if (rawValue == null)
       return Optional.empty();
 
-    if (rawValue instanceof URI)
-      return Optional.of((URI)rawValue);
-    else if (rawValue instanceof String) {
-      rejectEmptyUri((String)rawValue, fieldKey, path, false);
-      try {
-        return Optional.of(IriSyntax.uri((String)rawValue));
-      } catch (URISyntaxException e) {
-        throw new ArtifactParseException("Invalid URI " + rawValue, fieldKey, path);
+    switch (rawValue) {
+      case URI uri -> { return Optional.of(uri); }
+      case String text -> {
+        rejectEmptyUri(text, fieldKey, path, false);
+        try {
+          return Optional.of(IriSyntax.uri(text));
+        } catch (URISyntaxException e) {
+          throw new ArtifactParseException("Invalid URI " + rawValue, fieldKey, path);
+        }
       }
-    } else
-      throw new ArtifactParseException("Expecting URI or string value, got " + rawValue.getClass(), fieldKey, path);
+      default ->
+          throw new ArtifactParseException("Expecting URI or string value, got " + rawValue.getClass(), fieldKey, path);
+    }
   }
 
   /**

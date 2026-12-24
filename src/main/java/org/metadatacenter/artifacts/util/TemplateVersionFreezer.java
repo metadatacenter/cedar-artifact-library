@@ -7,12 +7,14 @@ import com.fasterxml.jackson.databind.node.ObjectNode;
 import org.metadatacenter.artifacts.model.core.fields.constraints.VersionSpec;
 
 import java.net.URI;
+import java.net.URISyntaxException;
 import java.util.Optional;
 import java.util.function.Function;
 
 /**
  * Freeze inline controlled terms at publication. Verify existing pins and reviewed current sources
- * without rewriting bound snapshots. A publishing resolver must reject unresolved required pins.
+ * without rewriting bound snapshots. A publishing resolver must reject unresolved required pins. An
+ * unpinned class entry that states no usable source or IRI is refused here, since no resolver is asked.
  */
 public final class TemplateVersionFreezer {
 
@@ -77,13 +79,8 @@ public final class TemplateVersionFreezer {
     freezeEntries(valueConstraints.get("branches"),
         e -> textValue(e, "acronym").flatMap(a -> resolver.currentVersionByAcronym(sourceSystem(e), a)));
     freezeEntries(valueConstraints.get("classes"),
-        e -> {
-          String acronym = ControlledTermVersionFreezer.classAcronym(e.path("source").asText(""));
-          if (ControlledTermVersionFreezer.reviewedSource(sourceSystem(e), acronym))
-            return resolver.currentVersionByAcronym(sourceSystem(e), acronym);
-          return textValue(e, "uri").flatMap(TemplateVersionFreezer::parseUri)
-              .flatMap(resolver::currentVersionByClassUri);
-        });
+        e -> ControlledTermVersionFreezer.currentClassVersion(classSourceSystem(e),
+            textValue(e, "source").orElse(""), classUri(e), resolver));
     freezeEntries(valueConstraints.get("valueSets"),
         e -> textValue(e, "vsCollection").flatMap(c -> resolver.currentVersionByValueSetCollection(sourceSystem(e), c)));
   }
@@ -156,13 +153,25 @@ public final class TemplateVersionFreezer {
         ? Optional.of(node.asText()) : Optional.empty();
   }
 
-  /** A malformed legacy class URI must not make publication fail; it is simply not freezable. */
-  private static Optional<URI> parseUri(String value) {
+  /** A stated source system that is not text selects no source, so it is not read as the default one. */
+  private static String classSourceSystem(ObjectNode entry) {
+    JsonNode system = entry.get("sourceSystem");
+    if (system != null && !system.isNull() && !system.isTextual())
+      throw new IllegalStateException("Malformed source system for class " + entry.path("uri").asText());
+    return sourceSystem(entry);
+  }
+
+  /** The class an entry names. Without a readable absolute IRI, no release can be shown to hold it. */
+  private static URI classUri(ObjectNode entry) {
+    String value = textValue(entry, "uri")
+        .orElseThrow(() -> new IllegalStateException("A class entry has no IRI"));
     try {
-      return Optional.of(URI.create(value));
-    } catch (IllegalArgumentException e) {
-      return Optional.empty();
+      URI uri = new URI(value);
+      if (uri.isAbsolute()) return uri;
+    } catch (URISyntaxException malformed) {
+      throw new IllegalStateException("Malformed class IRI " + value, malformed);
     }
+    throw new IllegalStateException("Malformed class IRI " + value);
   }
 
   private TemplateVersionFreezer() {}

@@ -11,9 +11,11 @@ import org.metadatacenter.artifacts.model.core.fields.constraints.ValueType;
 import org.metadatacenter.artifacts.model.core.fields.constraints.VersionSpec;
 
 import java.net.URI;
+import java.util.List;
 import java.util.Optional;
 
 import static org.junit.jupiter.api.Assertions.assertEquals;
+import static org.junit.jupiter.api.Assertions.assertThrows;
 import static org.junit.jupiter.api.Assertions.assertTrue;
 
 public class ControlledTermVersionFreezerTest {
@@ -34,7 +36,10 @@ public class ControlledTermVersionFreezerTest {
         return a.equals(acronym) ? Optional.of(v) : Optional.empty();
       }
       @Override public Optional<VersionSpec> currentVersionByClassUri(URI u) {
-        return u.equals(classUri) ? Optional.of(v) : Optional.empty();
+        throw new AssertionError("A class IRI does not identify the selected source");
+      }
+      @Override public Optional<VersionSpec> currentVersionByClass(String system, String a, URI u) {
+        return system.equals("bioportal") && a.equals(acronym) && u.equals(classUri) ? Optional.of(v) : Optional.empty();
       }
       @Override public Optional<VersionSpec> currentVersionByValueSetCollection(String c) {
         return c.equals(vsCollection) ? Optional.of(v) : Optional.empty();
@@ -100,19 +105,39 @@ public class ControlledTermVersionFreezerTest {
     assertEquals("disease", frozen.branches().get(0).name()); // other fields preserved
   }
 
-  @Test public void freezesUnpinnedClassEntryByItsClassUri() {
-    URI classUri = URI.create("http://purl.obolibrary.org/obo/DOID_9351"); // diabetes mellitus
-    ClassValueConstraint klass = new ClassValueConstraint(
-        classUri, "Human Disease Ontology (DOID)", "diabetes mellitus", "diabetes mellitus",
-        ValueType.ONTOLOGY_CLASS);
-    ControlledTermValueConstraints vc =
-        ControlledTermValueConstraints.builder().withClassValueConstraint(klass).build();
+  private static ControlledTermValueConstraints classIn(String source, URI classUri) {
+    return ControlledTermValueConstraints.builder().withClassValueConstraint(new ClassValueConstraint(
+        classUri, source, "displayed", "preferred", ValueType.ONTOLOGY_CLASS)).build();
+  }
 
-    ControlledTermValueConstraints frozen =
-        ControlledTermVersionFreezer.freeze(vc, resolver(null, classUri, null, DOID_V));
+  @Test public void freezesUnpinnedClassEntryByItsSourceAndClassUri() {
+    URI classUri = URI.create("http://purl.obolibrary.org/obo/DOID_9351"); // diabetes mellitus
+
+    ControlledTermValueConstraints frozen = ControlledTermVersionFreezer.freeze(
+        classIn("DOID", classUri), resolver("DOID", classUri, null, DOID_V));
 
     assertEquals(Optional.of(DOID_V), frozen.classes().get(0).version()); // no longer passes through
-    assertEquals("diabetes mellitus", frozen.classes().get(0).prefLabel());
+    assertEquals("preferred", frozen.classes().get(0).prefLabel());
+  }
+
+  @Test public void anImportedClassTakesItsSelectedSourcesReleaseOrNone() {
+    URI imported = URI.create("http://purl.obolibrary.org/obo/OGMS_0000024");
+    for (String source : List.of("NDDO", "https://data.bioontology.org/ontologies/NDDO",
+        "http://data.bioontology.org/ontologies/NDDO")) {
+      ClassValueConstraint pinned = ControlledTermVersionFreezer.freeze(
+          classIn(source, imported), resolver("NDDO", imported, null, DOID_V)).classes().get(0);
+      assertEquals(Optional.of(DOID_V), pinned.version());
+      assertEquals(source, pinned.source());
+      assertTrue(ControlledTermVersionFreezer.freeze(
+          classIn(source, imported), resolver("OGMS", imported, null, DOID_V)).classes().get(0).version().isEmpty());
+    }
+  }
+
+  @Test public void aClassWithoutASourceIsRefused() {
+    URI classUri = URI.create("http://purl.obolibrary.org/obo/OGMS_0000024");
+    for (String source : List.of(" ", "https://data.bioontology.org/ontologies/"))
+      assertThrows(IllegalStateException.class, () -> ControlledTermVersionFreezer.freeze(
+          classIn(source, classUri), resolver("OGMS", classUri, null, DOID_V)));
   }
 
   @Test public void freezesUnpinnedValueSetEntryByItsCollection() {

@@ -14,6 +14,7 @@ import org.metadatacenter.artifacts.model.renderer.ArtifactRenderException;
 import org.metadatacenter.artifacts.model.renderer.YamlArtifactRenderer;
 import org.metadatacenter.artifacts.model.renderer.YamlValueConstraintRenderer;
 import org.metadatacenter.artifacts.model.valueconstraint.ValueConstraintArtifact;
+import org.metadatacenter.artifacts.util.DecimalText;
 import org.metadatacenter.artifacts.util.TerminologyServerClient;
 
 import java.io.IOException;
@@ -69,6 +70,7 @@ public class YamlSerializer {
     SimpleModule module = new SimpleModule();
     module.addSerializer(Double.class, new CustomDoubleSerializer());
     module.addSerializer(Float.class, new CustomFloatSerializer());
+    module.addSerializer(BigDecimal.class, new CustomDecimalSerializer());
     YAML_OBJECT_MAPPER.registerModule(module);
     YAML_OBJECT_MAPPER_FULL_QUOTES.registerModule(module);
   }
@@ -77,6 +79,10 @@ public class YamlSerializer {
   private static class CustomDoubleSerializer extends JsonSerializer<Double> {
     @Override
     public void serialize(Double value, JsonGenerator gen, SerializerProvider serializers) throws IOException {
+      if (!Double.isFinite(value)) {
+        gen.writeNumber(value);
+        return;
+      }
       // Use BigDecimal rather than comparing against intValue(), which truncates values outside int range.
       gen.writeNumber(new BigDecimal(value.toString()).stripTrailingZeros().toPlainString());
     }
@@ -86,9 +92,21 @@ public class YamlSerializer {
   private static class CustomFloatSerializer extends JsonSerializer<Float> {
     @Override
     public void serialize(Float value, JsonGenerator gen, SerializerProvider serializers) throws IOException {
+      if (!Float.isFinite(value)) {
+        gen.writeNumber(value);
+        return;
+      }
       // Comparing a float to intValue promotes the truncated integer back to float;
       // 2147483648f then equals Integer.MAX_VALUE and used to serialize one less.
       gen.writeNumber(new BigDecimal(value.toString()).stripTrailingZeros().toPlainString());
+    }
+  }
+
+  // Jackson writes a decimal with an exponent where its scale is negative, as a bound read from 10.0 is.
+  private static class CustomDecimalSerializer extends JsonSerializer<BigDecimal> {
+    @Override
+    public void serialize(BigDecimal value, JsonGenerator gen, SerializerProvider serializers) throws IOException {
+      gen.writeNumber(DecimalText.of(value));
     }
   }
 
@@ -131,23 +149,19 @@ public class YamlSerializer {
     if (artifact == null)
       throw new ArtifactRenderException("Cannot render a null artifact as YAML");
 
-    LinkedHashMap<String, Object> yamlSerialized;
-    if (artifact instanceof ValueConstraintArtifact constraint) {
-      yamlSerialized = new YamlValueConstraintRenderer(compactYaml).renderValueConstraintArtifact(constraint);
-    } else if (artifact instanceof FieldSchemaArtifact) {
-      yamlSerialized = yamlArtifactRenderer.renderFieldSchemaArtifact((FieldSchemaArtifact) artifact);
-    } else if (artifact instanceof ElementSchemaArtifact) {
-      yamlSerialized = yamlArtifactRenderer.renderElementSchemaArtifact((ElementSchemaArtifact) artifact);
-    } else if (artifact instanceof TemplateSchemaArtifact) {
-      yamlSerialized = yamlArtifactRenderer.renderTemplateSchemaArtifact((TemplateSchemaArtifact) artifact);
-    } else if (artifact instanceof TemplateInstanceArtifact) {
-      yamlSerialized = yamlArtifactRenderer.renderTemplateInstanceArtifact((TemplateInstanceArtifact) artifact);
-    } else if (artifact instanceof ElementInstanceArtifact) {
-      yamlSerialized = yamlArtifactRenderer.renderElementInstanceArtifact((ElementInstanceArtifact) artifact);
-    } else {
-      throw new ArtifactRenderException("Unsupported artifact type for YAML rendering: " + artifact.getClass().getName());
-    }
-    return yamlSerialized;
+    return switch (artifact) {
+      case ValueConstraintArtifact constraint ->
+          new YamlValueConstraintRenderer(compactYaml).renderValueConstraintArtifact(constraint);
+      case FieldSchemaArtifact field -> yamlArtifactRenderer.renderFieldSchemaArtifact(field);
+      case ElementSchemaArtifact element -> yamlArtifactRenderer.renderElementSchemaArtifact(element);
+      case TemplateSchemaArtifact template -> yamlArtifactRenderer.renderTemplateSchemaArtifact(template);
+      case TemplateInstanceArtifact templateInstance ->
+          yamlArtifactRenderer.renderTemplateInstanceArtifact(templateInstance);
+      case ElementInstanceArtifact elementInstance ->
+          yamlArtifactRenderer.renderElementInstanceArtifact(elementInstance);
+      default ->
+          throw new ArtifactRenderException("Unsupported artifact type for YAML rendering: " + artifact.getClass().getName());
+    };
   }
 
   public static void outputYAML(Artifact artifact, boolean isCompact, boolean fullQuotes, @Nullable TerminologyServerClient terminologyServerClient) {

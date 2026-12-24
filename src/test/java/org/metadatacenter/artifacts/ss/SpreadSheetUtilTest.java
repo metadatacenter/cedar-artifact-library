@@ -80,4 +80,20 @@ class SpreadSheetUtilTest {
     for (String invalid : new String[]{"", "x"})
       assertThrows(RuntimeException.class, () -> SpreadSheetUtil.row2Number(invalid), invalid);
   }
+
+  @Test void emptySheetsSparseRowsAndNullCommentsDoNotThrow() throws IOException {
+    try (var workbook = new XSSFWorkbook()) {
+      Sheet empty = workbook.createSheet("Empty");
+      assertEquals("", SpreadSheetUtil.convertSheetToCsv(empty).toString());
+
+      Sheet sparse = workbook.createSheet("Sparse");
+      sparse.createRow(0).createCell(0).setCellValue("Col");
+      sparse.createRow(2).createCell(0).setCellValue("Val");
+      assertEquals("Col" + EOL + EOL + "Val" + EOL, SpreadSheetUtil.convertSheetToCsv(sparse).toString());
+
+      var cell = sparse.getRow(0).getCell(0);
+      SpreadSheetUtil.setCellComment(cell, null);
+      assertEquals("", cell.getCellComment().getString().getString());
+    }
+  }
 }

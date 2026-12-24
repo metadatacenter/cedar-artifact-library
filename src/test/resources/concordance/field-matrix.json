@@ -20218,6 +20218,335 @@
       "set" : null
     } ]
   }, {
+    "id" : "phone/length-none",
+    "type" : "phone",
+    "feature" : "length-none",
+    "json" : [ ],
+    "templateJson" : [ ],
+    "elementJson" : [ ],
+    "yaml" : {
+      "keep" : [ 8, 0 ],
+      "lines" : [ ]
+    },
+    "compactYaml" : {
+      "keep" : [ 5, 0 ],
+      "lines" : [ ]
+    },
+    "templateYaml" : {
+      "keep" : [ 20, 0 ],
+      "lines" : [ ]
+    },
+    "templateCompactYaml" : {
+      "keep" : [ 13, 0 ],
+      "lines" : [ ]
+    },
+    "elementYaml" : {
+      "keep" : [ 20, 0 ],
+      "lines" : [ ]
+    },
+    "elementCompactYaml" : {
+      "keep" : [ 13, 0 ],
+      "lines" : [ ]
+    },
+    "elementJsonFromYaml" : [ ],
+    "templateJsonFromYaml" : [ ],
+    "jsonFromCompactYaml" : [ ],
+    "jsonFromYaml" : [ ],
+    "templateJsonFromCompactYaml" : [ {
+      "at" : [ "properties", "property-key", "pav:version" ],
+      "remove" : true
+    }, {
+      "at" : [ "properties", "property-key", "bibo:status" ],
+      "remove" : true
+    }, {
+      "at" : [ "properties", "property-key", "@id" ],
+      "set" : null
+    } ],
+    "elementJsonFromCompactYaml" : [ {
+      "at" : [ "properties", "property-key", "pav:version" ],
+      "remove" : true
+    }, {
+      "at" : [ "properties", "property-key", "bibo:status" ],
+      "remove" : true
+    }, {
+      "at" : [ "properties", "property-key", "@id" ],
+      "set" : null
+    } ]
+  }, {
+    "id" : "phone/length-zero",
+    "type" : "phone",
+    "feature" : "length-zero",
+    "json" : [ {
+      "at" : [ "_valueConstraints", "minLength" ],
+      "set" : 0
+    }, {
+      "at" : [ "_valueConstraints", "maxLength" ],
+      "set" : 0
+    } ],
+    "templateJson" : [ {
+      "at" : [ "properties", "property-key", "_valueConstraints", "minLength" ],
+      "set" : 0
+    }, {
+      "at" : [ "properties", "property-key", "_valueConstraints", "maxLength" ],
+      "set" : 0
+    } ],
+    "elementJson" : [ {
+      "at" : [ "properties", "property-key", "_valueConstraints", "minLength" ],
+      "set" : 0
+    }, {
+      "at" : [ "properties", "property-key", "_valueConstraints", "maxLength" ],
+      "set" : 0
+    } ],
+    "yaml" : {
+      "keep" : [ 7, 1 ],
+      "lines" : [ "minLength: 0", "maxLength: 0" ]
+    },
+    "compactYaml" : {
+      "keep" : [ 4, 1 ],
+      "lines" : [ "minLength: 0", "maxLength: 0" ]
+    },
+    "templateYaml" : {
+      "keep" : [ 16, 4 ],
+      "lines" : [ "    minLength: 0", "    maxLength: 0" ]
+    },
+    "templateCompactYaml" : {
+      "keep" : [ 9, 4 ],
+      "lines" : [ "    minLength: 0", "    maxLength: 0" ]
+    },
+    "elementYaml" : {
+      "keep" : [ 16, 4 ],
+      "lines" : [ "    minLength: 0", "    maxLength: 0" ]
+    },
+    "elementCompactYaml" : {
+      "keep" : [ 9, 4 ],
+      "lines" : [ "    minLength: 0", "    maxLength: 0" ]
+    },
+    "elementJsonFromYaml" : [ ],
+    "templateJsonFromYaml" : [ ],
+    "jsonFromCompactYaml" : [ ],
+    "jsonFromYaml" : [ ],
+    "templateJsonFromCompactYaml" : [ {
+      "at" : [ "properties", "property-key", "pav:version" ],
+      "remove" : true
+    }, {
+      "at" : [ "properties", "property-key", "bibo:status" ],
+      "remove" : true
+    }, {
+      "at" : [ "properties", "property-key", "@id" ],
+      "set" : null
+    } ],
+    "elementJsonFromCompactYaml" : [ {
+      "at" : [ "properties", "property-key", "pav:version" ],
+      "remove" : true
+    }, {
+      "at" : [ "properties", "property-key", "bibo:status" ],
+      "remove" : true
+    }, {
+      "at" : [ "properties", "property-key", "@id" ],
+      "set" : null
+    } ]
+  }, {
+    "id" : "phone/length-min",
+    "type" : "phone",
+    "feature" : "length-min",
+    "json" : [ {
+      "at" : [ "_valueConstraints", "minLength" ],
+      "set" : 20
+    } ],
+    "templateJson" : [ {
+      "at" : [ "properties", "property-key", "_valueConstraints", "minLength" ],
+      "set" : 20
+    } ],
+    "elementJson" : [ {
+      "at" : [ "properties", "property-key", "_valueConstraints", "minLength" ],
+      "set" : 20
+    } ],
+    "yaml" : {
+      "keep" : [ 7, 1 ],
+      "lines" : [ "minLength: 20" ]
+    },
+    "compactYaml" : {
+      "keep" : [ 4, 1 ],
+      "lines" : [ "minLength: 20" ]
+    },
+    "templateYaml" : {
+      "keep" : [ 16, 4 ],
+      "lines" : [ "    minLength: 20" ]
+    },
+    "templateCompactYaml" : {
+      "keep" : [ 9, 4 ],
+      "lines" : [ "    minLength: 20" ]
+    },
+    "elementYaml" : {
+      "keep" : [ 16, 4 ],
+      "lines" : [ "    minLength: 20" ]
+    },
+    "elementCompactYaml" : {
+      "keep" : [ 9, 4 ],
+      "lines" : [ "    minLength: 20" ]
+    },
+    "elementJsonFromYaml" : [ ],
+    "templateJsonFromYaml" : [ ],
+    "jsonFromCompactYaml" : [ ],
+    "jsonFromYaml" : [ ],
+    "templateJsonFromCompactYaml" : [ {
+      "at" : [ "properties", "property-key", "pav:version" ],
+      "remove" : true
+    }, {
+      "at" : [ "properties", "property-key", "bibo:status" ],
+      "remove" : true
+    }, {
+      "at" : [ "properties", "property-key", "@id" ],
+      "set" : null
+    } ],
+    "elementJsonFromCompactYaml" : [ {
+      "at" : [ "properties", "property-key", "pav:version" ],
+      "remove" : true
+    }, {
+      "at" : [ "properties", "property-key", "bibo:status" ],
+      "remove" : true
+    }, {
+      "at" : [ "properties", "property-key", "@id" ],
+      "set" : null
+    } ]
+  }, {
+    "id" : "phone/length-max",
+    "type" : "phone",
+    "feature" : "length-max",
+    "json" : [ {
+      "at" : [ "_valueConstraints", "maxLength" ],
+      "set" : 500
+    } ],
+    "templateJson" : [ {
+      "at" : [ "properties", "property-key", "_valueConstraints", "maxLength" ],
+      "set" : 500
+    } ],
+    "elementJson" : [ {
+      "at" : [ "properties", "property-key", "_valueConstraints", "maxLength" ],
+      "set" : 500
+    } ],
+    "yaml" : {
+      "keep" : [ 7, 1 ],
+      "lines" : [ "maxLength: 500" ]
+    },
+    "compactYaml" : {
+      "keep" : [ 4, 1 ],
+      "lines" : [ "maxLength: 500" ]
+    },
+    "templateYaml" : {
+      "keep" : [ 16, 4 ],
+      "lines" : [ "    maxLength: 500" ]
+    },
+    "templateCompactYaml" : {
+      "keep" : [ 9, 4 ],
+      "lines" : [ "    maxLength: 500" ]
+    },
+    "elementYaml" : {
+      "keep" : [ 16, 4 ],
+      "lines" : [ "    maxLength: 500" ]
+    },
+    "elementCompactYaml" : {
+      "keep" : [ 9, 4 ],
+      "lines" : [ "    maxLength: 500" ]
+    },
+    "elementJsonFromYaml" : [ ],
+    "templateJsonFromYaml" : [ ],
+    "jsonFromCompactYaml" : [ ],
+    "jsonFromYaml" : [ ],
+    "templateJsonFromCompactYaml" : [ {
+      "at" : [ "properties", "property-key", "pav:version" ],
+      "remove" : true
+    }, {
+      "at" : [ "properties", "property-key", "bibo:status" ],
+      "remove" : true
+    }, {
+      "at" : [ "properties", "property-key", "@id" ],
+      "set" : null
+    } ],
+    "elementJsonFromCompactYaml" : [ {
+      "at" : [ "properties", "property-key", "pav:version" ],
+      "remove" : true
+    }, {
+      "at" : [ "properties", "property-key", "bibo:status" ],
+      "remove" : true
+    }, {
+      "at" : [ "properties", "property-key", "@id" ],
+      "set" : null
+    } ]
+  }, {
+    "id" : "phone/length-both",
+    "type" : "phone",
+    "feature" : "length-both",
+    "json" : [ {
+      "at" : [ "_valueConstraints", "minLength" ],
+      "set" : 20
+    }, {
+      "at" : [ "_valueConstraints", "maxLength" ],
+      "set" : 500
+    } ],
+    "templateJson" : [ {
+      "at" : [ "properties", "property-key", "_valueConstraints", "minLength" ],
+      "set" : 20
+    }, {
+      "at" : [ "properties", "property-key", "_valueConstraints", "maxLength" ],
+      "set" : 500
+    } ],
+    "elementJson" : [ {
+      "at" : [ "properties", "property-key", "_valueConstraints", "minLength" ],
+      "set" : 20
+    }, {
+      "at" : [ "properties", "property-key", "_valueConstraints", "maxLength" ],
+      "set" : 500
+    } ],
+    "yaml" : {
+      "keep" : [ 7, 1 ],
+      "lines" : [ "minLength: 20", "maxLength: 500" ]
+    },
+    "compactYaml" : {
+      "keep" : [ 4, 1 ],
+      "lines" : [ "minLength: 20", "maxLength: 500" ]
+    },
+    "templateYaml" : {
+      "keep" : [ 16, 4 ],
+      "lines" : [ "    minLength: 20", "    maxLength: 500" ]
+    },
+    "templateCompactYaml" : {
+      "keep" : [ 9, 4 ],
+      "lines" : [ "    minLength: 20", "    maxLength: 500" ]
+    },
+    "elementYaml" : {
+      "keep" : [ 16, 4 ],
+      "lines" : [ "    minLength: 20", "    maxLength: 500" ]
+    },
+    "elementCompactYaml" : {
+      "keep" : [ 9, 4 ],
+      "lines" : [ "    minLength: 20", "    maxLength: 500" ]
+    },
+    "elementJsonFromYaml" : [ ],
+    "templateJsonFromYaml" : [ ],
+    "jsonFromCompactYaml" : [ ],
+    "jsonFromYaml" : [ ],
+    "templateJsonFromCompactYaml" : [ {
+      "at" : [ "properties", "property-key", "pav:version" ],
+      "remove" : true
+    }, {
+      "at" : [ "properties", "property-key", "bibo:status" ],
+      "remove" : true
+    }, {
+      "at" : [ "properties", "property-key", "@id" ],
+      "set" : null
+    } ],
+    "elementJsonFromCompactYaml" : [ {
+      "at" : [ "properties", "property-key", "pav:version" ],
+      "remove" : true
+    }, {
+      "at" : [ "properties", "property-key", "bibo:status" ],
+      "remove" : true
+    }, {
+      "at" : [ "properties", "property-key", "@id" ],
+      "set" : null
+    } ]
+  }, {
     "id" : "phone/required",
     "type" : "phone",
     "feature" : "required",
@@ -21589,6 +21918,335 @@
     "elementCompactYaml" : {
       "keep" : [ 9, 4 ],
       "lines" : [ "    default: \"Example\"" ]
+    },
+    "elementJsonFromYaml" : [ ],
+    "templateJsonFromYaml" : [ ],
+    "jsonFromCompactYaml" : [ ],
+    "jsonFromYaml" : [ ],
+    "templateJsonFromCompactYaml" : [ {
+      "at" : [ "properties", "property-key", "pav:version" ],
+      "remove" : true
+    }, {
+      "at" : [ "properties", "property-key", "bibo:status" ],
+      "remove" : true
+    }, {
+      "at" : [ "properties", "property-key", "@id" ],
+      "set" : null
+    } ],
+    "elementJsonFromCompactYaml" : [ {
+      "at" : [ "properties", "property-key", "pav:version" ],
+      "remove" : true
+    }, {
+      "at" : [ "properties", "property-key", "bibo:status" ],
+      "remove" : true
+    }, {
+      "at" : [ "properties", "property-key", "@id" ],
+      "set" : null
+    } ]
+  }, {
+    "id" : "email/length-none",
+    "type" : "email",
+    "feature" : "length-none",
+    "json" : [ ],
+    "templateJson" : [ ],
+    "elementJson" : [ ],
+    "yaml" : {
+      "keep" : [ 8, 0 ],
+      "lines" : [ ]
+    },
+    "compactYaml" : {
+      "keep" : [ 5, 0 ],
+      "lines" : [ ]
+    },
+    "templateYaml" : {
+      "keep" : [ 20, 0 ],
+      "lines" : [ ]
+    },
+    "templateCompactYaml" : {
+      "keep" : [ 13, 0 ],
+      "lines" : [ ]
+    },
+    "elementYaml" : {
+      "keep" : [ 20, 0 ],
+      "lines" : [ ]
+    },
+    "elementCompactYaml" : {
+      "keep" : [ 13, 0 ],
+      "lines" : [ ]
+    },
+    "elementJsonFromYaml" : [ ],
+    "templateJsonFromYaml" : [ ],
+    "jsonFromCompactYaml" : [ ],
+    "jsonFromYaml" : [ ],
+    "templateJsonFromCompactYaml" : [ {
+      "at" : [ "properties", "property-key", "pav:version" ],
+      "remove" : true
+    }, {
+      "at" : [ "properties", "property-key", "bibo:status" ],
+      "remove" : true
+    }, {
+      "at" : [ "properties", "property-key", "@id" ],
+      "set" : null
+    } ],
+    "elementJsonFromCompactYaml" : [ {
+      "at" : [ "properties", "property-key", "pav:version" ],
+      "remove" : true
+    }, {
+      "at" : [ "properties", "property-key", "bibo:status" ],
+      "remove" : true
+    }, {
+      "at" : [ "properties", "property-key", "@id" ],
+      "set" : null
+    } ]
+  }, {
+    "id" : "email/length-zero",
+    "type" : "email",
+    "feature" : "length-zero",
+    "json" : [ {
+      "at" : [ "_valueConstraints", "minLength" ],
+      "set" : 0
+    }, {
+      "at" : [ "_valueConstraints", "maxLength" ],
+      "set" : 0
+    } ],
+    "templateJson" : [ {
+      "at" : [ "properties", "property-key", "_valueConstraints", "minLength" ],
+      "set" : 0
+    }, {
+      "at" : [ "properties", "property-key", "_valueConstraints", "maxLength" ],
+      "set" : 0
+    } ],
+    "elementJson" : [ {
+      "at" : [ "properties", "property-key", "_valueConstraints", "minLength" ],
+      "set" : 0
+    }, {
+      "at" : [ "properties", "property-key", "_valueConstraints", "maxLength" ],
+      "set" : 0
+    } ],
+    "yaml" : {
+      "keep" : [ 7, 1 ],
+      "lines" : [ "minLength: 0", "maxLength: 0" ]
+    },
+    "compactYaml" : {
+      "keep" : [ 4, 1 ],
+      "lines" : [ "minLength: 0", "maxLength: 0" ]
+    },
+    "templateYaml" : {
+      "keep" : [ 16, 4 ],
+      "lines" : [ "    minLength: 0", "    maxLength: 0" ]
+    },
+    "templateCompactYaml" : {
+      "keep" : [ 9, 4 ],
+      "lines" : [ "    minLength: 0", "    maxLength: 0" ]
+    },
+    "elementYaml" : {
+      "keep" : [ 16, 4 ],
+      "lines" : [ "    minLength: 0", "    maxLength: 0" ]
+    },
+    "elementCompactYaml" : {
+      "keep" : [ 9, 4 ],
+      "lines" : [ "    minLength: 0", "    maxLength: 0" ]
+    },
+    "elementJsonFromYaml" : [ ],
+    "templateJsonFromYaml" : [ ],
+    "jsonFromCompactYaml" : [ ],
+    "jsonFromYaml" : [ ],
+    "templateJsonFromCompactYaml" : [ {
+      "at" : [ "properties", "property-key", "pav:version" ],
+      "remove" : true
+    }, {
+      "at" : [ "properties", "property-key", "bibo:status" ],
+      "remove" : true
+    }, {
+      "at" : [ "properties", "property-key", "@id" ],
+      "set" : null
+    } ],
+    "elementJsonFromCompactYaml" : [ {
+      "at" : [ "properties", "property-key", "pav:version" ],
+      "remove" : true
+    }, {
+      "at" : [ "properties", "property-key", "bibo:status" ],
+      "remove" : true
+    }, {
+      "at" : [ "properties", "property-key", "@id" ],
+      "set" : null
+    } ]
+  }, {
+    "id" : "email/length-min",
+    "type" : "email",
+    "feature" : "length-min",
+    "json" : [ {
+      "at" : [ "_valueConstraints", "minLength" ],
+      "set" : 20
+    } ],
+    "templateJson" : [ {
+      "at" : [ "properties", "property-key", "_valueConstraints", "minLength" ],
+      "set" : 20
+    } ],
+    "elementJson" : [ {
+      "at" : [ "properties", "property-key", "_valueConstraints", "minLength" ],
+      "set" : 20
+    } ],
+    "yaml" : {
+      "keep" : [ 7, 1 ],
+      "lines" : [ "minLength: 20" ]
+    },
+    "compactYaml" : {
+      "keep" : [ 4, 1 ],
+      "lines" : [ "minLength: 20" ]
+    },
+    "templateYaml" : {
+      "keep" : [ 16, 4 ],
+      "lines" : [ "    minLength: 20" ]
+    },
+    "templateCompactYaml" : {
+      "keep" : [ 9, 4 ],
+      "lines" : [ "    minLength: 20" ]
+    },
+    "elementYaml" : {
+      "keep" : [ 16, 4 ],
+      "lines" : [ "    minLength: 20" ]
+    },
+    "elementCompactYaml" : {
+      "keep" : [ 9, 4 ],
+      "lines" : [ "    minLength: 20" ]
+    },
+    "elementJsonFromYaml" : [ ],
+    "templateJsonFromYaml" : [ ],
+    "jsonFromCompactYaml" : [ ],
+    "jsonFromYaml" : [ ],
+    "templateJsonFromCompactYaml" : [ {
+      "at" : [ "properties", "property-key", "pav:version" ],
+      "remove" : true
+    }, {
+      "at" : [ "properties", "property-key", "bibo:status" ],
+      "remove" : true
+    }, {
+      "at" : [ "properties", "property-key", "@id" ],
+      "set" : null
+    } ],
+    "elementJsonFromCompactYaml" : [ {
+      "at" : [ "properties", "property-key", "pav:version" ],
+      "remove" : true
+    }, {
+      "at" : [ "properties", "property-key", "bibo:status" ],
+      "remove" : true
+    }, {
+      "at" : [ "properties", "property-key", "@id" ],
+      "set" : null
+    } ]
+  }, {
+    "id" : "email/length-max",
+    "type" : "email",
+    "feature" : "length-max",
+    "json" : [ {
+      "at" : [ "_valueConstraints", "maxLength" ],
+      "set" : 500
+    } ],
+    "templateJson" : [ {
+      "at" : [ "properties", "property-key", "_valueConstraints", "maxLength" ],
+      "set" : 500
+    } ],
+    "elementJson" : [ {
+      "at" : [ "properties", "property-key", "_valueConstraints", "maxLength" ],
+      "set" : 500
+    } ],
+    "yaml" : {
+      "keep" : [ 7, 1 ],
+      "lines" : [ "maxLength: 500" ]
+    },
+    "compactYaml" : {
+      "keep" : [ 4, 1 ],
+      "lines" : [ "maxLength: 500" ]
+    },
+    "templateYaml" : {
+      "keep" : [ 16, 4 ],
+      "lines" : [ "    maxLength: 500" ]
+    },
+    "templateCompactYaml" : {
+      "keep" : [ 9, 4 ],
+      "lines" : [ "    maxLength: 500" ]
+    },
+    "elementYaml" : {
+      "keep" : [ 16, 4 ],
+      "lines" : [ "    maxLength: 500" ]
+    },
+    "elementCompactYaml" : {
+      "keep" : [ 9, 4 ],
+      "lines" : [ "    maxLength: 500" ]
+    },
+    "elementJsonFromYaml" : [ ],
+    "templateJsonFromYaml" : [ ],
+    "jsonFromCompactYaml" : [ ],
+    "jsonFromYaml" : [ ],
+    "templateJsonFromCompactYaml" : [ {
+      "at" : [ "properties", "property-key", "pav:version" ],
+      "remove" : true
+    }, {
+      "at" : [ "properties", "property-key", "bibo:status" ],
+      "remove" : true
+    }, {
+      "at" : [ "properties", "property-key", "@id" ],
+      "set" : null
+    } ],
+    "elementJsonFromCompactYaml" : [ {
+      "at" : [ "properties", "property-key", "pav:version" ],
+      "remove" : true
+    }, {
+      "at" : [ "properties", "property-key", "bibo:status" ],
+      "remove" : true
+    }, {
+      "at" : [ "properties", "property-key", "@id" ],
+      "set" : null
+    } ]
+  }, {
+    "id" : "email/length-both",
+    "type" : "email",
+    "feature" : "length-both",
+    "json" : [ {
+      "at" : [ "_valueConstraints", "minLength" ],
+      "set" : 20
+    }, {
+      "at" : [ "_valueConstraints", "maxLength" ],
+      "set" : 500
+    } ],
+    "templateJson" : [ {
+      "at" : [ "properties", "property-key", "_valueConstraints", "minLength" ],
+      "set" : 20
+    }, {
+      "at" : [ "properties", "property-key", "_valueConstraints", "maxLength" ],
+      "set" : 500
+    } ],
+    "elementJson" : [ {
+      "at" : [ "properties", "property-key", "_valueConstraints", "minLength" ],
+      "set" : 20
+    }, {
+      "at" : [ "properties", "property-key", "_valueConstraints", "maxLength" ],
+      "set" : 500
+    } ],
+    "yaml" : {
+      "keep" : [ 7, 1 ],
+      "lines" : [ "minLength: 20", "maxLength: 500" ]
+    },
+    "compactYaml" : {
+      "keep" : [ 4, 1 ],
+      "lines" : [ "minLength: 20", "maxLength: 500" ]
+    },
+    "templateYaml" : {
+      "keep" : [ 16, 4 ],
+      "lines" : [ "    minLength: 20", "    maxLength: 500" ]
+    },
+    "templateCompactYaml" : {
+      "keep" : [ 9, 4 ],
+      "lines" : [ "    minLength: 20", "    maxLength: 500" ]
+    },
+    "elementYaml" : {
+      "keep" : [ 16, 4 ],
+      "lines" : [ "    minLength: 20", "    maxLength: 500" ]
+    },
+    "elementCompactYaml" : {
+      "keep" : [ 9, 4 ],
+      "lines" : [ "    minLength: 20", "    maxLength: 500" ]
     },
     "elementJsonFromYaml" : [ ],
     "templateJsonFromYaml" : [ ],

@@ -2,6 +2,7 @@ package org.metadatacenter.artifacts.model;
 
 import com.fasterxml.jackson.databind.JsonNode;
 import com.fasterxml.jackson.databind.ObjectMapper;
+import com.fasterxml.jackson.databind.node.JsonNodeFactory;
 import com.fasterxml.jackson.databind.node.ObjectNode;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
@@ -21,7 +22,10 @@ import org.metadatacenter.model.validation.report.ValidationReport;
 
 import java.io.File;
 import java.io.IOException;
+import java.math.BigDecimal;
 import java.net.URI;
+import java.util.LinkedHashMap;
+import java.util.Map;
 import java.util.Optional;
 
 import static org.junit.jupiter.api.Assertions.assertEquals;
@@ -128,6 +132,22 @@ public class JsonArtifactRoundTripTest
     assertEquals("Contact the data steward with questions.", roundTripped.elementUi().footer().get());
   }
 
+  /** Both stand in the artifact's {@code @context}, and neither is a term it maps to an IRI. */
+  @Test public void testRoundTripSchemaArtifactsWithLanguageAndExtensions()
+  {
+    ObjectNode properties = JsonNodeFactory.instance.objectNode().put("ex:note", "a");
+    SchemaExtensions extensions =
+      new SchemaExtensions(new LinkedHashMap<>(Map.of("ex", URI.create("https://example.org/ns#"))), properties);
+    TextField field = TextField.builder().withName("Study ID").withLanguage("en").withExtensions(extensions).build();
+    ElementSchemaArtifact element = ElementSchemaArtifact.builder().withName("Subject").withLanguage("en")
+      .withExtensions(extensions).withFieldSchema(field).build();
+
+    testRoundTripFieldSchemaArtifact(field);
+    testRoundTripElementSchemaArtifact(element);
+    testRoundTripTemplateSchemaArtifact(TemplateSchemaArtifact.builder().withName("Study").withLanguage("en")
+      .withExtensions(extensions).withElementSchema(element).build());
+  }
+
   @Test public void testRoundTripFieldSchemaArtifactWithAnnotations()
   {
     Annotations annotations = Annotations.builder().withLiteralAnnotation("source", "manual").build();
@@ -175,6 +195,13 @@ public class JsonArtifactRoundTripTest
       .withNumericType(numericType).withMinValue(minValue).withMaxValue(maxValue).build();
 
     testRoundTripFieldSchemaArtifact(originalFieldSchemaArtifact);
+  }
+
+  /** The reader returns the first bound as an Integer and the second as 1.1. */
+  @Test public void testRoundTripNumericFieldWithLongAndTrailingZeroBounds()
+  {
+    testRoundTripFieldSchemaArtifact(NumericField.builder().withName("Ratio").withNumericType(XsdNumericDatatype.DECIMAL)
+      .withMinValue(0L).withMaxValue(new BigDecimal("1.10")).build());
   }
 
   @Test public void testRoundTripNumericFieldWithDoubleDefault()

@@ -4,10 +4,10 @@ import org.metadatacenter.artifacts.model.core.ControlledTermField;
 import org.metadatacenter.artifacts.model.valueconstraint.ValueConstraintModel;
 import org.metadatacenter.artifacts.model.valueconstraint.ValueConstraintRules;
 import org.metadatacenter.artifacts.model.valueconstraint.ValueConstraintRules.CodedOperand;
+import org.metadatacenter.artifacts.util.DecimalText;
 
 import org.metadatacenter.model.ModelNodeNames;
 
-import java.math.BigDecimal;
 import java.util.ArrayList;
 import java.util.LinkedHashMap;
 import java.util.List;
@@ -42,25 +42,30 @@ final class ValueConstraintRulesRenderer
   {
     LinkedHashMap<String, Object> rendering = new LinkedHashMap<>();
     rendering.put(ValueConstraintModel.DATATYPE, rules.datatype());
-    if (rules instanceof ValueConstraintRules.StringRules string) {
-      string.minLength().ifPresent(value -> rendering.put("minLength", value));
-      string.maxLength().ifPresent(value -> rendering.put("maxLength", value));
-      string.regex().ifPresent(value -> rendering.put("regex", value));
-    } else if (rules instanceof ValueConstraintRules.NumericRules numeric) {
-      numeric.unit().ifPresent(value -> rendering.put("unit", value));
-      numeric.minValue().ifPresent(value -> rendering.put("minValue", plain(value)));
-      numeric.maxValue().ifPresent(value -> rendering.put("maxValue", plain(value)));
-      numeric.decimalPlaces().ifPresent(value -> rendering.put("decimalPlaces", value));
-    } else if (rules instanceof ValueConstraintRules.TemporalRules temporal) {
-      temporal.granularity().ifPresent(value -> rendering.put("granularity", value.getText()));
-      temporal.timezoneEnabled().ifPresent(value -> rendering.put("timezoneEnabled", value));
-    } else if (rules instanceof ValueConstraintRules.DurationRules duration) {
-      duration.minValue().ifPresent(value -> rendering.put("minValue", value));
-      duration.maxValue().ifPresent(value -> rendering.put("maxValue", value));
-      duration.coarsestGranularity().ifPresent(value -> rendering.put("coarsestGranularity", value.getText()));
-      duration.finestGranularity().ifPresent(value -> rendering.put("finestGranularity", value.getText()));
-    } else if (rules instanceof ValueConstraintRules.CodedRules coded) {
-      rendering.putAll(renderCoded(coded, format));
+    switch (rules) {
+      case ValueConstraintRules.StringRules string -> {
+        string.minLength().ifPresent(value -> rendering.put("minLength", value));
+        string.maxLength().ifPresent(value -> rendering.put("maxLength", value));
+        string.regex().ifPresent(value -> rendering.put("regex", value));
+      }
+      case ValueConstraintRules.NumericRules numeric -> {
+        numeric.unit().ifPresent(value -> rendering.put("unit", value));
+        numeric.minValue().ifPresent(value -> rendering.put("minValue", DecimalText.number(value)));
+        numeric.maxValue().ifPresent(value -> rendering.put("maxValue", DecimalText.number(value)));
+        numeric.decimalPlaces().ifPresent(value -> rendering.put("decimalPlaces", value));
+      }
+      case ValueConstraintRules.TemporalRules temporal -> {
+        temporal.granularity().ifPresent(value -> rendering.put("granularity", value.getText()));
+        temporal.timezoneEnabled().ifPresent(value -> rendering.put("timezoneEnabled", value));
+      }
+      case ValueConstraintRules.DurationRules duration -> {
+        duration.minValue().ifPresent(value -> rendering.put("minValue", value));
+        duration.maxValue().ifPresent(value -> rendering.put("maxValue", value));
+        duration.coarsestGranularity().ifPresent(value -> rendering.put("coarsestGranularity", value.getText()));
+        duration.finestGranularity().ifPresent(value -> rendering.put("finestGranularity", value.getText()));
+      }
+      case ValueConstraintRules.CodedRules coded -> rendering.putAll(renderCoded(coded, format));
+      case ValueConstraintRules.BooleanRules ignored -> { }
     }
     return rendering;
   }
@@ -103,55 +108,34 @@ final class ValueConstraintRulesRenderer
     return rendering;
   }
 
-  /** A whole number as an integer and any other number as written, so that {@code 0} is not written {@code 0.0}. */
-  private static Number plain(Number value)
-  {
-    if (value instanceof Integer || value instanceof Long)
-      return value;
-    BigDecimal decimal = new BigDecimal(value.toString());
-    if (decimal.signum() == 0 || decimal.stripTrailingZeros().scale() <= 0) {
-      try {
-        return decimal.intValueExact();
-      } catch (ArithmeticException e) {
-        try {
-          return decimal.longValueExact();
-        } catch (ArithmeticException tooLarge) {
-          return decimal;
-        }
-      }
-    }
-    return value;
-  }
-
   @SuppressWarnings("unchecked")
   private static Map<String, Object> renderOperand(CodedOperand operand, Format format)
   {
-    if (operand instanceof CodedOperand.IntersectionOperand intersection) {
-      LinkedHashMap<String, Object> rendering = new LinkedHashMap<>();
-      rendering.put(TYPE, ModelNodeNames.VALUE_CONSTRAINTS_OPERAND_INTERSECTION);
-      List<Object> of = new ArrayList<>(intersection.of().size());
-      for (CodedOperand atom : intersection.of())
-        of.add(renderOperand(atom, format));
-      rendering.put(ModelNodeNames.VALUE_CONSTRAINTS_OF, of);
-      return rendering;
-    }
-    if (operand instanceof CodedOperand.ReferenceOperand reference) {
-      LinkedHashMap<String, Object> rendering = new LinkedHashMap<>();
-      rendering.put(TYPE, ModelNodeNames.VALUE_CONSTRAINTS_OPERAND_REFERENCE);
-      rendering.put(ValueConstraintModel.REFERENCE_ID, reference.reference().id().toString());
-      rendering.put(ValueConstraintModel.REFERENCE_VERSION, reference.reference().version().toString());
-      reference.resolved().ifPresent(
-        resolved -> rendering.put(ModelNodeNames.VALUE_CONSTRAINTS_RESOLVED, renderResolved(resolved, format)));
-      return rendering;
-    }
     ControlledTermField.ControlledTermFieldBuilder builder = new ControlledTermField.ControlledTermFieldBuilder()
       .withName("Value constraint entry");
-    if (operand instanceof CodedOperand.OntologyOperand ontology)
-      builder.withOntologyValueConstraint(ontology.constraint());
-    else if (operand instanceof CodedOperand.ClassOperand cls)
-      builder.withClassValueConstraint(cls.constraint());
-    else if (operand instanceof CodedOperand.BranchOperand branch)
-      builder.withBranchValueConstraint(branch.constraint());
+    switch (operand) {
+      case CodedOperand.IntersectionOperand intersection -> {
+        LinkedHashMap<String, Object> rendering = new LinkedHashMap<>();
+        rendering.put(TYPE, ModelNodeNames.VALUE_CONSTRAINTS_OPERAND_INTERSECTION);
+        List<Object> of = new ArrayList<>(intersection.of().size());
+        for (CodedOperand atom : intersection.of())
+          of.add(renderOperand(atom, format));
+        rendering.put(ModelNodeNames.VALUE_CONSTRAINTS_OF, of);
+        return rendering;
+      }
+      case CodedOperand.ReferenceOperand reference -> {
+        LinkedHashMap<String, Object> rendering = new LinkedHashMap<>();
+        rendering.put(TYPE, ModelNodeNames.VALUE_CONSTRAINTS_OPERAND_REFERENCE);
+        rendering.put(ValueConstraintModel.REFERENCE_ID, reference.reference().id().toString());
+        rendering.put(ValueConstraintModel.REFERENCE_VERSION, reference.reference().version().toString());
+        reference.resolved().ifPresent(
+          resolved -> rendering.put(ModelNodeNames.VALUE_CONSTRAINTS_RESOLVED, renderResolved(resolved, format)));
+        return rendering;
+      }
+      case CodedOperand.OntologyOperand ontology -> builder.withOntologyValueConstraint(ontology.constraint());
+      case CodedOperand.ClassOperand cls -> builder.withClassValueConstraint(cls.constraint());
+      case CodedOperand.BranchOperand branch -> builder.withBranchValueConstraint(branch.constraint());
+    }
     LinkedHashMap<String, Object> field = new YamlArtifactRenderer(true).renderFieldSchemaArtifact(builder.build());
     Object values = field.get("values");
     if (!(values instanceof List<?> list) || list.size() != 1 || !(list.get(0) instanceof Map<?, ?>))

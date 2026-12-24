@@ -346,6 +346,33 @@ public class StrictValueConstraintFreezerTest {
     assertEquals(before, doc);
   }
 
+  @Test public void anUnpinnedStandaloneClassIsNeverResolvedAndAForeignPinIsRefused() {
+    var resolver = new ControlledTermVersionFreezer.VersionResolver() {
+      @Override public Optional<VersionSpec> currentVersionByAcronym(String acronym) { throw new AssertionError(acronym); }
+      @Override public Optional<VersionSpec> currentVersionByClassUri(URI uri) { throw new AssertionError(uri); }
+      @Override public Optional<VersionSpec> currentVersionByClass(String system, String acronym, URI uri) {
+        throw new AssertionError(uri);
+      }
+      @Override public Optional<VersionSpec> currentVersionByValueSetCollection(String key) { throw new AssertionError(key); }
+    };
+    StrictValueConstraintFreezer.PinVerifier ccontOnly =
+        (system, acronym, id) -> system.equals("bioportal") && acronym.equals("CCONT") && id.equals("ccont-release");
+    ObjectNode unpinned = classOperand("CCONT", "bioportal").put("termIri", "http://www.ebi.ac.uk/efo/EFO_0001794");
+    ObjectNode pinned = unpinned.deepCopy();
+    pinned.putObject("version").put("id", "ccont-release");
+    ObjectNode doc = codedDraft(unpinned, pinned);
+    ObjectNode before = doc.deepCopy();
+    StrictValueConstraintFreezer.freeze(doc, resolver, ccontOnly);
+    assertEquals(before, doc);
+
+    ObjectNode foreign = unpinned.deepCopy();
+    foreign.putObject("version").put("id", "efo-release");
+    ObjectNode refused = codedDraft(foreign);
+    ObjectNode refusedBefore = refused.deepCopy();
+    assertThrows(IllegalStateException.class, () -> StrictValueConstraintFreezer.freeze(refused, resolver, ccontOnly));
+    assertEquals(refusedBefore, refused);
+  }
+
   @Test public void stringAndNumericValueConstraintsAreNoOpsWithoutTerminologyCalls() {
     AtomicInteger calls = new AtomicInteger();
     ControlledTermVersionFreezer.VersionResolver countingResolver =

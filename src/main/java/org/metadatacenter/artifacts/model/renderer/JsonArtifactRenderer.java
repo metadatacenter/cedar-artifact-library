@@ -8,10 +8,12 @@ import com.fasterxml.jackson.databind.node.ObjectNode;
 import com.fasterxml.jackson.datatype.jdk8.Jdk8Module;
 import org.metadatacenter.artifacts.model.core.AnnotationValue;
 import org.metadatacenter.artifacts.model.core.Annotations;
+import org.metadatacenter.artifacts.model.core.ChildSchemaArtifact;
 import org.metadatacenter.artifacts.model.core.ElementInstanceArtifact;
 import org.metadatacenter.artifacts.model.core.ElementSchemaArtifact;
 import org.metadatacenter.artifacts.model.core.BooleanFieldInstance;
 import org.metadatacenter.artifacts.model.core.FieldInstanceArtifact;
+import org.metadatacenter.artifacts.model.core.ParentSchemaArtifact;
 import org.metadatacenter.artifacts.model.core.TermProvenance;
 import org.metadatacenter.model.validation.TermProvenancePolicy;
 import org.metadatacenter.artifacts.model.core.FieldSchemaArtifact;
@@ -27,12 +29,14 @@ import org.metadatacenter.artifacts.model.core.TemplateInstanceArtifact;
 import org.metadatacenter.artifacts.model.core.TemplateSchemaArtifact;
 import org.metadatacenter.artifacts.model.core.Version;
 import org.metadatacenter.artifacts.model.core.fields.constraints.ControlledTermValueConstraints;
+import org.metadatacenter.artifacts.model.core.fields.constraints.NumericValueConstraints;
 import org.metadatacenter.artifacts.model.core.fields.constraints.ValueConstraints;
 import org.metadatacenter.artifacts.model.tools.InstanceInflater;
 import org.metadatacenter.artifacts.model.valueconstraint.ModelVersions;
 import org.metadatacenter.artifacts.model.valueconstraint.ValueConstraintBinding;
 import org.metadatacenter.artifacts.model.valueconstraint.ValueConstraintFailure;
 import org.metadatacenter.artifacts.model.valueconstraint.ValueConstraintModel;
+import org.metadatacenter.artifacts.util.DecimalText;
 import org.metadatacenter.model.ModelNodeNames;
 
 import java.net.URI;
@@ -86,6 +90,8 @@ import static org.metadatacenter.model.ModelNodeNames.VALUE_CONSTRAINTS;
 import static org.metadatacenter.model.ModelNodeNames.VALUE_CONSTRAINTS_BRANCHES;
 import static org.metadatacenter.model.ModelNodeNames.VALUE_CONSTRAINTS_CLASSES;
 import static org.metadatacenter.model.ModelNodeNames.VALUE_CONSTRAINTS_INCLUDE_INACTIVE;
+import static org.metadatacenter.model.ModelNodeNames.VALUE_CONSTRAINTS_MAX_NUMBER_VALUE;
+import static org.metadatacenter.model.ModelNodeNames.VALUE_CONSTRAINTS_MIN_NUMBER_VALUE;
 import static org.metadatacenter.model.ModelNodeNames.VALUE_CONSTRAINTS_MULTIPLE_CHOICE;
 import static org.metadatacenter.model.ModelNodeNames.VALUE_CONSTRAINTS_ONTOLOGIES;
 import static org.metadatacenter.model.ModelNodeNames.VALUE_CONSTRAINTS_RECOMMENDED_VALUE;
@@ -168,33 +174,7 @@ public class JsonArtifactRenderer implements ArtifactRenderer<ObjectNode> {
     }
 
     // TODO Think about moving this to renderTemplateSchemaArtifactPropertiesJsonSchemaSpecification above
-    for (String childKey : templateSchemaArtifact.templateUi().order()) {
-      if (templateSchemaArtifact.isField(childKey)) {
-        FieldSchemaArtifact childFieldSchemaArtifact = templateSchemaArtifact.getFieldSchemaArtifact(childKey);
-
-        if (childFieldSchemaArtifact.isMultiple() && !childFieldSchemaArtifact.isAttributeValue()) {
-          rendering.withObject("/" + JSON_SCHEMA_PROPERTIES).put(childKey, renderJsonSchemaArrayWrapperSpecification(
-              renderFieldSchemaArtifact(childFieldSchemaArtifact.name(), childFieldSchemaArtifact),
-              childFieldSchemaArtifact.startingOccurrences(), childFieldSchemaArtifact.maxItems()));
-        } else {
-          rendering.withObject("/" + JSON_SCHEMA_PROPERTIES)
-              .put(childKey, renderFieldSchemaArtifact(childFieldSchemaArtifact.name(), childFieldSchemaArtifact));
-        }
-
-      } else if (templateSchemaArtifact.isElement(childKey)) {
-        ElementSchemaArtifact childElementSchemaArtifact = templateSchemaArtifact.getElementSchemaArtifact(childKey);
-
-        if (childElementSchemaArtifact.isMultiple()) {
-          rendering.withObject("/" + JSON_SCHEMA_PROPERTIES).put(childKey,
-              renderJsonSchemaArrayWrapperSpecification(renderElementSchemaArtifact(childElementSchemaArtifact),
-                  childElementSchemaArtifact.startingOccurrences(), childElementSchemaArtifact.maxItems()));
-        } else {
-          rendering.withObject("/" + JSON_SCHEMA_PROPERTIES)
-              .put(childKey, renderElementSchemaArtifact(childElementSchemaArtifact));
-        }
-
-      } // TODO Use typesafe switch on ChildSchemaArtifact when available
-    }
+    addChildSchemas(templateSchemaArtifact, rendering);
 
     addCoreSchemaOrgRendering(templateSchemaArtifact, rendering);
     addProvenanceRendering(templateSchemaArtifact, rendering);
@@ -212,6 +192,27 @@ public class JsonArtifactRenderer implements ArtifactRenderer<ObjectNode> {
 
     addSchemaExtensions(templateSchemaArtifact, rendering);
     return rendering;
+  }
+
+  /** Adds each ordered child's schema to the parent's properties, in an array wrapper when the child is multiple. */
+  private void addChildSchemas(ParentSchemaArtifact parentSchemaArtifact, ObjectNode rendering) {
+    for (String childKey : parentSchemaArtifact.getUi().order()) {
+      ChildSchemaArtifact child = parentSchemaArtifact.getChildSchemas().get(childKey);
+      if (child == null) {
+        continue;
+      }
+      ObjectNode childRendering = switch (child) {
+        case FieldSchemaArtifact field -> renderFieldSchemaArtifact(field.name(), field);
+        case ElementSchemaArtifact element -> renderElementSchemaArtifact(element);
+      };
+      boolean wrapped = switch (child) {
+        case FieldSchemaArtifact field -> field.isMultiple() && !field.isAttributeValue();
+        case ElementSchemaArtifact element -> element.isMultiple();
+      };
+      rendering.withObject("/" + JSON_SCHEMA_PROPERTIES).put(childKey, wrapped
+          ? renderJsonSchemaArrayWrapperSpecification(childRendering, child.startingOccurrences(), child.maxItems())
+          : childRendering);
+    }
   }
 
   /**
@@ -266,33 +267,7 @@ public class JsonArtifactRenderer implements ArtifactRenderer<ObjectNode> {
       rendering.put(ANNOTATIONS, renderAnnotations(elementSchemaArtifact.annotations().get()));
     }
 
-    for (String childKey : elementSchemaArtifact.elementUi().order()) {
-      if (elementSchemaArtifact.isField(childKey)) {
-        FieldSchemaArtifact childFieldSchemaArtifact = elementSchemaArtifact.getFieldSchemaArtifact(childKey);
-
-        if (childFieldSchemaArtifact.isMultiple() && !childFieldSchemaArtifact.isAttributeValue()) {
-          rendering.withObject("/" + JSON_SCHEMA_PROPERTIES).put(childKey, renderJsonSchemaArrayWrapperSpecification(
-              renderFieldSchemaArtifact(childFieldSchemaArtifact.name(), childFieldSchemaArtifact),
-              childFieldSchemaArtifact.startingOccurrences(), childFieldSchemaArtifact.maxItems()));
-        } else {
-          rendering.withObject("/" + JSON_SCHEMA_PROPERTIES)
-              .put(childKey, renderFieldSchemaArtifact(childFieldSchemaArtifact.name(), childFieldSchemaArtifact));
-        }
-
-      } else if (elementSchemaArtifact.isElement(childKey)) {
-        ElementSchemaArtifact childElementSchemaArtifact = elementSchemaArtifact.getElementSchemaArtifact(childKey);
-
-        if (childElementSchemaArtifact.isMultiple()) {
-          rendering.withObject("/" + JSON_SCHEMA_PROPERTIES).put(childKey,
-              renderJsonSchemaArrayWrapperSpecification(renderElementSchemaArtifact(childElementSchemaArtifact),
-                  childElementSchemaArtifact.startingOccurrences(), childElementSchemaArtifact.maxItems()));
-        } else {
-          rendering.withObject("/" + JSON_SCHEMA_PROPERTIES)
-              .put(childKey, renderElementSchemaArtifact(childElementSchemaArtifact));
-        }
-
-      }  // TODO Use typesafe switch on ChildSchemaArtifact when available
-    }
+    addChildSchemas(elementSchemaArtifact, rendering);
 
     addCoreSchemaOrgRendering(elementSchemaArtifact, rendering);
     addProvenanceRendering(elementSchemaArtifact, rendering);
@@ -429,6 +404,12 @@ public class JsonArtifactRenderer implements ArtifactRenderer<ObjectNode> {
       if (fieldSchemaArtifact.valueConstraints().isPresent()) {
         ValueConstraints valueConstraints = fieldSchemaArtifact.valueConstraints().get();
         ObjectNode valueConstraintRendering = MAPPER.valueToTree(valueConstraints);
+        if (valueConstraints instanceof NumericValueConstraints numeric) {
+          numeric.minValue().ifPresent(value -> valueConstraintRendering
+            .set(VALUE_CONSTRAINTS_MIN_NUMBER_VALUE, MAPPER.valueToTree(DecimalText.number(value))));
+          numeric.maxValue().ifPresent(value -> valueConstraintRendering
+            .set(VALUE_CONSTRAINTS_MAX_NUMBER_VALUE, MAPPER.valueToTree(DecimalText.number(value))));
+        }
         if (valueConstraints instanceof ControlledTermValueConstraints coded && coded.isComposed())
           renderComposedSnapshot(coded, valueConstraintRendering);
 
@@ -690,36 +671,39 @@ public class JsonArtifactRenderer implements ArtifactRenderer<ObjectNode> {
   private ObjectNode renderFieldInstanceArtifact(FieldInstanceArtifact fieldInstanceArtifact) {
     ObjectNode objectNode = MAPPER.createObjectNode();
 
-    if (fieldInstanceArtifact instanceof IriFieldInstance) {
-      if (fieldInstanceArtifact.jsonLdId().isPresent()) {
-        objectNode.put(JSON_LD_ID, fieldInstanceArtifact.jsonLdIdIri().orElseThrow());
+    switch (fieldInstanceArtifact) {
+      case IriFieldInstance ignored -> {
+        if (fieldInstanceArtifact.jsonLdId().isPresent()) {
+          objectNode.put(JSON_LD_ID, fieldInstanceArtifact.jsonLdIdIri().orElseThrow());
+        }
       }
-
-    } else if (fieldInstanceArtifact instanceof BooleanFieldInstance answer) {
-      objectNode.put(JSON_LD_VALUE, answer.booleanValue().orElse(null));
-    } else if (fieldInstanceArtifact instanceof LiteralFieldInstance) {
-      if (fieldInstanceArtifact.jsonLdValue().isEmpty()) {
-        objectNode.putNull(JSON_LD_VALUE);
-      } else if (fieldInstanceArtifact.jsonLdValue() == null) { // @value is explicitly null
-        objectNode.putNull(JSON_LD_VALUE);
-      } else {
-        objectNode.put(JSON_LD_VALUE, fieldInstanceArtifact.jsonLdValue().get().toString());
+      case BooleanFieldInstance answer -> objectNode.put(JSON_LD_VALUE, answer.booleanValue().orElse(null));
+      case LiteralFieldInstance ignored -> {
+        if (fieldInstanceArtifact.jsonLdValue().isEmpty()) {
+          objectNode.putNull(JSON_LD_VALUE);
+        } else if (fieldInstanceArtifact.jsonLdValue() == null) { // @value is explicitly null
+          objectNode.putNull(JSON_LD_VALUE);
+        } else {
+          objectNode.put(JSON_LD_VALUE, fieldInstanceArtifact.jsonLdValue().get().toString());
+        }
       }
-    } else { // No type given so some guessing involved
-      if (fieldInstanceArtifact.jsonLdId().isPresent()) {
-        objectNode.put(JSON_LD_ID, fieldInstanceArtifact.jsonLdIdIri().orElseThrow());
-      } else if (fieldInstanceArtifact.jsonLdValue() == null) { // @value is explicitly null
-        objectNode.putNull(JSON_LD_VALUE);
-      } else if (fieldInstanceArtifact.jsonLdValue().isPresent()) {
-        objectNode.put(JSON_LD_VALUE, fieldInstanceArtifact.jsonLdValue().get().toString());
-      } else if (fieldInstanceArtifact.carriesValueKey()) {
-        // jsonLdValue() is Optional.empty() on the generic FieldInstanceArtifact the JsonArtifactReader
-        // produces when it reads an instance with no template to say what kind each field is. The
-        // document wrote an @value key, so this is an unfilled literal field, whose sub-schema requires
-        // one ('required: [@value]').
-        objectNode.putNull(JSON_LD_VALUE);
-      } // The document wrote {}: an unfilled controlled-term or link field, whose sub-schema allows no
-        // @value at all. Rendering one here made the instance invalid against its own template.
+      default -> {
+        // No type given so some guessing involved
+        if (fieldInstanceArtifact.jsonLdId().isPresent()) {
+          objectNode.put(JSON_LD_ID, fieldInstanceArtifact.jsonLdIdIri().orElseThrow());
+        } else if (fieldInstanceArtifact.jsonLdValue() == null) { // @value is explicitly null
+          objectNode.putNull(JSON_LD_VALUE);
+        } else if (fieldInstanceArtifact.jsonLdValue().isPresent()) {
+          objectNode.put(JSON_LD_VALUE, fieldInstanceArtifact.jsonLdValue().get().toString());
+        } else if (fieldInstanceArtifact.carriesValueKey()) {
+          // jsonLdValue() is Optional.empty() on the generic FieldInstanceArtifact the JsonArtifactReader
+          // produces when it reads an instance with no template to say what kind each field is. The
+          // document wrote an @value key, so this is an unfilled literal field, whose sub-schema requires
+          // one ('required: [@value]').
+          objectNode.putNull(JSON_LD_VALUE);
+        } // The document wrote {}: an unfilled controlled-term or link field, whose sub-schema allows no
+          // @value at all. Rendering one here made the instance invalid against its own template.
+      }
     }
 
     // A stated null the stored template requires is kept, where the model holds no value for the key.
@@ -1006,16 +990,17 @@ public class JsonArtifactRenderer implements ArtifactRenderer<ObjectNode> {
       String annotationName = annotationValueEntry.getKey();
       AnnotationValue annotationValue = annotationValueEntry.getValue();
 
-      if (annotationValue instanceof LiteralAnnotationValue) {
-        LiteralAnnotationValue literalAnnotationValue = (LiteralAnnotationValue) annotationValue;
-        ObjectNode annotationValueNode = MAPPER.createObjectNode();
-        annotationValueNode.put(JSON_LD_VALUE, literalAnnotationValue.getValue());
-        rendering.put(annotationName, annotationValueNode);
-      } else if (annotationValue instanceof IriAnnotationValue) {
-        IriAnnotationValue iriAnnotationValue = (IriAnnotationValue) annotationValue;
-        ObjectNode annotationValueNode = MAPPER.createObjectNode();
-        annotationValueNode.put(JSON_LD_ID, renderUri(iriAnnotationValue.getValue()));
-        rendering.put(annotationName, annotationValueNode);
+      switch (annotationValue) {
+        case LiteralAnnotationValue literalAnnotationValue -> {
+          ObjectNode annotationValueNode = MAPPER.createObjectNode();
+          annotationValueNode.put(JSON_LD_VALUE, literalAnnotationValue.getValue());
+          rendering.put(annotationName, annotationValueNode);
+        }
+        case IriAnnotationValue iriAnnotationValue -> {
+          ObjectNode annotationValueNode = MAPPER.createObjectNode();
+          annotationValueNode.put(JSON_LD_ID, renderUri(iriAnnotationValue.getValue()));
+          rendering.put(annotationName, annotationValueNode);
+        }
       }
     }
 

@@ -34,13 +34,10 @@ public final class ModelVersions
   /** Whether the artifact is, or holds at any depth, a field with a binding. */
   public static boolean holdsBinding(SchemaArtifact artifact)
   {
-    if (artifact instanceof FieldSchemaArtifact field)
-      return field.valueConstraintBinding().isPresent();
-    if (artifact instanceof ParentSchemaArtifact parent) {
-      for (ChildSchemaArtifact child : parent.getChildSchemas().values())
-        if (holdsBinding(child))
-          return true;
-    }
-    return false;
+    return switch (artifact) {
+      case FieldSchemaArtifact field -> field.valueConstraintBinding().isPresent();
+      case ParentSchemaArtifact parent -> parent.getChildSchemas().values().stream().anyMatch(ModelVersions::holdsBinding);
+      case null, default -> false;
+    };
   }
 }
