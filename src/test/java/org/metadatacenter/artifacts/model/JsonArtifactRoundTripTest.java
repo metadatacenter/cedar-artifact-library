@@ -21,6 +21,7 @@ import org.metadatacenter.model.validation.report.ValidationReport;
 
 import java.io.File;
 import java.io.IOException;
+import java.math.BigDecimal;
 import java.net.URI;
 import java.util.Optional;
 
@@ -175,6 +176,13 @@ public class JsonArtifactRoundTripTest
       .withNumericType(numericType).withMinValue(minValue).withMaxValue(maxValue).build();
 
     testRoundTripFieldSchemaArtifact(originalFieldSchemaArtifact);
+  }
+
+  /** The reader returns the first bound as an Integer and the second as 1.1. */
+  @Test public void testRoundTripNumericFieldWithLongAndTrailingZeroBounds()
+  {
+    testRoundTripFieldSchemaArtifact(NumericField.builder().withName("Ratio").withNumericType(XsdNumericDatatype.DECIMAL)
+      .withMinValue(0L).withMaxValue(new BigDecimal("1.10")).build());
   }
 
   @Test public void testRoundTripNumericFieldWithDoubleDefault()
