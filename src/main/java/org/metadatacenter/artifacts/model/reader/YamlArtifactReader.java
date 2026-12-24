@@ -1341,7 +1341,8 @@ public class YamlArtifactReader implements ArtifactReader<LinkedHashMap<String, 
           actions, requiredValue, recommendedValue, multipleChoice, readIncludeInactive(sourceNode, path)));
     } else {
       boolean isText = fieldInputType == FieldInputType.TEXTFIELD;
-      boolean hasLength = isText || fieldInputType == FieldInputType.TEXTAREA;
+      boolean hasLength = isText || fieldInputType == FieldInputType.TEXTAREA
+        || fieldInputType == FieldInputType.EMAIL || fieldInputType == FieldInputType.PHONE_NUMBER;
       boolean isChoice = fieldInputType == FieldInputType.RADIO || fieldInputType == FieldInputType.CHECKBOX
         || fieldInputType == FieldInputType.LIST;
       Optional<Integer> minLength = hasLength ? readInteger(sourceNode, path, MIN_LENGTH) : Optional.empty();

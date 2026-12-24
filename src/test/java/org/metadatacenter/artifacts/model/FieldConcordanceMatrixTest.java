@@ -94,7 +94,8 @@ public class FieldConcordanceMatrixTest {
    */
   private static List<String> settings(FieldSchemaArtifactBuilder<?> b) {
     List<String> settings = new ArrayList<>();
-    if (b instanceof TextField.TextFieldBuilder || b instanceof TextAreaField.TextAreaFieldBuilder)
+    if (b instanceof TextField.TextFieldBuilder || b instanceof TextAreaField.TextAreaFieldBuilder
+        || b instanceof EmailField.EmailFieldBuilder || b instanceof PhoneNumberField.PhoneNumberFieldBuilder)
       settings.addAll(List.of("length-none", "length-zero", "length-min", "length-max", "length-both"));
     if (b instanceof TextField.TextFieldBuilder) settings.add("regex");
     if (b instanceof NumericField.NumericFieldBuilder) settings.addAll(List.of("numericBounds", "decimalPlaces", "unit"));
@@ -181,6 +182,12 @@ public class FieldConcordanceMatrixTest {
         if (min != null) t.withMinLength(min);
         if (max != null) t.withMaxLength(max);
       } else if (b instanceof TextAreaField.TextAreaFieldBuilder t) {
+        if (min != null) t.withMinLength(min);
+        if (max != null) t.withMaxLength(max);
+      } else if (b instanceof EmailField.EmailFieldBuilder t) {
+        if (min != null) t.withMinLength(min);
+        if (max != null) t.withMaxLength(max);
+      } else if (b instanceof PhoneNumberField.PhoneNumberFieldBuilder t) {
         if (min != null) t.withMinLength(min);
         if (max != null) t.withMaxLength(max);
       }
