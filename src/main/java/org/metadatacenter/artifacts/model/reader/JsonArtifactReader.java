@@ -20,6 +20,7 @@ import org.metadatacenter.artifacts.model.core.IriAnnotationValue;
 import org.metadatacenter.artifacts.model.core.LiteralAnnotationValue;
 import org.metadatacenter.artifacts.model.core.ReservedNames;
 import org.metadatacenter.artifacts.model.core.SchemaArtifact;
+import org.metadatacenter.artifacts.model.core.SchemaExtensions;
 import org.metadatacenter.artifacts.model.core.StoredValueRequirements;
 import org.metadatacenter.artifacts.model.core.Status;
 import org.metadatacenter.artifacts.model.core.TemplateInstanceArtifact;
@@ -165,6 +166,17 @@ public class JsonArtifactReader implements ArtifactReader<ObjectNode> {
     return readTemplateSchemaArtifact(sourceNode, "");
   }
 
+  /**
+   * The terms a schema artifact's {@code @context} maps to IRIs. The context also states the artifact's
+   * language and its extension prefixes, which the model holds as its language and its extensions.
+   */
+  private static LinkedHashMap<String, URI> readSchemaContext(ObjectNode sourceNode, String path) {
+    LinkedHashMap<String, URI> context = readString2UriMap(sourceNode, path, JSON_LD_CONTEXT);
+    context.remove(JSON_LD_LANGUAGE);
+    context.keySet().removeIf(SchemaExtensions::isExtensionPrefix);
+    return context;
+  }
+
   /** True for the top-level artifact's path; recursive child reads use a deeper path. */
   private static boolean isRootPath(String path) {
     return path.isEmpty() || "/".equals(path);
@@ -300,7 +312,7 @@ public class JsonArtifactReader implements ArtifactReader<ObjectNode> {
   }
 
   private TemplateSchemaArtifact readTemplateSchemaArtifact(ObjectNode sourceNode, String path) {
-    LinkedHashMap<String, URI> jsonLdContext = readString2UriMap(sourceNode, path, JSON_LD_CONTEXT);
+    LinkedHashMap<String, URI> jsonLdContext = readSchemaContext(sourceNode, path);
     List<URI> jsonLdTypes = readUriArray(sourceNode, path, JSON_LD_TYPE);
     Optional<URI> jsonLdId = readSchemaJsonLdId(sourceNode, path);
     List<URI> instanceJsonLdType = readInstanceJsonLdTypes(sourceNode, path);
@@ -352,7 +364,7 @@ public class JsonArtifactReader implements ArtifactReader<ObjectNode> {
   private ElementSchemaArtifact readElementSchemaArtifact(ObjectNode sourceNode, String path, String childKey,
                                                           boolean isMultiInstance, Optional<Integer> minItems,
                                                           Optional<Integer> maxItems, Optional<URI> propertyUri) {
-    LinkedHashMap<String, URI> jsonLdContext = readString2UriMap(sourceNode, path, JSON_LD_CONTEXT);
+    LinkedHashMap<String, URI> jsonLdContext = readSchemaContext(sourceNode, path);
     List<URI> jsonLdTypes = readUriArray(sourceNode, path, JSON_LD_TYPE);
     Optional<URI> jsonLdId = readSchemaJsonLdId(sourceNode, path);
     List<URI> instanceJsonLdType = readInstanceJsonLdTypes(sourceNode, path);
@@ -407,7 +419,7 @@ public class JsonArtifactReader implements ArtifactReader<ObjectNode> {
                                                       boolean isMultiInstance, boolean isStandalone,
                                                       Optional<Integer> minItems, Optional<Integer> maxItems,
                                                       Optional<URI> propertyUri) {
-    LinkedHashMap<String, URI> jsonLdContext = readString2UriMap(sourceNode, path, JSON_LD_CONTEXT);
+    LinkedHashMap<String, URI> jsonLdContext = readSchemaContext(sourceNode, path);
     List<URI> jsonLdTypes = readUriArray(sourceNode, path, JSON_LD_TYPE);
     Optional<URI> jsonLdId = readSchemaJsonLdId(sourceNode, path);
     Optional<URI> createdBy = readUri(sourceNode, path, PAV_CREATED_BY);

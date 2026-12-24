@@ -2,6 +2,7 @@ package org.metadatacenter.artifacts.model;
 
 import com.fasterxml.jackson.databind.JsonNode;
 import com.fasterxml.jackson.databind.ObjectMapper;
+import com.fasterxml.jackson.databind.node.JsonNodeFactory;
 import com.fasterxml.jackson.databind.node.ObjectNode;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
@@ -23,6 +24,8 @@ import java.io.File;
 import java.io.IOException;
 import java.math.BigDecimal;
 import java.net.URI;
+import java.util.LinkedHashMap;
+import java.util.Map;
 import java.util.Optional;
 
 import static org.junit.jupiter.api.Assertions.assertEquals;
@@ -127,6 +130,22 @@ public class JsonArtifactRoundTripTest
       jsonArtifactRenderer.renderElementSchemaArtifact(original));
     assertEquals("Fill this section from the study protocol.", roundTripped.elementUi().header().get());
     assertEquals("Contact the data steward with questions.", roundTripped.elementUi().footer().get());
+  }
+
+  /** Both stand in the artifact's {@code @context}, and neither is a term it maps to an IRI. */
+  @Test public void testRoundTripSchemaArtifactsWithLanguageAndExtensions()
+  {
+    ObjectNode properties = JsonNodeFactory.instance.objectNode().put("ex:note", "a");
+    SchemaExtensions extensions =
+      new SchemaExtensions(new LinkedHashMap<>(Map.of("ex", URI.create("https://example.org/ns#"))), properties);
+    TextField field = TextField.builder().withName("Study ID").withLanguage("en").withExtensions(extensions).build();
+    ElementSchemaArtifact element = ElementSchemaArtifact.builder().withName("Subject").withLanguage("en")
+      .withExtensions(extensions).withFieldSchema(field).build();
+
+    testRoundTripFieldSchemaArtifact(field);
+    testRoundTripElementSchemaArtifact(element);
+    testRoundTripTemplateSchemaArtifact(TemplateSchemaArtifact.builder().withName("Study").withLanguage("en")
+      .withExtensions(extensions).withElementSchema(element).build());
   }
 
   @Test public void testRoundTripFieldSchemaArtifactWithAnnotations()
