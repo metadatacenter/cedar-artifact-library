@@ -59,9 +59,11 @@ public final class ArtifactSourceParser {
 
   /** The source text of each number and boolean a parsed YAML mapping holds, by key. */
   static Map<String, Map.Entry<Object, String>> spellings(Map<?, ?> mapping) {
-    if (mapping instanceof Mapping parsed) return parsed.spellings;
-    if (mapping instanceof YamlKeyTracking.Tracked tracked) return tracked.spellings;
-    return Map.of();
+    return switch (mapping) {
+      case Mapping parsed -> parsed.spellings;
+      case YamlKeyTracking.Tracked tracked -> tracked.spellings;
+      case null, default -> Map.of();
+    };
   }
 
   /** A YAML mapping that also keeps the source text of each number and boolean it holds. */

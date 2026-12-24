@@ -55,30 +55,36 @@ final class YamlKeyTracking
 
   private static void askedKeys(Object node, String pointer, Map<String, Set<String>> asked)
   {
-    if (node instanceof Tracked tracked) {
-      asked.put(pointer, new java.util.TreeSet<>(tracked.used));
-      untracked(() -> tracked.forEach((key, value) -> askedKeys(value, pointer + "/" + key.replace("~", "~0")
-        .replace("/", "~1"), asked)));
-    } else if (node instanceof List<?> list) {
-      for (int i = 0; i < list.size(); i++)
-        askedKeys(list.get(i), pointer + "/" + i, asked);
+    switch (node) {
+      case Tracked tracked -> {
+        asked.put(pointer, new java.util.TreeSet<>(tracked.used));
+        untracked(() -> tracked.forEach((key, value) -> askedKeys(value, pointer + "/" + key.replace("~", "~0")
+          .replace("/", "~1"), asked)));
+      }
+      case List<?> list -> {
+        for (int i = 0; i < list.size(); i++)
+          askedKeys(list.get(i), pointer + "/" + i, asked);
+      }
+      case null, default -> { }
     }
   }
 
   private static Object copy(Object node)
   {
-    if (node instanceof Map<?, ?> map) {
-      Tracked tracked = new Tracked(ArtifactSourceParser.spellings(map));
-      map.forEach((key, value) -> tracked.put(String.valueOf(key), copy(value)));
-      return tracked;
-    }
-    if (node instanceof List<?> list) {
-      List<Object> copied = new ArrayList<>(list.size());
-      for (Object item : list)
-        copied.add(copy(item));
-      return copied;
-    }
-    return node;
+    return switch (node) {
+      case Map<?, ?> map -> {
+        Tracked tracked = new Tracked(ArtifactSourceParser.spellings(map));
+        map.forEach((key, value) -> tracked.put(String.valueOf(key), copy(value)));
+        yield tracked;
+      }
+      case List<?> list -> {
+        List<Object> copied = new ArrayList<>(list.size());
+        for (Object item : list)
+          copied.add(copy(item));
+        yield copied;
+      }
+      case null, default -> node;
+    };
   }
 
   /** Run {@code work} without counting the keys it reads, for a walk that checks values rather than reading them. */

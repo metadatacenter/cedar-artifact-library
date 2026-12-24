@@ -1128,21 +1128,21 @@ public class YamlArtifactRenderer implements ArtifactRenderer<LinkedHashMap<Stri
   private void renderCoreValueConstraints(ValueConstraints valueConstraints, FieldUi fieldUi,
     LinkedHashMap<String, Object> rendering)
   {
-    if (valueConstraints instanceof BooleanValueConstraints bool) {
-      rendering.putAll(ValueConstraintRulesRenderer.render(bool.rules()));
-    } else if (valueConstraints instanceof DurationValueConstraints duration) {
-      rendering.putAll(ValueConstraintRulesRenderer.render(duration.rules()));
-    } else if (valueConstraints instanceof NumericValueConstraints) {
-      NumericValueConstraints numericValueConstraints = (NumericValueConstraints)valueConstraints;
-      rendering.put(DATATYPE, numericValueConstraints.numberType().toString());
-    } else if (valueConstraints instanceof TemporalValueConstraints) {
-      TemporalValueConstraints temporalValueConstraints = (TemporalValueConstraints)valueConstraints;
-      rendering.put(DATATYPE, temporalValueConstraints.temporalType().toString());
-      rendering.put(GRANULARITY, fieldUi.asTemporalFieldUi().temporalGranularity().toString());
-    } else if (valueConstraints instanceof ControlledTermValueConstraints controlledTerm) {
-      rendering.put(DATATYPE, IRI);
-      if (controlledTerm.includeInactive())
-        rendering.put(INCLUDE_INACTIVE, true);
+    switch (valueConstraints) {
+      case BooleanValueConstraints bool -> rendering.putAll(ValueConstraintRulesRenderer.render(bool.rules()));
+      case DurationValueConstraints duration -> rendering.putAll(ValueConstraintRulesRenderer.render(duration.rules()));
+      case NumericValueConstraints numericValueConstraints ->
+          rendering.put(DATATYPE, numericValueConstraints.numberType().toString());
+      case TemporalValueConstraints temporalValueConstraints -> {
+        rendering.put(DATATYPE, temporalValueConstraints.temporalType().toString());
+        rendering.put(GRANULARITY, fieldUi.asTemporalFieldUi().temporalGranularity().toString());
+      }
+      case ControlledTermValueConstraints controlledTerm -> {
+        rendering.put(DATATYPE, IRI);
+        if (controlledTerm.includeInactive())
+          rendering.put(INCLUDE_INACTIVE, true);
+      }
+      default -> { }
     }
 
     if (valueConstraints.defaultValue().isPresent()) {
@@ -1220,26 +1220,27 @@ public class YamlArtifactRenderer implements ArtifactRenderer<LinkedHashMap<Stri
       String childKey = childSchemaArtifactEntry.getKey();
       ChildSchemaArtifact childSchemaArtifact = childSchemaArtifactEntry.getValue();
 
-      if (childSchemaArtifact instanceof FieldSchemaArtifact) {
-        FieldSchemaArtifact fieldSchemaArtifact = (FieldSchemaArtifact)childSchemaArtifact;
-        LinkedHashMap<String, Object> fieldSchemaRendering = renderFieldSchemaArtifact(childKey, fieldSchemaArtifact);
+      switch (childSchemaArtifact) {
+        case FieldSchemaArtifact fieldSchemaArtifact -> {
+          LinkedHashMap<String, Object> fieldSchemaRendering = renderFieldSchemaArtifact(childKey, fieldSchemaArtifact);
 
-        LinkedHashMap<String, Object> fieldConfigurationRendering = renderFieldConfiguration(parentSchemaArtifact,
-          childKey, fieldSchemaArtifact);
-        if (!fieldConfigurationRendering.isEmpty())
-          fieldSchemaRendering.put(CONFIGURATION, fieldConfigurationRendering);
+          LinkedHashMap<String, Object> fieldConfigurationRendering = renderFieldConfiguration(parentSchemaArtifact,
+            childKey, fieldSchemaArtifact);
+          if (!fieldConfigurationRendering.isEmpty())
+            fieldSchemaRendering.put(CONFIGURATION, fieldConfigurationRendering);
 
-        childSchemasRendering.add(fieldSchemaRendering);
-      } else if (childSchemaArtifact instanceof ElementSchemaArtifact) {
-        ElementSchemaArtifact elementSchemaArtifact = (ElementSchemaArtifact)childSchemaArtifact;
-        LinkedHashMap<String, Object> elementSchemaRendering = renderElementSchemaArtifact(childKey,
-          elementSchemaArtifact);
-        LinkedHashMap<String, Object> elementConfigurationRendering = renderElementConfiguration(parentSchemaArtifact,
-          childKey, elementSchemaArtifact);
-        if (!elementConfigurationRendering.isEmpty())
-          elementSchemaRendering.put(CONFIGURATION, elementConfigurationRendering);
+          childSchemasRendering.add(fieldSchemaRendering);
+        }
+        case ElementSchemaArtifact elementSchemaArtifact -> {
+          LinkedHashMap<String, Object> elementSchemaRendering = renderElementSchemaArtifact(childKey,
+            elementSchemaArtifact);
+          LinkedHashMap<String, Object> elementConfigurationRendering = renderElementConfiguration(parentSchemaArtifact,
+            childKey, elementSchemaArtifact);
+          if (!elementConfigurationRendering.isEmpty())
+            elementSchemaRendering.put(CONFIGURATION, elementConfigurationRendering);
 
-        childSchemasRendering.add(elementSchemaRendering);
+          childSchemasRendering.add(elementSchemaRendering);
+        }
       }
     }
 
@@ -1553,12 +1554,11 @@ public class YamlArtifactRenderer implements ArtifactRenderer<LinkedHashMap<Stri
       AnnotationValue annotationValue = annotationValueEntry.getValue();
       LinkedHashMap<String, Object> annotationRendering = new LinkedHashMap<>();
 
-      if (annotationValue instanceof LiteralAnnotationValue) {
-        LiteralAnnotationValue literalAnnotationValue = (LiteralAnnotationValue)annotationValue;
-        annotationRendering.put(VALUE, literalAnnotationValue.getValue());
-      } else if (annotationValue instanceof IriAnnotationValue) {
-        IriAnnotationValue iriAnnotationValue = (IriAnnotationValue)annotationValue;
-        annotationRendering.put(ID, iriAnnotationValue.getValue().toString());
+      switch (annotationValue) {
+        case LiteralAnnotationValue literalAnnotationValue ->
+            annotationRendering.put(VALUE, literalAnnotationValue.getValue());
+        case IriAnnotationValue iriAnnotationValue ->
+            annotationRendering.put(ID, iriAnnotationValue.getValue().toString());
       }
       annotationsRendering.put(annotationName, annotationRendering);
     }

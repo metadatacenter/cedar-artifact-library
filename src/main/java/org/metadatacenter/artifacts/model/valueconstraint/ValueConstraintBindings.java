@@ -54,17 +54,15 @@ public final class ValueConstraintBindings
   /** The bindable kind of a field, or empty for a field type that has no mapping to a value constraint. */
   public static Optional<BindableKind> kindOf(FieldSchemaArtifact field)
   {
-    if (field instanceof ControlledTermField)
-      return Optional.of(BindableKind.CONTROLLED_TERM);
-    if (field instanceof NumericField)
-      return Optional.of(BindableKind.NUMERIC);
-    if (field instanceof TextField)
-      return Optional.of(BindableKind.TEXT);
-    if (field instanceof BooleanField) return Optional.of(BindableKind.BOOLEAN);
-    if (field instanceof DurationField) return Optional.of(BindableKind.DURATION);
-    if (field instanceof TemporalField)
-      return Optional.of(BindableKind.TEMPORAL);
-    return Optional.empty();
+    return switch (field) {
+      case ControlledTermField ignored -> Optional.of(BindableKind.CONTROLLED_TERM);
+      case NumericField ignored -> Optional.of(BindableKind.NUMERIC);
+      case TextField ignored -> Optional.of(BindableKind.TEXT);
+      case BooleanField ignored -> Optional.of(BindableKind.BOOLEAN);
+      case DurationField ignored -> Optional.of(BindableKind.DURATION);
+      case TemporalField ignored -> Optional.of(BindableKind.TEMPORAL);
+      default -> Optional.empty();
+    };
   }
 
   /** Whether the rules a definition states suit the kind of field binding to it. */

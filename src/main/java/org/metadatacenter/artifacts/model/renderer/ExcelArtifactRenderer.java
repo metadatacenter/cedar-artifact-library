@@ -224,52 +224,50 @@ public class ExcelArtifactRenderer {
     if (fieldUi.isBoolean()) return "Enter TRUE or FALSE.";
     // Only some fields have validation constraints that we can create messages for
     if (valueConstraints.isPresent()) {
-      if (valueConstraints.get() instanceof TextValueConstraints) {
-        TextValueConstraints textValueConstraints = (TextValueConstraints) valueConstraints.get();
-
-        if (textValueConstraints.minLength().isPresent()) {
-          Integer minLength = textValueConstraints.minLength().get();
-          if (textValueConstraints.maxLength().isPresent()) { // Minimum length present, maximum length present
-            Integer maxLength = textValueConstraints.maxLength().get();
-            return "Value should have a minimum of " + minLength + " characters and a maximum of " + maxLength;
-          } else { // Minimum length present, maximum length not present
-            return "Value should have a minimum of " + minLength + " characters";
-          }
-        } else {
-          if (textValueConstraints.maxLength().isPresent()) { // Minimum length not present, maximum length present
-            Integer maxLength = textValueConstraints.maxLength().get();
-            return "Value should have a maximum of " + maxLength + " characters";
-          } else { // Minimum length not present, maximum length not present
-            return "";
-          }
-        }
-      } else if (valueConstraints.get() instanceof NumericValueConstraints) {
-        NumericValueConstraints numericValueConstraints = (NumericValueConstraints) valueConstraints.get();
-        if (numericValueConstraints.minValue().isPresent()) {
-          Number minValue = numericValueConstraints.minValue().get();
-          if (numericValueConstraints.maxValue().isPresent()) { // Minimum present, maximum present
-            Number maxValue = numericValueConstraints.maxValue().get();
-            return "Value should be between " + minValue + " and " + maxValue;
-          } else { // Minimum present, maximum not present
-            return "Value should be at least " + minValue;
-          }
-        } else {
-          if (numericValueConstraints.maxValue().isPresent()) { // Maximum present, minimum not present
-            Number maxValue = numericValueConstraints.maxValue().get();
-            return "Value should be at most " + maxValue;
-          } else { // Maximum not present, minimum not present
-            return "Value should be a number";
+      switch (valueConstraints.get()) {
+        case TextValueConstraints textValueConstraints -> {
+          if (textValueConstraints.minLength().isPresent()) {
+            Integer minLength = textValueConstraints.minLength().get();
+            if (textValueConstraints.maxLength().isPresent()) { // Minimum length present, maximum length present
+              Integer maxLength = textValueConstraints.maxLength().get();
+              return "Value should have a minimum of " + minLength + " characters and a maximum of " + maxLength;
+            } else { // Minimum length present, maximum length not present
+              return "Value should have a minimum of " + minLength + " characters";
+            }
+          } else {
+            if (textValueConstraints.maxLength().isPresent()) { // Minimum length not present, maximum length present
+              Integer maxLength = textValueConstraints.maxLength().get();
+              return "Value should have a maximum of " + maxLength + " characters";
+            } else { // Minimum length not present, maximum length not present
+              return "";
+            }
           }
         }
-      } else if (valueConstraints.get() instanceof TemporalValueConstraints) {
-        TemporalValueConstraints temporalValueConstraints = (TemporalValueConstraints) valueConstraints.get();
-        TemporalFieldUi temporalFieldUi = fieldUi.asTemporalFieldUi(); // TODO Temporary until we use typed switch
-        XsdTemporalDatatype temporalType = temporalValueConstraints.temporalType();
-        return getTemporalFormatString(fieldKey, temporalType, temporalFieldUi.temporalGranularity(),
-            temporalFieldUi.inputTimeFormat());
-
-      } else {
-        return "";
+        case NumericValueConstraints numericValueConstraints -> {
+          if (numericValueConstraints.minValue().isPresent()) {
+            Number minValue = numericValueConstraints.minValue().get();
+            if (numericValueConstraints.maxValue().isPresent()) { // Minimum present, maximum present
+              Number maxValue = numericValueConstraints.maxValue().get();
+              return "Value should be between " + minValue + " and " + maxValue;
+            } else { // Minimum present, maximum not present
+              return "Value should be at least " + minValue;
+            }
+          } else {
+            if (numericValueConstraints.maxValue().isPresent()) { // Maximum present, minimum not present
+              Number maxValue = numericValueConstraints.maxValue().get();
+              return "Value should be at most " + maxValue;
+            } else { // Maximum not present, minimum not present
+              return "Value should be a number";
+            }
+          }
+        }
+        case TemporalValueConstraints temporalValueConstraints -> {
+          TemporalFieldUi temporalFieldUi = fieldUi.asTemporalFieldUi();
+          XsdTemporalDatatype temporalType = temporalValueConstraints.temporalType();
+          return getTemporalFormatString(fieldKey, temporalType, temporalFieldUi.temporalGranularity(),
+              temporalFieldUi.inputTimeFormat());
+        }
+        default -> { return ""; }
       }
     } else {
       return "";
@@ -466,39 +464,24 @@ public class ExcelArtifactRenderer {
   }
 
   private LinkedHashMap<String, String> getPossibleValues(Optional<ValueConstraints> valueConstraints) {
-    if (valueConstraints.isPresent()) {
-      LinkedHashMap<String, String> possibleValues = new LinkedHashMap<>();
+    LinkedHashMap<String, String> possibleValues = new LinkedHashMap<>();
 
-      if (valueConstraints.get() instanceof TextValueConstraints) {
-        TextValueConstraints textValueConstraints = (TextValueConstraints) valueConstraints.get(); // TODO Use
-        // typesafe switch
-
-        List<String> labels = textValueConstraints.literals().stream().map(LiteralValueConstraint::label).toList();
-
-        for (String label : labels) {
-          possibleValues.put(label, "");
+    switch (valueConstraints.orElse(null)) {
+      case TextValueConstraints text -> {
+        for (LiteralValueConstraint literal : text.literals()) {
+          possibleValues.put(literal.label(), "");
         }
       }
-
-      if (valueConstraints.get() instanceof ControlledTermValueConstraints) {
-        ControlledTermValueConstraints controlledTermValueConstraints =
-            (ControlledTermValueConstraints) valueConstraints.get();
-
-        if (controlledTermValueConstraints.hasExplicitConstraints()) {
-          List<TerminologyValue> ontologyBasedValues =
-              terminologyServerClient.getValuesFromTerminologyServer(controlledTermValueConstraints);
-
-          // A spreadsheet dropdown offers labels, so values sharing a label collapse to one entry here
-          for (TerminologyValue ontologyBasedValue : ontologyBasedValues) {
-            possibleValues.put(ontologyBasedValue.prefLabel(), ontologyBasedValue.uri().toString());
-          }
+      case ControlledTermValueConstraints controlledTerm when controlledTerm.hasExplicitConstraints() -> {
+        // A spreadsheet dropdown offers labels, so values sharing a label collapse to one entry here
+        for (TerminologyValue value : terminologyServerClient.getValuesFromTerminologyServer(controlledTerm)) {
+          possibleValues.put(value.prefLabel(), value.uri().toString());
         }
       }
-
-      return possibleValues;
-    } else {
-      return new LinkedHashMap<>();
+      case null, default -> { }
     }
+
+    return possibleValues;
   }
 
 
@@ -524,27 +507,15 @@ public class ExcelArtifactRenderer {
     } else if (fieldInputType == FieldInputType.LIST || fieldInputType == FieldInputType.RADIO || fieldInputType == FieldInputType.CHECKBOX) {
       return DataValidationConstraint.ValidationType.FORMULA;
     } else if (fieldInputType == FieldInputType.TEXTFIELD) {
-
-      if (valueConstraints.isPresent() && (valueConstraints.get() instanceof TextValueConstraints)) {
-        TextValueConstraints textValueConstraints = (TextValueConstraints) valueConstraints.get(); // TODO Use
-        // typesafe switch
-        if (!textValueConstraints.literals().isEmpty()) {
-          return DataValidationConstraint.ValidationType.FORMULA;
-        } else if (textValueConstraints.minLength().isPresent() || textValueConstraints.maxLength().isPresent()) {
-          return DataValidationConstraint.ValidationType.TEXT_LENGTH;
-        } else {
-          return DataValidationConstraint.ValidationType.ANY;
-        }
-      } else if (valueConstraints.isPresent() && (valueConstraints.get() instanceof ControlledTermValueConstraints)) {
-        return DataValidationConstraint.ValidationType.FORMULA;
-      } else {
-        return DataValidationConstraint.ValidationType.ANY;
-      }
-
+      return switch (valueConstraints.orElse(null)) {
+        case TextValueConstraints text when !text.literals().isEmpty() -> DataValidationConstraint.ValidationType.FORMULA;
+        case TextValueConstraints text when text.minLength().isPresent() || text.maxLength().isPresent() ->
+            DataValidationConstraint.ValidationType.TEXT_LENGTH;
+        case ControlledTermValueConstraints controlledTerm -> DataValidationConstraint.ValidationType.FORMULA;
+        case null, default -> DataValidationConstraint.ValidationType.ANY;
+      };
     } else if (fieldInputType == FieldInputType.NUMERIC) {
-      if (valueConstraints.isPresent() && (valueConstraints.get() instanceof NumericValueConstraints)) { // TODO Use
-        // typesafe switch
-        NumericValueConstraints numericValueConstraints = (NumericValueConstraints) valueConstraints.get();
+      if (valueConstraints.orElse(null) instanceof NumericValueConstraints numericValueConstraints) {
         XsdNumericDatatype numericType = numericValueConstraints.numberType();
 
         if (numericType == XsdNumericDatatype.DECIMAL || numericType == XsdNumericDatatype.DOUBLE || numericType == XsdNumericDatatype.FLOAT) {

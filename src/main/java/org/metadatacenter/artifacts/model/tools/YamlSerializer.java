@@ -139,23 +139,19 @@ public class YamlSerializer {
     if (artifact == null)
       throw new ArtifactRenderException("Cannot render a null artifact as YAML");
 
-    LinkedHashMap<String, Object> yamlSerialized;
-    if (artifact instanceof ValueConstraintArtifact constraint) {
-      yamlSerialized = new YamlValueConstraintRenderer(compactYaml).renderValueConstraintArtifact(constraint);
-    } else if (artifact instanceof FieldSchemaArtifact) {
-      yamlSerialized = yamlArtifactRenderer.renderFieldSchemaArtifact((FieldSchemaArtifact) artifact);
-    } else if (artifact instanceof ElementSchemaArtifact) {
-      yamlSerialized = yamlArtifactRenderer.renderElementSchemaArtifact((ElementSchemaArtifact) artifact);
-    } else if (artifact instanceof TemplateSchemaArtifact) {
-      yamlSerialized = yamlArtifactRenderer.renderTemplateSchemaArtifact((TemplateSchemaArtifact) artifact);
-    } else if (artifact instanceof TemplateInstanceArtifact) {
-      yamlSerialized = yamlArtifactRenderer.renderTemplateInstanceArtifact((TemplateInstanceArtifact) artifact);
-    } else if (artifact instanceof ElementInstanceArtifact) {
-      yamlSerialized = yamlArtifactRenderer.renderElementInstanceArtifact((ElementInstanceArtifact) artifact);
-    } else {
-      throw new ArtifactRenderException("Unsupported artifact type for YAML rendering: " + artifact.getClass().getName());
-    }
-    return yamlSerialized;
+    return switch (artifact) {
+      case ValueConstraintArtifact constraint ->
+          new YamlValueConstraintRenderer(compactYaml).renderValueConstraintArtifact(constraint);
+      case FieldSchemaArtifact field -> yamlArtifactRenderer.renderFieldSchemaArtifact(field);
+      case ElementSchemaArtifact element -> yamlArtifactRenderer.renderElementSchemaArtifact(element);
+      case TemplateSchemaArtifact template -> yamlArtifactRenderer.renderTemplateSchemaArtifact(template);
+      case TemplateInstanceArtifact templateInstance ->
+          yamlArtifactRenderer.renderTemplateInstanceArtifact(templateInstance);
+      case ElementInstanceArtifact elementInstance ->
+          yamlArtifactRenderer.renderElementInstanceArtifact(elementInstance);
+      default ->
+          throw new ArtifactRenderException("Unsupported artifact type for YAML rendering: " + artifact.getClass().getName());
+    };
   }
 
   public static void outputYAML(Artifact artifact, boolean isCompact, boolean fullQuotes, @Nullable TerminologyServerClient terminologyServerClient) {
