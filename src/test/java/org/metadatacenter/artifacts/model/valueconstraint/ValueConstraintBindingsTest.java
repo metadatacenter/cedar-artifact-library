@@ -145,6 +145,7 @@ class ValueConstraintBindingsTest
     ControlledTermValueConstraints withAction = ControlledTermValueConstraints.builder(entries)
       .withValueConstraintsAction(new ControlledTermValueConstraintsAction.Builder()
         .withTermUri(NEURON.uri()).withSource("CL").withType(ValueType.ONTOLOGY_CLASS)
+        .withSourceUri(URI.create("https://data.bioontology.org/ontologies/CL"))
         .withAction(ValueConstraintsActionType.DELETE).build())
       .build();
 

@@ -72,7 +72,8 @@ public class ControlledTermValueConstraintsTest
     URI termUri = URI.create("https://purl.org/datacite/v4.4/TranslatedTitle");
     ControlledTermValueConstraintsAction action = new ControlledTermValueConstraintsAction.Builder()
       .withTermUri(termUri).withSource("DATACITE-VOCAB").withType(ValueType.ONTOLOGY_CLASS)
-      .withAction(ValueConstraintsActionType.MOVE).build();
+      .withAction(ValueConstraintsActionType.MOVE)
+      .withSourceUri(URI.create("https://data.bioontology.org/ontologies/DATACITE-VOCAB")).build();
 
     URI defaultUri = URI.create("https://example.com/disease/1");
     String defaultLabel = "Diabetes";

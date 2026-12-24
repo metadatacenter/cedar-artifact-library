@@ -229,11 +229,13 @@ public sealed interface ControlledTermField extends FieldSchemaArtifact
       return this;
     }
 
+    /** Adds an action that states no position, which a deletion does not need. */
     public ControlledTermFieldBuilder withValueConstraintsAction(URI termUri, String source, ValueType type,
-      ValueConstraintsActionType action)
+      ValueConstraintsActionType action, URI sourceUri)
     {
       valueConstraintsBuilder.withValueConstraintsAction(
-        new ControlledTermValueConstraintsAction(termUri, source, type, action, Optional.empty(), Optional.empty()));
+        new ControlledTermValueConstraintsAction(termUri, source, type, action, Optional.of(sourceUri),
+          Optional.empty()));
       return this;
     }
 

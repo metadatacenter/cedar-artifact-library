@@ -7,8 +7,10 @@ import org.metadatacenter.artifacts.model.valueconstraint.ValueConstraintExcepti
 import org.metadatacenter.artifacts.model.valueconstraint.ValueConstraintFailure;
 import org.metadatacenter.artifacts.model.valueconstraint.ValueConstraintRules.CodedOperand;
 import org.metadatacenter.artifacts.model.valueconstraint.ValueConstraintRules.CodedRules;
+import org.metadatacenter.model.validation.IriReference;
 
 import java.net.URI;
+import java.net.URISyntaxException;
 import java.util.ArrayList;
 import java.util.List;
 import java.util.Optional;
@@ -153,8 +155,19 @@ public non-sealed interface ControlledTermValueConstraints extends ValueConstrai
       return this;
     }
 
+    /**
+     * Adds a value set. A collection that cannot be written as an IRI reference is refused, because the
+     * validator refuses the field that holds it. A bare acronym is a reference, so it is accepted.
+     */
     public ControlledTermValueConstraintsBuilder withValueSetValueConstraint(ValueSetValueConstraint constraint)
     {
+      try {
+        IriReference.toUri(constraint.vsCollection());
+      } catch (URISyntaxException e) {
+        throw new IllegalArgumentException(
+          "value-set collection \"" + constraint.vsCollection() + "\" passed to builder is not an IRI reference", e);
+      }
+
       valueSets.add(constraint);
       return this;
     }
@@ -171,8 +184,13 @@ public non-sealed interface ControlledTermValueConstraints extends ValueConstrai
       return this;
     }
 
+    /** Adds an action. An action with no source IRI is refused, because the validator requires one. */
     public ControlledTermValueConstraintsBuilder withValueConstraintsAction(ControlledTermValueConstraintsAction action)
     {
+      if (action.sourceUri().isEmpty())
+        throw new IllegalArgumentException(
+          "controlled-term action on " + action.termUri() + " passed to builder has no source IRI");
+
       actions.add(action);
       return this;
     }

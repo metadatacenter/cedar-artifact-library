@@ -14,6 +14,7 @@ import java.util.Optional;
 import org.jspecify.annotations.Nullable;
 
 import static org.metadatacenter.model.ModelNodeNames.SCHEMA_ORG_NAME;
+import static org.metadatacenter.model.ModelNodeNames.STATIC_FIELD_SCHEMA_ARTIFACT_TYPE_URI;
 import static org.metadatacenter.model.ModelNodeNames.UI;
 
 public abstract sealed class FieldSchemaArtifactBuilder<SELF extends FieldSchemaArtifactBuilder<SELF>>
@@ -258,8 +259,18 @@ public abstract sealed class FieldSchemaArtifactBuilder<SELF extends FieldSchema
       throw new IllegalArgumentException("null alternate labels passed to builder");
     }
 
+    if (!mayRepeatAlternateLabels()) {
+      BuilderChecks.requireDistinctAlternateLabels(alternateLabels);
+    }
+
     this.alternateLabels = alternateLabels;
     return self();
+  }
+
+  /** Whether the validator lets this type of field state an alternate label twice. */
+  private boolean mayRepeatAlternateLabels() {
+    return this instanceof AttributeValueField.AttributeValueFieldBuilder
+      || jsonLdTypes.contains(STATIC_FIELD_SCHEMA_ARTIFACT_TYPE_URI);
   }
 
   public SELF withVersion(Version version) {

@@ -111,7 +111,7 @@ final class ValueGenerator
     return new VersionSpec(text(), optional(4, this::text), optional(4, this::text));
   }
 
-  /** A name with a line break is left out, because the validator refuses an annotation that has one. */
+  /** A name with a line break is left out, because a template's builder refuses one, as the validator does. */
   Annotations annotations()
   {
     Annotations.Builder annotations = Annotations.builder();

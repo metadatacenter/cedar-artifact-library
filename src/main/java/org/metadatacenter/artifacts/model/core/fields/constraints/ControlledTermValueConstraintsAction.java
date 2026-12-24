@@ -73,8 +73,12 @@ public record ControlledTermValueConstraintsAction(URI termUri, String source,
             return this;
         }
 
+        /** Refuses an action with no source IRI, because the validator requires one. */
         public ControlledTermValueConstraintsAction build()
         {
+            if (sourceUri.isEmpty())
+                throw new IllegalStateException("controlled-term action on " + termUri + " has no source IRI");
+
             return new ControlledTermValueConstraintsAction(requireBuilderValue(this, termUri, VALUE_CONSTRAINTS_TERM_URI),
               requireBuilderValue(this, source, VALUE_CONSTRAINTS_SOURCE), Objects.requireNonNull(type, "type must not be null"),
               Objects.requireNonNull(action, "action must not be null"), sourceUri, to);

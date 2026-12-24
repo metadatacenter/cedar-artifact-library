@@ -70,11 +70,9 @@ import java.util.function.Predicate;
 /**
  * Generates templates, elements and fields of every field type, with settings the validator accepts.
  *
- * <p>Some of what the builders take is left out. The validator refuses a child whose name contains a dot or
- * begins with {@code @} or {@code $}, a repeated alternate label, a controlled-term action with no source IRI,
- * and an attribute-value field that is hidden or placed on the line of the field before it. A greatest number
- * of values of zero means there is none, and both writers leave it out. Fields bound to a published value
- * constraint are left out, because their rules belong to the revision they are bound to and not to the field.
+ * <p>Two things the builders take are left out. A greatest number of values of zero means there is none, and
+ * both writers leave it out. Fields bound to a published value constraint are left out, because their rules
+ * belong to the revision they are bound to and not to the field.
  */
 final class SchemaGenerator
 {

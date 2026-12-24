@@ -142,7 +142,19 @@ public class FieldConcordanceMatrixTest {
     return feature.equals(name) || feature.equals("allMetadata") && !name.equals("published") && !name.equals("schemaText");
   }
 
+  /**
+   * An attribute-value field with a display setting its builder refuses. The validator refuses it too,
+   * but a stored one can still be read and written, and both libraries must do that alike.
+   */
+  private static FieldSchemaArtifact storedAttributeValue(Supplier<FieldSchemaArtifactBuilder<?>> factory, String setting) {
+    ObjectNode json = JSON.renderFieldSchemaArtifact(build(factory, "baseline"));
+    ((ObjectNode) json.at("/items/_ui")).put(setting, true);
+    return new JsonArtifactReader().readFieldSchemaArtifact(json);
+  }
+
   private static FieldSchemaArtifact build(Supplier<FieldSchemaArtifactBuilder<?>> factory, String feature) {
+    if (factory.get() instanceof AttributeValueField.AttributeValueFieldBuilder && Set.of("hidden", "continuePreviousLine").contains(feature))
+      return storedAttributeValue(factory, feature);
     var b = factory.get().withName("Field").withDescription(feature.equals("emptyDescription") ? "" : "Field help")
       .withJsonLdId(URI.create("https://example.org/fields/field"));
     if (has(feature, "identifier")) b.withIdentifier("ID-42");
