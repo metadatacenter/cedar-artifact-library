@@ -52,7 +52,7 @@ record FooFieldRecord(/* artifact components */) implements FooField {}
 
 ## Principle 3: Records for data, sealed interfaces for closed hierarchies
 
-All artifacts are immutable records (Java 17+). All hierarchies that need exhaustive
+All artifacts are immutable records (Java 21). All hierarchies that need exhaustive
 treatment (`LiteralFieldInstance`, `IriFieldInstance`, every value-constraint type) are
 sealed.
 

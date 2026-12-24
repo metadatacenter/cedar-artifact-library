@@ -8,9 +8,9 @@ import org.metadatacenter.artifacts.model.tools.YamlSerializer;
 import java.math.BigDecimal;
 import static org.junit.jupiter.api.Assertions.*;
 
-class Java17DecimalFixtureTest {
+class JavaDecimalFixtureTest {
   @Test void decimalFixturesMatchTheCanonicalWriterAndPreserveTheDouble() throws Exception {
-    var cases = new ObjectMapper().readTree(getClass().getResourceAsStream("/java17-decimal.json"));
+    var cases = new ObjectMapper().readTree(getClass().getResourceAsStream("/java-decimal.json"));
     for (var entry : cases) {
       double positive = Double.longBitsToDouble(Long.parseUnsignedLong(entry.get("bits").asText(), 16));
       for (int sign : new int[]{1, -1}) {
