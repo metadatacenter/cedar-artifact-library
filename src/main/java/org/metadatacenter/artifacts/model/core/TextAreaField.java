@@ -85,6 +85,8 @@ public sealed interface TextAreaField extends FieldSchemaArtifact
       return this;
     }
 
+    /** @deprecated This field type does not support value recommendations. */
+    @Deprecated
     public TextAreaFieldBuilder withValueRecommendationEnabled(boolean valueRecommendationEnabled)
     {
       fieldUiBuilder.withValueRecommendationEnabled(valueRecommendationEnabled);

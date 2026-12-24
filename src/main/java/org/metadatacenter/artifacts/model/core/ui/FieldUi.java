@@ -12,6 +12,7 @@ public sealed interface FieldUi extends Ui permits TemporalFieldUi, NumericField
   @JsonInclude(JsonInclude.Include.NON_DEFAULT)
   boolean hidden();
 
+  /** Only a text input, which a controlled-term field also uses, offers recommendations. Every other input states false. */
   @JsonInclude(JsonInclude.Include.NON_DEFAULT)
   boolean valueRecommendationEnabled();
 
@@ -159,5 +160,8 @@ record FieldUiRecord(FieldInputType inputType, boolean hidden, boolean continueP
     if (inputType.isTemporal())
       throw new IllegalArgumentException(
         "The " + TemporalFieldUi.class.getName() + " class should be used for temporal field UIs");
+
+    // The meta-schema accepts the flag on every input, so a stored field may state it where it means nothing.
+    valueRecommendationEnabled = valueRecommendationEnabled && inputType == FieldInputType.TEXTFIELD;
   }
 }

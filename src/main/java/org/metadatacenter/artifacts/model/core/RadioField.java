@@ -80,6 +80,8 @@ public sealed interface RadioField extends FieldSchemaArtifact
       return this;
     }
 
+    /** @deprecated This field type does not support value recommendations. */
+    @Deprecated
     public RadioFieldBuilder withValueRecommendationEnabled(boolean valueRecommendationEnabled)
     {
       fieldUiBuilder.withValueRecommendationEnabled(valueRecommendationEnabled);

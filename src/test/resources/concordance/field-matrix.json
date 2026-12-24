@@ -56502,6 +56502,766 @@
       "lines" : [ "    selected: \"true\"" ]
     }
   }, {
+    "id" : "textarea/valueRecommendation-json",
+    "type" : "textarea",
+    "feature" : "valueRecommendation-json",
+    "against" : "textarea/baseline",
+    "refused" : false,
+    "json" : [ {
+      "at" : [ "_ui", "valueRecommendationEnabled" ],
+      "set" : true
+    } ]
+  }, {
+    "id" : "textarea/valueRecommendation-yaml",
+    "type" : "textarea",
+    "feature" : "valueRecommendation-yaml",
+    "against" : "textarea/baseline",
+    "refused" : true,
+    "yaml" : {
+      "keep" : [ 2, 6 ],
+      "lines" : [ "valueRecommendation: true" ]
+    }
+  }, {
+    "id" : "textarea/template-child-valueRecommendation-json",
+    "type" : "textarea",
+    "feature" : "template-child-valueRecommendation-json",
+    "against" : "textarea/baseline",
+    "refused" : false,
+    "templateJson" : [ {
+      "at" : [ "properties", "property-key", "_ui", "valueRecommendationEnabled" ],
+      "set" : true
+    } ]
+  }, {
+    "id" : "textarea/template-child-valueRecommendation-yaml",
+    "type" : "textarea",
+    "feature" : "template-child-valueRecommendation-yaml",
+    "against" : "textarea/baseline",
+    "refused" : true,
+    "templateYaml" : {
+      "keep" : [ 19, 1 ],
+      "lines" : [ "      valueRecommendation: true" ]
+    }
+  }, {
+    "id" : "phone/valueRecommendation-json",
+    "type" : "phone",
+    "feature" : "valueRecommendation-json",
+    "against" : "phone/baseline",
+    "refused" : false,
+    "json" : [ {
+      "at" : [ "_ui", "valueRecommendationEnabled" ],
+      "set" : true
+    } ]
+  }, {
+    "id" : "phone/valueRecommendation-yaml",
+    "type" : "phone",
+    "feature" : "valueRecommendation-yaml",
+    "against" : "phone/baseline",
+    "refused" : true,
+    "yaml" : {
+      "keep" : [ 2, 6 ],
+      "lines" : [ "valueRecommendation: true" ]
+    }
+  }, {
+    "id" : "phone/template-child-valueRecommendation-json",
+    "type" : "phone",
+    "feature" : "template-child-valueRecommendation-json",
+    "against" : "phone/baseline",
+    "refused" : false,
+    "templateJson" : [ {
+      "at" : [ "properties", "property-key", "_ui", "valueRecommendationEnabled" ],
+      "set" : true
+    } ]
+  }, {
+    "id" : "phone/template-child-valueRecommendation-yaml",
+    "type" : "phone",
+    "feature" : "template-child-valueRecommendation-yaml",
+    "against" : "phone/baseline",
+    "refused" : true,
+    "templateYaml" : {
+      "keep" : [ 19, 1 ],
+      "lines" : [ "      valueRecommendation: true" ]
+    }
+  }, {
+    "id" : "email/valueRecommendation-json",
+    "type" : "email",
+    "feature" : "valueRecommendation-json",
+    "against" : "email/baseline",
+    "refused" : false,
+    "json" : [ {
+      "at" : [ "_ui", "valueRecommendationEnabled" ],
+      "set" : true
+    } ]
+  }, {
+    "id" : "email/valueRecommendation-yaml",
+    "type" : "email",
+    "feature" : "valueRecommendation-yaml",
+    "against" : "email/baseline",
+    "refused" : true,
+    "yaml" : {
+      "keep" : [ 2, 6 ],
+      "lines" : [ "valueRecommendation: true" ]
+    }
+  }, {
+    "id" : "email/template-child-valueRecommendation-json",
+    "type" : "email",
+    "feature" : "template-child-valueRecommendation-json",
+    "against" : "email/baseline",
+    "refused" : false,
+    "templateJson" : [ {
+      "at" : [ "properties", "property-key", "_ui", "valueRecommendationEnabled" ],
+      "set" : true
+    } ]
+  }, {
+    "id" : "email/template-child-valueRecommendation-yaml",
+    "type" : "email",
+    "feature" : "template-child-valueRecommendation-yaml",
+    "against" : "email/baseline",
+    "refused" : true,
+    "templateYaml" : {
+      "keep" : [ 19, 1 ],
+      "lines" : [ "      valueRecommendation: true" ]
+    }
+  }, {
+    "id" : "numeric/valueRecommendation-json",
+    "type" : "numeric",
+    "feature" : "valueRecommendation-json",
+    "against" : "numeric/baseline",
+    "refused" : false,
+    "json" : [ {
+      "at" : [ "_ui", "valueRecommendationEnabled" ],
+      "set" : true
+    } ]
+  }, {
+    "id" : "numeric/valueRecommendation-yaml",
+    "type" : "numeric",
+    "feature" : "valueRecommendation-yaml",
+    "against" : "numeric/baseline",
+    "refused" : true,
+    "yaml" : {
+      "keep" : [ 2, 7 ],
+      "lines" : [ "valueRecommendation: true" ]
+    }
+  }, {
+    "id" : "numeric/template-child-valueRecommendation-json",
+    "type" : "numeric",
+    "feature" : "template-child-valueRecommendation-json",
+    "against" : "numeric/baseline",
+    "refused" : false,
+    "templateJson" : [ {
+      "at" : [ "properties", "property-key", "_ui", "valueRecommendationEnabled" ],
+      "set" : true
+    } ]
+  }, {
+    "id" : "numeric/template-child-valueRecommendation-yaml",
+    "type" : "numeric",
+    "feature" : "template-child-valueRecommendation-yaml",
+    "against" : "numeric/baseline",
+    "refused" : true,
+    "templateYaml" : {
+      "keep" : [ 20, 1 ],
+      "lines" : [ "      valueRecommendation: true" ]
+    }
+  }, {
+    "id" : "temporal/valueRecommendation-json",
+    "type" : "temporal",
+    "feature" : "valueRecommendation-json",
+    "against" : "temporal/baseline",
+    "refused" : false,
+    "json" : [ {
+      "at" : [ "_ui", "valueRecommendationEnabled" ],
+      "set" : true
+    } ]
+  }, {
+    "id" : "temporal/valueRecommendation-yaml",
+    "type" : "temporal",
+    "feature" : "valueRecommendation-yaml",
+    "against" : "temporal/baseline",
+    "refused" : true,
+    "yaml" : {
+      "keep" : [ 2, 8 ],
+      "lines" : [ "valueRecommendation: true" ]
+    }
+  }, {
+    "id" : "temporal/template-child-valueRecommendation-json",
+    "type" : "temporal",
+    "feature" : "template-child-valueRecommendation-json",
+    "against" : "temporal/baseline",
+    "refused" : false,
+    "templateJson" : [ {
+      "at" : [ "properties", "property-key", "_ui", "valueRecommendationEnabled" ],
+      "set" : true
+    } ]
+  }, {
+    "id" : "temporal/template-child-valueRecommendation-yaml",
+    "type" : "temporal",
+    "feature" : "template-child-valueRecommendation-yaml",
+    "against" : "temporal/baseline",
+    "refused" : true,
+    "templateYaml" : {
+      "keep" : [ 21, 1 ],
+      "lines" : [ "      valueRecommendation: true" ]
+    }
+  }, {
+    "id" : "duration/valueRecommendation-json",
+    "type" : "duration",
+    "feature" : "valueRecommendation-json",
+    "against" : "duration/baseline",
+    "refused" : false,
+    "json" : [ {
+      "at" : [ "_ui", "valueRecommendationEnabled" ],
+      "set" : true
+    } ]
+  }, {
+    "id" : "duration/valueRecommendation-yaml",
+    "type" : "duration",
+    "feature" : "valueRecommendation-yaml",
+    "against" : "duration/baseline",
+    "refused" : true,
+    "yaml" : {
+      "keep" : [ 2, 7 ],
+      "lines" : [ "valueRecommendation: true" ]
+    }
+  }, {
+    "id" : "duration/template-child-valueRecommendation-json",
+    "type" : "duration",
+    "feature" : "template-child-valueRecommendation-json",
+    "against" : "duration/baseline",
+    "refused" : false,
+    "templateJson" : [ {
+      "at" : [ "properties", "property-key", "_ui", "valueRecommendationEnabled" ],
+      "set" : true
+    } ]
+  }, {
+    "id" : "duration/template-child-valueRecommendation-yaml",
+    "type" : "duration",
+    "feature" : "template-child-valueRecommendation-yaml",
+    "against" : "duration/baseline",
+    "refused" : true,
+    "templateYaml" : {
+      "keep" : [ 20, 1 ],
+      "lines" : [ "      valueRecommendation: true" ]
+    }
+  }, {
+    "id" : "boolean/valueRecommendation-json",
+    "type" : "boolean",
+    "feature" : "valueRecommendation-json",
+    "against" : "boolean/baseline",
+    "refused" : false,
+    "json" : [ {
+      "at" : [ "_ui", "valueRecommendationEnabled" ],
+      "set" : true
+    } ]
+  }, {
+    "id" : "boolean/valueRecommendation-yaml",
+    "type" : "boolean",
+    "feature" : "valueRecommendation-yaml",
+    "against" : "boolean/baseline",
+    "refused" : true,
+    "yaml" : {
+      "keep" : [ 2, 7 ],
+      "lines" : [ "valueRecommendation: true" ]
+    }
+  }, {
+    "id" : "boolean/template-child-valueRecommendation-json",
+    "type" : "boolean",
+    "feature" : "template-child-valueRecommendation-json",
+    "against" : "boolean/baseline",
+    "refused" : false,
+    "templateJson" : [ {
+      "at" : [ "properties", "property-key", "_ui", "valueRecommendationEnabled" ],
+      "set" : true
+    } ]
+  }, {
+    "id" : "boolean/template-child-valueRecommendation-yaml",
+    "type" : "boolean",
+    "feature" : "template-child-valueRecommendation-yaml",
+    "against" : "boolean/baseline",
+    "refused" : true,
+    "templateYaml" : {
+      "keep" : [ 20, 1 ],
+      "lines" : [ "      valueRecommendation: true" ]
+    }
+  }, {
+    "id" : "radio/valueRecommendation-json",
+    "type" : "radio",
+    "feature" : "valueRecommendation-json",
+    "against" : "radio/baseline",
+    "refused" : false,
+    "json" : [ {
+      "at" : [ "_ui", "valueRecommendationEnabled" ],
+      "set" : true
+    } ]
+  }, {
+    "id" : "radio/valueRecommendation-yaml",
+    "type" : "radio",
+    "feature" : "valueRecommendation-yaml",
+    "against" : "radio/baseline",
+    "refused" : true,
+    "yaml" : {
+      "keep" : [ 2, 6 ],
+      "lines" : [ "valueRecommendation: true" ]
+    }
+  }, {
+    "id" : "radio/template-child-valueRecommendation-json",
+    "type" : "radio",
+    "feature" : "template-child-valueRecommendation-json",
+    "against" : "radio/baseline",
+    "refused" : false,
+    "templateJson" : [ {
+      "at" : [ "properties", "property-key", "_ui", "valueRecommendationEnabled" ],
+      "set" : true
+    } ]
+  }, {
+    "id" : "radio/template-child-valueRecommendation-yaml",
+    "type" : "radio",
+    "feature" : "template-child-valueRecommendation-yaml",
+    "against" : "radio/baseline",
+    "refused" : true,
+    "templateYaml" : {
+      "keep" : [ 19, 1 ],
+      "lines" : [ "      valueRecommendation: true" ]
+    }
+  }, {
+    "id" : "checkbox/valueRecommendation-json",
+    "type" : "checkbox",
+    "feature" : "valueRecommendation-json",
+    "against" : "checkbox/baseline",
+    "refused" : false,
+    "json" : [ {
+      "at" : [ "_ui", "valueRecommendationEnabled" ],
+      "set" : true
+    } ]
+  }, {
+    "id" : "checkbox/valueRecommendation-yaml",
+    "type" : "checkbox",
+    "feature" : "valueRecommendation-yaml",
+    "against" : "checkbox/baseline",
+    "refused" : true,
+    "yaml" : {
+      "keep" : [ 2, 6 ],
+      "lines" : [ "valueRecommendation: true" ]
+    }
+  }, {
+    "id" : "checkbox/template-child-valueRecommendation-json",
+    "type" : "checkbox",
+    "feature" : "template-child-valueRecommendation-json",
+    "against" : "checkbox/baseline",
+    "refused" : false,
+    "templateJson" : [ {
+      "at" : [ "properties", "property-key", "items", "_ui", "valueRecommendationEnabled" ],
+      "set" : true
+    } ]
+  }, {
+    "id" : "checkbox/template-child-valueRecommendation-yaml",
+    "type" : "checkbox",
+    "feature" : "template-child-valueRecommendation-yaml",
+    "against" : "checkbox/baseline",
+    "refused" : true,
+    "templateYaml" : {
+      "keep" : [ 19, 2 ],
+      "lines" : [ "      valueRecommendation: true" ]
+    }
+  }, {
+    "id" : "singleList/valueRecommendation-json",
+    "type" : "singleList",
+    "feature" : "valueRecommendation-json",
+    "against" : "singleList/baseline",
+    "refused" : false,
+    "json" : [ {
+      "at" : [ "_ui", "valueRecommendationEnabled" ],
+      "set" : true
+    } ]
+  }, {
+    "id" : "singleList/valueRecommendation-yaml",
+    "type" : "singleList",
+    "feature" : "valueRecommendation-yaml",
+    "against" : "singleList/baseline",
+    "refused" : true,
+    "yaml" : {
+      "keep" : [ 2, 6 ],
+      "lines" : [ "valueRecommendation: true" ]
+    }
+  }, {
+    "id" : "singleList/template-child-valueRecommendation-json",
+    "type" : "singleList",
+    "feature" : "template-child-valueRecommendation-json",
+    "against" : "singleList/baseline",
+    "refused" : false,
+    "templateJson" : [ {
+      "at" : [ "properties", "property-key", "_ui", "valueRecommendationEnabled" ],
+      "set" : true
+    } ]
+  }, {
+    "id" : "singleList/template-child-valueRecommendation-yaml",
+    "type" : "singleList",
+    "feature" : "template-child-valueRecommendation-yaml",
+    "against" : "singleList/baseline",
+    "refused" : true,
+    "templateYaml" : {
+      "keep" : [ 19, 1 ],
+      "lines" : [ "      valueRecommendation: true" ]
+    }
+  }, {
+    "id" : "multipleList/valueRecommendation-json",
+    "type" : "multipleList",
+    "feature" : "valueRecommendation-json",
+    "against" : "multipleList/baseline",
+    "refused" : false,
+    "json" : [ {
+      "at" : [ "_ui", "valueRecommendationEnabled" ],
+      "set" : true
+    } ]
+  }, {
+    "id" : "multipleList/valueRecommendation-yaml",
+    "type" : "multipleList",
+    "feature" : "valueRecommendation-yaml",
+    "against" : "multipleList/baseline",
+    "refused" : true,
+    "yaml" : {
+      "keep" : [ 2, 6 ],
+      "lines" : [ "valueRecommendation: true" ]
+    }
+  }, {
+    "id" : "multipleList/template-child-valueRecommendation-json",
+    "type" : "multipleList",
+    "feature" : "template-child-valueRecommendation-json",
+    "against" : "multipleList/baseline",
+    "refused" : false,
+    "templateJson" : [ {
+      "at" : [ "properties", "property-key", "items", "_ui", "valueRecommendationEnabled" ],
+      "set" : true
+    } ]
+  }, {
+    "id" : "multipleList/template-child-valueRecommendation-yaml",
+    "type" : "multipleList",
+    "feature" : "template-child-valueRecommendation-yaml",
+    "against" : "multipleList/baseline",
+    "refused" : true,
+    "templateYaml" : {
+      "keep" : [ 19, 2 ],
+      "lines" : [ "      valueRecommendation: true" ]
+    }
+  }, {
+    "id" : "link/valueRecommendation-json",
+    "type" : "link",
+    "feature" : "valueRecommendation-json",
+    "against" : "link/baseline",
+    "refused" : false,
+    "json" : [ {
+      "at" : [ "_ui", "valueRecommendationEnabled" ],
+      "set" : true
+    } ]
+  }, {
+    "id" : "link/valueRecommendation-yaml",
+    "type" : "link",
+    "feature" : "valueRecommendation-yaml",
+    "against" : "link/baseline",
+    "refused" : true,
+    "yaml" : {
+      "keep" : [ 2, 6 ],
+      "lines" : [ "valueRecommendation: true" ]
+    }
+  }, {
+    "id" : "link/template-child-valueRecommendation-json",
+    "type" : "link",
+    "feature" : "template-child-valueRecommendation-json",
+    "against" : "link/baseline",
+    "refused" : false,
+    "templateJson" : [ {
+      "at" : [ "properties", "property-key", "_ui", "valueRecommendationEnabled" ],
+      "set" : true
+    } ]
+  }, {
+    "id" : "link/template-child-valueRecommendation-yaml",
+    "type" : "link",
+    "feature" : "template-child-valueRecommendation-yaml",
+    "against" : "link/baseline",
+    "refused" : true,
+    "templateYaml" : {
+      "keep" : [ 19, 1 ],
+      "lines" : [ "      valueRecommendation: true" ]
+    }
+  }, {
+    "id" : "ror/valueRecommendation-json",
+    "type" : "ror",
+    "feature" : "valueRecommendation-json",
+    "against" : "ror/baseline",
+    "refused" : false,
+    "json" : [ {
+      "at" : [ "_ui", "valueRecommendationEnabled" ],
+      "set" : true
+    } ]
+  }, {
+    "id" : "ror/valueRecommendation-yaml",
+    "type" : "ror",
+    "feature" : "valueRecommendation-yaml",
+    "against" : "ror/baseline",
+    "refused" : true,
+    "yaml" : {
+      "keep" : [ 2, 6 ],
+      "lines" : [ "valueRecommendation: true" ]
+    }
+  }, {
+    "id" : "ror/template-child-valueRecommendation-json",
+    "type" : "ror",
+    "feature" : "template-child-valueRecommendation-json",
+    "against" : "ror/baseline",
+    "refused" : false,
+    "templateJson" : [ {
+      "at" : [ "properties", "property-key", "_ui", "valueRecommendationEnabled" ],
+      "set" : true
+    } ]
+  }, {
+    "id" : "ror/template-child-valueRecommendation-yaml",
+    "type" : "ror",
+    "feature" : "template-child-valueRecommendation-yaml",
+    "against" : "ror/baseline",
+    "refused" : true,
+    "templateYaml" : {
+      "keep" : [ 19, 1 ],
+      "lines" : [ "      valueRecommendation: true" ]
+    }
+  }, {
+    "id" : "orcid/valueRecommendation-json",
+    "type" : "orcid",
+    "feature" : "valueRecommendation-json",
+    "against" : "orcid/baseline",
+    "refused" : false,
+    "json" : [ {
+      "at" : [ "_ui", "valueRecommendationEnabled" ],
+      "set" : true
+    } ]
+  }, {
+    "id" : "orcid/valueRecommendation-yaml",
+    "type" : "orcid",
+    "feature" : "valueRecommendation-yaml",
+    "against" : "orcid/baseline",
+    "refused" : true,
+    "yaml" : {
+      "keep" : [ 2, 6 ],
+      "lines" : [ "valueRecommendation: true" ]
+    }
+  }, {
+    "id" : "orcid/template-child-valueRecommendation-json",
+    "type" : "orcid",
+    "feature" : "template-child-valueRecommendation-json",
+    "against" : "orcid/baseline",
+    "refused" : false,
+    "templateJson" : [ {
+      "at" : [ "properties", "property-key", "_ui", "valueRecommendationEnabled" ],
+      "set" : true
+    } ]
+  }, {
+    "id" : "orcid/template-child-valueRecommendation-yaml",
+    "type" : "orcid",
+    "feature" : "template-child-valueRecommendation-yaml",
+    "against" : "orcid/baseline",
+    "refused" : true,
+    "templateYaml" : {
+      "keep" : [ 19, 1 ],
+      "lines" : [ "      valueRecommendation: true" ]
+    }
+  }, {
+    "id" : "pfas/valueRecommendation-json",
+    "type" : "pfas",
+    "feature" : "valueRecommendation-json",
+    "against" : "pfas/baseline",
+    "refused" : false,
+    "json" : [ {
+      "at" : [ "_ui", "valueRecommendationEnabled" ],
+      "set" : true
+    } ]
+  }, {
+    "id" : "pfas/valueRecommendation-yaml",
+    "type" : "pfas",
+    "feature" : "valueRecommendation-yaml",
+    "against" : "pfas/baseline",
+    "refused" : true,
+    "yaml" : {
+      "keep" : [ 2, 6 ],
+      "lines" : [ "valueRecommendation: true" ]
+    }
+  }, {
+    "id" : "pfas/template-child-valueRecommendation-json",
+    "type" : "pfas",
+    "feature" : "template-child-valueRecommendation-json",
+    "against" : "pfas/baseline",
+    "refused" : false,
+    "templateJson" : [ {
+      "at" : [ "properties", "property-key", "_ui", "valueRecommendationEnabled" ],
+      "set" : true
+    } ]
+  }, {
+    "id" : "pfas/template-child-valueRecommendation-yaml",
+    "type" : "pfas",
+    "feature" : "template-child-valueRecommendation-yaml",
+    "against" : "pfas/baseline",
+    "refused" : true,
+    "templateYaml" : {
+      "keep" : [ 19, 1 ],
+      "lines" : [ "      valueRecommendation: true" ]
+    }
+  }, {
+    "id" : "rrid/valueRecommendation-json",
+    "type" : "rrid",
+    "feature" : "valueRecommendation-json",
+    "against" : "rrid/baseline",
+    "refused" : false,
+    "json" : [ {
+      "at" : [ "_ui", "valueRecommendationEnabled" ],
+      "set" : true
+    } ]
+  }, {
+    "id" : "rrid/valueRecommendation-yaml",
+    "type" : "rrid",
+    "feature" : "valueRecommendation-yaml",
+    "against" : "rrid/baseline",
+    "refused" : true,
+    "yaml" : {
+      "keep" : [ 2, 6 ],
+      "lines" : [ "valueRecommendation: true" ]
+    }
+  }, {
+    "id" : "rrid/template-child-valueRecommendation-json",
+    "type" : "rrid",
+    "feature" : "template-child-valueRecommendation-json",
+    "against" : "rrid/baseline",
+    "refused" : false,
+    "templateJson" : [ {
+      "at" : [ "properties", "property-key", "_ui", "valueRecommendationEnabled" ],
+      "set" : true
+    } ]
+  }, {
+    "id" : "rrid/template-child-valueRecommendation-yaml",
+    "type" : "rrid",
+    "feature" : "template-child-valueRecommendation-yaml",
+    "against" : "rrid/baseline",
+    "refused" : true,
+    "templateYaml" : {
+      "keep" : [ 19, 1 ],
+      "lines" : [ "      valueRecommendation: true" ]
+    }
+  }, {
+    "id" : "pubmed/valueRecommendation-json",
+    "type" : "pubmed",
+    "feature" : "valueRecommendation-json",
+    "against" : "pubmed/baseline",
+    "refused" : false,
+    "json" : [ {
+      "at" : [ "_ui", "valueRecommendationEnabled" ],
+      "set" : true
+    } ]
+  }, {
+    "id" : "pubmed/valueRecommendation-yaml",
+    "type" : "pubmed",
+    "feature" : "valueRecommendation-yaml",
+    "against" : "pubmed/baseline",
+    "refused" : true,
+    "yaml" : {
+      "keep" : [ 2, 6 ],
+      "lines" : [ "valueRecommendation: true" ]
+    }
+  }, {
+    "id" : "pubmed/template-child-valueRecommendation-json",
+    "type" : "pubmed",
+    "feature" : "template-child-valueRecommendation-json",
+    "against" : "pubmed/baseline",
+    "refused" : false,
+    "templateJson" : [ {
+      "at" : [ "properties", "property-key", "_ui", "valueRecommendationEnabled" ],
+      "set" : true
+    } ]
+  }, {
+    "id" : "pubmed/template-child-valueRecommendation-yaml",
+    "type" : "pubmed",
+    "feature" : "template-child-valueRecommendation-yaml",
+    "against" : "pubmed/baseline",
+    "refused" : true,
+    "templateYaml" : {
+      "keep" : [ 19, 1 ],
+      "lines" : [ "      valueRecommendation: true" ]
+    }
+  }, {
+    "id" : "nihGrant/valueRecommendation-json",
+    "type" : "nihGrant",
+    "feature" : "valueRecommendation-json",
+    "against" : "nihGrant/baseline",
+    "refused" : false,
+    "json" : [ {
+      "at" : [ "_ui", "valueRecommendationEnabled" ],
+      "set" : true
+    } ]
+  }, {
+    "id" : "nihGrant/valueRecommendation-yaml",
+    "type" : "nihGrant",
+    "feature" : "valueRecommendation-yaml",
+    "against" : "nihGrant/baseline",
+    "refused" : true,
+    "yaml" : {
+      "keep" : [ 2, 6 ],
+      "lines" : [ "valueRecommendation: true" ]
+    }
+  }, {
+    "id" : "nihGrant/template-child-valueRecommendation-json",
+    "type" : "nihGrant",
+    "feature" : "template-child-valueRecommendation-json",
+    "against" : "nihGrant/baseline",
+    "refused" : false,
+    "templateJson" : [ {
+      "at" : [ "properties", "property-key", "_ui", "valueRecommendationEnabled" ],
+      "set" : true
+    } ]
+  }, {
+    "id" : "nihGrant/template-child-valueRecommendation-yaml",
+    "type" : "nihGrant",
+    "feature" : "template-child-valueRecommendation-yaml",
+    "against" : "nihGrant/baseline",
+    "refused" : true,
+    "templateYaml" : {
+      "keep" : [ 19, 1 ],
+      "lines" : [ "      valueRecommendation: true" ]
+    }
+  }, {
+    "id" : "doi/valueRecommendation-json",
+    "type" : "doi",
+    "feature" : "valueRecommendation-json",
+    "against" : "doi/baseline",
+    "refused" : false,
+    "json" : [ {
+      "at" : [ "_ui", "valueRecommendationEnabled" ],
+      "set" : true
+    } ]
+  }, {
+    "id" : "doi/valueRecommendation-yaml",
+    "type" : "doi",
+    "feature" : "valueRecommendation-yaml",
+    "against" : "doi/baseline",
+    "refused" : true,
+    "yaml" : {
+      "keep" : [ 2, 6 ],
+      "lines" : [ "valueRecommendation: true" ]
+    }
+  }, {
+    "id" : "doi/template-child-valueRecommendation-json",
+    "type" : "doi",
+    "feature" : "template-child-valueRecommendation-json",
+    "against" : "doi/baseline",
+    "refused" : false,
+    "templateJson" : [ {
+      "at" : [ "properties", "property-key", "_ui", "valueRecommendationEnabled" ],
+      "set" : true
+    } ]
+  }, {
+    "id" : "doi/template-child-valueRecommendation-yaml",
+    "type" : "doi",
+    "feature" : "template-child-valueRecommendation-yaml",
+    "against" : "doi/baseline",
+    "refused" : true,
+    "templateYaml" : {
+      "keep" : [ 19, 1 ],
+      "lines" : [ "      valueRecommendation: true" ]
+    }
+  }, {
     "id" : "text/name-number",
     "type" : "text",
     "feature" : "name-number",
