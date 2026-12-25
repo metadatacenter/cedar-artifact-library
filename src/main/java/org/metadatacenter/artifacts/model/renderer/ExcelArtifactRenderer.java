@@ -724,7 +724,8 @@ public class ExcelArtifactRenderer {
   }
 
   private Sheet createSheet(Workbook workbook, String proposedSheetName) {
-    String safeSheetName = WorkbookUtil.createSafeSheetName(proposedSheetName);
+    // POI replaces the characters Excel forbids in a sheet name, but leaves tabs and line breaks.
+    String safeSheetName = WorkbookUtil.createSafeSheetName(proposedSheetName.replaceAll("\\r\\n|[\\t\\r\\n]", " "));
     int sheetIndex = workbook.getSheetIndex(safeSheetName);
 
     if (sheetIndex != -1) { // There is already a sheet with this name

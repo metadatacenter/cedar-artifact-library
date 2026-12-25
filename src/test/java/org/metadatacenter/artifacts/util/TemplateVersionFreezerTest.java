@@ -93,6 +93,35 @@ public class TemplateVersionFreezerTest {
     assertFalse(entry.has("version"), "a BioPortal release cannot pin an AgroPortal class");
   }
 
+  @Test public void anAnswerItsOwnListDefinesIsNeverLookedUp() {
+    List<String> asked = new ArrayList<>();
+    ControlledTermVersionFreezer.VersionResolver lookups = new ControlledTermVersionFreezer.VersionResolver() {
+      @Override public void verifyExistingPin(String system, String acronym, String id) { asked.add("pin " + acronym); }
+      @Override public Optional<VersionSpec> currentVersionByAcronym(String a) { throw new AssertionError(a); }
+      @Override public Optional<VersionSpec> currentVersionByClass(String s, String a, URI u) {
+        asked.add(s + ":" + a);
+        return Optional.empty();
+      }
+      @Override public Optional<VersionSpec> currentVersionByValueSetCollection(String c) { throw new AssertionError(c); }
+    };
+    ObjectNode field = fieldWithClass("LOCAL", "https://repo.metadatacenter.org/cadsr/value-domains/1/codes/Yes");
+    ObjectNode before = field.deepCopy();
+    TemplateVersionFreezer.freeze(field, lookups);
+    assertEquals(before, field);
+    assertEquals(List.of(), asked);
+
+    ObjectNode entry = (ObjectNode) field.at("/_valueConstraints/classes/0");
+    entry.put("sourceSystem", "fhir");
+    TemplateVersionFreezer.freeze(field, lookups);
+    entry.remove("sourceSystem");
+    entry.put("iri", "https://example.org/vocabulary");
+    TemplateVersionFreezer.freeze(field, lookups);
+    entry.remove("iri");
+    entry.putObject("version").put("id", "1");
+    TemplateVersionFreezer.freeze(field, lookups);
+    assertEquals(List.of("fhir:LOCAL", "bioportal:LOCAL", "pin LOCAL"), asked);
+  }
+
   @Test public void aClassWithoutAUsableSourceOrIriIsRefused() {
     String term = "http://www.ebi.ac.uk/efo/EFO_0001794";
     ObjectNode malformedSystem = fieldWithClass("CCONT", term);

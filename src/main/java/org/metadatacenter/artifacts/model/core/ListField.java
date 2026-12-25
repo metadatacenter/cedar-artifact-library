@@ -102,6 +102,8 @@ public sealed interface ListField extends FieldSchemaArtifact
       return this;
     }
 
+    /** @deprecated This field type does not support value recommendations. */
+    @Deprecated
     public ListFieldBuilder withValueRecommendationEnabled(boolean valueRecommendationEnabled)
     {
       fieldUiBuilder.withValueRecommendationEnabled(valueRecommendationEnabled);

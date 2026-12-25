@@ -1,6 +1,8 @@
 package org.metadatacenter.artifacts.model.core.ui;
 
 import org.junit.jupiter.api.Test;
+import org.junit.jupiter.params.ParameterizedTest;
+import org.junit.jupiter.params.provider.EnumSource;
 import org.metadatacenter.artifacts.model.core.fields.FieldInputType;
 
 import static org.junit.jupiter.api.Assertions.assertEquals;
@@ -60,5 +62,17 @@ public class FieldUiTest
     assertFalse(TemporalFieldUi.builder()
       .withTemporalGranularity(org.metadatacenter.artifacts.model.core.fields.TemporalGranularity.DAY)
       .withValueRecommendationEnabled(true).build().valueRecommendationEnabled());
+  }
+
+  @ParameterizedTest
+  @EnumSource(FieldInputType.class)
+  void onlyATextInputKeepsAValueRecommendation(FieldInputType inputType) {
+    if (inputType.isStatic() || inputType.isTemporal())
+      return;
+    boolean kept = inputType == FieldInputType.TEXTFIELD;
+
+    assertEquals(kept, FieldUi.create(inputType, false, false, true).valueRecommendationEnabled());
+    assertEquals(kept, FieldUi.builder().withInputType(inputType).withValueRecommendationEnabled(true).build()
+      .valueRecommendationEnabled());
   }
 }

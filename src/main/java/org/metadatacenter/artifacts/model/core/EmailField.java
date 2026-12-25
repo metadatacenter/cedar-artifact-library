@@ -79,6 +79,8 @@ public sealed interface EmailField extends FieldSchemaArtifact
       return this;
     }
 
+    /** @deprecated This field type does not support value recommendations. */
+    @Deprecated
     public EmailFieldBuilder withValueRecommendationEnabled(boolean valueRecommendationEnabled)
     {
       fieldUiBuilder.withValueRecommendationEnabled(valueRecommendationEnabled);

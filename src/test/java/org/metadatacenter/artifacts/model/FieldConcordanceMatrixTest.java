@@ -728,6 +728,7 @@ public class FieldConcordanceMatrixTest {
     defaults(inputs);
     children(inputs);
     flags(inputs);
+    inapplicableRecommendations(inputs);
     settings(inputs);
     labels(inputs);
     return inputs;
@@ -854,6 +855,25 @@ public class FieldConcordanceMatrixTest {
     inputs.add(input("multipleList", "multipleChoice-text").set("/_valueConstraints/multipleChoice", "true").refused());
     inputs.add(input("singleList", "option-selected-text").from("options")
       .set("/_valueConstraints/literals/0/selectedByDefault", "true").line("    selected: true", "    selected: \"true\"").refused());
+  }
+
+  /**
+   * Only a text field and a controlled-term field offer value recommendations. The meta-schema accepts the flag on
+   * every other field that takes a value. JSON reads those fields without it, and YAML refuses it.
+   */
+  private static void inapplicableRecommendations(List<Input> inputs) {
+    String name = "name: \"Field\"";
+    String override = "      overrideDescription: \"Display description\"";
+    for (String type : List.of("textarea", "phone", "email", "numeric", "temporal", "duration", "boolean", "radio", "checkbox",
+      "singleList", "multipleList", "link", "ror", "orcid", "pfas", "rrid", "pubmed", "nihGrant", "doi")) {
+      inputs.add(input(type, "valueRecommendation-json").set("/_ui/valueRecommendationEnabled", true).readsAs("baseline"));
+      inputs.add(input(type, "valueRecommendation-yaml").line(name, name + "\nvalueRecommendation: true").refused());
+      String child = type.equals("checkbox") || type.equals("multipleList") ? CHILD + "/items" : CHILD;
+      inputs.add(input(type, "template-child-valueRecommendation-json").in(Scope.TEMPLATE)
+        .set(child + "/_ui/valueRecommendationEnabled", true).readsAs("baseline"));
+      inputs.add(input(type, "template-child-valueRecommendation-yaml").in(Scope.TEMPLATE)
+        .line(override, override + "\n      valueRecommendation: true").refused());
+    }
   }
 
   /** A text setting is a string and an integer setting an int. JSON reads a stated null as no value, and YAML refuses it. */

@@ -119,11 +119,8 @@ assertEquals(original, reader.read(renderer.render(original)));
 ```
 
 A failure to round-trip is a renderer or reader bug, not a "feature." `YamlAsymmetryProbeTest`
-keeps regression coverage for two bugs that have been fixed:
-- YAML round-trip drops `width`/`height` on YouTube/Image fields.
-- YAML round-trip drops `valueRecommendation` on controlled-term fields.
-
-These tests remain enabled so either asymmetry will fail the suite if it returns.
+keeps regression coverage for asymmetries that have been fixed, such as a YAML round trip that
+dropped `width` and `height` on YouTube and image fields. The suite fails if one returns.
 
 ## Principle 7: Model first, I/O second
 

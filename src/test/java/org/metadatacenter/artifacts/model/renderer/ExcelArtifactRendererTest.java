@@ -232,6 +232,13 @@ class ExcelArtifactRendererTest {
     }
   }
 
+  @Test void tabsAndLineBreaksInANameAreSpacesInItsSheetName() throws Exception {
+    var template = template().withName("3.\tStudy\r\nsites").build();
+    try (var workbook = render(template)) {
+      assertEquals(List.of("3. Study sites", ".metadata"), sheetNames(workbook));
+    }
+  }
+
   @Test void aControlledTermColumnOffersTheValuesTheTerminologyServerReturns() throws Exception {
     var requests = new ArrayList<String>();
     var server = HttpServer.create(new InetSocketAddress(InetAddress.getLoopbackAddress(), 0), 0);
