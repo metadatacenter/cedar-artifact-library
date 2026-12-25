@@ -79,8 +79,10 @@ public final class TemplateVersionFreezer {
     freezeEntries(valueConstraints.get("branches"),
         e -> textValue(e, "acronym").flatMap(a -> resolver.currentVersionByAcronym(sourceSystem(e), a)));
     freezeEntries(valueConstraints.get("classes"),
-        e -> ControlledTermVersionFreezer.currentClassVersion(classSourceSystem(e),
-            textValue(e, "source").orElse(""), classUri(e), resolver));
+        e -> ControlledTermVersionFreezer.definedByTheList(classSourceSystem(e),
+            textValue(e, "source").orElse(""), e.hasNonNull("iri")) ? Optional.empty()
+            : ControlledTermVersionFreezer.currentClassVersion(classSourceSystem(e),
+                textValue(e, "source").orElse(""), classUri(e), resolver));
     freezeEntries(valueConstraints.get("valueSets"),
         e -> textValue(e, "vsCollection").flatMap(c -> resolver.currentVersionByValueSetCollection(sourceSystem(e), c)));
   }
