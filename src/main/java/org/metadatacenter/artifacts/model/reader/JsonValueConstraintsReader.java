@@ -158,9 +158,7 @@ final class JsonValueConstraintsReader {
           readDefaultValue(vcNode, vcPath, VALUE_CONSTRAINTS_DEFAULT_VALUE, fieldInputType);
 
       if (fieldInputType == FieldInputType.NUMERIC) {
-        Optional<NumericDefaultValue> numericDefaultValue = defaultValue.isPresent() ?
-            Optional.of(defaultValue.get().asNumericDefaultValue()) :
-            Optional.empty();
+        Optional<NumericDefaultValue> numericDefaultValue = defaultOfKind(defaultValue, NumericDefaultValue.class, vcPath);
         if (!numberType.isPresent()) {
           numberType = Optional.of(XsdNumericDatatype.DECIMAL); // Default to xsd:decimal if unspecifed
         }
@@ -179,21 +177,18 @@ final class JsonValueConstraintsReader {
           var rules = new TemporalRules(temporalType.get(),
             Optional.of(TemporalGranularity.fromString(ui.path("temporalGranularity").asText())),
             readOptionalBoolean(ui, vcPath, "timezoneEnabled"));
-          return Optional.of(TemporalValueConstraints.create(rules, defaultValue.map(DefaultValue::asTemporalDefaultValue),
-            requiredValue, recommendedValue, multipleChoice));
+          return Optional.of(TemporalValueConstraints.create(rules,
+            defaultOfKind(defaultValue, TemporalDefaultValue.class, vcPath), requiredValue, recommendedValue, multipleChoice));
         }
-        Optional<TemporalDefaultValue> temporalDefaultValue = defaultValue.isPresent() ?
-            Optional.of(defaultValue.get().asTemporalDefaultValue()) :
-            Optional.empty();
+        Optional<TemporalDefaultValue> temporalDefaultValue =
+            defaultOfKind(defaultValue, TemporalDefaultValue.class, vcPath);
         return Optional.of(
             TemporalValueConstraints.create(temporalType.orElse(XsdTemporalDatatype.DATETIME), temporalDefaultValue,
                 requiredValue, recommendedValue, multipleChoice));
 
       } else if (fieldInputType.isIri()) {
         rejectIncludeInactive(vcNode, vcPath);
-        Optional<LinkDefaultValue> linkDefaultValue = defaultValue.isPresent() ?
-            Optional.of(defaultValue.get().asLinkDefaultValue()) :
-            Optional.empty();
+        Optional<LinkDefaultValue> linkDefaultValue = defaultOfKind(defaultValue, LinkDefaultValue.class, vcPath);
         return Optional.of(
             LinkValueConstraints.create(linkDefaultValue, requiredValue, recommendedValue, multipleChoice));
       } else if (fieldInputType == FieldInputType.ATTRIBUTE_VALUE) {
@@ -215,9 +210,7 @@ final class JsonValueConstraintsReader {
                 actions, requiredValue, recommendedValue, multipleChoice, readIncludeInactive(vcNode, vcPath)));
       } else {
         rejectIncludeInactive(vcNode, vcPath);
-        Optional<TextDefaultValue> textDefaultValue = defaultValue.isPresent() ?
-            Optional.of(defaultValue.get().asTextDefaultValue()) :
-            Optional.empty();
+        Optional<TextDefaultValue> textDefaultValue = defaultOfKind(defaultValue, TextDefaultValue.class, vcPath);
         return Optional.of(
             TextValueConstraints.create(minLength, maxLength, textDefaultValue, literals, requiredValue,
                 recommendedValue,
@@ -260,6 +253,15 @@ final class JsonValueConstraintsReader {
   }
 
   private static final ObjectMapper SNAPSHOT_MAPPER = new ObjectMapper();
+
+  /** The default value, refused when it is not of the kind its field holds, such as a number in a text field. */
+  private static <D extends DefaultValue> Optional<D> defaultOfKind(Optional<? extends DefaultValue> defaultValue,
+                                                                    Class<D> kind, String path) {
+    if (defaultValue.isPresent() && !kind.isInstance(defaultValue.get()))
+      throw new ArtifactParseException("The default value does not suit the type of the field",
+          VALUE_CONSTRAINTS_DEFAULT_VALUE, path);
+    return defaultValue.map(kind::cast);
+  }
 
   static Optional<DefaultValue> readDefaultValue(ObjectNode sourceNode, String path, String fieldKey,
                                                   FieldInputType fieldInputType) {
