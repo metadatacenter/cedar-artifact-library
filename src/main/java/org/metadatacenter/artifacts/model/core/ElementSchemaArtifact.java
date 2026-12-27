@@ -25,8 +25,6 @@ import static org.metadatacenter.model.ModelNodeNames.SCHEMA_ORG_NAME;
 
 public non-sealed interface ElementSchemaArtifact extends SchemaArtifact, ChildSchemaArtifact, ParentSchemaArtifact
 {
-  @Override ElementSchemaArtifact withExtensions(SchemaExtensions extensions);
-
   /** This element, carrying the keys each child field's stored value schema requires. */
   ElementSchemaArtifact withStoredValueRequirements(StoredValueRequirements storedValueRequirements);
 
@@ -164,12 +162,6 @@ public non-sealed interface ElementSchemaArtifact extends SchemaArtifact, ChildS
     private Optional<String> language = Optional.empty();
     private ElementUi.Builder elementUiBuilder = ElementUi.builder();
     private Optional<Annotations> annotations = Optional.empty();
-    private SchemaExtensions extensions = SchemaExtensions.empty();
-
-    public Builder withExtensions(SchemaExtensions extensions) {
-      this.extensions = java.util.Objects.requireNonNull(extensions);
-      return this;
-    }
 
     private Builder()
     {
@@ -205,7 +197,6 @@ public non-sealed interface ElementSchemaArtifact extends SchemaArtifact, ChildS
       this.language = elementSchemaArtifact.language();
       this.elementUiBuilder = ElementUi.builder(elementSchemaArtifact.elementUi());
       this.annotations = elementSchemaArtifact.annotations();
-      this.extensions = elementSchemaArtifact.extensions();
     }
 
     /**
@@ -552,7 +543,7 @@ public non-sealed interface ElementSchemaArtifact extends SchemaArtifact, ChildS
         instanceJsonLdTypes, requireBuilderValue(this, name, SCHEMA_ORG_NAME), description, identifier, version, status,
         previousVersion, derivedFrom, createdBy, modifiedBy, createdOn, lastUpdatedOn, preferredLabel, alternateLabels,
         fieldSchemas, elementSchemas, isMultiple, minItems, maxItems, propertyUri, language, elementUiBuilder.build(),
-        annotations).withExtensions(extensions);
+        annotations);
     }
   }
 }
@@ -568,7 +559,7 @@ record ElementSchemaArtifactRecord(String internalName, String internalDescripti
                                    LinkedHashMap<String, FieldSchemaArtifact> fieldSchemas,
                                    LinkedHashMap<String, ElementSchemaArtifact> elementSchemas, boolean isMultiple,
                                    Optional<Integer> minItems, Optional<Integer> maxItems, Optional<URI> propertyUri,
-                                   Optional<String> language, ElementUi elementUi, Optional<Annotations> annotations, SchemaExtensions extensions,
+                                   Optional<String> language, ElementUi elementUi, Optional<Annotations> annotations,
                                    @com.fasterxml.jackson.annotation.JsonIgnore StoredValueRequirements storedValueRequirements)
   implements ElementSchemaArtifact
 {
@@ -584,28 +575,19 @@ record ElementSchemaArtifactRecord(String internalName, String internalDescripti
                                    LinkedHashMap<String, ElementSchemaArtifact> elementSchemas, boolean isMultiple,
                                    Optional<Integer> minItems, Optional<Integer> maxItems, Optional<URI> propertyUri,
                                    Optional<String> language, ElementUi elementUi, Optional<Annotations> annotations) {
-    this(internalName, internalDescription, jsonLdContext, jsonLdTypes, jsonLdId, instanceJsonLdTypes, name, description, identifier, version, status, previousVersion, derivedFrom, createdBy, modifiedBy, createdOn, lastUpdatedOn, preferredLabel, alternateLabels, fieldSchemas, elementSchemas, isMultiple, minItems, maxItems, propertyUri, language, elementUi, annotations, SchemaExtensions.empty(), StoredValueRequirements.NONE);
-  }
-
-  @Override public ElementSchemaArtifact withExtensions(SchemaExtensions extensions) {
-    return new ElementSchemaArtifactRecord(internalName, internalDescription, jsonLdContext, jsonLdTypes, jsonLdId,
-      instanceJsonLdTypes, name, description, identifier, version, status, previousVersion, derivedFrom, createdBy,
-      modifiedBy, createdOn, lastUpdatedOn, preferredLabel, alternateLabels, fieldSchemas, elementSchemas,
-      isMultiple, minItems, maxItems, propertyUri, language, elementUi, annotations, extensions,
-      storedValueRequirements);
+    this(internalName, internalDescription, jsonLdContext, jsonLdTypes, jsonLdId, instanceJsonLdTypes, name, description, identifier, version, status, previousVersion, derivedFrom, createdBy, modifiedBy, createdOn, lastUpdatedOn, preferredLabel, alternateLabels, fieldSchemas, elementSchemas, isMultiple, minItems, maxItems, propertyUri, language, elementUi, annotations, StoredValueRequirements.NONE);
   }
 
   @Override public ElementSchemaArtifact withStoredValueRequirements(StoredValueRequirements storedValueRequirements) {
     return new ElementSchemaArtifactRecord(internalName, internalDescription, jsonLdContext, jsonLdTypes, jsonLdId,
       instanceJsonLdTypes, name, description, identifier, version, status, previousVersion, derivedFrom, createdBy,
       modifiedBy, createdOn, lastUpdatedOn, preferredLabel, alternateLabels, fieldSchemas, elementSchemas,
-      isMultiple, minItems, maxItems, propertyUri, language, elementUi, annotations, extensions,
+      isMultiple, minItems, maxItems, propertyUri, language, elementUi, annotations,
       storedValueRequirements);
   }
 
   public ElementSchemaArtifactRecord
   {
-    java.util.Objects.requireNonNull(extensions, "extensions");
     java.util.Objects.requireNonNull(storedValueRequirements, "storedValueRequirements");
     ParentSchemaArtifactInvariants.validate(this, internalName, internalDescription, name, description,
       jsonLdContext, jsonLdTypes, URI.create(ELEMENT_SCHEMA_ARTIFACT_TYPE_IRI), jsonLdId, instanceJsonLdTypes,

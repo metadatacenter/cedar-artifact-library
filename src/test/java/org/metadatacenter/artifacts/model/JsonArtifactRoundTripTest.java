@@ -132,20 +132,17 @@ public class JsonArtifactRoundTripTest
     assertEquals("Contact the data steward with questions.", roundTripped.elementUi().footer().get());
   }
 
-  /** Both stand in the artifact's {@code @context}, and neither is a term it maps to an IRI. */
-  @Test public void testRoundTripSchemaArtifactsWithLanguageAndExtensions()
+  /** The artifact's language stands in {@code @context}, not as a term mapped to an IRI. */
+  @Test public void testRoundTripSchemaArtifactsWithLanguage()
   {
-    ObjectNode properties = JsonNodeFactory.instance.objectNode().put("ex:note", "a");
-    SchemaExtensions extensions =
-      new SchemaExtensions(new LinkedHashMap<>(Map.of("ex", URI.create("https://example.org/ns#"))), properties);
-    TextField field = TextField.builder().withName("Study ID").withLanguage("en").withExtensions(extensions).build();
+    TextField field = TextField.builder().withName("Study ID").withLanguage("en").build();
     ElementSchemaArtifact element = ElementSchemaArtifact.builder().withName("Subject").withLanguage("en")
-      .withExtensions(extensions).withFieldSchema(field).build();
+      .withFieldSchema(field).build();
 
     testRoundTripFieldSchemaArtifact(field);
     testRoundTripElementSchemaArtifact(element);
     testRoundTripTemplateSchemaArtifact(TemplateSchemaArtifact.builder().withName("Study").withLanguage("en")
-      .withExtensions(extensions).withElementSchema(element).build());
+      .withElementSchema(element).build());
   }
 
   @Test public void testRoundTripFieldSchemaArtifactWithAnnotations()

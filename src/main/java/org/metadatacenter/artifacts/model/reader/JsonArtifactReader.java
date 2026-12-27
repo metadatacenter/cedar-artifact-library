@@ -18,7 +18,6 @@ import org.metadatacenter.model.validation.TermProvenancePolicy;
 import org.metadatacenter.artifacts.model.core.FieldSchemaArtifact;
 import org.metadatacenter.artifacts.model.core.ReservedNames;
 import org.metadatacenter.artifacts.model.core.SchemaArtifact;
-import org.metadatacenter.artifacts.model.core.SchemaExtensions;
 import org.metadatacenter.artifacts.model.core.StoredValueRequirements;
 import org.metadatacenter.artifacts.model.core.Status;
 import org.metadatacenter.artifacts.model.core.TemplateInstanceArtifact;
@@ -166,7 +165,7 @@ public class JsonArtifactReader implements ArtifactReader<ObjectNode> {
 
   /**
    * The terms a schema artifact's {@code @context} maps to IRIs. The context also states the artifact's
-   * language and its extension prefixes, which the model holds as its language and its extensions.
+   * language, which the model holds as its language.
    */
   private static LinkedHashMap<String, URI> readSchemaContext(ObjectNode sourceNode, String path) {
     JsonNode term = sourceNode.path(JSON_LD_CONTEXT).get(ANNOTATIONS);
@@ -174,7 +173,6 @@ public class JsonArtifactReader implements ArtifactReader<ObjectNode> {
       throw new ArtifactParseException("_annotations must map to @nest", ANNOTATIONS, path + "/" + JSON_LD_CONTEXT);
     LinkedHashMap<String, URI> context = readContextTerms(sourceNode, path);
     context.remove(JSON_LD_LANGUAGE);
-    context.keySet().removeIf(SchemaExtensions::isExtensionPrefix);
     return context;
   }
 
@@ -355,7 +353,7 @@ public class JsonArtifactReader implements ArtifactReader<ObjectNode> {
     TemplateSchemaArtifact template = TemplateSchemaArtifact.create(jsonLdContext, jsonLdTypes, jsonLdId,
         instanceJsonLdType, name, description, identifier, version, status, previousVersion, derivedFrom, createdBy,
         modifiedBy, createdOn, lastUpdatedOn, fieldSchemas, elementSchemas, language, templateUi, annotations,
-        internalName, internalDescription).withExtensions(SchemaExtensionReader.json(sourceNode))
+        internalName, internalDescription)
         .withStoredValueRequirements(new StoredValueRequirements(storedValueRequired));
     ValueConstraintBindingReader.checkModelVersion(Optional.of(declaredModelVersion), template,
         SCHEMA_ORG_SCHEMA_VERSION, isRootPath(path) ? "/" : path);
@@ -409,7 +407,7 @@ public class JsonArtifactReader implements ArtifactReader<ObjectNode> {
         jsonLdTypes, jsonLdId, instanceJsonLdType, schemaOrgName, schemaOrgDescription, schemaOrgIdentifier, version,
         status, previousVersion, derivedFrom, createdBy, modifiedBy, createdOn, lastUpdatedOn, preferredLabel,
         alternateLabels, fieldSchemas, elementSchemas, isMultiInstance, minItems, maxItems, propertyUri, language,
-        elementUi, annotations).withExtensions(SchemaExtensionReader.json(sourceNode))
+        elementUi, annotations)
         .withStoredValueRequirements(new StoredValueRequirements(storedValueRequired));
     ValueConstraintBindingReader.checkModelVersion(Optional.of(declaredModelVersion), element,
         SCHEMA_ORG_SCHEMA_VERSION, isRootPath(path) ? "/" : path);
@@ -468,8 +466,7 @@ public class JsonArtifactReader implements ArtifactReader<ObjectNode> {
         jsonLdTypes, jsonLdId, schemaOrgName, schemaOrgDescription, schemaOrgIdentifier, version, status,
         previousVersion, derivedFrom, isMultiInstance, minItems, maxItems, propertyUri, createdBy, modifiedBy,
         createdOn, lastUpdatedOn, preferredLabel, alternateLabels, language, fieldUi, unboundConstraints,
-        annotations)
-        .withExtensions(SchemaExtensionReader.json(sourceNode));
+        annotations);
     field = ValueConstraintBindingReader.bind(field, valueConstraintBinding, valueConstraints, fieldPath);
     ValueConstraintBindingReader.checkModelVersion(Optional.of(declaredModelVersion), field,
         SCHEMA_ORG_SCHEMA_VERSION, fieldPath);

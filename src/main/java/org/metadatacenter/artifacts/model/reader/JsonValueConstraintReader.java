@@ -6,7 +6,6 @@ import com.fasterxml.jackson.databind.JsonNode;
 import com.fasterxml.jackson.databind.ObjectMapper;
 import com.fasterxml.jackson.databind.node.ObjectNode;
 import org.metadatacenter.artifacts.model.core.FieldSchemaArtifact;
-import org.metadatacenter.artifacts.model.core.SchemaExtensions;
 import org.metadatacenter.artifacts.model.core.Version;
 import org.metadatacenter.artifacts.model.valueconstraint.ValueConstraintArtifact;
 import org.metadatacenter.artifacts.model.valueconstraint.ValueConstraintFailure;
@@ -111,12 +110,12 @@ public final class JsonValueConstraintReader
     } catch (ArtifactParseException e) {
       throw new ArtifactParseException(e.getParseErrorMessage(), jsonKey(e.getFieldKey()), path);
     }
-    return YamlValueConstraintReader.assemble(jsonLdId, envelope.withExtensions(readPrefixes(source, path)),
-      valueConstraintRules, path);
+    checkContext(source, path);
+    return YamlValueConstraintReader.assemble(jsonLdId, envelope, valueConstraintRules, path);
   }
 
-  /** Preserve user namespaces, never allowing an input prefix to replace a CEDAR vocabulary. */
-  private static SchemaExtensions readPrefixes(ObjectNode source, String path)
+  /** Validate the standard field vocabulary context; no custom prefixes are accepted. */
+  private static void checkContext(ObjectNode source, String path)
   {
     String contextPath = path + "@context";
     source.path("@context").fields().forEachRemaining(entry -> {
@@ -129,15 +128,9 @@ public final class JsonValueConstraintReader
         // The annotations container nests into the constraint; it maps to no IRI and to no other keyword.
         if (!"@nest".equals(entry.getValue().textValue()))
           throw new ArtifactParseException("_annotations must map to @nest", key, contextPath);
-      } else if (!key.contains(":") && !key.equals("@language")
-        && (!SchemaExtensions.isExtensionPrefix(key) || !entry.getValue().isTextual()))
+      } else if (!key.contains(":") && !key.equals("@language"))
         throw new ArtifactParseException("Invalid context prefix", key, contextPath);
     });
-    try {
-      return SchemaExtensionReader.json(source);
-    } catch (IllegalArgumentException e) {
-      throw new ArtifactParseException(String.valueOf(e.getMessage()), "@context", path);
-    }
   }
 
   private static void checkType(ObjectNode source, String path)

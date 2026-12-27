@@ -55,7 +55,7 @@ public final class YamlValueConstraintReader
   /** The keys a value constraint shares with a field's own metadata. */
   private static final Set<String> METADATA_KEYS = Set.of(NAME, DESCRIPTION, IDENTIFIER, LANGUAGE, STATUS, VERSION,
     PREVIOUS_VERSION, DERIVED_FROM, CREATED_BY, CREATED_ON, MODIFIED_BY, MODIFIED_ON, PREF_LABEL, ALT_LABEL,
-    ANNOTATIONS, "extensions");
+    ANNOTATIONS);
   private static final Set<String> REJECTED_TYPE_ALIASES = Set.of("value-domain", "valueDomain");
 
   private final boolean isCompact;
@@ -114,12 +114,8 @@ public final class YamlValueConstraintReader
     }
     Optional<URI> jsonLdId = readId(source, path);
     ValueConstraintRules valueConstraintRules = ValueConstraintRulesReader.read(rules, path);
-    try {
-      FieldSchemaArtifact envelope = new YamlArtifactReader(true).readFieldSchemaArtifact(metadata);
-      return assemble(jsonLdId, envelope, valueConstraintRules, path);
-    } catch (IllegalArgumentException e) {
-      throw new ArtifactParseException(String.valueOf(e.getMessage()), "extensions", path);
-    }
+    FieldSchemaArtifact envelope = new YamlArtifactReader(true).readFieldSchemaArtifact(metadata);
+    return assemble(jsonLdId, envelope, valueConstraintRules, path);
   }
 
   private void checkModelVersion(Map<String, Object> source, String path)
@@ -177,7 +173,7 @@ public final class YamlValueConstraintReader
         envelope.language(), envelope.version(), envelope.status(), envelope.previousVersion(),
         envelope.derivedFrom(), envelope.createdBy(), envelope.modifiedBy(), envelope.createdOn(),
         envelope.lastUpdatedOn(), envelope.preferredLabel(), List.copyOf(envelope.alternateLabels()),
-        envelope.annotations(), rules, envelope.extensions());
+        envelope.annotations(), rules);
     } catch (ValueConstraintException e) {
       throw new ValueConstraintParseException(e.failure(), e.detail(), "", e.path());
     } catch (IllegalArgumentException e) {

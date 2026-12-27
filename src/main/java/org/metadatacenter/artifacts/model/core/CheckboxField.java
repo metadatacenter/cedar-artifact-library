@@ -17,7 +17,6 @@ import static org.metadatacenter.model.ModelNodeNames.JSON_SCHEMA_OBJECT;
 
 public sealed interface CheckboxField extends FieldSchemaArtifact
 {
-  @Override CheckboxField withExtensions(SchemaExtensions extensions);
 
   static CheckboxField create(LinkedHashMap<String, URI> jsonLdContext, List<URI> jsonLdTypes, Optional<URI> jsonLdId,
     String name, String description, Optional<String> identifier, Optional<Version> version, Optional<Status> status,
@@ -121,7 +120,7 @@ public sealed interface CheckboxField extends FieldSchemaArtifact
       return create(jsonLdContext, jsonLdTypes, jsonLdId, nameToBuild(), description, identifier, version, status,
         previousVersion, derivedFrom, minItems, maxItems, propertyUri, createdBy, modifiedBy, createdOn, lastUpdatedOn,
         preferredLabel, alternateLabels, language, fieldUiToBuild(), valueConstraints, annotations, internalName,
-        internalDescription).withExtensions(extensions);
+        internalDescription);
     }
   }
 }
@@ -134,33 +133,12 @@ record CheckboxFieldRecord(LinkedHashMap<String, URI> jsonLdContext, List<URI> j
                            Optional<OffsetDateTime> lastUpdatedOn, Optional<String> preferredLabel,
                            List<String> alternateLabels, Optional<String> language, FieldUi fieldUi,
                            Optional<ValueConstraints> valueConstraints, Optional<Annotations> annotations,
-                           String internalName, String internalDescription, SchemaExtensions extensions) implements CheckboxField
+                           String internalName, String internalDescription) implements CheckboxField
 {
-  public CheckboxFieldRecord(LinkedHashMap<String, URI> jsonLdContext, List<URI> jsonLdTypes, Optional<URI> jsonLdId,
-                           String name, String description, Optional<String> identifier, Optional<Version> version,
-                           Optional<Status> status, Optional<URI> previousVersion, Optional<URI> derivedFrom,
-                           Optional<Integer> minItems, Optional<Integer> maxItems, Optional<URI> propertyUri,
-                           Optional<URI> createdBy, Optional<URI> modifiedBy, Optional<OffsetDateTime> createdOn,
-                           Optional<OffsetDateTime> lastUpdatedOn, Optional<String> preferredLabel,
-                           List<String> alternateLabels, Optional<String> language, FieldUi fieldUi,
-                           Optional<ValueConstraints> valueConstraints, Optional<Annotations> annotations,
-                           String internalName, String internalDescription) {
-    this(jsonLdContext, jsonLdTypes, jsonLdId, name, description, identifier, version, status, previousVersion,
-      derivedFrom, minItems, maxItems, propertyUri, createdBy, modifiedBy, createdOn, lastUpdatedOn,
-      preferredLabel, alternateLabels, language, fieldUi, valueConstraints, annotations, internalName,
-      internalDescription, SchemaExtensions.empty());
-  }
 
-  @Override public CheckboxField withExtensions(SchemaExtensions extensions) {
-    return new CheckboxFieldRecord(jsonLdContext, jsonLdTypes, jsonLdId, name, description, identifier, version,
-      status, previousVersion, derivedFrom, minItems, maxItems, propertyUri, createdBy, modifiedBy, createdOn,
-      lastUpdatedOn, preferredLabel, alternateLabels, language, fieldUi, valueConstraints, annotations,
-      internalName, internalDescription, extensions);
-  }
 
   public CheckboxFieldRecord
   {
-    java.util.Objects.requireNonNull(extensions, "extensions");
     FieldSchemaArtifactInvariants.validateMetadata(this, jsonLdId, description, identifier, version, status,
       previousVersion, derivedFrom, createdBy, modifiedBy, createdOn, lastUpdatedOn, internalName, internalDescription);
     FieldSchemaArtifactInvariants.validate(this, name, jsonLdContext, jsonLdTypes,

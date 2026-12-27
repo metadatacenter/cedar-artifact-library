@@ -522,7 +522,7 @@ public class YamlArtifactReader implements ArtifactReader<LinkedHashMap<String, 
    * empty list ({@code []}) is a valid value. A key whose value is the null literal
    * ({@code key: null}, {@code key:}, {@code key: ~}), an empty mapping ({@code key: {}}), or an
    * empty list ({@code key: []}), and any such list element, is rejected anywhere in the
-   * document, except namespace-bound schema extension metadata. For CEDAR properties, the rule is
+   * document. For CEDAR properties, the rule is
    * "if something is unknown, omit it"; an explicit null or empty placeholder is an error on read.
    * Run once at each public entry point, so the per-field read helpers never have to tolerate any
    * of them.
@@ -542,11 +542,6 @@ public class YamlArtifactReader implements ArtifactReader<LinkedHashMap<String, 
     if (node instanceof Map<?, ?> map) {
       for (Map.Entry<?, ?> entry : map.entrySet()) {
         String key = String.valueOf(entry.getKey());
-        // Extensions carry opaque JSON: null, empty objects and empty arrays are actual values.
-        // The extension reader validates this block separately; instance readers keep their rules.
-        Object type = map.get(TYPE);
-        if (schema && key.equals("extensions") && type instanceof String schemaType
-          && (schemaType.equals(TEMPLATE) || schemaType.equals(ELEMENT) || FIELD_TYPES.contains(schemaType))) continue;
         if (!schema && key.equals(VALUE) && entry.getValue() == null) {
           Object datatype = map.get(DATATYPE);
           if (datatype instanceof String name && ValueConstraintRulesReader.isBoolean(name)) continue;
@@ -961,7 +956,7 @@ public class YamlArtifactReader implements ArtifactReader<LinkedHashMap<String, 
     return TemplateSchemaArtifact.create(jsonLdContext, jsonLdTypes, jsonLdId, instanceJsonLdType, templateName,
       description, identifier, version, status, previousVersion, derivedFrom, createdBy, modifiedBy, createdOn,
       lastUpdatedOn, fieldSchemas, elementSchemas, language, templateUi, annotations, internalName,
-      internalDescription).withExtensions(SchemaExtensionReader.yaml(sourceNode));
+      internalDescription);
   }
 
   private ElementSchemaArtifact readElementSchemaArtifact(LinkedHashMap<String, Object> sourceNode, String path)
@@ -1014,7 +1009,7 @@ public class YamlArtifactReader implements ArtifactReader<LinkedHashMap<String, 
     return ElementSchemaArtifact.create(internalName, internalDescription, jsonLdContext, jsonLdTypes, jsonLdId,
       instanceJsonLdType, elementName, description, identifier, version, status, previousVersion, derivedFrom,
       createdBy, modifiedBy, createdOn, lastUpdatedOn, preferredLabel, alternateLabels, fieldSchemas, elementSchemas,
-      isMultiple, minItems, maxItems, propertyUri, language, elementUi, annotations).withExtensions(SchemaExtensionReader.yaml(sourceNode));
+      isMultiple, minItems, maxItems, propertyUri, language, elementUi, annotations);
   }
 
   private FieldSchemaArtifact readFieldSchemaArtifact(LinkedHashMap<String, Object> sourceNode, String path)
@@ -1075,8 +1070,7 @@ public class YamlArtifactReader implements ArtifactReader<LinkedHashMap<String, 
     FieldSchemaArtifact field = FieldSchemaArtifact.create(internalName, internalDescription, jsonLdContext,
       jsonLdTypes, jsonLdId, fieldName, description, identifier, version, status, previousVersion, derivedFrom,
       isMultiple, minItems, maxItems, propertyUri, createdBy, modifiedBy, createdOn, lastUpdatedOn, preferredLabel,
-      alternateLabels, language, fieldUi, valueConstraints, annotations)
-      .withExtensions(SchemaExtensionReader.yaml(sourceNode));
+      alternateLabels, language, fieldUi, valueConstraints, annotations);
     return ValueConstraintBindingReader.bind(field, valueConstraintBinding, path);
   }
 

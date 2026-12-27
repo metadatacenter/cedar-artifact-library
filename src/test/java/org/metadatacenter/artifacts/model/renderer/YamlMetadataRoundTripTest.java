@@ -1,11 +1,9 @@
 package org.metadatacenter.artifacts.model.renderer;
 
-import com.fasterxml.jackson.databind.ObjectMapper;
 import com.fasterxml.jackson.databind.node.ObjectNode;
 import org.junit.jupiter.api.Test;
 import org.metadatacenter.artifacts.model.core.ElementInstanceArtifact;
 import org.metadatacenter.artifacts.model.core.ElementSchemaArtifact;
-import org.metadatacenter.artifacts.model.core.SchemaExtensions;
 import org.metadatacenter.artifacts.model.core.TemplateInstanceArtifact;
 import org.metadatacenter.artifacts.model.core.TextField;
 import org.metadatacenter.artifacts.model.reader.JsonArtifactReader;
@@ -15,7 +13,6 @@ import java.net.URI;
 import java.time.OffsetDateTime;
 import java.util.LinkedHashMap;
 import java.util.List;
-import java.util.Map;
 
 import static org.junit.jupiter.api.Assertions.assertEquals;
 
@@ -91,16 +88,12 @@ public class YamlMetadataRoundTripTest
     assertEquals(List.of("type", "name", "description", "id", "instanceType"), List.copyOf(yaml.keySet()));
   }
 
-  @Test public void aStandaloneElementKeepsItsProvenanceAndExtensionsThroughTheFullYamlForm() throws Exception
+  @Test public void aStandaloneElementKeepsItsProvenanceThroughTheFullYamlForm() throws Exception
   {
-    SchemaExtensions extensions = new SchemaExtensions(
-      new LinkedHashMap<>(Map.of("openminds", URI.create("https://openminds.om-i.org/vocab/"))),
-      (ObjectNode) new ObjectMapper().readTree("{\"openminds:schemaVersion\":\"latest\"}"));
     ElementSchemaArtifact original = ElementSchemaArtifact.builder().withName("Address")
       .withJsonLdId(URI.create("https://repo.metadatacenter.org/template-elements/address"))
       .withCreatedBy(CREATOR).withModifiedBy(MODIFIER).withCreatedOn(CREATED).withLastUpdatedOn(MODIFIED)
       .withFieldSchema(TextField.builder().withName("Street").build())
-      .withExtensions(extensions)
       .build();
     LinkedHashMap<String, Object> yaml = new YamlArtifactRenderer(false).renderElementSchemaArtifact(original);
 
@@ -110,7 +103,6 @@ public class YamlMetadataRoundTripTest
     assertEquals(original.modifiedBy(), read.modifiedBy());
     assertEquals(original.createdOn(), read.createdOn());
     assertEquals(original.lastUpdatedOn(), read.lastUpdatedOn());
-    assertEquals(extensions, read.extensions());
   }
 
   /**

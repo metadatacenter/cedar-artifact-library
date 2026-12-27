@@ -688,7 +688,7 @@ public final class ValueConstraintProjection
           t.name(), t.description(), t.identifier(), t.version(), t.status(), t.previousVersion(), t.derivedFrom(),
           t.createdBy(), t.modifiedBy(), t.createdOn(), t.lastUpdatedOn(), fields, elements, t.language(),
           t.templateUi(), t.annotations(), t.internalName(), t.internalDescription())
-        .withExtensions(t.extensions()).withStoredValueRequirements(t.storedValueRequirements());
+        .withStoredValueRequirements(t.storedValueRequirements());
     }
 
     private ElementSchemaArtifact element(ElementSchemaArtifact e, String path, int depth)
@@ -708,7 +708,7 @@ public final class ValueConstraintProjection
           e.createdOn(), e.lastUpdatedOn(), e.preferredLabel(), e.alternateLabels(), fields, elements,
           e.isMultiple(), e.minItems(), e.maxItems(), e.propertyUri(), e.language(), e.elementUi(),
           e.annotations())
-        .withExtensions(e.extensions()).withStoredValueRequirements(e.storedValueRequirements());
+        .withStoredValueRequirements(e.storedValueRequirements());
     }
 
     /** Whether resolution returned every child unchanged, so the parent itself can be kept. */

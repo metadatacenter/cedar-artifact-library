@@ -189,7 +189,6 @@ public class JsonArtifactRenderer implements ArtifactRenderer<ObjectNode> {
 
     rendering.put(JSON_SCHEMA_SCHEMA, renderUri(JSON_SCHEMA_SCHEMA_URI));
 
-    addSchemaExtensions(templateSchemaArtifact, rendering);
     addAnnotationsNest(templateSchemaArtifact.annotations(), (ObjectNode) rendering.get(JSON_LD_CONTEXT));
     return rendering;
   }
@@ -302,7 +301,6 @@ public class JsonArtifactRenderer implements ArtifactRenderer<ObjectNode> {
 
     rendering.put(JSON_SCHEMA_SCHEMA, renderUri(JSON_SCHEMA_SCHEMA_URI));
 
-    addSchemaExtensions(elementSchemaArtifact, rendering);
     addAnnotationsNest(elementSchemaArtifact.annotations(), (ObjectNode) rendering.get(JSON_LD_CONTEXT));
     return rendering;
   }
@@ -481,7 +479,6 @@ public class JsonArtifactRenderer implements ArtifactRenderer<ObjectNode> {
     fieldSchemaArtifact.annotations().filter(a -> !a.isEmpty())
       .ifPresent(a -> rendering.put(ANNOTATIONS, renderAnnotations(a)));
 
-    addSchemaExtensions(fieldSchemaArtifact, rendering);
     addAnnotationsNest(fieldSchemaArtifact.annotations(), (ObjectNode) rendering.get(JSON_LD_CONTEXT));
     // An attribute-value field is a list by nature, so it is always wrapped; the bounds are the
     // model's, as for any other repeated child. Writing a fixed 0 and no maximum lost the ones an
@@ -1041,12 +1038,5 @@ public class JsonArtifactRenderer implements ArtifactRenderer<ObjectNode> {
     rendering.put(ValueConstraintModel.REFERENCE_ID, binding.reference().id().toString());
     rendering.put(ValueConstraintModel.REFERENCE_VERSION, binding.reference().version().toString());
     return rendering;
-  }
-
-  private void addSchemaExtensions(SchemaArtifact artifact, ObjectNode rendering) {
-    if (artifact.extensions().isEmpty()) return;
-    ObjectNode context = (ObjectNode) rendering.get("@context");
-    artifact.extensions().prefixes().forEach((key, value) -> context.put(key, value.toString()));
-    rendering.setAll(artifact.extensions().properties());
   }
 }

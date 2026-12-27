@@ -19,7 +19,6 @@ import static org.metadatacenter.model.ModelNodeNames.JSON_SCHEMA_OBJECT;
 
 public sealed interface BooleanField extends FieldSchemaArtifact
 {
-  @Override BooleanField withExtensions(SchemaExtensions extensions);
 
   @Override BooleanField withValueConstraintBinding(Optional<ValueConstraintBinding> binding,
     Optional<ValueConstraints> valueConstraints);
@@ -129,7 +128,7 @@ public sealed interface BooleanField extends FieldSchemaArtifact
       return create(jsonLdContext, jsonLdTypes, jsonLdId, nameToBuild(), description, identifier, version, status,
         previousVersion, derivedFrom, isMultiple, minItems, maxItems, propertyUri, createdBy, modifiedBy, createdOn,
         lastUpdatedOn, preferredLabel, alternateLabels, language, fieldUiToBuild(), valueConstraints,
-        annotations, internalName, internalDescription).withExtensions(extensions)
+        annotations, internalName, internalDescription)
         .withValueConstraintBinding(valueConstraintBinding, valueConstraints);
     }
   }
@@ -143,7 +142,7 @@ record BooleanFieldRecord(LinkedHashMap<String, URI> jsonLdContext, List<URI> js
                            Optional<OffsetDateTime> createdOn, Optional<OffsetDateTime> lastUpdatedOn,
                            Optional<String> preferredLabel, List<String> alternateLabels, Optional<String> language,
                            FieldUi fieldUi, Optional<ValueConstraints> valueConstraints,
-                           Optional<Annotations> annotations, String internalName, String internalDescription, SchemaExtensions extensions,
+                           Optional<Annotations> annotations, String internalName, String internalDescription,
                            Optional<ValueConstraintBinding> valueConstraintBinding)
   implements BooleanField
 {
@@ -159,27 +158,20 @@ record BooleanFieldRecord(LinkedHashMap<String, URI> jsonLdContext, List<URI> js
     this(jsonLdContext, jsonLdTypes, jsonLdId, name, description, identifier, version, status, previousVersion,
       derivedFrom, isMultiple, minItems, maxItems, propertyUri, createdBy, modifiedBy, createdOn, lastUpdatedOn,
       preferredLabel, alternateLabels, language, fieldUi, valueConstraints, annotations, internalName,
-      internalDescription, SchemaExtensions.empty(), Optional.empty());
+      internalDescription, Optional.empty());
   }
 
-  @Override public BooleanField withExtensions(SchemaExtensions extensions) {
-    return new BooleanFieldRecord(jsonLdContext, jsonLdTypes, jsonLdId, name, description, identifier, version,
-      status, previousVersion, derivedFrom, isMultiple, minItems, maxItems, propertyUri, createdBy, modifiedBy,
-      createdOn, lastUpdatedOn, preferredLabel, alternateLabels, language, fieldUi, valueConstraints, annotations,
-      internalName, internalDescription, extensions, valueConstraintBinding);
-  }
 
   @Override public BooleanField withValueConstraintBinding(Optional<ValueConstraintBinding> valueConstraintBinding,
     Optional<ValueConstraints> valueConstraints) {
     return new BooleanFieldRecord(jsonLdContext, jsonLdTypes, jsonLdId, name, description, identifier, version,
       status, previousVersion, derivedFrom, isMultiple, minItems, maxItems, propertyUri, createdBy, modifiedBy,
       createdOn, lastUpdatedOn, preferredLabel, alternateLabels, language, fieldUi, valueConstraints, annotations,
-      internalName, internalDescription, extensions, valueConstraintBinding);
+      internalName, internalDescription, valueConstraintBinding);
   }
 
   public BooleanFieldRecord
   {
-    java.util.Objects.requireNonNull(extensions, "extensions");
     ValueConstraintBindings.validate(ValueConstraintBindings.BindableKind.BOOLEAN, valueConstraints,
       valueConstraintBinding);
     FieldSchemaArtifactInvariants.validateMetadata(this, jsonLdId, description, identifier, version, status,
