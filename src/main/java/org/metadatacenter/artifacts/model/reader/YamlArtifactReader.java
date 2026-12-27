@@ -60,6 +60,7 @@ import org.metadatacenter.artifacts.model.core.ui.TemplateUi;
 import org.metadatacenter.artifacts.model.core.ui.TemporalFieldUi;
 import org.metadatacenter.artifacts.model.valueconstraint.ValueConstraintBinding;
 import org.metadatacenter.model.ModelNodeNames;
+import org.metadatacenter.model.validation.AnnotationPolicy;
 
 import java.net.URI;
 import java.net.URISyntaxException;
@@ -1123,6 +1124,10 @@ public class YamlArtifactReader implements ArtifactReader<LinkedHashMap<String, 
       String annotationName = entry.getKey();
       Object rawValue = entry.getValue();
       String annotationPath = path + "/annotations/" + annotationName;
+      if (!AnnotationPolicy.isValidKey(annotationName)) {
+        throw new ArtifactParseException("An annotation key must be an absolute IRI", annotationName,
+          (path.endsWith("/") ? path : path + "/") + ANNOTATIONS);
+      }
       if (!(rawValue instanceof LinkedHashMap<?, ?>))
         throw new ArtifactParseException("Expected map value for annotation " + annotationName,
           ANNOTATIONS, path);

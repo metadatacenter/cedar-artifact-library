@@ -140,19 +140,25 @@ class BuilderRefusalTest
     invalidButReadable(document);
   }
 
-  @ParameterizedTest @ValueSource(strings = { "", "a\nb", "a\n", "a\rb", "a\u0085b", "a\u2028b", "a\u2029b" })
-  void templateAnnotationNames(String name) throws Exception
+  /** An annotation key is an absolute IRI on every artifact; the model, the validator and the reader agree. */
+  @ParameterizedTest @ValueSource(strings = { "", "a\nb", "a\u2028b", "note", "relative/path", "_:b0",
+    "https://example.org/a\nb", "https://example.org/a b" })
+  void annotationNames(String name) throws Exception
   {
-    Annotations annotations = Annotations.builder().withLiteralAnnotation(name, "value").build();
-    refused(() -> TemplateSchemaArtifact.builder().withAnnotations(annotations));
+    String placeholder = "https://example.org/PLACEHOLDER";
+    refused(() -> Annotations.builder().withLiteralAnnotation(name, "value"));
+    Annotations annotations = Annotations.builder().withLiteralAnnotation(placeholder, "value").build();
 
-    ObjectNode document = JSON.renderTemplateSchemaArtifact(TemplateSchemaArtifact.builder().withName("Template")
-      .withAnnotations(Annotations.builder().withLiteralAnnotation("PLACEHOLDER", "value").build()).build());
-    invalidButReadable(renamed(document, "PLACEHOLDER", name));
-
-    valid(JSON.renderElementSchemaArtifact(
-      ElementSchemaArtifact.builder().withName("Element").withAnnotations(annotations).build()));
-    valid(JSON.renderFieldSchemaArtifact(TextField.builder().withName("Text").withAnnotations(annotations).build()));
+    ObjectNode template = JSON.renderTemplateSchemaArtifact(
+      TemplateSchemaArtifact.builder().withName("Template").withAnnotations(annotations).build());
+    ObjectNode element = JSON.renderElementSchemaArtifact(
+      ElementSchemaArtifact.builder().withName("Element").withAnnotations(annotations).build());
+    ObjectNode field =
+      JSON.renderFieldSchemaArtifact(TextField.builder().withName("Text").withAnnotations(annotations).build());
+    for (ObjectNode document : List.of(template, element, field)) {
+      valid(document);
+      invalidAndUnreadable(renamed(document, placeholder, name));
+    }
   }
 
   /** A stored artifact is copied to be repaired, so a copy builder takes what the setters refuse. */
@@ -185,6 +191,18 @@ class BuilderRefusalTest
       assertDoesNotThrow(() -> new JsonArtifactReader().readTemplateSchemaArtifact(document));
     else
       assertDoesNotThrow(() -> new JsonArtifactReader().readFieldSchemaArtifact(document));
+  }
+
+  private static void invalidAndUnreadable(ObjectNode document) throws Exception
+  {
+    assertEquals("false", verdict(document));
+    String type = document.path("@type").asText();
+    if (isTemplate(document))
+      assertThrows(RuntimeException.class, () -> new JsonArtifactReader().readTemplateSchemaArtifact(document));
+    else if (type.endsWith("/TemplateElement"))
+      assertThrows(RuntimeException.class, () -> new JsonArtifactReader().readElementSchemaArtifact(document));
+    else
+      assertThrows(RuntimeException.class, () -> new JsonArtifactReader().readFieldSchemaArtifact(document));
   }
 
   private static String verdict(ObjectNode document) throws Exception

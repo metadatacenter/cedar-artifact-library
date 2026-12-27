@@ -160,8 +160,8 @@ public class FieldConcordanceMatrixTest {
     if (has(feature, "identifier")) b.withIdentifier("ID-42");
     if (has(feature, "language")) b.withLanguage("fr");
     if (has(feature, "annotations")) b.withAnnotations(Annotations.builder()
-      .withLiteralAnnotation("note", "Résumé – preserved")
-      .withIriAnnotation("reference", URI.create("https://example.org/reference")).build());
+      .withLiteralAnnotation("https://example.org/note", "Résumé – preserved")
+      .withIriAnnotation("https://example.org/terms/reference", URI.create("https://example.org/reference")).build());
     if (has(feature, "labels")) b.withPreferredLabel("Preferred").withAlternateLabels(List.of("Alternate", "Autre"));
     if (feature.equals("alternateLabel")) b.withAlternateLabels(List.of("Alternate"));
     if (has(feature, "version")) b.withVersion(Version.fromString("2.3.4")).withStatus(Status.DRAFT);
@@ -330,9 +330,10 @@ public class FieldConcordanceMatrixTest {
     if (has(feature, "identifier")) expect(json, "/schema:identifier", "ID-42");
     if (has(feature, "language")) expect(json, "/@context/@language", "fr");
     if (has(feature, "annotations")) {
-      expect(json, "/_annotations/note/@value", "Résumé – preserved");
-      expect(json, "/_annotations/reference/@id", "https://example.org/reference");
-    }
+      expect(json, "/_annotations/https:~1~1example.org~1note/@value", "Résumé – preserved");
+      expect(json, "/_annotations/https:~1~1example.org~1terms~1reference/@id", "https://example.org/reference");
+      expect(json, "/@context/_annotations", "@nest");
+    } else assertTrue(json.at("/@context/_annotations").isMissingNode(), "@context/_annotations");
     if (has(feature, "labels")) {
       expect(json, "/skos:prefLabel", "Preferred");
       assertEquals(MAPPER.valueToTree(List.of("Alternate", "Autre")), json.get("skos:altLabel"));

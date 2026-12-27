@@ -16,8 +16,6 @@ import org.metadatacenter.artifacts.model.core.TermProvenance;
 import org.metadatacenter.artifacts.model.core.fields.constraints.VersionSpec;
 import org.metadatacenter.model.validation.TermProvenancePolicy;
 import org.metadatacenter.artifacts.model.core.FieldSchemaArtifact;
-import org.metadatacenter.artifacts.model.core.IriAnnotationValue;
-import org.metadatacenter.artifacts.model.core.LiteralAnnotationValue;
 import org.metadatacenter.artifacts.model.core.ReservedNames;
 import org.metadatacenter.artifacts.model.core.SchemaArtifact;
 import org.metadatacenter.artifacts.model.core.SchemaExtensions;
@@ -171,7 +169,10 @@ public class JsonArtifactReader implements ArtifactReader<ObjectNode> {
    * language and its extension prefixes, which the model holds as its language and its extensions.
    */
   private static LinkedHashMap<String, URI> readSchemaContext(ObjectNode sourceNode, String path) {
-    LinkedHashMap<String, URI> context = readString2UriMap(sourceNode, path, JSON_LD_CONTEXT);
+    JsonNode term = sourceNode.path(JSON_LD_CONTEXT).get(ANNOTATIONS);
+    if (term != null && !"@nest".equals(term.textValue()))
+      throw new ArtifactParseException("_annotations must map to @nest", ANNOTATIONS, path + "/" + JSON_LD_CONTEXT);
+    LinkedHashMap<String, URI> context = readContextTerms(sourceNode, path);
     context.remove(JSON_LD_LANGUAGE);
     context.keySet().removeIf(SchemaExtensions::isExtensionPrefix);
     return context;
@@ -601,7 +602,7 @@ public class JsonArtifactReader implements ArtifactReader<ObjectNode> {
   }
 
   private TemplateInstanceArtifact readTemplateInstanceArtifact(ObjectNode sourceNode, String path) {
-    LinkedHashMap<String, URI> jsonLdContext = readString2UriMap(sourceNode, path, JSON_LD_CONTEXT);
+    LinkedHashMap<String, URI> jsonLdContext = readContextTerms(sourceNode, path);
     List<URI> jsonLdTypes = readInstanceTypes(sourceNode, path);
     Optional<URI> jsonLdId = readJsonLdId(sourceNode, path);
     Optional<URI> createdBy = readUri(sourceNode, path, PAV_CREATED_BY);
@@ -639,7 +640,9 @@ public class JsonArtifactReader implements ArtifactReader<ObjectNode> {
   }
 
   private ElementInstanceArtifact readElementInstanceArtifact(ObjectNode sourceNode, String path) {
-    LinkedHashMap<String, URI> jsonLdContext = readString2UriMap(sourceNode, path, JSON_LD_CONTEXT);
+    // Element occurrences keep no annotations in the model. Still reject malformed input at its source.
+    if (sourceNode.has(ANNOTATIONS)) readAnnotations(sourceNode, path, ANNOTATIONS);
+    LinkedHashMap<String, URI> jsonLdContext = readContextTerms(sourceNode, path);
     List<URI> jsonLdTypes = readInstanceTypes(sourceNode, path);
     Optional<URI> jsonLdId = readJsonLdId(sourceNode, path);
     Optional<URI> createdBy = readUri(sourceNode, path, PAV_CREATED_BY);
@@ -1342,7 +1345,7 @@ public class JsonArtifactReader implements ArtifactReader<ObjectNode> {
       return Optional.empty();
     }
 
-    String annotationPath = path + "/" + fieldKey;
+    String annotationPath = (path.endsWith("/") ? path : path + "/") + fieldKey;
 
     Iterator<Map.Entry<String, JsonNode>> fieldEntries = annotationNode.fields();
 
@@ -1354,24 +1357,7 @@ public class JsonArtifactReader implements ArtifactReader<ObjectNode> {
         throw new ArtifactParseException("Duplicate value for annotation", annotationName, annotationPath);
       }
 
-      JsonNode valueNode = fieldEntry.getValue();
-
-      if (valueNode.isObject()) {
-        ObjectNode annotationValueNode = (ObjectNode) valueNode;
-
-        if (annotationValueNode.get(JSON_LD_VALUE) != null) {
-          String annnotationValue = readRequiredString(annotationValueNode, annotationPath, JSON_LD_VALUE);
-          annotations.put(annotationName, new LiteralAnnotationValue(annnotationValue));
-        } else if (annotationValueNode.get(JSON_LD_ID) != null) {
-          URI annnotationValue = readRequiredAbsoluteUri(annotationValueNode, annotationPath, JSON_LD_ID);
-          annotations.put(annotationName, new IriAnnotationValue(annnotationValue));
-        } else {
-          throw new ArtifactParseException("Value of annotation must contain an @id or @value", annotationName,
-              annotationPath);
-        }
-      } else {
-        throw new ArtifactParseException("Value of annotation must be an object", annotationName, annotationPath);
-      }
+      annotations.put(annotationName, readAnnotationValue(annotationName, fieldEntry.getValue(), annotationPath));
     }
     if (!annotations.isEmpty()) {
       return Optional.of(new Annotations(annotations));

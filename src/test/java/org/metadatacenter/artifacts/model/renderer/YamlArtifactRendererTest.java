@@ -146,7 +146,7 @@ public class YamlArtifactRendererTest {
     // renderElementSchemaArtifact overload (used for top-level elements) previously omitted the
     // annotations block that the keyed (nested) overload emits.
     Annotations annotations = Annotations.builder().
-        withLiteralAnnotation("rdfs:comment", "a postal address").
+        withLiteralAnnotation("http://www.w3.org/2000/01/rdf-schema#comment", "a postal address").
         build();
 
     ElementSchemaArtifact elementSchemaArtifact = ElementSchemaArtifact.builder().
@@ -162,7 +162,7 @@ public class YamlArtifactRendererTest {
     Object renderedAnnotations = actualRendering.get(ANNOTATIONS);
     assertTrue(renderedAnnotations instanceof java.util.Map,
         "standalone element rendering must include the annotations block; got: " + actualRendering);
-    assertTrue(((java.util.Map<?, ?>) renderedAnnotations).containsKey("rdfs:comment"),
+    assertTrue(((java.util.Map<?, ?>) renderedAnnotations).containsKey("http://www.w3.org/2000/01/rdf-schema#comment"),
         "rendered annotations must carry the rdfs:comment property; got: " + renderedAnnotations);
   }
 
@@ -953,8 +953,8 @@ public class YamlArtifactRendererTest {
     String instanceName = "Instance 1";
     URI instanceUri = java.net.URI.create("https://repo.metadatacenter.org/template-instances/4343");
     URI isBasedOnTemplateUri = java.net.URI.create("https://repo.metadatacenter.org/templates/3232");
-    String annotation1AttributeName = "Literal Annotation attribute name";
-    String annotation2AttributeName = "IRI Annotation attribute name";
+    String annotation1AttributeName = "https://example.com/literal-annotation";
+    String annotation2AttributeName = "https://example.com/iri-annotation";
     String annotation1Value = "A literal value";
     URI annotation2Value = java.net.URI.create("https://example.com/c1");
 

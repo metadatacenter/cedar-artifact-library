@@ -92,7 +92,16 @@ public class WritePathRefusalsTest
 
   @Test public void theJsonReaderRefusesAnAnnotationWithNeitherIdNorValue()
   {
-    assertJsonRefused("note at /_annotations", json -> json.putObject("_annotations").putObject("note").put("text", "x"));
+    assertJsonRefused("https://example.org/note at /_annotations",
+      json -> json.putObject("_annotations").putObject("https://example.org/note").put("text", "x"));
+  }
+
+  @Test public void theJsonReaderRefusesAnAnnotationKeyThatIsNoAbsoluteIri()
+  {
+    assertJsonRefused("note at /_annotations",
+      json -> json.putObject("_annotations").putObject("note").put("@value", "x"));
+    assertJsonRefused("relative/note at /_annotations",
+      json -> json.putObject("_annotations").putObject("relative/note").put("@id", "https://example.org/x"));
   }
 
   @Test public void theJsonReaderRefusesAnUnknownGranularityAndTimeFormat()
@@ -132,9 +141,18 @@ public class WritePathRefusalsTest
 
   @Test public void theYamlReaderRefusesAMalformedAnnotation()
   {
-    assertYamlRefused("annotations at /", yaml -> yaml.put("annotations", new LinkedHashMap<>(Map.of("note", "text"))));
+    String key = "https://example.org/note";
+    assertYamlRefused("annotations at /", yaml -> yaml.put("annotations", new LinkedHashMap<>(Map.of(key, "text"))));
     assertYamlRefused("annotations at /",
-      yaml -> yaml.put("annotations", new LinkedHashMap<>(Map.of("note", new LinkedHashMap<>(Map.of("text", "x"))))));
+      yaml -> yaml.put("annotations", new LinkedHashMap<>(Map.of(key, new LinkedHashMap<>(Map.of("text", "x"))))));
+  }
+
+  @Test public void theYamlReaderRefusesAnAnnotationKeyThatIsNoAbsoluteIri()
+  {
+    assertYamlRefused("ex:note at /annotations",
+      yaml -> yaml.put("annotations", new LinkedHashMap<>(Map.of("ex:note", new LinkedHashMap<>(Map.of("value", "x"))))));
+    assertYamlRefused("note at /annotations",
+      yaml -> yaml.put("annotations", new LinkedHashMap<>(Map.of("note", new LinkedHashMap<>(Map.of("value", "x"))))));
   }
 
   @Test public void theYamlReaderRefusesANumericDefaultThatIsNoNumber()

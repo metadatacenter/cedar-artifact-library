@@ -8,6 +8,7 @@ import org.metadatacenter.artifacts.model.valueconstraint.ValueConstraintFailure
 import org.metadatacenter.artifacts.model.valueconstraint.ValueConstraintModel;
 import org.metadatacenter.artifacts.model.valueconstraint.ValueConstraintReference;
 import org.metadatacenter.artifacts.model.valueconstraint.ValueConstraintRules;
+import org.metadatacenter.model.validation.AnnotationPolicy;
 
 import java.net.URI;
 import java.net.URISyntaxException;
@@ -93,6 +94,9 @@ public final class YamlValueConstraintReader
       String key = entry.getKey();
       if (key.equals(TYPE) || key.equals(MODEL_VERSION) || key.equals(ID))
         continue;
+      if (key.equals(ANNOTATIONS) && entry.getValue() instanceof Map<?, ?> annotations)
+        for (Object annotationName : annotations.keySet())
+          requireAnnotationIri(annotationName, path);
       if (METADATA_KEYS.contains(key))
         metadata.put(key, entry.getValue());
       else
@@ -134,6 +138,15 @@ public final class YamlValueConstraintReader
       throw new ValueConstraintParseException(ValueConstraintFailure.MODEL_VERSION_CONFLICT,
         "a value constraint is written against model version " + ValueConstraintModel.EXTENDED_MODEL_VERSION + ", not "
           + declared, MODEL_VERSION, path);
+  }
+
+  /** An annotation is keyed by its predicate's absolute IRI, as on every other artifact. */
+  private static void requireAnnotationIri(Object annotationName, String path)
+  {
+    if (!(annotationName instanceof String name) || !AnnotationPolicy.isValidKey(name)) {
+      throw new ArtifactParseException("An annotation key must be an absolute IRI", String.valueOf(annotationName),
+        path + ANNOTATIONS);
+    }
   }
 
   private static Optional<URI> readId(Map<String, Object> source, String path)

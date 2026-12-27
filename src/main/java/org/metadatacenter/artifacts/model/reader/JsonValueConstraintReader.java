@@ -13,6 +13,7 @@ import org.metadatacenter.artifacts.model.valueconstraint.ValueConstraintFailure
 import org.metadatacenter.artifacts.model.valueconstraint.ValueConstraintModel;
 import org.metadatacenter.artifacts.model.valueconstraint.ValueConstraintReference;
 import org.metadatacenter.artifacts.model.valueconstraint.ValueConstraintRules;
+import org.metadatacenter.artifacts.model.core.LiteralAnnotationValue;
 
 import java.net.URI;
 import java.net.URISyntaxException;
@@ -82,7 +83,9 @@ public final class JsonValueConstraintReader
       if (Set.of("@id", "@type", "@context", "schema:schemaVersion", VALUE_CONSTRAINTS).contains(key))
         continue;
       if (METADATA_KEYS.containsKey(key)) {
-        if (!value.isNull())
+        // An empty JSON annotation map denotes absence. An explicit empty YAML mapping is invalid.
+        if (key.equals("_annotations") && value.isObject() && value.isEmpty()) continue;
+        if (!value.isNull() || key.equals("_annotations"))
           metadata.put(METADATA_KEYS.get(key), yamlValue(key, value, path));
       } else if (FIELD_SCHEMA_KEYS.contains(key))
         throw new ValueConstraintParseException(ValueConstraintFailure.FORBIDDEN_DEFINITION_KEY,
@@ -122,7 +125,11 @@ public final class JsonValueConstraintReader
       if (vocabulary != null) {
         if (!vocabulary.toString().equals(entry.getValue().textValue()))
           throw new ArtifactParseException("Cannot redefine a CEDAR prefix", key, contextPath);
-      } else if (!key.contains(":") && !key.equals("@language") && !key.equals("_annotations")
+      } else if (key.equals("_annotations")) {
+        // The annotations container nests into the constraint; it maps to no IRI and to no other keyword.
+        if (!"@nest".equals(entry.getValue().textValue()))
+          throw new ArtifactParseException("_annotations must map to @nest", key, contextPath);
+      } else if (!key.contains(":") && !key.equals("@language")
         && (!SchemaExtensions.isExtensionPrefix(key) || !entry.getValue().isTextual()))
         throw new ArtifactParseException("Invalid context prefix", key, contextPath);
     });
@@ -203,15 +210,9 @@ public final class JsonValueConstraintReader
         throw new ArtifactParseException("Annotations are an object", key, path);
       LinkedHashMap<String, Object> annotations = new LinkedHashMap<>();
       value.fields().forEachRemaining(annotation -> {
-        JsonNode body = annotation.getValue();
+        var body = JsonNodeReaders.readAnnotationValue(annotation.getKey(), annotation.getValue(), path + key);
         LinkedHashMap<String, Object> yamlBody = new LinkedHashMap<>();
-        if (body.isObject() && body.size() == 1 && body.has("@value"))
-          yamlBody.put("value", MAPPER.convertValue(body.get("@value"), Object.class));
-        else if (body.isObject() && body.size() == 1 && body.has("@id"))
-          yamlBody.put("id", MAPPER.convertValue(body.get("@id"), Object.class));
-        else
-          throw new ArtifactParseException("Value of annotation must contain an @id or @value", annotation.getKey(),
-            path + key);
+        yamlBody.put(body instanceof LiteralAnnotationValue ? "value" : "id", body.getValue().toString());
         annotations.put(annotation.getKey(), yamlBody);
       });
       return annotations;

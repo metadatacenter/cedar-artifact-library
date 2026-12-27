@@ -2,7 +2,11 @@ package org.metadatacenter.artifacts.model.reader;
 
 import com.fasterxml.jackson.databind.JsonNode;
 import com.fasterxml.jackson.databind.node.ObjectNode;
+import org.metadatacenter.artifacts.model.core.AnnotationValue;
+import org.metadatacenter.artifacts.model.core.IriAnnotationValue;
+import org.metadatacenter.artifacts.model.core.LiteralAnnotationValue;
 import org.metadatacenter.artifacts.model.core.Status;
+import org.metadatacenter.model.validation.AnnotationPolicy;
 import org.metadatacenter.artifacts.model.core.Version;
 import org.metadatacenter.artifacts.model.core.fields.XsdDatatype;
 
@@ -118,12 +122,21 @@ final class JsonNodeReaders {
   }
 
 
+  static AnnotationValue<?> readAnnotationValue(String key, JsonNode value, String path) {
+    if (!AnnotationPolicy.isValidKey(key))
+      throw new ArtifactParseException("An annotation key must be an absolute IRI", key, path);
+    if (!(value instanceof ObjectNode body) || body.size() != 1 || !(body.has(JSON_LD_VALUE) || body.has(JSON_LD_ID)))
+      throw new ArtifactParseException("An annotation must contain exactly one of @id or @value", key, path);
+    String location = path + "/" + key.replace("~", "~0").replace("/", "~1");
+    if (body.has(JSON_LD_VALUE))
+      return new LiteralAnnotationValue(readRequiredString(body, location, JSON_LD_VALUE));
+    return new IriAnnotationValue(readRequiredAbsoluteUri(body, location, JSON_LD_ID));
+  }
+
   static @Nullable ObjectNode readAnnotationsNode(ObjectNode parentNode, String path, String fieldKey) {
     JsonNode childNode = parentNode.get(fieldKey);
 
     if (childNode == null) {
-      return null;
-    } else if (childNode.isNull()) {
       return null;
     } else if (!childNode.isObject()) {
       throw new ArtifactParseException("Value must be an object", fieldKey, path);
@@ -196,6 +209,21 @@ final class JsonNodeReaders {
 
 
   static LinkedHashMap<String, URI> readString2UriMap(ObjectNode parentNode, String path, String fieldKey) {
+    return readString2UriMap(parentNode, path, fieldKey, java.util.Set.of());
+  }
+
+  /**
+   * The term-to-IRI entries of a {@code @context}. Its {@code "_annotations": "@nest"} entry maps the
+   * annotations container to a JSON-LD keyword, not to an IRI, and the model holds it as the presence
+   * of annotations. It is left out, so a writer emits it exactly when the artifact has annotations,
+   * and never a stale copy after they are removed.
+   */
+  static LinkedHashMap<String, URI> readContextTerms(ObjectNode parentNode, String path) {
+    return readString2UriMap(parentNode, path, JSON_LD_CONTEXT, java.util.Set.of(ANNOTATIONS));
+  }
+
+  private static LinkedHashMap<String, URI> readString2UriMap(ObjectNode parentNode, String path, String fieldKey,
+      java.util.Set<String> skipped) {
     LinkedHashMap<String, URI> string2UriMap = new LinkedHashMap<>();
 
     JsonNode childNode = parentNode.get(fieldKey);
@@ -210,6 +238,10 @@ final class JsonNodeReaders {
 
       while (fieldEntries.hasNext()) {
         var fieldEntry = fieldEntries.next();
+
+        if (skipped.contains(fieldEntry.getKey())) {
+          continue;
+        }
 
         if (fieldEntry.getValue().isTextual()) { // We only record simple term->term URI entries
           String currentFieldKey = fieldEntry.getKey();

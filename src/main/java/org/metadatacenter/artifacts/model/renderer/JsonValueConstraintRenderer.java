@@ -55,7 +55,7 @@ public final class JsonValueConstraintRenderer
       .ifPresent(identifier -> rendering.put("schema:identifier", identifier));
     rendering.set("_valueConstraints", MAPPER.valueToTree(
       ValueConstraintRulesRenderer.render(artifact.rules(), ValueConstraintRulesRenderer.Format.JSON)));
-    artifact.annotations().ifPresent(annotations -> {
+    artifact.annotations().filter(a -> !a.isEmpty()).ifPresent(annotations -> {
       ObjectNode annotationsRendering = rendering.putObject("_annotations");
       for (Map.Entry<String, AnnotationValue> entry : annotations.annotations().entrySet()) {
         ObjectNode body = annotationsRendering.putObject(entry.getKey());
@@ -81,6 +81,7 @@ public final class JsonValueConstraintRenderer
     context.putObject("oslc:modifiedBy").put("@type", "@id");
     artifact.language().filter(language -> !language.isEmpty())
       .ifPresent(language -> context.put("@language", language));
+    JsonLdContextRenderers.addAnnotationsNest(artifact.annotations(), context);
     return context;
   }
 

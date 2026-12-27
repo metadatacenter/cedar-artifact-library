@@ -79,8 +79,8 @@ public class JsonArtifactRoundTripTest
   @Test public void testRoundTripTemplateSchemaArtifactWithAnnotations()
   {
     Annotations annotations = Annotations.builder()
-      .withLiteralAnnotation("rdfs:comment", "study template")
-      .withIriAnnotation("skos:exactMatch", URI.create("https://example.org/term/1"))
+      .withLiteralAnnotation("http://www.w3.org/2000/01/rdf-schema#comment", "study template")
+      .withIriAnnotation("http://www.w3.org/2004/02/skos/core#exactMatch", URI.create("https://example.org/term/1"))
       .build();
     TemplateSchemaArtifact original = TemplateSchemaArtifact.builder()
       .withJsonLdId(URI.create("https://repo.metadatacenter.org/templates/123")).withName("Study")
@@ -92,8 +92,8 @@ public class JsonArtifactRoundTripTest
   @Test public void testRoundTripElementSchemaArtifactWithAnnotations()
   {
     Annotations annotations = Annotations.builder()
-      .withLiteralAnnotation("rdfs:comment", "a postal address")
-      .withIriAnnotation("skos:exactMatch", URI.create("https://example.org/term/2"))
+      .withLiteralAnnotation("http://www.w3.org/2000/01/rdf-schema#comment", "a postal address")
+      .withIriAnnotation("http://www.w3.org/2004/02/skos/core#exactMatch", URI.create("https://example.org/term/2"))
       .build();
     ElementSchemaArtifact original = ElementSchemaArtifact.builder()
       .withJsonLdId(URI.create("https://repo.metadatacenter.org/template_elements/123")).withName("Address")
@@ -150,7 +150,8 @@ public class JsonArtifactRoundTripTest
 
   @Test public void testRoundTripFieldSchemaArtifactWithAnnotations()
   {
-    Annotations annotations = Annotations.builder().withLiteralAnnotation("source", "manual").build();
+    Annotations annotations =
+      Annotations.builder().withLiteralAnnotation("https://example.org/source", "manual").build();
     TextField original = TextField.builder()
       .withJsonLdId(URI.create("https://repo.metadatacenter.org/template_fields/123")).withName("Study ID")
       .withAnnotations(annotations).build();
@@ -165,8 +166,8 @@ public class JsonArtifactRoundTripTest
     // instance would also trip on the canonical @context the JSON renderer supplies, which is
     // expected; this asserts the annotation-specific contract directly.)
     Annotations annotations = Annotations.builder()
-      .withLiteralAnnotation("source", "import")
-      .withIriAnnotation("prov:wasAttributedTo", URI.create("https://example.org/user/1"))
+      .withLiteralAnnotation("https://example.org/source", "import")
+      .withIriAnnotation("http://www.w3.org/ns/prov#wasAttributedTo", URI.create("https://example.org/user/1"))
       .build();
     TemplateInstanceArtifact original = TemplateInstanceArtifact.builder().withName("SDY232")
       .withJsonLdId(URI.create("https://repo.metadatacenter.org/template-instances/123"))

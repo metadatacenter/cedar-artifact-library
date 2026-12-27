@@ -115,7 +115,7 @@ public class FieldSchemaArtifactCopyTest
     return builder.withJsonLdId(URI.create("https://repo.metadatacenter.org/template-fields/1"))
       .withDescription("A description").withIdentifier("ID-1").withPreferredLabel("Preferred")
       .withAlternateLabels(List.of("Alternate")).withPropertyUri(URI.create("https://example.org/property"))
-      .withAnnotations(Annotations.builder().withLiteralAnnotation("source", "manual").build()).build();
+      .withAnnotations(Annotations.builder().withLiteralAnnotation("https://example.org/source", "manual").build()).build();
   }
 
   @Test public void testGenericCopyBuilderRebuildsEveryFieldTypeUnchanged()
@@ -139,7 +139,7 @@ public class FieldSchemaArtifactCopyTest
 
   @Test public void testCopyPreservesAnnotations()
   {
-    Annotations annotations = Annotations.builder().withLiteralAnnotation("k", "v").build();
+    Annotations annotations = Annotations.builder().withLiteralAnnotation("https://example.org/k", "v").build();
     TextField original = TextField.builder().withName("X").withAnnotations(annotations).build();
 
     TextField copy = new TextField.TextFieldBuilder(original).build();

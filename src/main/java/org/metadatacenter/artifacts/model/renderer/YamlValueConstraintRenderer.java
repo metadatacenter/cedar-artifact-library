@@ -81,7 +81,7 @@ public final class YamlValueConstraintRenderer
       artifact.lastUpdatedOn().ifPresent(time -> rendering.put(MODIFIED_ON, TimestampPolicy.format(time)));
       artifact.modifiedBy().ifPresent(uri -> rendering.put(MODIFIED_BY, uri.toString()));
     }
-    artifact.annotations().ifPresent(annotations -> {
+    artifact.annotations().filter(a -> !a.isEmpty()).ifPresent(annotations -> {
       LinkedHashMap<String, Object> annotationsRendering = new LinkedHashMap<>();
       for (Map.Entry<String, AnnotationValue> entry : annotations.annotations().entrySet()) {
         LinkedHashMap<String, Object> body = new LinkedHashMap<>();

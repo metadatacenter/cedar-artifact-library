@@ -107,8 +107,8 @@ public class YamlArtifactRenderer implements ArtifactRenderer<LinkedHashMap<Stri
 
     addArtifactProvenanceRendering(templateSchemaArtifact, rendering);
 
-    if (templateSchemaArtifact.annotations().isPresent())
-      rendering.put(ANNOTATIONS, renderAnnotations(templateSchemaArtifact.annotations().get()));
+    templateSchemaArtifact.annotations().filter(a -> !a.isEmpty())
+      .ifPresent(a -> rendering.put(ANNOTATIONS, renderAnnotations(a)));
 
     if (templateSchemaArtifact.hasChildren())
       rendering.put(CHILDREN, renderChildSchemas(templateSchemaArtifact, templateSchemaArtifact.getChildSchemas()));
@@ -164,8 +164,8 @@ public class YamlArtifactRenderer implements ArtifactRenderer<LinkedHashMap<Stri
       rendering.put(ALT_LABEL, alternateLabelRendering);
     }
 
-    if (elementSchemaArtifact.annotations().isPresent())
-      rendering.put(ANNOTATIONS, renderAnnotations(elementSchemaArtifact.annotations().get()));
+    elementSchemaArtifact.annotations().filter(a -> !a.isEmpty())
+      .ifPresent(a -> rendering.put(ANNOTATIONS, renderAnnotations(a)));
 
     if (elementSchemaArtifact.hasChildren())
       rendering.put(CHILDREN, renderChildSchemas(elementSchemaArtifact, elementSchemaArtifact.getChildSchemas()));
@@ -199,8 +199,8 @@ public class YamlArtifactRenderer implements ArtifactRenderer<LinkedHashMap<Stri
       rendering.put(ALT_LABEL, alternateLabelRendering);
     }
 
-    if (elementSchemaArtifact.annotations().isPresent())
-      rendering.put(ANNOTATIONS, renderAnnotations(elementSchemaArtifact.annotations().get()));
+    elementSchemaArtifact.annotations().filter(a -> !a.isEmpty())
+      .ifPresent(a -> rendering.put(ANNOTATIONS, renderAnnotations(a)));
 
     if (elementSchemaArtifact.hasChildren())
       rendering.put(CHILDREN, renderChildSchemas(elementSchemaArtifact, elementSchemaArtifact.getChildSchemas()));
@@ -425,8 +425,8 @@ public class YamlArtifactRenderer implements ArtifactRenderer<LinkedHashMap<Stri
       }
     }
 
-    if (templateInstanceArtifact.annotations().isPresent())
-      rendering.put(ANNOTATIONS, renderAnnotations(templateInstanceArtifact.annotations().get()));
+    templateInstanceArtifact.annotations().filter(a -> !a.isEmpty())
+      .ifPresent(a -> rendering.put(ANNOTATIONS, renderAnnotations(a)));
 
     return rendering;
   }
@@ -802,8 +802,8 @@ public class YamlArtifactRenderer implements ArtifactRenderer<LinkedHashMap<Stri
 
     addArtifactProvenanceRendering(fieldSchemaArtifact, rendering);
 
-    if (fieldSchemaArtifact.annotations().isPresent())
-      rendering.put(ANNOTATIONS, renderAnnotations(fieldSchemaArtifact.annotations().get()));
+    fieldSchemaArtifact.annotations().filter(a -> !a.isEmpty())
+      .ifPresent(a -> rendering.put(ANNOTATIONS, renderAnnotations(a)));
   }
 
   /**

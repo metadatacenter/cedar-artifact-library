@@ -149,9 +149,10 @@ public class YamlUnknownKeyTest
 
   @Test public void anAnnotationIsALiteralOrAnIri() throws Exception
   {
-    String annotated = TEMPLATE + "annotations:\n  note:\n    value: \"A note\"\n";
+    String annotated = TEMPLATE + "annotations:\n  \"https://example.org/note\":\n    value: \"A note\"\n";
     assertTrue(template(annotated).annotations().isPresent());
-    assertRefused("id", "/annotations/note", () -> template(annotated + "    id: \"https://example.org/note\"\n"));
+    assertRefused("id", "/annotations/https://example.org/note",
+      () -> template(annotated + "    id: \"https://example.org/note\"\n"));
   }
 
   @Test public void aChildMayLeaveItsModelVersionToTheDocument() throws Exception
