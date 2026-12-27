@@ -480,6 +480,8 @@ public class YamlArtifactReader implements ArtifactReader<LinkedHashMap<String, 
         "invalid artifact type " + artifactType + "; should be " + ELEMENT_INSTANCE, TYPE, path);
 
     ElementInstanceArtifact.Builder builder = ElementInstanceArtifact.builder();
+    // An element can have an attribute group called annotations. Its reserved JSON key is unambiguous.
+    readAnnotations(sourceNode, path, "_annotations").ifPresent(builder::withAnnotations);
     readString(sourceNode, path, NAME).ifPresent(builder::withName);
     readString(sourceNode, path, DESCRIPTION).ifPresent(builder::withDescription);
     readAbsoluteUri(sourceNode, path, ID).ifPresent(builder::withJsonLdId);
@@ -656,6 +658,8 @@ public class YamlArtifactReader implements ArtifactReader<LinkedHashMap<String, 
   private ElementInstanceArtifact readElementInstanceArtifact(LinkedHashMap<String, Object> sourceNode, String path)
   {
     ElementInstanceArtifact.Builder builder = ElementInstanceArtifact.builder();
+    // An element can have an attribute group called annotations. Its reserved JSON key is unambiguous.
+    readAnnotations(sourceNode, path, "_annotations").ifPresent(builder::withAnnotations);
     readAbsoluteUri(sourceNode, path, ID).ifPresent(builder::withJsonLdId);
     readInstanceTypes(sourceNode, path).forEach(builder::withJsonLdType);
 
@@ -698,7 +702,7 @@ public class YamlArtifactReader implements ArtifactReader<LinkedHashMap<String, 
    * (they appear as values in a parent's {@code children:} map) and carry {@code type}, {@code id},
    * {@code instanceType}, and {@code children} as reserved keys.
    */
-  private static final Set<String> ELEMENT_INSTANCE_RESERVED_KEYS = Set.of(TYPE, ID, INSTANCE_TYPE, CHILDREN);
+  private static final Set<String> ELEMENT_INSTANCE_RESERVED_KEYS = Set.of(TYPE, ID, INSTANCE_TYPE, CHILDREN, "_annotations");
 
   /**
    * Top-level YAML keys reserved by the standalone element-instance form ({@code type:
@@ -706,7 +710,7 @@ public class YamlArtifactReader implements ArtifactReader<LinkedHashMap<String, 
    * renderer emits.
    */
   private static final Set<String> STANDALONE_ELEMENT_INSTANCE_RESERVED_KEYS = Set.of(
-    TYPE, NAME, DESCRIPTION, ID, INSTANCE_TYPE, CREATED_BY, MODIFIED_BY, CREATED_ON, MODIFIED_ON, CHILDREN);
+    TYPE, NAME, DESCRIPTION, ID, INSTANCE_TYPE, CREATED_BY, MODIFIED_BY, CREATED_ON, MODIFIED_ON, CHILDREN, "_annotations");
 
   /**
    * Walk top-level keys of an instance YAML map looking for attribute-value field groups. Each
@@ -1115,7 +1119,13 @@ public class YamlArtifactReader implements ArtifactReader<LinkedHashMap<String, 
   @SuppressWarnings("unchecked")
   private Optional<Annotations> readAnnotations(LinkedHashMap<String, Object> sourceNode, String path)
   {
-    LinkedHashMap<String, Object> annotationsNode = readChildNode(sourceNode, path, ANNOTATIONS);
+    return readAnnotations(sourceNode, path, ANNOTATIONS);
+  }
+
+  @SuppressWarnings("unchecked")
+  private Optional<Annotations> readAnnotations(LinkedHashMap<String, Object> sourceNode, String path, String key)
+  {
+    LinkedHashMap<String, Object> annotationsNode = readChildNode(sourceNode, path, key);
     if (annotationsNode == null)
       return Optional.empty();
 
@@ -1123,14 +1133,14 @@ public class YamlArtifactReader implements ArtifactReader<LinkedHashMap<String, 
     for (Map.Entry<String, Object> entry : annotationsNode.entrySet()) {
       String annotationName = entry.getKey();
       Object rawValue = entry.getValue();
-      String annotationPath = path + "/annotations/" + annotationName;
+      String annotationPath = path + "/" + key + "/" + annotationName;
       if (!AnnotationPolicy.isValidKey(annotationName)) {
         throw new ArtifactParseException("An annotation key must be an absolute IRI", annotationName,
-          (path.endsWith("/") ? path : path + "/") + ANNOTATIONS);
+          (path.endsWith("/") ? path : path + "/") + key);
       }
       if (!(rawValue instanceof LinkedHashMap<?, ?>))
         throw new ArtifactParseException("Expected map value for annotation " + annotationName,
-          ANNOTATIONS, path);
+          key, path);
       LinkedHashMap<String, Object> valueNode = (LinkedHashMap<String, Object>) rawValue;
       if (valueNode.containsKey(VALUE))
         builder.withLiteralAnnotation(annotationName, readRequiredString(valueNode, annotationPath, VALUE, true));
@@ -1138,7 +1148,7 @@ public class YamlArtifactReader implements ArtifactReader<LinkedHashMap<String, 
         builder.withIriAnnotation(annotationName, readRequiredAbsoluteUri(valueNode, annotationPath, ID));
       else
         throw new ArtifactParseException("Annotation " + annotationName + " must have either a `value:` or `id:` key",
-          ANNOTATIONS, path);
+          key, path);
     }
     return Optional.of(builder.build());
   }

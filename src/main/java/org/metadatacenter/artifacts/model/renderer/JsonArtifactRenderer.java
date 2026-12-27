@@ -620,21 +620,14 @@ public class JsonArtifactRenderer implements ArtifactRenderer<ObjectNode> {
   public ObjectNode renderElementInstanceArtifact(ElementInstanceArtifact elementInstanceArtifact) {
     ObjectNode rendering = renderParentInstanceArtifact(elementInstanceArtifact);
 
-    if (!elementInstanceArtifact.jsonLdContext().isEmpty()) {
-      rendering.put(JSON_LD_CONTEXT, MAPPER.createObjectNode());
-      // An element instance holds no annotations, so it has no nesting term to carry.
-      for (var propertyMapping : elementInstanceArtifact.jsonLdContext().entrySet())
-        if (!ANNOTATIONS.equals(propertyMapping.getKey()))
-          rendering.withObject("/" + JSON_LD_CONTEXT)
-            .put(propertyMapping.getKey(), renderUri(propertyMapping.getValue()));
-    } else {
-      // No carried context: the YAML exchange form leaves the child property mappings out, and they
-      // are the schema's to supply, through the overload that takes it, rather than this renderer's
-      // to invent. The @context is still what classifies a nested object as an element instance on
-      // read (a field value carries none), so it is emitted, empty — an all-empty element instance
-      // must stay an element across the JSON round trip.
-      rendering.put(JSON_LD_CONTEXT, MAPPER.createObjectNode());
-    }
+    // Even an empty context distinguishes a nested element from a field on read.
+    ObjectNode context = rendering.putObject(JSON_LD_CONTEXT);
+    addAnnotationsNest(elementInstanceArtifact.annotations(), context);
+    elementInstanceArtifact.annotations().filter(a -> !a.isEmpty())
+      .ifPresent(a -> rendering.put(ANNOTATIONS, renderAnnotations(a)));
+    for (var mapping : elementInstanceArtifact.jsonLdContext().entrySet())
+      if (!ANNOTATIONS.equals(mapping.getKey()))
+        context.put(mapping.getKey(), renderUri(mapping.getValue()));
 
     if (elementInstanceArtifact.createdOn().isPresent()) {
       rendering.put(PAV_CREATED_ON, renderOffsetDateTime(elementInstanceArtifact.createdOn().get()));

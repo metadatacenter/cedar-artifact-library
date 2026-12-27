@@ -70,7 +70,7 @@ public class InstanceArtifactChildKeyConsistencyTest
     return new ElementInstanceArtifactRecord(new LinkedHashMap<>(), List.of(), Optional.empty(), Optional.empty(),
       Optional.empty(), Optional.empty(), Optional.empty(), Optional.empty(), Optional.empty(), childKeys,
       singleInstanceFieldInstances, new LinkedHashMap<>(), new LinkedHashMap<>(), new LinkedHashMap<>(),
-      attributeValueFieldInstanceGroups);
+      attributeValueFieldInstanceGroups, Optional.empty());
   }
 
   // ---- No extras in the maps ----

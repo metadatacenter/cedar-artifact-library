@@ -303,4 +303,20 @@ class AnnotationsNestContextTest
       assertFalse(validator.validateValueConstraint(constraint).canSave(), object);
     }
   }
+  @Test void annotatedElementOccurrencesSurviveJsonAndYamlWithoutStealingAnAttributeGroup() throws Exception {
+    var source = (ObjectNode) new com.fasterxml.jackson.databind.ObjectMapper().readTree("""
+      {"@context":{"_annotations":"@nest","Color":"urn:color"},"@id":"urn:element",
+       "_annotations":{"urn:note":{"@value":"keep"},"urn:link":{"@id":"urn:target"}},
+       "annotations":["Color"],"Color":{"@value":"red"}}
+      """);
+    var read = new JsonArtifactReader().readElementInstanceArtifact(source);
+    var copy = org.metadatacenter.artifacts.model.core.ElementInstanceArtifact.builder(read).build();
+    var rendered = new JsonArtifactRenderer().renderElementInstanceArtifact(copy);
+    assertEquals(source.get("_annotations"), rendered.get("_annotations"));
+    assertEquals("@nest", rendered.at("/@context/_annotations").textValue());
+    var yaml = new YamlArtifactRenderer(false).renderElementInstanceArtifact(copy);
+    var restored = new YamlArtifactReader().readElementInstanceArtifact(yaml);
+    assertEquals(copy.annotations(), restored.annotations());
+    assertEquals(copy.attributeValueFieldInstanceGroups(), restored.attributeValueFieldInstanceGroups());
+  }
 }

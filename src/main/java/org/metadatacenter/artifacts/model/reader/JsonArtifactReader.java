@@ -640,8 +640,7 @@ public class JsonArtifactReader implements ArtifactReader<ObjectNode> {
   }
 
   private ElementInstanceArtifact readElementInstanceArtifact(ObjectNode sourceNode, String path) {
-    // Element occurrences keep no annotations in the model. Still reject malformed input at its source.
-    if (sourceNode.has(ANNOTATIONS)) readAnnotations(sourceNode, path, ANNOTATIONS);
+    Optional<Annotations> annotations = readAnnotations(sourceNode, path, ANNOTATIONS);
     LinkedHashMap<String, URI> jsonLdContext = readContextTerms(sourceNode, path);
     List<URI> jsonLdTypes = readInstanceTypes(sourceNode, path);
     Optional<URI> jsonLdId = readJsonLdId(sourceNode, path);
@@ -663,7 +662,7 @@ public class JsonArtifactReader implements ArtifactReader<ObjectNode> {
 
     return ElementInstanceArtifact.create(jsonLdContext, jsonLdTypes, jsonLdId, name, description, createdBy,
         modifiedBy, createdOn, lastUpdatedOn, childKeys, singleInstanceFieldInstances, multiInstanceFieldInstances,
-        singleInstanceElementInstances, multiInstanceElementInstances, attributeValueFieldInstances);
+        singleInstanceElementInstances, multiInstanceElementInstances, attributeValueFieldInstances, annotations);
   }
 
   /** An instance's or an element occurrence's {@code @id}, which is an identifier at every depth. */
