@@ -796,6 +796,10 @@ public class YamlArtifactReader implements ArtifactReader<LinkedHashMap<String, 
     Optional<String> notation = readString(sourceNode, path, NOTATION, true);
     Optional<String> preferredLabel = readString(sourceNode, path, PREF_LABEL, true);
     Optional<String> language = readString(sourceNode, path, LANGUAGE);
+    // Preserve legacy values for inspection. A null language cannot survive the projection
+    // to Optional, so refuse it here before it can turn an invalid literal into a valid one.
+    if (jsonLdValue.isPresent() && sourceNode.containsKey(LANGUAGE) && sourceNode.get(LANGUAGE) == null)
+      throw new ArtifactParseException("A literal's language must be a tag", LANGUAGE, path);
     TermProvenance provenance = readTermProvenance(sourceNode, path, jsonLdId.isPresent());
 
     // Say whether the document wrote a value key, rather than letting the overload assume it did.

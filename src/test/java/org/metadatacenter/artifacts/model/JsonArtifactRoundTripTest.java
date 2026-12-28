@@ -1020,7 +1020,16 @@ public class JsonArtifactRoundTripTest
 
     assertTrue(validateJsonSchema(originalRendering));
 
-    assertTrue(validateTemplateSchemaArtifact(originalRendering));
+    // Historic templates remain readable, including examples with stale UI keys. Check the exact
+    // source diagnostics and require a valid canonical rendering for every example below.
+    ObjectNode legacy = getJSONFileContentAsObjectNode("concordance/legacy-template-errors.json");
+    try {
+      var errors = cedarModelValidator.validateTemplate(originalRendering).getErrors().stream()
+        .map(error -> error.getLocation() + " " + error.getMessage()).sorted().toList();
+      assertEquals(legacy.has(fileName) ? legacy.get(fileName) : mapper.createArrayNode(), mapper.valueToTree(errors), fileName);
+    } catch (Exception e) {
+      throw new AssertionError(fileName, e);
+    }
 
     TemplateSchemaArtifact originalTemplateSchemaArtifact = artifactReader.readTemplateSchemaArtifact(
       originalRendering);

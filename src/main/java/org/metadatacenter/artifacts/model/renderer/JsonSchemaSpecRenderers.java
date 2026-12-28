@@ -56,6 +56,8 @@ final class JsonSchemaSpecRenderers {
     rendering.withObject("/" + JSON_SCHEMA_PROPERTIES).withObject("/" + JSON_LD_TYPE).withArray(JSON_SCHEMA_ENUM)
         .add(datatype);
 
+    rendering.putArray("required").add(JSON_LD_TYPE);
+    rendering.put("additionalProperties", false);
     return rendering;
   }
 

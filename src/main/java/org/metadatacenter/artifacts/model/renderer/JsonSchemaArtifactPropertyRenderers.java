@@ -135,6 +135,7 @@ final class JsonSchemaArtifactPropertyRenderers {
       rendering.put(JSON_LD_TYPE, renderUriOrUriArrayJsonSchemaTypeEnumSpecification(1, true, instanceJsonLdTypes));
     }
 
+    rendering.set(ANNOTATIONS, renderInstanceAnnotationsSpecification());
     return rendering;
   }
 
@@ -223,6 +224,8 @@ final class JsonSchemaArtifactPropertyRenderers {
 
     rendering.put(JSON_SCHEMA_PROPERTIES, MAPPER.createObjectNode());
 
+    rendering.withObject("/" + JSON_SCHEMA_PROPERTIES).putObject(ANNOTATIONS)
+        .put("type", "string").putArray("enum").add("@nest");
     for (var entry : declaredChildPropertyUris(elementSchemaArtifact).entrySet()) {
       String childKey = entry.getKey();
       URI propertyUri = entry.getValue();

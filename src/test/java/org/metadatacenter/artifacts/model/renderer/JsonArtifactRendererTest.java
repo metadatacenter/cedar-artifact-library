@@ -397,6 +397,7 @@ public class JsonArtifactRendererTest
     String fieldName = "Pick Many";
     ListField listField = ListField.builder().
       withName(fieldName).
+      withPropertyUri(URI.create("https://example.org/properties/choices")).
       withOption("Choice 1").
       withOption("Choice 2").
       withMultipleChoice(true).
@@ -410,6 +411,7 @@ public class JsonArtifactRendererTest
     TemplateInstanceArtifact instance = TemplateInstanceArtifact.builder().
       withIsBasedOn(templateId).
       withName("Populated instance").
+      withJsonLdContextEntry(fieldName, URI.create("https://example.org/properties/choices")).
       withMultiInstanceFieldInstances(fieldName, List.of(
         ListFieldInstance.builder().withValue("Choice 1").build(),
         ListFieldInstance.builder().withValue("Choice 2").build())).

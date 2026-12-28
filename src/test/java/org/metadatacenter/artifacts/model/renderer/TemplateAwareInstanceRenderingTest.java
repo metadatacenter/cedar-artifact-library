@@ -109,7 +109,7 @@ public class TemplateAwareInstanceRenderingTest
   private static TemplateSchemaArtifact template()
   {
     return TemplateSchemaArtifact.builder().withJsonLdId(TEMPLATE_ID).withName("Study")
-      .withFieldSchema(TextField.builder().withName("Title").build())
+      .withFieldSchema(TextField.builder().withName("Title").withPropertyUri(URI.create("https://example.org/properties/title")).build())
       .withFieldSchema(ControlledTermField.builder().withName("Disease").build())
       .withFieldSchema(TextField.builder().withName("Keyword").withIsMultiple(true).withMinItems(1).build())
       .withElementSchema(funder())
@@ -118,7 +118,7 @@ public class TemplateAwareInstanceRenderingTest
 
   private static ElementSchemaArtifact funder()
   {
-    return ElementSchemaArtifact.builder().withName("Funder")
+    return ElementSchemaArtifact.builder().withName("Funder").withPropertyUri(URI.create("https://example.org/properties/funder"))
       .withFieldSchema(TextField.builder().withName("Name").build()).build();
   }
 

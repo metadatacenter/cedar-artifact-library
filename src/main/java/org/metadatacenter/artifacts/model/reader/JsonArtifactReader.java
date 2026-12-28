@@ -479,7 +479,7 @@ public class JsonArtifactReader implements ArtifactReader<ObjectNode> {
                                                                        Map<String, URI> childPropertyUris,
                                                                        Map<String, List<String>> storedValueRequired) {
     JsonNode propertiesNode = parentNode.get(JSON_SCHEMA_PROPERTIES);
-    Map<String, String> childSchemaOrgNames = new HashMap<>();
+    Map<String, String> childSchemaOrgNames = new LinkedHashMap<>();
 
     if (propertiesNode == null || !propertiesNode.isObject()) {
       throw new ArtifactParseException("Invalid JSON Schema properties node", JSON_SCHEMA_PROPERTIES, path);
@@ -1259,12 +1259,20 @@ public class JsonArtifactReader implements ArtifactReader<ObjectNode> {
     }
   }
 
+  // Validation refuses incomplete display order. Reading a historical definition must still
+  // preserve its children, in declaration order after those the UI places explicitly.
+  private static void includeUnorderedChildren(List<String> order, Map<String, String> children) {
+    Set<String> listed = new HashSet<>(order);
+    for (String key : children.keySet()) if (!listed.contains(key)) order.add(key);
+  }
+
   private TemplateUi readTemplateUi(ObjectNode sourceNode, String path, String fieldKey,
                                     Map<String, String> childKey2Name) {
     ObjectNode uiNode = readChildNode(sourceNode, path, fieldKey);
     String uiPath = path + "/" + fieldKey;
 
     List<String> order = readStringArray(uiNode, uiPath, UI_ORDER);
+    includeUnorderedChildren(order, childKey2Name);
     LinkedHashMap<String, String> originalPropertyLabels = readString2StringMap(uiNode, uiPath, UI_PROPERTY_LABELS);
     LinkedHashMap<String, String> originalPropertyDescriptions = readString2StringMap(uiNode, uiPath,
         UI_PROPERTY_DESCRIPTIONS);
@@ -1302,6 +1310,7 @@ public class JsonArtifactReader implements ArtifactReader<ObjectNode> {
     String uiPath = path + "/" + fieldKey;
 
     List<String> order = readStringArray(uiNode, uiPath, UI_ORDER);
+    includeUnorderedChildren(order, childKey2Name);
     LinkedHashMap<String, String> originalPropertyLabels = readString2StringMap(uiNode, uiPath, UI_PROPERTY_LABELS);
     LinkedHashMap<String, String> originalPropertyDescriptions = readString2StringMap(uiNode, uiPath,
         UI_PROPERTY_DESCRIPTIONS);

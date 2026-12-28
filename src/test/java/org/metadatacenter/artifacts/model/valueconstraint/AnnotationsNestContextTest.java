@@ -6,6 +6,8 @@ import com.fasterxml.jackson.databind.node.ObjectNode;
 import org.junit.jupiter.api.Test;
 import org.metadatacenter.artifacts.model.core.Annotations;
 import org.metadatacenter.artifacts.model.core.ElementSchemaArtifact;
+import org.metadatacenter.artifacts.model.core.ElementInstanceArtifact;
+import org.metadatacenter.model.rdf.RdfConverter;
 import org.metadatacenter.artifacts.model.core.SectionBreakField;
 import org.metadatacenter.artifacts.model.core.TemplateInstanceArtifact;
 import org.metadatacenter.artifacts.model.core.TemplateSchemaArtifact;
@@ -153,6 +155,34 @@ class AnnotationsNestContextTest
       yamlReader.readTemplateInstanceArtifact(yamlRenderer.renderTemplateInstanceArtifact(instance)));
     assertInstanceNesting(fromYaml);
     assertFalse(renderer.renderTemplateInstanceArtifact(template, instance(false)).get("@context").has(ANNOTATIONS));
+  }
+
+  @Test void repeatedOccurrencesKeepTheirOwnAnnotationsThroughFullAndCompactYaml() throws Exception
+  {
+    var element = ElementSchemaArtifact.builder().withName("Visit").withIsMultiple(true)
+      .withPropertyUri(URI.create("https://example.org/visit")).build();
+    var study = template().withElementSchema(element).build();
+    var schema = renderer.renderTemplateSchemaArtifact(study);
+    var validator = new CedarValidator();
+    assertTrue(validator.validateTemplate(schema).canSave());
+    var visit = ElementInstanceArtifact.builder().withJsonLdId(URI.create("urn:visit:one")).withAnnotations(SOME).build();
+    var plain = ElementInstanceArtifact.builder().withJsonLdId(URI.create("urn:visit:two")).build();
+    var record = TemplateInstanceArtifact.builder().withIsBasedOn(TEMPLATE_ID).withName("Record")
+      .withMultiInstanceElementInstances("Visit", List.of(visit, plain)).build();
+    var original = renderer.renderTemplateInstanceArtifact(study, record);
+    var report = validator.validateTemplateInstance(original, schema);
+    assertTrue(report.canSave(), report.getErrors().toString());
+    assertTrue(RdfConverter.toNQuads(original, schema).contains("<urn:visit:one> <https://datacite.com/doi> <https://doi.org/10.82658/8vc1-abcd>"));
+    for (boolean compact : List.of(false, true)) {
+      var yaml = new YamlArtifactRenderer(compact).renderTemplateInstanceArtifact(record);
+      assertFalse(yaml.toString().contains("@nest"));
+      var restored = new YamlArtifactReader(compact).readTemplateInstanceArtifact(yaml);
+      var json = renderer.renderTemplateInstanceArtifact(study, restored);
+      assertEquals(original.at("/Visit/0/_annotations"), json.at("/Visit/0/_annotations"));
+      assertEquals("@nest", json.at("/Visit/0/@context/_annotations").asText());
+      assertFalse(json.at("/Visit/1").has("_annotations"));
+      assertTrue(validator.validateTemplateInstance(json, schema).canSave());
+    }
   }
 
   private static TemplateInstanceArtifact instance(boolean annotated)

@@ -1,0 +1,76 @@
+{
+  "templates/Auto-flouresenceV2.1.0.json": [
+    "/_ui/propertyDescriptions/header_info Unknown child"
+  ],
+  "templates/CODEXV2.0.0.json": [
+    "/_ui/propertyDescriptions/header_info Unknown child"
+  ],
+  "templates/CellDIVEV2.1.0.json": [
+    "/_ui/propertyDescriptions/header_info Unknown child"
+  ],
+  "templates/ConfocalV2.1.0.json": [
+    "/_ui/propertyDescriptions/header_info Unknown child"
+  ],
+  "templates/CyCIFV2.1.0.json": [
+    "/_ui/propertyDescriptions/header_info Unknown child"
+  ],
+  "templates/EnhancedSRSV2.1.0.json": [
+    "/_ui/propertyDescriptions/header_info Unknown child"
+  ],
+  "templates/HiFi-SlideV2.0.0.json": [
+    "/_ui/propertyDescriptions/target_retrieval_incubation_time Unknown child"
+  ],
+  "templates/HistologyV2.2.0.json": [
+    "/_ui/propertyDescriptions/header_info Unknown child"
+  ],
+  "templates/LightSheetV3.1.0.json": [
+    "/_ui/propertyDescriptions/header_info Unknown child"
+  ],
+  "templates/NanoSplitsV2.0.0.json": [
+    "/_ui/propertyDescriptions/lc_inner_diameter_unit Unknown child",
+    "/_ui/propertyDescriptions/lc_mobile_phase_b Unknown child",
+    "/_ui/propertyDescriptions/lc_temperature_unit Unknown child",
+    "/_ui/propertyDescriptions/spatial_sampling_technique Unknown child"
+  ],
+  "templates/PhenoCyclerV2.2.0.json": [
+    "/_ui/propertyDescriptions/header_info Unknown child"
+  ],
+  "templates/SampleBlockV2.1.0.json": [
+    "/_ui/propertyDescriptions/header_info Unknown child"
+  ],
+  "templates/SampleSectionV2.1.0.json": [
+    "/_ui/propertyDescriptions/header_info Unknown child"
+  ],
+  "templates/SampleSuspensionV2.1.0.json": [
+    "/_ui/propertyDescriptions/header_info Unknown child"
+  ],
+  "templates/SecondHarmonicGenerationV2.1.0.json": [
+    "/_ui/propertyDescriptions/header_info Unknown child"
+  ],
+  "templates/ThickSectionMultiphotonMxIFV2.1.0.json": [
+    "/_ui/propertyDescriptions/header_info Unknown child"
+  ],
+  "templates/template-028.json": [
+    "/_ui/propertyDescriptions/ProjectAdminInstanceIDRT Unknown child",
+    "/_ui/propertyDescriptions/ProjectAdminIntanceID Unknown child",
+    "/_ui/propertyDescriptions/Read & Understood Unknown child"
+  ],
+  "templates/template-037.json": [
+    "/required Required children must be exactly the data fields and elements"
+  ],
+  "templates/NullPropertyLabelsTemplate.json": [
+    "/_ui/order Display order must list every child exactly once",
+    "/required Required children must be exactly the data fields and elements"
+  ],
+  "templates/RADxCLIGeneratedTemplate.json": [
+    "/properties/Data File Titles/properties/@context/properties/skos:notation Mapping names no child"
+  ],
+  "templates/RADx2.0CLIGeneratedTemplate.json": [
+    "/properties/Data File Creators/properties/@context/properties/skos:notation Mapping names no child"
+  ],
+  "templates/SimpleTemplateWithType.json": [
+    "/_ui/propertyDescriptions/Address Unknown child",
+    "/additionalProperties Only a direct attribute-value parent admits dynamic properties",
+    "/properties/@context/additionalProperties Only a direct attribute-value parent admits dynamic properties"
+  ]
+}
