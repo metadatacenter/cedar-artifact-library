@@ -120,6 +120,7 @@ class FhirValueSetDirectoryImporterTest
           ex.getResponseBody().write(out);
         } else if ("POST".equals(method) && "/value-constraints".equals(path)) {
           ObjectNode doc = (ObjectNode) JSON.readTree(bodyBytes);
+          assertTrue(doc.has("@id") && doc.get("@id").isNull(), "POST /value-constraints must send @id: null");
           String id = String.format("https://repo.metadatacenter.org/value-constraints/10000000-0000-4000-8000-%012d", seq.getAndIncrement());
           doc.put("@id", id);
           doc.put("pav:version", "0.0.1");
@@ -132,9 +133,7 @@ class FhirValueSetDirectoryImporterTest
         } else if ("POST".equals(method) && "/command/attach-categories".equals(path)) {
           JsonNode req = JSON.readTree(bodyBytes);
           attachedLog.add(req.get("artifactId").asText() + "->" + req.get("categoryIds").toString());
-          byte[] out = "{}".getBytes(StandardCharsets.UTF_8);
-          ex.sendResponseHeaders(200, out.length);
-          ex.getResponseBody().write(out);
+          ex.sendResponseHeaders(204, -1);
         } else if ("PATCH".equals(method) && path.endsWith("/publication")) {
           assertNotNull(ex.getRequestHeaders().getFirst("If-Match"), "PATCH /publication requires If-Match ETag");
           JsonNode req = JSON.readTree(bodyBytes);

@@ -317,10 +317,10 @@ public final class FhirValueSetDirectoryImporter
         continue;
       }
 
-      // Apply mode: POST draft -> optional attach categories -> optional publish.
+      // Apply mode: POST draft -> optional publish -> optional attach categories.
       try {
         ObjectNode body = jsonRenderer.renderValueConstraintArtifact(artifact);
-        body.remove("@id");
+        body.putNull("@id");
         body.remove("pav:version");
         body.remove("bibo:status");
         CreatedArtifact created = postValueConstraint(http, Objects.requireNonNull(config.resourceUrl()),
@@ -328,17 +328,10 @@ public final class FhirValueSetDirectoryImporter
         String createdId = created.id();
         createdCount++;
 
-        List<String> attached = new ArrayList<>();
-        if (!config.categoryIds().isEmpty()) {
-          attachCategories(http, Objects.requireNonNull(config.resourceUrl()),
-              Objects.requireNonNull(config.apiKey()), createdId, config.categoryIds());
-          attached.addAll(config.categoryIds());
-          categoryAttachmentsCount += config.categoryIds().size();
-        }
-
         boolean didPublish = false;
         if (config.publish()) {
-          String targetVer = artifact.version().map(Version::toString).orElse("1.0.0");
+          String rawVer = artifact.version().map(Version::toString).orElse("1.0.0");
+          String targetVer = "0.0.1".equals(rawVer) ? "1.0.0" : rawVer;
           publishValueConstraint(http, Objects.requireNonNull(config.resourceUrl()),
               Objects.requireNonNull(config.apiKey()), createdId, created.etag(), targetVer);
           didPublish = true;
@@ -350,6 +343,14 @@ public final class FhirValueSetDirectoryImporter
               publishedRefs.put(svs.canonicalUrl() + "|" + svs.version(), ref);
             }
           }
+        }
+
+        List<String> attached = new ArrayList<>();
+        if (!config.categoryIds().isEmpty()) {
+          attachCategories(http, Objects.requireNonNull(config.resourceUrl()),
+              Objects.requireNonNull(config.apiKey()), createdId, config.categoryIds());
+          attached.addAll(config.categoryIds());
+          categoryAttachmentsCount += config.categoryIds().size();
         }
 
         entries.add(new PlannedEntry(svs.sourceLabel(), svs.canonicalUrl(), svs.version(),
@@ -599,7 +600,8 @@ public final class FhirValueSetDirectoryImporter
   {
     try {
       HttpResponse<byte[]> resp = http.send(req, HttpResponse.BodyHandlers.ofByteArray());
-      if (resp.statusCode() != expectedStatus && !(expectedStatus == 200 && resp.statusCode() == 201)) {
+      if (resp.statusCode() != expectedStatus
+          && !(expectedStatus == 200 && (resp.statusCode() == 201 || resp.statusCode() == 204))) {
         String snippet = new String(resp.body(), StandardCharsets.UTF_8);
         if (snippet.length() > 300) snippet = snippet.substring(0, 300) + "...";
         throw new IOException(req.method() + " " + req.uri() + " returned HTTP " + resp.statusCode() + ": " + snippet);
