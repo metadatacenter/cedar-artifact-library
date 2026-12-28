@@ -349,6 +349,14 @@ class FhirValueSetExchangeTest
       stub.createContext("/code-systems/resolve", ex -> {
         byte[] reqBody = ex.getRequestBody().readAllBytes();
         var batchReq = JSON.readValue(reqBody, FhirCodeSystemResolver.BatchRequest.class);
+        if ((batchReq.fhirToCedar() != null && batchReq.fhirToCedar().size() > 200)
+            || (batchReq.cedarToFhir() != null && batchReq.cedarToFhir().size() > 200)) {
+          byte[] err = "{\"error\":\"too many items\"}".getBytes(StandardCharsets.UTF_8);
+          ex.sendResponseHeaders(400, err.length);
+          ex.getResponseBody().write(err);
+          ex.close();
+          return;
+        }
         var batchResp = resolver.resolveBatch(batchReq);
         byte[] respBytes = JSON.writeValueAsBytes(batchResp);
         ex.getResponseHeaders().add("Content-Type", "application/json");
@@ -369,6 +377,16 @@ class FhirValueSetExchangeTest
           List.of(new FhirCodeSystemResolver.FhirToCedarQuery("http://human-phenotype-ontology.org", "2025-05-06", "HP:0001250"))));
       assertEquals(1, batch.fhirToCedarOrEmpty().size());
       assertEquals("resolved", batch.fhirToCedarOrEmpty().get(0).status());
+
+      // Large batch > 200 items must be chunked transparently
+      List<FhirCodeSystemResolver.FhirToCedarQuery> largeBatch = new ArrayList<>();
+      for (int i = 0; i < 250; i++) {
+        largeBatch.add(new FhirCodeSystemResolver.FhirToCedarQuery(
+            "http://human-phenotype-ontology.org", "2025-05-06", "HP:0001250"));
+      }
+      var chunked = httpResolver.resolveBatch(FhirCodeSystemResolver.BatchRequest.ofFhirToCedar(largeBatch));
+      assertEquals(250, chunked.fhirToCedarOrEmpty().size());
+      assertEquals("resolved", chunked.fhirToCedarOrEmpty().get(249).status());
 
       HttpFhirCodeSystemResolver failingResolver = new HttpFhirCodeSystemResolver(baseUrl + "/fail");
       assertThrows(IllegalStateException.class, () -> failingResolver.resolveBatch(
