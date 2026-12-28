@@ -34,11 +34,13 @@ import java.time.Duration;
 import java.util.ArrayList;
 import java.util.Comparator;
 import java.util.LinkedHashMap;
+import java.util.LinkedHashSet;
 import java.util.List;
 import java.util.Locale;
 import java.util.Map;
 import java.util.Objects;
 import java.util.Optional;
+import java.util.Set;
 import java.util.zip.GZIPInputStream;
 
 /**
@@ -57,6 +59,7 @@ public final class FhirValueSetDirectoryImporter
 {
   private static final ObjectMapper JSON = new ObjectMapper().enable(SerializationFeature.INDENT_OUTPUT);
   private static final int TAR_BLOCK = 512;
+  private static final int MAX_DEPENDENCY_PASSES = 6;
 
   public enum Mode
   {
@@ -78,7 +81,9 @@ public final class FhirValueSetDirectoryImporter
       @Nullable String folderId,
       List<String> categoryIds,
       boolean publish,
-      boolean insecureTls)
+      boolean insecureTls,
+      Set<String> excludedSystems,
+      @Nullable Path refsFile)
   {
     public Config
     {
@@ -87,6 +92,26 @@ public final class FhirValueSetDirectoryImporter
       Objects.requireNonNull(workDir, "workDir");
       Objects.requireNonNull(fhirVersion, "fhirVersion");
       categoryIds = List.copyOf(Objects.requireNonNull(categoryIds, "categoryIds"));
+      excludedSystems = Set.copyOf(Objects.requireNonNull(excludedSystems, "excludedSystems"));
+    }
+
+    public Config(
+        Mode mode,
+        List<Path> sources,
+        Path workDir,
+        FhirVersion fhirVersion,
+        boolean strictUnheldPins,
+        @Nullable String terminologyUrl,
+        @Nullable Path fixtureResolverPath,
+        @Nullable String resourceUrl,
+        @Nullable String apiKey,
+        @Nullable String folderId,
+        List<String> categoryIds,
+        boolean publish,
+        boolean insecureTls)
+    {
+      this(mode, sources, workDir, fhirVersion, strictUnheldPins, terminologyUrl, fixtureResolverPath,
+          resourceUrl, apiKey, folderId, categoryIds, publish, insecureTls, Set.of(), null);
     }
   }
 
@@ -113,6 +138,7 @@ public final class FhirValueSetDirectoryImporter
       int createCount,
       int skipExistingCount,
       int unsupportedCount,
+      int excludedCount,
       int createdCount,
       int publishedCount,
       int categoryAttachmentsCount,
@@ -126,9 +152,9 @@ public final class FhirValueSetDirectoryImporter
     Config config = parseArgs(args);
     RunSummary summary = run(config);
     System.out.printf(
-        "fhir-valueset-import (%s): scanned=%d eligible=%d create=%d skipExisting=%d unsupported=%d created=%d published=%d categories=%d errors=%d%n",
+        "fhir-valueset-import (%s): scanned=%d eligible=%d create=%d skipExisting=%d excluded=%d unsupported=%d created=%d published=%d categories=%d errors=%d%n",
         summary.mode(), summary.totalScanned(), summary.eligible(), summary.createCount(),
-        summary.skipExistingCount(), summary.unsupportedCount(), summary.createdCount(),
+        summary.skipExistingCount(), summary.excludedCount(), summary.unsupportedCount(), summary.createdCount(),
         summary.publishedCount(), summary.categoryAttachmentsCount(), summary.applyErrorCount());
     if (summary.applyErrorCount() > 0) {
       System.exit(1);
@@ -148,6 +174,8 @@ public final class FhirValueSetDirectoryImporter
     String apiKey = System.getenv("CEDAR_API_KEY");
     String folderId = null;
     List<String> categoryIds = new ArrayList<>();
+    Set<String> excludedSystems = new LinkedHashSet<>();
+    Path refsFile = null;
     boolean publish = false;
     boolean insecureTls = false;
 
@@ -171,6 +199,8 @@ public final class FhirValueSetDirectoryImporter
         case "--api-key" -> apiKey = requireArg(args, ++i, "--api-key");
         case "--folder-id" -> folderId = requireArg(args, ++i, "--folder-id");
         case "--category-id" -> categoryIds.add(requireArg(args, ++i, "--category-id"));
+        case "--exclude-system" -> excludedSystems.add(requireArg(args, ++i, "--exclude-system").trim());
+        case "--refs-file" -> refsFile = Path.of(requireArg(args, ++i, "--refs-file"));
         case "--publish" -> publish = true;
         case "--insecure" -> insecureTls = true;
         default -> throw new IllegalArgumentException("Unknown argument: " + arg);
@@ -197,7 +227,8 @@ public final class FhirValueSetDirectoryImporter
       }
     }
     return new Config(mode, sources, workDir, fhirVersion, strictUnheldPins,
-        terminologyUrl, fixtureResolverPath, resourceUrl, apiKey, folderId, categoryIds, publish, insecureTls);
+        terminologyUrl, fixtureResolverPath, resourceUrl, apiKey, folderId, categoryIds, publish, insecureTls,
+        excludedSystems, refsFile);
   }
 
   public static RunSummary run(Config config) throws IOException
@@ -227,8 +258,11 @@ public final class FhirValueSetDirectoryImporter
           Objects.requireNonNull(config.apiKey()), Objects.requireNonNull(config.folderId())));
     }
 
-    // Multi-pass reference map: combines base fixtures, existing published CEDAR constraints, and newly published ones.
+    // Multi-pass reference map: combines persisted refsFile, base fixtures, existing published CEDAR constraints, and newly published ones.
     Map<String, ValueConstraintReference> publishedRefs = new LinkedHashMap<>();
+    if (config.refsFile() != null && Files.isRegularFile(config.refsFile())) {
+      publishedRefs.putAll(loadRefsFile(config.refsFile()));
+    }
     for (var e : existingByCanonical.entrySet()) {
       if (e.getValue().published() && e.getValue().version() != null && Version.isValidVersion(e.getValue().version())) {
         try {
@@ -267,7 +301,8 @@ public final class FhirValueSetDirectoryImporter
         config.fhirVersion(), config.strictUnheldPins(), true);
     JsonValueConstraintRenderer jsonRenderer = new JsonValueConstraintRenderer();
 
-    // Two-pass ordering: import independent ValueSets (no valueSet[] references) before dependent grouping ValueSets.
+    // Order independent ValueSets before dependent grouping ValueSets; retry remaining unresolved
+    // dependent ValueSets across passes whenever earlier creations publish new references.
     List<SourceValueSet> independent = new ArrayList<>();
     List<SourceValueSet> dependent = new ArrayList<>();
     for (SourceValueSet svs : discovered) {
@@ -277,97 +312,240 @@ public final class FhirValueSetDirectoryImporter
         independent.add(svs);
       }
     }
-    List<SourceValueSet> ordered = new ArrayList<>(discovered.size());
-    ordered.addAll(independent);
-    ordered.addAll(dependent);
+    List<SourceValueSet> pending = new ArrayList<>(discovered.size());
+    pending.addAll(independent);
+    pending.addAll(dependent);
 
-    List<PlannedEntry> entries = new ArrayList<>(ordered.size());
+    List<PlannedEntry> entries = new ArrayList<>(discovered.size());
     int eligible = 0;
     int createCount = 0;
     int skipExistingCount = 0;
     int unsupportedCount = 0;
+    int excludedCount = 0;
     int createdCount = 0;
     int publishedCount = 0;
     int categoryAttachmentsCount = 0;
     int applyErrorCount = 0;
 
-    for (SourceValueSet svs : ordered) {
-      FhirValueSetImporter.ImportResult res = importer.importNode(svs.node(), importOptions);
-      if (res.artifact().isEmpty()) {
-        unsupportedCount++;
-        entries.add(new PlannedEntry(svs.sourceLabel(), svs.canonicalUrl(), svs.version(),
-            "unsupported", res.report().fidelity(), null, res.report(), null, null, false, List.of(), null));
-        continue;
-      }
-      eligible++;
-      ValueConstraintArtifact artifact = res.artifact().get();
-      ExistingArtifact existing = svs.canonicalUrl() != null ? existingByCanonical.get(svs.canonicalUrl()) : null;
-      if (existing != null) {
-        skipExistingCount++;
-        entries.add(new PlannedEntry(svs.sourceLabel(), svs.canonicalUrl(), svs.version(),
-            "skip-existing", res.report().fidelity(), artifact, res.report(), existing.cedarId(), null,
-            existing.published(), List.of(), null));
-        continue;
-      }
+    int processedForLog = 0;
+    int maxPasses = config.mode() == Mode.APPLY && config.publish() ? MAX_DEPENDENCY_PASSES : 1;
 
-      createCount++;
-      if (config.mode() != Mode.APPLY) {
-        entries.add(new PlannedEntry(svs.sourceLabel(), svs.canonicalUrl(), svs.version(),
-            "create", res.report().fidelity(), artifact, res.report(), null, null, false, List.of(), null));
-        continue;
-      }
+    for (int pass = 0; pass < maxPasses && !pending.isEmpty(); pass++) {
+      boolean hasAnotherPass = pass + 1 < maxPasses;
+      List<SourceValueSet> retryNextPass = new ArrayList<>();
+      int newlyPublishedThisPass = 0;
 
-      // Apply mode: POST draft -> optional publish -> optional attach categories.
-      try {
-        ObjectNode body = jsonRenderer.renderValueConstraintArtifact(artifact);
-        body.putNull("@id");
-        body.remove("pav:version");
-        body.remove("bibo:status");
-        CreatedArtifact created = postValueConstraint(http, Objects.requireNonNull(config.resourceUrl()),
-            Objects.requireNonNull(config.apiKey()), Objects.requireNonNull(config.folderId()), body);
-        String createdId = created.id();
-        createdCount++;
-
-        boolean didPublish = false;
-        if (config.publish()) {
-          String rawVer = artifact.version().map(Version::toString).orElse("1.0.0");
-          String targetVer = "0.0.1".equals(rawVer) ? "1.0.0" : rawVer;
-          publishValueConstraint(http, Objects.requireNonNull(config.resourceUrl()),
-              Objects.requireNonNull(config.apiKey()), createdId, created.etag(), targetVer);
-          didPublish = true;
-          publishedCount++;
-          if (svs.canonicalUrl() != null) {
-            ValueConstraintReference ref = new ValueConstraintReference(URI.create(createdId), Version.fromString(targetVer));
-            publishedRefs.put(svs.canonicalUrl(), ref);
-            if (svs.version() != null) {
-              publishedRefs.put(svs.canonicalUrl() + "|" + svs.version(), ref);
-            }
+      for (SourceValueSet svs : pending) {
+        // Explicit system policy exclusion (e.g. SNOMED CT, CPT) — checked before calling resolver.
+        if (!config.excludedSystems().isEmpty()) {
+          String excludedSystem = firstExcludedSystem(svs.node(), config.excludedSystems());
+          if (excludedSystem != null) {
+            excludedCount++;
+            unsupportedCount++;
+            FhirExchangeReport exclReport = new FhirExchangeReport(
+                config.fhirVersion(), FhirExchangeFidelity.UNSUPPORTED, List.of(), List.of(), List.of(),
+                List.of(FhirExchangeDiagnostic.error("excludedCodeSystem", "/compose",
+                    "Excluded code system '" + excludedSystem + "' by importer policy.")));
+            entries.add(new PlannedEntry(svs.sourceLabel(), svs.canonicalUrl(), svs.version(),
+                "excluded-system", FhirExchangeFidelity.UNSUPPORTED, null, exclReport, null, null, false, List.of(), null));
+            continue;
           }
         }
 
-        List<String> attached = new ArrayList<>();
-        if (!config.categoryIds().isEmpty()) {
-          attachCategories(http, Objects.requireNonNull(config.resourceUrl()),
-              Objects.requireNonNull(config.apiKey()), createdId, config.categoryIds());
-          attached.addAll(config.categoryIds());
-          categoryAttachmentsCount += config.categoryIds().size();
+        FhirValueSetImporter.ImportResult res = importer.importNode(svs.node(), importOptions);
+        if (res.artifact().isEmpty()) {
+          if (hasAnotherPass && isOnlyUnresolvedValueSetRef(res.report())) {
+            retryNextPass.add(svs);
+            continue;
+          }
+          unsupportedCount++;
+          entries.add(new PlannedEntry(svs.sourceLabel(), svs.canonicalUrl(), svs.version(),
+              "unsupported", res.report().fidelity(), null, res.report(), null, null, false, List.of(), null));
+          continue;
+        }
+        eligible++;
+        ValueConstraintArtifact artifact = res.artifact().get();
+        ExistingArtifact existing = svs.canonicalUrl() != null ? existingByCanonical.get(svs.canonicalUrl()) : null;
+        if (existing != null) {
+          skipExistingCount++;
+          if (existing.published() && svs.canonicalUrl() != null && existing.version() != null
+              && Version.isValidVersion(existing.version())) {
+            recordPublishedRef(publishedRefs, svs.canonicalUrl(), svs.version(), existing.cedarId(), existing.version());
+          }
+          entries.add(new PlannedEntry(svs.sourceLabel(), svs.canonicalUrl(), svs.version(),
+              "skip-existing", res.report().fidelity(), artifact, res.report(), existing.cedarId(), null,
+              existing.published(), List.of(), null));
+          continue;
         }
 
-        entries.add(new PlannedEntry(svs.sourceLabel(), svs.canonicalUrl(), svs.version(),
-            "created", res.report().fidelity(), artifact, res.report(), null, createdId, didPublish, attached, null));
-      } catch (Exception e) {
-        applyErrorCount++;
-        entries.add(new PlannedEntry(svs.sourceLabel(), svs.canonicalUrl(), svs.version(),
-            "apply-failed", res.report().fidelity(), artifact, res.report(), null, null, false, List.of(),
-            e.getMessage() != null ? e.getMessage() : e.getClass().getSimpleName()));
+        createCount++;
+        if (config.mode() != Mode.APPLY) {
+          entries.add(new PlannedEntry(svs.sourceLabel(), svs.canonicalUrl(), svs.version(),
+              "create", res.report().fidelity(), artifact, res.report(), null, null, false, List.of(), null));
+          continue;
+        }
+
+        // Apply mode: POST draft -> optional publish -> optional attach categories.
+        try {
+          ObjectNode body = jsonRenderer.renderValueConstraintArtifact(artifact);
+          body.putNull("@id");
+          body.remove("pav:version");
+          body.remove("bibo:status");
+          CreatedArtifact created = postValueConstraint(http, Objects.requireNonNull(config.resourceUrl()),
+              Objects.requireNonNull(config.apiKey()), Objects.requireNonNull(config.folderId()), body);
+          String createdId = created.id();
+          createdCount++;
+
+          boolean didPublish = false;
+          if (config.publish()) {
+            String rawVer = artifact.version().map(Version::toString).orElse("1.0.0");
+            String targetVer = "0.0.1".equals(rawVer) ? "1.0.0" : rawVer;
+            publishValueConstraint(http, Objects.requireNonNull(config.resourceUrl()),
+                Objects.requireNonNull(config.apiKey()), createdId, created.etag(), targetVer);
+            didPublish = true;
+            publishedCount++;
+            newlyPublishedThisPass++;
+            if (svs.canonicalUrl() != null) {
+              recordPublishedRef(publishedRefs, svs.canonicalUrl(), svs.version(), createdId, targetVer);
+            }
+          }
+
+          List<String> attached = new ArrayList<>();
+          if (!config.categoryIds().isEmpty()) {
+            attachCategories(http, Objects.requireNonNull(config.resourceUrl()),
+                Objects.requireNonNull(config.apiKey()), createdId, config.categoryIds());
+            attached.addAll(config.categoryIds());
+            categoryAttachmentsCount += config.categoryIds().size();
+          }
+
+          entries.add(new PlannedEntry(svs.sourceLabel(), svs.canonicalUrl(), svs.version(),
+              "created", res.report().fidelity(), artifact, res.report(), null, createdId, didPublish, attached, null));
+        } catch (Exception e) {
+          applyErrorCount++;
+          entries.add(new PlannedEntry(svs.sourceLabel(), svs.canonicalUrl(), svs.version(),
+              "apply-failed", res.report().fidelity(), artifact, res.report(), null, null, false, List.of(),
+              e.getMessage() != null ? e.getMessage() : e.getClass().getSimpleName()));
+        }
+
+        processedForLog++;
+        if (processedForLog % 100 == 0) {
+          System.out.printf("  [progress] applied=%d created=%d skipped=%d excluded=%d unsupported=%d errors=%d%n",
+              processedForLog, createdCount, skipExistingCount, excludedCount, unsupportedCount, applyErrorCount);
+        }
       }
+
+      if (retryNextPass.isEmpty()) {
+        pending = List.of();
+        break;
+      }
+      if (newlyPublishedThisPass == 0) {
+        // No new references were published in this pass; finalize remaining retries as unsupported.
+        for (SourceValueSet svs : retryNextPass) {
+          FhirValueSetImporter.ImportResult res = importer.importNode(svs.node(), importOptions);
+          unsupportedCount++;
+          entries.add(new PlannedEntry(svs.sourceLabel(), svs.canonicalUrl(), svs.version(),
+              "unsupported", res.report().fidelity(), null, res.report(), null, null, false, List.of(), null));
+        }
+        pending = List.of();
+        break;
+      }
+      pending = retryNextPass;
+    }
+
+    if (config.refsFile() != null && !publishedRefs.isEmpty()) {
+      saveRefsFile(config.refsFile(), publishedRefs);
     }
 
     RunSummary summary = new RunSummary(config.mode(), discovered.size(), eligible, createCount,
-        skipExistingCount, unsupportedCount, createdCount, publishedCount, categoryAttachmentsCount,
+        skipExistingCount, unsupportedCount, excludedCount, createdCount, publishedCount, categoryAttachmentsCount,
         applyErrorCount, List.copyOf(entries));
     writeWorkDirArtifacts(config.workDir(), summary);
     return summary;
+  }
+
+  private static void recordPublishedRef(
+      Map<String, ValueConstraintReference> publishedRefs,
+      String canonicalUrl,
+      @Nullable String fhirVersion,
+      String cedarId,
+      String cedarVersion)
+  {
+    ValueConstraintReference ref = new ValueConstraintReference(URI.create(cedarId), Version.fromString(cedarVersion));
+    publishedRefs.put(canonicalUrl, ref);
+    if (fhirVersion != null && !fhirVersion.isBlank()) {
+      publishedRefs.put(canonicalUrl + "|" + fhirVersion, ref);
+    }
+  }
+
+  private static @Nullable String firstExcludedSystem(JsonNode vs, Set<String> excludedSystems)
+  {
+    JsonNode compose = vs.path("compose");
+    for (String key : List.of("include", "exclude")) {
+      JsonNode arr = compose.path(key);
+      if (arr.isArray()) {
+        for (JsonNode g : arr) {
+          JsonNode sysNode = g.get("system");
+          if (sysNode != null && sysNode.isTextual()) {
+            String raw = sysNode.asText().trim();
+            int pipe = raw.indexOf('|');
+            String base = pipe >= 0 ? raw.substring(0, pipe) : raw;
+            if (excludedSystems.contains(base) || excludedSystems.contains(raw)) {
+              return base;
+            }
+          }
+        }
+      }
+    }
+    return null;
+  }
+
+  private static boolean isOnlyUnresolvedValueSetRef(FhirExchangeReport report)
+  {
+    boolean sawUnresolvedRef = false;
+    for (FhirExchangeDiagnostic d : report.diagnostics()) {
+      if (d.severity() == FhirExchangeDiagnostic.Severity.ERROR) {
+        if ("unresolvedValueSetReference".equals(d.code())) {
+          sawUnresolvedRef = true;
+        } else {
+          return false;
+        }
+      }
+    }
+    return sawUnresolvedRef;
+  }
+
+  private static Map<String, ValueConstraintReference> loadRefsFile(Path refsFile) throws IOException
+  {
+    Map<String, ValueConstraintReference> out = new LinkedHashMap<>();
+    JsonNode root = JSON.readTree(Files.readAllBytes(refsFile));
+    if (root != null && root.isObject()) {
+      var fields = root.fields();
+      while (fields.hasNext()) {
+        var e = fields.next();
+        JsonNode val = e.getValue();
+        String id = val.path("id").asText("");
+        String ver = val.path("version").asText("");
+        if (!id.isBlank() && Version.isValidVersion(ver)) {
+          out.put(e.getKey(), new ValueConstraintReference(URI.create(id), Version.fromString(ver)));
+        }
+      }
+    }
+    return out;
+  }
+
+  private static void saveRefsFile(Path refsFile, Map<String, ValueConstraintReference> refs) throws IOException
+  {
+    Path parent = refsFile.toAbsolutePath().getParent();
+    if (parent != null) {
+      Files.createDirectories(parent);
+    }
+    ObjectNode root = JSON.createObjectNode();
+    for (var e : refs.entrySet()) {
+      ObjectNode item = root.putObject(e.getKey());
+      item.put("id", e.getValue().id().toString());
+      item.put("version", e.getValue().version().toString());
+    }
+    Files.writeString(refsFile, JSON.writeValueAsString(root) + "\n", StandardCharsets.UTF_8);
   }
 
   public static List<SourceValueSet> discoverValueSets(List<Path> sources) throws IOException
@@ -485,7 +663,6 @@ public final class FhirValueSetDirectoryImporter
         String version = r.hasNonNull("pav:version") ? r.get("pav:version").asText(null) : null;
         boolean published = "bibo:published".equals(r.path("bibo:status").asText(""));
         if (identifier.isBlank()) {
-          // Fetch full artifact to check schema:identifier when folder summary omits it.
           String encId = URLEncoder.encode(id, StandardCharsets.UTF_8);
           HttpRequest getReq = HttpRequest.newBuilder(URI.create(base + "/value-constraints/" + encId))
               .timeout(Duration.ofSeconds(30))
@@ -622,6 +799,7 @@ public final class FhirValueSetDirectoryImporter
     sumNode.put("eligible", summary.eligible());
     sumNode.put("createCount", summary.createCount());
     sumNode.put("skipExistingCount", summary.skipExistingCount());
+    sumNode.put("excludedCount", summary.excludedCount());
     sumNode.put("unsupportedCount", summary.unsupportedCount());
     sumNode.put("createdCount", summary.createdCount());
     sumNode.put("publishedCount", summary.publishedCount());

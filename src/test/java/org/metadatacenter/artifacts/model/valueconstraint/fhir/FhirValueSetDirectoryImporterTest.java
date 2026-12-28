@@ -193,4 +193,71 @@ class FhirValueSetDirectoryImporterTest
       server.stop(0);
     }
   }
+
+  @Test
+  void excludeSystemAndSharedRefsFileAcrossRuns(@TempDir Path tempDir) throws Exception
+  {
+    Path fixtures = exchangeDir().resolve("resolver-fixtures.json");
+    Assumptions.assumeTrue(Files.isRegularFile(fixtures), "Fixture file not present");
+
+    Path srcDir = tempDir.resolve("src-excl");
+    Files.createDirectories(srcDir);
+    // SNOMED ValueSet (even though fixture resolver holds SNOMED, --exclude-system must exclude it!)
+    Files.writeString(srcDir.resolve("01-snomed.json"), """
+        {
+          "resourceType": "ValueSet",
+          "url": "https://example.org/fhir/ValueSet/snomed-excluded",
+          "version": "1.0.0",
+          "title": "SNOMED Excluded",
+          "status": "active",
+          "compose": {
+            "include": [{
+              "system": "http://snomed.info/sct",
+              "concept": [{"code": "73211009", "display": "Diabetes mellitus"}]
+            }]
+          }
+        }
+        """);
+    // Chained ValueSet referencing a pre-existing published ref loaded from --refs-file
+    Files.writeString(srcDir.resolve("02-cross-pkg.json"), """
+        {
+          "resourceType": "ValueSet",
+          "url": "https://example.org/fhir/ValueSet/cross-pkg-child",
+          "version": "1.0.0",
+          "title": "Cross Package Child",
+          "status": "active",
+          "compose": {
+            "include": [{"valueSet": ["https://example.org/fhir/ValueSet/already-published-in-tho"]}]
+          }
+        }
+        """);
+
+    Path refsFile = tempDir.resolve("published-refs.json");
+    Files.writeString(refsFile, """
+        {
+          "https://example.org/fhir/ValueSet/already-published-in-tho": {
+            "id": "https://repo.metadatacenter.org/value-constraints/10000000-0000-4000-8000-000000000099",
+            "version": "2.0.0"
+          }
+        }
+        """);
+
+    Path work = tempDir.resolve("work-excl");
+    var cfg = FhirValueSetDirectoryImporter.parseArgs(new String[]{
+        "--offline",
+        "--source", srcDir.toString(),
+        "--work-dir", work.toString(),
+        "--fixture-resolver", fixtures.toString(),
+        "--exclude-system", "http://snomed.info/sct",
+        "--refs-file", refsFile.toString()
+    });
+    var sum = FhirValueSetDirectoryImporter.run(cfg);
+    assertEquals(2, sum.totalScanned());
+    assertEquals(1, sum.excludedCount());
+    assertEquals(1, sum.unsupportedCount());
+    assertEquals(1, sum.eligible());
+    assertTrue(sum.entries().stream().anyMatch(e -> "excluded-system".equals(e.action())));
+    assertTrue(sum.entries().stream().anyMatch(e -> "create".equals(e.action())
+        && "https://example.org/fhir/ValueSet/cross-pkg-child".equals(e.canonicalUrl())));
+  }
 }
