@@ -29,7 +29,7 @@ class FhirValueSetDirectoryImporterTest
   @Test
   void offlinePlanDryRunApplyPublishCategoryAttachAndIdempotentRerun(@TempDir Path tempDir) throws Exception
   {
-    Path fixtures = FhirValueSetExchangeTest.exchangeFixtures().resolverFile();
+    Path fixtures = FhirExchangeFixtures.load().resolverFile();
 
     // Stage a directory containing: (1) supported base ValueSet, (2) dependent ValueSet referencing it, (3) unsupported ValueSet.
     Path srcDir = tempDir.resolve("input-valuesets");
@@ -188,7 +188,7 @@ class FhirValueSetDirectoryImporterTest
   @Test
   void excludeSystemAndSharedRefsFileAcrossRuns(@TempDir Path tempDir) throws Exception
   {
-    Path fixtures = FhirValueSetExchangeTest.exchangeFixtures().resolverFile();
+    Path fixtures = FhirExchangeFixtures.load().resolverFile();
 
     Path srcDir = tempDir.resolve("src-excl");
     Files.createDirectories(srcDir);

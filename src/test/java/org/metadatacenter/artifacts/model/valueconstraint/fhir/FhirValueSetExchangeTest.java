@@ -1,15 +1,11 @@
 package org.metadatacenter.artifacts.model.valueconstraint.fhir;
 
-import com.fasterxml.jackson.databind.DeserializationFeature;
 import com.fasterxml.jackson.databind.JsonNode;
 import com.fasterxml.jackson.databind.ObjectMapper;
 import com.fasterxml.jackson.databind.node.ObjectNode;
 import com.sun.net.httpserver.HttpServer;
 import org.junit.jupiter.api.Tag;
 import org.junit.jupiter.api.Test;
-import org.junit.jupiter.api.io.TempDir;
-import org.junit.jupiter.params.ParameterizedTest;
-import org.junit.jupiter.params.provider.ValueSource;
 import org.metadatacenter.artifacts.model.core.Status;
 import org.metadatacenter.artifacts.model.core.Version;
 import org.metadatacenter.artifacts.model.core.fields.constraints.BranchOperator;
@@ -27,24 +23,14 @@ import org.metadatacenter.artifacts.model.valueconstraint.ValueConstraintRules;
 import org.metadatacenter.artifacts.model.valueconstraint.ValueConstraintRules.CodedOperand;
 import org.metadatacenter.artifacts.model.valueconstraint.ValueConstraintRules.CodedRules;
 
-import java.io.IOException;
 import java.net.InetSocketAddress;
 import java.net.URI;
 import java.nio.charset.StandardCharsets;
-import java.nio.file.Files;
-import java.nio.file.Path;
-import java.nio.file.StandardOpenOption;
-import java.security.MessageDigest;
-import java.security.NoSuchAlgorithmException;
 import java.util.ArrayList;
-import java.util.HexFormat;
-import java.util.LinkedHashSet;
 import java.util.List;
 import java.util.Optional;
 import java.util.Set;
-import java.util.function.Function;
 import java.util.stream.Collectors;
-import java.util.stream.IntStream;
 
 import static org.junit.jupiter.api.Assertions.*;
 
@@ -53,177 +39,10 @@ class FhirValueSetExchangeTest
 {
   private static final ObjectMapper JSON = new ObjectMapper();
 
-  record ExchangeFixtures(JsonNode cases, Path resolverFile) {}
-
-  static ExchangeFixtures exchangeFixtures() throws Exception
-  {
-    return loadExchange(Path.of("..", "cedar-test-artifacts", "contracts", "fhir", "exchange")
-        .toAbsolutePath().normalize());
-  }
-
-  private static ExchangeFixtures loadExchange(Path dir) throws Exception
-  {
-    assertTrue(Files.isDirectory(dir), "Required FHIR exchange corpus missing at " + dir
-        + ". Check out cedar-test-artifacts beside cedar-artifact-library.");
-    Path manifestFile = dir.resolve("manifest.json");
-    Path casesFile = dir.resolve("cases.json");
-    Path resolverFile = dir.resolve("resolver-fixtures.json");
-    JsonNode manifest = parseJson(manifestFile, readRequired(manifestFile));
-    Set<String> expected = caseIds(manifest.path("caseIds"), manifestFile + " caseIds", JsonNode::textValue);
-    assertTrue(expected.size() >= 20, manifestFile + " must list at least 20 reviewed cases, found " + expected.size());
-
-    byte[] casesBytes = readRequired(casesFile);
-    JsonNode cases = parseJson(casesFile, casesBytes);
-    Set<String> actual = caseIds(cases, casesFile.toString(), c -> c.path("id").textValue());
-    if (!actual.equals(expected)) {
-      Set<String> missing = new LinkedHashSet<>(expected);
-      missing.removeAll(actual);
-      Set<String> extra = new LinkedHashSet<>(actual);
-      extra.removeAll(expected);
-      fail(casesFile + " differs from manifest.json caseIds. Missing " + missing + ", unexpected " + extra);
-    }
-    JsonNode hashes = manifest.path("sha256");
-    checkHash(hashes, casesFile, casesBytes);
-    checkHash(hashes, resolverFile, readRequired(resolverFile));
-    return new ExchangeFixtures(cases, resolverFile);
-  }
-
-  private static Set<String> caseIds(JsonNode entries, String source, Function<JsonNode, String> idOf)
-  {
-    assertTrue(entries.isArray(), source + " must be an array");
-    Set<String> ids = new LinkedHashSet<>();
-    for (int i = 0; i < entries.size(); i++) {
-      String id = idOf.apply(entries.get(i));
-      assertTrue(id != null && !id.isBlank(), source + " requires a nonblank string ID at index " + i);
-      assertTrue(ids.add(id), source + " contains duplicate case ID " + id);
-    }
-    return ids;
-  }
-
-  private static byte[] readRequired(Path file) throws IOException
-  {
-    assertTrue(Files.isRegularFile(file), "Required FHIR exchange file missing at " + file
-        + ". Restore the matching cedar-test-artifacts checkout.");
-    return Files.readAllBytes(file);
-  }
-
-  private static JsonNode parseJson(Path file, byte[] bytes)
-  {
-    try {
-      return JSON.reader().with(DeserializationFeature.FAIL_ON_TRAILING_TOKENS,
-          DeserializationFeature.FAIL_ON_READING_DUP_TREE_KEY).readTree(bytes);
-    } catch (IOException e) {
-      return fail("Invalid JSON in " + file + ": " + e.getMessage(), e);
-    }
-  }
-
-  private static String sha256(byte[] bytes) throws NoSuchAlgorithmException
-  {
-    return HexFormat.of().formatHex(MessageDigest.getInstance("SHA-256").digest(bytes));
-  }
-
-  private static void checkHash(JsonNode hashes, Path file, byte[] bytes) throws NoSuchAlgorithmException
-  {
-    String expected = hashes.path(file.getFileName().toString()).textValue();
-    assertNotNull(expected, "Missing or invalid sha256 in manifest.json for " + file);
-    assertEquals(expected, sha256(bytes), "SHA-256 mismatch against manifest.json for " + file);
-  }
-
-  private static final List<String> TEST_IDS = IntStream.range(0, 20).mapToObj(i -> "case-" + i).toList();
-
-  // Keep the hashes valid when testing ID checks independently of byte integrity.
-  private static void writeCorpus(Path dir, List<String> expected, List<String> actual) throws Exception
-  {
-    var cases = JSON.createArrayNode();
-    actual.forEach(id -> cases.addObject().put("id", id));
-    byte[] bytes = JSON.writeValueAsBytes(cases);
-    Files.write(dir.resolve("cases.json"), bytes);
-    byte[] resolver = "{}".getBytes(StandardCharsets.UTF_8);
-    Files.write(dir.resolve("resolver-fixtures.json"), resolver);
-    ObjectNode manifest = JSON.createObjectNode();
-    manifest.set("caseIds", JSON.valueToTree(expected));
-    manifest.putObject("sha256").put("cases.json", sha256(bytes)).put("resolver-fixtures.json", sha256(resolver));
-    Files.write(dir.resolve("manifest.json"), JSON.writeValueAsBytes(manifest));
-  }
-
-  private static void assertRejected(Path dir, String... details)
-  {
-    var error = assertThrows(AssertionError.class, () -> loadExchange(dir));
-    for (String detail : details) assertTrue(error.getMessage().contains(detail), error::getMessage);
-  }
-
-  @Test
-  void requiresSiblingCorpus(@TempDir Path dir)
-  {
-    Path missing = dir.resolve("cedar-test-artifacts/contracts/fhir/exchange");
-    assertRejected(missing, missing.toString(), "Check out cedar-test-artifacts");
-  }
-
-  @ParameterizedTest
-  @ValueSource(strings = {"manifest.json", "cases.json", "resolver-fixtures.json"})
-  void requiresEveryExchangeFile(String file, @TempDir Path dir) throws Exception
-  {
-    writeCorpus(dir, TEST_IDS, TEST_IDS);
-    Files.delete(dir.resolve(file));
-    assertRejected(dir, "missing", file);
-  }
-
-  @Test
-  void reportsDamagedManifest(@TempDir Path dir) throws Exception
-  {
-    Files.writeString(dir.resolve("manifest.json"), "{");
-    assertRejected(dir, "Invalid JSON", "manifest.json");
-  }
-
-  @ParameterizedTest
-  @ValueSource(strings = {"cases.json", "resolver-fixtures.json"})
-  void checksRawBytesEvenWhenJsonIsUnchanged(String file, @TempDir Path dir) throws Exception
-  {
-    writeCorpus(dir, TEST_IDS, TEST_IDS);
-    Files.writeString(dir.resolve(file), "\n", StandardOpenOption.APPEND);
-    assertRejected(dir, "SHA-256 mismatch", file);
-  }
-
-  @Test
-  void rejectsTruncatedInventoryEvenWhenFilesAgree(@TempDir Path dir) throws Exception
-  {
-    var truncated = TEST_IDS.subList(0, 19);
-    writeCorpus(dir, truncated, truncated);
-    assertRejected(dir, "manifest.json", "at least 20");
-  }
-
-  @ParameterizedTest
-  @ValueSource(strings = {" ", "case-0"})
-  void rejectsBlankAndDuplicateIdsInEitherFile(String id, @TempDir Path dir) throws Exception
-  {
-    var invalid = new ArrayList<>(TEST_IDS);
-    invalid.add(id);
-    String reason = id.isBlank() ? "nonblank" : "duplicate";
-    writeCorpus(dir, invalid, TEST_IDS);
-    assertRejected(dir, "manifest.json", reason);
-    writeCorpus(dir, TEST_IDS, invalid);
-    assertRejected(dir, "cases.json", reason);
-  }
-
-  @Test
-  void identifiesMissingExtraAndReplacedCases(@TempDir Path dir) throws Exception
-  {
-    var actual = new ArrayList<>(TEST_IDS);
-    actual.removeLast();
-    writeCorpus(dir, TEST_IDS, actual);
-    assertRejected(dir, "Missing [case-19]");
-    actual.add("replacement");
-    writeCorpus(dir, TEST_IDS, actual);
-    assertRejected(dir, "Missing [case-19]", "unexpected [replacement]");
-    actual.add("case-19");
-    writeCorpus(dir, TEST_IDS, actual);
-    assertRejected(dir, "unexpected [replacement]");
-  }
-
   @Test
   void sharedContractCasesMatchSpecificationAndModel170() throws Exception
   {
-    ExchangeFixtures fixtures = exchangeFixtures();
+    FhirExchangeFixtures fixtures = FhirExchangeFixtures.load();
     FixtureFhirCodeSystemResolver resolver = FixtureFhirCodeSystemResolver.load(fixtures.resolverFile());
     FhirValueSetImporter importer = new FhirValueSetImporter(resolver, resolver);
     FhirValueSetExporter exporter = new FhirValueSetExporter(resolver, resolver);
@@ -432,7 +251,7 @@ class FhirValueSetExchangeTest
   @Test
   void edgeCasesPinMismatchInvalidInputsAndHttpResolver() throws Exception
   {
-    FixtureFhirCodeSystemResolver resolver = FixtureFhirCodeSystemResolver.load(exchangeFixtures().resolverFile());
+    FixtureFhirCodeSystemResolver resolver = FixtureFhirCodeSystemResolver.load(FhirExchangeFixtures.load().resolverFile());
     FhirValueSetImporter importer = new FhirValueSetImporter(resolver, resolver);
     FhirValueSetExporter exporter = new FhirValueSetExporter(resolver, resolver);
 
