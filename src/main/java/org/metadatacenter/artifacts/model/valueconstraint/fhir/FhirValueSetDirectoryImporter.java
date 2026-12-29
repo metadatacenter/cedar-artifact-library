@@ -83,7 +83,8 @@ public final class FhirValueSetDirectoryImporter
       boolean publish,
       boolean insecureTls,
       Set<String> excludedSystems,
-      @Nullable Path refsFile)
+      @Nullable Path refsFile,
+      boolean verifyUnheldLive)
   {
     public Config
     {
@@ -108,10 +109,31 @@ public final class FhirValueSetDirectoryImporter
         @Nullable String folderId,
         List<String> categoryIds,
         boolean publish,
+        boolean insecureTls,
+        Set<String> excludedSystems,
+        @Nullable Path refsFile)
+    {
+      this(mode, sources, workDir, fhirVersion, strictUnheldPins, terminologyUrl, fixtureResolverPath,
+          resourceUrl, apiKey, folderId, categoryIds, publish, insecureTls, excludedSystems, refsFile, false);
+    }
+
+    public Config(
+        Mode mode,
+        List<Path> sources,
+        Path workDir,
+        FhirVersion fhirVersion,
+        boolean strictUnheldPins,
+        @Nullable String terminologyUrl,
+        @Nullable Path fixtureResolverPath,
+        @Nullable String resourceUrl,
+        @Nullable String apiKey,
+        @Nullable String folderId,
+        List<String> categoryIds,
+        boolean publish,
         boolean insecureTls)
     {
       this(mode, sources, workDir, fhirVersion, strictUnheldPins, terminologyUrl, fixtureResolverPath,
-          resourceUrl, apiKey, folderId, categoryIds, publish, insecureTls, Set.of(), null);
+          resourceUrl, apiKey, folderId, categoryIds, publish, insecureTls, Set.of(), null, false);
     }
   }
 
@@ -178,6 +200,7 @@ public final class FhirValueSetDirectoryImporter
     Path refsFile = null;
     boolean publish = false;
     boolean insecureTls = false;
+    boolean verifyUnheldLive = false;
 
     for (int i = 0; i < args.length; i++) {
       String arg = args[i];
@@ -203,6 +226,7 @@ public final class FhirValueSetDirectoryImporter
         case "--refs-file" -> refsFile = Path.of(requireArg(args, ++i, "--refs-file"));
         case "--publish" -> publish = true;
         case "--insecure" -> insecureTls = true;
+        case "--verify-unheld-live" -> verifyUnheldLive = true;
         default -> throw new IllegalArgumentException("Unknown argument: " + arg);
       }
     }
@@ -228,7 +252,7 @@ public final class FhirValueSetDirectoryImporter
     }
     return new Config(mode, sources, workDir, fhirVersion, strictUnheldPins,
         terminologyUrl, fixtureResolverPath, resourceUrl, apiKey, folderId, categoryIds, publish, insecureTls,
-        excludedSystems, refsFile);
+        excludedSystems, refsFile, verifyUnheldLive);
   }
 
   public static RunSummary run(Config config) throws IOException
@@ -298,7 +322,7 @@ public final class FhirValueSetDirectoryImporter
 
     FhirValueSetImporter importer = new FhirValueSetImporter(resolver, dynamicRefResolver);
     FhirValueSetImporter.ImportOptions importOptions = new FhirValueSetImporter.ImportOptions(
-        config.fhirVersion(), config.strictUnheldPins(), true);
+        config.fhirVersion(), config.strictUnheldPins(), true, config.verifyUnheldLive());
     JsonValueConstraintRenderer jsonRenderer = new JsonValueConstraintRenderer();
 
     // Order independent ValueSets before dependent grouping ValueSets; retry remaining unresolved

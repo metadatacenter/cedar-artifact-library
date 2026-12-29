@@ -396,6 +396,52 @@ class FhirValueSetExchangeTest
     } finally {
       stub.stop(0);
     }
+
+    // Opt-in verifyUnheldLive accepts live-verified unpinned SNOMED CT (lossy) and rejects missing codes
+    FhirCodeSystemResolver liveStub = req -> {
+      List<FhirCodeSystemResolver.FhirToCedarAnswer> out = new ArrayList<>();
+      for (var q : req.fhirToCedar()) {
+        boolean live = Boolean.TRUE.equals(req.verifyUnheldLive());
+        if (live && "http://snomed.info/sct".equals(q.system()) && q.version() == null && "73211009".equals(q.code())) {
+          out.add(new FhirCodeSystemResolver.FhirToCedarAnswer(
+              "resolvedUnheld", "http://snomed.info/sct", null, "73211009",
+              "bioportal", "SNOMEDCT", "http://purl.bioontology.org/ontology/SNOMEDCT", "curated", false,
+              null, null, null, List.of(),
+              "http://purl.bioontology.org/ontology/SNOMEDCT/73211009", "Diabetes mellitus", "73211009",
+              Boolean.TRUE, "verifiedLiveBioPortal", "Verified live against BioPortal (SNOMEDCT).",
+              null, "liveBioPortal", null));
+        } else {
+          out.add(new FhirCodeSystemResolver.FhirToCedarAnswer(
+              "unmapped", q.system(), q.version(), q.code(),
+              "bioportal", "SNOMEDCT", "http://purl.bioontology.org/ontology/SNOMEDCT", "curated", false,
+              null, null, null, List.of(), null, null, null, Boolean.FALSE,
+              "codeNotFoundInLiveSource", "Not found live.", null, null, null));
+        }
+      }
+      return new FhirCodeSystemResolver.BatchResponse("test", out, List.of());
+    };
+    FhirValueSetImporter liveImporter = new FhirValueSetImporter(liveStub);
+    String unpinnedSnomed = """
+        {"resourceType":"ValueSet","url":"https://example.org/vs/sct-live","title":"Live SCT","status":"active",
+         "compose":{"include":[{"system":"http://snomed.info/sct","concept":[{"code":"73211009"}]}]}}
+        """;
+    var liveOk = liveImporter.importJson(unpinnedSnomed,
+        new FhirValueSetImporter.ImportOptions(FhirVersion.R4, true, true, true));
+    assertTrue(liveOk.artifact().isPresent());
+    assertEquals(FhirExchangeFidelity.LOSSY, liveOk.report().fidelity());
+    assertTrue(liveOk.report().diagnostics().stream().anyMatch(d -> "verifiedLiveBioPortal".equals(d.code())));
+    CodedRules liveRules = assertInstanceOf(CodedRules.class, liveOk.artifact().get().rules());
+    CodedOperand.ClassOperand liveClass = assertInstanceOf(CodedOperand.ClassOperand.class, liveRules.values().get(0));
+    assertEquals("Diabetes mellitus", liveClass.constraint().label());
+
+    String badSnomed = """
+        {"resourceType":"ValueSet","url":"https://example.org/vs/sct-bad","title":"Bad SCT","status":"active",
+         "compose":{"include":[{"system":"http://snomed.info/sct","concept":[{"code":"9999999999"}]}]}}
+        """;
+    var liveBad = liveImporter.importJson(badSnomed,
+        new FhirValueSetImporter.ImportOptions(FhirVersion.R4, true, true, true));
+    assertTrue(liveBad.artifact().isEmpty());
+    assertTrue(liveBad.report().diagnostics().stream().anyMatch(d -> "codeNotFoundInLiveSource".equals(d.code())));
   }
 
   private static ValueConstraintArtifact buildCedarFromFixture(JsonNode n)

@@ -57,16 +57,25 @@ public final class FhirValueSetImporter
   public record ImportOptions(
       FhirVersion fhirVersion,
       boolean strictUnheldPins,
-      boolean normalizeSingleSystemIsNotA)
+      boolean normalizeSingleSystemIsNotA,
+      boolean verifyUnheldLive)
   {
     public ImportOptions
     {
       Objects.requireNonNull(fhirVersion, "fhirVersion");
     }
 
+    public ImportOptions(
+        FhirVersion fhirVersion,
+        boolean strictUnheldPins,
+        boolean normalizeSingleSystemIsNotA)
+    {
+      this(fhirVersion, strictUnheldPins, normalizeSingleSystemIsNotA, false);
+    }
+
     public static ImportOptions defaults(FhirVersion fhirVersion)
     {
-      return new ImportOptions(fhirVersion, true, true);
+      return new ImportOptions(fhirVersion, true, true, false);
     }
   }
 
@@ -204,7 +213,8 @@ public final class FhirValueSetImporter
     // Single batched terminology resolution call across all groups and concepts.
     List<FhirCodeSystemResolver.FhirToCedarAnswer> answers = queries.isEmpty()
         ? List.of()
-        : codeSystemResolver.resolveBatch(FhirCodeSystemResolver.BatchRequest.ofFhirToCedar(queries))
+        : codeSystemResolver.resolveBatch(FhirCodeSystemResolver.BatchRequest.ofFhirToCedar(
+                queries, options.verifyUnheldLive()))
             .fhirToCedarOrEmpty();
     if (answers.size() != queries.size()) {
       diagnostics.add(FhirExchangeDiagnostic.error("resolverProtocolError", "/compose",
@@ -637,9 +647,14 @@ public final class FhirValueSetImporter
 
     String reason = ans.reason() != null ? ans.reason() : status;
     String detail = ans.detail() != null ? ans.detail() : ("Resolution failed with status '" + status + "'.");
-    if (("resolvedUnheld".equals(status) || "unheld".equals(status)) && !options.strictUnheldPins() && !pinned
+    boolean liveVerified = "resolvedUnheld".equals(status) && options.verifyUnheldLive() && !pinned
+        && Boolean.TRUE.equals(ans.termVerified())
         && ans.sourceSystem() != null && ans.sourceAcronym() != null
-        && (ans.code() == null || ans.termIri() != null)) {
+        && (ans.code() == null || ans.termIri() != null);
+    if (liveVerified
+        || (("resolvedUnheld".equals(status) || "unheld".equals(status)) && !options.strictUnheldPins() && !pinned
+            && ans.sourceSystem() != null && ans.sourceAcronym() != null
+            && (ans.code() == null || ans.termIri() != null))) {
       flags[1] = true;
       diagnostics.add(FhirExchangeDiagnostic.warning(reason, pointer, detail));
       return true;

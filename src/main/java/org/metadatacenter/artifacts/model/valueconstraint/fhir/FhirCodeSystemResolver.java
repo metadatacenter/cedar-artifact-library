@@ -27,16 +27,29 @@ public interface FhirCodeSystemResolver
   @JsonInclude(JsonInclude.Include.NON_NULL)
   record BatchRequest(
       @Nullable List<FhirToCedarQuery> fhirToCedar,
-      @Nullable List<CedarToFhirQuery> cedarToFhir)
+      @Nullable List<CedarToFhirQuery> cedarToFhir,
+      @Nullable Boolean verifyUnheldLive)
   {
+    public BatchRequest(
+        @Nullable List<FhirToCedarQuery> fhirToCedar,
+        @Nullable List<CedarToFhirQuery> cedarToFhir)
+    {
+      this(fhirToCedar, cedarToFhir, null);
+    }
+
     public static BatchRequest ofFhirToCedar(List<FhirToCedarQuery> queries)
     {
-      return new BatchRequest(List.copyOf(queries), null);
+      return new BatchRequest(List.copyOf(queries), null, null);
+    }
+
+    public static BatchRequest ofFhirToCedar(List<FhirToCedarQuery> queries, boolean verifyUnheldLive)
+    {
+      return new BatchRequest(List.copyOf(queries), null, verifyUnheldLive ? Boolean.TRUE : null);
     }
 
     public static BatchRequest ofCedarToFhir(List<CedarToFhirQuery> queries)
     {
-      return new BatchRequest(null, List.copyOf(queries));
+      return new BatchRequest(null, List.copyOf(queries), null);
     }
   }
 

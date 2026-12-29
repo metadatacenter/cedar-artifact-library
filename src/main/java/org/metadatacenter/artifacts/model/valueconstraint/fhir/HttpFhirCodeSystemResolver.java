@@ -68,7 +68,7 @@ public final class HttpFhirCodeSystemResolver implements FhirCodeSystemResolver
       List<CedarToFhirQuery> cSlice = (cQueries != null && offset < cSize)
           ? cQueries.subList(offset, Math.min(offset + MAX_ITEMS_PER_DIRECTION, cSize))
           : null;
-      BatchResponse part = sendSingle(new BatchRequest(fSlice, cSlice));
+      BatchResponse part = sendSingle(new BatchRequest(fSlice, cSlice, request.verifyUnheldLive()));
       if (registryVersion == null && part.registryVersion() != null) {
         registryVersion = part.registryVersion();
       }
