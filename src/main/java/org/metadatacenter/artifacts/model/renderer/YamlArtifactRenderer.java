@@ -107,13 +107,12 @@ public class YamlArtifactRenderer implements ArtifactRenderer<LinkedHashMap<Stri
 
     addArtifactProvenanceRendering(templateSchemaArtifact, rendering);
 
-    if (templateSchemaArtifact.annotations().isPresent())
-      rendering.put(ANNOTATIONS, renderAnnotations(templateSchemaArtifact.annotations().get()));
+    templateSchemaArtifact.annotations().filter(a -> !a.isEmpty())
+      .ifPresent(a -> rendering.put(ANNOTATIONS, renderAnnotations(a)));
 
     if (templateSchemaArtifact.hasChildren())
       rendering.put(CHILDREN, renderChildSchemas(templateSchemaArtifact, templateSchemaArtifact.getChildSchemas()));
 
-    addSchemaExtensions(templateSchemaArtifact, rendering);
     return rendering;
   }
 
@@ -164,13 +163,12 @@ public class YamlArtifactRenderer implements ArtifactRenderer<LinkedHashMap<Stri
       rendering.put(ALT_LABEL, alternateLabelRendering);
     }
 
-    if (elementSchemaArtifact.annotations().isPresent())
-      rendering.put(ANNOTATIONS, renderAnnotations(elementSchemaArtifact.annotations().get()));
+    elementSchemaArtifact.annotations().filter(a -> !a.isEmpty())
+      .ifPresent(a -> rendering.put(ANNOTATIONS, renderAnnotations(a)));
 
     if (elementSchemaArtifact.hasChildren())
       rendering.put(CHILDREN, renderChildSchemas(elementSchemaArtifact, elementSchemaArtifact.getChildSchemas()));
 
-    addSchemaExtensions(elementSchemaArtifact, rendering);
     return rendering;
   }
 
@@ -199,13 +197,12 @@ public class YamlArtifactRenderer implements ArtifactRenderer<LinkedHashMap<Stri
       rendering.put(ALT_LABEL, alternateLabelRendering);
     }
 
-    if (elementSchemaArtifact.annotations().isPresent())
-      rendering.put(ANNOTATIONS, renderAnnotations(elementSchemaArtifact.annotations().get()));
+    elementSchemaArtifact.annotations().filter(a -> !a.isEmpty())
+      .ifPresent(a -> rendering.put(ANNOTATIONS, renderAnnotations(a)));
 
     if (elementSchemaArtifact.hasChildren())
       rendering.put(CHILDREN, renderChildSchemas(elementSchemaArtifact, elementSchemaArtifact.getChildSchemas()));
 
-    addSchemaExtensions(elementSchemaArtifact, rendering);
     return rendering;
   }
 
@@ -251,7 +248,6 @@ public class YamlArtifactRenderer implements ArtifactRenderer<LinkedHashMap<Stri
     // are written among its keys.
     addStandaloneFieldUiRendering(fieldSchemaArtifact, rendering);
 
-    addSchemaExtensions(fieldSchemaArtifact, rendering);
     return rendering;
   }
 
@@ -293,7 +289,6 @@ public class YamlArtifactRenderer implements ArtifactRenderer<LinkedHashMap<Stri
 
     addCoreFieldSchemaArtifactRendering(fieldSchemaArtifact, rendering);
 
-    addSchemaExtensions(fieldSchemaArtifact, rendering);
     return rendering;
   }
 
@@ -425,8 +420,8 @@ public class YamlArtifactRenderer implements ArtifactRenderer<LinkedHashMap<Stri
       }
     }
 
-    if (templateInstanceArtifact.annotations().isPresent())
-      rendering.put(ANNOTATIONS, renderAnnotations(templateInstanceArtifact.annotations().get()));
+    templateInstanceArtifact.annotations().filter(a -> !a.isEmpty())
+      .ifPresent(a -> rendering.put(ANNOTATIONS, renderAnnotations(a)));
 
     return rendering;
   }
@@ -456,6 +451,9 @@ public class YamlArtifactRenderer implements ArtifactRenderer<LinkedHashMap<Stri
       rendering.put(ID, elementInstanceArtifact.jsonLdId().get().toString());
 
     putInstanceTypes(rendering, elementInstanceArtifact.jsonLdTypes());
+    // "annotations" remains available for an attribute group inside an element.
+    elementInstanceArtifact.annotations().filter(a -> !a.isEmpty())
+      .ifPresent(a -> rendering.put("_annotations", renderAnnotations(a)));
 
     if (!isCompact && elementInstanceArtifact.createdOn().isPresent())
       rendering.put(CREATED_ON, renderOffsetDateTime(elementInstanceArtifact.createdOn().get()));
@@ -524,7 +522,7 @@ public class YamlArtifactRenderer implements ArtifactRenderer<LinkedHashMap<Stri
     // is a map with no `children:` key). The element's presence — and a fresh @id — are
     // reconstructable from the template at the JSON boundary.
     if (childInstanceArtifactsRendering.isEmpty() && attributeValueGroups.isEmpty()
-      && elementInstanceArtifact.jsonLdTypes().isEmpty())
+      && elementInstanceArtifact.jsonLdTypes().isEmpty() && elementInstanceArtifact.annotations().filter(a -> !a.isEmpty()).isEmpty())
       return rendering;
 
     // The reader tells an element from a field by `children:`. An element holding only
@@ -542,6 +540,9 @@ public class YamlArtifactRenderer implements ArtifactRenderer<LinkedHashMap<Stri
     // The classes an occurrence states are its own data, not the repository's, so even a compact
     // document keeps them, and an occurrence stating classes and nothing else is still written.
     putInstanceTypes(rendering, elementInstanceArtifact.jsonLdTypes());
+    // "annotations" remains available for an attribute group inside an element.
+    elementInstanceArtifact.annotations().filter(a -> !a.isEmpty())
+      .ifPresent(a -> rendering.put("_annotations", renderAnnotations(a)));
 
     if (!childInstanceArtifactsRendering.isEmpty())
       rendering.put(CHILDREN, childInstanceArtifactsRendering);
@@ -802,8 +803,8 @@ public class YamlArtifactRenderer implements ArtifactRenderer<LinkedHashMap<Stri
 
     addArtifactProvenanceRendering(fieldSchemaArtifact, rendering);
 
-    if (fieldSchemaArtifact.annotations().isPresent())
-      rendering.put(ANNOTATIONS, renderAnnotations(fieldSchemaArtifact.annotations().get()));
+    fieldSchemaArtifact.annotations().filter(a -> !a.isEmpty())
+      .ifPresent(a -> rendering.put(ANNOTATIONS, renderAnnotations(a)));
   }
 
   /**
@@ -1739,16 +1740,5 @@ public class YamlArtifactRenderer implements ArtifactRenderer<LinkedHashMap<Stri
   {
     return fieldSchemaArtifact.fieldUi().isList() && fieldSchemaArtifact.valueConstraints().isPresent()
       && fieldSchemaArtifact.valueConstraints().get().multipleChoice();
-  }
-
-  private void addSchemaExtensions(SchemaArtifact artifact, LinkedHashMap<String, Object> rendering) {
-    if (artifact.extensions().isEmpty()) return;
-    var extensions = new LinkedHashMap<String, Object>();
-    var prefixes = new LinkedHashMap<String, Object>();
-    artifact.extensions().prefixes().forEach((key, value) -> prefixes.put(key, value.toString()));
-    extensions.put("prefixes", prefixes);
-    extensions.put("properties", new com.fasterxml.jackson.databind.ObjectMapper()
-      .convertValue(artifact.extensions().properties(), LinkedHashMap.class));
-    rendering.put("extensions", extensions);
   }
 }

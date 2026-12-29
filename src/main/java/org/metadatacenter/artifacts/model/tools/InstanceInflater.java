@@ -45,6 +45,8 @@ public final class InstanceInflater
 {
   private InstanceInflater() {}
 
+  private static final String ANNOTATIONS_CONTEXT_TERM = "_annotations";
+
   /** The per-builder operations {@link #fillParent} needs; bridges the two builder types. */
   private record Ops(
       BiConsumer<String, FieldInstanceArtifact> putSingleField,
@@ -123,6 +125,10 @@ public final class InstanceInflater
     Map<String, URI> existing = sparse.jsonLdContext();
     for (Map.Entry<String, URI> entry : required.entrySet()) {
       String childKey = entry.getKey();
+      // The annotations container maps to @nest, which the renderer writes from the annotations
+      // themselves; it is never a child's property IRI.
+      if (ANNOTATIONS_CONTEXT_TERM.equals(childKey))
+        continue;
       boolean namespaceOnly = INSTANCE_ARTIFACT_CONTEXT_PREFIX_MAPPINGS.containsKey(childKey)
           && !sparse.childKeys().contains(childKey);
       if (!existing.containsKey(childKey) || namespaceOnly)

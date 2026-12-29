@@ -94,7 +94,9 @@
                     "type" : "string",
                     "enum" : [ "xsd:string" ]
                   }
-                }
+                },
+                "required" : [ "@type" ],
+                "additionalProperties" : false
               },
               "schema:isBasedOn" : {
                 "type" : "object",
@@ -103,7 +105,9 @@
                     "type" : "string",
                     "enum" : [ "@id" ]
                   }
-                }
+                },
+                "required" : [ "@type" ],
+                "additionalProperties" : false
               },
               "schema:name" : {
                 "type" : "object",
@@ -112,7 +116,9 @@
                     "type" : "string",
                     "enum" : [ "xsd:string" ]
                   }
-                }
+                },
+                "required" : [ "@type" ],
+                "additionalProperties" : false
               },
               "schema:description" : {
                 "type" : "object",
@@ -121,7 +127,9 @@
                     "type" : "string",
                     "enum" : [ "xsd:string" ]
                   }
-                }
+                },
+                "required" : [ "@type" ],
+                "additionalProperties" : false
               },
               "pav:derivedFrom" : {
                 "type" : "object",
@@ -130,7 +138,9 @@
                     "type" : "string",
                     "enum" : [ "@id" ]
                   }
-                }
+                },
+                "required" : [ "@type" ],
+                "additionalProperties" : false
               },
               "pav:createdOn" : {
                 "type" : "object",
@@ -139,7 +149,9 @@
                     "type" : "string",
                     "enum" : [ "xsd:dateTime" ]
                   }
-                }
+                },
+                "required" : [ "@type" ],
+                "additionalProperties" : false
               },
               "pav:createdBy" : {
                 "type" : "object",
@@ -148,7 +160,9 @@
                     "type" : "string",
                     "enum" : [ "@id" ]
                   }
-                }
+                },
+                "required" : [ "@type" ],
+                "additionalProperties" : false
               },
               "pav:lastUpdatedOn" : {
                 "type" : "object",
@@ -157,7 +171,9 @@
                     "type" : "string",
                     "enum" : [ "xsd:dateTime" ]
                   }
-                }
+                },
+                "required" : [ "@type" ],
+                "additionalProperties" : false
               },
               "oslc:modifiedBy" : {
                 "type" : "object",
@@ -166,7 +182,9 @@
                     "type" : "string",
                     "enum" : [ "@id" ]
                   }
-                }
+                },
+                "required" : [ "@type" ],
+                "additionalProperties" : false
               },
               "skos:notation" : {
                 "type" : "object",
@@ -175,7 +193,9 @@
                     "type" : "string",
                     "enum" : [ "xsd:string" ]
                   }
-                }
+                },
+                "required" : [ "@type" ],
+                "additionalProperties" : false
               },
               "slotchild" : {
                 "enum" : [ "https://example.org/slot/property" ]
@@ -390,6 +410,10 @@
               "@context" : {
                 "type" : "object",
                 "properties" : {
+                  "_annotations" : {
+                    "type" : "string",
+                    "enum" : [ "@nest" ]
+                  },
                   "slotelementchild" : {
                     "enum" : [ "https://example.org/properties/slotelementchild" ]
                   }
@@ -417,6 +441,32 @@
                   },
                   "uniqueItems" : true
                 } ]
+              },
+              "_annotations" : {
+                "type" : "object",
+                "patternProperties" : {
+                  "^.+$" : {
+                    "oneOf" : [ {
+                      "type" : "object",
+                      "properties" : {
+                        "@id" : {
+                          "type" : "string",
+                          "format" : "uri"
+                        }
+                      },
+                      "additionalProperties" : false
+                    }, {
+                      "type" : "object",
+                      "properties" : {
+                        "@value" : {
+                          "type" : [ "string", "number", "boolean", "null" ]
+                        }
+                      },
+                      "additionalProperties" : false
+                    } ]
+                  }
+                },
+                "additionalProperties" : false
               },
               "slotelementchild" : {
                 "@id" : "https://example.org/fields/nested-text",
@@ -1021,6 +1071,10 @@
           "@context" : {
             "type" : "object",
             "properties" : {
+              "_annotations" : {
+                "type" : "string",
+                "enum" : [ "@nest" ]
+              },
               "slotchild" : {
                 "enum" : [ "https://example.org/properties/element-text" ]
               }
@@ -1048,6 +1102,32 @@
               },
               "uniqueItems" : true
             } ]
+          },
+          "_annotations" : {
+            "type" : "object",
+            "patternProperties" : {
+              "^.+$" : {
+                "oneOf" : [ {
+                  "type" : "object",
+                  "properties" : {
+                    "@id" : {
+                      "type" : "string",
+                      "format" : "uri"
+                    }
+                  },
+                  "additionalProperties" : false
+                }, {
+                  "type" : "object",
+                  "properties" : {
+                    "@value" : {
+                      "type" : [ "string", "number", "boolean", "null" ]
+                    }
+                  },
+                  "additionalProperties" : false
+                } ]
+              }
+            },
+            "additionalProperties" : false
           },
           "slotchild" : {
             "@id" : "https://example.org/fields/element-text",
@@ -1377,7 +1457,8 @@
             "@value" : "value of slotnestedattr"
           },
           "@context" : {
-            "slotelementchild" : "https://example.org/properties/slotelementchild"
+            "slotelementchild" : "https://example.org/properties/slotelementchild",
+            "slotnestedattr" : "https://example.org/properties/slotnestedattr"
           }
         },
         "slotav" : [ "slotattr", "slotattrtwo" ],
@@ -1431,7 +1512,9 @@
           "slotchild" : "https://example.org/slot/property",
           "group" : "https://example.org/properties/group",
           "term" : "https://example.org/properties/term",
-          "link" : "https://example.org/properties/link"
+          "link" : "https://example.org/properties/link",
+          "slotattr" : "https://example.org/properties/slotattr",
+          "slotattrtwo" : "https://example.org/properties/slotattrtwo"
         },
         "schema:isBasedOn" : "https://example.org/slot/template",
         "pav:createdOn" : null,
@@ -1457,7 +1540,8 @@
             },
             "slotelementav" : {
               "slotnestedattr" : {
-                "value" : "value of slotnestedattr"
+                "value" : "value of slotnestedattr",
+                "propertyIri" : "https://example.org/properties/slotnestedattr"
               }
             }
           },
@@ -1467,10 +1551,12 @@
         },
         "slotav" : {
           "slotattr" : {
-            "value" : "value of slotattr"
+            "value" : "value of slotattr",
+            "propertyIri" : "https://example.org/properties/slotattr"
           },
           "slotattrtwo" : {
-            "value" : "value of slotattrtwo"
+            "value" : "value of slotattrtwo",
+            "propertyIri" : "https://example.org/properties/slotattrtwo"
           }
         }
       }
@@ -1486,7 +1572,8 @@
           "@value" : "value of slotelementattr"
         },
         "@context" : {
-          "slotchild" : "https://example.org/properties/element-text"
+          "slotchild" : "https://example.org/properties/element-text",
+          "slotelementattr" : "https://example.org/properties/slotelementattr"
         }
       },
       "yaml" : {
@@ -1499,7 +1586,8 @@
         },
         "slotav" : {
           "slotelementattr" : {
-            "value" : "value of slotelementattr"
+            "value" : "value of slotelementattr",
+            "propertyIri" : "https://example.org/properties/slotelementattr"
           }
         }
       }

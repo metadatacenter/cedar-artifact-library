@@ -16,11 +16,8 @@ import org.metadatacenter.artifacts.model.core.TermProvenance;
 import org.metadatacenter.artifacts.model.core.fields.constraints.VersionSpec;
 import org.metadatacenter.model.validation.TermProvenancePolicy;
 import org.metadatacenter.artifacts.model.core.FieldSchemaArtifact;
-import org.metadatacenter.artifacts.model.core.IriAnnotationValue;
-import org.metadatacenter.artifacts.model.core.LiteralAnnotationValue;
 import org.metadatacenter.artifacts.model.core.ReservedNames;
 import org.metadatacenter.artifacts.model.core.SchemaArtifact;
-import org.metadatacenter.artifacts.model.core.SchemaExtensions;
 import org.metadatacenter.artifacts.model.core.StoredValueRequirements;
 import org.metadatacenter.artifacts.model.core.Status;
 import org.metadatacenter.artifacts.model.core.TemplateInstanceArtifact;
@@ -168,12 +165,14 @@ public class JsonArtifactReader implements ArtifactReader<ObjectNode> {
 
   /**
    * The terms a schema artifact's {@code @context} maps to IRIs. The context also states the artifact's
-   * language and its extension prefixes, which the model holds as its language and its extensions.
+   * language, which the model holds as its language.
    */
   private static LinkedHashMap<String, URI> readSchemaContext(ObjectNode sourceNode, String path) {
-    LinkedHashMap<String, URI> context = readString2UriMap(sourceNode, path, JSON_LD_CONTEXT);
+    JsonNode term = sourceNode.path(JSON_LD_CONTEXT).get(ANNOTATIONS);
+    if (term != null && !"@nest".equals(term.textValue()))
+      throw new ArtifactParseException("_annotations must map to @nest", ANNOTATIONS, path + "/" + JSON_LD_CONTEXT);
+    LinkedHashMap<String, URI> context = readContextTerms(sourceNode, path);
     context.remove(JSON_LD_LANGUAGE);
-    context.keySet().removeIf(SchemaExtensions::isExtensionPrefix);
     return context;
   }
 
@@ -354,7 +353,7 @@ public class JsonArtifactReader implements ArtifactReader<ObjectNode> {
     TemplateSchemaArtifact template = TemplateSchemaArtifact.create(jsonLdContext, jsonLdTypes, jsonLdId,
         instanceJsonLdType, name, description, identifier, version, status, previousVersion, derivedFrom, createdBy,
         modifiedBy, createdOn, lastUpdatedOn, fieldSchemas, elementSchemas, language, templateUi, annotations,
-        internalName, internalDescription).withExtensions(SchemaExtensionReader.json(sourceNode))
+        internalName, internalDescription)
         .withStoredValueRequirements(new StoredValueRequirements(storedValueRequired));
     ValueConstraintBindingReader.checkModelVersion(Optional.of(declaredModelVersion), template,
         SCHEMA_ORG_SCHEMA_VERSION, isRootPath(path) ? "/" : path);
@@ -408,7 +407,7 @@ public class JsonArtifactReader implements ArtifactReader<ObjectNode> {
         jsonLdTypes, jsonLdId, instanceJsonLdType, schemaOrgName, schemaOrgDescription, schemaOrgIdentifier, version,
         status, previousVersion, derivedFrom, createdBy, modifiedBy, createdOn, lastUpdatedOn, preferredLabel,
         alternateLabels, fieldSchemas, elementSchemas, isMultiInstance, minItems, maxItems, propertyUri, language,
-        elementUi, annotations).withExtensions(SchemaExtensionReader.json(sourceNode))
+        elementUi, annotations)
         .withStoredValueRequirements(new StoredValueRequirements(storedValueRequired));
     ValueConstraintBindingReader.checkModelVersion(Optional.of(declaredModelVersion), element,
         SCHEMA_ORG_SCHEMA_VERSION, isRootPath(path) ? "/" : path);
@@ -467,8 +466,7 @@ public class JsonArtifactReader implements ArtifactReader<ObjectNode> {
         jsonLdTypes, jsonLdId, schemaOrgName, schemaOrgDescription, schemaOrgIdentifier, version, status,
         previousVersion, derivedFrom, isMultiInstance, minItems, maxItems, propertyUri, createdBy, modifiedBy,
         createdOn, lastUpdatedOn, preferredLabel, alternateLabels, language, fieldUi, unboundConstraints,
-        annotations)
-        .withExtensions(SchemaExtensionReader.json(sourceNode));
+        annotations);
     field = ValueConstraintBindingReader.bind(field, valueConstraintBinding, valueConstraints, fieldPath);
     ValueConstraintBindingReader.checkModelVersion(Optional.of(declaredModelVersion), field,
         SCHEMA_ORG_SCHEMA_VERSION, fieldPath);
@@ -481,7 +479,7 @@ public class JsonArtifactReader implements ArtifactReader<ObjectNode> {
                                                                        Map<String, URI> childPropertyUris,
                                                                        Map<String, List<String>> storedValueRequired) {
     JsonNode propertiesNode = parentNode.get(JSON_SCHEMA_PROPERTIES);
-    Map<String, String> childSchemaOrgNames = new HashMap<>();
+    Map<String, String> childSchemaOrgNames = new LinkedHashMap<>();
 
     if (propertiesNode == null || !propertiesNode.isObject()) {
       throw new ArtifactParseException("Invalid JSON Schema properties node", JSON_SCHEMA_PROPERTIES, path);
@@ -601,7 +599,7 @@ public class JsonArtifactReader implements ArtifactReader<ObjectNode> {
   }
 
   private TemplateInstanceArtifact readTemplateInstanceArtifact(ObjectNode sourceNode, String path) {
-    LinkedHashMap<String, URI> jsonLdContext = readString2UriMap(sourceNode, path, JSON_LD_CONTEXT);
+    LinkedHashMap<String, URI> jsonLdContext = readContextTerms(sourceNode, path);
     List<URI> jsonLdTypes = readInstanceTypes(sourceNode, path);
     Optional<URI> jsonLdId = readJsonLdId(sourceNode, path);
     Optional<URI> createdBy = readUri(sourceNode, path, PAV_CREATED_BY);
@@ -639,7 +637,8 @@ public class JsonArtifactReader implements ArtifactReader<ObjectNode> {
   }
 
   private ElementInstanceArtifact readElementInstanceArtifact(ObjectNode sourceNode, String path) {
-    LinkedHashMap<String, URI> jsonLdContext = readString2UriMap(sourceNode, path, JSON_LD_CONTEXT);
+    Optional<Annotations> annotations = readAnnotations(sourceNode, path, ANNOTATIONS);
+    LinkedHashMap<String, URI> jsonLdContext = readContextTerms(sourceNode, path);
     List<URI> jsonLdTypes = readInstanceTypes(sourceNode, path);
     Optional<URI> jsonLdId = readJsonLdId(sourceNode, path);
     Optional<URI> createdBy = readUri(sourceNode, path, PAV_CREATED_BY);
@@ -660,7 +659,7 @@ public class JsonArtifactReader implements ArtifactReader<ObjectNode> {
 
     return ElementInstanceArtifact.create(jsonLdContext, jsonLdTypes, jsonLdId, name, description, createdBy,
         modifiedBy, createdOn, lastUpdatedOn, childKeys, singleInstanceFieldInstances, multiInstanceFieldInstances,
-        singleInstanceElementInstances, multiInstanceElementInstances, attributeValueFieldInstances);
+        singleInstanceElementInstances, multiInstanceElementInstances, attributeValueFieldInstances, annotations);
   }
 
   /** An instance's or an element occurrence's {@code @id}, which is an identifier at every depth. */
@@ -1260,12 +1259,20 @@ public class JsonArtifactReader implements ArtifactReader<ObjectNode> {
     }
   }
 
+  // Validation refuses incomplete display order. Reading a historical definition must still
+  // preserve its children, in declaration order after those the UI places explicitly.
+  private static void includeUnorderedChildren(List<String> order, Map<String, String> children) {
+    Set<String> listed = new HashSet<>(order);
+    for (String key : children.keySet()) if (!listed.contains(key)) order.add(key);
+  }
+
   private TemplateUi readTemplateUi(ObjectNode sourceNode, String path, String fieldKey,
                                     Map<String, String> childKey2Name) {
     ObjectNode uiNode = readChildNode(sourceNode, path, fieldKey);
     String uiPath = path + "/" + fieldKey;
 
     List<String> order = readStringArray(uiNode, uiPath, UI_ORDER);
+    includeUnorderedChildren(order, childKey2Name);
     LinkedHashMap<String, String> originalPropertyLabels = readString2StringMap(uiNode, uiPath, UI_PROPERTY_LABELS);
     LinkedHashMap<String, String> originalPropertyDescriptions = readString2StringMap(uiNode, uiPath,
         UI_PROPERTY_DESCRIPTIONS);
@@ -1303,6 +1310,7 @@ public class JsonArtifactReader implements ArtifactReader<ObjectNode> {
     String uiPath = path + "/" + fieldKey;
 
     List<String> order = readStringArray(uiNode, uiPath, UI_ORDER);
+    includeUnorderedChildren(order, childKey2Name);
     LinkedHashMap<String, String> originalPropertyLabels = readString2StringMap(uiNode, uiPath, UI_PROPERTY_LABELS);
     LinkedHashMap<String, String> originalPropertyDescriptions = readString2StringMap(uiNode, uiPath,
         UI_PROPERTY_DESCRIPTIONS);
@@ -1342,7 +1350,7 @@ public class JsonArtifactReader implements ArtifactReader<ObjectNode> {
       return Optional.empty();
     }
 
-    String annotationPath = path + "/" + fieldKey;
+    String annotationPath = (path.endsWith("/") ? path : path + "/") + fieldKey;
 
     Iterator<Map.Entry<String, JsonNode>> fieldEntries = annotationNode.fields();
 
@@ -1354,24 +1362,7 @@ public class JsonArtifactReader implements ArtifactReader<ObjectNode> {
         throw new ArtifactParseException("Duplicate value for annotation", annotationName, annotationPath);
       }
 
-      JsonNode valueNode = fieldEntry.getValue();
-
-      if (valueNode.isObject()) {
-        ObjectNode annotationValueNode = (ObjectNode) valueNode;
-
-        if (annotationValueNode.get(JSON_LD_VALUE) != null) {
-          String annnotationValue = readRequiredString(annotationValueNode, annotationPath, JSON_LD_VALUE);
-          annotations.put(annotationName, new LiteralAnnotationValue(annnotationValue));
-        } else if (annotationValueNode.get(JSON_LD_ID) != null) {
-          URI annnotationValue = readRequiredAbsoluteUri(annotationValueNode, annotationPath, JSON_LD_ID);
-          annotations.put(annotationName, new IriAnnotationValue(annnotationValue));
-        } else {
-          throw new ArtifactParseException("Value of annotation must contain an @id or @value", annotationName,
-              annotationPath);
-        }
-      } else {
-        throw new ArtifactParseException("Value of annotation must be an object", annotationName, annotationPath);
-      }
+      annotations.put(annotationName, readAnnotationValue(annotationName, fieldEntry.getValue(), annotationPath));
     }
     if (!annotations.isEmpty()) {
       return Optional.of(new Annotations(annotations));

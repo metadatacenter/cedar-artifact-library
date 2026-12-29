@@ -34,12 +34,12 @@ final class JsonSchemaArtifactPropertyRenderers {
   }
 
   /** A child can share a prefix name, but cannot change the namespace of the instance metadata. */
-  private static ObjectNode renderChildPropertyMapping(String childKey, URI propertyUri) {
+  private static ObjectNode renderChildPropertyMapping(String childKey, URI propertyUri, boolean root) {
     URI prefix = INSTANCE_ARTIFACT_CONTEXT_PREFIX_MAPPINGS.get(childKey);
     if (prefix != null) {
       if (!prefix.equals(propertyUri))
         throw new IllegalArgumentException("Property IRI for child '" + childKey + "' conflicts with its JSON-LD namespace");
-      return renderJsonSchemaTypeUriEnumSpecification(prefix.toString());
+      if (root) return renderJsonSchemaTypeUriEnumSpecification(prefix.toString());
     }
     return renderJsonSchemaEnumSpecification(renderUri(propertyUri));
   }
@@ -135,6 +135,7 @@ final class JsonSchemaArtifactPropertyRenderers {
       rendering.put(JSON_LD_TYPE, renderUriOrUriArrayJsonSchemaTypeEnumSpecification(1, true, instanceJsonLdTypes));
     }
 
+    rendering.set(ANNOTATIONS, renderInstanceAnnotationsSpecification());
     return rendering;
   }
 
@@ -182,7 +183,7 @@ final class JsonSchemaArtifactPropertyRenderers {
       String childKey = entry.getKey();
       URI propertyUri = entry.getValue();
       rendering.withObject("/" + JSON_SCHEMA_PROPERTIES)
-          .put(childKey, renderChildPropertyMapping(childKey, propertyUri));
+          .put(childKey, renderChildPropertyMapping(childKey, propertyUri, true));
     }
 
     rendering.put(JSON_SCHEMA_REQUIRED, MAPPER.createArrayNode());
@@ -223,11 +224,13 @@ final class JsonSchemaArtifactPropertyRenderers {
 
     rendering.put(JSON_SCHEMA_PROPERTIES, MAPPER.createObjectNode());
 
+    rendering.withObject("/" + JSON_SCHEMA_PROPERTIES).putObject(ANNOTATIONS)
+        .put("type", "string").putArray("enum").add("@nest");
     for (var entry : declaredChildPropertyUris(elementSchemaArtifact).entrySet()) {
       String childKey = entry.getKey();
       URI propertyUri = entry.getValue();
       rendering.withObject("/" + JSON_SCHEMA_PROPERTIES)
-          .put(childKey, renderJsonSchemaEnumSpecification(renderUri(propertyUri)));
+          .put(childKey, renderChildPropertyMapping(childKey, propertyUri, false));
     }
 
     if (!elementSchemaArtifact.getChildPropertyUris().isEmpty()) {

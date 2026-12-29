@@ -133,14 +133,14 @@ class ArtifactImmutabilityTest
   @Test void annotationsDefensivelyStoreAndReturnTheirMap()
   {
     LinkedHashMap<String, AnnotationValue> callerAnnotations = new LinkedHashMap<>();
-    callerAnnotations.put("one", new LiteralAnnotationValue("value"));
+    callerAnnotations.put("https://example.org/one", new LiteralAnnotationValue("value"));
     Annotations annotations = new Annotations(callerAnnotations);
     int originalHashCode = annotations.hashCode();
 
-    callerAnnotations.put("two", new LiteralAnnotationValue("caller mutation"));
-    annotations.annotations().put("three", new LiteralAnnotationValue("accessor mutation"));
+    callerAnnotations.put("https://example.org/two", new LiteralAnnotationValue("caller mutation"));
+    annotations.annotations().put("https://example.org/three", new LiteralAnnotationValue("accessor mutation"));
 
-    assertEquals(List.of("one"), new ArrayList<>(annotations.annotations().keySet()));
+    assertEquals(List.of("https://example.org/one"), new ArrayList<>(annotations.annotations().keySet()));
     assertEquals(originalHashCode, annotations.hashCode());
   }
 

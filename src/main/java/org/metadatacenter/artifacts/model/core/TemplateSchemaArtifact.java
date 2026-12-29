@@ -18,8 +18,6 @@ import static org.metadatacenter.artifacts.model.core.ValidationHelper.requireBu
 import static org.metadatacenter.model.ModelNodeNames.SCHEMA_ORG_NAME;
 
 public non-sealed interface TemplateSchemaArtifact extends SchemaArtifact, ParentSchemaArtifact {
-  @Override TemplateSchemaArtifact withExtensions(SchemaExtensions extensions);
-
   /** This template, carrying the keys each child field's stored value schema requires. */
   TemplateSchemaArtifact withStoredValueRequirements(StoredValueRequirements storedValueRequirements);
 
@@ -117,12 +115,6 @@ public non-sealed interface TemplateSchemaArtifact extends SchemaArtifact, Paren
     private Optional<String> language = Optional.empty();
     private TemplateUi.Builder templateUiBuilder = TemplateUi.builder();
     private Optional<Annotations> annotations = Optional.empty();
-    private SchemaExtensions extensions = SchemaExtensions.empty();
-
-    public Builder withExtensions(SchemaExtensions extensions) {
-      this.extensions = java.util.Objects.requireNonNull(extensions);
-      return this;
-    }
     private String internalName = "";
     private String internalDescription = "";
 
@@ -152,7 +144,6 @@ public non-sealed interface TemplateSchemaArtifact extends SchemaArtifact, Paren
       this.language = templateSchemaArtifact.language();
       this.templateUiBuilder = TemplateUi.builder(templateSchemaArtifact.templateUi());
       this.annotations = templateSchemaArtifact.annotations();
-      this.extensions = templateSchemaArtifact.extensions();
     }
 
     public Builder withJsonLdId(URI jsonLdId) {
@@ -428,7 +419,7 @@ public non-sealed interface TemplateSchemaArtifact extends SchemaArtifact, Paren
           instanceJsonLdTypes, requireBuilderValue(this, name, SCHEMA_ORG_NAME), description, identifier, version,
           status, previousVersion, derivedFrom, createdBy, modifiedBy, createdOn, lastUpdatedOn, fieldSchemas,
           elementSchemas, language, templateUiBuilder.build(),
-          annotations, internalName, internalDescription).withExtensions(extensions);
+          annotations, internalName, internalDescription);
     }
   }
 }
@@ -443,7 +434,7 @@ record TemplateSchemaArtifactRecord(
     LinkedHashMap<String, FieldSchemaArtifact> fieldSchemas,
     LinkedHashMap<String, ElementSchemaArtifact> elementSchemas,
     Optional<String> language, TemplateUi templateUi, Optional<Annotations> annotations, String internalName,
-    String internalDescription, SchemaExtensions extensions,
+    String internalDescription,
     @com.fasterxml.jackson.annotation.JsonIgnore StoredValueRequirements storedValueRequirements)
     implements TemplateSchemaArtifact {
   public TemplateSchemaArtifactRecord(
@@ -459,26 +450,18 @@ record TemplateSchemaArtifactRecord(
     String internalDescription) {
     this(jsonLdContext, jsonLdTypes, jsonLdId, instanceJsonLdTypes, name, description, identifier, version, status,
       previousVersion, derivedFrom, createdBy, modifiedBy, createdOn, lastUpdatedOn, fieldSchemas, elementSchemas,
-      language, templateUi, annotations, internalName, internalDescription, SchemaExtensions.empty(),
+      language, templateUi, annotations, internalName, internalDescription,
       StoredValueRequirements.NONE);
-  }
-
-  @Override public TemplateSchemaArtifact withExtensions(SchemaExtensions extensions) {
-    return new TemplateSchemaArtifactRecord(jsonLdContext, jsonLdTypes, jsonLdId, instanceJsonLdTypes, name,
-      description, identifier, version, status, previousVersion, derivedFrom, createdBy, modifiedBy, createdOn,
-      lastUpdatedOn, fieldSchemas, elementSchemas, language, templateUi, annotations, internalName,
-      internalDescription, extensions, storedValueRequirements);
   }
 
   @Override public TemplateSchemaArtifact withStoredValueRequirements(StoredValueRequirements storedValueRequirements) {
     return new TemplateSchemaArtifactRecord(jsonLdContext, jsonLdTypes, jsonLdId, instanceJsonLdTypes, name,
       description, identifier, version, status, previousVersion, derivedFrom, createdBy, modifiedBy, createdOn,
       lastUpdatedOn, fieldSchemas, elementSchemas, language, templateUi, annotations, internalName,
-      internalDescription, extensions, storedValueRequirements);
+      internalDescription, storedValueRequirements);
   }
 
   public TemplateSchemaArtifactRecord {
-    java.util.Objects.requireNonNull(extensions, "extensions");
     java.util.Objects.requireNonNull(storedValueRequirements, "storedValueRequirements");
     ParentSchemaArtifactInvariants.validate(this, internalName, internalDescription, name, description,
       jsonLdContext, jsonLdTypes, URI.create(TEMPLATE_SCHEMA_ARTIFACT_TYPE_IRI), jsonLdId, instanceJsonLdTypes,

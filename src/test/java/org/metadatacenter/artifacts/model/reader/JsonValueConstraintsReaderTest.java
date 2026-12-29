@@ -6,6 +6,8 @@ import com.fasterxml.jackson.databind.node.ArrayNode;
 import com.fasterxml.jackson.databind.node.ObjectNode;
 import com.fasterxml.jackson.datatype.jdk8.Jdk8Module;
 import org.junit.jupiter.api.Test;
+import org.junit.jupiter.params.ParameterizedTest;
+import org.junit.jupiter.params.provider.CsvSource;
 import org.metadatacenter.artifacts.model.core.fields.constraints.VersionSpec;
 import org.metadatacenter.artifacts.model.core.fields.FieldInputType;
 import org.metadatacenter.artifacts.model.core.fields.XsdNumericDatatype;
@@ -337,5 +339,24 @@ public class JsonValueConstraintsReaderTest
   @Test public void testAbsentValueConstraintsStaysEmptyForStaticField()
   {
     assertFalse(readAbsent(FieldInputType.PAGE_BREAK).isPresent());
+  }
+
+  /** A number, a string and a term, each in a field that holds another kind of value. */
+  @ParameterizedTest(name = "{0} {1}")
+  @CsvSource(delimiter = '|', textBlock = """
+    TEXTFIELD | 5
+    TEXTFIELD | {"termUri": "https://example.org/a", "rdfs:label": "A"}
+    TEXTAREA  | 5
+    NUMERIC   | {"termUri": "https://example.org/a", "rdfs:label": "A"}
+    TEMPORAL  | 5
+    LINK      | 5
+    """)
+  public void testADefaultValueOfAnotherKindIsRefused(FieldInputType type, String defaultValue) throws Exception
+  {
+    ObjectNode field = mapper.createObjectNode();
+    field.putObject("_valueConstraints").set("defaultValue", mapper.readTree(defaultValue));
+
+    assertEquals("defaultValue at /field/_valueConstraints", Refusals.keyAndPath(
+      () -> JsonValueConstraintsReader.readValueConstraints(field, "/field", "_valueConstraints", type, false, false)));
   }
 }

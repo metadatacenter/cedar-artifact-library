@@ -26,9 +26,25 @@ public non-sealed interface ElementInstanceArtifact extends InstanceArtifact, Pa
     LinkedHashMap<String, List<ElementInstanceArtifact>> multiInstanceElementInstances,
     LinkedHashMap<String, Map<String, FieldInstanceArtifact>> attributeValueFieldInstances)
   {
+    return create(jsonLdContext, jsonLdTypes, jsonLdId, name, description, createdBy,
+      modifiedBy, createdOn, lastUpdatedOn, childKeys, singleInstanceFieldInstances, multiInstanceFieldInstances,
+      singleInstanceElementInstances, multiInstanceElementInstances, attributeValueFieldInstances, Optional.empty());
+  }
+
+  default Optional<Annotations> annotations() { return Optional.empty(); }
+
+  static ElementInstanceArtifact create(LinkedHashMap<String, URI> jsonLdContext, List<URI> jsonLdTypes,
+    Optional<URI> jsonLdId, Optional<String> name, Optional<String> description, Optional<URI> createdBy,
+    Optional<URI> modifiedBy, Optional<OffsetDateTime> createdOn, Optional<OffsetDateTime> lastUpdatedOn,
+    List<String> childKeys, LinkedHashMap<String, FieldInstanceArtifact> singleInstanceFieldInstances,
+    LinkedHashMap<String, List<FieldInstanceArtifact>> multiInstanceFieldInstances,
+    LinkedHashMap<String, ElementInstanceArtifact> singleInstanceElementInstances,
+    LinkedHashMap<String, List<ElementInstanceArtifact>> multiInstanceElementInstances,
+    LinkedHashMap<String, Map<String, FieldInstanceArtifact>> attributeValueFieldInstances, Optional<Annotations> annotations)
+  {
     return new ElementInstanceArtifactRecord(jsonLdContext, jsonLdTypes, jsonLdId, name, description, createdBy,
       modifiedBy, createdOn, lastUpdatedOn, childKeys, singleInstanceFieldInstances, multiInstanceFieldInstances,
-      singleInstanceElementInstances, multiInstanceElementInstances, attributeValueFieldInstances);
+      singleInstanceElementInstances, multiInstanceElementInstances, attributeValueFieldInstances, annotations);
   }
 
   // NOTE: Even though this method looks almost identical to the equivalent method in the TemplateInstanceArtifact
@@ -120,6 +136,8 @@ public non-sealed interface ElementInstanceArtifact extends InstanceArtifact, Pa
     private LinkedHashMap<String, List<ElementInstanceArtifact>> multiInstanceElementInstances = new LinkedHashMap<>();
     private LinkedHashMap<String, Map<String, FieldInstanceArtifact>> attributeValueFieldInstanceGroups = new LinkedHashMap<>();
 
+    private Optional<Annotations> annotations = Optional.empty();
+
     private Builder()
     {
     }
@@ -127,6 +145,7 @@ public non-sealed interface ElementInstanceArtifact extends InstanceArtifact, Pa
     private Builder(ElementInstanceArtifact elementInstanceArtifact)
     {
       this.jsonLdTypes = new ArrayList<>(elementInstanceArtifact.jsonLdTypes());
+      this.annotations = elementInstanceArtifact.annotations();
       this.jsonLdId = elementInstanceArtifact.jsonLdId();
       this.jsonLdContext = new LinkedHashMap<>(elementInstanceArtifact.jsonLdContext());
       this.name = elementInstanceArtifact.name();
@@ -408,11 +427,17 @@ public non-sealed interface ElementInstanceArtifact extends InstanceArtifact, Pa
       return this;
     }
 
+    public Builder withAnnotations(Annotations annotations)
+    {
+      this.annotations = Optional.ofNullable(annotations);
+      return this;
+    }
+
     public ElementInstanceArtifact build()
     {
       return new ElementInstanceArtifactRecord(jsonLdContext, jsonLdTypes, jsonLdId, name, description, createdBy,
         modifiedBy, createdOn, lastUpdatedOn, childKeys, singleInstanceFieldInstances, multiInstanceFieldInstances,
-        singleInstanceElementInstances, multiInstanceElementInstances, attributeValueFieldInstanceGroups);
+        singleInstanceElementInstances, multiInstanceElementInstances, attributeValueFieldInstanceGroups, annotations);
     }
   }
 }
@@ -426,11 +451,13 @@ record ElementInstanceArtifactRecord(LinkedHashMap<String, URI> jsonLdContext, L
                                      LinkedHashMap<String, List<FieldInstanceArtifact>> multiInstanceFieldInstances,
                                      LinkedHashMap<String, ElementInstanceArtifact> singleInstanceElementInstances,
                                      LinkedHashMap<String, List<ElementInstanceArtifact>> multiInstanceElementInstances,
-                                     LinkedHashMap<String, Map<String, FieldInstanceArtifact>> attributeValueFieldInstanceGroups)
+                                     LinkedHashMap<String, Map<String, FieldInstanceArtifact>> attributeValueFieldInstanceGroups,
+                                     Optional<Annotations> annotations)
   implements ElementInstanceArtifact
 {
   public ElementInstanceArtifactRecord
   {
+    java.util.Objects.requireNonNull(annotations, "annotations");
     InstanceArtifactInvariants.validate(this, jsonLdContext, jsonLdTypes, jsonLdId, name, description, createdBy,
       modifiedBy, createdOn, lastUpdatedOn, childKeys, singleInstanceFieldInstances, multiInstanceFieldInstances,
       singleInstanceElementInstances, multiInstanceElementInstances, attributeValueFieldInstanceGroups);

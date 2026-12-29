@@ -8,6 +8,7 @@ import org.metadatacenter.artifacts.model.valueconstraint.ValueConstraintFailure
 import org.metadatacenter.artifacts.model.valueconstraint.ValueConstraintModel;
 import org.metadatacenter.artifacts.model.valueconstraint.ValueConstraintReference;
 import org.metadatacenter.artifacts.model.valueconstraint.ValueConstraintRules;
+import org.metadatacenter.model.validation.AnnotationPolicy;
 
 import java.net.URI;
 import java.net.URISyntaxException;
@@ -54,7 +55,7 @@ public final class YamlValueConstraintReader
   /** The keys a value constraint shares with a field's own metadata. */
   private static final Set<String> METADATA_KEYS = Set.of(NAME, DESCRIPTION, IDENTIFIER, LANGUAGE, STATUS, VERSION,
     PREVIOUS_VERSION, DERIVED_FROM, CREATED_BY, CREATED_ON, MODIFIED_BY, MODIFIED_ON, PREF_LABEL, ALT_LABEL,
-    ANNOTATIONS, "extensions");
+    ANNOTATIONS);
   private static final Set<String> REJECTED_TYPE_ALIASES = Set.of("value-domain", "valueDomain");
 
   private final boolean isCompact;
@@ -93,6 +94,9 @@ public final class YamlValueConstraintReader
       String key = entry.getKey();
       if (key.equals(TYPE) || key.equals(MODEL_VERSION) || key.equals(ID))
         continue;
+      if (key.equals(ANNOTATIONS) && entry.getValue() instanceof Map<?, ?> annotations)
+        for (Object annotationName : annotations.keySet())
+          requireAnnotationIri(annotationName, path);
       if (METADATA_KEYS.contains(key))
         metadata.put(key, entry.getValue());
       else
@@ -110,12 +114,8 @@ public final class YamlValueConstraintReader
     }
     Optional<URI> jsonLdId = readId(source, path);
     ValueConstraintRules valueConstraintRules = ValueConstraintRulesReader.read(rules, path);
-    try {
-      FieldSchemaArtifact envelope = new YamlArtifactReader(true).readFieldSchemaArtifact(metadata);
-      return assemble(jsonLdId, envelope, valueConstraintRules, path);
-    } catch (IllegalArgumentException e) {
-      throw new ArtifactParseException(String.valueOf(e.getMessage()), "extensions", path);
-    }
+    FieldSchemaArtifact envelope = new YamlArtifactReader(true).readFieldSchemaArtifact(metadata);
+    return assemble(jsonLdId, envelope, valueConstraintRules, path);
   }
 
   private void checkModelVersion(Map<String, Object> source, String path)
@@ -134,6 +134,15 @@ public final class YamlValueConstraintReader
       throw new ValueConstraintParseException(ValueConstraintFailure.MODEL_VERSION_CONFLICT,
         "a value constraint is written against model version " + ValueConstraintModel.EXTENDED_MODEL_VERSION + ", not "
           + declared, MODEL_VERSION, path);
+  }
+
+  /** An annotation is keyed by its predicate's absolute IRI, as on every other artifact. */
+  private static void requireAnnotationIri(Object annotationName, String path)
+  {
+    if (!(annotationName instanceof String name) || !AnnotationPolicy.isValidKey(name)) {
+      throw new ArtifactParseException("An annotation key must be an absolute IRI", String.valueOf(annotationName),
+        path + ANNOTATIONS);
+    }
   }
 
   private static Optional<URI> readId(Map<String, Object> source, String path)
@@ -164,7 +173,7 @@ public final class YamlValueConstraintReader
         envelope.language(), envelope.version(), envelope.status(), envelope.previousVersion(),
         envelope.derivedFrom(), envelope.createdBy(), envelope.modifiedBy(), envelope.createdOn(),
         envelope.lastUpdatedOn(), envelope.preferredLabel(), List.copyOf(envelope.alternateLabels()),
-        envelope.annotations(), rules, envelope.extensions());
+        envelope.annotations(), rules);
     } catch (ValueConstraintException e) {
       throw new ValueConstraintParseException(e.failure(), e.detail(), "", e.path());
     } catch (IllegalArgumentException e) {

@@ -85,7 +85,9 @@
                 "type" : "string",
                 "enum" : [ "xsd:string" ]
               }
-            }
+            },
+            "required" : [ "@type" ],
+            "additionalProperties" : false
           },
           "schema:isBasedOn" : {
             "type" : "object",
@@ -94,7 +96,9 @@
                 "type" : "string",
                 "enum" : [ "@id" ]
               }
-            }
+            },
+            "required" : [ "@type" ],
+            "additionalProperties" : false
           },
           "schema:name" : {
             "type" : "object",
@@ -103,7 +107,9 @@
                 "type" : "string",
                 "enum" : [ "xsd:string" ]
               }
-            }
+            },
+            "required" : [ "@type" ],
+            "additionalProperties" : false
           },
           "schema:description" : {
             "type" : "object",
@@ -112,7 +118,9 @@
                 "type" : "string",
                 "enum" : [ "xsd:string" ]
               }
-            }
+            },
+            "required" : [ "@type" ],
+            "additionalProperties" : false
           },
           "pav:derivedFrom" : {
             "type" : "object",
@@ -121,7 +129,9 @@
                 "type" : "string",
                 "enum" : [ "@id" ]
               }
-            }
+            },
+            "required" : [ "@type" ],
+            "additionalProperties" : false
           },
           "pav:createdOn" : {
             "type" : "object",
@@ -130,7 +140,9 @@
                 "type" : "string",
                 "enum" : [ "xsd:dateTime" ]
               }
-            }
+            },
+            "required" : [ "@type" ],
+            "additionalProperties" : false
           },
           "pav:createdBy" : {
             "type" : "object",
@@ -139,7 +151,9 @@
                 "type" : "string",
                 "enum" : [ "@id" ]
               }
-            }
+            },
+            "required" : [ "@type" ],
+            "additionalProperties" : false
           },
           "pav:lastUpdatedOn" : {
             "type" : "object",
@@ -148,7 +162,9 @@
                 "type" : "string",
                 "enum" : [ "xsd:dateTime" ]
               }
-            }
+            },
+            "required" : [ "@type" ],
+            "additionalProperties" : false
           },
           "oslc:modifiedBy" : {
             "type" : "object",
@@ -157,7 +173,9 @@
                 "type" : "string",
                 "enum" : [ "@id" ]
               }
-            }
+            },
+            "required" : [ "@type" ],
+            "additionalProperties" : false
           },
           "skos:notation" : {
             "type" : "object",
@@ -166,7 +184,9 @@
                 "type" : "string",
                 "enum" : [ "xsd:string" ]
               }
-            }
+            },
+            "required" : [ "@type" ],
+            "additionalProperties" : false
           }
         },
         "required" : [ "xsd", "pav", "schema", "oslc", "schema:isBasedOn", "schema:name", "schema:description", "pav:createdOn", "pav:createdBy", "pav:lastUpdatedOn", "oslc:modifiedBy" ],
@@ -286,7 +306,12 @@
         "properties" : {
           "@context" : {
             "type" : "object",
-            "properties" : { },
+            "properties" : {
+              "_annotations" : {
+                "type" : "string",
+                "enum" : [ "@nest" ]
+              }
+            },
             "additionalProperties" : false
           },
           "@id" : {
@@ -306,6 +331,32 @@
               },
               "uniqueItems" : true
             } ]
+          },
+          "_annotations" : {
+            "type" : "object",
+            "patternProperties" : {
+              "^.+$" : {
+                "oneOf" : [ {
+                  "type" : "object",
+                  "properties" : {
+                    "@id" : {
+                      "type" : "string",
+                      "format" : "uri"
+                    }
+                  },
+                  "additionalProperties" : false
+                }, {
+                  "type" : "object",
+                  "properties" : {
+                    "@value" : {
+                      "type" : [ "string", "number", "boolean", "null" ]
+                    }
+                  },
+                  "additionalProperties" : false
+                } ]
+              }
+            },
+            "additionalProperties" : false
           }
         },
         "required" : [ "@context", "@id" ],
@@ -450,7 +501,9 @@
                 "type" : "string",
                 "enum" : [ "xsd:string" ]
               }
-            }
+            },
+            "required" : [ "@type" ],
+            "additionalProperties" : false
           },
           "schema:isBasedOn" : {
             "type" : "object",
@@ -459,7 +512,9 @@
                 "type" : "string",
                 "enum" : [ "@id" ]
               }
-            }
+            },
+            "required" : [ "@type" ],
+            "additionalProperties" : false
           },
           "schema:name" : {
             "type" : "object",
@@ -468,7 +523,9 @@
                 "type" : "string",
                 "enum" : [ "xsd:string" ]
               }
-            }
+            },
+            "required" : [ "@type" ],
+            "additionalProperties" : false
           },
           "schema:description" : {
             "type" : "object",
@@ -477,7 +534,9 @@
                 "type" : "string",
                 "enum" : [ "xsd:string" ]
               }
-            }
+            },
+            "required" : [ "@type" ],
+            "additionalProperties" : false
           },
           "pav:derivedFrom" : {
             "type" : "object",
@@ -486,7 +545,9 @@
                 "type" : "string",
                 "enum" : [ "@id" ]
               }
-            }
+            },
+            "required" : [ "@type" ],
+            "additionalProperties" : false
           },
           "pav:createdOn" : {
             "type" : "object",
@@ -495,7 +556,9 @@
                 "type" : "string",
                 "enum" : [ "xsd:dateTime" ]
               }
-            }
+            },
+            "required" : [ "@type" ],
+            "additionalProperties" : false
           },
           "pav:createdBy" : {
             "type" : "object",
@@ -504,7 +567,9 @@
                 "type" : "string",
                 "enum" : [ "@id" ]
               }
-            }
+            },
+            "required" : [ "@type" ],
+            "additionalProperties" : false
           },
           "pav:lastUpdatedOn" : {
             "type" : "object",
@@ -513,7 +578,9 @@
                 "type" : "string",
                 "enum" : [ "xsd:dateTime" ]
               }
-            }
+            },
+            "required" : [ "@type" ],
+            "additionalProperties" : false
           },
           "oslc:modifiedBy" : {
             "type" : "object",
@@ -522,7 +589,9 @@
                 "type" : "string",
                 "enum" : [ "@id" ]
               }
-            }
+            },
+            "required" : [ "@type" ],
+            "additionalProperties" : false
           },
           "skos:notation" : {
             "type" : "object",
@@ -531,7 +600,9 @@
                 "type" : "string",
                 "enum" : [ "xsd:string" ]
               }
-            }
+            },
+            "required" : [ "@type" ],
+            "additionalProperties" : false
           }
         },
         "required" : [ "xsd", "pav", "schema", "oslc", "schema:isBasedOn", "schema:name", "schema:description", "pav:createdOn", "pav:createdBy", "pav:lastUpdatedOn", "oslc:modifiedBy" ],
@@ -653,7 +724,12 @@
         "properties" : {
           "@context" : {
             "type" : "object",
-            "properties" : { },
+            "properties" : {
+              "_annotations" : {
+                "type" : "string",
+                "enum" : [ "@nest" ]
+              }
+            },
             "additionalProperties" : false
           },
           "@id" : {
@@ -675,6 +751,32 @@
               },
               "uniqueItems" : true
             } ]
+          },
+          "_annotations" : {
+            "type" : "object",
+            "patternProperties" : {
+              "^.+$" : {
+                "oneOf" : [ {
+                  "type" : "object",
+                  "properties" : {
+                    "@id" : {
+                      "type" : "string",
+                      "format" : "uri"
+                    }
+                  },
+                  "additionalProperties" : false
+                }, {
+                  "type" : "object",
+                  "properties" : {
+                    "@value" : {
+                      "type" : [ "string", "number", "boolean", "null" ]
+                    }
+                  },
+                  "additionalProperties" : false
+                } ]
+              }
+            },
+            "additionalProperties" : false
           }
         },
         "required" : [ "@context", "@id" ],
@@ -823,7 +925,9 @@
                 "type" : "string",
                 "enum" : [ "xsd:string" ]
               }
-            }
+            },
+            "required" : [ "@type" ],
+            "additionalProperties" : false
           },
           "schema:isBasedOn" : {
             "type" : "object",
@@ -832,7 +936,9 @@
                 "type" : "string",
                 "enum" : [ "@id" ]
               }
-            }
+            },
+            "required" : [ "@type" ],
+            "additionalProperties" : false
           },
           "schema:name" : {
             "type" : "object",
@@ -841,7 +947,9 @@
                 "type" : "string",
                 "enum" : [ "xsd:string" ]
               }
-            }
+            },
+            "required" : [ "@type" ],
+            "additionalProperties" : false
           },
           "schema:description" : {
             "type" : "object",
@@ -850,7 +958,9 @@
                 "type" : "string",
                 "enum" : [ "xsd:string" ]
               }
-            }
+            },
+            "required" : [ "@type" ],
+            "additionalProperties" : false
           },
           "pav:derivedFrom" : {
             "type" : "object",
@@ -859,7 +969,9 @@
                 "type" : "string",
                 "enum" : [ "@id" ]
               }
-            }
+            },
+            "required" : [ "@type" ],
+            "additionalProperties" : false
           },
           "pav:createdOn" : {
             "type" : "object",
@@ -868,7 +980,9 @@
                 "type" : "string",
                 "enum" : [ "xsd:dateTime" ]
               }
-            }
+            },
+            "required" : [ "@type" ],
+            "additionalProperties" : false
           },
           "pav:createdBy" : {
             "type" : "object",
@@ -877,7 +991,9 @@
                 "type" : "string",
                 "enum" : [ "@id" ]
               }
-            }
+            },
+            "required" : [ "@type" ],
+            "additionalProperties" : false
           },
           "pav:lastUpdatedOn" : {
             "type" : "object",
@@ -886,7 +1002,9 @@
                 "type" : "string",
                 "enum" : [ "xsd:dateTime" ]
               }
-            }
+            },
+            "required" : [ "@type" ],
+            "additionalProperties" : false
           },
           "oslc:modifiedBy" : {
             "type" : "object",
@@ -895,7 +1013,9 @@
                 "type" : "string",
                 "enum" : [ "@id" ]
               }
-            }
+            },
+            "required" : [ "@type" ],
+            "additionalProperties" : false
           },
           "skos:notation" : {
             "type" : "object",
@@ -904,7 +1024,9 @@
                 "type" : "string",
                 "enum" : [ "xsd:string" ]
               }
-            }
+            },
+            "required" : [ "@type" ],
+            "additionalProperties" : false
           }
         },
         "required" : [ "xsd", "pav", "schema", "oslc", "schema:isBasedOn", "schema:name", "schema:description", "pav:createdOn", "pav:createdBy", "pav:lastUpdatedOn", "oslc:modifiedBy" ],
@@ -1026,7 +1148,12 @@
         "properties" : {
           "@context" : {
             "type" : "object",
-            "properties" : { },
+            "properties" : {
+              "_annotations" : {
+                "type" : "string",
+                "enum" : [ "@nest" ]
+              }
+            },
             "additionalProperties" : false
           },
           "@id" : {
@@ -1048,6 +1175,32 @@
               },
               "uniqueItems" : true
             } ]
+          },
+          "_annotations" : {
+            "type" : "object",
+            "patternProperties" : {
+              "^.+$" : {
+                "oneOf" : [ {
+                  "type" : "object",
+                  "properties" : {
+                    "@id" : {
+                      "type" : "string",
+                      "format" : "uri"
+                    }
+                  },
+                  "additionalProperties" : false
+                }, {
+                  "type" : "object",
+                  "properties" : {
+                    "@value" : {
+                      "type" : [ "string", "number", "boolean", "null" ]
+                    }
+                  },
+                  "additionalProperties" : false
+                } ]
+              }
+            },
+            "additionalProperties" : false
           }
         },
         "required" : [ "@context", "@id" ],
@@ -1196,7 +1349,9 @@
                 "type" : "string",
                 "enum" : [ "xsd:string" ]
               }
-            }
+            },
+            "required" : [ "@type" ],
+            "additionalProperties" : false
           },
           "schema:isBasedOn" : {
             "type" : "object",
@@ -1205,7 +1360,9 @@
                 "type" : "string",
                 "enum" : [ "@id" ]
               }
-            }
+            },
+            "required" : [ "@type" ],
+            "additionalProperties" : false
           },
           "schema:name" : {
             "type" : "object",
@@ -1214,7 +1371,9 @@
                 "type" : "string",
                 "enum" : [ "xsd:string" ]
               }
-            }
+            },
+            "required" : [ "@type" ],
+            "additionalProperties" : false
           },
           "schema:description" : {
             "type" : "object",
@@ -1223,7 +1382,9 @@
                 "type" : "string",
                 "enum" : [ "xsd:string" ]
               }
-            }
+            },
+            "required" : [ "@type" ],
+            "additionalProperties" : false
           },
           "pav:derivedFrom" : {
             "type" : "object",
@@ -1232,7 +1393,9 @@
                 "type" : "string",
                 "enum" : [ "@id" ]
               }
-            }
+            },
+            "required" : [ "@type" ],
+            "additionalProperties" : false
           },
           "pav:createdOn" : {
             "type" : "object",
@@ -1241,7 +1404,9 @@
                 "type" : "string",
                 "enum" : [ "xsd:dateTime" ]
               }
-            }
+            },
+            "required" : [ "@type" ],
+            "additionalProperties" : false
           },
           "pav:createdBy" : {
             "type" : "object",
@@ -1250,7 +1415,9 @@
                 "type" : "string",
                 "enum" : [ "@id" ]
               }
-            }
+            },
+            "required" : [ "@type" ],
+            "additionalProperties" : false
           },
           "pav:lastUpdatedOn" : {
             "type" : "object",
@@ -1259,7 +1426,9 @@
                 "type" : "string",
                 "enum" : [ "xsd:dateTime" ]
               }
-            }
+            },
+            "required" : [ "@type" ],
+            "additionalProperties" : false
           },
           "oslc:modifiedBy" : {
             "type" : "object",
@@ -1268,7 +1437,9 @@
                 "type" : "string",
                 "enum" : [ "@id" ]
               }
-            }
+            },
+            "required" : [ "@type" ],
+            "additionalProperties" : false
           },
           "skos:notation" : {
             "type" : "object",
@@ -1277,7 +1448,9 @@
                 "type" : "string",
                 "enum" : [ "xsd:string" ]
               }
-            }
+            },
+            "required" : [ "@type" ],
+            "additionalProperties" : false
           }
         },
         "required" : [ "xsd", "pav", "schema", "oslc", "schema:isBasedOn", "schema:name", "schema:description", "pav:createdOn", "pav:createdBy", "pav:lastUpdatedOn", "oslc:modifiedBy" ],
@@ -1399,7 +1572,12 @@
         "properties" : {
           "@context" : {
             "type" : "object",
-            "properties" : { },
+            "properties" : {
+              "_annotations" : {
+                "type" : "string",
+                "enum" : [ "@nest" ]
+              }
+            },
             "additionalProperties" : false
           },
           "@id" : {
@@ -1421,6 +1599,32 @@
               },
               "uniqueItems" : true
             } ]
+          },
+          "_annotations" : {
+            "type" : "object",
+            "patternProperties" : {
+              "^.+$" : {
+                "oneOf" : [ {
+                  "type" : "object",
+                  "properties" : {
+                    "@id" : {
+                      "type" : "string",
+                      "format" : "uri"
+                    }
+                  },
+                  "additionalProperties" : false
+                }, {
+                  "type" : "object",
+                  "properties" : {
+                    "@value" : {
+                      "type" : [ "string", "number", "boolean", "null" ]
+                    }
+                  },
+                  "additionalProperties" : false
+                } ]
+              }
+            },
+            "additionalProperties" : false
           }
         },
         "required" : [ "@context", "@id" ],

@@ -47,8 +47,6 @@ class PrefixNamedChildrenRoundTripTest {
     var template = TemplateSchemaArtifact.builder().withName("Study").withFieldSchema(field).build();
     var element = ElementSchemaArtifact.builder().withName("Section").withFieldSchema(field).build();
     assertThrows(IllegalArgumentException.class, () -> json.renderTemplateSchemaArtifact(template));
-    // An element has its own context scope and retains the supplied local property mapping.
-    assertEquals("https://example.org/rebound", json.renderElementSchemaArtifact(element)
-        .path("properties").path("@context").path("properties").path(name).path("enum").get(0).asText());
+    assertThrows(IllegalArgumentException.class, () -> json.renderElementSchemaArtifact(element));
   }
 }

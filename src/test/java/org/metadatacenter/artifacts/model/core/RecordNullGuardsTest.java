@@ -86,8 +86,8 @@ public class RecordNullGuardsTest
     ControlledTermValueConstraintsAction action = new ControlledTermValueConstraintsAction(TERM, "DOID",
       ValueType.ONTOLOGY_CLASS, ValueConstraintsActionType.MOVE, Optional.of(URI.create("https://example.org/source")),
       Optional.of(1));
-    Annotations annotations = Annotations.builder().withLiteralAnnotation("note", "checked")
-      .withIriAnnotation("seeAlso", URI.create("https://example.org/see-also")).build();
+    Annotations annotations = Annotations.builder().withLiteralAnnotation("https://example.org/note", "checked")
+      .withIriAnnotation("http://www.w3.org/2000/01/rdf-schema#seeAlso",URI.create("https://example.org/see-also")).build();
 
     TextField text = TextField.builder().withName("Title").withMinLength(1).withMaxLength(10)
       .withDefaultValue("Heart").withAnnotations(annotations).build();

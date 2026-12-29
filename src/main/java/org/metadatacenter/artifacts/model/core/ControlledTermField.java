@@ -27,7 +27,6 @@ import static org.metadatacenter.model.ModelNodeNames.JSON_SCHEMA_OBJECT;
 
 public sealed interface ControlledTermField extends FieldSchemaArtifact
 {
-  @Override ControlledTermField withExtensions(SchemaExtensions extensions);
 
   @Override ControlledTermField withValueConstraintBinding(Optional<ValueConstraintBinding> binding,
     Optional<ValueConstraints> valueConstraints);
@@ -256,7 +255,7 @@ public sealed interface ControlledTermField extends FieldSchemaArtifact
         jsonLdTypes, jsonLdId, nameToBuild(), description, identifier, version, status, previousVersion,
         derivedFrom, isMultiple, minItems, maxItems, propertyUri, createdBy, modifiedBy, createdOn, lastUpdatedOn,
         preferredLabel, alternateLabels, language, fieldUiToBuild(), composed ? Optional.empty() : valueConstraints,
-        annotations).withExtensions(extensions)
+        annotations)
         .withValueConstraintBinding(valueConstraintBinding, valueConstraints);
     }
   }
@@ -273,7 +272,7 @@ record ControlledTermFieldRecord(String internalName, String internalDescription
                                  Optional<OffsetDateTime> createdOn, Optional<OffsetDateTime> lastUpdatedOn,
                                  Optional<String> preferredLabel, List<String> alternateLabels,
                                  Optional<String> language, FieldUi fieldUi, Optional<ValueConstraints> valueConstraints,
-                                 Optional<Annotations> annotations, SchemaExtensions extensions,
+                                 Optional<Annotations> annotations,
                                  Optional<ValueConstraintBinding> valueConstraintBinding)
 implements ControlledTermField
 {
@@ -289,27 +288,20 @@ implements ControlledTermField
                                  Optional<String> preferredLabel, List<String> alternateLabels,
                                  Optional<String> language, FieldUi fieldUi, Optional<ValueConstraints> valueConstraints,
                                  Optional<Annotations> annotations) {
-    this(internalName, internalDescription, jsonLdContext, jsonLdTypes, jsonLdId, name, description, identifier, version, status, previousVersion, derivedFrom, isMultiple, minItems, maxItems, propertyUri, createdBy, modifiedBy, createdOn, lastUpdatedOn, preferredLabel, alternateLabels, language, fieldUi, valueConstraints, annotations, SchemaExtensions.empty(), Optional.empty());
+    this(internalName, internalDescription, jsonLdContext, jsonLdTypes, jsonLdId, name, description, identifier, version, status, previousVersion, derivedFrom, isMultiple, minItems, maxItems, propertyUri, createdBy, modifiedBy, createdOn, lastUpdatedOn, preferredLabel, alternateLabels, language, fieldUi, valueConstraints, annotations, Optional.empty());
   }
 
-  @Override public ControlledTermField withExtensions(SchemaExtensions extensions) {
-    return new ControlledTermFieldRecord(internalName, internalDescription, jsonLdContext, jsonLdTypes, jsonLdId,
-      name, description, identifier, version, status, previousVersion, derivedFrom, isMultiple, minItems, maxItems,
-      propertyUri, createdBy, modifiedBy, createdOn, lastUpdatedOn, preferredLabel, alternateLabels, language,
-      fieldUi, valueConstraints, annotations, extensions, valueConstraintBinding);
-  }
 
   @Override public ControlledTermField withValueConstraintBinding(
     Optional<ValueConstraintBinding> valueConstraintBinding, Optional<ValueConstraints> valueConstraints) {
     return new ControlledTermFieldRecord(internalName, internalDescription, jsonLdContext, jsonLdTypes, jsonLdId,
       name, description, identifier, version, status, previousVersion, derivedFrom, isMultiple, minItems, maxItems,
       propertyUri, createdBy, modifiedBy, createdOn, lastUpdatedOn, preferredLabel, alternateLabels, language,
-      fieldUi, valueConstraints, annotations, extensions, valueConstraintBinding);
+      fieldUi, valueConstraints, annotations, valueConstraintBinding);
   }
 
   public ControlledTermFieldRecord
   {
-    java.util.Objects.requireNonNull(extensions, "extensions");
     ValueConstraintBindings.validate(ValueConstraintBindings.BindableKind.CONTROLLED_TERM, valueConstraints,
       valueConstraintBinding);
     FieldSchemaArtifactInvariants.validateMetadata(this, jsonLdId, description, identifier, version, status,

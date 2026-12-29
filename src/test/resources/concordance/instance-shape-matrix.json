@@ -90,7 +90,9 @@
                 "type" : "string",
                 "enum" : [ "xsd:string" ]
               }
-            }
+            },
+            "required" : [ "@type" ],
+            "additionalProperties" : false
           },
           "schema:isBasedOn" : {
             "type" : "object",
@@ -99,7 +101,9 @@
                 "type" : "string",
                 "enum" : [ "@id" ]
               }
-            }
+            },
+            "required" : [ "@type" ],
+            "additionalProperties" : false
           },
           "schema:name" : {
             "type" : "object",
@@ -108,7 +112,9 @@
                 "type" : "string",
                 "enum" : [ "xsd:string" ]
               }
-            }
+            },
+            "required" : [ "@type" ],
+            "additionalProperties" : false
           },
           "schema:description" : {
             "type" : "object",
@@ -117,7 +123,9 @@
                 "type" : "string",
                 "enum" : [ "xsd:string" ]
               }
-            }
+            },
+            "required" : [ "@type" ],
+            "additionalProperties" : false
           },
           "pav:derivedFrom" : {
             "type" : "object",
@@ -126,7 +134,9 @@
                 "type" : "string",
                 "enum" : [ "@id" ]
               }
-            }
+            },
+            "required" : [ "@type" ],
+            "additionalProperties" : false
           },
           "pav:createdOn" : {
             "type" : "object",
@@ -135,7 +145,9 @@
                 "type" : "string",
                 "enum" : [ "xsd:dateTime" ]
               }
-            }
+            },
+            "required" : [ "@type" ],
+            "additionalProperties" : false
           },
           "pav:createdBy" : {
             "type" : "object",
@@ -144,7 +156,9 @@
                 "type" : "string",
                 "enum" : [ "@id" ]
               }
-            }
+            },
+            "required" : [ "@type" ],
+            "additionalProperties" : false
           },
           "pav:lastUpdatedOn" : {
             "type" : "object",
@@ -153,7 +167,9 @@
                 "type" : "string",
                 "enum" : [ "xsd:dateTime" ]
               }
-            }
+            },
+            "required" : [ "@type" ],
+            "additionalProperties" : false
           },
           "oslc:modifiedBy" : {
             "type" : "object",
@@ -162,7 +178,9 @@
                 "type" : "string",
                 "enum" : [ "@id" ]
               }
-            }
+            },
+            "required" : [ "@type" ],
+            "additionalProperties" : false
           },
           "skos:notation" : {
             "type" : "object",
@@ -171,13 +189,24 @@
                 "type" : "string",
                 "enum" : [ "xsd:string" ]
               }
-            }
+            },
+            "required" : [ "@type" ],
+            "additionalProperties" : false
           },
           "Title" : {
             "enum" : [ "https://example.org/properties/title" ]
+          },
+          "Keyword" : {
+            "enum" : [ "https://example.org/properties/keyword" ]
+          },
+          "Homepage" : {
+            "enum" : [ "https://example.org/properties/homepage" ]
+          },
+          "Author" : {
+            "enum" : [ "https://example.org/properties/author" ]
           }
         },
-        "required" : [ "xsd", "pav", "schema", "oslc", "schema:isBasedOn", "schema:name", "schema:description", "pav:createdOn", "pav:createdBy", "pav:lastUpdatedOn", "oslc:modifiedBy", "Title" ],
+        "required" : [ "xsd", "pav", "schema", "oslc", "schema:isBasedOn", "schema:name", "schema:description", "pav:createdOn", "pav:createdBy", "pav:lastUpdatedOn", "oslc:modifiedBy", "Title", "Keyword", "Homepage", "Author" ],
         "additionalProperties" : false
       },
       "@id" : {
@@ -547,6 +576,10 @@
           "@context" : {
             "type" : "object",
             "properties" : {
+              "_annotations" : {
+                "type" : "string",
+                "enum" : [ "@nest" ]
+              },
               "Name" : {
                 "enum" : [ "https://example.org/properties/name" ]
               }
@@ -571,6 +604,32 @@
               },
               "uniqueItems" : true
             } ]
+          },
+          "_annotations" : {
+            "type" : "object",
+            "patternProperties" : {
+              "^.+$" : {
+                "oneOf" : [ {
+                  "type" : "object",
+                  "properties" : {
+                    "@id" : {
+                      "type" : "string",
+                      "format" : "uri"
+                    }
+                  },
+                  "additionalProperties" : false
+                }, {
+                  "type" : "object",
+                  "properties" : {
+                    "@value" : {
+                      "type" : [ "string", "number", "boolean", "null" ]
+                    }
+                  },
+                  "additionalProperties" : false
+                } ]
+              }
+            },
+            "additionalProperties" : false
           },
           "Name" : {
             "@id" : "https://example.org/fields/name",
@@ -711,6 +770,9 @@
       "skos:notation" : {
         "@type" : "xsd:string"
       },
+      "Keyword" : "https://example.org/properties/keyword",
+      "Homepage" : "https://example.org/properties/homepage",
+      "Author" : "https://example.org/properties/author",
       "Title" : "https://example.org/properties/title"
     },
     "@id" : "https://repo.metadatacenter.org/template-instances/00000000-0000-4000-8000-000000000001",
@@ -756,8 +818,8 @@
       "value" : "http://schema.org/"
     } ],
     "javaValid" : false,
-    "javaErrors" : [ "/@context: string found, object expected" ],
-    "javaLocations" : [ "/@context" ]
+    "javaErrors" : [ "/@context: string found, object expected", "A populated answer requires a property IRI" ],
+    "javaLocations" : [ "/@context", "/@context/Author", "/@context/Homepage", "/@context/Keyword", "/@context/Title" ]
   }, {
     "id" : "context-array",
     "patch" : [ {
@@ -766,8 +828,8 @@
       "value" : [ "http://schema.org/" ]
     } ],
     "javaValid" : false,
-    "javaErrors" : [ "/@context: array found, object expected" ],
-    "javaLocations" : [ "/@context" ]
+    "javaErrors" : [ "/@context: array found, object expected", "A populated answer requires a property IRI" ],
+    "javaLocations" : [ "/@context", "/@context/Author", "/@context/Homepage", "/@context/Keyword", "/@context/Title" ]
   }, {
     "id" : "context-number",
     "patch" : [ {
@@ -776,8 +838,8 @@
       "value" : 5
     } ],
     "javaValid" : false,
-    "javaErrors" : [ "/@context: integer found, object expected" ],
-    "javaLocations" : [ "/@context" ]
+    "javaErrors" : [ "/@context: integer found, object expected", "A populated answer requires a property IRI" ],
+    "javaLocations" : [ "/@context", "/@context/Author", "/@context/Homepage", "/@context/Keyword", "/@context/Title" ]
   }, {
     "id" : "context-null",
     "patch" : [ {
@@ -786,8 +848,8 @@
       "value" : null
     } ],
     "javaValid" : false,
-    "javaErrors" : [ "/@context: null found, object expected" ],
-    "javaLocations" : [ "/@context" ]
+    "javaErrors" : [ "/@context: null found, object expected", "A populated answer requires a property IRI" ],
+    "javaLocations" : [ "/@context", "/@context/Author", "/@context/Homepage", "/@context/Keyword", "/@context/Title" ]
   }, {
     "id" : "context-missing",
     "patch" : [ {
@@ -795,8 +857,8 @@
       "path" : "/@context"
     } ],
     "javaValid" : false,
-    "javaErrors" : [ "object has missing required properties (['@context'])" ],
-    "javaLocations" : [ "/@context" ]
+    "javaErrors" : [ "A populated answer requires a property IRI", "object has missing required properties (['@context'])" ],
+    "javaLocations" : [ "/@context", "/@context/Author", "/@context/Homepage", "/@context/Keyword", "/@context/Title" ]
   }, {
     "id" : "context-empty",
     "patch" : [ {
@@ -805,8 +867,8 @@
       "value" : { }
     } ],
     "javaValid" : false,
-    "javaErrors" : [ "object has missing required properties (['Title'])", "object has missing required properties (['oslc'])", "object has missing required properties (['oslc:modifiedBy'])" ],
-    "javaLocations" : [ "/@context/Title", "/@context/oslc", "/@context/oslc:modifiedBy", "/@context/pav", "/@context/pav:createdBy", "/@context/pav:createdOn", "/@context/pav:lastUpdatedOn", "/@context/schema", "/@context/schema:description", "/@context/schema:isBasedOn", "/@context/schema:name", "/@context/xsd" ]
+    "javaErrors" : [ "A populated answer requires a property IRI", "object has missing required properties (['Author'])", "object has missing required properties (['Homepage'])" ],
+    "javaLocations" : [ "/@context/Author", "/@context/Homepage", "/@context/Keyword", "/@context/Title", "/@context/oslc", "/@context/oslc:modifiedBy", "/@context/pav", "/@context/pav:createdBy", "/@context/pav:createdOn", "/@context/pav:lastUpdatedOn", "/@context/schema", "/@context/schema:description", "/@context/schema:isBasedOn", "/@context/schema:name", "/@context/xsd" ]
   }, {
     "id" : "element-context-string",
     "patch" : [ {
@@ -815,8 +877,8 @@
       "value" : "https://example.org/properties/name"
     } ],
     "javaValid" : false,
-    "javaErrors" : [ "/Author/@context: string found, object expected" ],
-    "javaLocations" : [ "/Author/@context" ]
+    "javaErrors" : [ "/Author/@context: string found, object expected", "A populated answer requires a property IRI" ],
+    "javaLocations" : [ "/Author/@context", "/Author/@context/Name" ]
   }, {
     "id" : "element-context-array",
     "patch" : [ {
@@ -827,8 +889,8 @@
       } ]
     } ],
     "javaValid" : false,
-    "javaErrors" : [ "/Author/@context: array found, object expected" ],
-    "javaLocations" : [ "/Author/@context" ]
+    "javaErrors" : [ "/Author/@context: array found, object expected", "A populated answer requires a property IRI" ],
+    "javaLocations" : [ "/Author/@context", "/Author/@context/Name" ]
   }, {
     "id" : "element-context-null",
     "patch" : [ {
@@ -837,8 +899,8 @@
       "value" : null
     } ],
     "javaValid" : false,
-    "javaErrors" : [ "/Author/@context: null found, object expected" ],
-    "javaLocations" : [ "/Author/@context" ]
+    "javaErrors" : [ "/Author/@context: null found, object expected", "A populated answer requires a property IRI" ],
+    "javaLocations" : [ "/Author/@context", "/Author/@context/Name" ]
   }, {
     "id" : "element-context-missing",
     "patch" : [ {
@@ -846,8 +908,8 @@
       "path" : "/Author/@context"
     } ],
     "javaValid" : false,
-    "javaErrors" : [ "object has missing required properties (['@context'])" ],
-    "javaLocations" : [ "/Author/@context" ]
+    "javaErrors" : [ "A populated answer requires a property IRI", "object has missing required properties (['@context'])" ],
+    "javaLocations" : [ "/Author/@context", "/Author/@context/Name" ]
   }, {
     "id" : "id-number",
     "patch" : [ {
@@ -856,7 +918,7 @@
       "value" : 5
     } ],
     "javaValid" : false,
-    "javaErrors" : [ "/@id: integer found, [string, null] expected" ],
+    "javaErrors" : [ "/@id: integer found, [string, null] expected", "@id must be an absolute IRI or null" ],
     "javaLocations" : [ "/@id" ]
   }, {
     "id" : "id-boolean",
@@ -866,7 +928,7 @@
       "value" : true
     } ],
     "javaValid" : false,
-    "javaErrors" : [ "/@id: boolean found, [string, null] expected" ],
+    "javaErrors" : [ "/@id: boolean found, [string, null] expected", "@id must be an absolute IRI or null" ],
     "javaLocations" : [ "/@id" ]
   }, {
     "id" : "id-array",
@@ -876,7 +938,7 @@
       "value" : [ "https://example.org/templates/shapes" ]
     } ],
     "javaValid" : false,
-    "javaErrors" : [ "/@id: array found, [string, null] expected" ],
+    "javaErrors" : [ "/@id: array found, [string, null] expected", "@id must be an absolute IRI or null" ],
     "javaLocations" : [ "/@id" ]
   }, {
     "id" : "id-object",
@@ -888,7 +950,7 @@
       }
     } ],
     "javaValid" : false,
-    "javaErrors" : [ "/@id: object found, [string, null] expected" ],
+    "javaErrors" : [ "/@id: object found, [string, null] expected", "@id must be an absolute IRI or null" ],
     "javaLocations" : [ "/@id" ]
   }, {
     "id" : "id-empty",
@@ -1048,7 +1110,7 @@
       "value" : 5
     } ],
     "javaValid" : false,
-    "javaErrors" : [ "/pav:createdBy: integer found, [string, null] expected" ],
+    "javaErrors" : [ "/pav:createdBy: integer found, [string, null] expected", "pav:createdBy must be an absolute IRI or null" ],
     "javaLocations" : [ "/pav:createdBy" ]
   }, {
     "id" : "created-by-empty",
@@ -1057,9 +1119,9 @@
       "path" : "/pav:createdBy",
       "value" : ""
     } ],
-    "javaValid" : true,
-    "javaErrors" : [ ],
-    "javaLocations" : [ ]
+    "javaValid" : false,
+    "javaErrors" : [ "pav:createdBy must be an absolute IRI" ],
+    "javaLocations" : [ "/pav:createdBy" ]
   }, {
     "id" : "created-on-number",
     "patch" : [ {
@@ -1088,7 +1150,7 @@
       "value" : [ "https://metadatacenter.org/users/00000000-0000-4000-8000-000000000000" ]
     } ],
     "javaValid" : false,
-    "javaErrors" : [ "/oslc:modifiedBy: array found, [string, null] expected" ],
+    "javaErrors" : [ "/oslc:modifiedBy: array found, [string, null] expected", "oslc:modifiedBy must be an absolute IRI or null" ],
     "javaLocations" : [ "/oslc:modifiedBy" ]
   }, {
     "id" : "value-array",
@@ -1258,7 +1320,7 @@
       }
     } ],
     "javaValid" : false,
-    "javaErrors" : [ "object instance has properties which are not allowed by the schema: ['Unknown']" ],
+    "javaErrors" : [ "Undeclared answer or attribute without a group", "object instance has properties which are not allowed by the schema: ['Unknown']" ],
     "javaLocations" : [ "/Unknown" ]
   }, {
     "id" : "context-term-number",
@@ -1268,7 +1330,347 @@
       "value" : 5
     } ],
     "javaValid" : false,
-    "javaErrors" : [ "/@context/Title: does not have a value in the enumeration ['https://example.org/properties/title']" ],
+    "javaErrors" : [ "/@context/Title: does not have a value in the enumeration ['https://example.org/properties/title']", "A populated answer requires a property IRI" ],
     "javaLocations" : [ "/@context/Title" ]
+  }, {
+    "id" : "created-by-relative",
+    "patch" : [ {
+      "op" : "add",
+      "path" : "/pav:createdBy",
+      "value" : "user"
+    } ],
+    "javaValid" : false,
+    "javaErrors" : [ "pav:createdBy must be an absolute IRI" ],
+    "javaLocations" : [ "/pav:createdBy" ]
+  }, {
+    "id" : "modified-by-relative",
+    "patch" : [ {
+      "op" : "add",
+      "path" : "/oslc:modifiedBy",
+      "value" : "user"
+    } ],
+    "javaValid" : false,
+    "javaErrors" : [ "oslc:modifiedBy must be an absolute IRI" ],
+    "javaLocations" : [ "/oslc:modifiedBy" ]
+  }, {
+    "id" : "literal-label",
+    "patch" : [ {
+      "op" : "add",
+      "path" : "/Title/rdfs:label",
+      "value" : "title"
+    } ],
+    "javaValid" : false,
+    "javaErrors" : [ "A literal cannot carry a resource label." ],
+    "javaLocations" : [ "/Title/rdfs:label" ]
+  }, {
+    "id" : "literal-language-null",
+    "patch" : [ {
+      "op" : "add",
+      "path" : "/Title/@language",
+      "value" : null
+    } ],
+    "javaValid" : false,
+    "javaErrors" : [ "Use a language tag without a datatype." ],
+    "javaLocations" : [ "/Title/@language" ]
+  }, {
+    "id" : "literal-language-invalid",
+    "patch" : [ {
+      "op" : "add",
+      "path" : "/Title/@language",
+      "value" : "not_a_tag"
+    } ],
+    "javaValid" : false,
+    "javaErrors" : [ "Use a language tag without a datatype." ],
+    "javaLocations" : [ "/Title/@language" ]
+  }, {
+    "id" : "literal-language",
+    "patch" : [ {
+      "op" : "add",
+      "path" : "/Title/@language",
+      "value" : "fr-CA"
+    } ],
+    "javaValid" : true,
+    "javaErrors" : [ ],
+    "javaLocations" : [ ]
+  }, {
+    "id" : "literal-language-and-datatype",
+    "patch" : [ {
+      "op" : "add",
+      "path" : "/Title",
+      "value" : {
+        "@value" : "text",
+        "@language" : "en",
+        "@type" : "xsd:string"
+      }
+    } ],
+    "javaValid" : false,
+    "javaErrors" : [ "Use a language tag without a datatype." ],
+    "javaLocations" : [ "/Title/@language" ]
+  }, {
+    "id" : "relative-datatype",
+    "patch" : [ {
+      "op" : "add",
+      "path" : "/Title/@type",
+      "value" : "relative"
+    } ],
+    "javaValid" : false,
+    "javaErrors" : [ "A datatype must be an absolute IRI." ],
+    "javaLocations" : [ "/Title/@type" ]
+  }, {
+    "id" : "unknown-root-term",
+    "patch" : [ {
+      "op" : "add",
+      "path" : "/@context/unknown",
+      "value" : { }
+    } ],
+    "javaValid" : false,
+    "javaErrors" : [ "Mapping names no declared child or attribute", "object instance has properties which are not allowed by the schema: ['unknown']" ],
+    "javaLocations" : [ "/@context/unknown" ]
+  }, {
+    "id" : "unknown-nested-term",
+    "patch" : [ {
+      "op" : "add",
+      "path" : "/Author/@context/unknown",
+      "value" : { }
+    } ],
+    "javaValid" : false,
+    "javaErrors" : [ "Mapping names no declared child or attribute", "object instance has properties which are not allowed by the schema: ['unknown']" ],
+    "javaLocations" : [ "/Author/@context/unknown" ]
+  }, {
+    "id" : "missing-label-prefix",
+    "patch" : [ {
+      "op" : "remove",
+      "path" : "/@context/rdfs"
+    } ],
+    "javaValid" : false,
+    "javaErrors" : [ "A compact term requires its prefix" ],
+    "javaLocations" : [ "/@context/rdfs" ]
+  }, {
+    "id" : "missing-notation-prefix",
+    "patch" : [ {
+      "op" : "remove",
+      "path" : "/@context/skos"
+    } ],
+    "javaValid" : false,
+    "javaErrors" : [ "A compact term requires its prefix" ],
+    "javaLocations" : [ "/@context/skos" ]
+  }, {
+    "id" : "empty-schema:isBasedOn",
+    "patch" : [ {
+      "op" : "add",
+      "path" : "/@context/schema:isBasedOn",
+      "value" : { }
+    } ],
+    "javaValid" : false,
+    "javaErrors" : [ "Expected exactly @type @id", "object has missing required properties (['@type'])" ],
+    "javaLocations" : [ "/@context/schema:isBasedOn", "/@context/schema:isBasedOn/@type" ]
+  }, {
+    "id" : "redirect-schema:isBasedOn",
+    "patch" : [ {
+      "op" : "add",
+      "path" : "/@context/schema:isBasedOn/@id",
+      "value" : "https://example.org/other"
+    } ],
+    "javaValid" : false,
+    "javaErrors" : [ "Expected exactly @type @id", "object instance has properties which are not allowed by the schema: ['@id']" ],
+    "javaLocations" : [ "/@context/schema:isBasedOn", "/@context/schema:isBasedOn/@id" ]
+  }, {
+    "id" : "empty-schema:name",
+    "patch" : [ {
+      "op" : "add",
+      "path" : "/@context/schema:name",
+      "value" : { }
+    } ],
+    "javaValid" : false,
+    "javaErrors" : [ "Expected exactly @type xsd:string", "object has missing required properties (['@type'])" ],
+    "javaLocations" : [ "/@context/schema:name", "/@context/schema:name/@type" ]
+  }, {
+    "id" : "redirect-schema:name",
+    "patch" : [ {
+      "op" : "add",
+      "path" : "/@context/schema:name/@id",
+      "value" : "https://example.org/other"
+    } ],
+    "javaValid" : false,
+    "javaErrors" : [ "Expected exactly @type xsd:string", "object instance has properties which are not allowed by the schema: ['@id']" ],
+    "javaLocations" : [ "/@context/schema:name", "/@context/schema:name/@id" ]
+  }, {
+    "id" : "empty-schema:description",
+    "patch" : [ {
+      "op" : "add",
+      "path" : "/@context/schema:description",
+      "value" : { }
+    } ],
+    "javaValid" : false,
+    "javaErrors" : [ "Expected exactly @type xsd:string", "object has missing required properties (['@type'])" ],
+    "javaLocations" : [ "/@context/schema:description", "/@context/schema:description/@type" ]
+  }, {
+    "id" : "redirect-schema:description",
+    "patch" : [ {
+      "op" : "add",
+      "path" : "/@context/schema:description/@id",
+      "value" : "https://example.org/other"
+    } ],
+    "javaValid" : false,
+    "javaErrors" : [ "Expected exactly @type xsd:string", "object instance has properties which are not allowed by the schema: ['@id']" ],
+    "javaLocations" : [ "/@context/schema:description", "/@context/schema:description/@id" ]
+  }, {
+    "id" : "empty-pav:derivedFrom",
+    "patch" : [ {
+      "op" : "add",
+      "path" : "/@context/pav:derivedFrom",
+      "value" : { }
+    } ],
+    "javaValid" : false,
+    "javaErrors" : [ "Expected exactly @type @id", "object has missing required properties (['@type'])" ],
+    "javaLocations" : [ "/@context/pav:derivedFrom", "/@context/pav:derivedFrom/@type" ]
+  }, {
+    "id" : "redirect-pav:derivedFrom",
+    "patch" : [ {
+      "op" : "add",
+      "path" : "/@context/pav:derivedFrom/@id",
+      "value" : "https://example.org/other"
+    } ],
+    "javaValid" : false,
+    "javaErrors" : [ "Expected exactly @type @id", "object instance has properties which are not allowed by the schema: ['@id']" ],
+    "javaLocations" : [ "/@context/pav:derivedFrom", "/@context/pav:derivedFrom/@id" ]
+  }, {
+    "id" : "empty-pav:createdOn",
+    "patch" : [ {
+      "op" : "add",
+      "path" : "/@context/pav:createdOn",
+      "value" : { }
+    } ],
+    "javaValid" : false,
+    "javaErrors" : [ "Expected exactly @type xsd:dateTime", "object has missing required properties (['@type'])" ],
+    "javaLocations" : [ "/@context/pav:createdOn", "/@context/pav:createdOn/@type" ]
+  }, {
+    "id" : "redirect-pav:createdOn",
+    "patch" : [ {
+      "op" : "add",
+      "path" : "/@context/pav:createdOn/@id",
+      "value" : "https://example.org/other"
+    } ],
+    "javaValid" : false,
+    "javaErrors" : [ "Expected exactly @type xsd:dateTime", "object instance has properties which are not allowed by the schema: ['@id']" ],
+    "javaLocations" : [ "/@context/pav:createdOn", "/@context/pav:createdOn/@id" ]
+  }, {
+    "id" : "empty-pav:createdBy",
+    "patch" : [ {
+      "op" : "add",
+      "path" : "/@context/pav:createdBy",
+      "value" : { }
+    } ],
+    "javaValid" : false,
+    "javaErrors" : [ "Expected exactly @type @id", "object has missing required properties (['@type'])" ],
+    "javaLocations" : [ "/@context/pav:createdBy", "/@context/pav:createdBy/@type" ]
+  }, {
+    "id" : "redirect-pav:createdBy",
+    "patch" : [ {
+      "op" : "add",
+      "path" : "/@context/pav:createdBy/@id",
+      "value" : "https://example.org/other"
+    } ],
+    "javaValid" : false,
+    "javaErrors" : [ "Expected exactly @type @id", "object instance has properties which are not allowed by the schema: ['@id']" ],
+    "javaLocations" : [ "/@context/pav:createdBy", "/@context/pav:createdBy/@id" ]
+  }, {
+    "id" : "empty-pav:lastUpdatedOn",
+    "patch" : [ {
+      "op" : "add",
+      "path" : "/@context/pav:lastUpdatedOn",
+      "value" : { }
+    } ],
+    "javaValid" : false,
+    "javaErrors" : [ "Expected exactly @type xsd:dateTime", "object has missing required properties (['@type'])" ],
+    "javaLocations" : [ "/@context/pav:lastUpdatedOn", "/@context/pav:lastUpdatedOn/@type" ]
+  }, {
+    "id" : "redirect-pav:lastUpdatedOn",
+    "patch" : [ {
+      "op" : "add",
+      "path" : "/@context/pav:lastUpdatedOn/@id",
+      "value" : "https://example.org/other"
+    } ],
+    "javaValid" : false,
+    "javaErrors" : [ "Expected exactly @type xsd:dateTime", "object instance has properties which are not allowed by the schema: ['@id']" ],
+    "javaLocations" : [ "/@context/pav:lastUpdatedOn", "/@context/pav:lastUpdatedOn/@id" ]
+  }, {
+    "id" : "empty-oslc:modifiedBy",
+    "patch" : [ {
+      "op" : "add",
+      "path" : "/@context/oslc:modifiedBy",
+      "value" : { }
+    } ],
+    "javaValid" : false,
+    "javaErrors" : [ "Expected exactly @type @id", "object has missing required properties (['@type'])" ],
+    "javaLocations" : [ "/@context/oslc:modifiedBy", "/@context/oslc:modifiedBy/@type" ]
+  }, {
+    "id" : "redirect-oslc:modifiedBy",
+    "patch" : [ {
+      "op" : "add",
+      "path" : "/@context/oslc:modifiedBy/@id",
+      "value" : "https://example.org/other"
+    } ],
+    "javaValid" : false,
+    "javaErrors" : [ "Expected exactly @type @id", "object instance has properties which are not allowed by the schema: ['@id']" ],
+    "javaLocations" : [ "/@context/oslc:modifiedBy", "/@context/oslc:modifiedBy/@id" ]
+  }, {
+    "id" : "empty-rdfs:label",
+    "patch" : [ {
+      "op" : "add",
+      "path" : "/@context/rdfs:label",
+      "value" : { }
+    } ],
+    "javaValid" : false,
+    "javaErrors" : [ "Expected exactly @type xsd:string", "object has missing required properties (['@type'])" ],
+    "javaLocations" : [ "/@context/rdfs:label", "/@context/rdfs:label/@type" ]
+  }, {
+    "id" : "redirect-rdfs:label",
+    "patch" : [ {
+      "op" : "add",
+      "path" : "/@context/rdfs:label/@id",
+      "value" : "https://example.org/other"
+    } ],
+    "javaValid" : false,
+    "javaErrors" : [ "Expected exactly @type xsd:string", "object instance has properties which are not allowed by the schema: ['@id']" ],
+    "javaLocations" : [ "/@context/rdfs:label", "/@context/rdfs:label/@id" ]
+  }, {
+    "id" : "empty-skos:notation",
+    "patch" : [ {
+      "op" : "add",
+      "path" : "/@context/skos:notation",
+      "value" : { }
+    } ],
+    "javaValid" : false,
+    "javaErrors" : [ "Expected exactly @type xsd:string", "object has missing required properties (['@type'])" ],
+    "javaLocations" : [ "/@context/skos:notation", "/@context/skos:notation/@type" ]
+  }, {
+    "id" : "redirect-skos:notation",
+    "patch" : [ {
+      "op" : "add",
+      "path" : "/@context/skos:notation/@id",
+      "value" : "https://example.org/other"
+    } ],
+    "javaValid" : false,
+    "javaErrors" : [ "Expected exactly @type xsd:string", "object instance has properties which are not allowed by the schema: ['@id']" ],
+    "javaLocations" : [ "/@context/skos:notation", "/@context/skos:notation/@id" ]
+  }, {
+    "id" : "annotated-occurrence",
+    "patch" : [ {
+      "op" : "add",
+      "path" : "/Author/@context/_annotations",
+      "value" : "@nest"
+    }, {
+      "op" : "add",
+      "path" : "/Author/_annotations",
+      "value" : {
+        "https://example.org/examined" : {
+          "@value" : "yes"
+        }
+      }
+    } ],
+    "javaValid" : true,
+    "javaErrors" : [ ],
+    "javaLocations" : [ ]
   } ]
 }

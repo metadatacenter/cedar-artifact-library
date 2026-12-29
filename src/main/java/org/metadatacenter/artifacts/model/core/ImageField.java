@@ -17,7 +17,6 @@ import static org.metadatacenter.model.ModelNodeNames.JSON_SCHEMA_OBJECT;
 
 public sealed interface ImageField extends FieldSchemaArtifact
 {
-  @Override ImageField withExtensions(SchemaExtensions extensions);
 
   static ImageField create(LinkedHashMap<String, URI> jsonLdContext, List<URI> jsonLdTypes, Optional<URI> jsonLdId,
     String name, String description, Optional<String> identifier, Optional<Version> version, Optional<Status> status,
@@ -117,7 +116,7 @@ public sealed interface ImageField extends FieldSchemaArtifact
       withFieldUi(fieldUiBuilder.build());
       return create(jsonLdContext, jsonLdTypes, jsonLdId, nameToBuild(), description, identifier, version,
         status, previousVersion, derivedFrom, createdBy, modifiedBy, createdOn, lastUpdatedOn, preferredLabel,
-        alternateLabels, language, fieldUiToBuild(), valueConstraints, annotations, internalName, internalDescription).withExtensions(extensions);
+        alternateLabels, language, fieldUiToBuild(), valueConstraints, annotations, internalName, internalDescription);
     }
   }
 }
@@ -129,31 +128,12 @@ record ImageFieldRecord(LinkedHashMap<String, URI> jsonLdContext, List<URI> json
                         Optional<OffsetDateTime> lastUpdatedOn, Optional<String> preferredLabel,
                         List<String> alternateLabels, Optional<String> language, FieldUi fieldUi,
                         Optional<ValueConstraints> valueConstraints, Optional<Annotations> annotations,
-                        String internalName, String internalDescription, SchemaExtensions extensions) implements ImageField
+                        String internalName, String internalDescription) implements ImageField
 {
-  public ImageFieldRecord(LinkedHashMap<String, URI> jsonLdContext, List<URI> jsonLdTypes, Optional<URI> jsonLdId,
-                        String name, String description, Optional<String> identifier, Optional<Version> version,
-                        Optional<Status> status, Optional<URI> previousVersion, Optional<URI> derivedFrom,
-                        Optional<URI> createdBy, Optional<URI> modifiedBy, Optional<OffsetDateTime> createdOn,
-                        Optional<OffsetDateTime> lastUpdatedOn, Optional<String> preferredLabel,
-                        List<String> alternateLabels, Optional<String> language, FieldUi fieldUi,
-                        Optional<ValueConstraints> valueConstraints, Optional<Annotations> annotations,
-                        String internalName, String internalDescription) {
-    this(jsonLdContext, jsonLdTypes, jsonLdId, name, description, identifier, version, status, previousVersion,
-      derivedFrom, createdBy, modifiedBy, createdOn, lastUpdatedOn, preferredLabel, alternateLabels, language,
-      fieldUi, valueConstraints, annotations, internalName, internalDescription, SchemaExtensions.empty());
-  }
 
-  @Override public ImageField withExtensions(SchemaExtensions extensions) {
-    return new ImageFieldRecord(jsonLdContext, jsonLdTypes, jsonLdId, name, description, identifier, version,
-      status, previousVersion, derivedFrom, createdBy, modifiedBy, createdOn, lastUpdatedOn, preferredLabel,
-      alternateLabels, language, fieldUi, valueConstraints, annotations, internalName, internalDescription,
-      extensions);
-  }
 
   public ImageFieldRecord
   {
-    java.util.Objects.requireNonNull(extensions, "extensions");
     FieldSchemaArtifactInvariants.validateMetadata(this, jsonLdId, description, identifier, version, status,
       previousVersion, derivedFrom, createdBy, modifiedBy, createdOn, lastUpdatedOn, internalName, internalDescription);
     FieldSchemaArtifactInvariants.validateStatic(this, name, jsonLdContext, jsonLdTypes,

@@ -79,8 +79,8 @@ public class JsonArtifactRoundTripTest
   @Test public void testRoundTripTemplateSchemaArtifactWithAnnotations()
   {
     Annotations annotations = Annotations.builder()
-      .withLiteralAnnotation("rdfs:comment", "study template")
-      .withIriAnnotation("skos:exactMatch", URI.create("https://example.org/term/1"))
+      .withLiteralAnnotation("http://www.w3.org/2000/01/rdf-schema#comment", "study template")
+      .withIriAnnotation("http://www.w3.org/2004/02/skos/core#exactMatch", URI.create("https://example.org/term/1"))
       .build();
     TemplateSchemaArtifact original = TemplateSchemaArtifact.builder()
       .withJsonLdId(URI.create("https://repo.metadatacenter.org/templates/123")).withName("Study")
@@ -92,8 +92,8 @@ public class JsonArtifactRoundTripTest
   @Test public void testRoundTripElementSchemaArtifactWithAnnotations()
   {
     Annotations annotations = Annotations.builder()
-      .withLiteralAnnotation("rdfs:comment", "a postal address")
-      .withIriAnnotation("skos:exactMatch", URI.create("https://example.org/term/2"))
+      .withLiteralAnnotation("http://www.w3.org/2000/01/rdf-schema#comment", "a postal address")
+      .withIriAnnotation("http://www.w3.org/2004/02/skos/core#exactMatch", URI.create("https://example.org/term/2"))
       .build();
     ElementSchemaArtifact original = ElementSchemaArtifact.builder()
       .withJsonLdId(URI.create("https://repo.metadatacenter.org/template_elements/123")).withName("Address")
@@ -132,25 +132,23 @@ public class JsonArtifactRoundTripTest
     assertEquals("Contact the data steward with questions.", roundTripped.elementUi().footer().get());
   }
 
-  /** Both stand in the artifact's {@code @context}, and neither is a term it maps to an IRI. */
-  @Test public void testRoundTripSchemaArtifactsWithLanguageAndExtensions()
+  /** The artifact's language stands in {@code @context}, not as a term mapped to an IRI. */
+  @Test public void testRoundTripSchemaArtifactsWithLanguage()
   {
-    ObjectNode properties = JsonNodeFactory.instance.objectNode().put("ex:note", "a");
-    SchemaExtensions extensions =
-      new SchemaExtensions(new LinkedHashMap<>(Map.of("ex", URI.create("https://example.org/ns#"))), properties);
-    TextField field = TextField.builder().withName("Study ID").withLanguage("en").withExtensions(extensions).build();
+    TextField field = TextField.builder().withName("Study ID").withLanguage("en").build();
     ElementSchemaArtifact element = ElementSchemaArtifact.builder().withName("Subject").withLanguage("en")
-      .withExtensions(extensions).withFieldSchema(field).build();
+      .withFieldSchema(field).build();
 
     testRoundTripFieldSchemaArtifact(field);
     testRoundTripElementSchemaArtifact(element);
     testRoundTripTemplateSchemaArtifact(TemplateSchemaArtifact.builder().withName("Study").withLanguage("en")
-      .withExtensions(extensions).withElementSchema(element).build());
+      .withElementSchema(element).build());
   }
 
   @Test public void testRoundTripFieldSchemaArtifactWithAnnotations()
   {
-    Annotations annotations = Annotations.builder().withLiteralAnnotation("source", "manual").build();
+    Annotations annotations =
+      Annotations.builder().withLiteralAnnotation("https://example.org/source", "manual").build();
     TextField original = TextField.builder()
       .withJsonLdId(URI.create("https://repo.metadatacenter.org/template_fields/123")).withName("Study ID")
       .withAnnotations(annotations).build();
@@ -165,8 +163,8 @@ public class JsonArtifactRoundTripTest
     // instance would also trip on the canonical @context the JSON renderer supplies, which is
     // expected; this asserts the annotation-specific contract directly.)
     Annotations annotations = Annotations.builder()
-      .withLiteralAnnotation("source", "import")
-      .withIriAnnotation("prov:wasAttributedTo", URI.create("https://example.org/user/1"))
+      .withLiteralAnnotation("https://example.org/source", "import")
+      .withIriAnnotation("http://www.w3.org/ns/prov#wasAttributedTo", URI.create("https://example.org/user/1"))
       .build();
     TemplateInstanceArtifact original = TemplateInstanceArtifact.builder().withName("SDY232")
       .withJsonLdId(URI.create("https://repo.metadatacenter.org/template-instances/123"))
@@ -1022,7 +1020,16 @@ public class JsonArtifactRoundTripTest
 
     assertTrue(validateJsonSchema(originalRendering));
 
-    assertTrue(validateTemplateSchemaArtifact(originalRendering));
+    // Historic templates remain readable, including examples with stale UI keys. Check the exact
+    // source diagnostics and require a valid canonical rendering for every example below.
+    ObjectNode legacy = getJSONFileContentAsObjectNode("concordance/legacy-template-errors.json");
+    try {
+      var errors = cedarModelValidator.validateTemplate(originalRendering).getErrors().stream()
+        .map(error -> error.getLocation() + " " + error.getMessage()).sorted().toList();
+      assertEquals(legacy.has(fileName) ? legacy.get(fileName) : mapper.createArrayNode(), mapper.valueToTree(errors), fileName);
+    } catch (Exception e) {
+      throw new AssertionError(fileName, e);
+    }
 
     TemplateSchemaArtifact originalTemplateSchemaArtifact = artifactReader.readTemplateSchemaArtifact(
       originalRendering);

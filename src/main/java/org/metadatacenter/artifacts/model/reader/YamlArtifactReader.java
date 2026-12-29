@@ -60,6 +60,7 @@ import org.metadatacenter.artifacts.model.core.ui.TemplateUi;
 import org.metadatacenter.artifacts.model.core.ui.TemporalFieldUi;
 import org.metadatacenter.artifacts.model.valueconstraint.ValueConstraintBinding;
 import org.metadatacenter.model.ModelNodeNames;
+import org.metadatacenter.model.validation.AnnotationPolicy;
 
 import java.net.URI;
 import java.net.URISyntaxException;
@@ -479,6 +480,8 @@ public class YamlArtifactReader implements ArtifactReader<LinkedHashMap<String, 
         "invalid artifact type " + artifactType + "; should be " + ELEMENT_INSTANCE, TYPE, path);
 
     ElementInstanceArtifact.Builder builder = ElementInstanceArtifact.builder();
+    // An element can have an attribute group called annotations. Its reserved JSON key is unambiguous.
+    readAnnotations(sourceNode, path, "_annotations").ifPresent(builder::withAnnotations);
     readString(sourceNode, path, NAME).ifPresent(builder::withName);
     readString(sourceNode, path, DESCRIPTION).ifPresent(builder::withDescription);
     readAbsoluteUri(sourceNode, path, ID).ifPresent(builder::withJsonLdId);
@@ -519,7 +522,7 @@ public class YamlArtifactReader implements ArtifactReader<LinkedHashMap<String, 
    * empty list ({@code []}) is a valid value. A key whose value is the null literal
    * ({@code key: null}, {@code key:}, {@code key: ~}), an empty mapping ({@code key: {}}), or an
    * empty list ({@code key: []}), and any such list element, is rejected anywhere in the
-   * document, except namespace-bound schema extension metadata. For CEDAR properties, the rule is
+   * document. For CEDAR properties, the rule is
    * "if something is unknown, omit it"; an explicit null or empty placeholder is an error on read.
    * Run once at each public entry point, so the per-field read helpers never have to tolerate any
    * of them.
@@ -539,11 +542,6 @@ public class YamlArtifactReader implements ArtifactReader<LinkedHashMap<String, 
     if (node instanceof Map<?, ?> map) {
       for (Map.Entry<?, ?> entry : map.entrySet()) {
         String key = String.valueOf(entry.getKey());
-        // Extensions carry opaque JSON: null, empty objects and empty arrays are actual values.
-        // The extension reader validates this block separately; instance readers keep their rules.
-        Object type = map.get(TYPE);
-        if (schema && key.equals("extensions") && type instanceof String schemaType
-          && (schemaType.equals(TEMPLATE) || schemaType.equals(ELEMENT) || FIELD_TYPES.contains(schemaType))) continue;
         if (!schema && key.equals(VALUE) && entry.getValue() == null) {
           Object datatype = map.get(DATATYPE);
           if (datatype instanceof String name && ValueConstraintRulesReader.isBoolean(name)) continue;
@@ -655,6 +653,8 @@ public class YamlArtifactReader implements ArtifactReader<LinkedHashMap<String, 
   private ElementInstanceArtifact readElementInstanceArtifact(LinkedHashMap<String, Object> sourceNode, String path)
   {
     ElementInstanceArtifact.Builder builder = ElementInstanceArtifact.builder();
+    // An element can have an attribute group called annotations. Its reserved JSON key is unambiguous.
+    readAnnotations(sourceNode, path, "_annotations").ifPresent(builder::withAnnotations);
     readAbsoluteUri(sourceNode, path, ID).ifPresent(builder::withJsonLdId);
     readInstanceTypes(sourceNode, path).forEach(builder::withJsonLdType);
 
@@ -697,7 +697,7 @@ public class YamlArtifactReader implements ArtifactReader<LinkedHashMap<String, 
    * (they appear as values in a parent's {@code children:} map) and carry {@code type}, {@code id},
    * {@code instanceType}, and {@code children} as reserved keys.
    */
-  private static final Set<String> ELEMENT_INSTANCE_RESERVED_KEYS = Set.of(TYPE, ID, INSTANCE_TYPE, CHILDREN);
+  private static final Set<String> ELEMENT_INSTANCE_RESERVED_KEYS = Set.of(TYPE, ID, INSTANCE_TYPE, CHILDREN, "_annotations");
 
   /**
    * Top-level YAML keys reserved by the standalone element-instance form ({@code type:
@@ -705,7 +705,7 @@ public class YamlArtifactReader implements ArtifactReader<LinkedHashMap<String, 
    * renderer emits.
    */
   private static final Set<String> STANDALONE_ELEMENT_INSTANCE_RESERVED_KEYS = Set.of(
-    TYPE, NAME, DESCRIPTION, ID, INSTANCE_TYPE, CREATED_BY, MODIFIED_BY, CREATED_ON, MODIFIED_ON, CHILDREN);
+    TYPE, NAME, DESCRIPTION, ID, INSTANCE_TYPE, CREATED_BY, MODIFIED_BY, CREATED_ON, MODIFIED_ON, CHILDREN, "_annotations");
 
   /**
    * Walk top-level keys of an instance YAML map looking for attribute-value field groups. Each
@@ -796,6 +796,10 @@ public class YamlArtifactReader implements ArtifactReader<LinkedHashMap<String, 
     Optional<String> notation = readString(sourceNode, path, NOTATION, true);
     Optional<String> preferredLabel = readString(sourceNode, path, PREF_LABEL, true);
     Optional<String> language = readString(sourceNode, path, LANGUAGE);
+    // Preserve legacy values for inspection. A null language cannot survive the projection
+    // to Optional, so refuse it here before it can turn an invalid literal into a valid one.
+    if (jsonLdValue.isPresent() && sourceNode.containsKey(LANGUAGE) && sourceNode.get(LANGUAGE) == null)
+      throw new ArtifactParseException("A literal's language must be a tag", LANGUAGE, path);
     TermProvenance provenance = readTermProvenance(sourceNode, path, jsonLdId.isPresent());
 
     // Say whether the document wrote a value key, rather than letting the overload assume it did.
@@ -956,7 +960,7 @@ public class YamlArtifactReader implements ArtifactReader<LinkedHashMap<String, 
     return TemplateSchemaArtifact.create(jsonLdContext, jsonLdTypes, jsonLdId, instanceJsonLdType, templateName,
       description, identifier, version, status, previousVersion, derivedFrom, createdBy, modifiedBy, createdOn,
       lastUpdatedOn, fieldSchemas, elementSchemas, language, templateUi, annotations, internalName,
-      internalDescription).withExtensions(SchemaExtensionReader.yaml(sourceNode));
+      internalDescription);
   }
 
   private ElementSchemaArtifact readElementSchemaArtifact(LinkedHashMap<String, Object> sourceNode, String path)
@@ -1009,7 +1013,7 @@ public class YamlArtifactReader implements ArtifactReader<LinkedHashMap<String, 
     return ElementSchemaArtifact.create(internalName, internalDescription, jsonLdContext, jsonLdTypes, jsonLdId,
       instanceJsonLdType, elementName, description, identifier, version, status, previousVersion, derivedFrom,
       createdBy, modifiedBy, createdOn, lastUpdatedOn, preferredLabel, alternateLabels, fieldSchemas, elementSchemas,
-      isMultiple, minItems, maxItems, propertyUri, language, elementUi, annotations).withExtensions(SchemaExtensionReader.yaml(sourceNode));
+      isMultiple, minItems, maxItems, propertyUri, language, elementUi, annotations);
   }
 
   private FieldSchemaArtifact readFieldSchemaArtifact(LinkedHashMap<String, Object> sourceNode, String path)
@@ -1070,8 +1074,7 @@ public class YamlArtifactReader implements ArtifactReader<LinkedHashMap<String, 
     FieldSchemaArtifact field = FieldSchemaArtifact.create(internalName, internalDescription, jsonLdContext,
       jsonLdTypes, jsonLdId, fieldName, description, identifier, version, status, previousVersion, derivedFrom,
       isMultiple, minItems, maxItems, propertyUri, createdBy, modifiedBy, createdOn, lastUpdatedOn, preferredLabel,
-      alternateLabels, language, fieldUi, valueConstraints, annotations)
-      .withExtensions(SchemaExtensionReader.yaml(sourceNode));
+      alternateLabels, language, fieldUi, valueConstraints, annotations);
     return ValueConstraintBindingReader.bind(field, valueConstraintBinding, path);
   }
 
@@ -1114,7 +1117,13 @@ public class YamlArtifactReader implements ArtifactReader<LinkedHashMap<String, 
   @SuppressWarnings("unchecked")
   private Optional<Annotations> readAnnotations(LinkedHashMap<String, Object> sourceNode, String path)
   {
-    LinkedHashMap<String, Object> annotationsNode = readChildNode(sourceNode, path, ANNOTATIONS);
+    return readAnnotations(sourceNode, path, ANNOTATIONS);
+  }
+
+  @SuppressWarnings("unchecked")
+  private Optional<Annotations> readAnnotations(LinkedHashMap<String, Object> sourceNode, String path, String key)
+  {
+    LinkedHashMap<String, Object> annotationsNode = readChildNode(sourceNode, path, key);
     if (annotationsNode == null)
       return Optional.empty();
 
@@ -1122,10 +1131,14 @@ public class YamlArtifactReader implements ArtifactReader<LinkedHashMap<String, 
     for (Map.Entry<String, Object> entry : annotationsNode.entrySet()) {
       String annotationName = entry.getKey();
       Object rawValue = entry.getValue();
-      String annotationPath = path + "/annotations/" + annotationName;
+      String annotationPath = path + "/" + key + "/" + annotationName;
+      if (!AnnotationPolicy.isValidKey(annotationName)) {
+        throw new ArtifactParseException("An annotation key must be an absolute IRI", annotationName,
+          (path.endsWith("/") ? path : path + "/") + key);
+      }
       if (!(rawValue instanceof LinkedHashMap<?, ?>))
         throw new ArtifactParseException("Expected map value for annotation " + annotationName,
-          ANNOTATIONS, path);
+          key, path);
       LinkedHashMap<String, Object> valueNode = (LinkedHashMap<String, Object>) rawValue;
       if (valueNode.containsKey(VALUE))
         builder.withLiteralAnnotation(annotationName, readRequiredString(valueNode, annotationPath, VALUE, true));
@@ -1133,7 +1146,7 @@ public class YamlArtifactReader implements ArtifactReader<LinkedHashMap<String, 
         builder.withIriAnnotation(annotationName, readRequiredAbsoluteUri(valueNode, annotationPath, ID));
       else
         throw new ArtifactParseException("Annotation " + annotationName + " must have either a `value:` or `id:` key",
-          ANNOTATIONS, path);
+          key, path);
     }
     return Optional.of(builder.build());
   }

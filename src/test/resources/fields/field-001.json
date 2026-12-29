@@ -31,7 +31,8 @@
     },
     "oslc:modifiedBy": {
       "@type": "@id"
-    }
+    },
+    "_annotations": "@nest"
   },
   "type": "object",
   "title": "#001 Text Field field schema",
@@ -101,7 +102,7 @@
     "https://datacite.com/doi" : {
       "@id" : "https://doi.org/10.82658/8vc1-abcd"
     },
-    "foo" : {
+    "https://example.org/foo" : {
       "@value" : "bar"
     }
   }

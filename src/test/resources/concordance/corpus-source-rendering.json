@@ -1,6 +1,11 @@
 {
   "families": {
     "generatedSchema": [
+      "element-001",
+      "element-002",
+      "element-003",
+      "element-004",
+      "element-005",
       "element-006",
       "field-013",
       "field-014",
@@ -313,24 +318,19 @@
     "nullIdSupplied": [
       "cee-template-048"
     ],
-    "danglingOrderEntry": [
-      "template-003"
-    ]
+    "danglingOrderEntry": []
   },
   "recorded": {
     "template-003": {
-      "reason": "Template 003 is irregular on purpose: a child its _ui.order leaves out, _ui labels and descriptions and @context entries that name no child, and a corrupted prefix name and type. The reader reads the children the order names and the writer regenerates the context, so all of these are left out or rewritten.",
+      "reason": "Template 003 is irregular on purpose: a child its _ui.order leaves out, _ui labels and descriptions and @context entries that name no child, and a corrupted prefix name and type. The reader retains the omitted child after the explicitly ordered children. The writer regenerates the context and omits dangling display entries.",
       "paths": [
         "/_ui/propertyLabels/TextfieldLabel",
-        "/_ui/propertyLabels/TextfieldChildExtra",
+        "/_ui/order/1",
         "/_ui/propertyDescriptions/TextfieldDescription",
-        "/_ui/propertyDescriptions/TextfieldChildExtra",
         "/properties/@context/properties/rdfs--",
         "/properties/@context/properties/xsd/type",
         "/properties/@context/properties/TextfieldIRI",
-        "/properties/@context/properties/TextfieldChildExtra",
-        "/properties/@context/properties/rdfs",
-        "/properties/TextfieldChildExtra"
+        "/properties/@context/properties/rdfs"
       ]
     }
   }

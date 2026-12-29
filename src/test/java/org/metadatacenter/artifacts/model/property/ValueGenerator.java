@@ -14,7 +14,6 @@ import java.util.function.Consumer;
 import java.util.function.Predicate;
 import java.util.function.Supplier;
 import java.util.function.UnaryOperator;
-import java.util.regex.Pattern;
 
 /** Text, identifiers, dates and annotations, weighted towards the ones a serialization can get wrong. */
 final class ValueGenerator
@@ -43,8 +42,6 @@ final class ValueGenerator
     "0001-01-01T00:00:00Z");
 
   private static final List<String> LANGUAGES = List.of("en", "de", "no", "zh-Hans", "pt-BR");
-
-  private static final Pattern LINE_BREAK = Pattern.compile("\\R");
 
   private final Choices choices;
 
@@ -111,12 +108,21 @@ final class ValueGenerator
     return new VersionSpec(text(), optional(4, this::text), optional(4, this::text));
   }
 
-  /** A name with a line break is left out, because a template's builder refuses one, as the validator does. */
+  /**
+   * An annotation is keyed by its predicate's absolute IRI. The keys include the spellings a YAML scalar, a JSON
+   * pointer or a JSON-LD compact IRI could mistake for something else.
+   */
+  private static final List<String> ANNOTATION_KEYS = List.of("https://datacite.com/doi",
+    "http://www.w3.org/2000/01/rdf-schema#comment", "https://example.org/a~1b", "https://example.org/a/b",
+    "https://example.org/a:b", "https://example.org/a?b=c&d=e", "https://example.org/a%20b",
+    "https://example.org/\u00e9", "urn:x:true", "urn:uuid:7f9c24e8-3b12-4fef-91e0-56a2d5a1b8c7",
+    "mailto:a@example.org");
+
   Annotations annotations()
   {
     Annotations.Builder annotations = Annotations.builder();
     do {
-      String name = LINE_BREAK.matcher(text()).replaceAll("_");
+      String name = choices.pick(ANNOTATION_KEYS);
       if (choices.chance(2))
         annotations.withIriAnnotation(name, iri());
       else

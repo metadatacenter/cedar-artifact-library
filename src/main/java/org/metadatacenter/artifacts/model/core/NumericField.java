@@ -20,7 +20,6 @@ import static org.metadatacenter.model.ModelNodeNames.JSON_SCHEMA_OBJECT;
 
 public sealed interface NumericField extends FieldSchemaArtifact
 {
-  @Override NumericField withExtensions(SchemaExtensions extensions);
 
   @Override NumericField withValueConstraintBinding(Optional<ValueConstraintBinding> binding,
     Optional<ValueConstraints> valueConstraints);
@@ -157,7 +156,7 @@ public sealed interface NumericField extends FieldSchemaArtifact
       return create(jsonLdContext, jsonLdTypes, jsonLdId, nameToBuild(), description, identifier, version, status,
         previousVersion, derivedFrom, isMultiple, minItems, maxItems, propertyUri, createdBy, modifiedBy, createdOn,
         lastUpdatedOn, preferredLabel, alternateLabels, language, fieldUiToBuild().asNumericFieldUi(), valueConstraints,
-        annotations, internalName, internalDescription).withExtensions(extensions)
+        annotations, internalName, internalDescription)
         .withValueConstraintBinding(valueConstraintBinding, valueConstraints);
     }
   }
@@ -171,7 +170,7 @@ record NumericFieldRecord(LinkedHashMap<String, URI> jsonLdContext, List<URI> js
                           Optional<OffsetDateTime> createdOn, Optional<OffsetDateTime> lastUpdatedOn,
                           Optional<String> preferredLabel, List<String> alternateLabels, Optional<String> language,
                           NumericFieldUi fieldUi, Optional<ValueConstraints> valueConstraints,
-                          Optional<Annotations> annotations, String internalName, String internalDescription, SchemaExtensions extensions,
+                          Optional<Annotations> annotations, String internalName, String internalDescription,
                           Optional<ValueConstraintBinding> valueConstraintBinding)
   implements NumericField
 {
@@ -187,27 +186,20 @@ record NumericFieldRecord(LinkedHashMap<String, URI> jsonLdContext, List<URI> js
     this(jsonLdContext, jsonLdTypes, jsonLdId, name, description, identifier, version, status, previousVersion,
       derivedFrom, isMultiple, minItems, maxItems, propertyUri, createdBy, modifiedBy, createdOn, lastUpdatedOn,
       preferredLabel, alternateLabels, language, fieldUi, valueConstraints, annotations, internalName,
-      internalDescription, SchemaExtensions.empty(), Optional.empty());
+      internalDescription, Optional.empty());
   }
 
-  @Override public NumericField withExtensions(SchemaExtensions extensions) {
-    return new NumericFieldRecord(jsonLdContext, jsonLdTypes, jsonLdId, name, description, identifier, version,
-      status, previousVersion, derivedFrom, isMultiple, minItems, maxItems, propertyUri, createdBy, modifiedBy,
-      createdOn, lastUpdatedOn, preferredLabel, alternateLabels, language, fieldUi, valueConstraints, annotations,
-      internalName, internalDescription, extensions, valueConstraintBinding);
-  }
 
   @Override public NumericField withValueConstraintBinding(Optional<ValueConstraintBinding> valueConstraintBinding,
     Optional<ValueConstraints> valueConstraints) {
     return new NumericFieldRecord(jsonLdContext, jsonLdTypes, jsonLdId, name, description, identifier, version,
       status, previousVersion, derivedFrom, isMultiple, minItems, maxItems, propertyUri, createdBy, modifiedBy,
       createdOn, lastUpdatedOn, preferredLabel, alternateLabels, language, fieldUi, valueConstraints, annotations,
-      internalName, internalDescription, extensions, valueConstraintBinding);
+      internalName, internalDescription, valueConstraintBinding);
   }
 
   public NumericFieldRecord
   {
-    java.util.Objects.requireNonNull(extensions, "extensions");
     ValueConstraintBindings.validate(ValueConstraintBindings.BindableKind.NUMERIC, valueConstraints,
       valueConstraintBinding);
     FieldSchemaArtifactInvariants.validateMetadata(this, jsonLdId, description, identifier, version, status,

@@ -89,7 +89,9 @@
               "type" : "string",
               "enum" : [ "xsd:string" ]
             }
-          }
+          },
+          "required" : [ "@type" ],
+          "additionalProperties" : false
         },
         "schema:isBasedOn" : {
           "type" : "object",
@@ -98,7 +100,9 @@
               "type" : "string",
               "enum" : [ "@id" ]
             }
-          }
+          },
+          "required" : [ "@type" ],
+          "additionalProperties" : false
         },
         "schema:name" : {
           "type" : "object",
@@ -107,7 +111,9 @@
               "type" : "string",
               "enum" : [ "xsd:string" ]
             }
-          }
+          },
+          "required" : [ "@type" ],
+          "additionalProperties" : false
         },
         "schema:description" : {
           "type" : "object",
@@ -116,7 +122,9 @@
               "type" : "string",
               "enum" : [ "xsd:string" ]
             }
-          }
+          },
+          "required" : [ "@type" ],
+          "additionalProperties" : false
         },
         "pav:derivedFrom" : {
           "type" : "object",
@@ -125,7 +133,9 @@
               "type" : "string",
               "enum" : [ "@id" ]
             }
-          }
+          },
+          "required" : [ "@type" ],
+          "additionalProperties" : false
         },
         "pav:createdOn" : {
           "type" : "object",
@@ -134,7 +144,9 @@
               "type" : "string",
               "enum" : [ "xsd:dateTime" ]
             }
-          }
+          },
+          "required" : [ "@type" ],
+          "additionalProperties" : false
         },
         "pav:createdBy" : {
           "type" : "object",
@@ -143,7 +155,9 @@
               "type" : "string",
               "enum" : [ "@id" ]
             }
-          }
+          },
+          "required" : [ "@type" ],
+          "additionalProperties" : false
         },
         "pav:lastUpdatedOn" : {
           "type" : "object",
@@ -152,7 +166,9 @@
               "type" : "string",
               "enum" : [ "xsd:dateTime" ]
             }
-          }
+          },
+          "required" : [ "@type" ],
+          "additionalProperties" : false
         },
         "oslc:modifiedBy" : {
           "type" : "object",
@@ -161,7 +177,9 @@
               "type" : "string",
               "enum" : [ "@id" ]
             }
-          }
+          },
+          "required" : [ "@type" ],
+          "additionalProperties" : false
         },
         "skos:notation" : {
           "type" : "object",
@@ -170,7 +188,9 @@
               "type" : "string",
               "enum" : [ "xsd:string" ]
             }
-          }
+          },
+          "required" : [ "@type" ],
+          "additionalProperties" : false
         },
         "Work Title" : {
           "enum" : [ "http://bibliotek-o.org/1.1/ontology/hasPreferredTitle" ]
@@ -307,6 +327,10 @@
         "@context" : {
           "type" : "object",
           "properties" : {
+            "_annotations" : {
+              "type" : "string",
+              "enum" : [ "@nest" ]
+            },
             "has Preferred Title" : {
               "enum" : [ "http://bibliotek-o.org/1.1/ontology/hasPreferredTitle" ]
             }
@@ -331,6 +355,32 @@
             },
             "uniqueItems" : true
           } ]
+        },
+        "_annotations" : {
+          "type" : "object",
+          "patternProperties" : {
+            "^.+$" : {
+              "oneOf" : [ {
+                "type" : "object",
+                "properties" : {
+                  "@id" : {
+                    "type" : "string",
+                    "format" : "uri"
+                  }
+                },
+                "additionalProperties" : false
+              }, {
+                "type" : "object",
+                "properties" : {
+                  "@value" : {
+                    "type" : [ "string", "number", "boolean", "null" ]
+                  }
+                },
+                "additionalProperties" : false
+              } ]
+            }
+          },
+          "additionalProperties" : false
         },
         "has Preferred Title" : {
           "@id" : "https://repo.metadatacenter.org/template-fields/c5ce002e-9ab0-45f4-b55f-da7febc3ea32",
@@ -463,6 +513,10 @@
         "@context" : {
           "type" : "object",
           "properties" : {
+            "_annotations" : {
+              "type" : "string",
+              "enum" : [ "@nest" ]
+            },
             "typeOfActivity" : {
               "enum" : [ "https://schema.metadatacenter.net/properties/typeOfActivity" ]
             },
@@ -490,6 +544,32 @@
             },
             "uniqueItems" : true
           } ]
+        },
+        "_annotations" : {
+          "type" : "object",
+          "patternProperties" : {
+            "^.+$" : {
+              "oneOf" : [ {
+                "type" : "object",
+                "properties" : {
+                  "@id" : {
+                    "type" : "string",
+                    "format" : "uri"
+                  }
+                },
+                "additionalProperties" : false
+              }, {
+                "type" : "object",
+                "properties" : {
+                  "@value" : {
+                    "type" : [ "string", "number", "boolean", "null" ]
+                  }
+                },
+                "additionalProperties" : false
+              } ]
+            }
+          },
+          "additionalProperties" : false
         },
         "typeOfActivity" : {
           "@id" : "https://repo.metadatacenter.net/template-fields/a3cd71ee-942f-4f72-b046-b0ba4df1804a",
@@ -802,6 +882,10 @@
         "@context" : {
           "type" : "object",
           "properties" : {
+            "_annotations" : {
+              "type" : "string",
+              "enum" : [ "@nest" ]
+            },
             "genreForm" : {
               "enum" : [ "https://schema.metadatacenter.org/properties/1c96f039-2c02-4da8-b4c3-27e039a06839" ]
             }
@@ -826,6 +910,32 @@
             },
             "uniqueItems" : true
           } ]
+        },
+        "_annotations" : {
+          "type" : "object",
+          "patternProperties" : {
+            "^.+$" : {
+              "oneOf" : [ {
+                "type" : "object",
+                "properties" : {
+                  "@id" : {
+                    "type" : "string",
+                    "format" : "uri"
+                  }
+                },
+                "additionalProperties" : false
+              }, {
+                "type" : "object",
+                "properties" : {
+                  "@value" : {
+                    "type" : [ "string", "number", "boolean", "null" ]
+                  }
+                },
+                "additionalProperties" : false
+              } ]
+            }
+          },
+          "additionalProperties" : false
         },
         "genreForm" : {
           "type" : "array",

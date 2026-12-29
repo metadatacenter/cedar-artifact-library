@@ -20,7 +20,6 @@ import static org.metadatacenter.model.ModelNodeNames.JSON_SCHEMA_OBJECT;
 
 public sealed interface DurationField extends FieldSchemaArtifact
 {
-  @Override DurationField withExtensions(SchemaExtensions extensions);
 
   @Override DurationField withValueConstraintBinding(Optional<ValueConstraintBinding> binding,
     Optional<ValueConstraints> valueConstraints);
@@ -148,7 +147,7 @@ public sealed interface DurationField extends FieldSchemaArtifact
       return create(jsonLdContext, jsonLdTypes, jsonLdId, nameToBuild(), description, identifier, version, status,
         previousVersion, derivedFrom, isMultiple, minItems, maxItems, propertyUri, createdBy, modifiedBy, createdOn,
         lastUpdatedOn, preferredLabel, alternateLabels, language, fieldUiToBuild(), valueConstraints,
-        annotations, internalName, internalDescription).withExtensions(extensions)
+        annotations, internalName, internalDescription)
         .withValueConstraintBinding(valueConstraintBinding, valueConstraints);
     }
   }
@@ -162,7 +161,7 @@ record DurationFieldRecord(LinkedHashMap<String, URI> jsonLdContext, List<URI> j
                            Optional<OffsetDateTime> createdOn, Optional<OffsetDateTime> lastUpdatedOn,
                            Optional<String> preferredLabel, List<String> alternateLabels, Optional<String> language,
                            FieldUi fieldUi, Optional<ValueConstraints> valueConstraints,
-                           Optional<Annotations> annotations, String internalName, String internalDescription, SchemaExtensions extensions,
+                           Optional<Annotations> annotations, String internalName, String internalDescription,
                            Optional<ValueConstraintBinding> valueConstraintBinding)
   implements DurationField
 {
@@ -178,27 +177,20 @@ record DurationFieldRecord(LinkedHashMap<String, URI> jsonLdContext, List<URI> j
     this(jsonLdContext, jsonLdTypes, jsonLdId, name, description, identifier, version, status, previousVersion,
       derivedFrom, isMultiple, minItems, maxItems, propertyUri, createdBy, modifiedBy, createdOn, lastUpdatedOn,
       preferredLabel, alternateLabels, language, fieldUi, valueConstraints, annotations, internalName,
-      internalDescription, SchemaExtensions.empty(), Optional.empty());
+      internalDescription, Optional.empty());
   }
 
-  @Override public DurationField withExtensions(SchemaExtensions extensions) {
-    return new DurationFieldRecord(jsonLdContext, jsonLdTypes, jsonLdId, name, description, identifier, version,
-      status, previousVersion, derivedFrom, isMultiple, minItems, maxItems, propertyUri, createdBy, modifiedBy,
-      createdOn, lastUpdatedOn, preferredLabel, alternateLabels, language, fieldUi, valueConstraints, annotations,
-      internalName, internalDescription, extensions, valueConstraintBinding);
-  }
 
   @Override public DurationField withValueConstraintBinding(Optional<ValueConstraintBinding> valueConstraintBinding,
     Optional<ValueConstraints> valueConstraints) {
     return new DurationFieldRecord(jsonLdContext, jsonLdTypes, jsonLdId, name, description, identifier, version,
       status, previousVersion, derivedFrom, isMultiple, minItems, maxItems, propertyUri, createdBy, modifiedBy,
       createdOn, lastUpdatedOn, preferredLabel, alternateLabels, language, fieldUi, valueConstraints, annotations,
-      internalName, internalDescription, extensions, valueConstraintBinding);
+      internalName, internalDescription, valueConstraintBinding);
   }
 
   public DurationFieldRecord
   {
-    java.util.Objects.requireNonNull(extensions, "extensions");
     ValueConstraintBindings.validate(ValueConstraintBindings.BindableKind.DURATION, valueConstraints,
       valueConstraintBinding);
     FieldSchemaArtifactInvariants.validateMetadata(this, jsonLdId, description, identifier, version, status,

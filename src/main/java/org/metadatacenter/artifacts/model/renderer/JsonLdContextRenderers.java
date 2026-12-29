@@ -1,8 +1,11 @@
 package org.metadatacenter.artifacts.model.renderer;
 
 import com.fasterxml.jackson.databind.node.ObjectNode;
+import org.metadatacenter.artifacts.model.core.Annotations;
 import org.metadatacenter.artifacts.model.core.FieldSchemaArtifact;
 import org.metadatacenter.artifacts.model.core.SchemaArtifact;
+
+import java.util.Optional;
 
 
 import static org.metadatacenter.artifacts.model.renderer.JsonArtifactRenderer.MAPPER;
@@ -13,6 +16,22 @@ import static org.metadatacenter.model.ModelNodeNames.*;
 
 final class JsonLdContextRenderers {
   private JsonLdContextRenderers() {}
+
+  /** The JSON-LD keyword {@code _annotations} maps to. */
+  static final String ANNOTATIONS_NEST = "@nest";
+
+  /**
+   * Maps {@code _annotations} to {@code @nest} in a {@code @context} when the artifact carries at least
+   * one annotation, so JSON-LD reads each annotation as a statement about the artifact, keyed by its
+   * predicate's IRI. With no annotations the context states no such term. A schema artifact and a
+   * value constraint call this once the rest of the context is written, which puts the term last; a
+   * template instance calls it after the standard terms and before its child property mappings.
+   */
+  static void addAnnotationsNest(Optional<Annotations> annotations, ObjectNode context) {
+    context.remove(ANNOTATIONS);
+    if (annotations.isPresent() && !annotations.get().isEmpty())
+      context.put(ANNOTATIONS, ANNOTATIONS_NEST);
+  }
 
   public static ObjectNode renderParentSchemaArtifactContextJsonLdSpecification(SchemaArtifact schemaArtifact) {
     ObjectNode rendering = renderParentSchemaArtifactContextPrefixesJsonLdSpecification();

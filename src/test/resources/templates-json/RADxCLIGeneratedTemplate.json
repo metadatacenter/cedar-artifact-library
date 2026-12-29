@@ -125,7 +125,9 @@
               "type" : "string",
               "enum" : [ "xsd:string" ]
             }
-          }
+          },
+          "required" : [ "@type" ],
+          "additionalProperties" : false
         },
         "schema:isBasedOn" : {
           "type" : "object",
@@ -134,7 +136,9 @@
               "type" : "string",
               "enum" : [ "@id" ]
             }
-          }
+          },
+          "required" : [ "@type" ],
+          "additionalProperties" : false
         },
         "schema:name" : {
           "type" : "object",
@@ -143,7 +147,9 @@
               "type" : "string",
               "enum" : [ "xsd:string" ]
             }
-          }
+          },
+          "required" : [ "@type" ],
+          "additionalProperties" : false
         },
         "schema:description" : {
           "type" : "object",
@@ -152,7 +158,9 @@
               "type" : "string",
               "enum" : [ "xsd:string" ]
             }
-          }
+          },
+          "required" : [ "@type" ],
+          "additionalProperties" : false
         },
         "pav:derivedFrom" : {
           "type" : "object",
@@ -161,7 +169,9 @@
               "type" : "string",
               "enum" : [ "@id" ]
             }
-          }
+          },
+          "required" : [ "@type" ],
+          "additionalProperties" : false
         },
         "pav:createdOn" : {
           "type" : "object",
@@ -170,7 +180,9 @@
               "type" : "string",
               "enum" : [ "xsd:dateTime" ]
             }
-          }
+          },
+          "required" : [ "@type" ],
+          "additionalProperties" : false
         },
         "pav:createdBy" : {
           "type" : "object",
@@ -179,7 +191,9 @@
               "type" : "string",
               "enum" : [ "@id" ]
             }
-          }
+          },
+          "required" : [ "@type" ],
+          "additionalProperties" : false
         },
         "pav:lastUpdatedOn" : {
           "type" : "object",
@@ -188,7 +202,9 @@
               "type" : "string",
               "enum" : [ "xsd:dateTime" ]
             }
-          }
+          },
+          "required" : [ "@type" ],
+          "additionalProperties" : false
         },
         "oslc:modifiedBy" : {
           "type" : "object",
@@ -197,7 +213,9 @@
               "type" : "string",
               "enum" : [ "@id" ]
             }
-          }
+          },
+          "required" : [ "@type" ],
+          "additionalProperties" : false
         },
         "skos:notation" : {
           "type" : "object",
@@ -206,7 +224,9 @@
               "type" : "string",
               "enum" : [ "xsd:string" ]
             }
-          }
+          },
+          "required" : [ "@type" ],
+          "additionalProperties" : false
         },
         "Data File Titles" : {
           "enum" : [ "http://purl.org/radx-terms/metadata-terms/titleDescriptor" ]
@@ -402,6 +422,10 @@
           "@context" : {
             "type" : "object",
             "properties" : {
+              "_annotations" : {
+                "type" : "string",
+                "enum" : [ "@nest" ]
+              },
               "Title" : {
                 "enum" : [ "http://purl.org/radx-terms/metadata-terms/title" ]
               },
@@ -429,6 +453,32 @@
               },
               "uniqueItems" : true
             } ]
+          },
+          "_annotations" : {
+            "type" : "object",
+            "patternProperties" : {
+              "^.+$" : {
+                "oneOf" : [ {
+                  "type" : "object",
+                  "properties" : {
+                    "@id" : {
+                      "type" : "string",
+                      "format" : "uri"
+                    }
+                  },
+                  "additionalProperties" : false
+                }, {
+                  "type" : "object",
+                  "properties" : {
+                    "@value" : {
+                      "type" : [ "string", "number", "boolean", "null" ]
+                    }
+                  },
+                  "additionalProperties" : false
+                } ]
+              }
+            },
+            "additionalProperties" : false
           },
           "Title" : {
             "@id" : "https://repo.metadatacenter.org/template-fields/ae10d0fa-e2c8-4536-b9ea-d3fb4408b9c7",
@@ -1140,6 +1190,10 @@
         "@context" : {
           "type" : "object",
           "properties" : {
+            "_annotations" : {
+              "type" : "string",
+              "enum" : [ "@nest" ]
+            },
             "Identifier" : {
               "enum" : [ "http://purl.org/radx-terms/metadata-terms/identifier" ]
             },
@@ -1176,6 +1230,32 @@
             },
             "uniqueItems" : true
           } ]
+        },
+        "_annotations" : {
+          "type" : "object",
+          "patternProperties" : {
+            "^.+$" : {
+              "oneOf" : [ {
+                "type" : "object",
+                "properties" : {
+                  "@id" : {
+                    "type" : "string",
+                    "format" : "uri"
+                  }
+                },
+                "additionalProperties" : false
+              }, {
+                "type" : "object",
+                "properties" : {
+                  "@value" : {
+                    "type" : [ "string", "number", "boolean", "null" ]
+                  }
+                },
+                "additionalProperties" : false
+              } ]
+            }
+          },
+          "additionalProperties" : false
         },
         "Identifier" : {
           "@id" : "https://repo.metadatacenter.org/template-fields/2816a842-91cd-4b22-97b6-46fd18326450",
@@ -1637,6 +1717,10 @@
         "@context" : {
           "type" : "object",
           "properties" : {
+            "_annotations" : {
+              "type" : "string",
+              "enum" : [ "@nest" ]
+            },
             "Primary Language" : {
               "enum" : [ "http://purl.org/radx-terms/metadata-terms/primaryLanguage" ]
             },
@@ -1664,6 +1748,32 @@
             },
             "uniqueItems" : true
           } ]
+        },
+        "_annotations" : {
+          "type" : "object",
+          "patternProperties" : {
+            "^.+$" : {
+              "oneOf" : [ {
+                "type" : "object",
+                "properties" : {
+                  "@id" : {
+                    "type" : "string",
+                    "format" : "uri"
+                  }
+                },
+                "additionalProperties" : false
+              }, {
+                "type" : "object",
+                "properties" : {
+                  "@value" : {
+                    "type" : [ "string", "number", "boolean", "null" ]
+                  }
+                },
+                "additionalProperties" : false
+              } ]
+            }
+          },
+          "additionalProperties" : false
         },
         "Primary Language" : {
           "@id" : "https://repo.metadatacenter.org/template-fields/8e8ddbb7-937c-40ac-bf74-add0b4f86945",
@@ -2872,6 +2982,10 @@
           "@context" : {
             "type" : "object",
             "properties" : {
+              "_annotations" : {
+                "type" : "string",
+                "enum" : [ "@nest" ]
+              },
               "Subject Identifier" : {
                 "enum" : [ "http://purl.org/radx-terms/metadata-terms/subjectIdentifier" ]
               },
@@ -2902,6 +3016,32 @@
               },
               "uniqueItems" : true
             } ]
+          },
+          "_annotations" : {
+            "type" : "object",
+            "patternProperties" : {
+              "^.+$" : {
+                "oneOf" : [ {
+                  "type" : "object",
+                  "properties" : {
+                    "@id" : {
+                      "type" : "string",
+                      "format" : "uri"
+                    }
+                  },
+                  "additionalProperties" : false
+                }, {
+                  "type" : "object",
+                  "properties" : {
+                    "@value" : {
+                      "type" : [ "string", "number", "boolean", "null" ]
+                    }
+                  },
+                  "additionalProperties" : false
+                } ]
+              }
+            },
+            "additionalProperties" : false
           },
           "Subject Identifier" : {
             "@id" : "https://repo.metadatacenter.org/template-fields/32fa8756-3a87-400c-b268-b9103756246f",
@@ -3222,6 +3362,10 @@
           "@context" : {
             "type" : "object",
             "properties" : {
+              "_annotations" : {
+                "type" : "string",
+                "enum" : [ "@nest" ]
+              },
               "Description" : {
                 "enum" : [ "http://purl.org/radx-terms/metadata-terms/description" ]
               },
@@ -3252,6 +3396,32 @@
               },
               "uniqueItems" : true
             } ]
+          },
+          "_annotations" : {
+            "type" : "object",
+            "patternProperties" : {
+              "^.+$" : {
+                "oneOf" : [ {
+                  "type" : "object",
+                  "properties" : {
+                    "@id" : {
+                      "type" : "string",
+                      "format" : "uri"
+                    }
+                  },
+                  "additionalProperties" : false
+                }, {
+                  "type" : "object",
+                  "properties" : {
+                    "@value" : {
+                      "type" : [ "string", "number", "boolean", "null" ]
+                    }
+                  },
+                  "additionalProperties" : false
+                } ]
+              }
+            },
+            "additionalProperties" : false
           },
           "Description" : {
             "@id" : "https://repo.metadatacenter.org/template-fields/025d98db-65a9-4ba7-a8d2-ac0004877f5a",
@@ -4068,6 +4238,10 @@
         "@context" : {
           "type" : "object",
           "properties" : {
+            "_annotations" : {
+              "type" : "string",
+              "enum" : [ "@nest" ]
+            },
             "Data Dictionary File Name" : {
               "enum" : [ "http://purl.org/radx-terms/metadata-terms/dataDictionaryFileName" ]
             }
@@ -4092,6 +4266,32 @@
             },
             "uniqueItems" : true
           } ]
+        },
+        "_annotations" : {
+          "type" : "object",
+          "patternProperties" : {
+            "^.+$" : {
+              "oneOf" : [ {
+                "type" : "object",
+                "properties" : {
+                  "@id" : {
+                    "type" : "string",
+                    "format" : "uri"
+                  }
+                },
+                "additionalProperties" : false
+              }, {
+                "type" : "object",
+                "properties" : {
+                  "@value" : {
+                    "type" : [ "string", "number", "boolean", "null" ]
+                  }
+                },
+                "additionalProperties" : false
+              } ]
+            }
+          },
+          "additionalProperties" : false
         },
         "Data Dictionary File Name" : {
           "@id" : "https://repo.metadatacenter.org/template-fields/28a88124-123a-4b47-ab1f-3362de8129c9",
@@ -4247,6 +4447,10 @@
           "@context" : {
             "type" : "object",
             "properties" : {
+              "_annotations" : {
+                "type" : "string",
+                "enum" : [ "@nest" ]
+              },
               "Creator Type" : {
                 "enum" : [ "http://purl.org/radx-terms/metadata-terms/creatorType" ]
               },
@@ -4301,6 +4505,32 @@
               },
               "uniqueItems" : true
             } ]
+          },
+          "_annotations" : {
+            "type" : "object",
+            "patternProperties" : {
+              "^.+$" : {
+                "oneOf" : [ {
+                  "type" : "object",
+                  "properties" : {
+                    "@id" : {
+                      "type" : "string",
+                      "format" : "uri"
+                    }
+                  },
+                  "additionalProperties" : false
+                }, {
+                  "type" : "object",
+                  "properties" : {
+                    "@value" : {
+                      "type" : [ "string", "number", "boolean", "null" ]
+                    }
+                  },
+                  "additionalProperties" : false
+                } ]
+              }
+            },
+            "additionalProperties" : false
           },
           "Creator Type" : {
             "@id" : "https://repo.metadatacenter.org/template-fields/8b2d97aa-b0c0-493b-85bf-7de1edb5c99b",
@@ -5319,6 +5549,10 @@
           "@context" : {
             "type" : "object",
             "properties" : {
+              "_annotations" : {
+                "type" : "string",
+                "enum" : [ "@nest" ]
+              },
               "Related Resource Identifier" : {
                 "enum" : [ "http://purl.org/radx-terms/metadata-terms/relatedResourceIdentifier" ]
               },
@@ -5355,6 +5589,32 @@
               },
               "uniqueItems" : true
             } ]
+          },
+          "_annotations" : {
+            "type" : "object",
+            "patternProperties" : {
+              "^.+$" : {
+                "oneOf" : [ {
+                  "type" : "object",
+                  "properties" : {
+                    "@id" : {
+                      "type" : "string",
+                      "format" : "uri"
+                    }
+                  },
+                  "additionalProperties" : false
+                }, {
+                  "type" : "object",
+                  "properties" : {
+                    "@value" : {
+                      "type" : [ "string", "number", "boolean", "null" ]
+                    }
+                  },
+                  "additionalProperties" : false
+                } ]
+              }
+            },
+            "additionalProperties" : false
           },
           "Related Resource Identifier" : {
             "@id" : "https://repo.metadatacenter.org/template-fields/3f1608e4-a484-4b70-a64f-7878338e55ce",
@@ -5873,6 +6133,10 @@
           "@context" : {
             "type" : "object",
             "properties" : {
+              "_annotations" : {
+                "type" : "string",
+                "enum" : [ "@nest" ]
+              },
               "Contributor Type" : {
                 "enum" : [ "http://purl.org/radx-terms/metadata-terms/contributorType" ]
               },
@@ -5927,6 +6191,32 @@
               },
               "uniqueItems" : true
             } ]
+          },
+          "_annotations" : {
+            "type" : "object",
+            "patternProperties" : {
+              "^.+$" : {
+                "oneOf" : [ {
+                  "type" : "object",
+                  "properties" : {
+                    "@id" : {
+                      "type" : "string",
+                      "format" : "uri"
+                    }
+                  },
+                  "additionalProperties" : false
+                }, {
+                  "type" : "object",
+                  "properties" : {
+                    "@value" : {
+                      "type" : [ "string", "number", "boolean", "null" ]
+                    }
+                  },
+                  "additionalProperties" : false
+                } ]
+              }
+            },
+            "additionalProperties" : false
           },
           "Contributor Type" : {
             "@id" : "https://repo.metadatacenter.org/template-fields/bf9e27bc-48f3-4afa-8e32-20258bcf0662",
@@ -6939,6 +7229,10 @@
           "@context" : {
             "type" : "object",
             "properties" : {
+              "_annotations" : {
+                "type" : "string",
+                "enum" : [ "@nest" ]
+              },
               "License Name" : {
                 "enum" : [ "http://purl.org/radx-terms/metadata-terms/licenseName" ]
               },
@@ -6966,6 +7260,32 @@
               },
               "uniqueItems" : true
             } ]
+          },
+          "_annotations" : {
+            "type" : "object",
+            "patternProperties" : {
+              "^.+$" : {
+                "oneOf" : [ {
+                  "type" : "object",
+                  "properties" : {
+                    "@id" : {
+                      "type" : "string",
+                      "format" : "uri"
+                    }
+                  },
+                  "additionalProperties" : false
+                }, {
+                  "type" : "object",
+                  "properties" : {
+                    "@value" : {
+                      "type" : [ "string", "number", "boolean", "null" ]
+                    }
+                  },
+                  "additionalProperties" : false
+                } ]
+              }
+            },
+            "additionalProperties" : false
           },
           "License Name" : {
             "@id" : "https://repo.metadatacenter.org/template-fields/65ba8339-b6e5-494a-ae68-d4f20135c753",
@@ -7212,6 +7532,10 @@
           "@context" : {
             "type" : "object",
             "properties" : {
+              "_annotations" : {
+                "type" : "string",
+                "enum" : [ "@nest" ]
+              },
               "Event Type" : {
                 "enum" : [ "http://purl.org/radx-terms/metadata-terms/eventType" ]
               },
@@ -7239,6 +7563,32 @@
               },
               "uniqueItems" : true
             } ]
+          },
+          "_annotations" : {
+            "type" : "object",
+            "patternProperties" : {
+              "^.+$" : {
+                "oneOf" : [ {
+                  "type" : "object",
+                  "properties" : {
+                    "@id" : {
+                      "type" : "string",
+                      "format" : "uri"
+                    }
+                  },
+                  "additionalProperties" : false
+                }, {
+                  "type" : "object",
+                  "properties" : {
+                    "@value" : {
+                      "type" : [ "string", "number", "boolean", "null" ]
+                    }
+                  },
+                  "additionalProperties" : false
+                } ]
+              }
+            },
+            "additionalProperties" : false
           },
           "Event Type" : {
             "@id" : "https://repo.metadatacenter.org/template-fields/7c7a8c59-f145-4409-a3c3-41dcccd1beef",
@@ -7495,6 +7845,10 @@
           "@context" : {
             "type" : "object",
             "properties" : {
+              "_annotations" : {
+                "type" : "string",
+                "enum" : [ "@nest" ]
+              },
               "PHS Identifier" : {
                 "enum" : [ "http://purl.org/radx-terms/metadata-terms/parentStudyPhsIdentifier" ]
               },
@@ -7534,6 +7888,32 @@
               },
               "uniqueItems" : true
             } ]
+          },
+          "_annotations" : {
+            "type" : "object",
+            "patternProperties" : {
+              "^.+$" : {
+                "oneOf" : [ {
+                  "type" : "object",
+                  "properties" : {
+                    "@id" : {
+                      "type" : "string",
+                      "format" : "uri"
+                    }
+                  },
+                  "additionalProperties" : false
+                }, {
+                  "type" : "object",
+                  "properties" : {
+                    "@value" : {
+                      "type" : [ "string", "number", "boolean", "null" ]
+                    }
+                  },
+                  "additionalProperties" : false
+                } ]
+              }
+            },
+            "additionalProperties" : false
           },
           "PHS Identifier" : {
             "@id" : "https://repo.metadatacenter.org/template-fields/536d17be-7517-41e4-8f0c-b9296f7fdcda",
@@ -8084,6 +8464,10 @@
           "@context" : {
             "type" : "object",
             "properties" : {
+              "_annotations" : {
+                "type" : "string",
+                "enum" : [ "@nest" ]
+              },
               "Award Title" : {
                 "enum" : [ "http://purl.org/radx-terms/metadata-terms/awardTitle" ]
               },
@@ -8123,6 +8507,32 @@
               },
               "uniqueItems" : true
             } ]
+          },
+          "_annotations" : {
+            "type" : "object",
+            "patternProperties" : {
+              "^.+$" : {
+                "oneOf" : [ {
+                  "type" : "object",
+                  "properties" : {
+                    "@id" : {
+                      "type" : "string",
+                      "format" : "uri"
+                    }
+                  },
+                  "additionalProperties" : false
+                }, {
+                  "type" : "object",
+                  "properties" : {
+                    "@value" : {
+                      "type" : [ "string", "number", "boolean", "null" ]
+                    }
+                  },
+                  "additionalProperties" : false
+                } ]
+              }
+            },
+            "additionalProperties" : false
           },
           "Award Title" : {
             "@id" : "https://repo.metadatacenter.org/template-fields/0673362b-9ae1-40f4-af95-a86b10867665",
@@ -8706,6 +9116,10 @@
           "@context" : {
             "type" : "object",
             "properties" : {
+              "_annotations" : {
+                "type" : "string",
+                "enum" : [ "@nest" ]
+              },
               "Distribution Publisher" : {
                 "enum" : [ "http://purl.org/radx-terms/metadata-terms/distributionPublisher" ]
               },
@@ -8763,6 +9177,32 @@
               },
               "uniqueItems" : true
             } ]
+          },
+          "_annotations" : {
+            "type" : "object",
+            "patternProperties" : {
+              "^.+$" : {
+                "oneOf" : [ {
+                  "type" : "object",
+                  "properties" : {
+                    "@id" : {
+                      "type" : "string",
+                      "format" : "uri"
+                    }
+                  },
+                  "additionalProperties" : false
+                }, {
+                  "type" : "object",
+                  "properties" : {
+                    "@value" : {
+                      "type" : [ "string", "number", "boolean", "null" ]
+                    }
+                  },
+                  "additionalProperties" : false
+                } ]
+              }
+            },
+            "additionalProperties" : false
           },
           "Distribution Publisher" : {
             "@id" : "https://repo.metadatacenter.org/template-fields/d6bab5ea-0004-4422-b2f1-615091fa19cb",
@@ -9753,6 +10193,10 @@
               "@context" : {
                 "type" : "object",
                 "properties" : {
+                  "_annotations" : {
+                    "type" : "string",
+                    "enum" : [ "@nest" ]
+                  },
                   "Data File Publication Date" : {
                     "enum" : [ "http://purl.org/radx-terms/metadata-terms/distributionPublicationDate" ]
                   },
@@ -9780,6 +10224,32 @@
                   },
                   "uniqueItems" : true
                 } ]
+              },
+              "_annotations" : {
+                "type" : "object",
+                "patternProperties" : {
+                  "^.+$" : {
+                    "oneOf" : [ {
+                      "type" : "object",
+                      "properties" : {
+                        "@id" : {
+                          "type" : "string",
+                          "format" : "uri"
+                        }
+                      },
+                      "additionalProperties" : false
+                    }, {
+                      "type" : "object",
+                      "properties" : {
+                        "@value" : {
+                          "type" : [ "string", "number", "boolean", "null" ]
+                        }
+                      },
+                      "additionalProperties" : false
+                    } ]
+                  }
+                },
+                "additionalProperties" : false
               },
               "Data File Publication Date" : {
                 "@id" : "https://repo.metadatacenter.org/template-fields/fe0d7fa3-34c8-4c99-b296-1c08991d0be7",
@@ -10009,6 +10479,10 @@
         "@context" : {
           "type" : "object",
           "properties" : {
+            "_annotations" : {
+              "type" : "string",
+              "enum" : [ "@nest" ]
+            },
             "Data Characteristics Table in HTML" : {
               "enum" : [ "http://purl.org/radx-terms/metadata-terms/dataCharacteristicsTableInHtml" ]
             },
@@ -10042,6 +10516,32 @@
             },
             "uniqueItems" : true
           } ]
+        },
+        "_annotations" : {
+          "type" : "object",
+          "patternProperties" : {
+            "^.+$" : {
+              "oneOf" : [ {
+                "type" : "object",
+                "properties" : {
+                  "@id" : {
+                    "type" : "string",
+                    "format" : "uri"
+                  }
+                },
+                "additionalProperties" : false
+              }, {
+                "type" : "object",
+                "properties" : {
+                  "@value" : {
+                    "type" : [ "string", "number", "boolean", "null" ]
+                  }
+                },
+                "additionalProperties" : false
+              } ]
+            }
+          },
+          "additionalProperties" : false
         },
         "Data Characteristics Table in HTML" : {
           "@id" : "https://repo.metadatacenter.org/template-fields/eee5bc70-3425-4b51-9f6f-b2b1031b62a1",
@@ -10397,6 +10897,10 @@
           "@context" : {
             "type" : "object",
             "properties" : {
+              "_annotations" : {
+                "type" : "string",
+                "enum" : [ "@nest" ]
+              },
               "Data Source Name" : {
                 "enum" : [ "http://purl.org/radx-terms/metadata-terms/dataSourceName" ]
               },
@@ -10427,6 +10931,32 @@
               },
               "uniqueItems" : true
             } ]
+          },
+          "_annotations" : {
+            "type" : "object",
+            "patternProperties" : {
+              "^.+$" : {
+                "oneOf" : [ {
+                  "type" : "object",
+                  "properties" : {
+                    "@id" : {
+                      "type" : "string",
+                      "format" : "uri"
+                    }
+                  },
+                  "additionalProperties" : false
+                }, {
+                  "type" : "object",
+                  "properties" : {
+                    "@value" : {
+                      "type" : [ "string", "number", "boolean", "null" ]
+                    }
+                  },
+                  "additionalProperties" : false
+                } ]
+              }
+            },
+            "additionalProperties" : false
           },
           "Data Source Name" : {
             "@id" : "https://repo.metadatacenter.org/template-fields/5f3b2c84-ce6e-466a-94ad-8bb0934add57",
@@ -10752,6 +11282,10 @@
           "@context" : {
             "type" : "object",
             "properties" : {
+              "_annotations" : {
+                "type" : "string",
+                "enum" : [ "@nest" ]
+              },
               "Data Stream Name" : {
                 "enum" : [ "http://purl.org/radx-terms/metadata-terms/dataStreamName" ]
               },
@@ -10788,6 +11322,32 @@
               },
               "uniqueItems" : true
             } ]
+          },
+          "_annotations" : {
+            "type" : "object",
+            "patternProperties" : {
+              "^.+$" : {
+                "oneOf" : [ {
+                  "type" : "object",
+                  "properties" : {
+                    "@id" : {
+                      "type" : "string",
+                      "format" : "uri"
+                    }
+                  },
+                  "additionalProperties" : false
+                }, {
+                  "type" : "object",
+                  "properties" : {
+                    "@value" : {
+                      "type" : [ "string", "number", "boolean", "null" ]
+                    }
+                  },
+                  "additionalProperties" : false
+                } ]
+              }
+            },
+            "additionalProperties" : false
           },
           "Data Stream Name" : {
             "@id" : "https://repo.metadatacenter.org/template-fields/70679474-42a7-4029-8fe1-1eaa4a361532",
@@ -11261,6 +11821,10 @@
           "@context" : {
             "type" : "object",
             "properties" : {
+              "_annotations" : {
+                "type" : "string",
+                "enum" : [ "@nest" ]
+              },
               "Process Name" : {
                 "enum" : [ "http://purl.org/radx-terms/metadata-terms/creationProcessName" ]
               },
@@ -11294,6 +11858,32 @@
               },
               "uniqueItems" : true
             } ]
+          },
+          "_annotations" : {
+            "type" : "object",
+            "patternProperties" : {
+              "^.+$" : {
+                "oneOf" : [ {
+                  "type" : "object",
+                  "properties" : {
+                    "@id" : {
+                      "type" : "string",
+                      "format" : "uri"
+                    }
+                  },
+                  "additionalProperties" : false
+                }, {
+                  "type" : "object",
+                  "properties" : {
+                    "@value" : {
+                      "type" : [ "string", "number", "boolean", "null" ]
+                    }
+                  },
+                  "additionalProperties" : false
+                } ]
+              }
+            },
+            "additionalProperties" : false
           },
           "Process Name" : {
             "@id" : "https://repo.metadatacenter.org/template-fields/5509975c-75d0-4c0f-8632-460d036a9460",
@@ -11655,6 +12245,10 @@
           "@context" : {
             "type" : "object",
             "properties" : {
+              "_annotations" : {
+                "type" : "string",
+                "enum" : [ "@nest" ]
+              },
               "Temporal Extent Minimum Value" : {
                 "enum" : [ "http://purl.org/radx-terms/metadata-terms/temporalExtentMinimumValue" ]
               },
@@ -11688,6 +12282,32 @@
               },
               "uniqueItems" : true
             } ]
+          },
+          "_annotations" : {
+            "type" : "object",
+            "patternProperties" : {
+              "^.+$" : {
+                "oneOf" : [ {
+                  "type" : "object",
+                  "properties" : {
+                    "@id" : {
+                      "type" : "string",
+                      "format" : "uri"
+                    }
+                  },
+                  "additionalProperties" : false
+                }, {
+                  "type" : "object",
+                  "properties" : {
+                    "@value" : {
+                      "type" : [ "string", "number", "boolean", "null" ]
+                    }
+                  },
+                  "additionalProperties" : false
+                } ]
+              }
+            },
+            "additionalProperties" : false
           },
           "Temporal Extent Minimum Value" : {
             "@id" : "https://repo.metadatacenter.org/template-fields/5b39f10c-0768-48e9-aaa3-e76b8094c8a1",
@@ -12051,6 +12671,10 @@
           "@context" : {
             "type" : "object",
             "properties" : {
+              "_annotations" : {
+                "type" : "string",
+                "enum" : [ "@nest" ]
+              },
               "Bounding Boxes" : {
                 "enum" : [ "http://purl.org/radx-terms/metadata-terms/boundingBoxDescriptor" ]
               },
@@ -12081,6 +12705,32 @@
               },
               "uniqueItems" : true
             } ]
+          },
+          "_annotations" : {
+            "type" : "object",
+            "patternProperties" : {
+              "^.+$" : {
+                "oneOf" : [ {
+                  "type" : "object",
+                  "properties" : {
+                    "@id" : {
+                      "type" : "string",
+                      "format" : "uri"
+                    }
+                  },
+                  "additionalProperties" : false
+                }, {
+                  "type" : "object",
+                  "properties" : {
+                    "@value" : {
+                      "type" : [ "string", "number", "boolean", "null" ]
+                    }
+                  },
+                  "additionalProperties" : false
+                } ]
+              }
+            },
+            "additionalProperties" : false
           },
           "Bounding Boxes" : {
             "type" : "array",
@@ -12135,6 +12785,10 @@
                 "@context" : {
                   "type" : "object",
                   "properties" : {
+                    "_annotations" : {
+                      "type" : "string",
+                      "enum" : [ "@nest" ]
+                    },
                     "Maximum Latitude" : {
                       "enum" : [ "http://purl.org/radx-terms/metadata-terms/maxLatitude" ]
                     },
@@ -12168,6 +12822,32 @@
                     },
                     "uniqueItems" : true
                   } ]
+                },
+                "_annotations" : {
+                  "type" : "object",
+                  "patternProperties" : {
+                    "^.+$" : {
+                      "oneOf" : [ {
+                        "type" : "object",
+                        "properties" : {
+                          "@id" : {
+                            "type" : "string",
+                            "format" : "uri"
+                          }
+                        },
+                        "additionalProperties" : false
+                      }, {
+                        "type" : "object",
+                        "properties" : {
+                          "@value" : {
+                            "type" : [ "string", "number", "boolean", "null" ]
+                          }
+                        },
+                        "additionalProperties" : false
+                      } ]
+                    }
+                  },
+                  "additionalProperties" : false
                 },
                 "Maximum Latitude" : {
                   "@id" : "https://repo.metadatacenter.org/template-fields/7d75c07e-cdaf-457c-aa56-0984c43a3f8f",
@@ -12527,6 +13207,10 @@
                 "@context" : {
                   "type" : "object",
                   "properties" : {
+                    "_annotations" : {
+                      "type" : "string",
+                      "enum" : [ "@nest" ]
+                    },
                     "Point Number" : {
                       "enum" : [ "http://purl.org/radx-terms/metadata-terms/pointNumber" ]
                     },
@@ -12557,6 +13241,32 @@
                     },
                     "uniqueItems" : true
                   } ]
+                },
+                "_annotations" : {
+                  "type" : "object",
+                  "patternProperties" : {
+                    "^.+$" : {
+                      "oneOf" : [ {
+                        "type" : "object",
+                        "properties" : {
+                          "@id" : {
+                            "type" : "string",
+                            "format" : "uri"
+                          }
+                        },
+                        "additionalProperties" : false
+                      }, {
+                        "type" : "object",
+                        "properties" : {
+                          "@value" : {
+                            "type" : [ "string", "number", "boolean", "null" ]
+                          }
+                        },
+                        "additionalProperties" : false
+                      } ]
+                    }
+                  },
+                  "additionalProperties" : false
                 },
                 "Point Number" : {
                   "@id" : "https://repo.metadatacenter.org/template-fields/c11586f3-6731-4f1c-a3ad-821ea08bfae8",
@@ -12845,6 +13555,10 @@
                 "@context" : {
                   "type" : "object",
                   "properties" : {
+                    "_annotations" : {
+                      "type" : "string",
+                      "enum" : [ "@nest" ]
+                    },
                     "Geopolitical region" : {
                       "enum" : [ "http://purl.org/radx-terms/metadata-terms/geographicalPlaceName" ]
                     }
@@ -12869,6 +13583,32 @@
                     },
                     "uniqueItems" : true
                   } ]
+                },
+                "_annotations" : {
+                  "type" : "object",
+                  "patternProperties" : {
+                    "^.+$" : {
+                      "oneOf" : [ {
+                        "type" : "object",
+                        "properties" : {
+                          "@id" : {
+                            "type" : "string",
+                            "format" : "uri"
+                          }
+                        },
+                        "additionalProperties" : false
+                      }, {
+                        "type" : "object",
+                        "properties" : {
+                          "@value" : {
+                            "type" : [ "string", "number", "boolean", "null" ]
+                          }
+                        },
+                        "additionalProperties" : false
+                      } ]
+                    }
+                  },
+                  "additionalProperties" : false
                 },
                 "Geopolitical region" : {
                   "type" : "array",
@@ -13030,6 +13770,10 @@
           "@context" : {
             "type" : "object",
             "properties" : {
+              "_annotations" : {
+                "type" : "string",
+                "enum" : [ "@nest" ]
+              },
               "Vertical Extent Minimum Value" : {
                 "enum" : [ "http://purl.org/radx-terms/metadata-terms/minElevation" ]
               },
@@ -13063,6 +13807,32 @@
               },
               "uniqueItems" : true
             } ]
+          },
+          "_annotations" : {
+            "type" : "object",
+            "patternProperties" : {
+              "^.+$" : {
+                "oneOf" : [ {
+                  "type" : "object",
+                  "properties" : {
+                    "@id" : {
+                      "type" : "string",
+                      "format" : "uri"
+                    }
+                  },
+                  "additionalProperties" : false
+                }, {
+                  "type" : "object",
+                  "properties" : {
+                    "@value" : {
+                      "type" : [ "string", "number", "boolean", "null" ]
+                    }
+                  },
+                  "additionalProperties" : false
+                } ]
+              }
+            },
+            "additionalProperties" : false
           },
           "Vertical Extent Minimum Value" : {
             "@id" : "https://repo.metadatacenter.org/template-fields/8bfab6d1-7896-4b7f-bdfc-f3f5b09ef098",
@@ -13446,6 +14216,10 @@
         "@context" : {
           "type" : "object",
           "properties" : {
+            "_annotations" : {
+              "type" : "string",
+              "enum" : [ "@nest" ]
+            },
             "Additional Commentary" : {
               "enum" : [ "http://purl.org/radx-terms/metadata-terms/auxiliaryMetadataCommentary" ]
             }
@@ -13473,6 +14247,32 @@
             },
             "uniqueItems" : true
           } ]
+        },
+        "_annotations" : {
+          "type" : "object",
+          "patternProperties" : {
+            "^.+$" : {
+              "oneOf" : [ {
+                "type" : "object",
+                "properties" : {
+                  "@id" : {
+                    "type" : "string",
+                    "format" : "uri"
+                  }
+                },
+                "additionalProperties" : false
+              }, {
+                "type" : "object",
+                "properties" : {
+                  "@value" : {
+                    "type" : [ "string", "number", "boolean", "null" ]
+                  }
+                },
+                "additionalProperties" : false
+              } ]
+            }
+          },
+          "additionalProperties" : false
         },
         "Data File Descriptive Key-Value Pairs" : {
           "type" : "array",

@@ -688,6 +688,19 @@ To normalize a JSON Schema file from a CEDAR template stored in a file:
 This will read a JSON-Schema-based template, render it as JSON Schema again, and write it into a file.
 
 
+## Annotation maps
+
+Annotation predicates must be absolute IRIs. A bare prefix and local name such as
+`rdfs:comment` is ambiguous without a prefix declaration. Use its full IRI instead.
+A nonempty annotation map requires `"_annotations": "@nest"` in the same object's JSON-LD
+context. Writers regenerate the term from the annotations. Readers accept older documents
+without it so an editor can correct them.
+
+In YAML, templates and template instances use `annotations`. An element occurrence uses
+`_annotations` because `annotations` is already a legal attribute group in that position.
+Both represent a map from predicate IRIs to a single `id` or `value`. A template must permit
+the annotation and context entries before an annotated occurrence can be saved.
+
 ## Exporting Instance RDF
 
 `RdfArtifactRenderer` accepts an instance and its template (or element schema). It completes sparse
@@ -698,6 +711,12 @@ RdfArtifactRenderer rdf = new RdfArtifactRenderer();
 String nquads = rdf.renderNQuads(templateSchemaArtifact, templateInstanceArtifact);
 String turtle = rdf.renderTurtle(templateSchemaArtifact, templateInstanceArtifact);
 ```
+
+For a standalone JSON-LD processor, use `RdfConverter.prepare(instanceJson, templateJson)`
+before expansion. A CEDAR field name containing a slash or a colon can require a local
+alias even when its context declares the correct property IRI. The prepared copy preserves
+that IRI. To export only annotations on schema definitions, pass
+`RdfConverter.schemaAnnotationGraph(schemaJson)` to `RdfConverter.toNQuads` or `toTurtle`.
 
 Both methods return text and leave the models unchanged. IRIs and string-valued typed literals keep
 their exact spelling; native JSON numbers use JSON-LD numeric serialization. No remote contexts are

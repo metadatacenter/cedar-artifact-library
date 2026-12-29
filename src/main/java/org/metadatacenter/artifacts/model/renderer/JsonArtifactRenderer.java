@@ -169,9 +169,8 @@ public class JsonArtifactRenderer implements ArtifactRenderer<ObjectNode> {
       rendering.put(JSON_SCHEMA_ADDITIONAL_PROPERTIES, false);
     }
 
-    if (templateSchemaArtifact.annotations().isPresent()) {
-      rendering.put(ANNOTATIONS, renderAnnotations(templateSchemaArtifact.annotations().get()));
-    }
+    templateSchemaArtifact.annotations().filter(a -> !a.isEmpty())
+      .ifPresent(a -> rendering.put(ANNOTATIONS, renderAnnotations(a)));
 
     // TODO Think about moving this to renderTemplateSchemaArtifactPropertiesJsonSchemaSpecification above
     addChildSchemas(templateSchemaArtifact, rendering);
@@ -190,7 +189,7 @@ public class JsonArtifactRenderer implements ArtifactRenderer<ObjectNode> {
 
     rendering.put(JSON_SCHEMA_SCHEMA, renderUri(JSON_SCHEMA_SCHEMA_URI));
 
-    addSchemaExtensions(templateSchemaArtifact, rendering);
+    addAnnotationsNest(templateSchemaArtifact.annotations(), (ObjectNode) rendering.get(JSON_LD_CONTEXT));
     return rendering;
   }
 
@@ -263,9 +262,8 @@ public class JsonArtifactRenderer implements ArtifactRenderer<ObjectNode> {
       rendering.withArray(JSON_SCHEMA_REQUIRED).add(childKey);
     }
 
-    if (elementSchemaArtifact.annotations().isPresent()) {
-      rendering.put(ANNOTATIONS, renderAnnotations(elementSchemaArtifact.annotations().get()));
-    }
+    elementSchemaArtifact.annotations().filter(a -> !a.isEmpty())
+      .ifPresent(a -> rendering.put(ANNOTATIONS, renderAnnotations(a)));
 
     addChildSchemas(elementSchemaArtifact, rendering);
 
@@ -303,7 +301,7 @@ public class JsonArtifactRenderer implements ArtifactRenderer<ObjectNode> {
 
     rendering.put(JSON_SCHEMA_SCHEMA, renderUri(JSON_SCHEMA_SCHEMA_URI));
 
-    addSchemaExtensions(elementSchemaArtifact, rendering);
+    addAnnotationsNest(elementSchemaArtifact.annotations(), (ObjectNode) rendering.get(JSON_LD_CONTEXT));
     return rendering;
   }
 
@@ -478,11 +476,10 @@ public class JsonArtifactRenderer implements ArtifactRenderer<ObjectNode> {
       rendering.set(ValueConstraintModel.JSON_VALUE_CONSTRAINT_REF,
         renderValueConstraintReference(fieldKey, fieldSchemaArtifact.valueConstraintBinding().get()));
 
-    if (fieldSchemaArtifact.annotations().isPresent()) {
-      rendering.put(ANNOTATIONS, renderAnnotations(fieldSchemaArtifact.annotations().get()));
-    }
+    fieldSchemaArtifact.annotations().filter(a -> !a.isEmpty())
+      .ifPresent(a -> rendering.put(ANNOTATIONS, renderAnnotations(a)));
 
-    addSchemaExtensions(fieldSchemaArtifact, rendering);
+    addAnnotationsNest(fieldSchemaArtifact.annotations(), (ObjectNode) rendering.get(JSON_LD_CONTEXT));
     // An attribute-value field is a list by nature, so it is always wrapped; the bounds are the
     // model's, as for any other repeated child. Writing a fixed 0 and no maximum lost the ones an
     // author stated.
@@ -531,10 +528,11 @@ public class JsonArtifactRenderer implements ArtifactRenderer<ObjectNode> {
     ObjectNode rendering = renderParentInstanceArtifact(templateInstanceArtifact);
 
     rendering.put(JSON_LD_CONTEXT, renderTemplateInstanceArtifactContextJsonLdSpecification());
+    // An instance's nesting term follows the standard terms and precedes its child property mappings.
+    addAnnotationsNest(templateInstanceArtifact.annotations(), (ObjectNode) rendering.get(JSON_LD_CONTEXT));
 
-    if (templateInstanceArtifact.annotations().isPresent()) {
-      rendering.put(ANNOTATIONS, renderAnnotations(templateInstanceArtifact.annotations().get()));
-    }
+    templateInstanceArtifact.annotations().filter(a -> !a.isEmpty())
+      .ifPresent(a -> rendering.put(ANNOTATIONS, renderAnnotations(a)));
 
     // Emit the @context child property mappings the instance carries, and only those. An instance
     // read from the YAML exchange form carries none — that form leaves them out, because they are
@@ -544,8 +542,9 @@ public class JsonArtifactRenderer implements ArtifactRenderer<ObjectNode> {
     // where it was required, and carried a fabricated mapping where it was not.
     if (!templateInstanceArtifact.jsonLdContext().isEmpty()) {
       for (var propertyMapping : templateInstanceArtifact.jsonLdContext().entrySet())
-        rendering.withObject("/" + JSON_LD_CONTEXT)
-          .put(propertyMapping.getKey(), renderUri(propertyMapping.getValue()));
+        if (!ANNOTATIONS.equals(propertyMapping.getKey()))
+          rendering.withObject("/" + JSON_LD_CONTEXT)
+            .put(propertyMapping.getKey(), renderUri(propertyMapping.getValue()));
     }
 
     rendering.put(SCHEMA_IS_BASED_ON, renderUri(templateInstanceArtifact.isBasedOn()));
@@ -618,19 +617,14 @@ public class JsonArtifactRenderer implements ArtifactRenderer<ObjectNode> {
   public ObjectNode renderElementInstanceArtifact(ElementInstanceArtifact elementInstanceArtifact) {
     ObjectNode rendering = renderParentInstanceArtifact(elementInstanceArtifact);
 
-    if (!elementInstanceArtifact.jsonLdContext().isEmpty()) {
-      rendering.put(JSON_LD_CONTEXT, MAPPER.createObjectNode());
-      for (var propertyMapping : elementInstanceArtifact.jsonLdContext().entrySet())
-        rendering.withObject("/" + JSON_LD_CONTEXT)
-          .put(propertyMapping.getKey(), renderUri(propertyMapping.getValue()));
-    } else {
-      // No carried context: the YAML exchange form leaves the child property mappings out, and they
-      // are the schema's to supply, through the overload that takes it, rather than this renderer's
-      // to invent. The @context is still what classifies a nested object as an element instance on
-      // read (a field value carries none), so it is emitted, empty — an all-empty element instance
-      // must stay an element across the JSON round trip.
-      rendering.put(JSON_LD_CONTEXT, MAPPER.createObjectNode());
-    }
+    // Even an empty context distinguishes a nested element from a field on read.
+    ObjectNode context = rendering.putObject(JSON_LD_CONTEXT);
+    addAnnotationsNest(elementInstanceArtifact.annotations(), context);
+    elementInstanceArtifact.annotations().filter(a -> !a.isEmpty())
+      .ifPresent(a -> rendering.put(ANNOTATIONS, renderAnnotations(a)));
+    for (var mapping : elementInstanceArtifact.jsonLdContext().entrySet())
+      if (!ANNOTATIONS.equals(mapping.getKey()))
+        context.put(mapping.getKey(), renderUri(mapping.getValue()));
 
     if (elementInstanceArtifact.createdOn().isPresent()) {
       rendering.put(PAV_CREATED_ON, renderOffsetDateTime(elementInstanceArtifact.createdOn().get()));
@@ -1044,12 +1038,5 @@ public class JsonArtifactRenderer implements ArtifactRenderer<ObjectNode> {
     rendering.put(ValueConstraintModel.REFERENCE_ID, binding.reference().id().toString());
     rendering.put(ValueConstraintModel.REFERENCE_VERSION, binding.reference().version().toString());
     return rendering;
-  }
-
-  private void addSchemaExtensions(SchemaArtifact artifact, ObjectNode rendering) {
-    if (artifact.extensions().isEmpty()) return;
-    ObjectNode context = (ObjectNode) rendering.get("@context");
-    artifact.extensions().prefixes().forEach((key, value) -> context.put(key, value.toString()));
-    rendering.setAll(artifact.extensions().properties());
   }
 }

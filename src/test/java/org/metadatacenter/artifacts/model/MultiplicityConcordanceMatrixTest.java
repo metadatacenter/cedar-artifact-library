@@ -84,7 +84,7 @@ public class MultiplicityConcordanceMatrixTest {
   private record Kind(String name, boolean byNature, boolean canBeSingle) {
     ChildSchemaArtifact build(boolean multiple, Optional<Integer> min, Optional<Integer> max) {
       if (name.equals("element")) {
-        var element = ElementSchemaArtifact.builder().withName("Child")
+        var element = ElementSchemaArtifact.builder().withName("Child").withPropertyUri(URI.create("https://example.org/properties/child"))
             .withJsonLdId(URI.create("https://example.org/elements/child"))
             .withFieldSchema("text", TextField.builder().withName("Text").build())
             .withIsMultiple(multiple);
@@ -121,7 +121,7 @@ public class MultiplicityConcordanceMatrixTest {
     if (container.equals("template")) {
       add(template, CHILD, child);
     } else {
-      var group = ElementSchemaArtifact.builder().withName("Group")
+      var group = ElementSchemaArtifact.builder().withName("Group").withPropertyUri(URI.create("https://example.org/properties/group"))
           .withJsonLdId(URI.create("https://example.org/elements/group"));
       if (child instanceof ElementSchemaArtifact element) group.withElementSchema(CHILD, element);
       else group.withFieldSchema(CHILD, (org.metadatacenter.artifacts.model.core.FieldSchemaArtifact) child);

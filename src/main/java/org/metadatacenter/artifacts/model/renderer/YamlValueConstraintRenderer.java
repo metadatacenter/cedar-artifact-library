@@ -81,7 +81,7 @@ public final class YamlValueConstraintRenderer
       artifact.lastUpdatedOn().ifPresent(time -> rendering.put(MODIFIED_ON, TimestampPolicy.format(time)));
       artifact.modifiedBy().ifPresent(uri -> rendering.put(MODIFIED_BY, uri.toString()));
     }
-    artifact.annotations().ifPresent(annotations -> {
+    artifact.annotations().filter(a -> !a.isEmpty()).ifPresent(annotations -> {
       LinkedHashMap<String, Object> annotationsRendering = new LinkedHashMap<>();
       for (Map.Entry<String, AnnotationValue> entry : annotations.annotations().entrySet()) {
         LinkedHashMap<String, Object> body = new LinkedHashMap<>();
@@ -93,14 +93,6 @@ public final class YamlValueConstraintRenderer
       }
       rendering.put(ANNOTATIONS, annotationsRendering);
     });
-    if (!artifact.extensions().isEmpty()) {
-      var extensions = new LinkedHashMap<String, Object>();
-      var prefixes = new LinkedHashMap<String, String>();
-      artifact.extensions().prefixes().forEach((key, iri) -> prefixes.put(key, iri.toString()));
-      extensions.put("prefixes", prefixes);
-      extensions.put("properties", Map.of());
-      rendering.put("extensions", extensions);
-    }
     return rendering;
   }
 

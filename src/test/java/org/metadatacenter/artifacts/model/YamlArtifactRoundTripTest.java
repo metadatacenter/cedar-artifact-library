@@ -323,7 +323,7 @@ public class YamlArtifactRoundTripTest
       .withJsonLdId(URI.create("https://repo.metadatacenter.org/template-elements/address"))
       .withIdentifier("ADDR-1").withHeader("Postal address").withFooter("End of address")
       .withPreferredLabel("Address").withAlternateLabels(List.of("Mailing address", "Location"))
-      .withAnnotations(Annotations.builder().withLiteralAnnotation("rdfs:comment", "a postal address").build())
+      .withAnnotations(Annotations.builder().withLiteralAnnotation("http://www.w3.org/2000/01/rdf-schema#comment", "a postal address").build())
       .withFieldSchema(TextField.builder().withName("Street").build()).build();
     TemplateSchemaArtifact original = TemplateSchemaArtifact.builder().withName("Study")
       .withElementSchema(address).build();
@@ -360,7 +360,7 @@ public class YamlArtifactRoundTripTest
   @Test public void testRoundTripTemplateWithAnnotations()
   {
     Annotations annotations = Annotations.builder()
-      .withLiteralAnnotation("Preferred Ontology", "DOID")
+      .withLiteralAnnotation("https://example.org/preferred-ontology", "DOID")
       .withIriAnnotation("https://datacite.com/doi", URI.create("https://doi.org/10.82658/8vc1-abcd"))
       .build();
     TemplateSchemaArtifact original = TemplateSchemaArtifact.builder().withName("Study")
@@ -370,7 +370,8 @@ public class YamlArtifactRoundTripTest
 
   @Test public void testRoundTripFieldWithAnnotations()
   {
-    Annotations annotations = Annotations.builder().withLiteralAnnotation("source", "manual").build();
+    Annotations annotations =
+      Annotations.builder().withLiteralAnnotation("https://example.org/source", "manual").build();
     TextField original = TextField.builder().withName("Study ID").withAnnotations(annotations).build();
     roundTripField(original);
   }
@@ -378,8 +379,8 @@ public class YamlArtifactRoundTripTest
   @Test public void testRoundTripElementWithAnnotations()
   {
     Annotations annotations = Annotations.builder()
-      .withLiteralAnnotation("rdfs:comment", "a postal address")
-      .withIriAnnotation("skos:exactMatch", URI.create("https://example.org/term/1"))
+      .withLiteralAnnotation("http://www.w3.org/2000/01/rdf-schema#comment", "a postal address")
+      .withIriAnnotation("http://www.w3.org/2004/02/skos/core#exactMatch", URI.create("https://example.org/term/1"))
       .build();
     ElementSchemaArtifact original = ElementSchemaArtifact.builder().withName("Address")
       .withAnnotations(annotations).build();
@@ -535,7 +536,8 @@ public class YamlArtifactRoundTripTest
 
   @Test public void testRoundTripTemplateInstanceWithAnnotations()
   {
-    Annotations annotations = Annotations.builder().withLiteralAnnotation("source", "import").build();
+    Annotations annotations =
+      Annotations.builder().withLiteralAnnotation("https://example.org/source", "import").build();
     TemplateInstanceArtifact original = TemplateInstanceArtifact.builder().withName("SDY232")
       .withIsBasedOn(URI.create("https://repo.metadatacenter.org/templates/abc"))
       .withAnnotations(annotations).build();

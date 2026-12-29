@@ -227,6 +227,7 @@ public class RuleConcordanceMatrixTest {
     var nested = ElementInstanceArtifact.builder().withJsonLdId(URI.create(OCCURRENCE))
         .withJsonLdContextEntry("slotelementchild", URI.create(property("slotelementchild")))
         .withSingleInstanceFieldInstance("slotelementchild", TextFieldInstance.builder().withValue("nested").build())
+        .withJsonLdContextEntry("slotnestedattr", URI.create(property("slotnestedattr")))
         .withAttributeValueFieldGroup("slotelementav", attributes("slotnestedattr")).build();
     var instance = TemplateInstanceArtifact.builder().withName("Rules instance").withJsonLdId(URI.create(INSTANCE_ID))
         .withIsBasedOn(URI.create(TEMPLATE_ID)).withJsonLdContextEntry("slotchild", URI.create(PROPERTY))
@@ -235,6 +236,8 @@ public class RuleConcordanceMatrixTest {
         .withJsonLdContextEntry("link", URI.create(property("link")))
         .withSingleInstanceFieldInstance("slotchild", TextFieldInstance.builder().withValue("text").build())
         .withSingleInstanceElementInstance("group", nested)
+        .withJsonLdContextEntry("slotattr", URI.create(property("slotattr")))
+        .withJsonLdContextEntry("slotattrtwo", URI.create(property("slotattrtwo")))
         .withAttributeValueFieldGroup("slotav", attributes("slotattr", "slotattrtwo"))
         .withSingleInstanceFieldInstance("term", ControlledTermFieldInstance.builder().build())
         .withSingleInstanceFieldInstance("link", LinkFieldInstance.builder().withValue(URI.create(VALUE_IRI)).build())
@@ -242,6 +245,7 @@ public class RuleConcordanceMatrixTest {
     var elementInstance = ElementInstanceArtifact.builder().withJsonLdId(URI.create(ELEMENT_INSTANCE_ID))
         .withJsonLdContextEntry("slotchild", URI.create(property("element-text")))
         .withSingleInstanceFieldInstance("slotchild", TextFieldInstance.builder().withValue("text").build())
+        .withJsonLdContextEntry("slotelementattr", URI.create(property("slotelementattr")))
         .withAttributeValueFieldGroup("slotav", attributes("slotelementattr")).build();
 
     var yaml = new YamlArtifactRenderer(false);

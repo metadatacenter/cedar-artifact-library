@@ -29,7 +29,6 @@ import org.metadatacenter.artifacts.model.core.ReservedNames.AttributeValueField
 import org.metadatacenter.artifacts.model.core.RichTextField;
 import org.metadatacenter.artifacts.model.core.RorField;
 import org.metadatacenter.artifacts.model.core.RridField;
-import org.metadatacenter.artifacts.model.core.SchemaExtensions;
 import org.metadatacenter.artifacts.model.core.SectionBreakField;
 import org.metadatacenter.artifacts.model.core.Status;
 import org.metadatacenter.artifacts.model.core.TemplateSchemaArtifact;
@@ -129,7 +128,6 @@ final class SchemaGenerator
     values.sometimes(6, values::text, template::withFooter);
     values.sometimes(6, this::instanceTypes, template::withInstanceJsonLdTypes);
     values.sometimes(6, values::annotations, template::withAnnotations);
-    values.sometimes(8, this::extensions, template::withExtensions);
     children(AttributeValueFieldParent.TEMPLATE, 0, new ChildSetter(template::withFieldSchema,
       template::withFieldSchema, template::withFieldSchema, template::withElementSchema, template::withElementSchema,
       template::withElementSchema));
@@ -171,7 +169,6 @@ final class SchemaGenerator
     values.sometimes(6, values::text, element::withFooter);
     values.sometimes(6, this::instanceTypes, element::withInstanceJsonLdTypes);
     values.sometimes(6, values::annotations, element::withAnnotations);
-    values.sometimes(8, this::extensions, element::withExtensions);
     if (nested) {
       values.sometimes(4, values::iri, element::withPropertyUri);
       multiplicity(element::withIsMultiple, element::withMinItems, element::withMaxItems);
@@ -265,7 +262,6 @@ final class SchemaGenerator
     values.sometimes(6, values::text, field::withPreferredLabel);
     values.sometimes(6, this::distinctTexts, field::withAlternateLabels);
     values.sometimes(6, values::annotations, field::withAnnotations);
-    values.sometimes(10, this::extensions, field::withExtensions);
     return field;
   }
 
@@ -677,28 +673,5 @@ final class SchemaGenerator
         types.add(type);
     }
     return types;
-  }
-
-  private SchemaExtensions extensions()
-  {
-    LinkedHashMap<String, URI> prefixes = new LinkedHashMap<>();
-    prefixes.put("ex", URI.create("https://example.org/ns#"));
-    ObjectNode properties = JsonNodeFactory.instance.objectNode();
-    do
-      properties.set("ex:" + choices.pick(List.of("note", "rank", "a.b")), extensionValue(0));
-    while (choices.chance(3));
-    return new SchemaExtensions(prefixes, properties);
-  }
-
-  private JsonNode extensionValue(int depth)
-  {
-    JsonNodeFactory json = JsonNodeFactory.instance;
-    return switch (choices.below(depth < 2 ? 5 : 3)) {
-      case 1 -> json.booleanNode(choices.chance(2));
-      case 2 -> json.numberNode(choices.below(1000));
-      case 3 -> json.arrayNode().add(extensionValue(depth + 1));
-      case 4 -> json.objectNode().set(values.text(), extensionValue(depth + 1));
-      default -> json.textNode(values.text());
-    };
   }
 }

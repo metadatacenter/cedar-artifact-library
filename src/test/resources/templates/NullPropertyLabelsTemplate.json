@@ -1033,9 +1033,6 @@
           "description": "The protocol template defines and annotates protocol documents that are to be linked to study, subjects, biological samples or experiments.",
           "pav:lastUpdatedOn": "2017-07-13T12:37:48-07:00",
           "pav:createdOn": "2017-07-13T12:37:48-07:00",
-          "_valueConstraints": {
-            "requiredValue": false
-          },
           "bibo:status": "bibo:draft",
           "schema:schemaVersion": "1.6.0",
           "pav:version": "0.0.1",

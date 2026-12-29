@@ -60,12 +60,6 @@ public abstract sealed class FieldSchemaArtifactBuilder<SELF extends FieldSchema
   protected @Nullable FieldUi fieldUi;
   protected Optional<ValueConstraints> valueConstraints = Optional.empty();
   protected Optional<Annotations> annotations = Optional.empty();
-  protected SchemaExtensions extensions = SchemaExtensions.empty();
-
-  public SELF withExtensions(SchemaExtensions extensions) {
-    this.extensions = java.util.Objects.requireNonNull(extensions);
-    return self();
-  }
 
   static public FieldSchemaArtifactBuilder builder(FieldSchemaArtifact fieldSchemaArtifact) {
     return switch (fieldSchemaArtifact) {
@@ -143,7 +137,6 @@ public abstract sealed class FieldSchemaArtifactBuilder<SELF extends FieldSchema
     this.fieldUi = fieldSchemaArtifact.fieldUi();
     this.valueConstraints = fieldSchemaArtifact.valueConstraints();
     this.annotations = fieldSchemaArtifact.annotations();
-    this.extensions = fieldSchemaArtifact.extensions();
   }
 
   /**

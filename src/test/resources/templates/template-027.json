@@ -24,7 +24,8 @@
     },
     "oslc:modifiedBy" : {
       "@type" : "@id"
-    }
+    },
+    "_annotations" : "@nest"
   },
   "type" : "object",
   "title" : "Template 36 template schema",
