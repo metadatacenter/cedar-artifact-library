@@ -5,7 +5,6 @@ import com.fasterxml.jackson.databind.ObjectMapper;
 import com.fasterxml.jackson.databind.node.ArrayNode;
 import com.fasterxml.jackson.databind.node.ObjectNode;
 import com.sun.net.httpserver.HttpServer;
-import org.junit.jupiter.api.Assumptions;
 import org.junit.jupiter.api.Tag;
 import org.junit.jupiter.api.Test;
 import org.junit.jupiter.api.io.TempDir;
@@ -27,18 +26,10 @@ class FhirValueSetDirectoryImporterTest
 {
   private static final ObjectMapper JSON = new ObjectMapper();
 
-  private static Path exchangeDir()
-  {
-    Path sibling = Path.of("..", "cedar-test-artifacts", "contracts", "fhir", "exchange").toAbsolutePath().normalize();
-    if (Files.isDirectory(sibling)) return sibling;
-    return Path.of(System.getProperty("user.home"), "CEDAR", "cedar-test-artifacts", "contracts", "fhir", "exchange");
-  }
-
   @Test
   void offlinePlanDryRunApplyPublishCategoryAttachAndIdempotentRerun(@TempDir Path tempDir) throws Exception
   {
-    Path fixtures = exchangeDir().resolve("resolver-fixtures.json");
-    Assumptions.assumeTrue(Files.isRegularFile(fixtures), "Fixture file not present");
+    Path fixtures = FhirExchangeFixtures.load().resolverFile();
 
     // Stage a directory containing: (1) supported base ValueSet, (2) dependent ValueSet referencing it, (3) unsupported ValueSet.
     Path srcDir = tempDir.resolve("input-valuesets");
@@ -197,8 +188,7 @@ class FhirValueSetDirectoryImporterTest
   @Test
   void excludeSystemAndSharedRefsFileAcrossRuns(@TempDir Path tempDir) throws Exception
   {
-    Path fixtures = exchangeDir().resolve("resolver-fixtures.json");
-    Assumptions.assumeTrue(Files.isRegularFile(fixtures), "Fixture file not present");
+    Path fixtures = FhirExchangeFixtures.load().resolverFile();
 
     Path srcDir = tempDir.resolve("src-excl");
     Files.createDirectories(srcDir);
