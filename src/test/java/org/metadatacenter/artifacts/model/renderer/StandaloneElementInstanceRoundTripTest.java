@@ -115,6 +115,34 @@ public class StandaloneElementInstanceRoundTripTest
     assertEquals(rendering, renderer.renderElementInstanceArtifact(roundTripped), "fixpoint");
   }
 
+  @Test public void fullYamlPreservesIdentifiedEmptySingleElementsAtAnyDepth()
+  {
+    URI childId = URI.create("https://example.org/occurrences/child");
+    ElementInstanceArtifact child = ElementInstanceArtifact.builder()
+      .withJsonLdId(childId)
+      .withSingleInstanceFieldInstance("note", TextFieldInstance.builder().build())
+      .build();
+    ElementInstanceArtifact parent = ElementInstanceArtifact.builder()
+      .withSingleInstanceElementInstance("child", child)
+      .withSingleInstanceElementInstance("unset", ElementInstanceArtifact.builder().build())
+      .build();
+    TemplateInstanceArtifact instance = TemplateInstanceArtifact.builder()
+      .withName("Study")
+      .withIsBasedOn(URI.create("https://example.org/templates/study"))
+      .withSingleInstanceElementInstance("parent", parent)
+      .build();
+
+    YamlArtifactRenderer writer = new YamlArtifactRenderer(false);
+    var full = writer.renderTemplateInstanceArtifact(instance);
+    var restored = new YamlArtifactReader().readTemplateInstanceArtifact(full);
+    var children = Objects.requireNonNull(restored.singleInstanceElementInstances().get("parent"))
+      .singleInstanceElementInstances();
+    assertEquals(childId, Objects.requireNonNull(children.get("child")).jsonLdId().orElseThrow());
+    assertFalse(children.containsKey("unset"));
+    assertEquals(full, writer.renderTemplateInstanceArtifact(restored));
+    assertFalse(new YamlArtifactRenderer(true).renderTemplateInstanceArtifact(instance).containsKey("children"));
+  }
+
   @Test public void emptyEntriesInATemplateInstanceSurviveTheYamlRoundTrip()
   {
     // Same contract as the element-level test, at the real usage level: a template

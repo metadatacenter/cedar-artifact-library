@@ -427,11 +427,8 @@ public class YamlArtifactRenderer implements ArtifactRenderer<LinkedHashMap<Stri
   }
 
   /**
-   * Render a standalone element instance ({@code type: element-instance}). Unlike the
-   * nested form — which omits an all-empty element entirely, since its presence is
-   * reconstructable from the template — the standalone document always carries its
-   * {@code type} discriminator plus any name / description / id, so an empty skeleton
-   * still round-trips as a document.
+   * A standalone element instance always carries its {@code type} discriminator and
+   * any name, description and id, so an empty skeleton still round-trips as a document.
    */
   public LinkedHashMap<String, Object> renderElementInstanceArtifact(ElementInstanceArtifact elementInstanceArtifact)
   {
@@ -516,26 +513,18 @@ public class YamlArtifactRenderer implements ArtifactRenderer<LinkedHashMap<Stri
         attributeValueGroups.put(attributeValueFieldInstanceGroup.getKey(), groupRendering);
     }
 
-    // An element with no set descendant field and no attribute-value groups is an unset slot:
-    // omit it entirely (not even a bare `id:`), exactly as an unset field is omitted. Emitting
-    // only an `id:` would both reintroduce noise and be ambiguous with a field on read (a field
-    // is a map with no `children:` key). The element's presence — and a fresh @id — are
-    // reconstructable from the template at the JSON boundary.
-    if (childInstanceArtifactsRendering.isEmpty() && attributeValueGroups.isEmpty()
+    // The template can recreate an empty slot, but only full YAML can retain its original id.
+    boolean writeId = !isCompact && elementInstanceArtifact.jsonLdId().isPresent();
+    if (!writeId && childInstanceArtifactsRendering.isEmpty() && attributeValueGroups.isEmpty()
       && elementInstanceArtifact.jsonLdTypes().isEmpty() && elementInstanceArtifact.annotations().filter(a -> !a.isEmpty()).isEmpty())
       return rendering;
 
-    // The reader tells an element from a field by `children:`. An element holding only
-    // attribute-value groups has no ordinary child and so writes no `children:` key, which left
-    // it indistinguishable from a field: it was read back as one and its groups were lost. State
-    // the discriminator whenever `children:` is absent, as the empty repeated entry below does.
+    // Without children, a bare id would be read as a link field.
     if (childInstanceArtifactsRendering.isEmpty())
       rendering.put(TYPE, ELEMENT_INSTANCE);
 
-    // A compact document identifies only its root artifact. Nested element occurrences are
-    // repository-owned structure and can be reconstructed from the template when needed.
-    if (!isCompact && elementInstanceArtifact.jsonLdId().isPresent())
-      rendering.put(ID, elementInstanceArtifact.jsonLdId().get().toString());
+    if (writeId)
+      rendering.put(ID, elementInstanceArtifact.jsonLdId().orElseThrow().toString());
 
     // The classes an occurrence states are its own data, not the repository's, so even a compact
     // document keeps them, and an occurrence stating classes and nothing else is still written.
@@ -611,16 +600,9 @@ public class YamlArtifactRenderer implements ArtifactRenderer<LinkedHashMap<Stri
 
       LinkedHashMap<String, Object> elementInstanceArtifactRendering = renderNestedElementInstanceArtifact(
         elementInstanceArtifact);
-      // An all-empty entry cannot simply be omitted here: unlike a single-instance element —
-      // whose presence is reconstructable from the template — the entry count of a
-      // multi-instance list is information (an appended-but-not-yet-filled element instance).
-      // Nor can it render as a bare `id:` map, which is read as a field. Emit a typed stub
-      // instead; the reader classifies on the discriminator.
-      if (elementInstanceArtifactRendering.isEmpty()) {
+      // Even an anonymous empty entry occupies a position in a repeated element.
+      if (elementInstanceArtifactRendering.isEmpty())
         elementInstanceArtifactRendering.put(TYPE, ELEMENT_INSTANCE);
-        if (!isCompact && elementInstanceArtifact.jsonLdId().isPresent())
-          elementInstanceArtifactRendering.put(ID, elementInstanceArtifact.jsonLdId().get().toString());
-      }
       elementInstanceArtifactsRendering.add(elementInstanceArtifactRendering);
     }
 
