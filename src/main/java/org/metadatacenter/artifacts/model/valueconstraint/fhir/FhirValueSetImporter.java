@@ -438,7 +438,8 @@ public final class FhirValueSetImporter
             parsedConcepts.add(new ParsedConcept(code, text(cn, "display"), idx, cPtr));
           }
         } else if (hasFilters) {
-          // Check guarded single-system `concept is-not-a X` rewrite first.
+          boolean handledConceptFilter = false;
+          // Check single-filter rewrites: `concept is-not-a X`, `concept = X`, and `concept in X,Y,...`.
           if (filtersNode.size() == 1 && !hasValueSets) {
             JsonNode onlyFilter = filtersNode.get(0);
             String prop = text(onlyFilter, "property");
@@ -460,9 +461,25 @@ public final class FhirValueSetImporter
                 diagnostics.add(FhirExchangeDiagnostic.error("unsupportedFilterOperator", groupPtr + "/filter/0/op",
                     "Filter operator 'is-not-a' is only supported as a sole include filter on an unshared system."));
               }
+            } else if ("concept".equals(prop) && ("=".equals(op) || "in".equals(op))) {
+              handledConceptFilter = true;
+              List<String> filterCodes = parseConceptFilterCodes(op, val);
+              if (filterCodes.isEmpty()) {
+                diagnostics.add(FhirExchangeDiagnostic.error("invalidCompose", groupPtr + "/filter/0/value",
+                    "Filter '" + prop + " " + op + "' must specify at least one non-blank code."));
+              } else {
+                for (String code : filterCodes) {
+                  int idx = queries.size();
+                  queries.add(new FhirCodeSystemResolver.FhirToCedarQuery(baseSystem, queryVersion, code, queryMapping));
+                  parsedConcepts.add(new ParsedConcept(code, null, idx, groupPtr + "/filter/0"));
+                }
+                diagnostics.add(FhirExchangeDiagnostic.info("normalizedConceptFilter", groupPtr + "/filter/0",
+                    "Normalized 'concept " + op + "' filter into " + filterCodes.size()
+                        + " explicit class operand" + (filterCodes.size() == 1 ? "" : "s") + "."));
+              }
             }
           }
-          if (!normalizedIsNotA) {
+          if (!normalizedIsNotA && !handledConceptFilter) {
             for (int f = 0; f < filtersNode.size(); f++) {
               String fPtr = groupPtr + "/filter/" + f;
               JsonNode fn = filtersNode.get(f);
@@ -477,6 +494,11 @@ public final class FhirValueSetImporter
               if (op == null) {
                 diagnostics.add(FhirExchangeDiagnostic.error("unsupportedFilterOperator", fPtr + "/op",
                     "Filter is missing an operator."));
+                continue;
+              }
+              if ("=".equals(op) || "in".equals(op)) {
+                diagnostics.add(FhirExchangeDiagnostic.error("unsupportedConceptIntersection", fPtr + "/op",
+                    "Filter 'concept " + op + "' cannot be combined with other filters or valueSet references in one group."));
                 continue;
               }
               BranchOperator branchOp = fromFhirOperator(op);
@@ -722,6 +744,24 @@ public final class FhirValueSetImporter
   {
     return new ImportResult(Optional.empty(), new FhirExchangeReport(
         fhirVersion, FhirExchangeFidelity.UNSUPPORTED, List.of(), List.of(), List.of(), diagnostics));
+  }
+
+  private static List<String> parseConceptFilterCodes(@Nullable String op, @Nullable String value)
+  {
+    if (value == null || value.isBlank()) {
+      return List.of();
+    }
+    if ("=".equals(op)) {
+      return List.of(value.trim());
+    }
+    List<String> codes = new ArrayList<>();
+    for (String part : value.split(",")) {
+      String trimmed = part.trim();
+      if (!trimmed.isEmpty()) {
+        codes.add(trimmed);
+      }
+    }
+    return codes;
   }
 
   private static @Nullable BranchOperator fromFhirOperator(String fhirOp)
