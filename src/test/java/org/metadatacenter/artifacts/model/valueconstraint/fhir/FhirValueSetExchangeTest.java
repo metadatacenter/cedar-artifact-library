@@ -4,7 +4,6 @@ import com.fasterxml.jackson.databind.JsonNode;
 import com.fasterxml.jackson.databind.ObjectMapper;
 import com.fasterxml.jackson.databind.node.ObjectNode;
 import com.sun.net.httpserver.HttpServer;
-import org.junit.jupiter.api.Assumptions;
 import org.junit.jupiter.api.Tag;
 import org.junit.jupiter.api.Test;
 import org.metadatacenter.artifacts.model.core.Status;
@@ -27,8 +26,6 @@ import org.metadatacenter.artifacts.model.valueconstraint.ValueConstraintRules.C
 import java.net.InetSocketAddress;
 import java.net.URI;
 import java.nio.charset.StandardCharsets;
-import java.nio.file.Files;
-import java.nio.file.Path;
 import java.util.ArrayList;
 import java.util.List;
 import java.util.Optional;
@@ -42,36 +39,20 @@ class FhirValueSetExchangeTest
 {
   private static final ObjectMapper JSON = new ObjectMapper();
 
-  private static Path exchangeDir()
-  {
-    Path sibling = Path.of("..", "cedar-test-artifacts", "contracts", "fhir", "exchange").toAbsolutePath().normalize();
-    if (Files.isDirectory(sibling)) return sibling;
-    String home = System.getenv("CEDAR_HOME");
-    if (home != null && !home.isBlank()) {
-      Path p = Path.of(home, "cedar-test-artifacts", "contracts", "fhir", "exchange");
-      if (Files.isDirectory(p)) return p;
-    }
-    return Path.of(System.getProperty("user.home"), "CEDAR", "cedar-test-artifacts", "contracts", "fhir", "exchange");
-  }
-
   @Test
   void sharedContractCasesMatchSpecificationAndModel170() throws Exception
   {
-    Path dir = exchangeDir();
-    Assumptions.assumeTrue(Files.isDirectory(dir), "cedar-test-artifacts exchange contract directory not found at " + dir);
-
-    FixtureFhirCodeSystemResolver resolver = FixtureFhirCodeSystemResolver.load(dir.resolve("resolver-fixtures.json"));
+    FhirExchangeFixtures fixtures = FhirExchangeFixtures.load();
+    FixtureFhirCodeSystemResolver resolver = FixtureFhirCodeSystemResolver.load(fixtures.resolverFile());
     FhirValueSetImporter importer = new FhirValueSetImporter(resolver, resolver);
     FhirValueSetExporter exporter = new FhirValueSetExporter(resolver, resolver);
-    JsonNode cases = JSON.readTree(Files.readAllBytes(dir.resolve("cases.json")));
-    assertTrue(cases.isArray() && cases.size() >= 18);
 
     JsonValueConstraintRenderer jsonRenderer = new JsonValueConstraintRenderer();
     JsonValueConstraintReader jsonReader = new JsonValueConstraintReader();
     YamlValueConstraintRenderer yamlRenderer = new YamlValueConstraintRenderer(false);
     YamlValueConstraintReader yamlReader = new YamlValueConstraintReader();
 
-    for (JsonNode c : cases) {
+    for (JsonNode c : fixtures.cases()) {
       String id = c.get("id").asText();
       String kind = c.get("kind").asText();
       JsonNode exp = c.get("expect");
@@ -270,9 +251,7 @@ class FhirValueSetExchangeTest
   @Test
   void edgeCasesPinMismatchInvalidInputsAndHttpResolver() throws Exception
   {
-    Path dir = exchangeDir();
-    Assumptions.assumeTrue(Files.isDirectory(dir));
-    FixtureFhirCodeSystemResolver resolver = FixtureFhirCodeSystemResolver.load(dir.resolve("resolver-fixtures.json"));
+    FixtureFhirCodeSystemResolver resolver = FixtureFhirCodeSystemResolver.load(FhirExchangeFixtures.load().resolverFile());
     FhirValueSetImporter importer = new FhirValueSetImporter(resolver, resolver);
     FhirValueSetExporter exporter = new FhirValueSetExporter(resolver, resolver);
 
