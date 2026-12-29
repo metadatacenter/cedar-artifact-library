@@ -1239,7 +1239,7 @@ children:
     modelVersion: 1.6.0
     datatype: iri
     default:
-      value: http://vocab.fairdatacollective.org/gdmt/Dataset
+      id: http://vocab.fairdatacollective.org/gdmt/Dataset
       label: Dataset
     values:
     - type: class
@@ -1294,7 +1294,7 @@ children:
     modelVersion: 1.6.0
     datatype: iri
     default:
-      value: http://vocab.fairdatacollective.org/gdmt/Person
+      id: http://vocab.fairdatacollective.org/gdmt/Person
       label: Person
     values:
     - type: branch
@@ -1530,7 +1530,7 @@ children:
     modelVersion: 1.6.0
     datatype: iri
     default:
-      value: http://vocab.fairdatacollective.org/gdmt/Person
+      id: http://vocab.fairdatacollective.org/gdmt/Person
       label: Person
     values:
     - type: branch

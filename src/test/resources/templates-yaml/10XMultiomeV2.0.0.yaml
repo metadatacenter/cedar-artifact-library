@@ -69,7 +69,7 @@ children:
   prefLabel: Dataset type
   datatype: iri
   default:
-    value: https://purl.humanatlas.io/vocab/hravs#HRAVS_0000215
+    id: https://purl.humanatlas.io/vocab/hravs#HRAVS_0000215
     label: 10X Multiome
   values:
   - type: branch

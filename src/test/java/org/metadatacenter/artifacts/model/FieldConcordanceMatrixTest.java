@@ -60,8 +60,9 @@ public class FieldConcordanceMatrixTest {
     types.put("phone", PhoneNumberField::builder);
     types.put("email", EmailField::builder);
     types.put("numeric", () -> NumericField.builder().withNumericType(XsdNumericDatatype.DECIMAL));
-    types.put("temporal", () -> TemporalField.builder().withTemporalType(XsdTemporalDatatype.DATE)
-      .withTemporalGranularity(TemporalGranularity.DAY));
+    types.put("temporal", () -> TemporalField.builder().withTemporalRules(
+      new org.metadatacenter.artifacts.model.valueconstraint.ValueConstraintRules.TemporalRules(
+        XsdTemporalDatatype.DATE, Optional.of(TemporalGranularity.DAY), Optional.empty())));
     types.put("radio", RadioField::builder);
     types.put("checkbox", CheckboxField::builder);
     types.put("singleList", ListField::builder);
@@ -210,9 +211,10 @@ public class FieldConcordanceMatrixTest {
     if (feature.equals("unit")) ((NumericField.NumericFieldBuilder) b).withUnitOfMeasure("mg");
     if (feature.equals("durationRange")) ((DurationField.DurationFieldBuilder)b).withMinValue("PT0S")
       .withMaxValue("P2D").withCoarsestGranularity(TemporalGranularity.HOUR).withFinestGranularity(TemporalGranularity.MINUTE);
-    if (feature.equals("timePrecision")) ((TemporalField.TemporalFieldBuilder) b).withTemporalType(XsdTemporalDatatype.DATETIME)
-      .withTemporalGranularity(TemporalGranularity.SECOND).withInputTimeFormat(InputTimeFormat.TWENTY_FOUR_HOUR)
-      .withTimeZoneEnabled(true);
+    if (feature.equals("timePrecision")) ((TemporalField.TemporalFieldBuilder) b).withTemporalRules(
+      new org.metadatacenter.artifacts.model.valueconstraint.ValueConstraintRules.TemporalRules(
+        XsdTemporalDatatype.DATETIME, Optional.of(TemporalGranularity.SECOND), Optional.of(true)))
+      .withInputTimeFormat(InputTimeFormat.TWENTY_FOUR_HOUR);
     if (feature.equals("options")) {
       if (b instanceof RadioField.RadioFieldBuilder r) r.withOption("First", true).withOption("Second", false);
       else if (b instanceof CheckboxField.CheckboxFieldBuilder c) c.withOption("First", true).withOption("Second", false);
@@ -396,9 +398,9 @@ public class FieldConcordanceMatrixTest {
     }
     if (feature.equals("timePrecision")) {
       expect(json, "/_valueConstraints/temporalType", "xsd:dateTime");
-      expect(json, "/_ui/temporalGranularity", "second");
+      expect(json, "/_valueConstraints/temporalGranularity", "second");
       expect(json, "/_ui/inputTimeFormat", "24h");
-      expect(json, "/_ui/timezoneEnabled", "true");
+      expect(json, "/_valueConstraints/timezoneEnabled", "true");
     }
     if (feature.equals("options")) {
       expect(json, "/_valueConstraints/literals/0/label", "First");
@@ -794,17 +796,17 @@ public class FieldConcordanceMatrixTest {
     inputs.add(input("temporal", "default-empty-yaml").from("default").line("default: \"2026-09-09\"", "default: \"\"")
       .refused());
 
-    String term = "default:\n  value: \"https://example.org/term\"\n  label: \"Term\"";
+    String term = "default:\n  id: \"https://example.org/term\"\n  label: \"Term\"";
     inputs.add(input("controlledTerm", "default-without-term").from("default")
       .set("/_valueConstraints/defaultValue", Map.of("rdfs:label", "Term")).line(term, "default:\n  label: \"Term\"").refused());
     inputs.add(input("controlledTerm", "default-list").from("default")
       .set("/_valueConstraints/defaultValue", List.of(orderedMap("termUri", "https://example.org/term", "rdfs:label", "Term")))
-      .line(term, "default:\n  - value: \"https://example.org/term\"\n    label: \"Term\"").refused());
+      .line(term, "default:\n  - id: \"https://example.org/term\"\n    label: \"Term\"").refused());
     inputs.add(input("controlledTerm", "default-boolean").from("default").set("/_valueConstraints/defaultValue", true)
       .line(term, "default: true").refused());
     inputs.add(input("controlledTerm", "default-without-label").from("default")
       .set("/_valueConstraints/defaultValue", Map.of("termUri", "https://example.org/term"))
-      .line(term, "default:\n  value: \"https://example.org/term\"").refused());
+      .line(term, "default:\n  id: \"https://example.org/term\"").refused());
     inputs.add(input("controlledTerm", "default-empty-label").from("default")
       .set("/_valueConstraints/defaultValue/rdfs:label", "").line("  label: \"Term\"", "  label: \"\"").refused());
     inputs.add(input("controlledTerm", "default-number-label").from("default")
@@ -956,11 +958,11 @@ public class FieldConcordanceMatrixTest {
     inputs.add(input("controlledTerm", "valueSet-iri-empty-yaml").from("valueSet")
       .line(valueSetLabel, valueSetLabel + "\n    sourceIri: \"\"").refused().mentioning("sourceIri"));
 
-    // An action's source IRI is required by the meta-schema, so YAML refuses an action that leaves it out
+    // An action's source URI is required by the meta-schema, so YAML refuses an action that leaves it out
     // as well as one that states it empty.
-    String actionIri = "    sourceIri: \"https://data.bioontology.org/ontologies/DOID\"";
+    String actionIri = "    sourceUri: \"https://data.bioontology.org/ontologies/DOID\"";
     inputs.add(input("controlledTerm", "action-iri-empty-yaml").from("actions")
-      .line(actionIri, "    sourceIri: \"\"").refused().mentioning("sourceIri"));
+      .line(actionIri, "    sourceUri: \"\"").refused().mentioning("sourceUri"));
     inputs.add(input("controlledTerm", "action-iri-absent-yaml").from("actions")
       .line(actionIri, null).refused());
   }

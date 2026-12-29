@@ -5,6 +5,7 @@ import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
 import org.metadatacenter.artifacts.model.core.RichTextField;
 import org.metadatacenter.artifacts.model.core.TemplateSchemaArtifact;
+import org.metadatacenter.artifacts.model.reader.ArtifactParseException;
 import org.metadatacenter.artifacts.model.reader.YamlArtifactReader;
 import org.metadatacenter.artifacts.model.renderer.JsonArtifactRenderer;
 import org.metadatacenter.artifacts.model.renderer.YamlArtifactRenderer;
@@ -19,6 +20,7 @@ import java.util.List;
 import static java.util.Objects.requireNonNull;
 import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.junit.jupiter.api.Assertions.assertFalse;
+import static org.junit.jupiter.api.Assertions.assertThrows;
 import static org.junit.jupiter.api.Assertions.assertTrue;
 
 /**
@@ -27,11 +29,8 @@ import static org.junit.jupiter.api.Assertions.assertTrue;
  * The CEDAR model gives {@code continuePreviousLine} to a dynamic field, in
  * {@code literalFieldUIContent} and {@code iriFieldUIContent}. An element's {@code _ui} takes an
  * order, property labels and property descriptions; a static field's takes an input type, content,
- * a size and a hidden flag. Both close with {@code additionalProperties: false}, so a rendering
- * that states the setting in either place is one the validation library rejects — which is what
- * this library rendered for a static field whose builder had been asked for one. The setters are
- * gone from the static builders, so that artifact can no longer be built; a document that states
- * it anyway is read past, the way a document stating it for an element always has been.
+ * a size and a hidden flag. Both close with {@code additionalProperties: false}, so the YAML
+ * reader refuses {@code continuePreviousLine} on elements and static fields.
  */
 public class ChildLinePlacementTest
 {
@@ -57,16 +56,12 @@ public class ChildLinePlacementTest
             name: "inner"
             id: "https://repo.metadatacenter.org/template-fields/00000000-0000-0000-0000-000000000002"
             modelVersion: 1.6.0
-        configuration:
-          continuePreviousLine: true
       - key: "rt"
         type: static-rich-text
         name: "rt"
         id: "https://repo.metadatacenter.org/template-fields/00000000-0000-0000-0000-000000000003"
         modelVersion: 1.6.0
         content: "<p>hello</p>"
-        configuration:
-          continuePreviousLine: true
       - key: "f"
         type: text-field
         name: "f"
@@ -87,16 +82,45 @@ public class ChildLinePlacementTest
     validator = new CedarValidator();
   }
 
-  private TemplateSchemaArtifact template()
+  private TemplateSchemaArtifact template(String yaml)
   {
     @SuppressWarnings("unchecked") LinkedHashMap<String, Object> yamlMap =
-      (LinkedHashMap<String, Object>) new Yaml().load(TEMPLATE_YAML);
+      (LinkedHashMap<String, Object>) new Yaml().load(yaml);
     return yamlReader.readTemplateSchemaArtifact(yamlMap);
+  }
+
+  private TemplateSchemaArtifact template()
+  {
+    return template(TEMPLATE_YAML);
   }
 
   private ObjectNode ui(ObjectNode rendering, String childName)
   {
     return (ObjectNode) rendering.get("properties").get(childName).get("_ui");
+  }
+
+  @Test public void testLinePlacementOnElementOrStaticFieldIsRefused()
+  {
+    String onElement = TEMPLATE_YAML.replace("        modelVersion: 1.6.0\n  - key: \"rt\"",
+      "        modelVersion: 1.6.0\n    configuration:\n      continuePreviousLine: true\n  - key: \"rt\"");
+    assertFalse(TEMPLATE_YAML.equals(onElement));
+    assertThrows(ArtifactParseException.class, () -> template(onElement));
+
+    String onStatic = TEMPLATE_YAML.replace("    content: \"<p>hello</p>\"\n",
+      "    content: \"<p>hello</p>\"\n    configuration:\n      continuePreviousLine: true\n");
+    assertFalse(TEMPLATE_YAML.equals(onStatic));
+    assertThrows(ArtifactParseException.class, () -> template(onStatic));
+
+    String onStandaloneStatic = """
+      type: static-rich-text
+      name: "rt"
+      modelVersion: 1.6.0
+      content: "<p>hello</p>"
+      continuePreviousLine: true
+      """;
+    @SuppressWarnings("unchecked") LinkedHashMap<String, Object> standaloneMap =
+      (LinkedHashMap<String, Object>) new Yaml().load(onStandaloneStatic);
+    assertThrows(ArtifactParseException.class, () -> yamlReader.readFieldSchemaArtifact(standaloneMap));
   }
 
   @Test public void testStaticFieldAndElementCarryNoLinePlacementIntoJson()

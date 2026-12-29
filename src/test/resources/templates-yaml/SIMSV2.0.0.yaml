@@ -70,7 +70,7 @@ children:
   prefLabel: Dataset type
   datatype: iri
   default:
-    value: https://purl.humanatlas.io/vocab/hravs#HRAVS_0000202
+    id: https://purl.humanatlas.io/vocab/hravs#HRAVS_0000202
     label: SIMS
   values:
   - type: branch

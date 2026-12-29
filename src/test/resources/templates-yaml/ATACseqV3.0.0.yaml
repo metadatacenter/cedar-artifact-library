@@ -69,7 +69,7 @@ children:
   prefLabel: Dataset type
   datatype: iri
   default:
-    value: https://purl.humanatlas.io/vocab/hravs#HRAVS_0000309
+    id: https://purl.humanatlas.io/vocab/hravs#HRAVS_0000309
     label: ATACseq
   values:
   - type: branch

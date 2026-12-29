@@ -141,8 +141,9 @@ public class YamlArtifactRoundTripTest
   @Test public void testRoundTripTemporalField()
   {
     TemporalField original = TemporalField.builder().withName("Visit time")
-      .withTemporalType(XsdTemporalDatatype.DATETIME).withTemporalGranularity(TemporalGranularity.MINUTE)
-      .withInputTimeFormat(InputTimeFormat.TWENTY_FOUR_HOUR).withTimeZoneEnabled(true).build();
+      .withTemporalRules(new org.metadatacenter.artifacts.model.valueconstraint.ValueConstraintRules.TemporalRules(
+        XsdTemporalDatatype.DATETIME, Optional.of(TemporalGranularity.MINUTE), Optional.of(true)))
+      .withInputTimeFormat(InputTimeFormat.TWENTY_FOUR_HOUR).build();
     roundTripField(original);
   }
 

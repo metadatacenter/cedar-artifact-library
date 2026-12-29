@@ -69,7 +69,7 @@ children:
   prefLabel: Derived dataset type
   datatype: iri
   default:
-    value: https://purl.humanatlas.io/vocab/hravs#HRAVS_0000403
+    id: https://purl.humanatlas.io/vocab/hravs#HRAVS_0000403
     label: Object x Analyte
   values:
   - type: branch

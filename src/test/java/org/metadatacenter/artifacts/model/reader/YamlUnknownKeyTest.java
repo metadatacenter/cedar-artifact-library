@@ -139,12 +139,14 @@ public class YamlUnknownKeyTest
     assertRefused("type", "/Title/values[0]", () -> template(radio.replace("- label: \"a\"", "- label: \"a\"\n        type: class")));
   }
 
-  @Test public void aFieldsSettingsStatedForAnElementAreReadPast() throws Exception
+  @Test public void aFieldsSettingsStatedForAnElementAreRefused() throws Exception
   {
-    String stated = TEMPLATE.replace("    type: element\n    name: \"Block\"\n",
-      "    type: element\n    name: \"Block\"\n    configuration:\n      continuePreviousLine: true\n"
-        + "      valueRecommendation: true\n      hidden: true\n      required: true\n      recommended: true\n");
-    assertEquals(template(TEMPLATE), template(stated));
+    for (String setting : java.util.List.of("continuePreviousLine", "valueRecommendation", "hidden", "required",
+      "recommended")) {
+      String stated = TEMPLATE.replace("    type: element\n    name: \"Block\"\n",
+        "    type: element\n    name: \"Block\"\n    configuration:\n      " + setting + ": true\n");
+      assertRefused(setting, "/Block/configuration", () -> template(stated));
+    }
   }
 
   @Test public void anAnnotationIsALiteralOrAnIri() throws Exception

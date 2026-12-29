@@ -654,12 +654,18 @@ public class YamlArtifactRenderer implements ArtifactRenderer<LinkedHashMap<Stri
     if (!hasValue && !hasId && !hasLabel && !mappedAttribute)
       return fieldInstanceArtifactRendering;
 
-    // One type is written as a string and several as a list, as in the JSON form.
+    // Literal values state their datatype under `datatype`; resource and non-literal values state
+    // their RDF class(es) under `instanceType`. One type is written as a string and several as a list.
+    boolean carriesValue = hasValue
+      || (!hasId && hasLabel && !(fieldInstanceArtifact instanceof IriFieldInstance)
+          && fieldInstanceArtifact.carriesValueKey())
+      || (!hasValue && !hasId && !hasLabel && mappedAttribute);
+    String typeKey = carriesValue ? DATATYPE : INSTANCE_TYPE;
     List<URI> types = fieldInstanceArtifact.jsonLdTypes();
     if (types.size() == 1)
-      fieldInstanceArtifactRendering.put(DATATYPE, renderPossiblyXsdPrefixedUri(types.get(0)));
+      fieldInstanceArtifactRendering.put(typeKey, renderPossiblyXsdPrefixedUri(types.get(0)));
     else if (types.size() > 1)
-      fieldInstanceArtifactRendering.put(DATATYPE, types.stream().map(JsonSchemaSpecRenderers::renderPossiblyXsdPrefixedUri).toList());
+      fieldInstanceArtifactRendering.put(typeKey, types.stream().map(JsonSchemaSpecRenderers::renderPossiblyXsdPrefixedUri).toList());
 
     if (fieldInstanceArtifact.jsonLdId().isPresent())
       fieldInstanceArtifactRendering.put(ID, fieldInstanceArtifact.jsonLdIdIri().orElseThrow());
@@ -763,12 +769,8 @@ public class YamlArtifactRenderer implements ArtifactRenderer<LinkedHashMap<Stri
       boolean shared = templateUi.awaitingRules() || fieldSchemaArtifact.valueConstraints()
         .map(vc -> vc.asTemporalValueConstraints().temporalGranularity().isPresent()).orElse(false);
       boolean emitRules = !shared || fieldSchemaArtifact.valueConstraintBinding().isEmpty();
-      if (emitRules) {
+      if (emitRules)
         rendering.put(GRANULARITY, templateUi.temporalGranularity().toString());
-        // Without a timezone key a migrated date would read back as a legacy UI setting.
-        if (shared && templateUi.timezoneEnabled().isEmpty())
-          rendering.put(TEMPORAL_RULES, true);
-      }
       if (!templateUi.temporalGranularity().isYear() && !templateUi.temporalGranularity().isMonth()
         && !templateUi.temporalGranularity().isDay() && templateUi.inputTimeFormat().isPresent()) {
         rendering.put(INPUT_TIME_FORMAT, templateUi.inputTimeFormat().get().toString());
@@ -776,7 +778,7 @@ public class YamlArtifactRenderer implements ArtifactRenderer<LinkedHashMap<Stri
       // Written as the field states it, false included, and left out when the field states nothing,
       // as the JSON leaves it out.
       if (emitRules)
-        templateUi.timezoneEnabled().ifPresent(zone -> rendering.put(shared ? "timezoneEnabled" : INPUT_TIME_ZONE, zone));
+        templateUi.timezoneEnabled().ifPresent(zone -> rendering.put(TIMEZONE_ENABLED, zone));
     }
 
     if (fieldSchemaArtifact.isStatic()) {
@@ -1096,13 +1098,13 @@ public class YamlArtifactRenderer implements ArtifactRenderer<LinkedHashMap<Stri
             actionRendering.put(ACTION_TO, action.to().get());
           actionRendering.put(TERM_IRI, action.termUri().toString());
           if (action.sourceUri().isPresent())
-            actionRendering.put(SOURCE_IRI, action.sourceUri().get().toString());
+            actionRendering.put(SOURCE_URI, action.sourceUri().get().toString());
           actionRendering.put(SOURCE_ACRONYM, action.source());
 
           if (action.type() == ValueType.ONTOLOGY_CLASS)
-            actionRendering.put(TYPE, CLASS);
+            actionRendering.put(TERM_TYPE, CLASS);
           else
-            actionRendering.put(TYPE, VALUE);
+            actionRendering.put(TERM_TYPE, VALUE);
 
           actionsRendering.add(actionRendering);
         }
@@ -1145,8 +1147,8 @@ public class YamlArtifactRenderer implements ArtifactRenderer<LinkedHashMap<Stri
       } else if (defaultValue.isControlledTermDefaultValue()) {
         ControlledTermDefaultValue controlledTermDefaultValue = defaultValue.asControlledTermDefaultValue();
         LinkedHashMap<String, Object> defaultRendering = new LinkedHashMap<>();
-        defaultRendering.put(DEFAULT_VALUE, controlledTermDefaultValue.value().getLeft().toString());
-        defaultRendering.put(DEFAULT_LABEL, controlledTermDefaultValue.value().getRight());
+        defaultRendering.put(ID, controlledTermDefaultValue.value().getLeft().toString());
+        defaultRendering.put(LABEL, controlledTermDefaultValue.value().getRight());
 
         rendering.put(DEFAULT, defaultRendering);
       } else if (defaultValue.isLinkDefaultValue()) {
@@ -1582,7 +1584,7 @@ public class YamlArtifactRenderer implements ArtifactRenderer<LinkedHashMap<Stri
     m.put(SOURCE_ACRONYM, c.source());
     c.iri().ifPresent(i -> m.put(SOURCE_IRI, i.toString()));
     m.put(TERM_IRI, c.uri().toString());
-    m.put(TERM_TYPE, c.type() == ValueType.ONTOLOGY_CLASS ? "class" : "value");
+    m.put(TERM_TYPE, c.type() == ValueType.ONTOLOGY_CLASS ? CLASS : VALUE);
     m.put(TERM_LABEL, c.prefLabel());
     // What the ontology calls the term, then what this template calls it, the second only when an
     // author has made them differ. A class read back with no display label of its own takes the
@@ -1590,7 +1592,7 @@ public class YamlArtifactRenderer implements ArtifactRenderer<LinkedHashMap<Stri
     if (!c.label().equals(c.prefLabel()))
       m.put(TERM_DISPLAY_LABEL, c.label());
     c.version().ifPresent(v -> m.put(VERSION, renderVersionSpec(v)));
-    c.links().ifPresent(l -> m.put("links", l.asMap()));
+    c.links().ifPresent(l -> m.put(LINKS, l.asMap()));
     return m;
   }
 
@@ -1616,16 +1618,8 @@ public class YamlArtifactRenderer implements ArtifactRenderer<LinkedHashMap<Stri
     o.uri().ifPresent(uri -> m.put(SOURCE_URI, uri.toString()));
     o.numTerms().ifPresent(n -> m.put(TERM_COUNT, n));
     o.version().ifPresent(v -> m.put(VERSION, renderVersionSpec(v)));
-    o.links().ifPresent(l -> m.put("links", l.asMap()));
-    putExclusions(m, o.exclusions());
+    o.links().ifPresent(l -> m.put(LINKS, l.asMap()));
     return m;
-  }
-
-  /** States an entry's per-source exclusions in their order. An entry without exclusions states no key. */
-  private static void putExclusions(LinkedHashMap<String, Object> m, List<URI> exclusions)
-  {
-    if (!exclusions.isEmpty())
-      m.put(EXCLUSIONS, exclusions.stream().map(URI::toString).toList());
   }
 
   /**
@@ -1654,7 +1648,7 @@ public class YamlArtifactRenderer implements ArtifactRenderer<LinkedHashMap<Stri
     m.put(TERM_MAX_DEPTH, b.maxDepth());
     b.operator().ifPresent(o -> m.put(OPERATOR, o.getText()));
     b.version().ifPresent(v -> m.put(VERSION, renderVersionSpec(v)));
-    b.links().ifPresent(l -> m.put("links", l.asMap()));
+    b.links().ifPresent(l -> m.put(LINKS, l.asMap()));
     return m;
   }
 
@@ -1680,8 +1674,7 @@ public class YamlArtifactRenderer implements ArtifactRenderer<LinkedHashMap<Stri
     m.put(TERM_BASE_LABEL, vs.name());
     vs.numTerms().ifPresent(n -> m.put(TERM_COUNT, n));
     vs.version().ifPresent(v -> m.put(VERSION, renderVersionSpec(v)));
-    vs.links().ifPresent(l -> m.put("links", l.asMap()));
-    putExclusions(m, vs.exclusions());
+    vs.links().ifPresent(l -> m.put(LINKS, l.asMap()));
     return m;
   }
 

@@ -181,9 +181,9 @@ class DurationValueConstraintTest
       var yaml = new YamlArtifactRenderer(false).renderFieldSchemaArtifact(time);
       assertEquals(zone, yaml.get("timezoneEnabled"));
       assertFalse(yaml.containsKey("temporalRules"));
-      yaml.put("inputTimeZone", zone);
+      assertFalse(yaml.containsKey("inputTimeZone"));
       assertEquals(time, new YamlArtifactReader().readFieldSchemaArtifact(yaml));
-      yaml.put("inputTimeZone", !zone);
+      yaml.put("inputTimeZone", zone);
       assertThrows(ArtifactParseException.class, () -> new YamlArtifactReader().readFieldSchemaArtifact(yaml));
     }
   }
@@ -197,7 +197,7 @@ class DurationValueConstraintTest
     var date = jsonReader.readFieldSchemaArtifact(json);
     for (boolean compact : List.of(false, true)) {
       var yaml = yaml(YamlSerializer.getYAML(date, compact, true));
-      assertEquals(true, yaml.get("temporalRules"));
+      assertFalse(yaml.containsKey("temporalRules"));
       assertEquals(precision.toString(), yaml.get("granularity"));
       assertFalse(yaml.containsKey("timezoneEnabled") || yaml.containsKey("inputTimeZone"));
       var reader = new YamlArtifactReader(compact);
@@ -205,21 +205,20 @@ class DurationValueConstraintTest
       assertEquals("1.6.0", restored.path("schema:schemaVersion").asText());
       assertEquals(json.path("_valueConstraints"), restored.path("_valueConstraints"));
       assertEquals(json.path("_ui"), restored.path("_ui"));
-
-      yaml.remove("temporalRules");
-      var legacy = reader.readFieldSchemaArtifact(yaml);
-      assertFalse(new YamlArtifactRenderer(compact).renderFieldSchemaArtifact(legacy).containsKey("temporalRules"));
-      assertEquals(precision.toString(), jsonWriter.renderFieldSchemaArtifact(legacy).at("/_ui/temporalGranularity").asText());
+      assertFalse(restored.path("_ui").has("temporalGranularity"));
+      assertEquals(precision.toString(), restored.at("/_valueConstraints/temporalGranularity").asText());
     }
   }
 
-  @Test void temporalMarkerOnlyIdentifiesInlineRulesWithoutTimezone()
+  @Test void legacyTemporalKeysAreRefusedInYaml()
   {
     var inline = "type: temporal-field\nname: Date\nmodelVersion: 1.6.0\ndatatype: xsd:date\ngranularity: day\n";
-    for (String extra : List.of("false", "\"true\"", "true\ninputTimeZone: false", "true\ntimezoneEnabled: false"))
+    for (String extra : List.of("true", "false", "\"true\""))
       assertThrows(ArtifactParseException.class, () -> field(inline + "temporalRules: " + extra));
     assertThrows(ArtifactParseException.class, () ->
       field(BOUND.replace("duration-field", "temporal-field") + "granularity: day\ntemporalRules: true"));
+    var clock = "type: temporal-field\nname: Time\nmodelVersion: 1.6.0\ndatatype: xsd:time\ngranularity: minute\n";
+    assertThrows(ArtifactParseException.class, () -> field(clock + "inputTimeZone: true"));
   }
 
   @Test void sharedDateDefaultWaitsForResolution()
@@ -236,21 +235,15 @@ class DurationValueConstraintTest
     assertThrows(ValueConstraintParseException.class, () -> definition(source + "granularity: day\ntimezoneEnabled: false"));
   }
 
-  @Test void clockDefinitionAcceptsConsistentYamlAliasesAndWritesOneKey()
+  @Test void clockDefinitionUsesTimezoneEnabledAndRefusesLegacyAlias()
   {
     for (boolean zone : List.of(false, true)) {
       String source = DEFINITION.replace("xsd:duration", "xsd:time") + "granularity: minute\n";
-      String legacy = source + "inputTimeZone: " + zone + "\n";
       var canonical = definition(source + "timezoneEnabled: " + zone);
-      assertEquals(canonical, definition(legacy));
-      assertEquals(canonical, definition(legacy + "timezoneEnabled: " + zone));
-      var rendered = new YamlValueConstraintRenderer(false).renderValueConstraintArtifact(definition(legacy));
+      var rendered = new YamlValueConstraintRenderer(false).renderValueConstraintArtifact(canonical);
       assertEquals(zone, rendered.get("timezoneEnabled"));
       assertFalse(rendered.containsKey("inputTimeZone"));
-      var conflict = assertThrows(ValueConstraintParseException.class, () ->
-        definition(legacy + "timezoneEnabled: " + !zone));
-      assertTrue(conflict.getMessage().contains("inputTimeZone"));
-      assertTrue(conflict.getMessage().contains("timezoneEnabled"));
+      assertThrows(ValueConstraintParseException.class, () -> definition(source + "inputTimeZone: " + zone));
     }
   }
 

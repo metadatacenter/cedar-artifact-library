@@ -13,8 +13,19 @@ import java.util.LinkedHashMap;
 import java.util.List;
 import java.util.Map;
 
+import static org.metadatacenter.artifacts.model.yaml.YamlConstants.COARSEST_GRANULARITY;
+import static org.metadatacenter.artifacts.model.yaml.YamlConstants.DECIMAL_PLACES;
+import static org.metadatacenter.artifacts.model.yaml.YamlConstants.FINEST_GRANULARITY;
+import static org.metadatacenter.artifacts.model.yaml.YamlConstants.GRANULARITY;
 import static org.metadatacenter.artifacts.model.yaml.YamlConstants.INCLUDE_INACTIVE;
+import static org.metadatacenter.artifacts.model.yaml.YamlConstants.MAX_LENGTH;
+import static org.metadatacenter.artifacts.model.yaml.YamlConstants.MAX_VALUE;
+import static org.metadatacenter.artifacts.model.yaml.YamlConstants.MIN_LENGTH;
+import static org.metadatacenter.artifacts.model.yaml.YamlConstants.MIN_VALUE;
+import static org.metadatacenter.artifacts.model.yaml.YamlConstants.REGEX;
+import static org.metadatacenter.artifacts.model.yaml.YamlConstants.TIMEZONE_ENABLED;
 import static org.metadatacenter.artifacts.model.yaml.YamlConstants.TYPE;
+import static org.metadatacenter.artifacts.model.yaml.YamlConstants.UNIT;
 
 /**
  * Writes the rules of a standalone value constraint as the mapping both wire forms share: the YAML document's rule
@@ -44,25 +55,25 @@ final class ValueConstraintRulesRenderer
     rendering.put(ValueConstraintModel.DATATYPE, rules.datatype());
     switch (rules) {
       case ValueConstraintRules.StringRules string -> {
-        string.minLength().ifPresent(value -> rendering.put("minLength", value));
-        string.maxLength().ifPresent(value -> rendering.put("maxLength", value));
-        string.regex().ifPresent(value -> rendering.put("regex", value));
+        string.minLength().ifPresent(value -> rendering.put(MIN_LENGTH, value));
+        string.maxLength().ifPresent(value -> rendering.put(MAX_LENGTH, value));
+        string.regex().ifPresent(value -> rendering.put(REGEX, value));
       }
       case ValueConstraintRules.NumericRules numeric -> {
-        numeric.unit().ifPresent(value -> rendering.put("unit", value));
-        numeric.minValue().ifPresent(value -> rendering.put("minValue", DecimalText.number(value)));
-        numeric.maxValue().ifPresent(value -> rendering.put("maxValue", DecimalText.number(value)));
-        numeric.decimalPlaces().ifPresent(value -> rendering.put("decimalPlaces", value));
+        numeric.unit().ifPresent(value -> rendering.put(UNIT, value));
+        numeric.minValue().ifPresent(value -> rendering.put(MIN_VALUE, DecimalText.number(value)));
+        numeric.maxValue().ifPresent(value -> rendering.put(MAX_VALUE, DecimalText.number(value)));
+        numeric.decimalPlaces().ifPresent(value -> rendering.put(DECIMAL_PLACES, value));
       }
       case ValueConstraintRules.TemporalRules temporal -> {
-        temporal.granularity().ifPresent(value -> rendering.put("granularity", value.getText()));
-        temporal.timezoneEnabled().ifPresent(value -> rendering.put("timezoneEnabled", value));
+        temporal.granularity().ifPresent(value -> rendering.put(GRANULARITY, value.getText()));
+        temporal.timezoneEnabled().ifPresent(value -> rendering.put(TIMEZONE_ENABLED, value));
       }
       case ValueConstraintRules.DurationRules duration -> {
-        duration.minValue().ifPresent(value -> rendering.put("minValue", value));
-        duration.maxValue().ifPresent(value -> rendering.put("maxValue", value));
-        duration.coarsestGranularity().ifPresent(value -> rendering.put("coarsestGranularity", value.getText()));
-        duration.finestGranularity().ifPresent(value -> rendering.put("finestGranularity", value.getText()));
+        duration.minValue().ifPresent(value -> rendering.put(MIN_VALUE, value));
+        duration.maxValue().ifPresent(value -> rendering.put(MAX_VALUE, value));
+        duration.coarsestGranularity().ifPresent(value -> rendering.put(COARSEST_GRANULARITY, value.getText()));
+        duration.finestGranularity().ifPresent(value -> rendering.put(FINEST_GRANULARITY, value.getText()));
       }
       case ValueConstraintRules.CodedRules coded -> rendering.putAll(renderCoded(coded, format));
       case ValueConstraintRules.BooleanRules ignored -> { }

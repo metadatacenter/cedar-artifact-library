@@ -182,48 +182,38 @@ public class YamlEntryPointRulesTest
       refusal(() -> new YamlArtifactReader().readElementInstanceArtifact(yaml)));
   }
 
-  // Both places are read; where both state the requirement, the configuration decides it.
-  @Test public void aChildsConfigurationDecidesItsRequirementOverTheChildItself()
+  // A nested field places its presentation and requirement settings under configuration:, never at top level.
+  @Test public void aNestedFieldStatingSettingsOutsideConfigurationIsRefused()
   {
-    LinkedHashMap<String, Object> yaml = RENDERER.renderTemplateSchemaArtifact(template());
-    LinkedHashMap<String, Object> title = child(yaml, 0);
-    title.put("required", true);
-    title.put("recommended", true);
-    LinkedHashMap<String, Object> configuration = new LinkedHashMap<>();
-    configuration.put("required", false);
-    configuration.put("recommended", false);
-    title.put("configuration", configuration);
+    for (String setting : List.of("required", "recommended", "hidden", "continuePreviousLine", "valueRecommendation")) {
+      LinkedHashMap<String, Object> yaml = RENDERER.renderTemplateSchemaArtifact(template());
+      child(yaml, 0).put(setting, true);
 
-    FieldSchemaArtifact read = new YamlArtifactReader().readTemplateSchemaArtifact(yaml).getFieldSchemaArtifact("Title");
-
-    assertFalse(read.valueConstraints().orElseThrow().requiredValue());
-    assertFalse(read.valueConstraints().orElseThrow().recommendedValue());
+      assertEquals(setting + " at /Title: unknown key; it is not part of this artifact's YAML form",
+        refusal(() -> new YamlArtifactReader().readTemplateSchemaArtifact(yaml)));
+    }
   }
 
-  @Test public void aChildStatingItsRequirementOnlyOnItselfIsRequired()
-  {
-    LinkedHashMap<String, Object> yaml = RENDERER.renderTemplateSchemaArtifact(template());
-    child(yaml, 0).put("required", true);
-
-    assertTrue(new YamlArtifactReader().readTemplateSchemaArtifact(yaml).getFieldSchemaArtifact("Title")
-      .valueConstraints().orElseThrow().requiredValue());
-  }
-
-  // An attribute-value field records no requirement. An older document stating one is read past.
+  // An attribute-value field and a static field record no requirement; stating one is refused.
   @SuppressWarnings("unchecked")
-  @Test public void aRequirementOnAnAttributeValueFieldIsReadPast()
+  @Test public void aRequirementOnAnAttributeValueOrStaticFieldIsRefused()
   {
-    LinkedHashMap<String, Object> yaml = RENDERER.renderTemplateSchemaArtifact(template());
-    LinkedHashMap<String, Object> extra = child(yaml, 1);
-    extra.put("required", true);
-    extra.put("recommended", true);
-    Map<String, Object> configuration = (Map<String, Object>) Objects.requireNonNull(extra.get("configuration"));
-    configuration.put("required", true);
-    configuration.put("recommended", true);
+    for (String setting : List.of("required", "recommended")) {
+      LinkedHashMap<String, Object> yaml = RENDERER.renderTemplateSchemaArtifact(template());
+      LinkedHashMap<String, Object> extra = child(yaml, 1);
+      Map<String, Object> configuration = (Map<String, Object>) Objects.requireNonNull(extra.get("configuration"));
+      configuration.put(setting, true);
+      assertEquals(setting + " at /Extra/configuration: unknown key; it is not part of this artifact's YAML form",
+        refusal(() -> new YamlArtifactReader().readTemplateSchemaArtifact(yaml)));
 
-    FieldSchemaArtifact read = new YamlArtifactReader().readTemplateSchemaArtifact(yaml).getFieldSchemaArtifact("Extra");
-
-    assertEquals(Optional.empty(), read.valueConstraints());
+      LinkedHashMap<String, Object> staticYaml = RENDERER.renderTemplateSchemaArtifact(template());
+      LinkedHashMap<String, Object> brk = child(staticYaml, 2);
+      LinkedHashMap<String, Object> staticConfig = new LinkedHashMap<>();
+      staticConfig.put(setting, true);
+      brk.put("configuration", staticConfig);
+      assertEquals(setting + " at /Break/configuration: unknown key; it is not part of this artifact's YAML form",
+        refusal(() -> new YamlArtifactReader().readTemplateSchemaArtifact(staticYaml)));
+    }
   }
 
   @Test public void anEmptyCreatorIsRefusedAsNoUri()
@@ -244,5 +234,33 @@ public class YamlEntryPointRulesTest
 
     assertEquals(original.getFieldSchemaArtifact("Break").jsonLdTypes(), read.jsonLdTypes());
     assertEquals(original.getFieldSchemaArtifact("Break").jsonLdContext(), read.jsonLdContext());
+  }
+
+  @SuppressWarnings("unchecked")
+  @Test public void instanceTypeAndDatatypeCannotBeSwappedOnFieldValues()
+  {
+    LinkedHashMap<String, Object> literalWithInstanceType = new LinkedHashMap<>();
+    literalWithInstanceType.put("value", "42");
+    literalWithInstanceType.put("instanceType", "https://example.org/Thing");
+    LinkedHashMap<String, Object> yamlLiteral = RENDERER.renderTemplateInstanceArtifact(instance());
+    ((Map<String, Object>) Objects.requireNonNull(yamlLiteral.get("children"))).put("Title", literalWithInstanceType);
+    assertEquals("instanceType at /Title: A literal value uses datatype, not instanceType",
+      refusal(() -> new YamlArtifactReader().readTemplateInstanceArtifact(yamlLiteral)));
+
+    LinkedHashMap<String, Object> resourceWithDatatype = new LinkedHashMap<>();
+    resourceWithDatatype.put("id", "https://example.org/item/1");
+    resourceWithDatatype.put("datatype", "https://example.org/Thing");
+    LinkedHashMap<String, Object> yamlResource = RENDERER.renderTemplateInstanceArtifact(instance());
+    ((Map<String, Object>) Objects.requireNonNull(yamlResource.get("children"))).put("Title", resourceWithDatatype);
+    assertEquals("datatype at /Title: A resource value uses instanceType, not datatype",
+      refusal(() -> new YamlArtifactReader().readTemplateInstanceArtifact(yamlResource)));
+
+    LinkedHashMap<String, Object> resourceWithBoolean = new LinkedHashMap<>();
+    resourceWithBoolean.put("id", "https://example.org/item/1");
+    resourceWithBoolean.put("instanceType", "xsd:boolean");
+    LinkedHashMap<String, Object> yamlBoolResource = RENDERER.renderTemplateInstanceArtifact(instance());
+    ((Map<String, Object>) Objects.requireNonNull(yamlBoolResource.get("children"))).put("Title", resourceWithBoolean);
+    assertEquals("value at /Title: Expected only xsd:boolean and a Boolean or null value",
+      refusal(() -> new YamlArtifactReader().readTemplateInstanceArtifact(yamlBoolResource)));
   }
 }

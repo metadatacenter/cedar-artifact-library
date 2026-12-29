@@ -53,9 +53,10 @@ public class RepeatedChildRoundTripTest
         TextField.builder().withName("Keyword").withIsMultiple(true).withMinItems(minItems).build(),
         NumericField.builder().withName("Dose").withNumericType(XsdNumericDatatype.DECIMAL).withIsMultiple(true)
           .withMinItems(minItems).build(),
-        TemporalField.builder().withName("Visit").withTemporalType(XsdTemporalDatatype.DATE)
-          .withTemporalGranularity(TemporalGranularity.DAY).withIsMultiple(true)
-          .withMinItems(minItems).build(),
+        TemporalField.builder().withName("Visit")
+          .withTemporalRules(new org.metadatacenter.artifacts.model.valueconstraint.ValueConstraintRules.TemporalRules(
+            XsdTemporalDatatype.DATE, Optional.of(TemporalGranularity.DAY), Optional.empty()))
+          .withIsMultiple(true).withMinItems(minItems).build(),
         LinkField.builder().withName("Home page").withIsMultiple(true).withMinItems(minItems).build(),
         ControlledTermField.builder().withName("Disease")
           .withOntologyValueConstraint("DOID", "Human Disease Ontology")

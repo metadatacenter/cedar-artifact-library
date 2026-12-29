@@ -4,6 +4,7 @@ import com.fasterxml.jackson.databind.JsonNode;
 import com.fasterxml.jackson.databind.ObjectMapper;
 import com.fasterxml.jackson.databind.node.ArrayNode;
 import com.fasterxml.jackson.databind.node.ObjectNode;
+import org.jspecify.annotations.Nullable;
 
 import java.util.ArrayList;
 import java.util.HashSet;
@@ -47,7 +48,13 @@ final class YamlTripComparison
      * another way: a decimal bound stored as {@code 5.0} comes back as {@code 5}. The two are equal as
      * decimals.
      */
-    NUMBER_SPELLING("numberSpelling");
+    NUMBER_SPELLING("numberSpelling"),
+    /**
+     * Reading temporal YAML produces the current {@code _valueConstraints} temporal rules profile,
+     * moving legacy {@code _ui.temporalGranularity} and {@code _ui.timezoneEnabled} into
+     * {@code _valueConstraints} with the same values.
+     */
+    TEMPORAL_RULES("temporalRules");
 
     private final String key;
 
@@ -83,7 +90,7 @@ final class YamlTripComparison
   static List<Difference> compareSchemas(JsonNode direct, JsonNode viaYaml)
   {
     List<Difference> out = new ArrayList<>();
-    walkSchema(direct, viaYaml, List.of(), out);
+    walkSchema(direct, viaYaml, null, null, List.of(), out);
     return out;
   }
 
@@ -138,7 +145,8 @@ final class YamlTripComparison
     });
   }
 
-  private static void walkSchema(JsonNode direct, JsonNode viaYaml, List<String> at, List<Difference> out)
+  private static void walkSchema(JsonNode direct, JsonNode viaYaml, @Nullable ObjectNode parentDirect,
+    @Nullable ObjectNode parentViaYaml, List<String> at, List<Difference> out)
   {
     if (Objects.equals(direct, viaYaml)) return;
     if (direct instanceof ObjectNode x && viaYaml instanceof ObjectNode y) {
@@ -146,14 +154,14 @@ final class YamlTripComparison
         JsonNode a = x.get(key), b = y.get(key);
         if (Objects.equals(a, b)) continue;
         List<String> here = append(at, key);
-        Optional<Family> family = schemaFamily(x, here, a, b);
+        Optional<Family> family = schemaFamily(x, parentDirect, parentViaYaml, here, a, b);
         if (family.isPresent()) out.add(new Difference(pointer(here), a, b, family));
-        else walkSchema(a, b, here, out);
+        else walkSchema(a, b, x, y, here, out);
       }
       return;
     }
     if (direct instanceof ArrayNode x && viaYaml instanceof ArrayNode y && x.size() == y.size()) {
-      for (int i = 0; i < x.size(); i++) walkSchema(x.get(i), y.get(i), append(at, String.valueOf(i)), out);
+      for (int i = 0; i < x.size(); i++) walkSchema(x.get(i), y.get(i), null, null, append(at, String.valueOf(i)), out);
       return;
     }
     out.add(new Difference(pointer(at), direct, viaYaml, valueFamily(direct, viaYaml)));
@@ -166,13 +174,26 @@ final class YamlTripComparison
       ? Optional.of(Family.NUMBER_SPELLING) : Optional.empty();
   }
 
-  private static Optional<Family> schemaFamily(ObjectNode parent, List<String> at, JsonNode direct, JsonNode viaYaml)
+  private static Optional<Family> schemaFamily(ObjectNode parent, @Nullable ObjectNode fieldDirect,
+    @Nullable ObjectNode fieldViaYaml, List<String> at, @Nullable JsonNode direct, @Nullable JsonNode viaYaml)
   {
     String key = at.get(at.size() - 1);
     if (parent.has("$schema") && (key.equals("title") || key.equals("description")) && isText(direct) && isText(viaYaml))
       return Optional.of(Family.SCHEMA_TEXT);
     if (endsWith(at, "_ui", "propertyLabels", "*") || endsWith(at, "_ui", "propertyDescriptions", "*"))
       return direct == null && isText(viaYaml) ? Optional.of(Family.UI_ENTRY_FILLED) : Optional.empty();
+    if (fieldDirect != null && fieldViaYaml != null
+        && "temporal".equals(fieldDirect.path("_ui").path("inputType").asText(null))
+        && "temporal".equals(fieldViaYaml.path("_ui").path("inputType").asText(null))) {
+      if ((endsWith(at, "_ui", "temporalGranularity") || endsWith(at, "_ui", "timezoneEnabled"))
+          && direct != null && viaYaml == null
+          && Objects.equals(direct, fieldViaYaml.path("_valueConstraints").get(key)))
+        return Optional.of(Family.TEMPORAL_RULES);
+      if ((endsWith(at, "_valueConstraints", "temporalGranularity") || endsWith(at, "_valueConstraints", "timezoneEnabled"))
+          && direct == null && viaYaml != null
+          && Objects.equals(viaYaml, fieldDirect.path("_ui").get(key)))
+        return Optional.of(Family.TEMPORAL_RULES);
+    }
     return Optional.empty();
   }
 

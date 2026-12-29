@@ -323,9 +323,9 @@ public class YamlArtifactRendererTest {
     actionRendering.put(ACTION, actionType.toString());
     actionRendering.put(ACTION_TO, actionTo);
     actionRendering.put(TERM_IRI, actionTermUri);
-    actionRendering.put(SOURCE_IRI, actionSourceIri);
+    actionRendering.put(SOURCE_URI, actionSourceIri);
     actionRendering.put(SOURCE_ACRONYM, actionSourceAcronym);
-    actionRendering.put(TYPE, "class");
+    actionRendering.put(TERM_TYPE, "class");
 
     expectedActionsRendering.add(actionRendering);
 
@@ -1313,7 +1313,8 @@ public class YamlArtifactRendererTest {
     assertEquals("a notation", diseaseField.get(NOTATION));
     assertEquals("a prefLabel", diseaseField.get(PREF_LABEL));
     assertEquals("en", diseaseField.get(LANGUAGE));
-    assertNotNull(diseaseField.get(DATATYPE));
+    assertNotNull(diseaseField.get(INSTANCE_TYPE));
+    org.junit.jupiter.api.Assertions.assertNull(diseaseField.get(DATATYPE));
     assertNotNull(diseaseField.get(ID));
   }
 

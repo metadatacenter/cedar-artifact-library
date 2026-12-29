@@ -171,7 +171,7 @@ children:
     modelVersion: 1.6.0
     datatype: iri
     default:
-      value: https://w3id.org/gdmt/Person
+      id: https://w3id.org/gdmt/Person
       label: Person
     values:
     - type: branch
@@ -376,7 +376,7 @@ children:
     modelVersion: 1.6.0
     datatype: iri
     default:
-      value: https://w3id.org/gdmt/Person
+      id: https://w3id.org/gdmt/Person
       label: Person
     values:
     - type: branch

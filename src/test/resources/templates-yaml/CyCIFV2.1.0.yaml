@@ -71,7 +71,7 @@ children:
   prefLabel: Dataset type
   datatype: iri
   default:
-    value: https://purl.humanatlas.io/vocab/hravs#HRAVS_0000200
+    id: https://purl.humanatlas.io/vocab/hravs#HRAVS_0000200
     label: CyCIF
   values:
   - type: branch

@@ -70,7 +70,7 @@ children:
   prefLabel: Dataset type
   datatype: iri
   default:
-    value: https://purl.humanatlas.io/vocab/hravs#HRAVS_0000159
+    id: https://purl.humanatlas.io/vocab/hravs#HRAVS_0000159
     label: Cell DIVE
   values:
   - type: branch

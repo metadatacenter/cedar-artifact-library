@@ -270,11 +270,12 @@ public class YamlAsymmetryProbeTest
     assertFalse(renderedChildConfiguration(rendering, "Attribute").containsKey("required"),
       "an attribute-value field's requirement has nowhere to go in JSON, so YAML writes none");
 
-    // A document written before this change says required; reading it must not resurrect one.
+    // A document stating required for an attribute-value field is refused.
     renderedChildConfiguration(rendering, "Attribute").put("required", true);
-    TemplateSchemaArtifact readBack = reader.readTemplateSchemaArtifact(rendering);
-    assertFalse(readBack.getFieldSchemaArtifact("Attribute").requiredValue(),
-      "a requirement read from an older document is not honoured either");
+    org.junit.jupiter.api.Assertions.assertThrows(
+      org.metadatacenter.artifacts.model.reader.ArtifactParseException.class,
+      () -> reader.readTemplateSchemaArtifact(rendering),
+      "a requirement on an attribute-value field is refused");
   }
 
   @Test public void testOrdinaryFieldStillRecordsItsRequirement()
@@ -323,15 +324,16 @@ public class YamlAsymmetryProbeTest
       .withTemporalGranularity(TemporalGranularity.MINUTE).withTimeZoneEnabled(false).build();
 
     LinkedHashMap<String, Object> rendering = renderer.renderFieldSchemaArtifact(original);
-    assertEquals(false, rendering.get("inputTimeZone"));
+    assertEquals(false, rendering.get("timezoneEnabled"));
+    assertFalse(rendering.containsKey("inputTimeZone"));
 
     FieldSchemaArtifact roundTripped = reader.readFieldSchemaArtifact(rendering);
     assertTrue(roundTripped.fieldUi().asTemporalFieldUi().timezoneEnabled().isPresent());
     assertFalse(roundTripped.fieldUi().asTemporalFieldUi().timezoneEnabled().get());
 
     ObjectNode json = new JsonArtifactRenderer().renderFieldSchemaArtifact(roundTripped);
-    assertTrue(json.get("_ui").has("timezoneEnabled"));
-    assertFalse(json.get("_ui").get("timezoneEnabled").asBoolean());
+    assertTrue(json.get("_valueConstraints").has("timezoneEnabled"));
+    assertFalse(json.get("_valueConstraints").get("timezoneEnabled").asBoolean());
   }
 
   @Test public void testRoundTripLeavesATemporalFieldThatStatesNoTimeZoneSettingWithoutOne() throws Exception
@@ -353,8 +355,8 @@ public class YamlAsymmetryProbeTest
     assertFalse(new JsonArtifactRenderer().renderFieldSchemaArtifact(field).get("_ui").has("timezoneEnabled"));
 
     LinkedHashMap<String, Object> rendering = renderer.renderFieldSchemaArtifact(field);
-    assertFalse(rendering.containsKey("inputTimeZone"));
-    assertFalse(new YamlArtifactRenderer(true).renderFieldSchemaArtifact(field).containsKey("inputTimeZone"));
+    assertFalse(rendering.containsKey("timezoneEnabled"));
+    assertFalse(new YamlArtifactRenderer(true).renderFieldSchemaArtifact(field).containsKey("timezoneEnabled"));
 
     FieldSchemaArtifact roundTripped = reader.readFieldSchemaArtifact(rendering);
     assertFalse(roundTripped.fieldUi().asTemporalFieldUi().timezoneEnabled().isPresent());
@@ -367,11 +369,18 @@ public class YamlAsymmetryProbeTest
       LinkedHashMap<String, Object> rendering = renderer.renderFieldSchemaArtifact(TemporalField.builder()
         .withName("Collected at").withTemporalType(XsdTemporalDatatype.TIME)
         .withTemporalGranularity(TemporalGranularity.MINUTE).build());
-      rendering.put("inputTimeZone", stated);
+      rendering.put("timezoneEnabled", stated);
 
       FieldSchemaArtifact read = reader.readFieldSchemaArtifact(rendering);
       assertEquals(Optional.of(stated), read.fieldUi().asTemporalFieldUi().timezoneEnabled());
     }
+    LinkedHashMap<String, Object> legacyKey = renderer.renderFieldSchemaArtifact(TemporalField.builder()
+      .withName("Collected at").withTemporalType(XsdTemporalDatatype.TIME)
+      .withTemporalGranularity(TemporalGranularity.MINUTE).build());
+    legacyKey.put("inputTimeZone", true);
+    org.junit.jupiter.api.Assertions.assertThrows(
+      org.metadatacenter.artifacts.model.reader.ArtifactParseException.class,
+      () -> reader.readFieldSchemaArtifact(legacyKey));
   }
 
   @Test public void testRoundTripKeepsALiteralThatStatesItIsNotSelected() throws Exception

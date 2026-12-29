@@ -48,6 +48,7 @@ import org.metadatacenter.artifacts.model.core.fields.constraints.OntologyValueC
 import org.metadatacenter.artifacts.model.core.fields.constraints.ValueConstraintsActionType;
 import org.metadatacenter.artifacts.model.core.fields.constraints.ValueSetValueConstraint;
 import org.metadatacenter.artifacts.model.core.fields.constraints.ValueType;
+import org.metadatacenter.artifacts.model.valueconstraint.ValueConstraintRules;
 import org.metadatacenter.model.validation.NumericPolicy;
 import org.metadatacenter.model.validation.TextPolicy;
 
@@ -367,19 +368,24 @@ final class SchemaGenerator
     XsdTemporalDatatype type = choices.pick(List.of(XsdTemporalDatatype.values()));
     Map<TemporalGranularity, String> examples = temporalExamples(type);
     TemporalGranularity granularity = choices.pick(List.copyOf(examples.keySet()));
-    field.withTemporalType(type).withTemporalGranularity(granularity);
     String example = examples.get(granularity);
     boolean hasTime = granularity.compareTo(TemporalGranularity.DAY) > 0;
+    Optional<Boolean> zone = Optional.empty();
     if (hasTime) {
       values.sometimes(3, () -> choices.pick(List.of(InputTimeFormat.values())), field::withInputTimeFormat);
       switch (choices.below(4)) {
-        case 2 -> field.withTimeZoneEnabled(false);
+        case 2 -> zone = Optional.of(false);
         case 3 -> {
-          field.withTimeZoneEnabled(true);
+          zone = Optional.of(true);
           example += choices.pick(List.of("", "Z", "-08:00"));
         }
         default -> {}
       }
+    }
+    if (!hasTime || zone.isPresent()) {
+      field.withTemporalRules(new ValueConstraintRules.TemporalRules(type, Optional.of(granularity), zone));
+    } else {
+      field.withTemporalType(type).withTemporalGranularity(granularity);
     }
     if (choices.chance(3))
       field.withDefaultValue(example);
@@ -473,6 +479,8 @@ final class SchemaGenerator
 
   private List<URI> exclusions()
   {
+    if (form == Form.YAML)
+      return List.of();
     List<URI> exclusions = new ArrayList<>();
     while (choices.chance(5)) {
       URI exclusion = values.iri();

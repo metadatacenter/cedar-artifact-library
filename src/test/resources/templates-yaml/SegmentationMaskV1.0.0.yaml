@@ -69,7 +69,7 @@ children:
   prefLabel: Derived dataset type
   datatype: iri
   default:
-    value: https://purl.humanatlas.io/vocab/hravs#HRAVS_0000314
+    id: https://purl.humanatlas.io/vocab/hravs#HRAVS_0000314
     label: Segmentation Mask
   values:
   - type: branch

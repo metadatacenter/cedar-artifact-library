@@ -502,16 +502,16 @@ public class YamlArtifactReaderNegativePathsTest
       ValueType.ONTOLOGY_CLASS);
     // marker, key, the spelling written in its place, and the refusal
     List<String[]> cases = List.of(
-      new String[] { "termType", "termType", "Class", "Invalid term type \"Class\"; should be class or value" },
-      new String[] { "termType", "termType", "VALUE", "Invalid term type \"VALUE\"; should be class or value" },
-      new String[] { "termType", "termType", "OntologyClass",
+      new String[] { "termLabel", "termType", "Class", "Invalid term type \"Class\"; should be class or value" },
+      new String[] { "termLabel", "termType", "VALUE", "Invalid term type \"VALUE\"; should be class or value" },
+      new String[] { "termLabel", "termType", "OntologyClass",
         "Invalid term type \"OntologyClass\"; should be class or value" },
       new String[] { "action", "action", "Delete", "Invalid action \"Delete\"; should be delete or move" },
       new String[] { "action", "action", "MOVE", "Invalid action \"MOVE\"; should be delete or move" },
       new String[] { "action", "action", "remove", "Invalid action \"remove\"; should be delete or move" },
-      new String[] { "action", "type", "Class", "Invalid term type \"Class\"; should be class or value" },
-      new String[] { "action", "type", "Value", "Invalid term type \"Value\"; should be class or value" },
-      new String[] { "action", "type", "term", "Invalid term type \"term\"; should be class or value" });
+      new String[] { "action", "termType", "Class", "Invalid term type \"Class\"; should be class or value" },
+      new String[] { "action", "termType", "Value", "Invalid term type \"Value\"; should be class or value" },
+      new String[] { "action", "termType", "term", "Invalid term type \"term\"; should be class or value" });
     for (String[] c : cases) {
       String label = c[1] + " " + c[2];
       LinkedHashMap<String, Object> yaml = termFieldYaml(field, child, compact);

@@ -114,7 +114,7 @@ class TemporalValueConstraintTest
     default: "12:30Z"
     granularity: minute
     inputTimeFormat: 24h
-    inputTimeZone: true
+    timezoneEnabled: true
     """;
 
   static final String BOUND_DATETIME = """
@@ -130,7 +130,7 @@ class TemporalValueConstraintTest
     modelVersion: 1.7.0
     granularity: second
     inputTimeFormat: 12h
-    inputTimeZone: false
+    timezoneEnabled: false
     """;
 
   /** A template with a bound temporal field and an ordinary inline temporal sibling. */
@@ -473,12 +473,24 @@ class TemporalValueConstraintTest
     ObjectNode boundJson = resolvedJson(datatype);
     ObjectNode inlineJson = new JsonArtifactRenderer().renderFieldSchemaArtifact(inlineField(datatype));
 
-    assertEquals(inlineJson.get("_valueConstraints"), boundJson.get("_valueConstraints"));
-    assertEquals(inlineJson.get("_ui"), boundJson.get("_ui"));
+    // Inline temporal YAML promotes granularity and timezoneEnabled into _valueConstraints, while
+    // a legacy datatype-only binding keeps them locally in _ui.
+    ObjectNode expectedUi = inlineJson.get("_ui").deepCopy();
+    ObjectNode expectedVc = inlineJson.get("_valueConstraints").deepCopy();
+    if (expectedVc.has("temporalGranularity")) {
+      expectedUi.set("temporalGranularity", expectedVc.remove("temporalGranularity"));
+    }
+    if (expectedVc.has("timezoneEnabled")) {
+      expectedUi.set("timezoneEnabled", expectedVc.remove("timezoneEnabled"));
+    }
+    assertEquals(expectedVc, boundJson.get("_valueConstraints"));
+    assertEquals(expectedUi, boundJson.get("_ui"));
     assertEquals("1.7.0", boundJson.get("schema:schemaVersion").asText());
     assertEquals("1.6.0", inlineJson.get("schema:schemaVersion").asText());
     ObjectNode expectedWithoutReference = inlineJson.deepCopy();
     expectedWithoutReference.put("schema:schemaVersion", "1.7.0");
+    expectedWithoutReference.set("_ui", expectedUi);
+    expectedWithoutReference.set("_valueConstraints", expectedVc);
     ObjectNode boundWithoutReference = boundJson.deepCopy();
     boundWithoutReference.remove(ValueConstraintModel.JSON_VALUE_CONSTRAINT_REF);
     assertEquals(expectedWithoutReference, boundWithoutReference);
@@ -509,7 +521,7 @@ class TemporalValueConstraintTest
   {
     // A time rule on a field presented by day, and a date-time rule on fields presented by day and by minute, keep
     // the definition's type. Presentation stays the field's own.
-    LinkedHashMap<String, Object> timeByDay = without(yaml(BOUND_DATETIME), "inputTimeFormat", "inputTimeZone");
+    LinkedHashMap<String, Object> timeByDay = without(yaml(BOUND_DATETIME), "inputTimeFormat", "timezoneEnabled");
     constraintOf(timeByDay).put("id", TIME_ID);
     constraintOf(timeByDay).put("version", "1.0.0");
     timeByDay.put("granularity", "day");
@@ -520,7 +532,7 @@ class TemporalValueConstraintTest
     assertEquals(TemporalGranularity.DAY, time.fieldUi().asTemporalFieldUi().temporalGranularity());
 
     for (String granularity : List.of("day", "minute")) {
-      LinkedHashMap<String, Object> source = without(yaml(BOUND_DATETIME), "inputTimeFormat", "inputTimeZone");
+      LinkedHashMap<String, Object> source = without(yaml(BOUND_DATETIME), "inputTimeFormat", "timezoneEnabled");
       source.put("granularity", granularity);
       FieldSchemaArtifact resolved = ValueConstraintProjection.resolve(
         new YamlArtifactReader().readFieldSchemaArtifact(source), temporalResolver());

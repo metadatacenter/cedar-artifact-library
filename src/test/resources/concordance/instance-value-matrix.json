@@ -8,6 +8,7 @@
   "json" : {
     "@id" : null,
     "schema:name" : "Matrix",
+    "schema:description" : "",
     "value" : {
       "@value" : "Cardiology cohort"
     },
@@ -50,7 +51,6 @@
       }
     },
     "schema:isBasedOn" : "https://example.org/templates/matrix",
-    "schema:description" : "",
     "pav:createdOn" : null,
     "pav:createdBy" : null,
     "pav:lastUpdatedOn" : null,
@@ -60,6 +60,7 @@
   "jsonFromYaml" : {
     "@id" : null,
     "schema:name" : "Matrix",
+    "schema:description" : "",
     "value" : {
       "@value" : "Cardiology cohort"
     },
@@ -102,7 +103,6 @@
       }
     },
     "schema:isBasedOn" : "https://example.org/templates/matrix",
-    "schema:description" : "",
     "pav:createdOn" : null,
     "pav:createdBy" : null,
     "pav:lastUpdatedOn" : null,
@@ -112,6 +112,7 @@
   "jsonFromCompactYaml" : {
     "@id" : null,
     "schema:name" : "Matrix",
+    "schema:description" : "",
     "value" : {
       "@value" : "Cardiology cohort"
     },
@@ -154,7 +155,6 @@
       }
     },
     "schema:isBasedOn" : "https://example.org/templates/matrix",
-    "schema:description" : "",
     "pav:createdOn" : null,
     "pav:createdBy" : null,
     "pav:lastUpdatedOn" : null,
@@ -170,6 +170,7 @@
   "json" : {
     "@id" : null,
     "schema:name" : "Matrix",
+    "schema:description" : "",
     "element" : {
       "@id" : null,
       "value" : {
@@ -216,7 +217,6 @@
       }
     },
     "schema:isBasedOn" : "https://example.org/templates/matrix",
-    "schema:description" : "",
     "pav:createdOn" : null,
     "pav:createdBy" : null,
     "pav:lastUpdatedOn" : null,
@@ -226,6 +226,7 @@
   "jsonFromYaml" : {
     "@id" : null,
     "schema:name" : "Matrix",
+    "schema:description" : "",
     "element" : {
       "@id" : null,
       "value" : {
@@ -272,7 +273,6 @@
       }
     },
     "schema:isBasedOn" : "https://example.org/templates/matrix",
-    "schema:description" : "",
     "pav:createdOn" : null,
     "pav:createdBy" : null,
     "pav:lastUpdatedOn" : null,
@@ -282,6 +282,7 @@
   "jsonFromCompactYaml" : {
     "@id" : null,
     "schema:name" : "Matrix",
+    "schema:description" : "",
     "element" : {
       "@id" : null,
       "value" : {
@@ -328,7 +329,6 @@
       }
     },
     "schema:isBasedOn" : "https://example.org/templates/matrix",
-    "schema:description" : "",
     "pav:createdOn" : null,
     "pav:createdBy" : null,
     "pav:lastUpdatedOn" : null,
@@ -344,6 +344,7 @@
   "json" : {
     "@id" : null,
     "schema:name" : "Matrix",
+    "schema:description" : "",
     "value" : [ {
       "@value" : "Cardiology cohort"
     }, {
@@ -388,7 +389,6 @@
       }
     },
     "schema:isBasedOn" : "https://example.org/templates/matrix",
-    "schema:description" : "",
     "pav:createdOn" : null,
     "pav:createdBy" : null,
     "pav:lastUpdatedOn" : null,
@@ -398,6 +398,7 @@
   "jsonFromYaml" : {
     "@id" : null,
     "schema:name" : "Matrix",
+    "schema:description" : "",
     "value" : [ {
       "@value" : "Cardiology cohort"
     }, {
@@ -442,7 +443,6 @@
       }
     },
     "schema:isBasedOn" : "https://example.org/templates/matrix",
-    "schema:description" : "",
     "pav:createdOn" : null,
     "pav:createdBy" : null,
     "pav:lastUpdatedOn" : null,
@@ -452,6 +452,7 @@
   "jsonFromCompactYaml" : {
     "@id" : null,
     "schema:name" : "Matrix",
+    "schema:description" : "",
     "value" : [ {
       "@value" : "Cardiology cohort"
     }, {
@@ -496,7 +497,6 @@
       }
     },
     "schema:isBasedOn" : "https://example.org/templates/matrix",
-    "schema:description" : "",
     "pav:createdOn" : null,
     "pav:createdBy" : null,
     "pav:lastUpdatedOn" : null,
@@ -512,6 +512,7 @@
   "json" : {
     "@id" : null,
     "schema:name" : "Matrix",
+    "schema:description" : "",
     "value" : {
       "@value" : null
     },
@@ -554,7 +555,6 @@
       }
     },
     "schema:isBasedOn" : "https://example.org/templates/matrix",
-    "schema:description" : "",
     "pav:createdOn" : null,
     "pav:createdBy" : null,
     "pav:lastUpdatedOn" : null,
@@ -564,6 +564,7 @@
   "jsonFromYaml" : {
     "@id" : null,
     "schema:name" : "Matrix",
+    "schema:description" : "",
     "@context" : {
       "rdfs" : "http://www.w3.org/2000/01/rdf-schema#",
       "xsd" : "http://www.w3.org/2001/XMLSchema#",
@@ -603,7 +604,6 @@
       }
     },
     "schema:isBasedOn" : "https://example.org/templates/matrix",
-    "schema:description" : "",
     "pav:createdOn" : null,
     "pav:createdBy" : null,
     "pav:lastUpdatedOn" : null,
@@ -613,6 +613,7 @@
   "jsonFromCompactYaml" : {
     "@id" : null,
     "schema:name" : "Matrix",
+    "schema:description" : "",
     "@context" : {
       "rdfs" : "http://www.w3.org/2000/01/rdf-schema#",
       "xsd" : "http://www.w3.org/2001/XMLSchema#",
@@ -652,7 +653,6 @@
       }
     },
     "schema:isBasedOn" : "https://example.org/templates/matrix",
-    "schema:description" : "",
     "pav:createdOn" : null,
     "pav:createdBy" : null,
     "pav:lastUpdatedOn" : null,
@@ -668,6 +668,7 @@
   "json" : {
     "@id" : null,
     "schema:name" : "Matrix",
+    "schema:description" : "",
     "element" : {
       "@id" : null,
       "value" : {
@@ -714,7 +715,6 @@
       }
     },
     "schema:isBasedOn" : "https://example.org/templates/matrix",
-    "schema:description" : "",
     "pav:createdOn" : null,
     "pav:createdBy" : null,
     "pav:lastUpdatedOn" : null,
@@ -724,6 +724,7 @@
   "jsonFromYaml" : {
     "@id" : null,
     "schema:name" : "Matrix",
+    "schema:description" : "",
     "@context" : {
       "rdfs" : "http://www.w3.org/2000/01/rdf-schema#",
       "xsd" : "http://www.w3.org/2001/XMLSchema#",
@@ -763,7 +764,6 @@
       }
     },
     "schema:isBasedOn" : "https://example.org/templates/matrix",
-    "schema:description" : "",
     "pav:createdOn" : null,
     "pav:createdBy" : null,
     "pav:lastUpdatedOn" : null,
@@ -773,6 +773,7 @@
   "jsonFromCompactYaml" : {
     "@id" : null,
     "schema:name" : "Matrix",
+    "schema:description" : "",
     "@context" : {
       "rdfs" : "http://www.w3.org/2000/01/rdf-schema#",
       "xsd" : "http://www.w3.org/2001/XMLSchema#",
@@ -812,7 +813,6 @@
       }
     },
     "schema:isBasedOn" : "https://example.org/templates/matrix",
-    "schema:description" : "",
     "pav:createdOn" : null,
     "pav:createdBy" : null,
     "pav:lastUpdatedOn" : null,
@@ -828,6 +828,7 @@
   "json" : {
     "@id" : null,
     "schema:name" : "Matrix",
+    "schema:description" : "",
     "value" : [ {
       "@value" : null
     }, {
@@ -872,7 +873,6 @@
       }
     },
     "schema:isBasedOn" : "https://example.org/templates/matrix",
-    "schema:description" : "",
     "pav:createdOn" : null,
     "pav:createdBy" : null,
     "pav:lastUpdatedOn" : null,
@@ -882,6 +882,7 @@
   "jsonFromYaml" : {
     "@id" : null,
     "schema:name" : "Matrix",
+    "schema:description" : "",
     "@context" : {
       "rdfs" : "http://www.w3.org/2000/01/rdf-schema#",
       "xsd" : "http://www.w3.org/2001/XMLSchema#",
@@ -921,7 +922,6 @@
       }
     },
     "schema:isBasedOn" : "https://example.org/templates/matrix",
-    "schema:description" : "",
     "pav:createdOn" : null,
     "pav:createdBy" : null,
     "pav:lastUpdatedOn" : null,
@@ -931,6 +931,7 @@
   "jsonFromCompactYaml" : {
     "@id" : null,
     "schema:name" : "Matrix",
+    "schema:description" : "",
     "@context" : {
       "rdfs" : "http://www.w3.org/2000/01/rdf-schema#",
       "xsd" : "http://www.w3.org/2001/XMLSchema#",
@@ -970,7 +971,6 @@
       }
     },
     "schema:isBasedOn" : "https://example.org/templates/matrix",
-    "schema:description" : "",
     "pav:createdOn" : null,
     "pav:createdBy" : null,
     "pav:lastUpdatedOn" : null,
@@ -987,6 +987,7 @@
   "json" : {
     "@id" : null,
     "schema:name" : "Matrix",
+    "schema:description" : "",
     "value" : {
       "@value" : "2323",
       "@type" : "xsd:int"
@@ -1030,7 +1031,6 @@
       }
     },
     "schema:isBasedOn" : "https://example.org/templates/matrix",
-    "schema:description" : "",
     "pav:createdOn" : null,
     "pav:createdBy" : null,
     "pav:lastUpdatedOn" : null,
@@ -1040,6 +1040,7 @@
   "jsonFromYaml" : {
     "@id" : null,
     "schema:name" : "Matrix",
+    "schema:description" : "",
     "value" : {
       "@value" : "2323",
       "@type" : "xsd:int"
@@ -1083,7 +1084,6 @@
       }
     },
     "schema:isBasedOn" : "https://example.org/templates/matrix",
-    "schema:description" : "",
     "pav:createdOn" : null,
     "pav:createdBy" : null,
     "pav:lastUpdatedOn" : null,
@@ -1093,6 +1093,7 @@
   "jsonFromCompactYaml" : {
     "@id" : null,
     "schema:name" : "Matrix",
+    "schema:description" : "",
     "value" : {
       "@value" : "2323",
       "@type" : "xsd:int"
@@ -1136,7 +1137,6 @@
       }
     },
     "schema:isBasedOn" : "https://example.org/templates/matrix",
-    "schema:description" : "",
     "pav:createdOn" : null,
     "pav:createdBy" : null,
     "pav:lastUpdatedOn" : null,
@@ -1153,6 +1153,7 @@
   "json" : {
     "@id" : null,
     "schema:name" : "Matrix",
+    "schema:description" : "",
     "element" : {
       "@id" : null,
       "value" : {
@@ -1200,7 +1201,6 @@
       }
     },
     "schema:isBasedOn" : "https://example.org/templates/matrix",
-    "schema:description" : "",
     "pav:createdOn" : null,
     "pav:createdBy" : null,
     "pav:lastUpdatedOn" : null,
@@ -1210,6 +1210,7 @@
   "jsonFromYaml" : {
     "@id" : null,
     "schema:name" : "Matrix",
+    "schema:description" : "",
     "element" : {
       "@id" : null,
       "value" : {
@@ -1257,7 +1258,6 @@
       }
     },
     "schema:isBasedOn" : "https://example.org/templates/matrix",
-    "schema:description" : "",
     "pav:createdOn" : null,
     "pav:createdBy" : null,
     "pav:lastUpdatedOn" : null,
@@ -1267,6 +1267,7 @@
   "jsonFromCompactYaml" : {
     "@id" : null,
     "schema:name" : "Matrix",
+    "schema:description" : "",
     "element" : {
       "@id" : null,
       "value" : {
@@ -1314,7 +1315,6 @@
       }
     },
     "schema:isBasedOn" : "https://example.org/templates/matrix",
-    "schema:description" : "",
     "pav:createdOn" : null,
     "pav:createdBy" : null,
     "pav:lastUpdatedOn" : null,
@@ -1331,6 +1331,7 @@
   "json" : {
     "@id" : null,
     "schema:name" : "Matrix",
+    "schema:description" : "",
     "value" : [ {
       "@value" : "2323",
       "@type" : "xsd:int"
@@ -1377,7 +1378,6 @@
       }
     },
     "schema:isBasedOn" : "https://example.org/templates/matrix",
-    "schema:description" : "",
     "pav:createdOn" : null,
     "pav:createdBy" : null,
     "pav:lastUpdatedOn" : null,
@@ -1387,6 +1387,7 @@
   "jsonFromYaml" : {
     "@id" : null,
     "schema:name" : "Matrix",
+    "schema:description" : "",
     "value" : [ {
       "@value" : "2323",
       "@type" : "xsd:int"
@@ -1433,7 +1434,6 @@
       }
     },
     "schema:isBasedOn" : "https://example.org/templates/matrix",
-    "schema:description" : "",
     "pav:createdOn" : null,
     "pav:createdBy" : null,
     "pav:lastUpdatedOn" : null,
@@ -1443,6 +1443,7 @@
   "jsonFromCompactYaml" : {
     "@id" : null,
     "schema:name" : "Matrix",
+    "schema:description" : "",
     "value" : [ {
       "@value" : "2323",
       "@type" : "xsd:int"
@@ -1489,7 +1490,6 @@
       }
     },
     "schema:isBasedOn" : "https://example.org/templates/matrix",
-    "schema:description" : "",
     "pav:createdOn" : null,
     "pav:createdBy" : null,
     "pav:lastUpdatedOn" : null,
@@ -1506,6 +1506,7 @@
   "json" : {
     "@id" : null,
     "schema:name" : "Matrix",
+    "schema:description" : "",
     "value" : {
       "@value" : "cohorte",
       "@language" : "fr"
@@ -1549,7 +1550,6 @@
       }
     },
     "schema:isBasedOn" : "https://example.org/templates/matrix",
-    "schema:description" : "",
     "pav:createdOn" : null,
     "pav:createdBy" : null,
     "pav:lastUpdatedOn" : null,
@@ -1559,6 +1559,7 @@
   "jsonFromYaml" : {
     "@id" : null,
     "schema:name" : "Matrix",
+    "schema:description" : "",
     "value" : {
       "@value" : "cohorte",
       "@language" : "fr"
@@ -1602,7 +1603,6 @@
       }
     },
     "schema:isBasedOn" : "https://example.org/templates/matrix",
-    "schema:description" : "",
     "pav:createdOn" : null,
     "pav:createdBy" : null,
     "pav:lastUpdatedOn" : null,
@@ -1612,6 +1612,7 @@
   "jsonFromCompactYaml" : {
     "@id" : null,
     "schema:name" : "Matrix",
+    "schema:description" : "",
     "value" : {
       "@value" : "cohorte",
       "@language" : "fr"
@@ -1655,7 +1656,6 @@
       }
     },
     "schema:isBasedOn" : "https://example.org/templates/matrix",
-    "schema:description" : "",
     "pav:createdOn" : null,
     "pav:createdBy" : null,
     "pav:lastUpdatedOn" : null,
@@ -1672,6 +1672,7 @@
   "json" : {
     "@id" : null,
     "schema:name" : "Matrix",
+    "schema:description" : "",
     "element" : {
       "@id" : null,
       "value" : {
@@ -1719,7 +1720,6 @@
       }
     },
     "schema:isBasedOn" : "https://example.org/templates/matrix",
-    "schema:description" : "",
     "pav:createdOn" : null,
     "pav:createdBy" : null,
     "pav:lastUpdatedOn" : null,
@@ -1729,6 +1729,7 @@
   "jsonFromYaml" : {
     "@id" : null,
     "schema:name" : "Matrix",
+    "schema:description" : "",
     "element" : {
       "@id" : null,
       "value" : {
@@ -1776,7 +1777,6 @@
       }
     },
     "schema:isBasedOn" : "https://example.org/templates/matrix",
-    "schema:description" : "",
     "pav:createdOn" : null,
     "pav:createdBy" : null,
     "pav:lastUpdatedOn" : null,
@@ -1786,6 +1786,7 @@
   "jsonFromCompactYaml" : {
     "@id" : null,
     "schema:name" : "Matrix",
+    "schema:description" : "",
     "element" : {
       "@id" : null,
       "value" : {
@@ -1833,7 +1834,6 @@
       }
     },
     "schema:isBasedOn" : "https://example.org/templates/matrix",
-    "schema:description" : "",
     "pav:createdOn" : null,
     "pav:createdBy" : null,
     "pav:lastUpdatedOn" : null,
@@ -1850,6 +1850,7 @@
   "json" : {
     "@id" : null,
     "schema:name" : "Matrix",
+    "schema:description" : "",
     "value" : [ {
       "@value" : "cohorte",
       "@language" : "fr"
@@ -1896,7 +1897,6 @@
       }
     },
     "schema:isBasedOn" : "https://example.org/templates/matrix",
-    "schema:description" : "",
     "pav:createdOn" : null,
     "pav:createdBy" : null,
     "pav:lastUpdatedOn" : null,
@@ -1906,6 +1906,7 @@
   "jsonFromYaml" : {
     "@id" : null,
     "schema:name" : "Matrix",
+    "schema:description" : "",
     "value" : [ {
       "@value" : "cohorte",
       "@language" : "fr"
@@ -1952,7 +1953,6 @@
       }
     },
     "schema:isBasedOn" : "https://example.org/templates/matrix",
-    "schema:description" : "",
     "pav:createdOn" : null,
     "pav:createdBy" : null,
     "pav:lastUpdatedOn" : null,
@@ -1962,6 +1962,7 @@
   "jsonFromCompactYaml" : {
     "@id" : null,
     "schema:name" : "Matrix",
+    "schema:description" : "",
     "value" : [ {
       "@value" : "cohorte",
       "@language" : "fr"
@@ -2008,7 +2009,6 @@
       }
     },
     "schema:isBasedOn" : "https://example.org/templates/matrix",
-    "schema:description" : "",
     "pav:createdOn" : null,
     "pav:createdBy" : null,
     "pav:lastUpdatedOn" : null,
@@ -2025,6 +2025,7 @@
   "json" : {
     "@id" : null,
     "schema:name" : "Matrix",
+    "schema:description" : "",
     "value" : {
       "@value" : "Cardiology cohort",
       "rdfs:label" : "Cohort"
@@ -2068,7 +2069,6 @@
       }
     },
     "schema:isBasedOn" : "https://example.org/templates/matrix",
-    "schema:description" : "",
     "pav:createdOn" : null,
     "pav:createdBy" : null,
     "pav:lastUpdatedOn" : null,
@@ -2078,6 +2078,7 @@
   "jsonFromYaml" : {
     "@id" : null,
     "schema:name" : "Matrix",
+    "schema:description" : "",
     "value" : {
       "@value" : "Cardiology cohort",
       "rdfs:label" : "Cohort"
@@ -2121,7 +2122,6 @@
       }
     },
     "schema:isBasedOn" : "https://example.org/templates/matrix",
-    "schema:description" : "",
     "pav:createdOn" : null,
     "pav:createdBy" : null,
     "pav:lastUpdatedOn" : null,
@@ -2131,6 +2131,7 @@
   "jsonFromCompactYaml" : {
     "@id" : null,
     "schema:name" : "Matrix",
+    "schema:description" : "",
     "value" : {
       "@value" : "Cardiology cohort",
       "rdfs:label" : "Cohort"
@@ -2174,7 +2175,6 @@
       }
     },
     "schema:isBasedOn" : "https://example.org/templates/matrix",
-    "schema:description" : "",
     "pav:createdOn" : null,
     "pav:createdBy" : null,
     "pav:lastUpdatedOn" : null,
@@ -2191,6 +2191,7 @@
   "json" : {
     "@id" : null,
     "schema:name" : "Matrix",
+    "schema:description" : "",
     "element" : {
       "@id" : null,
       "value" : {
@@ -2238,7 +2239,6 @@
       }
     },
     "schema:isBasedOn" : "https://example.org/templates/matrix",
-    "schema:description" : "",
     "pav:createdOn" : null,
     "pav:createdBy" : null,
     "pav:lastUpdatedOn" : null,
@@ -2248,6 +2248,7 @@
   "jsonFromYaml" : {
     "@id" : null,
     "schema:name" : "Matrix",
+    "schema:description" : "",
     "element" : {
       "@id" : null,
       "value" : {
@@ -2295,7 +2296,6 @@
       }
     },
     "schema:isBasedOn" : "https://example.org/templates/matrix",
-    "schema:description" : "",
     "pav:createdOn" : null,
     "pav:createdBy" : null,
     "pav:lastUpdatedOn" : null,
@@ -2305,6 +2305,7 @@
   "jsonFromCompactYaml" : {
     "@id" : null,
     "schema:name" : "Matrix",
+    "schema:description" : "",
     "element" : {
       "@id" : null,
       "value" : {
@@ -2352,7 +2353,6 @@
       }
     },
     "schema:isBasedOn" : "https://example.org/templates/matrix",
-    "schema:description" : "",
     "pav:createdOn" : null,
     "pav:createdBy" : null,
     "pav:lastUpdatedOn" : null,
@@ -2369,6 +2369,7 @@
   "json" : {
     "@id" : null,
     "schema:name" : "Matrix",
+    "schema:description" : "",
     "value" : [ {
       "@value" : "Cardiology cohort",
       "rdfs:label" : "Cohort"
@@ -2415,7 +2416,6 @@
       }
     },
     "schema:isBasedOn" : "https://example.org/templates/matrix",
-    "schema:description" : "",
     "pav:createdOn" : null,
     "pav:createdBy" : null,
     "pav:lastUpdatedOn" : null,
@@ -2425,6 +2425,7 @@
   "jsonFromYaml" : {
     "@id" : null,
     "schema:name" : "Matrix",
+    "schema:description" : "",
     "value" : [ {
       "@value" : "Cardiology cohort",
       "rdfs:label" : "Cohort"
@@ -2471,7 +2472,6 @@
       }
     },
     "schema:isBasedOn" : "https://example.org/templates/matrix",
-    "schema:description" : "",
     "pav:createdOn" : null,
     "pav:createdBy" : null,
     "pav:lastUpdatedOn" : null,
@@ -2481,6 +2481,7 @@
   "jsonFromCompactYaml" : {
     "@id" : null,
     "schema:name" : "Matrix",
+    "schema:description" : "",
     "value" : [ {
       "@value" : "Cardiology cohort",
       "rdfs:label" : "Cohort"
@@ -2527,7 +2528,6 @@
       }
     },
     "schema:isBasedOn" : "https://example.org/templates/matrix",
-    "schema:description" : "",
     "pav:createdOn" : null,
     "pav:createdBy" : null,
     "pav:lastUpdatedOn" : null,
@@ -2544,6 +2544,7 @@
   "json" : {
     "@id" : null,
     "schema:name" : "Matrix",
+    "schema:description" : "",
     "value" : {
       "@value" : null,
       "rdfs:label" : "Cohort"
@@ -2587,7 +2588,6 @@
       }
     },
     "schema:isBasedOn" : "https://example.org/templates/matrix",
-    "schema:description" : "",
     "pav:createdOn" : null,
     "pav:createdBy" : null,
     "pav:lastUpdatedOn" : null,
@@ -2597,6 +2597,7 @@
   "jsonFromYaml" : {
     "@id" : null,
     "schema:name" : "Matrix",
+    "schema:description" : "",
     "value" : {
       "@value" : null,
       "rdfs:label" : "Cohort"
@@ -2640,7 +2641,6 @@
       }
     },
     "schema:isBasedOn" : "https://example.org/templates/matrix",
-    "schema:description" : "",
     "pav:createdOn" : null,
     "pav:createdBy" : null,
     "pav:lastUpdatedOn" : null,
@@ -2650,6 +2650,7 @@
   "jsonFromCompactYaml" : {
     "@id" : null,
     "schema:name" : "Matrix",
+    "schema:description" : "",
     "value" : {
       "@value" : null,
       "rdfs:label" : "Cohort"
@@ -2693,7 +2694,6 @@
       }
     },
     "schema:isBasedOn" : "https://example.org/templates/matrix",
-    "schema:description" : "",
     "pav:createdOn" : null,
     "pav:createdBy" : null,
     "pav:lastUpdatedOn" : null,
@@ -2710,6 +2710,7 @@
   "json" : {
     "@id" : null,
     "schema:name" : "Matrix",
+    "schema:description" : "",
     "element" : {
       "@id" : null,
       "value" : {
@@ -2757,7 +2758,6 @@
       }
     },
     "schema:isBasedOn" : "https://example.org/templates/matrix",
-    "schema:description" : "",
     "pav:createdOn" : null,
     "pav:createdBy" : null,
     "pav:lastUpdatedOn" : null,
@@ -2767,6 +2767,7 @@
   "jsonFromYaml" : {
     "@id" : null,
     "schema:name" : "Matrix",
+    "schema:description" : "",
     "element" : {
       "@id" : null,
       "value" : {
@@ -2814,7 +2815,6 @@
       }
     },
     "schema:isBasedOn" : "https://example.org/templates/matrix",
-    "schema:description" : "",
     "pav:createdOn" : null,
     "pav:createdBy" : null,
     "pav:lastUpdatedOn" : null,
@@ -2824,6 +2824,7 @@
   "jsonFromCompactYaml" : {
     "@id" : null,
     "schema:name" : "Matrix",
+    "schema:description" : "",
     "element" : {
       "@id" : null,
       "value" : {
@@ -2871,7 +2872,6 @@
       }
     },
     "schema:isBasedOn" : "https://example.org/templates/matrix",
-    "schema:description" : "",
     "pav:createdOn" : null,
     "pav:createdBy" : null,
     "pav:lastUpdatedOn" : null,
@@ -2888,6 +2888,7 @@
   "json" : {
     "@id" : null,
     "schema:name" : "Matrix",
+    "schema:description" : "",
     "value" : [ {
       "@value" : null,
       "rdfs:label" : "Cohort"
@@ -2934,7 +2935,6 @@
       }
     },
     "schema:isBasedOn" : "https://example.org/templates/matrix",
-    "schema:description" : "",
     "pav:createdOn" : null,
     "pav:createdBy" : null,
     "pav:lastUpdatedOn" : null,
@@ -2944,6 +2944,7 @@
   "jsonFromYaml" : {
     "@id" : null,
     "schema:name" : "Matrix",
+    "schema:description" : "",
     "value" : [ {
       "@value" : null,
       "rdfs:label" : "Cohort"
@@ -2990,7 +2991,6 @@
       }
     },
     "schema:isBasedOn" : "https://example.org/templates/matrix",
-    "schema:description" : "",
     "pav:createdOn" : null,
     "pav:createdBy" : null,
     "pav:lastUpdatedOn" : null,
@@ -3000,6 +3000,7 @@
   "jsonFromCompactYaml" : {
     "@id" : null,
     "schema:name" : "Matrix",
+    "schema:description" : "",
     "value" : [ {
       "@value" : null,
       "rdfs:label" : "Cohort"
@@ -3046,7 +3047,6 @@
       }
     },
     "schema:isBasedOn" : "https://example.org/templates/matrix",
-    "schema:description" : "",
     "pav:createdOn" : null,
     "pav:createdBy" : null,
     "pav:lastUpdatedOn" : null,
@@ -3063,6 +3063,7 @@
   "json" : {
     "@id" : null,
     "schema:name" : "Matrix",
+    "schema:description" : "",
     "value" : {
       "@value" : "Cardiology cohort",
       "skos:notation" : "C1"
@@ -3106,7 +3107,6 @@
       }
     },
     "schema:isBasedOn" : "https://example.org/templates/matrix",
-    "schema:description" : "",
     "pav:createdOn" : null,
     "pav:createdBy" : null,
     "pav:lastUpdatedOn" : null,
@@ -3116,6 +3116,7 @@
   "jsonFromYaml" : {
     "@id" : null,
     "schema:name" : "Matrix",
+    "schema:description" : "",
     "value" : {
       "@value" : "Cardiology cohort",
       "skos:notation" : "C1"
@@ -3159,7 +3160,6 @@
       }
     },
     "schema:isBasedOn" : "https://example.org/templates/matrix",
-    "schema:description" : "",
     "pav:createdOn" : null,
     "pav:createdBy" : null,
     "pav:lastUpdatedOn" : null,
@@ -3169,6 +3169,7 @@
   "jsonFromCompactYaml" : {
     "@id" : null,
     "schema:name" : "Matrix",
+    "schema:description" : "",
     "value" : {
       "@value" : "Cardiology cohort",
       "skos:notation" : "C1"
@@ -3212,7 +3213,6 @@
       }
     },
     "schema:isBasedOn" : "https://example.org/templates/matrix",
-    "schema:description" : "",
     "pav:createdOn" : null,
     "pav:createdBy" : null,
     "pav:lastUpdatedOn" : null,
@@ -3229,6 +3229,7 @@
   "json" : {
     "@id" : null,
     "schema:name" : "Matrix",
+    "schema:description" : "",
     "element" : {
       "@id" : null,
       "value" : {
@@ -3276,7 +3277,6 @@
       }
     },
     "schema:isBasedOn" : "https://example.org/templates/matrix",
-    "schema:description" : "",
     "pav:createdOn" : null,
     "pav:createdBy" : null,
     "pav:lastUpdatedOn" : null,
@@ -3286,6 +3286,7 @@
   "jsonFromYaml" : {
     "@id" : null,
     "schema:name" : "Matrix",
+    "schema:description" : "",
     "element" : {
       "@id" : null,
       "value" : {
@@ -3333,7 +3334,6 @@
       }
     },
     "schema:isBasedOn" : "https://example.org/templates/matrix",
-    "schema:description" : "",
     "pav:createdOn" : null,
     "pav:createdBy" : null,
     "pav:lastUpdatedOn" : null,
@@ -3343,6 +3343,7 @@
   "jsonFromCompactYaml" : {
     "@id" : null,
     "schema:name" : "Matrix",
+    "schema:description" : "",
     "element" : {
       "@id" : null,
       "value" : {
@@ -3390,7 +3391,6 @@
       }
     },
     "schema:isBasedOn" : "https://example.org/templates/matrix",
-    "schema:description" : "",
     "pav:createdOn" : null,
     "pav:createdBy" : null,
     "pav:lastUpdatedOn" : null,
@@ -3407,6 +3407,7 @@
   "json" : {
     "@id" : null,
     "schema:name" : "Matrix",
+    "schema:description" : "",
     "value" : [ {
       "@value" : "Cardiology cohort",
       "skos:notation" : "C1"
@@ -3453,7 +3454,6 @@
       }
     },
     "schema:isBasedOn" : "https://example.org/templates/matrix",
-    "schema:description" : "",
     "pav:createdOn" : null,
     "pav:createdBy" : null,
     "pav:lastUpdatedOn" : null,
@@ -3463,6 +3463,7 @@
   "jsonFromYaml" : {
     "@id" : null,
     "schema:name" : "Matrix",
+    "schema:description" : "",
     "value" : [ {
       "@value" : "Cardiology cohort",
       "skos:notation" : "C1"
@@ -3509,7 +3510,6 @@
       }
     },
     "schema:isBasedOn" : "https://example.org/templates/matrix",
-    "schema:description" : "",
     "pav:createdOn" : null,
     "pav:createdBy" : null,
     "pav:lastUpdatedOn" : null,
@@ -3519,6 +3519,7 @@
   "jsonFromCompactYaml" : {
     "@id" : null,
     "schema:name" : "Matrix",
+    "schema:description" : "",
     "value" : [ {
       "@value" : "Cardiology cohort",
       "skos:notation" : "C1"
@@ -3565,7 +3566,6 @@
       }
     },
     "schema:isBasedOn" : "https://example.org/templates/matrix",
-    "schema:description" : "",
     "pav:createdOn" : null,
     "pav:createdBy" : null,
     "pav:lastUpdatedOn" : null,
@@ -3582,6 +3582,7 @@
   "json" : {
     "@id" : null,
     "schema:name" : "Matrix",
+    "schema:description" : "",
     "value" : {
       "@value" : "Cardiology cohort",
       "skos:prefLabel" : "Cohort"
@@ -3625,7 +3626,6 @@
       }
     },
     "schema:isBasedOn" : "https://example.org/templates/matrix",
-    "schema:description" : "",
     "pav:createdOn" : null,
     "pav:createdBy" : null,
     "pav:lastUpdatedOn" : null,
@@ -3635,6 +3635,7 @@
   "jsonFromYaml" : {
     "@id" : null,
     "schema:name" : "Matrix",
+    "schema:description" : "",
     "value" : {
       "@value" : "Cardiology cohort",
       "skos:prefLabel" : "Cohort"
@@ -3678,7 +3679,6 @@
       }
     },
     "schema:isBasedOn" : "https://example.org/templates/matrix",
-    "schema:description" : "",
     "pav:createdOn" : null,
     "pav:createdBy" : null,
     "pav:lastUpdatedOn" : null,
@@ -3688,6 +3688,7 @@
   "jsonFromCompactYaml" : {
     "@id" : null,
     "schema:name" : "Matrix",
+    "schema:description" : "",
     "value" : {
       "@value" : "Cardiology cohort",
       "skos:prefLabel" : "Cohort"
@@ -3731,7 +3732,6 @@
       }
     },
     "schema:isBasedOn" : "https://example.org/templates/matrix",
-    "schema:description" : "",
     "pav:createdOn" : null,
     "pav:createdBy" : null,
     "pav:lastUpdatedOn" : null,
@@ -3748,6 +3748,7 @@
   "json" : {
     "@id" : null,
     "schema:name" : "Matrix",
+    "schema:description" : "",
     "element" : {
       "@id" : null,
       "value" : {
@@ -3795,7 +3796,6 @@
       }
     },
     "schema:isBasedOn" : "https://example.org/templates/matrix",
-    "schema:description" : "",
     "pav:createdOn" : null,
     "pav:createdBy" : null,
     "pav:lastUpdatedOn" : null,
@@ -3805,6 +3805,7 @@
   "jsonFromYaml" : {
     "@id" : null,
     "schema:name" : "Matrix",
+    "schema:description" : "",
     "element" : {
       "@id" : null,
       "value" : {
@@ -3852,7 +3853,6 @@
       }
     },
     "schema:isBasedOn" : "https://example.org/templates/matrix",
-    "schema:description" : "",
     "pav:createdOn" : null,
     "pav:createdBy" : null,
     "pav:lastUpdatedOn" : null,
@@ -3862,6 +3862,7 @@
   "jsonFromCompactYaml" : {
     "@id" : null,
     "schema:name" : "Matrix",
+    "schema:description" : "",
     "element" : {
       "@id" : null,
       "value" : {
@@ -3909,7 +3910,6 @@
       }
     },
     "schema:isBasedOn" : "https://example.org/templates/matrix",
-    "schema:description" : "",
     "pav:createdOn" : null,
     "pav:createdBy" : null,
     "pav:lastUpdatedOn" : null,
@@ -3926,6 +3926,7 @@
   "json" : {
     "@id" : null,
     "schema:name" : "Matrix",
+    "schema:description" : "",
     "value" : [ {
       "@value" : "Cardiology cohort",
       "skos:prefLabel" : "Cohort"
@@ -3972,7 +3973,6 @@
       }
     },
     "schema:isBasedOn" : "https://example.org/templates/matrix",
-    "schema:description" : "",
     "pav:createdOn" : null,
     "pav:createdBy" : null,
     "pav:lastUpdatedOn" : null,
@@ -3982,6 +3982,7 @@
   "jsonFromYaml" : {
     "@id" : null,
     "schema:name" : "Matrix",
+    "schema:description" : "",
     "value" : [ {
       "@value" : "Cardiology cohort",
       "skos:prefLabel" : "Cohort"
@@ -4028,7 +4029,6 @@
       }
     },
     "schema:isBasedOn" : "https://example.org/templates/matrix",
-    "schema:description" : "",
     "pav:createdOn" : null,
     "pav:createdBy" : null,
     "pav:lastUpdatedOn" : null,
@@ -4038,6 +4038,7 @@
   "jsonFromCompactYaml" : {
     "@id" : null,
     "schema:name" : "Matrix",
+    "schema:description" : "",
     "value" : [ {
       "@value" : "Cardiology cohort",
       "skos:prefLabel" : "Cohort"
@@ -4084,7 +4085,6 @@
       }
     },
     "schema:isBasedOn" : "https://example.org/templates/matrix",
-    "schema:description" : "",
     "pav:createdOn" : null,
     "pav:createdBy" : null,
     "pav:lastUpdatedOn" : null,
@@ -4102,6 +4102,7 @@
   "json" : {
     "@id" : null,
     "schema:name" : "Matrix",
+    "schema:description" : "",
     "value" : {
       "@value" : "cohorte",
       "@language" : "fr",
@@ -4146,7 +4147,6 @@
       }
     },
     "schema:isBasedOn" : "https://example.org/templates/matrix",
-    "schema:description" : "",
     "pav:createdOn" : null,
     "pav:createdBy" : null,
     "pav:lastUpdatedOn" : null,
@@ -4156,6 +4156,7 @@
   "jsonFromYaml" : {
     "@id" : null,
     "schema:name" : "Matrix",
+    "schema:description" : "",
     "value" : {
       "@value" : "cohorte",
       "@language" : "fr",
@@ -4200,7 +4201,6 @@
       }
     },
     "schema:isBasedOn" : "https://example.org/templates/matrix",
-    "schema:description" : "",
     "pav:createdOn" : null,
     "pav:createdBy" : null,
     "pav:lastUpdatedOn" : null,
@@ -4210,6 +4210,7 @@
   "jsonFromCompactYaml" : {
     "@id" : null,
     "schema:name" : "Matrix",
+    "schema:description" : "",
     "value" : {
       "@value" : "cohorte",
       "@language" : "fr",
@@ -4254,7 +4255,6 @@
       }
     },
     "schema:isBasedOn" : "https://example.org/templates/matrix",
-    "schema:description" : "",
     "pav:createdOn" : null,
     "pav:createdBy" : null,
     "pav:lastUpdatedOn" : null,
@@ -4272,6 +4272,7 @@
   "json" : {
     "@id" : null,
     "schema:name" : "Matrix",
+    "schema:description" : "",
     "element" : {
       "@id" : null,
       "value" : {
@@ -4320,7 +4321,6 @@
       }
     },
     "schema:isBasedOn" : "https://example.org/templates/matrix",
-    "schema:description" : "",
     "pav:createdOn" : null,
     "pav:createdBy" : null,
     "pav:lastUpdatedOn" : null,
@@ -4330,6 +4330,7 @@
   "jsonFromYaml" : {
     "@id" : null,
     "schema:name" : "Matrix",
+    "schema:description" : "",
     "element" : {
       "@id" : null,
       "value" : {
@@ -4378,7 +4379,6 @@
       }
     },
     "schema:isBasedOn" : "https://example.org/templates/matrix",
-    "schema:description" : "",
     "pav:createdOn" : null,
     "pav:createdBy" : null,
     "pav:lastUpdatedOn" : null,
@@ -4388,6 +4388,7 @@
   "jsonFromCompactYaml" : {
     "@id" : null,
     "schema:name" : "Matrix",
+    "schema:description" : "",
     "element" : {
       "@id" : null,
       "value" : {
@@ -4436,7 +4437,6 @@
       }
     },
     "schema:isBasedOn" : "https://example.org/templates/matrix",
-    "schema:description" : "",
     "pav:createdOn" : null,
     "pav:createdBy" : null,
     "pav:lastUpdatedOn" : null,
@@ -4454,6 +4454,7 @@
   "json" : {
     "@id" : null,
     "schema:name" : "Matrix",
+    "schema:description" : "",
     "value" : [ {
       "@value" : "cohorte",
       "@language" : "fr",
@@ -4502,7 +4503,6 @@
       }
     },
     "schema:isBasedOn" : "https://example.org/templates/matrix",
-    "schema:description" : "",
     "pav:createdOn" : null,
     "pav:createdBy" : null,
     "pav:lastUpdatedOn" : null,
@@ -4512,6 +4512,7 @@
   "jsonFromYaml" : {
     "@id" : null,
     "schema:name" : "Matrix",
+    "schema:description" : "",
     "value" : [ {
       "@value" : "cohorte",
       "@language" : "fr",
@@ -4560,7 +4561,6 @@
       }
     },
     "schema:isBasedOn" : "https://example.org/templates/matrix",
-    "schema:description" : "",
     "pav:createdOn" : null,
     "pav:createdBy" : null,
     "pav:lastUpdatedOn" : null,
@@ -4570,6 +4570,7 @@
   "jsonFromCompactYaml" : {
     "@id" : null,
     "schema:name" : "Matrix",
+    "schema:description" : "",
     "value" : [ {
       "@value" : "cohorte",
       "@language" : "fr",
@@ -4618,7 +4619,6 @@
       }
     },
     "schema:isBasedOn" : "https://example.org/templates/matrix",
-    "schema:description" : "",
     "pav:createdOn" : null,
     "pav:createdBy" : null,
     "pav:lastUpdatedOn" : null,
@@ -4634,6 +4634,7 @@
   "json" : {
     "@id" : null,
     "schema:name" : "Matrix",
+    "schema:description" : "",
     "value" : {
       "@id" : "http://purl.obolibrary.org/obo/DOID_530"
     },
@@ -4676,7 +4677,6 @@
       }
     },
     "schema:isBasedOn" : "https://example.org/templates/matrix",
-    "schema:description" : "",
     "pav:createdOn" : null,
     "pav:createdBy" : null,
     "pav:lastUpdatedOn" : null,
@@ -4686,6 +4686,7 @@
   "jsonFromYaml" : {
     "@id" : null,
     "schema:name" : "Matrix",
+    "schema:description" : "",
     "value" : {
       "@id" : "http://purl.obolibrary.org/obo/DOID_530"
     },
@@ -4728,7 +4729,6 @@
       }
     },
     "schema:isBasedOn" : "https://example.org/templates/matrix",
-    "schema:description" : "",
     "pav:createdOn" : null,
     "pav:createdBy" : null,
     "pav:lastUpdatedOn" : null,
@@ -4738,6 +4738,7 @@
   "jsonFromCompactYaml" : {
     "@id" : null,
     "schema:name" : "Matrix",
+    "schema:description" : "",
     "value" : {
       "@id" : "http://purl.obolibrary.org/obo/DOID_530"
     },
@@ -4780,7 +4781,6 @@
       }
     },
     "schema:isBasedOn" : "https://example.org/templates/matrix",
-    "schema:description" : "",
     "pav:createdOn" : null,
     "pav:createdBy" : null,
     "pav:lastUpdatedOn" : null,
@@ -4796,6 +4796,7 @@
   "json" : {
     "@id" : null,
     "schema:name" : "Matrix",
+    "schema:description" : "",
     "element" : {
       "@id" : null,
       "value" : {
@@ -4842,7 +4843,6 @@
       }
     },
     "schema:isBasedOn" : "https://example.org/templates/matrix",
-    "schema:description" : "",
     "pav:createdOn" : null,
     "pav:createdBy" : null,
     "pav:lastUpdatedOn" : null,
@@ -4852,6 +4852,7 @@
   "jsonFromYaml" : {
     "@id" : null,
     "schema:name" : "Matrix",
+    "schema:description" : "",
     "element" : {
       "@id" : null,
       "value" : {
@@ -4898,7 +4899,6 @@
       }
     },
     "schema:isBasedOn" : "https://example.org/templates/matrix",
-    "schema:description" : "",
     "pav:createdOn" : null,
     "pav:createdBy" : null,
     "pav:lastUpdatedOn" : null,
@@ -4908,6 +4908,7 @@
   "jsonFromCompactYaml" : {
     "@id" : null,
     "schema:name" : "Matrix",
+    "schema:description" : "",
     "element" : {
       "@id" : null,
       "value" : {
@@ -4954,7 +4955,6 @@
       }
     },
     "schema:isBasedOn" : "https://example.org/templates/matrix",
-    "schema:description" : "",
     "pav:createdOn" : null,
     "pav:createdBy" : null,
     "pav:lastUpdatedOn" : null,
@@ -4970,6 +4970,7 @@
   "json" : {
     "@id" : null,
     "schema:name" : "Matrix",
+    "schema:description" : "",
     "value" : [ {
       "@id" : "http://purl.obolibrary.org/obo/DOID_530"
     }, {
@@ -5014,7 +5015,6 @@
       }
     },
     "schema:isBasedOn" : "https://example.org/templates/matrix",
-    "schema:description" : "",
     "pav:createdOn" : null,
     "pav:createdBy" : null,
     "pav:lastUpdatedOn" : null,
@@ -5024,6 +5024,7 @@
   "jsonFromYaml" : {
     "@id" : null,
     "schema:name" : "Matrix",
+    "schema:description" : "",
     "value" : [ {
       "@id" : "http://purl.obolibrary.org/obo/DOID_530"
     }, {
@@ -5068,7 +5069,6 @@
       }
     },
     "schema:isBasedOn" : "https://example.org/templates/matrix",
-    "schema:description" : "",
     "pav:createdOn" : null,
     "pav:createdBy" : null,
     "pav:lastUpdatedOn" : null,
@@ -5078,6 +5078,7 @@
   "jsonFromCompactYaml" : {
     "@id" : null,
     "schema:name" : "Matrix",
+    "schema:description" : "",
     "value" : [ {
       "@id" : "http://purl.obolibrary.org/obo/DOID_530"
     }, {
@@ -5122,7 +5123,6 @@
       }
     },
     "schema:isBasedOn" : "https://example.org/templates/matrix",
-    "schema:description" : "",
     "pav:createdOn" : null,
     "pav:createdBy" : null,
     "pav:lastUpdatedOn" : null,
@@ -5139,6 +5139,7 @@
   "json" : {
     "@id" : null,
     "schema:name" : "Matrix",
+    "schema:description" : "",
     "value" : {
       "@id" : "http://purl.obolibrary.org/obo/DOID_530",
       "@type" : "http://example.org/types/Disease"
@@ -5182,16 +5183,16 @@
       }
     },
     "schema:isBasedOn" : "https://example.org/templates/matrix",
-    "schema:description" : "",
     "pav:createdOn" : null,
     "pav:createdBy" : null,
     "pav:lastUpdatedOn" : null,
     "oslc:modifiedBy" : null
   },
-  "yaml" : "type: instance\nname: \"Matrix\"\nisBasedOn: \"https://example.org/templates/matrix\"\nchildren:\n  value:\n    datatype: \"http://example.org/types/Disease\"\n    id: \"http://purl.obolibrary.org/obo/DOID_530\"\n",
+  "yaml" : "type: instance\nname: \"Matrix\"\nisBasedOn: \"https://example.org/templates/matrix\"\nchildren:\n  value:\n    instanceType: \"http://example.org/types/Disease\"\n    id: \"http://purl.obolibrary.org/obo/DOID_530\"\n",
   "jsonFromYaml" : {
     "@id" : null,
     "schema:name" : "Matrix",
+    "schema:description" : "",
     "value" : {
       "@id" : "http://purl.obolibrary.org/obo/DOID_530",
       "@type" : "http://example.org/types/Disease"
@@ -5235,16 +5236,16 @@
       }
     },
     "schema:isBasedOn" : "https://example.org/templates/matrix",
-    "schema:description" : "",
     "pav:createdOn" : null,
     "pav:createdBy" : null,
     "pav:lastUpdatedOn" : null,
     "oslc:modifiedBy" : null
   },
-  "compactYaml" : "type: instance\nname: \"Matrix\"\nisBasedOn: \"https://example.org/templates/matrix\"\nchildren:\n  value:\n    datatype: \"http://example.org/types/Disease\"\n    id: \"http://purl.obolibrary.org/obo/DOID_530\"\n",
+  "compactYaml" : "type: instance\nname: \"Matrix\"\nisBasedOn: \"https://example.org/templates/matrix\"\nchildren:\n  value:\n    instanceType: \"http://example.org/types/Disease\"\n    id: \"http://purl.obolibrary.org/obo/DOID_530\"\n",
   "jsonFromCompactYaml" : {
     "@id" : null,
     "schema:name" : "Matrix",
+    "schema:description" : "",
     "value" : {
       "@id" : "http://purl.obolibrary.org/obo/DOID_530",
       "@type" : "http://example.org/types/Disease"
@@ -5288,7 +5289,6 @@
       }
     },
     "schema:isBasedOn" : "https://example.org/templates/matrix",
-    "schema:description" : "",
     "pav:createdOn" : null,
     "pav:createdBy" : null,
     "pav:lastUpdatedOn" : null,
@@ -5305,6 +5305,7 @@
   "json" : {
     "@id" : null,
     "schema:name" : "Matrix",
+    "schema:description" : "",
     "element" : {
       "@id" : null,
       "value" : {
@@ -5352,16 +5353,16 @@
       }
     },
     "schema:isBasedOn" : "https://example.org/templates/matrix",
-    "schema:description" : "",
     "pav:createdOn" : null,
     "pav:createdBy" : null,
     "pav:lastUpdatedOn" : null,
     "oslc:modifiedBy" : null
   },
-  "yaml" : "type: instance\nname: \"Matrix\"\nisBasedOn: \"https://example.org/templates/matrix\"\nchildren:\n  element:\n    children:\n      value:\n        datatype: \"http://example.org/types/Disease\"\n        id: \"http://purl.obolibrary.org/obo/DOID_530\"\n",
+  "yaml" : "type: instance\nname: \"Matrix\"\nisBasedOn: \"https://example.org/templates/matrix\"\nchildren:\n  element:\n    children:\n      value:\n        instanceType: \"http://example.org/types/Disease\"\n        id: \"http://purl.obolibrary.org/obo/DOID_530\"\n",
   "jsonFromYaml" : {
     "@id" : null,
     "schema:name" : "Matrix",
+    "schema:description" : "",
     "element" : {
       "@id" : null,
       "value" : {
@@ -5409,16 +5410,16 @@
       }
     },
     "schema:isBasedOn" : "https://example.org/templates/matrix",
-    "schema:description" : "",
     "pav:createdOn" : null,
     "pav:createdBy" : null,
     "pav:lastUpdatedOn" : null,
     "oslc:modifiedBy" : null
   },
-  "compactYaml" : "type: instance\nname: \"Matrix\"\nisBasedOn: \"https://example.org/templates/matrix\"\nchildren:\n  element:\n    children:\n      value:\n        datatype: \"http://example.org/types/Disease\"\n        id: \"http://purl.obolibrary.org/obo/DOID_530\"\n",
+  "compactYaml" : "type: instance\nname: \"Matrix\"\nisBasedOn: \"https://example.org/templates/matrix\"\nchildren:\n  element:\n    children:\n      value:\n        instanceType: \"http://example.org/types/Disease\"\n        id: \"http://purl.obolibrary.org/obo/DOID_530\"\n",
   "jsonFromCompactYaml" : {
     "@id" : null,
     "schema:name" : "Matrix",
+    "schema:description" : "",
     "element" : {
       "@id" : null,
       "value" : {
@@ -5466,7 +5467,6 @@
       }
     },
     "schema:isBasedOn" : "https://example.org/templates/matrix",
-    "schema:description" : "",
     "pav:createdOn" : null,
     "pav:createdBy" : null,
     "pav:lastUpdatedOn" : null,
@@ -5483,6 +5483,7 @@
   "json" : {
     "@id" : null,
     "schema:name" : "Matrix",
+    "schema:description" : "",
     "value" : [ {
       "@id" : "http://purl.obolibrary.org/obo/DOID_530",
       "@type" : "http://example.org/types/Disease"
@@ -5529,16 +5530,16 @@
       }
     },
     "schema:isBasedOn" : "https://example.org/templates/matrix",
-    "schema:description" : "",
     "pav:createdOn" : null,
     "pav:createdBy" : null,
     "pav:lastUpdatedOn" : null,
     "oslc:modifiedBy" : null
   },
-  "yaml" : "type: instance\nname: \"Matrix\"\nisBasedOn: \"https://example.org/templates/matrix\"\nchildren:\n  value:\n    - datatype: \"http://example.org/types/Disease\"\n      id: \"http://purl.obolibrary.org/obo/DOID_530\"\n    - datatype: \"http://example.org/types/Disease\"\n      id: \"http://purl.obolibrary.org/obo/DOID_530\"\n",
+  "yaml" : "type: instance\nname: \"Matrix\"\nisBasedOn: \"https://example.org/templates/matrix\"\nchildren:\n  value:\n    - instanceType: \"http://example.org/types/Disease\"\n      id: \"http://purl.obolibrary.org/obo/DOID_530\"\n    - instanceType: \"http://example.org/types/Disease\"\n      id: \"http://purl.obolibrary.org/obo/DOID_530\"\n",
   "jsonFromYaml" : {
     "@id" : null,
     "schema:name" : "Matrix",
+    "schema:description" : "",
     "value" : [ {
       "@id" : "http://purl.obolibrary.org/obo/DOID_530",
       "@type" : "http://example.org/types/Disease"
@@ -5585,16 +5586,16 @@
       }
     },
     "schema:isBasedOn" : "https://example.org/templates/matrix",
-    "schema:description" : "",
     "pav:createdOn" : null,
     "pav:createdBy" : null,
     "pav:lastUpdatedOn" : null,
     "oslc:modifiedBy" : null
   },
-  "compactYaml" : "type: instance\nname: \"Matrix\"\nisBasedOn: \"https://example.org/templates/matrix\"\nchildren:\n  value:\n    - datatype: \"http://example.org/types/Disease\"\n      id: \"http://purl.obolibrary.org/obo/DOID_530\"\n    - datatype: \"http://example.org/types/Disease\"\n      id: \"http://purl.obolibrary.org/obo/DOID_530\"\n",
+  "compactYaml" : "type: instance\nname: \"Matrix\"\nisBasedOn: \"https://example.org/templates/matrix\"\nchildren:\n  value:\n    - instanceType: \"http://example.org/types/Disease\"\n      id: \"http://purl.obolibrary.org/obo/DOID_530\"\n    - instanceType: \"http://example.org/types/Disease\"\n      id: \"http://purl.obolibrary.org/obo/DOID_530\"\n",
   "jsonFromCompactYaml" : {
     "@id" : null,
     "schema:name" : "Matrix",
+    "schema:description" : "",
     "value" : [ {
       "@id" : "http://purl.obolibrary.org/obo/DOID_530",
       "@type" : "http://example.org/types/Disease"
@@ -5641,7 +5642,6 @@
       }
     },
     "schema:isBasedOn" : "https://example.org/templates/matrix",
-    "schema:description" : "",
     "pav:createdOn" : null,
     "pav:createdBy" : null,
     "pav:lastUpdatedOn" : null,
@@ -5658,6 +5658,7 @@
   "json" : {
     "@id" : null,
     "schema:name" : "Matrix",
+    "schema:description" : "",
     "value" : {
       "@id" : "http://purl.obolibrary.org/obo/DOID_530",
       "rdfs:label" : "eyelid disease"
@@ -5701,7 +5702,6 @@
       }
     },
     "schema:isBasedOn" : "https://example.org/templates/matrix",
-    "schema:description" : "",
     "pav:createdOn" : null,
     "pav:createdBy" : null,
     "pav:lastUpdatedOn" : null,
@@ -5711,6 +5711,7 @@
   "jsonFromYaml" : {
     "@id" : null,
     "schema:name" : "Matrix",
+    "schema:description" : "",
     "value" : {
       "@id" : "http://purl.obolibrary.org/obo/DOID_530",
       "rdfs:label" : "eyelid disease"
@@ -5754,7 +5755,6 @@
       }
     },
     "schema:isBasedOn" : "https://example.org/templates/matrix",
-    "schema:description" : "",
     "pav:createdOn" : null,
     "pav:createdBy" : null,
     "pav:lastUpdatedOn" : null,
@@ -5764,6 +5764,7 @@
   "jsonFromCompactYaml" : {
     "@id" : null,
     "schema:name" : "Matrix",
+    "schema:description" : "",
     "value" : {
       "@id" : "http://purl.obolibrary.org/obo/DOID_530",
       "rdfs:label" : "eyelid disease"
@@ -5807,7 +5808,6 @@
       }
     },
     "schema:isBasedOn" : "https://example.org/templates/matrix",
-    "schema:description" : "",
     "pav:createdOn" : null,
     "pav:createdBy" : null,
     "pav:lastUpdatedOn" : null,
@@ -5824,6 +5824,7 @@
   "json" : {
     "@id" : null,
     "schema:name" : "Matrix",
+    "schema:description" : "",
     "element" : {
       "@id" : null,
       "value" : {
@@ -5871,7 +5872,6 @@
       }
     },
     "schema:isBasedOn" : "https://example.org/templates/matrix",
-    "schema:description" : "",
     "pav:createdOn" : null,
     "pav:createdBy" : null,
     "pav:lastUpdatedOn" : null,
@@ -5881,6 +5881,7 @@
   "jsonFromYaml" : {
     "@id" : null,
     "schema:name" : "Matrix",
+    "schema:description" : "",
     "element" : {
       "@id" : null,
       "value" : {
@@ -5928,7 +5929,6 @@
       }
     },
     "schema:isBasedOn" : "https://example.org/templates/matrix",
-    "schema:description" : "",
     "pav:createdOn" : null,
     "pav:createdBy" : null,
     "pav:lastUpdatedOn" : null,
@@ -5938,6 +5938,7 @@
   "jsonFromCompactYaml" : {
     "@id" : null,
     "schema:name" : "Matrix",
+    "schema:description" : "",
     "element" : {
       "@id" : null,
       "value" : {
@@ -5985,7 +5986,6 @@
       }
     },
     "schema:isBasedOn" : "https://example.org/templates/matrix",
-    "schema:description" : "",
     "pav:createdOn" : null,
     "pav:createdBy" : null,
     "pav:lastUpdatedOn" : null,
@@ -6002,6 +6002,7 @@
   "json" : {
     "@id" : null,
     "schema:name" : "Matrix",
+    "schema:description" : "",
     "value" : [ {
       "@id" : "http://purl.obolibrary.org/obo/DOID_530",
       "rdfs:label" : "eyelid disease"
@@ -6048,7 +6049,6 @@
       }
     },
     "schema:isBasedOn" : "https://example.org/templates/matrix",
-    "schema:description" : "",
     "pav:createdOn" : null,
     "pav:createdBy" : null,
     "pav:lastUpdatedOn" : null,
@@ -6058,6 +6058,7 @@
   "jsonFromYaml" : {
     "@id" : null,
     "schema:name" : "Matrix",
+    "schema:description" : "",
     "value" : [ {
       "@id" : "http://purl.obolibrary.org/obo/DOID_530",
       "rdfs:label" : "eyelid disease"
@@ -6104,7 +6105,6 @@
       }
     },
     "schema:isBasedOn" : "https://example.org/templates/matrix",
-    "schema:description" : "",
     "pav:createdOn" : null,
     "pav:createdBy" : null,
     "pav:lastUpdatedOn" : null,
@@ -6114,6 +6114,7 @@
   "jsonFromCompactYaml" : {
     "@id" : null,
     "schema:name" : "Matrix",
+    "schema:description" : "",
     "value" : [ {
       "@id" : "http://purl.obolibrary.org/obo/DOID_530",
       "rdfs:label" : "eyelid disease"
@@ -6160,7 +6161,6 @@
       }
     },
     "schema:isBasedOn" : "https://example.org/templates/matrix",
-    "schema:description" : "",
     "pav:createdOn" : null,
     "pav:createdBy" : null,
     "pav:lastUpdatedOn" : null,
@@ -6177,6 +6177,7 @@
   "json" : {
     "@id" : null,
     "schema:name" : "Matrix",
+    "schema:description" : "",
     "value" : {
       "@id" : "http://purl.obolibrary.org/obo/DOID_530",
       "skos:prefLabel" : "eyelid disease"
@@ -6220,7 +6221,6 @@
       }
     },
     "schema:isBasedOn" : "https://example.org/templates/matrix",
-    "schema:description" : "",
     "pav:createdOn" : null,
     "pav:createdBy" : null,
     "pav:lastUpdatedOn" : null,
@@ -6230,6 +6230,7 @@
   "jsonFromYaml" : {
     "@id" : null,
     "schema:name" : "Matrix",
+    "schema:description" : "",
     "value" : {
       "@id" : "http://purl.obolibrary.org/obo/DOID_530",
       "skos:prefLabel" : "eyelid disease"
@@ -6273,7 +6274,6 @@
       }
     },
     "schema:isBasedOn" : "https://example.org/templates/matrix",
-    "schema:description" : "",
     "pav:createdOn" : null,
     "pav:createdBy" : null,
     "pav:lastUpdatedOn" : null,
@@ -6283,6 +6283,7 @@
   "jsonFromCompactYaml" : {
     "@id" : null,
     "schema:name" : "Matrix",
+    "schema:description" : "",
     "value" : {
       "@id" : "http://purl.obolibrary.org/obo/DOID_530",
       "skos:prefLabel" : "eyelid disease"
@@ -6326,7 +6327,6 @@
       }
     },
     "schema:isBasedOn" : "https://example.org/templates/matrix",
-    "schema:description" : "",
     "pav:createdOn" : null,
     "pav:createdBy" : null,
     "pav:lastUpdatedOn" : null,
@@ -6343,6 +6343,7 @@
   "json" : {
     "@id" : null,
     "schema:name" : "Matrix",
+    "schema:description" : "",
     "element" : {
       "@id" : null,
       "value" : {
@@ -6390,7 +6391,6 @@
       }
     },
     "schema:isBasedOn" : "https://example.org/templates/matrix",
-    "schema:description" : "",
     "pav:createdOn" : null,
     "pav:createdBy" : null,
     "pav:lastUpdatedOn" : null,
@@ -6400,6 +6400,7 @@
   "jsonFromYaml" : {
     "@id" : null,
     "schema:name" : "Matrix",
+    "schema:description" : "",
     "element" : {
       "@id" : null,
       "value" : {
@@ -6447,7 +6448,6 @@
       }
     },
     "schema:isBasedOn" : "https://example.org/templates/matrix",
-    "schema:description" : "",
     "pav:createdOn" : null,
     "pav:createdBy" : null,
     "pav:lastUpdatedOn" : null,
@@ -6457,6 +6457,7 @@
   "jsonFromCompactYaml" : {
     "@id" : null,
     "schema:name" : "Matrix",
+    "schema:description" : "",
     "element" : {
       "@id" : null,
       "value" : {
@@ -6504,7 +6505,6 @@
       }
     },
     "schema:isBasedOn" : "https://example.org/templates/matrix",
-    "schema:description" : "",
     "pav:createdOn" : null,
     "pav:createdBy" : null,
     "pav:lastUpdatedOn" : null,
@@ -6521,6 +6521,7 @@
   "json" : {
     "@id" : null,
     "schema:name" : "Matrix",
+    "schema:description" : "",
     "value" : [ {
       "@id" : "http://purl.obolibrary.org/obo/DOID_530",
       "skos:prefLabel" : "eyelid disease"
@@ -6567,7 +6568,6 @@
       }
     },
     "schema:isBasedOn" : "https://example.org/templates/matrix",
-    "schema:description" : "",
     "pav:createdOn" : null,
     "pav:createdBy" : null,
     "pav:lastUpdatedOn" : null,
@@ -6577,6 +6577,7 @@
   "jsonFromYaml" : {
     "@id" : null,
     "schema:name" : "Matrix",
+    "schema:description" : "",
     "value" : [ {
       "@id" : "http://purl.obolibrary.org/obo/DOID_530",
       "skos:prefLabel" : "eyelid disease"
@@ -6623,7 +6624,6 @@
       }
     },
     "schema:isBasedOn" : "https://example.org/templates/matrix",
-    "schema:description" : "",
     "pav:createdOn" : null,
     "pav:createdBy" : null,
     "pav:lastUpdatedOn" : null,
@@ -6633,6 +6633,7 @@
   "jsonFromCompactYaml" : {
     "@id" : null,
     "schema:name" : "Matrix",
+    "schema:description" : "",
     "value" : [ {
       "@id" : "http://purl.obolibrary.org/obo/DOID_530",
       "skos:prefLabel" : "eyelid disease"
@@ -6679,7 +6680,6 @@
       }
     },
     "schema:isBasedOn" : "https://example.org/templates/matrix",
-    "schema:description" : "",
     "pav:createdOn" : null,
     "pav:createdBy" : null,
     "pav:lastUpdatedOn" : null,
@@ -6697,6 +6697,7 @@
   "json" : {
     "@id" : null,
     "schema:name" : "Matrix",
+    "schema:description" : "",
     "value" : {
       "@id" : "http://purl.obolibrary.org/obo/DOID_530",
       "rdfs:label" : "eyelid disease",
@@ -6741,7 +6742,6 @@
       }
     },
     "schema:isBasedOn" : "https://example.org/templates/matrix",
-    "schema:description" : "",
     "pav:createdOn" : null,
     "pav:createdBy" : null,
     "pav:lastUpdatedOn" : null,
@@ -6751,6 +6751,7 @@
   "jsonFromYaml" : {
     "@id" : null,
     "schema:name" : "Matrix",
+    "schema:description" : "",
     "value" : {
       "@id" : "http://purl.obolibrary.org/obo/DOID_530",
       "rdfs:label" : "eyelid disease",
@@ -6795,7 +6796,6 @@
       }
     },
     "schema:isBasedOn" : "https://example.org/templates/matrix",
-    "schema:description" : "",
     "pav:createdOn" : null,
     "pav:createdBy" : null,
     "pav:lastUpdatedOn" : null,
@@ -6805,6 +6805,7 @@
   "jsonFromCompactYaml" : {
     "@id" : null,
     "schema:name" : "Matrix",
+    "schema:description" : "",
     "value" : {
       "@id" : "http://purl.obolibrary.org/obo/DOID_530",
       "rdfs:label" : "eyelid disease",
@@ -6849,7 +6850,6 @@
       }
     },
     "schema:isBasedOn" : "https://example.org/templates/matrix",
-    "schema:description" : "",
     "pav:createdOn" : null,
     "pav:createdBy" : null,
     "pav:lastUpdatedOn" : null,
@@ -6867,6 +6867,7 @@
   "json" : {
     "@id" : null,
     "schema:name" : "Matrix",
+    "schema:description" : "",
     "element" : {
       "@id" : null,
       "value" : {
@@ -6915,7 +6916,6 @@
       }
     },
     "schema:isBasedOn" : "https://example.org/templates/matrix",
-    "schema:description" : "",
     "pav:createdOn" : null,
     "pav:createdBy" : null,
     "pav:lastUpdatedOn" : null,
@@ -6925,6 +6925,7 @@
   "jsonFromYaml" : {
     "@id" : null,
     "schema:name" : "Matrix",
+    "schema:description" : "",
     "element" : {
       "@id" : null,
       "value" : {
@@ -6973,7 +6974,6 @@
       }
     },
     "schema:isBasedOn" : "https://example.org/templates/matrix",
-    "schema:description" : "",
     "pav:createdOn" : null,
     "pav:createdBy" : null,
     "pav:lastUpdatedOn" : null,
@@ -6983,6 +6983,7 @@
   "jsonFromCompactYaml" : {
     "@id" : null,
     "schema:name" : "Matrix",
+    "schema:description" : "",
     "element" : {
       "@id" : null,
       "value" : {
@@ -7031,7 +7032,6 @@
       }
     },
     "schema:isBasedOn" : "https://example.org/templates/matrix",
-    "schema:description" : "",
     "pav:createdOn" : null,
     "pav:createdBy" : null,
     "pav:lastUpdatedOn" : null,
@@ -7049,6 +7049,7 @@
   "json" : {
     "@id" : null,
     "schema:name" : "Matrix",
+    "schema:description" : "",
     "value" : [ {
       "@id" : "http://purl.obolibrary.org/obo/DOID_530",
       "rdfs:label" : "eyelid disease",
@@ -7097,7 +7098,6 @@
       }
     },
     "schema:isBasedOn" : "https://example.org/templates/matrix",
-    "schema:description" : "",
     "pav:createdOn" : null,
     "pav:createdBy" : null,
     "pav:lastUpdatedOn" : null,
@@ -7107,6 +7107,7 @@
   "jsonFromYaml" : {
     "@id" : null,
     "schema:name" : "Matrix",
+    "schema:description" : "",
     "value" : [ {
       "@id" : "http://purl.obolibrary.org/obo/DOID_530",
       "rdfs:label" : "eyelid disease",
@@ -7155,7 +7156,6 @@
       }
     },
     "schema:isBasedOn" : "https://example.org/templates/matrix",
-    "schema:description" : "",
     "pav:createdOn" : null,
     "pav:createdBy" : null,
     "pav:lastUpdatedOn" : null,
@@ -7165,6 +7165,7 @@
   "jsonFromCompactYaml" : {
     "@id" : null,
     "schema:name" : "Matrix",
+    "schema:description" : "",
     "value" : [ {
       "@id" : "http://purl.obolibrary.org/obo/DOID_530",
       "rdfs:label" : "eyelid disease",
@@ -7213,7 +7214,6 @@
       }
     },
     "schema:isBasedOn" : "https://example.org/templates/matrix",
-    "schema:description" : "",
     "pav:createdOn" : null,
     "pav:createdBy" : null,
     "pav:lastUpdatedOn" : null,
@@ -7231,6 +7231,7 @@
   "json" : {
     "@id" : null,
     "schema:name" : "Matrix",
+    "schema:description" : "",
     "value" : {
       "@id" : "http://purl.obolibrary.org/obo/DOID_530",
       "rdfs:label" : "eyelid disease",
@@ -7275,7 +7276,6 @@
       }
     },
     "schema:isBasedOn" : "https://example.org/templates/matrix",
-    "schema:description" : "",
     "pav:createdOn" : null,
     "pav:createdBy" : null,
     "pav:lastUpdatedOn" : null,
@@ -7285,6 +7285,7 @@
   "jsonFromYaml" : {
     "@id" : null,
     "schema:name" : "Matrix",
+    "schema:description" : "",
     "value" : {
       "@id" : "http://purl.obolibrary.org/obo/DOID_530",
       "rdfs:label" : "eyelid disease",
@@ -7329,7 +7330,6 @@
       }
     },
     "schema:isBasedOn" : "https://example.org/templates/matrix",
-    "schema:description" : "",
     "pav:createdOn" : null,
     "pav:createdBy" : null,
     "pav:lastUpdatedOn" : null,
@@ -7339,6 +7339,7 @@
   "jsonFromCompactYaml" : {
     "@id" : null,
     "schema:name" : "Matrix",
+    "schema:description" : "",
     "value" : {
       "@id" : "http://purl.obolibrary.org/obo/DOID_530",
       "rdfs:label" : "eyelid disease",
@@ -7383,7 +7384,6 @@
       }
     },
     "schema:isBasedOn" : "https://example.org/templates/matrix",
-    "schema:description" : "",
     "pav:createdOn" : null,
     "pav:createdBy" : null,
     "pav:lastUpdatedOn" : null,
@@ -7401,6 +7401,7 @@
   "json" : {
     "@id" : null,
     "schema:name" : "Matrix",
+    "schema:description" : "",
     "element" : {
       "@id" : null,
       "value" : {
@@ -7449,7 +7450,6 @@
       }
     },
     "schema:isBasedOn" : "https://example.org/templates/matrix",
-    "schema:description" : "",
     "pav:createdOn" : null,
     "pav:createdBy" : null,
     "pav:lastUpdatedOn" : null,
@@ -7459,6 +7459,7 @@
   "jsonFromYaml" : {
     "@id" : null,
     "schema:name" : "Matrix",
+    "schema:description" : "",
     "element" : {
       "@id" : null,
       "value" : {
@@ -7507,7 +7508,6 @@
       }
     },
     "schema:isBasedOn" : "https://example.org/templates/matrix",
-    "schema:description" : "",
     "pav:createdOn" : null,
     "pav:createdBy" : null,
     "pav:lastUpdatedOn" : null,
@@ -7517,6 +7517,7 @@
   "jsonFromCompactYaml" : {
     "@id" : null,
     "schema:name" : "Matrix",
+    "schema:description" : "",
     "element" : {
       "@id" : null,
       "value" : {
@@ -7565,7 +7566,6 @@
       }
     },
     "schema:isBasedOn" : "https://example.org/templates/matrix",
-    "schema:description" : "",
     "pav:createdOn" : null,
     "pav:createdBy" : null,
     "pav:lastUpdatedOn" : null,
@@ -7583,6 +7583,7 @@
   "json" : {
     "@id" : null,
     "schema:name" : "Matrix",
+    "schema:description" : "",
     "value" : [ {
       "@id" : "http://purl.obolibrary.org/obo/DOID_530",
       "rdfs:label" : "eyelid disease",
@@ -7631,7 +7632,6 @@
       }
     },
     "schema:isBasedOn" : "https://example.org/templates/matrix",
-    "schema:description" : "",
     "pav:createdOn" : null,
     "pav:createdBy" : null,
     "pav:lastUpdatedOn" : null,
@@ -7641,6 +7641,7 @@
   "jsonFromYaml" : {
     "@id" : null,
     "schema:name" : "Matrix",
+    "schema:description" : "",
     "value" : [ {
       "@id" : "http://purl.obolibrary.org/obo/DOID_530",
       "rdfs:label" : "eyelid disease",
@@ -7689,7 +7690,6 @@
       }
     },
     "schema:isBasedOn" : "https://example.org/templates/matrix",
-    "schema:description" : "",
     "pav:createdOn" : null,
     "pav:createdBy" : null,
     "pav:lastUpdatedOn" : null,
@@ -7699,6 +7699,7 @@
   "jsonFromCompactYaml" : {
     "@id" : null,
     "schema:name" : "Matrix",
+    "schema:description" : "",
     "value" : [ {
       "@id" : "http://purl.obolibrary.org/obo/DOID_530",
       "rdfs:label" : "eyelid disease",
@@ -7747,7 +7748,6 @@
       }
     },
     "schema:isBasedOn" : "https://example.org/templates/matrix",
-    "schema:description" : "",
     "pav:createdOn" : null,
     "pav:createdBy" : null,
     "pav:lastUpdatedOn" : null,
@@ -7766,6 +7766,7 @@
   "json" : {
     "@id" : null,
     "schema:name" : "Matrix",
+    "schema:description" : "",
     "value" : {
       "@id" : "http://purl.obolibrary.org/obo/DOID_530",
       "rdfs:label" : "eyelid disease",
@@ -7811,7 +7812,6 @@
       }
     },
     "schema:isBasedOn" : "https://example.org/templates/matrix",
-    "schema:description" : "",
     "pav:createdOn" : null,
     "pav:createdBy" : null,
     "pav:lastUpdatedOn" : null,
@@ -7821,6 +7821,7 @@
   "jsonFromYaml" : {
     "@id" : null,
     "schema:name" : "Matrix",
+    "schema:description" : "",
     "value" : {
       "@id" : "http://purl.obolibrary.org/obo/DOID_530",
       "rdfs:label" : "eyelid disease",
@@ -7866,7 +7867,6 @@
       }
     },
     "schema:isBasedOn" : "https://example.org/templates/matrix",
-    "schema:description" : "",
     "pav:createdOn" : null,
     "pav:createdBy" : null,
     "pav:lastUpdatedOn" : null,
@@ -7876,6 +7876,7 @@
   "jsonFromCompactYaml" : {
     "@id" : null,
     "schema:name" : "Matrix",
+    "schema:description" : "",
     "value" : {
       "@id" : "http://purl.obolibrary.org/obo/DOID_530",
       "rdfs:label" : "eyelid disease",
@@ -7921,7 +7922,6 @@
       }
     },
     "schema:isBasedOn" : "https://example.org/templates/matrix",
-    "schema:description" : "",
     "pav:createdOn" : null,
     "pav:createdBy" : null,
     "pav:lastUpdatedOn" : null,
@@ -7940,6 +7940,7 @@
   "json" : {
     "@id" : null,
     "schema:name" : "Matrix",
+    "schema:description" : "",
     "element" : {
       "@id" : null,
       "value" : {
@@ -7989,7 +7990,6 @@
       }
     },
     "schema:isBasedOn" : "https://example.org/templates/matrix",
-    "schema:description" : "",
     "pav:createdOn" : null,
     "pav:createdBy" : null,
     "pav:lastUpdatedOn" : null,
@@ -7999,6 +7999,7 @@
   "jsonFromYaml" : {
     "@id" : null,
     "schema:name" : "Matrix",
+    "schema:description" : "",
     "element" : {
       "@id" : null,
       "value" : {
@@ -8048,7 +8049,6 @@
       }
     },
     "schema:isBasedOn" : "https://example.org/templates/matrix",
-    "schema:description" : "",
     "pav:createdOn" : null,
     "pav:createdBy" : null,
     "pav:lastUpdatedOn" : null,
@@ -8058,6 +8058,7 @@
   "jsonFromCompactYaml" : {
     "@id" : null,
     "schema:name" : "Matrix",
+    "schema:description" : "",
     "element" : {
       "@id" : null,
       "value" : {
@@ -8107,7 +8108,6 @@
       }
     },
     "schema:isBasedOn" : "https://example.org/templates/matrix",
-    "schema:description" : "",
     "pav:createdOn" : null,
     "pav:createdBy" : null,
     "pav:lastUpdatedOn" : null,
@@ -8126,6 +8126,7 @@
   "json" : {
     "@id" : null,
     "schema:name" : "Matrix",
+    "schema:description" : "",
     "value" : [ {
       "@id" : "http://purl.obolibrary.org/obo/DOID_530",
       "rdfs:label" : "eyelid disease",
@@ -8176,7 +8177,6 @@
       }
     },
     "schema:isBasedOn" : "https://example.org/templates/matrix",
-    "schema:description" : "",
     "pav:createdOn" : null,
     "pav:createdBy" : null,
     "pav:lastUpdatedOn" : null,
@@ -8186,6 +8186,7 @@
   "jsonFromYaml" : {
     "@id" : null,
     "schema:name" : "Matrix",
+    "schema:description" : "",
     "value" : [ {
       "@id" : "http://purl.obolibrary.org/obo/DOID_530",
       "rdfs:label" : "eyelid disease",
@@ -8236,7 +8237,6 @@
       }
     },
     "schema:isBasedOn" : "https://example.org/templates/matrix",
-    "schema:description" : "",
     "pav:createdOn" : null,
     "pav:createdBy" : null,
     "pav:lastUpdatedOn" : null,
@@ -8246,6 +8246,7 @@
   "jsonFromCompactYaml" : {
     "@id" : null,
     "schema:name" : "Matrix",
+    "schema:description" : "",
     "value" : [ {
       "@id" : "http://purl.obolibrary.org/obo/DOID_530",
       "rdfs:label" : "eyelid disease",
@@ -8296,7 +8297,6 @@
       }
     },
     "schema:isBasedOn" : "https://example.org/templates/matrix",
-    "schema:description" : "",
     "pav:createdOn" : null,
     "pav:createdBy" : null,
     "pav:lastUpdatedOn" : null,
@@ -8315,6 +8315,7 @@
   "json" : {
     "@id" : null,
     "schema:name" : "Matrix",
+    "schema:description" : "",
     "value" : {
       "@id" : "http://purl.obolibrary.org/obo/DOID_530",
       "rdfs:label" : "eyelid disease",
@@ -8360,16 +8361,16 @@
       }
     },
     "schema:isBasedOn" : "https://example.org/templates/matrix",
-    "schema:description" : "",
     "pav:createdOn" : null,
     "pav:createdBy" : null,
     "pav:lastUpdatedOn" : null,
     "oslc:modifiedBy" : null
   },
-  "yaml" : "type: instance\nname: \"Matrix\"\nisBasedOn: \"https://example.org/templates/matrix\"\nchildren:\n  value:\n    datatype: \"http://example.org/types/Disease\"\n    id: \"http://purl.obolibrary.org/obo/DOID_530\"\n    label: \"eyelid disease\"\n    prefLabel: \"eyelid disease\"\n",
+  "yaml" : "type: instance\nname: \"Matrix\"\nisBasedOn: \"https://example.org/templates/matrix\"\nchildren:\n  value:\n    instanceType: \"http://example.org/types/Disease\"\n    id: \"http://purl.obolibrary.org/obo/DOID_530\"\n    label: \"eyelid disease\"\n    prefLabel: \"eyelid disease\"\n",
   "jsonFromYaml" : {
     "@id" : null,
     "schema:name" : "Matrix",
+    "schema:description" : "",
     "value" : {
       "@id" : "http://purl.obolibrary.org/obo/DOID_530",
       "rdfs:label" : "eyelid disease",
@@ -8415,16 +8416,16 @@
       }
     },
     "schema:isBasedOn" : "https://example.org/templates/matrix",
-    "schema:description" : "",
     "pav:createdOn" : null,
     "pav:createdBy" : null,
     "pav:lastUpdatedOn" : null,
     "oslc:modifiedBy" : null
   },
-  "compactYaml" : "type: instance\nname: \"Matrix\"\nisBasedOn: \"https://example.org/templates/matrix\"\nchildren:\n  value:\n    datatype: \"http://example.org/types/Disease\"\n    id: \"http://purl.obolibrary.org/obo/DOID_530\"\n    label: \"eyelid disease\"\n    prefLabel: \"eyelid disease\"\n",
+  "compactYaml" : "type: instance\nname: \"Matrix\"\nisBasedOn: \"https://example.org/templates/matrix\"\nchildren:\n  value:\n    instanceType: \"http://example.org/types/Disease\"\n    id: \"http://purl.obolibrary.org/obo/DOID_530\"\n    label: \"eyelid disease\"\n    prefLabel: \"eyelid disease\"\n",
   "jsonFromCompactYaml" : {
     "@id" : null,
     "schema:name" : "Matrix",
+    "schema:description" : "",
     "value" : {
       "@id" : "http://purl.obolibrary.org/obo/DOID_530",
       "rdfs:label" : "eyelid disease",
@@ -8470,7 +8471,6 @@
       }
     },
     "schema:isBasedOn" : "https://example.org/templates/matrix",
-    "schema:description" : "",
     "pav:createdOn" : null,
     "pav:createdBy" : null,
     "pav:lastUpdatedOn" : null,
@@ -8489,6 +8489,7 @@
   "json" : {
     "@id" : null,
     "schema:name" : "Matrix",
+    "schema:description" : "",
     "element" : {
       "@id" : null,
       "value" : {
@@ -8538,16 +8539,16 @@
       }
     },
     "schema:isBasedOn" : "https://example.org/templates/matrix",
-    "schema:description" : "",
     "pav:createdOn" : null,
     "pav:createdBy" : null,
     "pav:lastUpdatedOn" : null,
     "oslc:modifiedBy" : null
   },
-  "yaml" : "type: instance\nname: \"Matrix\"\nisBasedOn: \"https://example.org/templates/matrix\"\nchildren:\n  element:\n    children:\n      value:\n        datatype: \"http://example.org/types/Disease\"\n        id: \"http://purl.obolibrary.org/obo/DOID_530\"\n        label: \"eyelid disease\"\n        prefLabel: \"eyelid disease\"\n",
+  "yaml" : "type: instance\nname: \"Matrix\"\nisBasedOn: \"https://example.org/templates/matrix\"\nchildren:\n  element:\n    children:\n      value:\n        instanceType: \"http://example.org/types/Disease\"\n        id: \"http://purl.obolibrary.org/obo/DOID_530\"\n        label: \"eyelid disease\"\n        prefLabel: \"eyelid disease\"\n",
   "jsonFromYaml" : {
     "@id" : null,
     "schema:name" : "Matrix",
+    "schema:description" : "",
     "element" : {
       "@id" : null,
       "value" : {
@@ -8597,16 +8598,16 @@
       }
     },
     "schema:isBasedOn" : "https://example.org/templates/matrix",
-    "schema:description" : "",
     "pav:createdOn" : null,
     "pav:createdBy" : null,
     "pav:lastUpdatedOn" : null,
     "oslc:modifiedBy" : null
   },
-  "compactYaml" : "type: instance\nname: \"Matrix\"\nisBasedOn: \"https://example.org/templates/matrix\"\nchildren:\n  element:\n    children:\n      value:\n        datatype: \"http://example.org/types/Disease\"\n        id: \"http://purl.obolibrary.org/obo/DOID_530\"\n        label: \"eyelid disease\"\n        prefLabel: \"eyelid disease\"\n",
+  "compactYaml" : "type: instance\nname: \"Matrix\"\nisBasedOn: \"https://example.org/templates/matrix\"\nchildren:\n  element:\n    children:\n      value:\n        instanceType: \"http://example.org/types/Disease\"\n        id: \"http://purl.obolibrary.org/obo/DOID_530\"\n        label: \"eyelid disease\"\n        prefLabel: \"eyelid disease\"\n",
   "jsonFromCompactYaml" : {
     "@id" : null,
     "schema:name" : "Matrix",
+    "schema:description" : "",
     "element" : {
       "@id" : null,
       "value" : {
@@ -8656,7 +8657,6 @@
       }
     },
     "schema:isBasedOn" : "https://example.org/templates/matrix",
-    "schema:description" : "",
     "pav:createdOn" : null,
     "pav:createdBy" : null,
     "pav:lastUpdatedOn" : null,
@@ -8675,6 +8675,7 @@
   "json" : {
     "@id" : null,
     "schema:name" : "Matrix",
+    "schema:description" : "",
     "value" : [ {
       "@id" : "http://purl.obolibrary.org/obo/DOID_530",
       "rdfs:label" : "eyelid disease",
@@ -8725,16 +8726,16 @@
       }
     },
     "schema:isBasedOn" : "https://example.org/templates/matrix",
-    "schema:description" : "",
     "pav:createdOn" : null,
     "pav:createdBy" : null,
     "pav:lastUpdatedOn" : null,
     "oslc:modifiedBy" : null
   },
-  "yaml" : "type: instance\nname: \"Matrix\"\nisBasedOn: \"https://example.org/templates/matrix\"\nchildren:\n  value:\n    - datatype: \"http://example.org/types/Disease\"\n      id: \"http://purl.obolibrary.org/obo/DOID_530\"\n      label: \"eyelid disease\"\n      prefLabel: \"eyelid disease\"\n    - datatype: \"http://example.org/types/Disease\"\n      id: \"http://purl.obolibrary.org/obo/DOID_530\"\n      label: \"eyelid disease\"\n      prefLabel: \"eyelid disease\"\n",
+  "yaml" : "type: instance\nname: \"Matrix\"\nisBasedOn: \"https://example.org/templates/matrix\"\nchildren:\n  value:\n    - instanceType: \"http://example.org/types/Disease\"\n      id: \"http://purl.obolibrary.org/obo/DOID_530\"\n      label: \"eyelid disease\"\n      prefLabel: \"eyelid disease\"\n    - instanceType: \"http://example.org/types/Disease\"\n      id: \"http://purl.obolibrary.org/obo/DOID_530\"\n      label: \"eyelid disease\"\n      prefLabel: \"eyelid disease\"\n",
   "jsonFromYaml" : {
     "@id" : null,
     "schema:name" : "Matrix",
+    "schema:description" : "",
     "value" : [ {
       "@id" : "http://purl.obolibrary.org/obo/DOID_530",
       "rdfs:label" : "eyelid disease",
@@ -8785,16 +8786,16 @@
       }
     },
     "schema:isBasedOn" : "https://example.org/templates/matrix",
-    "schema:description" : "",
     "pav:createdOn" : null,
     "pav:createdBy" : null,
     "pav:lastUpdatedOn" : null,
     "oslc:modifiedBy" : null
   },
-  "compactYaml" : "type: instance\nname: \"Matrix\"\nisBasedOn: \"https://example.org/templates/matrix\"\nchildren:\n  value:\n    - datatype: \"http://example.org/types/Disease\"\n      id: \"http://purl.obolibrary.org/obo/DOID_530\"\n      label: \"eyelid disease\"\n      prefLabel: \"eyelid disease\"\n    - datatype: \"http://example.org/types/Disease\"\n      id: \"http://purl.obolibrary.org/obo/DOID_530\"\n      label: \"eyelid disease\"\n      prefLabel: \"eyelid disease\"\n",
+  "compactYaml" : "type: instance\nname: \"Matrix\"\nisBasedOn: \"https://example.org/templates/matrix\"\nchildren:\n  value:\n    - instanceType: \"http://example.org/types/Disease\"\n      id: \"http://purl.obolibrary.org/obo/DOID_530\"\n      label: \"eyelid disease\"\n      prefLabel: \"eyelid disease\"\n    - instanceType: \"http://example.org/types/Disease\"\n      id: \"http://purl.obolibrary.org/obo/DOID_530\"\n      label: \"eyelid disease\"\n      prefLabel: \"eyelid disease\"\n",
   "jsonFromCompactYaml" : {
     "@id" : null,
     "schema:name" : "Matrix",
+    "schema:description" : "",
     "value" : [ {
       "@id" : "http://purl.obolibrary.org/obo/DOID_530",
       "rdfs:label" : "eyelid disease",
@@ -8845,7 +8846,6 @@
       }
     },
     "schema:isBasedOn" : "https://example.org/templates/matrix",
-    "schema:description" : "",
     "pav:createdOn" : null,
     "pav:createdBy" : null,
     "pav:lastUpdatedOn" : null,
@@ -8861,6 +8861,7 @@
   "json" : {
     "@id" : null,
     "schema:name" : "Matrix",
+    "schema:description" : "",
     "value" : {
       "rdfs:label" : "eyelid disease"
     },
@@ -8903,7 +8904,6 @@
       }
     },
     "schema:isBasedOn" : "https://example.org/templates/matrix",
-    "schema:description" : "",
     "pav:createdOn" : null,
     "pav:createdBy" : null,
     "pav:lastUpdatedOn" : null,
@@ -8913,6 +8913,7 @@
   "jsonFromYaml" : {
     "@id" : null,
     "schema:name" : "Matrix",
+    "schema:description" : "",
     "value" : {
       "rdfs:label" : "eyelid disease"
     },
@@ -8955,7 +8956,6 @@
       }
     },
     "schema:isBasedOn" : "https://example.org/templates/matrix",
-    "schema:description" : "",
     "pav:createdOn" : null,
     "pav:createdBy" : null,
     "pav:lastUpdatedOn" : null,
@@ -8965,6 +8965,7 @@
   "jsonFromCompactYaml" : {
     "@id" : null,
     "schema:name" : "Matrix",
+    "schema:description" : "",
     "value" : {
       "rdfs:label" : "eyelid disease"
     },
@@ -9007,7 +9008,6 @@
       }
     },
     "schema:isBasedOn" : "https://example.org/templates/matrix",
-    "schema:description" : "",
     "pav:createdOn" : null,
     "pav:createdBy" : null,
     "pav:lastUpdatedOn" : null,
@@ -9023,6 +9023,7 @@
   "json" : {
     "@id" : null,
     "schema:name" : "Matrix",
+    "schema:description" : "",
     "element" : {
       "@id" : null,
       "value" : {
@@ -9069,7 +9070,6 @@
       }
     },
     "schema:isBasedOn" : "https://example.org/templates/matrix",
-    "schema:description" : "",
     "pav:createdOn" : null,
     "pav:createdBy" : null,
     "pav:lastUpdatedOn" : null,
@@ -9079,6 +9079,7 @@
   "jsonFromYaml" : {
     "@id" : null,
     "schema:name" : "Matrix",
+    "schema:description" : "",
     "element" : {
       "@id" : null,
       "value" : {
@@ -9125,7 +9126,6 @@
       }
     },
     "schema:isBasedOn" : "https://example.org/templates/matrix",
-    "schema:description" : "",
     "pav:createdOn" : null,
     "pav:createdBy" : null,
     "pav:lastUpdatedOn" : null,
@@ -9135,6 +9135,7 @@
   "jsonFromCompactYaml" : {
     "@id" : null,
     "schema:name" : "Matrix",
+    "schema:description" : "",
     "element" : {
       "@id" : null,
       "value" : {
@@ -9181,7 +9182,6 @@
       }
     },
     "schema:isBasedOn" : "https://example.org/templates/matrix",
-    "schema:description" : "",
     "pav:createdOn" : null,
     "pav:createdBy" : null,
     "pav:lastUpdatedOn" : null,
@@ -9197,6 +9197,7 @@
   "json" : {
     "@id" : null,
     "schema:name" : "Matrix",
+    "schema:description" : "",
     "value" : [ {
       "rdfs:label" : "eyelid disease"
     }, {
@@ -9241,7 +9242,6 @@
       }
     },
     "schema:isBasedOn" : "https://example.org/templates/matrix",
-    "schema:description" : "",
     "pav:createdOn" : null,
     "pav:createdBy" : null,
     "pav:lastUpdatedOn" : null,
@@ -9251,6 +9251,7 @@
   "jsonFromYaml" : {
     "@id" : null,
     "schema:name" : "Matrix",
+    "schema:description" : "",
     "value" : [ {
       "rdfs:label" : "eyelid disease"
     }, {
@@ -9295,7 +9296,6 @@
       }
     },
     "schema:isBasedOn" : "https://example.org/templates/matrix",
-    "schema:description" : "",
     "pav:createdOn" : null,
     "pav:createdBy" : null,
     "pav:lastUpdatedOn" : null,
@@ -9305,6 +9305,7 @@
   "jsonFromCompactYaml" : {
     "@id" : null,
     "schema:name" : "Matrix",
+    "schema:description" : "",
     "value" : [ {
       "rdfs:label" : "eyelid disease"
     }, {
@@ -9349,7 +9350,6 @@
       }
     },
     "schema:isBasedOn" : "https://example.org/templates/matrix",
-    "schema:description" : "",
     "pav:createdOn" : null,
     "pav:createdBy" : null,
     "pav:lastUpdatedOn" : null,
@@ -9366,6 +9366,7 @@
   "json" : {
     "@id" : null,
     "schema:name" : "Matrix",
+    "schema:description" : "",
     "value" : {
       "rdfs:label" : "eyelid disease",
       "skos:prefLabel" : "eyelid disease"
@@ -9409,7 +9410,6 @@
       }
     },
     "schema:isBasedOn" : "https://example.org/templates/matrix",
-    "schema:description" : "",
     "pav:createdOn" : null,
     "pav:createdBy" : null,
     "pav:lastUpdatedOn" : null,
@@ -9419,6 +9419,7 @@
   "jsonFromYaml" : {
     "@id" : null,
     "schema:name" : "Matrix",
+    "schema:description" : "",
     "value" : {
       "rdfs:label" : "eyelid disease",
       "skos:prefLabel" : "eyelid disease"
@@ -9462,7 +9463,6 @@
       }
     },
     "schema:isBasedOn" : "https://example.org/templates/matrix",
-    "schema:description" : "",
     "pav:createdOn" : null,
     "pav:createdBy" : null,
     "pav:lastUpdatedOn" : null,
@@ -9472,6 +9472,7 @@
   "jsonFromCompactYaml" : {
     "@id" : null,
     "schema:name" : "Matrix",
+    "schema:description" : "",
     "value" : {
       "rdfs:label" : "eyelid disease",
       "skos:prefLabel" : "eyelid disease"
@@ -9515,7 +9516,6 @@
       }
     },
     "schema:isBasedOn" : "https://example.org/templates/matrix",
-    "schema:description" : "",
     "pav:createdOn" : null,
     "pav:createdBy" : null,
     "pav:lastUpdatedOn" : null,
@@ -9532,6 +9532,7 @@
   "json" : {
     "@id" : null,
     "schema:name" : "Matrix",
+    "schema:description" : "",
     "element" : {
       "@id" : null,
       "value" : {
@@ -9579,7 +9580,6 @@
       }
     },
     "schema:isBasedOn" : "https://example.org/templates/matrix",
-    "schema:description" : "",
     "pav:createdOn" : null,
     "pav:createdBy" : null,
     "pav:lastUpdatedOn" : null,
@@ -9589,6 +9589,7 @@
   "jsonFromYaml" : {
     "@id" : null,
     "schema:name" : "Matrix",
+    "schema:description" : "",
     "element" : {
       "@id" : null,
       "value" : {
@@ -9636,7 +9637,6 @@
       }
     },
     "schema:isBasedOn" : "https://example.org/templates/matrix",
-    "schema:description" : "",
     "pav:createdOn" : null,
     "pav:createdBy" : null,
     "pav:lastUpdatedOn" : null,
@@ -9646,6 +9646,7 @@
   "jsonFromCompactYaml" : {
     "@id" : null,
     "schema:name" : "Matrix",
+    "schema:description" : "",
     "element" : {
       "@id" : null,
       "value" : {
@@ -9693,7 +9694,6 @@
       }
     },
     "schema:isBasedOn" : "https://example.org/templates/matrix",
-    "schema:description" : "",
     "pav:createdOn" : null,
     "pav:createdBy" : null,
     "pav:lastUpdatedOn" : null,
@@ -9710,6 +9710,7 @@
   "json" : {
     "@id" : null,
     "schema:name" : "Matrix",
+    "schema:description" : "",
     "value" : [ {
       "rdfs:label" : "eyelid disease",
       "skos:prefLabel" : "eyelid disease"
@@ -9756,7 +9757,6 @@
       }
     },
     "schema:isBasedOn" : "https://example.org/templates/matrix",
-    "schema:description" : "",
     "pav:createdOn" : null,
     "pav:createdBy" : null,
     "pav:lastUpdatedOn" : null,
@@ -9766,6 +9766,7 @@
   "jsonFromYaml" : {
     "@id" : null,
     "schema:name" : "Matrix",
+    "schema:description" : "",
     "value" : [ {
       "rdfs:label" : "eyelid disease",
       "skos:prefLabel" : "eyelid disease"
@@ -9812,7 +9813,6 @@
       }
     },
     "schema:isBasedOn" : "https://example.org/templates/matrix",
-    "schema:description" : "",
     "pav:createdOn" : null,
     "pav:createdBy" : null,
     "pav:lastUpdatedOn" : null,
@@ -9822,6 +9822,7 @@
   "jsonFromCompactYaml" : {
     "@id" : null,
     "schema:name" : "Matrix",
+    "schema:description" : "",
     "value" : [ {
       "rdfs:label" : "eyelid disease",
       "skos:prefLabel" : "eyelid disease"
@@ -9868,7 +9869,6 @@
       }
     },
     "schema:isBasedOn" : "https://example.org/templates/matrix",
-    "schema:description" : "",
     "pav:createdOn" : null,
     "pav:createdBy" : null,
     "pav:lastUpdatedOn" : null,
@@ -9884,6 +9884,7 @@
   "json" : {
     "@id" : null,
     "schema:name" : "Matrix",
+    "schema:description" : "",
     "value" : {
       "skos:notation" : "DOID:530"
     },
@@ -9926,7 +9927,6 @@
       }
     },
     "schema:isBasedOn" : "https://example.org/templates/matrix",
-    "schema:description" : "",
     "pav:createdOn" : null,
     "pav:createdBy" : null,
     "pav:lastUpdatedOn" : null,
@@ -9936,6 +9936,7 @@
   "jsonFromYaml" : {
     "@id" : null,
     "schema:name" : "Matrix",
+    "schema:description" : "",
     "value" : {
       "skos:notation" : "DOID:530"
     },
@@ -9978,7 +9979,6 @@
       }
     },
     "schema:isBasedOn" : "https://example.org/templates/matrix",
-    "schema:description" : "",
     "pav:createdOn" : null,
     "pav:createdBy" : null,
     "pav:lastUpdatedOn" : null,
@@ -9988,6 +9988,7 @@
   "jsonFromCompactYaml" : {
     "@id" : null,
     "schema:name" : "Matrix",
+    "schema:description" : "",
     "value" : {
       "skos:notation" : "DOID:530"
     },
@@ -10030,7 +10031,6 @@
       }
     },
     "schema:isBasedOn" : "https://example.org/templates/matrix",
-    "schema:description" : "",
     "pav:createdOn" : null,
     "pav:createdBy" : null,
     "pav:lastUpdatedOn" : null,
@@ -10046,6 +10046,7 @@
   "json" : {
     "@id" : null,
     "schema:name" : "Matrix",
+    "schema:description" : "",
     "element" : {
       "@id" : null,
       "value" : {
@@ -10092,7 +10093,6 @@
       }
     },
     "schema:isBasedOn" : "https://example.org/templates/matrix",
-    "schema:description" : "",
     "pav:createdOn" : null,
     "pav:createdBy" : null,
     "pav:lastUpdatedOn" : null,
@@ -10102,6 +10102,7 @@
   "jsonFromYaml" : {
     "@id" : null,
     "schema:name" : "Matrix",
+    "schema:description" : "",
     "element" : {
       "@id" : null,
       "value" : {
@@ -10148,7 +10149,6 @@
       }
     },
     "schema:isBasedOn" : "https://example.org/templates/matrix",
-    "schema:description" : "",
     "pav:createdOn" : null,
     "pav:createdBy" : null,
     "pav:lastUpdatedOn" : null,
@@ -10158,6 +10158,7 @@
   "jsonFromCompactYaml" : {
     "@id" : null,
     "schema:name" : "Matrix",
+    "schema:description" : "",
     "element" : {
       "@id" : null,
       "value" : {
@@ -10204,7 +10205,6 @@
       }
     },
     "schema:isBasedOn" : "https://example.org/templates/matrix",
-    "schema:description" : "",
     "pav:createdOn" : null,
     "pav:createdBy" : null,
     "pav:lastUpdatedOn" : null,
@@ -10220,6 +10220,7 @@
   "json" : {
     "@id" : null,
     "schema:name" : "Matrix",
+    "schema:description" : "",
     "value" : [ {
       "skos:notation" : "DOID:530"
     }, {
@@ -10264,7 +10265,6 @@
       }
     },
     "schema:isBasedOn" : "https://example.org/templates/matrix",
-    "schema:description" : "",
     "pav:createdOn" : null,
     "pav:createdBy" : null,
     "pav:lastUpdatedOn" : null,
@@ -10274,6 +10274,7 @@
   "jsonFromYaml" : {
     "@id" : null,
     "schema:name" : "Matrix",
+    "schema:description" : "",
     "value" : [ {
       "skos:notation" : "DOID:530"
     }, {
@@ -10318,7 +10319,6 @@
       }
     },
     "schema:isBasedOn" : "https://example.org/templates/matrix",
-    "schema:description" : "",
     "pav:createdOn" : null,
     "pav:createdBy" : null,
     "pav:lastUpdatedOn" : null,
@@ -10328,6 +10328,7 @@
   "jsonFromCompactYaml" : {
     "@id" : null,
     "schema:name" : "Matrix",
+    "schema:description" : "",
     "value" : [ {
       "skos:notation" : "DOID:530"
     }, {
@@ -10372,7 +10373,6 @@
       }
     },
     "schema:isBasedOn" : "https://example.org/templates/matrix",
-    "schema:description" : "",
     "pav:createdOn" : null,
     "pav:createdBy" : null,
     "pav:lastUpdatedOn" : null,
@@ -10389,6 +10389,7 @@
   "json" : {
     "@id" : null,
     "schema:name" : "Matrix",
+    "schema:description" : "",
     "value" : {
       "@value" : "Cardiology cohort",
       "@type" : [ "http://example.org/types/Disease", "http://example.org/types/Finding" ]
@@ -10432,7 +10433,6 @@
       }
     },
     "schema:isBasedOn" : "https://example.org/templates/matrix",
-    "schema:description" : "",
     "pav:createdOn" : null,
     "pav:createdBy" : null,
     "pav:lastUpdatedOn" : null,
@@ -10442,6 +10442,7 @@
   "jsonFromYaml" : {
     "@id" : null,
     "schema:name" : "Matrix",
+    "schema:description" : "",
     "value" : {
       "@value" : "Cardiology cohort",
       "@type" : [ "http://example.org/types/Disease", "http://example.org/types/Finding" ]
@@ -10485,7 +10486,6 @@
       }
     },
     "schema:isBasedOn" : "https://example.org/templates/matrix",
-    "schema:description" : "",
     "pav:createdOn" : null,
     "pav:createdBy" : null,
     "pav:lastUpdatedOn" : null,
@@ -10495,6 +10495,7 @@
   "jsonFromCompactYaml" : {
     "@id" : null,
     "schema:name" : "Matrix",
+    "schema:description" : "",
     "value" : {
       "@value" : "Cardiology cohort",
       "@type" : [ "http://example.org/types/Disease", "http://example.org/types/Finding" ]
@@ -10538,7 +10539,6 @@
       }
     },
     "schema:isBasedOn" : "https://example.org/templates/matrix",
-    "schema:description" : "",
     "pav:createdOn" : null,
     "pav:createdBy" : null,
     "pav:lastUpdatedOn" : null,
@@ -10555,6 +10555,7 @@
   "json" : {
     "@id" : null,
     "schema:name" : "Matrix",
+    "schema:description" : "",
     "element" : {
       "@id" : null,
       "value" : {
@@ -10602,7 +10603,6 @@
       }
     },
     "schema:isBasedOn" : "https://example.org/templates/matrix",
-    "schema:description" : "",
     "pav:createdOn" : null,
     "pav:createdBy" : null,
     "pav:lastUpdatedOn" : null,
@@ -10612,6 +10612,7 @@
   "jsonFromYaml" : {
     "@id" : null,
     "schema:name" : "Matrix",
+    "schema:description" : "",
     "element" : {
       "@id" : null,
       "value" : {
@@ -10659,7 +10660,6 @@
       }
     },
     "schema:isBasedOn" : "https://example.org/templates/matrix",
-    "schema:description" : "",
     "pav:createdOn" : null,
     "pav:createdBy" : null,
     "pav:lastUpdatedOn" : null,
@@ -10669,6 +10669,7 @@
   "jsonFromCompactYaml" : {
     "@id" : null,
     "schema:name" : "Matrix",
+    "schema:description" : "",
     "element" : {
       "@id" : null,
       "value" : {
@@ -10716,7 +10717,6 @@
       }
     },
     "schema:isBasedOn" : "https://example.org/templates/matrix",
-    "schema:description" : "",
     "pav:createdOn" : null,
     "pav:createdBy" : null,
     "pav:lastUpdatedOn" : null,
@@ -10733,6 +10733,7 @@
   "json" : {
     "@id" : null,
     "schema:name" : "Matrix",
+    "schema:description" : "",
     "value" : [ {
       "@value" : "Cardiology cohort",
       "@type" : [ "http://example.org/types/Disease", "http://example.org/types/Finding" ]
@@ -10779,7 +10780,6 @@
       }
     },
     "schema:isBasedOn" : "https://example.org/templates/matrix",
-    "schema:description" : "",
     "pav:createdOn" : null,
     "pav:createdBy" : null,
     "pav:lastUpdatedOn" : null,
@@ -10789,6 +10789,7 @@
   "jsonFromYaml" : {
     "@id" : null,
     "schema:name" : "Matrix",
+    "schema:description" : "",
     "value" : [ {
       "@value" : "Cardiology cohort",
       "@type" : [ "http://example.org/types/Disease", "http://example.org/types/Finding" ]
@@ -10835,7 +10836,6 @@
       }
     },
     "schema:isBasedOn" : "https://example.org/templates/matrix",
-    "schema:description" : "",
     "pav:createdOn" : null,
     "pav:createdBy" : null,
     "pav:lastUpdatedOn" : null,
@@ -10845,6 +10845,7 @@
   "jsonFromCompactYaml" : {
     "@id" : null,
     "schema:name" : "Matrix",
+    "schema:description" : "",
     "value" : [ {
       "@value" : "Cardiology cohort",
       "@type" : [ "http://example.org/types/Disease", "http://example.org/types/Finding" ]
@@ -10891,7 +10892,6 @@
       }
     },
     "schema:isBasedOn" : "https://example.org/templates/matrix",
-    "schema:description" : "",
     "pav:createdOn" : null,
     "pav:createdBy" : null,
     "pav:lastUpdatedOn" : null,
@@ -10908,6 +10908,7 @@
   "json" : {
     "@id" : null,
     "schema:name" : "Matrix",
+    "schema:description" : "",
     "value" : {
       "@id" : "http://purl.obolibrary.org/obo/DOID_530",
       "@type" : [ "http://example.org/types/Disease", "http://example.org/types/Finding" ]
@@ -10951,16 +10952,16 @@
       }
     },
     "schema:isBasedOn" : "https://example.org/templates/matrix",
-    "schema:description" : "",
     "pav:createdOn" : null,
     "pav:createdBy" : null,
     "pav:lastUpdatedOn" : null,
     "oslc:modifiedBy" : null
   },
-  "yaml" : "type: instance\nname: \"Matrix\"\nisBasedOn: \"https://example.org/templates/matrix\"\nchildren:\n  value:\n    datatype:\n      - \"http://example.org/types/Disease\"\n      - \"http://example.org/types/Finding\"\n    id: \"http://purl.obolibrary.org/obo/DOID_530\"\n",
+  "yaml" : "type: instance\nname: \"Matrix\"\nisBasedOn: \"https://example.org/templates/matrix\"\nchildren:\n  value:\n    instanceType:\n      - \"http://example.org/types/Disease\"\n      - \"http://example.org/types/Finding\"\n    id: \"http://purl.obolibrary.org/obo/DOID_530\"\n",
   "jsonFromYaml" : {
     "@id" : null,
     "schema:name" : "Matrix",
+    "schema:description" : "",
     "value" : {
       "@id" : "http://purl.obolibrary.org/obo/DOID_530",
       "@type" : [ "http://example.org/types/Disease", "http://example.org/types/Finding" ]
@@ -11004,16 +11005,16 @@
       }
     },
     "schema:isBasedOn" : "https://example.org/templates/matrix",
-    "schema:description" : "",
     "pav:createdOn" : null,
     "pav:createdBy" : null,
     "pav:lastUpdatedOn" : null,
     "oslc:modifiedBy" : null
   },
-  "compactYaml" : "type: instance\nname: \"Matrix\"\nisBasedOn: \"https://example.org/templates/matrix\"\nchildren:\n  value:\n    datatype:\n      - \"http://example.org/types/Disease\"\n      - \"http://example.org/types/Finding\"\n    id: \"http://purl.obolibrary.org/obo/DOID_530\"\n",
+  "compactYaml" : "type: instance\nname: \"Matrix\"\nisBasedOn: \"https://example.org/templates/matrix\"\nchildren:\n  value:\n    instanceType:\n      - \"http://example.org/types/Disease\"\n      - \"http://example.org/types/Finding\"\n    id: \"http://purl.obolibrary.org/obo/DOID_530\"\n",
   "jsonFromCompactYaml" : {
     "@id" : null,
     "schema:name" : "Matrix",
+    "schema:description" : "",
     "value" : {
       "@id" : "http://purl.obolibrary.org/obo/DOID_530",
       "@type" : [ "http://example.org/types/Disease", "http://example.org/types/Finding" ]
@@ -11057,7 +11058,6 @@
       }
     },
     "schema:isBasedOn" : "https://example.org/templates/matrix",
-    "schema:description" : "",
     "pav:createdOn" : null,
     "pav:createdBy" : null,
     "pav:lastUpdatedOn" : null,
@@ -11074,6 +11074,7 @@
   "json" : {
     "@id" : null,
     "schema:name" : "Matrix",
+    "schema:description" : "",
     "element" : {
       "@id" : null,
       "value" : {
@@ -11121,16 +11122,16 @@
       }
     },
     "schema:isBasedOn" : "https://example.org/templates/matrix",
-    "schema:description" : "",
     "pav:createdOn" : null,
     "pav:createdBy" : null,
     "pav:lastUpdatedOn" : null,
     "oslc:modifiedBy" : null
   },
-  "yaml" : "type: instance\nname: \"Matrix\"\nisBasedOn: \"https://example.org/templates/matrix\"\nchildren:\n  element:\n    children:\n      value:\n        datatype:\n          - \"http://example.org/types/Disease\"\n          - \"http://example.org/types/Finding\"\n        id: \"http://purl.obolibrary.org/obo/DOID_530\"\n",
+  "yaml" : "type: instance\nname: \"Matrix\"\nisBasedOn: \"https://example.org/templates/matrix\"\nchildren:\n  element:\n    children:\n      value:\n        instanceType:\n          - \"http://example.org/types/Disease\"\n          - \"http://example.org/types/Finding\"\n        id: \"http://purl.obolibrary.org/obo/DOID_530\"\n",
   "jsonFromYaml" : {
     "@id" : null,
     "schema:name" : "Matrix",
+    "schema:description" : "",
     "element" : {
       "@id" : null,
       "value" : {
@@ -11178,16 +11179,16 @@
       }
     },
     "schema:isBasedOn" : "https://example.org/templates/matrix",
-    "schema:description" : "",
     "pav:createdOn" : null,
     "pav:createdBy" : null,
     "pav:lastUpdatedOn" : null,
     "oslc:modifiedBy" : null
   },
-  "compactYaml" : "type: instance\nname: \"Matrix\"\nisBasedOn: \"https://example.org/templates/matrix\"\nchildren:\n  element:\n    children:\n      value:\n        datatype:\n          - \"http://example.org/types/Disease\"\n          - \"http://example.org/types/Finding\"\n        id: \"http://purl.obolibrary.org/obo/DOID_530\"\n",
+  "compactYaml" : "type: instance\nname: \"Matrix\"\nisBasedOn: \"https://example.org/templates/matrix\"\nchildren:\n  element:\n    children:\n      value:\n        instanceType:\n          - \"http://example.org/types/Disease\"\n          - \"http://example.org/types/Finding\"\n        id: \"http://purl.obolibrary.org/obo/DOID_530\"\n",
   "jsonFromCompactYaml" : {
     "@id" : null,
     "schema:name" : "Matrix",
+    "schema:description" : "",
     "element" : {
       "@id" : null,
       "value" : {
@@ -11235,7 +11236,6 @@
       }
     },
     "schema:isBasedOn" : "https://example.org/templates/matrix",
-    "schema:description" : "",
     "pav:createdOn" : null,
     "pav:createdBy" : null,
     "pav:lastUpdatedOn" : null,
@@ -11252,6 +11252,7 @@
   "json" : {
     "@id" : null,
     "schema:name" : "Matrix",
+    "schema:description" : "",
     "value" : [ {
       "@id" : "http://purl.obolibrary.org/obo/DOID_530",
       "@type" : [ "http://example.org/types/Disease", "http://example.org/types/Finding" ]
@@ -11298,16 +11299,16 @@
       }
     },
     "schema:isBasedOn" : "https://example.org/templates/matrix",
-    "schema:description" : "",
     "pav:createdOn" : null,
     "pav:createdBy" : null,
     "pav:lastUpdatedOn" : null,
     "oslc:modifiedBy" : null
   },
-  "yaml" : "type: instance\nname: \"Matrix\"\nisBasedOn: \"https://example.org/templates/matrix\"\nchildren:\n  value:\n    - datatype:\n        - \"http://example.org/types/Disease\"\n        - \"http://example.org/types/Finding\"\n      id: \"http://purl.obolibrary.org/obo/DOID_530\"\n    - datatype:\n        - \"http://example.org/types/Disease\"\n        - \"http://example.org/types/Finding\"\n      id: \"http://purl.obolibrary.org/obo/DOID_530\"\n",
+  "yaml" : "type: instance\nname: \"Matrix\"\nisBasedOn: \"https://example.org/templates/matrix\"\nchildren:\n  value:\n    - instanceType:\n        - \"http://example.org/types/Disease\"\n        - \"http://example.org/types/Finding\"\n      id: \"http://purl.obolibrary.org/obo/DOID_530\"\n    - instanceType:\n        - \"http://example.org/types/Disease\"\n        - \"http://example.org/types/Finding\"\n      id: \"http://purl.obolibrary.org/obo/DOID_530\"\n",
   "jsonFromYaml" : {
     "@id" : null,
     "schema:name" : "Matrix",
+    "schema:description" : "",
     "value" : [ {
       "@id" : "http://purl.obolibrary.org/obo/DOID_530",
       "@type" : [ "http://example.org/types/Disease", "http://example.org/types/Finding" ]
@@ -11354,16 +11355,16 @@
       }
     },
     "schema:isBasedOn" : "https://example.org/templates/matrix",
-    "schema:description" : "",
     "pav:createdOn" : null,
     "pav:createdBy" : null,
     "pav:lastUpdatedOn" : null,
     "oslc:modifiedBy" : null
   },
-  "compactYaml" : "type: instance\nname: \"Matrix\"\nisBasedOn: \"https://example.org/templates/matrix\"\nchildren:\n  value:\n    - datatype:\n        - \"http://example.org/types/Disease\"\n        - \"http://example.org/types/Finding\"\n      id: \"http://purl.obolibrary.org/obo/DOID_530\"\n    - datatype:\n        - \"http://example.org/types/Disease\"\n        - \"http://example.org/types/Finding\"\n      id: \"http://purl.obolibrary.org/obo/DOID_530\"\n",
+  "compactYaml" : "type: instance\nname: \"Matrix\"\nisBasedOn: \"https://example.org/templates/matrix\"\nchildren:\n  value:\n    - instanceType:\n        - \"http://example.org/types/Disease\"\n        - \"http://example.org/types/Finding\"\n      id: \"http://purl.obolibrary.org/obo/DOID_530\"\n    - instanceType:\n        - \"http://example.org/types/Disease\"\n        - \"http://example.org/types/Finding\"\n      id: \"http://purl.obolibrary.org/obo/DOID_530\"\n",
   "jsonFromCompactYaml" : {
     "@id" : null,
     "schema:name" : "Matrix",
+    "schema:description" : "",
     "value" : [ {
       "@id" : "http://purl.obolibrary.org/obo/DOID_530",
       "@type" : [ "http://example.org/types/Disease", "http://example.org/types/Finding" ]
@@ -11410,7 +11411,6 @@
       }
     },
     "schema:isBasedOn" : "https://example.org/templates/matrix",
-    "schema:description" : "",
     "pav:createdOn" : null,
     "pav:createdBy" : null,
     "pav:lastUpdatedOn" : null,
@@ -11428,6 +11428,7 @@
   "json" : {
     "@id" : null,
     "schema:name" : "Matrix",
+    "schema:description" : "",
     "value" : {
       "@id" : "http://purl.obolibrary.org/obo/DOID_530",
       "rdfs:label" : "eyelid disease",
@@ -11472,16 +11473,16 @@
       }
     },
     "schema:isBasedOn" : "https://example.org/templates/matrix",
-    "schema:description" : "",
     "pav:createdOn" : null,
     "pav:createdBy" : null,
     "pav:lastUpdatedOn" : null,
     "oslc:modifiedBy" : null
   },
-  "yaml" : "type: instance\nname: \"Matrix\"\nisBasedOn: \"https://example.org/templates/matrix\"\nchildren:\n  value:\n    datatype:\n      - \"http://example.org/types/Disease\"\n      - \"http://example.org/types/Finding\"\n    id: \"http://purl.obolibrary.org/obo/DOID_530\"\n    label: \"eyelid disease\"\n",
+  "yaml" : "type: instance\nname: \"Matrix\"\nisBasedOn: \"https://example.org/templates/matrix\"\nchildren:\n  value:\n    instanceType:\n      - \"http://example.org/types/Disease\"\n      - \"http://example.org/types/Finding\"\n    id: \"http://purl.obolibrary.org/obo/DOID_530\"\n    label: \"eyelid disease\"\n",
   "jsonFromYaml" : {
     "@id" : null,
     "schema:name" : "Matrix",
+    "schema:description" : "",
     "value" : {
       "@id" : "http://purl.obolibrary.org/obo/DOID_530",
       "rdfs:label" : "eyelid disease",
@@ -11526,16 +11527,16 @@
       }
     },
     "schema:isBasedOn" : "https://example.org/templates/matrix",
-    "schema:description" : "",
     "pav:createdOn" : null,
     "pav:createdBy" : null,
     "pav:lastUpdatedOn" : null,
     "oslc:modifiedBy" : null
   },
-  "compactYaml" : "type: instance\nname: \"Matrix\"\nisBasedOn: \"https://example.org/templates/matrix\"\nchildren:\n  value:\n    datatype:\n      - \"http://example.org/types/Disease\"\n      - \"http://example.org/types/Finding\"\n    id: \"http://purl.obolibrary.org/obo/DOID_530\"\n    label: \"eyelid disease\"\n",
+  "compactYaml" : "type: instance\nname: \"Matrix\"\nisBasedOn: \"https://example.org/templates/matrix\"\nchildren:\n  value:\n    instanceType:\n      - \"http://example.org/types/Disease\"\n      - \"http://example.org/types/Finding\"\n    id: \"http://purl.obolibrary.org/obo/DOID_530\"\n    label: \"eyelid disease\"\n",
   "jsonFromCompactYaml" : {
     "@id" : null,
     "schema:name" : "Matrix",
+    "schema:description" : "",
     "value" : {
       "@id" : "http://purl.obolibrary.org/obo/DOID_530",
       "rdfs:label" : "eyelid disease",
@@ -11580,7 +11581,6 @@
       }
     },
     "schema:isBasedOn" : "https://example.org/templates/matrix",
-    "schema:description" : "",
     "pav:createdOn" : null,
     "pav:createdBy" : null,
     "pav:lastUpdatedOn" : null,
@@ -11598,6 +11598,7 @@
   "json" : {
     "@id" : null,
     "schema:name" : "Matrix",
+    "schema:description" : "",
     "element" : {
       "@id" : null,
       "value" : {
@@ -11646,16 +11647,16 @@
       }
     },
     "schema:isBasedOn" : "https://example.org/templates/matrix",
-    "schema:description" : "",
     "pav:createdOn" : null,
     "pav:createdBy" : null,
     "pav:lastUpdatedOn" : null,
     "oslc:modifiedBy" : null
   },
-  "yaml" : "type: instance\nname: \"Matrix\"\nisBasedOn: \"https://example.org/templates/matrix\"\nchildren:\n  element:\n    children:\n      value:\n        datatype:\n          - \"http://example.org/types/Disease\"\n          - \"http://example.org/types/Finding\"\n        id: \"http://purl.obolibrary.org/obo/DOID_530\"\n        label: \"eyelid disease\"\n",
+  "yaml" : "type: instance\nname: \"Matrix\"\nisBasedOn: \"https://example.org/templates/matrix\"\nchildren:\n  element:\n    children:\n      value:\n        instanceType:\n          - \"http://example.org/types/Disease\"\n          - \"http://example.org/types/Finding\"\n        id: \"http://purl.obolibrary.org/obo/DOID_530\"\n        label: \"eyelid disease\"\n",
   "jsonFromYaml" : {
     "@id" : null,
     "schema:name" : "Matrix",
+    "schema:description" : "",
     "element" : {
       "@id" : null,
       "value" : {
@@ -11704,16 +11705,16 @@
       }
     },
     "schema:isBasedOn" : "https://example.org/templates/matrix",
-    "schema:description" : "",
     "pav:createdOn" : null,
     "pav:createdBy" : null,
     "pav:lastUpdatedOn" : null,
     "oslc:modifiedBy" : null
   },
-  "compactYaml" : "type: instance\nname: \"Matrix\"\nisBasedOn: \"https://example.org/templates/matrix\"\nchildren:\n  element:\n    children:\n      value:\n        datatype:\n          - \"http://example.org/types/Disease\"\n          - \"http://example.org/types/Finding\"\n        id: \"http://purl.obolibrary.org/obo/DOID_530\"\n        label: \"eyelid disease\"\n",
+  "compactYaml" : "type: instance\nname: \"Matrix\"\nisBasedOn: \"https://example.org/templates/matrix\"\nchildren:\n  element:\n    children:\n      value:\n        instanceType:\n          - \"http://example.org/types/Disease\"\n          - \"http://example.org/types/Finding\"\n        id: \"http://purl.obolibrary.org/obo/DOID_530\"\n        label: \"eyelid disease\"\n",
   "jsonFromCompactYaml" : {
     "@id" : null,
     "schema:name" : "Matrix",
+    "schema:description" : "",
     "element" : {
       "@id" : null,
       "value" : {
@@ -11762,7 +11763,6 @@
       }
     },
     "schema:isBasedOn" : "https://example.org/templates/matrix",
-    "schema:description" : "",
     "pav:createdOn" : null,
     "pav:createdBy" : null,
     "pav:lastUpdatedOn" : null,
@@ -11780,6 +11780,7 @@
   "json" : {
     "@id" : null,
     "schema:name" : "Matrix",
+    "schema:description" : "",
     "value" : [ {
       "@id" : "http://purl.obolibrary.org/obo/DOID_530",
       "rdfs:label" : "eyelid disease",
@@ -11828,16 +11829,16 @@
       }
     },
     "schema:isBasedOn" : "https://example.org/templates/matrix",
-    "schema:description" : "",
     "pav:createdOn" : null,
     "pav:createdBy" : null,
     "pav:lastUpdatedOn" : null,
     "oslc:modifiedBy" : null
   },
-  "yaml" : "type: instance\nname: \"Matrix\"\nisBasedOn: \"https://example.org/templates/matrix\"\nchildren:\n  value:\n    - datatype:\n        - \"http://example.org/types/Disease\"\n        - \"http://example.org/types/Finding\"\n      id: \"http://purl.obolibrary.org/obo/DOID_530\"\n      label: \"eyelid disease\"\n    - datatype:\n        - \"http://example.org/types/Disease\"\n        - \"http://example.org/types/Finding\"\n      id: \"http://purl.obolibrary.org/obo/DOID_530\"\n      label: \"eyelid disease\"\n",
+  "yaml" : "type: instance\nname: \"Matrix\"\nisBasedOn: \"https://example.org/templates/matrix\"\nchildren:\n  value:\n    - instanceType:\n        - \"http://example.org/types/Disease\"\n        - \"http://example.org/types/Finding\"\n      id: \"http://purl.obolibrary.org/obo/DOID_530\"\n      label: \"eyelid disease\"\n    - instanceType:\n        - \"http://example.org/types/Disease\"\n        - \"http://example.org/types/Finding\"\n      id: \"http://purl.obolibrary.org/obo/DOID_530\"\n      label: \"eyelid disease\"\n",
   "jsonFromYaml" : {
     "@id" : null,
     "schema:name" : "Matrix",
+    "schema:description" : "",
     "value" : [ {
       "@id" : "http://purl.obolibrary.org/obo/DOID_530",
       "rdfs:label" : "eyelid disease",
@@ -11886,16 +11887,16 @@
       }
     },
     "schema:isBasedOn" : "https://example.org/templates/matrix",
-    "schema:description" : "",
     "pav:createdOn" : null,
     "pav:createdBy" : null,
     "pav:lastUpdatedOn" : null,
     "oslc:modifiedBy" : null
   },
-  "compactYaml" : "type: instance\nname: \"Matrix\"\nisBasedOn: \"https://example.org/templates/matrix\"\nchildren:\n  value:\n    - datatype:\n        - \"http://example.org/types/Disease\"\n        - \"http://example.org/types/Finding\"\n      id: \"http://purl.obolibrary.org/obo/DOID_530\"\n      label: \"eyelid disease\"\n    - datatype:\n        - \"http://example.org/types/Disease\"\n        - \"http://example.org/types/Finding\"\n      id: \"http://purl.obolibrary.org/obo/DOID_530\"\n      label: \"eyelid disease\"\n",
+  "compactYaml" : "type: instance\nname: \"Matrix\"\nisBasedOn: \"https://example.org/templates/matrix\"\nchildren:\n  value:\n    - instanceType:\n        - \"http://example.org/types/Disease\"\n        - \"http://example.org/types/Finding\"\n      id: \"http://purl.obolibrary.org/obo/DOID_530\"\n      label: \"eyelid disease\"\n    - instanceType:\n        - \"http://example.org/types/Disease\"\n        - \"http://example.org/types/Finding\"\n      id: \"http://purl.obolibrary.org/obo/DOID_530\"\n      label: \"eyelid disease\"\n",
   "jsonFromCompactYaml" : {
     "@id" : null,
     "schema:name" : "Matrix",
+    "schema:description" : "",
     "value" : [ {
       "@id" : "http://purl.obolibrary.org/obo/DOID_530",
       "rdfs:label" : "eyelid disease",
@@ -11944,7 +11945,6 @@
       }
     },
     "schema:isBasedOn" : "https://example.org/templates/matrix",
-    "schema:description" : "",
     "pav:createdOn" : null,
     "pav:createdBy" : null,
     "pav:lastUpdatedOn" : null,
@@ -11961,6 +11961,7 @@
   "json" : {
     "@id" : null,
     "schema:name" : "Matrix",
+    "schema:description" : "",
     "value" : {
       "rdfs:label" : "eyelid disease",
       "@type" : [ "http://example.org/types/Disease", "http://example.org/types/Finding" ]
@@ -12004,16 +12005,16 @@
       }
     },
     "schema:isBasedOn" : "https://example.org/templates/matrix",
-    "schema:description" : "",
     "pav:createdOn" : null,
     "pav:createdBy" : null,
     "pav:lastUpdatedOn" : null,
     "oslc:modifiedBy" : null
   },
-  "yaml" : "type: instance\nname: \"Matrix\"\nisBasedOn: \"https://example.org/templates/matrix\"\nchildren:\n  value:\n    datatype:\n      - \"http://example.org/types/Disease\"\n      - \"http://example.org/types/Finding\"\n    label: \"eyelid disease\"\n",
+  "yaml" : "type: instance\nname: \"Matrix\"\nisBasedOn: \"https://example.org/templates/matrix\"\nchildren:\n  value:\n    instanceType:\n      - \"http://example.org/types/Disease\"\n      - \"http://example.org/types/Finding\"\n    label: \"eyelid disease\"\n",
   "jsonFromYaml" : {
     "@id" : null,
     "schema:name" : "Matrix",
+    "schema:description" : "",
     "value" : {
       "rdfs:label" : "eyelid disease",
       "@type" : [ "http://example.org/types/Disease", "http://example.org/types/Finding" ]
@@ -12057,16 +12058,16 @@
       }
     },
     "schema:isBasedOn" : "https://example.org/templates/matrix",
-    "schema:description" : "",
     "pav:createdOn" : null,
     "pav:createdBy" : null,
     "pav:lastUpdatedOn" : null,
     "oslc:modifiedBy" : null
   },
-  "compactYaml" : "type: instance\nname: \"Matrix\"\nisBasedOn: \"https://example.org/templates/matrix\"\nchildren:\n  value:\n    datatype:\n      - \"http://example.org/types/Disease\"\n      - \"http://example.org/types/Finding\"\n    label: \"eyelid disease\"\n",
+  "compactYaml" : "type: instance\nname: \"Matrix\"\nisBasedOn: \"https://example.org/templates/matrix\"\nchildren:\n  value:\n    instanceType:\n      - \"http://example.org/types/Disease\"\n      - \"http://example.org/types/Finding\"\n    label: \"eyelid disease\"\n",
   "jsonFromCompactYaml" : {
     "@id" : null,
     "schema:name" : "Matrix",
+    "schema:description" : "",
     "value" : {
       "rdfs:label" : "eyelid disease",
       "@type" : [ "http://example.org/types/Disease", "http://example.org/types/Finding" ]
@@ -12110,7 +12111,6 @@
       }
     },
     "schema:isBasedOn" : "https://example.org/templates/matrix",
-    "schema:description" : "",
     "pav:createdOn" : null,
     "pav:createdBy" : null,
     "pav:lastUpdatedOn" : null,
@@ -12127,6 +12127,7 @@
   "json" : {
     "@id" : null,
     "schema:name" : "Matrix",
+    "schema:description" : "",
     "element" : {
       "@id" : null,
       "value" : {
@@ -12174,16 +12175,16 @@
       }
     },
     "schema:isBasedOn" : "https://example.org/templates/matrix",
-    "schema:description" : "",
     "pav:createdOn" : null,
     "pav:createdBy" : null,
     "pav:lastUpdatedOn" : null,
     "oslc:modifiedBy" : null
   },
-  "yaml" : "type: instance\nname: \"Matrix\"\nisBasedOn: \"https://example.org/templates/matrix\"\nchildren:\n  element:\n    children:\n      value:\n        datatype:\n          - \"http://example.org/types/Disease\"\n          - \"http://example.org/types/Finding\"\n        label: \"eyelid disease\"\n",
+  "yaml" : "type: instance\nname: \"Matrix\"\nisBasedOn: \"https://example.org/templates/matrix\"\nchildren:\n  element:\n    children:\n      value:\n        instanceType:\n          - \"http://example.org/types/Disease\"\n          - \"http://example.org/types/Finding\"\n        label: \"eyelid disease\"\n",
   "jsonFromYaml" : {
     "@id" : null,
     "schema:name" : "Matrix",
+    "schema:description" : "",
     "element" : {
       "@id" : null,
       "value" : {
@@ -12231,16 +12232,16 @@
       }
     },
     "schema:isBasedOn" : "https://example.org/templates/matrix",
-    "schema:description" : "",
     "pav:createdOn" : null,
     "pav:createdBy" : null,
     "pav:lastUpdatedOn" : null,
     "oslc:modifiedBy" : null
   },
-  "compactYaml" : "type: instance\nname: \"Matrix\"\nisBasedOn: \"https://example.org/templates/matrix\"\nchildren:\n  element:\n    children:\n      value:\n        datatype:\n          - \"http://example.org/types/Disease\"\n          - \"http://example.org/types/Finding\"\n        label: \"eyelid disease\"\n",
+  "compactYaml" : "type: instance\nname: \"Matrix\"\nisBasedOn: \"https://example.org/templates/matrix\"\nchildren:\n  element:\n    children:\n      value:\n        instanceType:\n          - \"http://example.org/types/Disease\"\n          - \"http://example.org/types/Finding\"\n        label: \"eyelid disease\"\n",
   "jsonFromCompactYaml" : {
     "@id" : null,
     "schema:name" : "Matrix",
+    "schema:description" : "",
     "element" : {
       "@id" : null,
       "value" : {
@@ -12288,7 +12289,6 @@
       }
     },
     "schema:isBasedOn" : "https://example.org/templates/matrix",
-    "schema:description" : "",
     "pav:createdOn" : null,
     "pav:createdBy" : null,
     "pav:lastUpdatedOn" : null,
@@ -12305,6 +12305,7 @@
   "json" : {
     "@id" : null,
     "schema:name" : "Matrix",
+    "schema:description" : "",
     "value" : [ {
       "rdfs:label" : "eyelid disease",
       "@type" : [ "http://example.org/types/Disease", "http://example.org/types/Finding" ]
@@ -12351,16 +12352,16 @@
       }
     },
     "schema:isBasedOn" : "https://example.org/templates/matrix",
-    "schema:description" : "",
     "pav:createdOn" : null,
     "pav:createdBy" : null,
     "pav:lastUpdatedOn" : null,
     "oslc:modifiedBy" : null
   },
-  "yaml" : "type: instance\nname: \"Matrix\"\nisBasedOn: \"https://example.org/templates/matrix\"\nchildren:\n  value:\n    - datatype:\n        - \"http://example.org/types/Disease\"\n        - \"http://example.org/types/Finding\"\n      label: \"eyelid disease\"\n    - datatype:\n        - \"http://example.org/types/Disease\"\n        - \"http://example.org/types/Finding\"\n      label: \"eyelid disease\"\n",
+  "yaml" : "type: instance\nname: \"Matrix\"\nisBasedOn: \"https://example.org/templates/matrix\"\nchildren:\n  value:\n    - instanceType:\n        - \"http://example.org/types/Disease\"\n        - \"http://example.org/types/Finding\"\n      label: \"eyelid disease\"\n    - instanceType:\n        - \"http://example.org/types/Disease\"\n        - \"http://example.org/types/Finding\"\n      label: \"eyelid disease\"\n",
   "jsonFromYaml" : {
     "@id" : null,
     "schema:name" : "Matrix",
+    "schema:description" : "",
     "value" : [ {
       "rdfs:label" : "eyelid disease",
       "@type" : [ "http://example.org/types/Disease", "http://example.org/types/Finding" ]
@@ -12407,16 +12408,16 @@
       }
     },
     "schema:isBasedOn" : "https://example.org/templates/matrix",
-    "schema:description" : "",
     "pav:createdOn" : null,
     "pav:createdBy" : null,
     "pav:lastUpdatedOn" : null,
     "oslc:modifiedBy" : null
   },
-  "compactYaml" : "type: instance\nname: \"Matrix\"\nisBasedOn: \"https://example.org/templates/matrix\"\nchildren:\n  value:\n    - datatype:\n        - \"http://example.org/types/Disease\"\n        - \"http://example.org/types/Finding\"\n      label: \"eyelid disease\"\n    - datatype:\n        - \"http://example.org/types/Disease\"\n        - \"http://example.org/types/Finding\"\n      label: \"eyelid disease\"\n",
+  "compactYaml" : "type: instance\nname: \"Matrix\"\nisBasedOn: \"https://example.org/templates/matrix\"\nchildren:\n  value:\n    - instanceType:\n        - \"http://example.org/types/Disease\"\n        - \"http://example.org/types/Finding\"\n      label: \"eyelid disease\"\n    - instanceType:\n        - \"http://example.org/types/Disease\"\n        - \"http://example.org/types/Finding\"\n      label: \"eyelid disease\"\n",
   "jsonFromCompactYaml" : {
     "@id" : null,
     "schema:name" : "Matrix",
+    "schema:description" : "",
     "value" : [ {
       "rdfs:label" : "eyelid disease",
       "@type" : [ "http://example.org/types/Disease", "http://example.org/types/Finding" ]
@@ -12463,7 +12464,6 @@
       }
     },
     "schema:isBasedOn" : "https://example.org/templates/matrix",
-    "schema:description" : "",
     "pav:createdOn" : null,
     "pav:createdBy" : null,
     "pav:lastUpdatedOn" : null,
@@ -12479,6 +12479,7 @@
   "json" : {
     "@id" : null,
     "schema:name" : "Matrix",
+    "schema:description" : "",
     "value" : {
       "@language" : "fr"
     },
@@ -12521,7 +12522,6 @@
       }
     },
     "schema:isBasedOn" : "https://example.org/templates/matrix",
-    "schema:description" : "",
     "pav:createdOn" : null,
     "pav:createdBy" : null,
     "pav:lastUpdatedOn" : null,
@@ -12531,6 +12531,7 @@
   "jsonFromYaml" : {
     "@id" : null,
     "schema:name" : "Matrix",
+    "schema:description" : "",
     "@context" : {
       "rdfs" : "http://www.w3.org/2000/01/rdf-schema#",
       "xsd" : "http://www.w3.org/2001/XMLSchema#",
@@ -12570,7 +12571,6 @@
       }
     },
     "schema:isBasedOn" : "https://example.org/templates/matrix",
-    "schema:description" : "",
     "pav:createdOn" : null,
     "pav:createdBy" : null,
     "pav:lastUpdatedOn" : null,
@@ -12580,6 +12580,7 @@
   "jsonFromCompactYaml" : {
     "@id" : null,
     "schema:name" : "Matrix",
+    "schema:description" : "",
     "@context" : {
       "rdfs" : "http://www.w3.org/2000/01/rdf-schema#",
       "xsd" : "http://www.w3.org/2001/XMLSchema#",
@@ -12619,7 +12620,6 @@
       }
     },
     "schema:isBasedOn" : "https://example.org/templates/matrix",
-    "schema:description" : "",
     "pav:createdOn" : null,
     "pav:createdBy" : null,
     "pav:lastUpdatedOn" : null,
@@ -12635,6 +12635,7 @@
   "json" : {
     "@id" : null,
     "schema:name" : "Matrix",
+    "schema:description" : "",
     "element" : {
       "@id" : null,
       "value" : {
@@ -12681,7 +12682,6 @@
       }
     },
     "schema:isBasedOn" : "https://example.org/templates/matrix",
-    "schema:description" : "",
     "pav:createdOn" : null,
     "pav:createdBy" : null,
     "pav:lastUpdatedOn" : null,
@@ -12691,6 +12691,7 @@
   "jsonFromYaml" : {
     "@id" : null,
     "schema:name" : "Matrix",
+    "schema:description" : "",
     "@context" : {
       "rdfs" : "http://www.w3.org/2000/01/rdf-schema#",
       "xsd" : "http://www.w3.org/2001/XMLSchema#",
@@ -12730,7 +12731,6 @@
       }
     },
     "schema:isBasedOn" : "https://example.org/templates/matrix",
-    "schema:description" : "",
     "pav:createdOn" : null,
     "pav:createdBy" : null,
     "pav:lastUpdatedOn" : null,
@@ -12740,6 +12740,7 @@
   "jsonFromCompactYaml" : {
     "@id" : null,
     "schema:name" : "Matrix",
+    "schema:description" : "",
     "@context" : {
       "rdfs" : "http://www.w3.org/2000/01/rdf-schema#",
       "xsd" : "http://www.w3.org/2001/XMLSchema#",
@@ -12779,7 +12780,6 @@
       }
     },
     "schema:isBasedOn" : "https://example.org/templates/matrix",
-    "schema:description" : "",
     "pav:createdOn" : null,
     "pav:createdBy" : null,
     "pav:lastUpdatedOn" : null,
@@ -12795,6 +12795,7 @@
   "json" : {
     "@id" : null,
     "schema:name" : "Matrix",
+    "schema:description" : "",
     "value" : [ {
       "@language" : "fr"
     }, {
@@ -12839,7 +12840,6 @@
       }
     },
     "schema:isBasedOn" : "https://example.org/templates/matrix",
-    "schema:description" : "",
     "pav:createdOn" : null,
     "pav:createdBy" : null,
     "pav:lastUpdatedOn" : null,
@@ -12849,6 +12849,7 @@
   "jsonFromYaml" : {
     "@id" : null,
     "schema:name" : "Matrix",
+    "schema:description" : "",
     "@context" : {
       "rdfs" : "http://www.w3.org/2000/01/rdf-schema#",
       "xsd" : "http://www.w3.org/2001/XMLSchema#",
@@ -12888,7 +12889,6 @@
       }
     },
     "schema:isBasedOn" : "https://example.org/templates/matrix",
-    "schema:description" : "",
     "pav:createdOn" : null,
     "pav:createdBy" : null,
     "pav:lastUpdatedOn" : null,
@@ -12898,6 +12898,7 @@
   "jsonFromCompactYaml" : {
     "@id" : null,
     "schema:name" : "Matrix",
+    "schema:description" : "",
     "@context" : {
       "rdfs" : "http://www.w3.org/2000/01/rdf-schema#",
       "xsd" : "http://www.w3.org/2001/XMLSchema#",
@@ -12937,7 +12938,6 @@
       }
     },
     "schema:isBasedOn" : "https://example.org/templates/matrix",
-    "schema:description" : "",
     "pav:createdOn" : null,
     "pav:createdBy" : null,
     "pav:lastUpdatedOn" : null,
@@ -12953,6 +12953,7 @@
   "json" : {
     "@id" : null,
     "schema:name" : "Matrix",
+    "schema:description" : "",
     "value" : {
       "skos:prefLabel" : "eyelid disease"
     },
@@ -12995,7 +12996,6 @@
       }
     },
     "schema:isBasedOn" : "https://example.org/templates/matrix",
-    "schema:description" : "",
     "pav:createdOn" : null,
     "pav:createdBy" : null,
     "pav:lastUpdatedOn" : null,
@@ -13005,6 +13005,7 @@
   "jsonFromYaml" : {
     "@id" : null,
     "schema:name" : "Matrix",
+    "schema:description" : "",
     "value" : {
       "skos:prefLabel" : "eyelid disease"
     },
@@ -13047,7 +13048,6 @@
       }
     },
     "schema:isBasedOn" : "https://example.org/templates/matrix",
-    "schema:description" : "",
     "pav:createdOn" : null,
     "pav:createdBy" : null,
     "pav:lastUpdatedOn" : null,
@@ -13057,6 +13057,7 @@
   "jsonFromCompactYaml" : {
     "@id" : null,
     "schema:name" : "Matrix",
+    "schema:description" : "",
     "value" : {
       "skos:prefLabel" : "eyelid disease"
     },
@@ -13099,7 +13100,6 @@
       }
     },
     "schema:isBasedOn" : "https://example.org/templates/matrix",
-    "schema:description" : "",
     "pav:createdOn" : null,
     "pav:createdBy" : null,
     "pav:lastUpdatedOn" : null,
@@ -13115,6 +13115,7 @@
   "json" : {
     "@id" : null,
     "schema:name" : "Matrix",
+    "schema:description" : "",
     "element" : {
       "@id" : null,
       "value" : {
@@ -13161,7 +13162,6 @@
       }
     },
     "schema:isBasedOn" : "https://example.org/templates/matrix",
-    "schema:description" : "",
     "pav:createdOn" : null,
     "pav:createdBy" : null,
     "pav:lastUpdatedOn" : null,
@@ -13171,6 +13171,7 @@
   "jsonFromYaml" : {
     "@id" : null,
     "schema:name" : "Matrix",
+    "schema:description" : "",
     "element" : {
       "@id" : null,
       "value" : {
@@ -13217,7 +13218,6 @@
       }
     },
     "schema:isBasedOn" : "https://example.org/templates/matrix",
-    "schema:description" : "",
     "pav:createdOn" : null,
     "pav:createdBy" : null,
     "pav:lastUpdatedOn" : null,
@@ -13227,6 +13227,7 @@
   "jsonFromCompactYaml" : {
     "@id" : null,
     "schema:name" : "Matrix",
+    "schema:description" : "",
     "element" : {
       "@id" : null,
       "value" : {
@@ -13273,7 +13274,6 @@
       }
     },
     "schema:isBasedOn" : "https://example.org/templates/matrix",
-    "schema:description" : "",
     "pav:createdOn" : null,
     "pav:createdBy" : null,
     "pav:lastUpdatedOn" : null,
@@ -13289,6 +13289,7 @@
   "json" : {
     "@id" : null,
     "schema:name" : "Matrix",
+    "schema:description" : "",
     "value" : [ {
       "skos:prefLabel" : "eyelid disease"
     }, {
@@ -13333,7 +13334,6 @@
       }
     },
     "schema:isBasedOn" : "https://example.org/templates/matrix",
-    "schema:description" : "",
     "pav:createdOn" : null,
     "pav:createdBy" : null,
     "pav:lastUpdatedOn" : null,
@@ -13343,6 +13343,7 @@
   "jsonFromYaml" : {
     "@id" : null,
     "schema:name" : "Matrix",
+    "schema:description" : "",
     "value" : [ {
       "skos:prefLabel" : "eyelid disease"
     }, {
@@ -13387,7 +13388,6 @@
       }
     },
     "schema:isBasedOn" : "https://example.org/templates/matrix",
-    "schema:description" : "",
     "pav:createdOn" : null,
     "pav:createdBy" : null,
     "pav:lastUpdatedOn" : null,
@@ -13397,6 +13397,7 @@
   "jsonFromCompactYaml" : {
     "@id" : null,
     "schema:name" : "Matrix",
+    "schema:description" : "",
     "value" : [ {
       "skos:prefLabel" : "eyelid disease"
     }, {
@@ -13441,7 +13442,6 @@
       }
     },
     "schema:isBasedOn" : "https://example.org/templates/matrix",
-    "schema:description" : "",
     "pav:createdOn" : null,
     "pav:createdBy" : null,
     "pav:lastUpdatedOn" : null,

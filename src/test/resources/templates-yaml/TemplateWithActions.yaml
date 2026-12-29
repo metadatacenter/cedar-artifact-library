@@ -26,9 +26,9 @@ children:
   actions:
   - action: delete
     termIri: http://purl.org/datacite/v4.4/OtherTitle
-    sourceIri: http://purl.org/datacite/v4.4/TitleType
+    sourceUri: http://purl.org/datacite/v4.4/TitleType
     sourceAcronym: DATACITE-VOCAB
-    type: class
+    termType: class
   createdOn: '2023-07-05T16:23:52-07:00'
   createdBy: https://metadatacenter.org/users/6d21a887-b704-49a9-922a-aa71632f3232
   modifiedOn: '2023-07-05T16:23:52-07:00'

@@ -140,6 +140,18 @@ class YamlTripComparisonTest
       json("{\"Element\": {\"@context\": {}, \"Field\": {\"@value\": null}}}"), json("{}"))));
     assertEquals(List.of(Optional.of(Family.NUMBER_SPELLING)), families(YamlTripComparison.compareSchemas(
       json("{\"_valueConstraints\": {\"minValue\": 5.0}}"), json("{\"_valueConstraints\": {\"minValue\": 5}}"))));
+    assertEquals(List.of(Optional.of(Family.TEMPORAL_RULES), Optional.of(Family.TEMPORAL_RULES),
+      Optional.of(Family.TEMPORAL_RULES), Optional.of(Family.TEMPORAL_RULES)), families(YamlTripComparison.compareSchemas(
+      json("{\"_ui\": {\"inputType\": \"temporal\", \"temporalGranularity\": \"minute\", \"timezoneEnabled\": true},"
+        + "\"_valueConstraints\": {\"temporalType\": \"xsd:dateTime\"}}"),
+      json("{\"_ui\": {\"inputType\": \"temporal\"},"
+        + "\"_valueConstraints\": {\"temporalType\": \"xsd:dateTime\", \"temporalGranularity\": \"minute\", \"timezoneEnabled\": true}}"))));
+    assertTrue(families(YamlTripComparison.compareSchemas(
+      json("{\"_ui\": {\"inputType\": \"temporal\", \"temporalGranularity\": \"minute\"},"
+        + "\"_valueConstraints\": {\"temporalType\": \"xsd:dateTime\"}}"),
+      json("{\"_ui\": {\"inputType\": \"temporal\"},"
+        + "\"_valueConstraints\": {\"temporalType\": \"xsd:dateTime\", \"temporalGranularity\": \"second\"}}")))
+      .stream().allMatch(Optional::isEmpty));
   }
 
   @Test void numberChangedInValueOrTypeIsUnexplained() throws Exception

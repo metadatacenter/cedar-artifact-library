@@ -71,14 +71,14 @@ class ValueConstraintKeyTrackingTest
       modelVersion: 1.7.0
       granularity: minute
       inputTimeFormat: 24h
-      inputTimeZone: true
+      timezoneEnabled: true
       default: "12:30Z"
       """);
 
     new YamlArtifactReader().readFieldSchemaArtifact(source);
 
     Map<String, Set<String>> asked = YamlKeyTracking.askedKeys(source);
-    assertTrue(Objects.requireNonNull(asked.get("")).containsAll(Set.of("constraint", "granularity", "inputTimeFormat", "inputTimeZone",
+    assertTrue(Objects.requireNonNull(asked.get("")).containsAll(Set.of("constraint", "granularity", "inputTimeFormat", "timezoneEnabled",
       "default")));
     assertEquals(Set.of("id", "version"), asked.get("/constraint"));
   }

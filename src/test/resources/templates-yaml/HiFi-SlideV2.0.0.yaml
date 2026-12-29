@@ -70,7 +70,7 @@ children:
   prefLabel: Dataset type
   datatype: iri
   default:
-    value: https://purl.humanatlas.io/vocab/hravs#HRAVS_0000195
+    id: https://purl.humanatlas.io/vocab/hravs#HRAVS_0000195
     label: HiFi-Slide
   values:
   - type: branch
