@@ -448,9 +448,6 @@ public class YamlArtifactRenderer implements ArtifactRenderer<LinkedHashMap<Stri
       rendering.put(ID, elementInstanceArtifact.jsonLdId().get().toString());
 
     putInstanceTypes(rendering, elementInstanceArtifact.jsonLdTypes());
-    // "annotations" remains available for an attribute group inside an element.
-    elementInstanceArtifact.annotations().filter(a -> !a.isEmpty())
-      .ifPresent(a -> rendering.put("_annotations", renderAnnotations(a)));
 
     if (!isCompact && elementInstanceArtifact.createdOn().isPresent())
       rendering.put(CREATED_ON, renderOffsetDateTime(elementInstanceArtifact.createdOn().get()));
@@ -478,6 +475,9 @@ public class YamlArtifactRenderer implements ArtifactRenderer<LinkedHashMap<Stri
       if (!groupRendering.isEmpty())
         rendering.put(attributeValueFieldInstanceGroup.getKey(), groupRendering);
     }
+
+    elementInstanceArtifact.annotations().filter(a -> !a.isEmpty())
+      .ifPresent(a -> rendering.put(ANNOTATIONS, renderAnnotations(a)));
 
     return rendering;
   }
@@ -529,9 +529,8 @@ public class YamlArtifactRenderer implements ArtifactRenderer<LinkedHashMap<Stri
     // The classes an occurrence states are its own data, not the repository's, so even a compact
     // document keeps them, and an occurrence stating classes and nothing else is still written.
     putInstanceTypes(rendering, elementInstanceArtifact.jsonLdTypes());
-    // "annotations" remains available for an attribute group inside an element.
     elementInstanceArtifact.annotations().filter(a -> !a.isEmpty())
-      .ifPresent(a -> rendering.put("_annotations", renderAnnotations(a)));
+      .ifPresent(a -> rendering.put(ANNOTATIONS, renderAnnotations(a)));
 
     if (!childInstanceArtifactsRendering.isEmpty())
       rendering.put(CHILDREN, childInstanceArtifactsRendering);

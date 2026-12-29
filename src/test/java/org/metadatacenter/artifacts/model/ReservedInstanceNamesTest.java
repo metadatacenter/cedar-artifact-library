@@ -51,7 +51,7 @@ class ReservedInstanceNamesTest
     for (String key : ReservedNames.STANDALONE_ELEMENT_INSTANCE_YAML_KEYS)
       assertThrows(IllegalStateException.class, () -> ElementInstanceArtifact.builder()
         .withAttributeValueFieldGroup(key, fields).build(), key);
-    var element = ElementInstanceArtifact.builder().withAttributeValueFieldGroup("annotations", fields).build();
+    var element = ElementInstanceArtifact.builder().withAttributeValueFieldGroup("isBasedOn", fields).build();
     var rendered = new YamlArtifactRenderer(false).renderElementInstanceArtifact(element);
     var restored = new YamlArtifactReader().readElementInstanceArtifact(rendered);
     assertEquals(rendered, new YamlArtifactRenderer(false).renderElementInstanceArtifact(restored));

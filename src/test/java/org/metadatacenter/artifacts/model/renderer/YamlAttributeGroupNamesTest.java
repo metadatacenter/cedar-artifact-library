@@ -21,12 +21,12 @@ class YamlAttributeGroupNamesTest
   @Test void refusesEnvelopeCollisionsWhenTheInstanceIsBuilt()
   {
     // The model refuses these before any renderer sees them; see ReservedNames.
-    for (String key : List.of("type", "id", "children", "name")) {
+    for (String key : List.of("type", "id", "children", "name", "annotations")) {
       assertThrows(IllegalStateException.class, () -> TemplateInstanceArtifact.builder().withName("Instance")
         .withIsBasedOn(URI.create("urn:template"))
         .withAttributeValueFieldGroup(key, values()).build());
     }
-    for (String key : List.of("type", "id", "children")) {
+    for (String key : List.of("type", "id", "children", "annotations")) {
       assertThrows(IllegalStateException.class,
         () -> ElementInstanceArtifact.builder().withAttributeValueFieldGroup(key, values()).build());
     }
@@ -39,10 +39,10 @@ class YamlAttributeGroupNamesTest
       () -> ElementInstanceArtifact.builder().withAttributeValueFieldGroup("name", values()).build());
   }
 
-  @Test void nestedAnnotationsGroupSurvivesRoundTrip()
+  @Test void nestedTemplateOnlyKeyGroupSurvivesRoundTrip()
   {
     var element = ElementInstanceArtifact.builder().withJsonLdId(URI.create("urn:element"))
-      .withAttributeValueFieldGroup("annotations", values()).build();
+      .withAttributeValueFieldGroup("isBasedOn", values()).build();
     var instance = TemplateInstanceArtifact.builder().withName("Instance")
       .withIsBasedOn(URI.create("urn:template"))
       .withSingleInstanceElementInstance("Element", element).build();
@@ -51,7 +51,7 @@ class YamlAttributeGroupNamesTest
       var result = Objects.requireNonNull(new YamlArtifactReader().readTemplateInstanceArtifact(yaml)
         .singleInstanceElementInstances().get("Element"));
       assertEquals(element.attributeValueFieldInstanceGroups().keySet(), result.attributeValueFieldInstanceGroups().keySet());
-      var group = Objects.requireNonNull(result.attributeValueFieldInstanceGroups().get("annotations"));
+      var group = Objects.requireNonNull(result.attributeValueFieldInstanceGroups().get("isBasedOn"));
       assertEquals(values().keySet(), group.keySet());
       assertEquals("kept", Objects.requireNonNull(group.get("answer")).jsonLdValue().orElseThrow());
       if (!compact) assertEquals(element.jsonLdId(), result.jsonLdId());

@@ -696,10 +696,10 @@ A nonempty annotation map requires `"_annotations": "@nest"` in the same object'
 context. Writers regenerate the term from the annotations. Readers accept older documents
 without it so an editor can correct them.
 
-In YAML, templates and template instances use `annotations`. An element occurrence uses
-`_annotations` because `annotations` is already a legal attribute group in that position.
-Both represent a map from predicate IRIs to a single `id` or `value`. A template must permit
-the annotation and context entries before an annotated occurrence can be saved.
+In YAML, all artifacts — including definitions, template instances, element occurrences,
+and standalone element instances — use `annotations`. Each entry maps a predicate IRI to a
+single `id` or `value`. A template must permit the annotation and context entries before an
+annotated occurrence can be saved.
 
 ## Exporting Instance RDF
 

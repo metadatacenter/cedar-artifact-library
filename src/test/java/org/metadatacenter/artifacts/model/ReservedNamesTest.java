@@ -38,8 +38,9 @@ class ReservedNamesTest
     for (String name : ReservedNames.STANDALONE_ELEMENT_INSTANCE_YAML_KEYS)
       assertTrue(ReservedNames.isReservedAttributeValueFieldName(name, ELEMENT), name);
     // Template-only metadata remains available to element groups.
-    for (String name : List.of("annotations", "derivedFrom", "isBasedOn"))
+    for (String name : List.of("derivedFrom", "isBasedOn"))
       assertFalse(ReservedNames.isReservedAttributeValueFieldName(name, ELEMENT), name);
+    assertTrue(ReservedNames.isReservedAttributeValueFieldName("annotations", ELEMENT));
     assertFalse(ReservedNames.isReservedAttributeValueFieldName("Channel type", TEMPLATE));
     assertTrue(ReservedNames.isReservedAttributeValueFieldName("schema:name", ELEMENT));
   }
@@ -68,8 +69,10 @@ class ReservedNamesTest
   {
     assertThrows(IllegalStateException.class, () -> ElementSchemaArtifact.builder()
         .withName("E").withFieldSchema(attributeValueField("type")).build());
-    assertDoesNotThrow(() -> ElementSchemaArtifact.builder()
+    assertThrows(IllegalStateException.class, () -> ElementSchemaArtifact.builder()
         .withName("E").withFieldSchema(attributeValueField("annotations")).build());
+    assertDoesNotThrow(() -> ElementSchemaArtifact.builder()
+        .withName("E").withFieldSchema(attributeValueField("isBasedOn")).build());
     assertThrows(IllegalStateException.class, () -> ElementSchemaArtifact.builder()
         .withName("E").withFieldSchema(attributeValueField("name")).build());
   }

@@ -176,6 +176,8 @@ class AnnotationsNestContextTest
     for (boolean compact : List.of(false, true)) {
       var yaml = new YamlArtifactRenderer(compact).renderTemplateInstanceArtifact(record);
       assertFalse(yaml.toString().contains("@nest"));
+      assertFalse(yaml.toString().contains("_annotations"));
+      assertTrue(yaml.toString().contains("annotations="));
       var restored = new YamlArtifactReader(compact).readTemplateInstanceArtifact(yaml);
       var json = renderer.renderTemplateInstanceArtifact(study, restored);
       assertEquals(original.at("/Visit/0/_annotations"), json.at("/Visit/0/_annotations"));
@@ -333,11 +335,11 @@ class AnnotationsNestContextTest
       assertFalse(validator.validateValueConstraint(constraint).canSave(), object);
     }
   }
-  @Test void annotatedElementOccurrencesSurviveJsonAndYamlWithoutStealingAnAttributeGroup() throws Exception {
+  @Test void annotatedElementInstancesSurviveJsonAndYamlWithAttributeGroups() throws Exception {
     var source = (ObjectNode) new com.fasterxml.jackson.databind.ObjectMapper().readTree("""
       {"@context":{"_annotations":"@nest","Color":"urn:color"},"@id":"urn:element",
        "_annotations":{"urn:note":{"@value":"keep"},"urn:link":{"@id":"urn:target"}},
-       "annotations":["Color"],"Color":{"@value":"red"}}
+       "Extra":["Color"],"Color":{"@value":"red"}}
       """);
     var read = new JsonArtifactReader().readElementInstanceArtifact(source);
     var copy = org.metadatacenter.artifacts.model.core.ElementInstanceArtifact.builder(read).build();
@@ -345,6 +347,8 @@ class AnnotationsNestContextTest
     assertEquals(source.get("_annotations"), rendered.get("_annotations"));
     assertEquals("@nest", rendered.at("/@context/_annotations").textValue());
     var yaml = new YamlArtifactRenderer(false).renderElementInstanceArtifact(copy);
+    assertTrue(yaml.containsKey("annotations"));
+    assertFalse(yaml.containsKey("_annotations"));
     var restored = new YamlArtifactReader().readElementInstanceArtifact(yaml);
     assertEquals(copy.annotations(), restored.annotations());
     assertEquals(copy.attributeValueFieldInstanceGroups(), restored.attributeValueFieldInstanceGroups());

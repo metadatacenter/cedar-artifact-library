@@ -16,6 +16,7 @@ import org.metadatacenter.artifacts.model.core.ElementInstanceArtifact;
 import org.metadatacenter.artifacts.model.core.ElementSchemaArtifact;
 import org.metadatacenter.artifacts.model.core.BooleanFieldInstance;
 import org.metadatacenter.artifacts.model.core.FieldInstanceArtifact;
+import org.metadatacenter.artifacts.model.core.ReservedNames;
 import org.metadatacenter.artifacts.model.core.TermProvenance;
 import org.metadatacenter.model.validation.TermProvenancePolicy;
 import org.metadatacenter.artifacts.model.core.FieldSchemaArtifact;
@@ -480,8 +481,7 @@ public class YamlArtifactReader implements ArtifactReader<LinkedHashMap<String, 
         "invalid artifact type " + artifactType + "; should be " + ELEMENT_INSTANCE, TYPE, path);
 
     ElementInstanceArtifact.Builder builder = ElementInstanceArtifact.builder();
-    // An element can have an attribute group called annotations. Its reserved JSON key is unambiguous.
-    readAnnotations(sourceNode, path, "_annotations").ifPresent(builder::withAnnotations);
+    readAnnotations(sourceNode, path).ifPresent(builder::withAnnotations);
     readString(sourceNode, path, NAME).ifPresent(builder::withName);
     readString(sourceNode, path, DESCRIPTION).ifPresent(builder::withDescription);
     readAbsoluteUri(sourceNode, path, ID).ifPresent(builder::withJsonLdId);
@@ -653,8 +653,7 @@ public class YamlArtifactReader implements ArtifactReader<LinkedHashMap<String, 
   private ElementInstanceArtifact readElementInstanceArtifact(LinkedHashMap<String, Object> sourceNode, String path)
   {
     ElementInstanceArtifact.Builder builder = ElementInstanceArtifact.builder();
-    // An element can have an attribute group called annotations. Its reserved JSON key is unambiguous.
-    readAnnotations(sourceNode, path, "_annotations").ifPresent(builder::withAnnotations);
+    readAnnotations(sourceNode, path).ifPresent(builder::withAnnotations);
     readAbsoluteUri(sourceNode, path, ID).ifPresent(builder::withJsonLdId);
     readInstanceTypes(sourceNode, path).forEach(builder::withJsonLdType);
 
@@ -687,25 +686,22 @@ public class YamlArtifactReader implements ArtifactReader<LinkedHashMap<String, 
    * treated as an attribute-value field instance group whose value is a map of attribute names
    * to field instances.
    */
-  private static final Set<String> TEMPLATE_INSTANCE_RESERVED_KEYS = Set.of(
-    TYPE, NAME, DESCRIPTION, ID, INSTANCE_TYPE, IS_BASED_ON, DERIVED_FROM,
-    CREATED_BY, MODIFIED_BY, CREATED_ON, MODIFIED_ON,
-    CHILDREN, ANNOTATIONS);
+  private static final Set<String> TEMPLATE_INSTANCE_RESERVED_KEYS = ReservedNames.TEMPLATE_INSTANCE_YAML_KEYS;
 
   /**
    * Top-level YAML keys reserved by the element-instance renderer. Element instances are nested
    * (they appear as values in a parent's {@code children:} map) and carry {@code type}, {@code id},
-   * {@code instanceType}, and {@code children} as reserved keys.
+   * {@code instanceType}, {@code annotations}, and {@code children} as reserved keys.
    */
-  private static final Set<String> ELEMENT_INSTANCE_RESERVED_KEYS = Set.of(TYPE, ID, INSTANCE_TYPE, CHILDREN, "_annotations");
+  private static final Set<String> ELEMENT_INSTANCE_RESERVED_KEYS = ReservedNames.NESTED_ELEMENT_INSTANCE_YAML_KEYS;
 
   /**
    * Top-level YAML keys reserved by the standalone element-instance form ({@code type:
    * element-instance}) — the nested set plus the document-level keys the standalone
    * renderer emits.
    */
-  private static final Set<String> STANDALONE_ELEMENT_INSTANCE_RESERVED_KEYS = Set.of(
-    TYPE, NAME, DESCRIPTION, ID, INSTANCE_TYPE, CREATED_BY, MODIFIED_BY, CREATED_ON, MODIFIED_ON, CHILDREN, "_annotations");
+  private static final Set<String> STANDALONE_ELEMENT_INSTANCE_RESERVED_KEYS =
+    ReservedNames.STANDALONE_ELEMENT_INSTANCE_YAML_KEYS;
 
   /**
    * Walk top-level keys of an instance YAML map looking for attribute-value field groups. Each
@@ -1127,13 +1123,7 @@ public class YamlArtifactReader implements ArtifactReader<LinkedHashMap<String, 
   @SuppressWarnings("unchecked")
   private Optional<Annotations> readAnnotations(LinkedHashMap<String, Object> sourceNode, String path)
   {
-    return readAnnotations(sourceNode, path, ANNOTATIONS);
-  }
-
-  @SuppressWarnings("unchecked")
-  private Optional<Annotations> readAnnotations(LinkedHashMap<String, Object> sourceNode, String path, String key)
-  {
-    LinkedHashMap<String, Object> annotationsNode = readChildNode(sourceNode, path, key);
+    LinkedHashMap<String, Object> annotationsNode = readChildNode(sourceNode, path, ANNOTATIONS);
     if (annotationsNode == null)
       return Optional.empty();
 
@@ -1141,14 +1131,14 @@ public class YamlArtifactReader implements ArtifactReader<LinkedHashMap<String, 
     for (Map.Entry<String, Object> entry : annotationsNode.entrySet()) {
       String annotationName = entry.getKey();
       Object rawValue = entry.getValue();
-      String annotationPath = path + "/" + key + "/" + annotationName;
+      String annotationPath = path + "/" + ANNOTATIONS + "/" + annotationName;
       if (!AnnotationPolicy.isValidKey(annotationName)) {
         throw new ArtifactParseException("An annotation key must be an absolute IRI", annotationName,
-          (path.endsWith("/") ? path : path + "/") + key);
+          (path.endsWith("/") ? path : path + "/") + ANNOTATIONS);
       }
       if (!(rawValue instanceof LinkedHashMap<?, ?>))
         throw new ArtifactParseException("Expected map value for annotation " + annotationName,
-          key, path);
+          ANNOTATIONS, path);
       LinkedHashMap<String, Object> valueNode = (LinkedHashMap<String, Object>) rawValue;
       if (valueNode.containsKey(VALUE))
         builder.withLiteralAnnotation(annotationName, readRequiredString(valueNode, annotationPath, VALUE, true));
@@ -1156,7 +1146,7 @@ public class YamlArtifactReader implements ArtifactReader<LinkedHashMap<String, 
         builder.withIriAnnotation(annotationName, readRequiredAbsoluteUri(valueNode, annotationPath, ID));
       else
         throw new ArtifactParseException("Annotation " + annotationName + " must have either a `value:` or `id:` key",
-          key, path);
+          ANNOTATIONS, path);
     }
     return Optional.of(builder.build());
   }

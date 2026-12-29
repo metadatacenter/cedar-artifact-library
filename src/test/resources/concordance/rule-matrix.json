@@ -3002,11 +3002,11 @@
       }
     }, {
       "input" : "annotations",
-      "expected" : "accepted",
+      "expected" : "refused",
       "java" : {
-        "validator" : "accepted",
-        "json" : "accepted",
-        "yaml" : "accepted"
+        "validator" : "refused",
+        "json" : "refused",
+        "yaml" : "refused"
       }
     }, {
       "input" : "createdOn",
