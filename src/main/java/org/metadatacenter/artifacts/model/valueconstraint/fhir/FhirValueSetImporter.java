@@ -23,6 +23,7 @@ import java.net.URI;
 import java.net.URISyntaxException;
 import java.util.ArrayList;
 import java.util.HashMap;
+import java.util.HashSet;
 import java.util.LinkedHashMap;
 import java.util.List;
 import java.util.Locale;
@@ -221,6 +222,8 @@ public final class FhirValueSetImporter
     for (ParsedGroup g : excludeGroups) {
       materializeGroup(g, answers, exclude, exclude, options, losses, codeMappingsById, diagnostics, flags);
     }
+    values = deduplicateOperands(values, "include", "/compose/include", diagnostics);
+    exclude = deduplicateOperands(exclude, "exclude", "/compose/exclude", diagnostics);
 
     if (hasError(diagnostics) || values.isEmpty()) {
       if (!hasError(diagnostics)) {
@@ -824,6 +827,68 @@ public final class FhirValueSetImporter
   {
     String id = cm.isObject() && cm.hasNonNull("id") ? cm.get("id").asText() : cm.toString();
     map.putIfAbsent(id, cm.deepCopy());
+  }
+
+  private static List<CodedOperand> deduplicateOperands(
+      List<CodedOperand> operands,
+      String section,
+      String pointer,
+      List<FhirExchangeDiagnostic> diagnostics)
+  {
+    if (operands.size() <= 1) {
+      return operands;
+    }
+    Set<String> seen = new HashSet<>();
+    List<CodedOperand> unique = new ArrayList<>(operands.size());
+    int removed = 0;
+    for (CodedOperand op : operands) {
+      String key = operandKey(op);
+      if (seen.add(key)) {
+        unique.add(op);
+      } else {
+        removed++;
+      }
+    }
+    if (removed > 0) {
+      diagnostics.add(FhirExchangeDiagnostic.info("duplicateOperandDeduplicated", pointer,
+          "Removed " + removed + " duplicate coded operand" + (removed == 1 ? "" : "s")
+              + " in compose." + section + " to satisfy CEDAR uniqueItems."));
+    }
+    return unique;
+  }
+
+  private static String operandKey(CodedOperand operand)
+  {
+    if (operand instanceof CodedOperand.ClassOperand co) {
+      ClassValueConstraint c = co.constraint();
+      return "class|" + c.sourceSystem().orElse("") + "|" + c.source() + "|" + c.uri() + "|"
+          + c.version().map(VersionSpec::id).orElse("");
+    }
+    if (operand instanceof CodedOperand.BranchOperand bo) {
+      BranchValueConstraint b = bo.constraint();
+      return "branch|" + b.sourceSystem().orElse("") + "|" + b.acronym() + "|" + b.uri() + "|"
+          + b.maxDepth() + "|" + b.effectiveOperator().getText() + "|"
+          + b.version().map(VersionSpec::id).orElse("");
+    }
+    if (operand instanceof CodedOperand.OntologyOperand oo) {
+      OntologyValueConstraint o = oo.constraint();
+      return "ontology|" + o.sourceSystem().orElse("") + "|" + o.acronym() + "|"
+          + o.iri().map(URI::toString).orElse("") + "|"
+          + o.version().map(VersionSpec::id).orElse("");
+    }
+    if (operand instanceof CodedOperand.ReferenceOperand ro) {
+      ValueConstraintReference r = ro.reference();
+      return "reference|" + r.id() + "|" + r.version();
+    }
+    if (operand instanceof CodedOperand.IntersectionOperand io) {
+      List<String> parts = new ArrayList<>(io.of().size());
+      for (AtomicCodedOperand atom : io.of()) {
+        parts.add(operandKey(atom));
+      }
+      parts.sort(String::compareTo);
+      return "intersection|[" + String.join(",", parts) + "]";
+    }
+    return operand.toString();
   }
 
   private static boolean hasError(List<FhirExchangeDiagnostic> diagnostics)
