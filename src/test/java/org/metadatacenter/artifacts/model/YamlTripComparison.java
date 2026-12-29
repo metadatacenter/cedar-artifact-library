@@ -37,11 +37,9 @@ final class YamlTripComparison
     /** YAML has no place for an absent {@code _ui} label or description entry, so the child's own fills it. */
     UI_ENTRY_FILLED("uiEntryFilled"),
     /**
-     * A YAML instance states neither an empty value nor a property IRI, and it is completed against its
-     * template on the way back. Empty content is dropped, or re-added where the stored instance omitted
-     * a child, an empty value takes its datatype from the template, and every {@code @context} property
-     * IRI is the template's. An element instance holding nothing but an identifier loses the identifier,
-     * since the element itself is dropped.
+     * The template supplies empty slots and property IRIs for declared children. A dynamic
+     * attribute carries its own property IRI in YAML even when unanswered. Losing one cannot
+     * be explained by completion against a template.
      */
     INSTANCE_COMPLETION("instanceCompletion"),
     /**
@@ -220,7 +218,7 @@ final class YamlTripComparison
   // A child's property IRI is the template's on the YAML path, so a changed one is completion only where the
   // YAML side holds the IRI the template declares for that child, or holds none where the template does not
   // require one, as for an attribute-value group's optional mapping. An attribute's is the instance's own,
-  // which the YAML form carries, so it has to survive, unless the attribute was dropped for holding nothing.
+  // which the YAML form carries even for an unanswered attribute.
   // Any other @context entry has to survive too.
   private static void compareContext(ObjectNode contextSchema, ObjectNode container, ObjectNode containerViaYaml,
     ObjectNode context, ObjectNode contextViaYaml, List<String> at, List<Difference> out)
@@ -230,9 +228,8 @@ final class YamlTripComparison
     for (String key : keys(context, contextViaYaml)) {
       JsonNode a = context.get(key), b = contextViaYaml.get(key);
       if (Objects.equals(a, b)) continue;
-      boolean completion = attributes.contains(key)
-        ? b == null && !containerViaYaml.has(key) && isEmptyContent(container.get(key))
-        : (container.has(key) || containerViaYaml.has(key)) && (a == null || a.isTextual())
+      boolean completion = !attributes.contains(key)
+        && (container.has(key) || containerViaYaml.has(key)) && (a == null || a.isTextual())
           && (b == null ? !texts(contextSchema.path("required")).contains(key)
             : b.equals(contextSchema.path("properties").path(key).path("enum").path(0)));
       out.add(new Difference(pointer(append(at, key)), a, b, completion ? Optional.of(Family.INSTANCE_COMPLETION) : Optional.empty()));
@@ -262,13 +259,14 @@ final class YamlTripComparison
     return attributes;
   }
 
-  // An attribute-value field lists the names of its attributes. One whose value is empty is dropped.
+  // An attribute-value field lists the names of its attributes. Only unmapped empty values can be omitted.
   private static void compareAttributeNames(ObjectNode container, JsonNode names, JsonNode namesViaYaml, List<String> at,
     List<Difference> out)
   {
     List<String> listed = texts(names), listedViaYaml = texts(namesViaYaml);
     List<String> dropped = listed.stream().filter(Predicate.not(listedViaYaml::contains)).toList();
-    boolean onlyEmptiesDropped = dropped.stream().allMatch(name -> isEmptyContent(container.get(name)))
+    boolean onlyEmptiesDropped = dropped.stream().allMatch(name -> isEmptyContent(container.get(name))
+      && !container.path("@context").has(name))
       && listed.stream().filter(Predicate.not(dropped::contains)).toList().equals(listedViaYaml);
     out.add(new Difference(pointer(at), names, namesViaYaml,
       onlyEmptiesDropped ? Optional.of(Family.INSTANCE_COMPLETION) : Optional.empty()));

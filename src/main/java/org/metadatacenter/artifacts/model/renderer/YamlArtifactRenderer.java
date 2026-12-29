@@ -644,6 +644,12 @@ public class YamlArtifactRenderer implements ArtifactRenderer<LinkedHashMap<Stri
 
   private LinkedHashMap<String, Object> renderFieldInstanceArtifact(FieldInstanceArtifact fieldInstanceArtifact)
   {
+    return renderFieldInstanceArtifact(fieldInstanceArtifact, false);
+  }
+
+  private LinkedHashMap<String, Object> renderFieldInstanceArtifact(FieldInstanceArtifact fieldInstanceArtifact,
+    boolean mappedAttribute)
+  {
     LinkedHashMap<String, Object> fieldInstanceArtifactRendering = new LinkedHashMap<>();
 
     if (fieldInstanceArtifact instanceof BooleanFieldInstance answer) {
@@ -652,7 +658,7 @@ public class YamlArtifactRenderer implements ArtifactRenderer<LinkedHashMap<Stri
       return fieldInstanceArtifactRendering;
     }
 
-    // An unset field instance — no @value, no @id, no label/notation/prefLabel — is omitted
+    // An unset template-defined field instance — no @value, no @id, no label/notation/prefLabel — is omitted
     // from YAML entirely: it renders to an empty map here and the parent renderer elides the
     // child. No `{}`, no `value: null`, and not even a bare datatype seed (the datatype is
     // recoverable from the schema). The field's presence in the instance is reconstructable
@@ -664,7 +670,7 @@ public class YamlArtifactRenderer implements ArtifactRenderer<LinkedHashMap<Stri
     boolean hasLabel = fieldInstanceArtifact.label().isPresent()
       || fieldInstanceArtifact.preferredLabel().isPresent()
       || fieldInstanceArtifact.notation().isPresent();
-    if (!hasValue && !hasId && !hasLabel)
+    if (!hasValue && !hasId && !hasLabel && !mappedAttribute)
       return fieldInstanceArtifactRendering;
 
     // One type is written as a string and several as a list, as in the JSON form.
@@ -1525,16 +1531,13 @@ public class YamlArtifactRenderer implements ArtifactRenderer<LinkedHashMap<Stri
       String attributeValueFieldInstanceFieldKey = attributeValueFieldInstanceGroupField.getKey();
       FieldInstanceArtifact fieldInstanceArtifact = attributeValueFieldInstanceGroupField.getValue();
 
-      LinkedHashMap<String, Object> fieldRendering = renderFieldInstanceArtifact(fieldInstanceArtifact);
-      // The same omission rule applies inside an attribute-value group: an attribute whose
-      // value is unknown must not become `{}`, because the strict YAML reader rejects empty
-      // placeholders everywhere in the document.
-      if (!fieldRendering.isEmpty()) {
-        URI propertyIri = context.get(attributeValueFieldInstanceFieldKey);
-        if (propertyIri != null)
-          fieldRendering.put(PROPERTY_IRI, propertyIri.toString());
+      // Only the instance knows a named attribute's IRI and datatype, even before it has a value.
+      URI propertyIri = context.get(attributeValueFieldInstanceFieldKey);
+      LinkedHashMap<String, Object> fieldRendering = renderFieldInstanceArtifact(fieldInstanceArtifact, propertyIri != null);
+      if (propertyIri != null)
+        fieldRendering.put(PROPERTY_IRI, propertyIri.toString());
+      if (!fieldRendering.isEmpty())
         attributeValueFieldInstanceGroupFieldsRendering.put(attributeValueFieldInstanceFieldKey, fieldRendering);
-      }
     }
 
     return attributeValueFieldInstanceGroupFieldsRendering;

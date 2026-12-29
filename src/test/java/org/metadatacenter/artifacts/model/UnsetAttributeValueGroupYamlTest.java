@@ -12,7 +12,9 @@ import org.yaml.snakeyaml.Yaml;
 import java.util.LinkedHashMap;
 
 import static org.junit.jupiter.api.Assertions.assertDoesNotThrow;
+import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.junit.jupiter.api.Assertions.assertFalse;
+import static org.junit.jupiter.api.Assertions.assertTrue;
 
 /**
  * An instance says what it holds by omission, so an attribute-value group whose every attribute is
@@ -56,6 +58,31 @@ public class UnsetAttributeValueGroupYamlTest
       "schema:isBasedOn": {"@type": "@id"}, "schema:name": {"@type": "xsd:string"},
       "schema:description": {"@type": "xsd:string"},
       "rdfs:label": {"@type": "xsd:string"}, "skos:notation": {"@type": "xsd:string"}}""";
+
+  @Test public void mappedUnansweredAttributesRetainTheirNamesIrisAndTypes() throws Exception
+  {
+    String json = "{" + CONTEXT.replaceFirst("\\{", "{\"a\": \"urn:test:a\", \"b\": \"urn:test:b\",") + """
+      , "schema:isBasedOn": "https://repo.metadatacenter.org/templates/t1", "schema:name": "Instance",
+      "Extra": ["a", "b"], "a": {"@value": null}, "b": {"@type": "xsd:dateTime", "@value": null}}""";
+    TemplateInstanceArtifact source = new JsonArtifactReader()
+      .readTemplateInstanceArtifact((ObjectNode) MAPPER.readTree(json));
+    for (boolean compact : new boolean[] {false, true}) {
+      String yaml = YamlSerializer.getYAML(source, compact, true);
+      assertNoPlaceholderAndReadsBack(yaml);
+      assertFalse(yaml.contains("value: null"));
+      LinkedHashMap<String, Object> parsed = new Yaml().load(yaml);
+      TemplateInstanceArtifact back = new YamlArtifactReader().readTemplateInstanceArtifact(parsed);
+      var fields = back.attributeValueFieldInstanceGroups().get("Extra");
+      assertEquals(java.util.List.of("a", "b"), java.util.List.copyOf(fields.keySet()));
+      for (String name : fields.keySet()) {
+        assertEquals(source.jsonLdContext().get(name), back.jsonLdContext().get(name));
+        assertEquals(source.attributeValueFieldInstanceGroups().get("Extra").get(name).jsonLdTypes(),
+          fields.get(name).jsonLdTypes());
+        assertTrue(fields.get(name).carriesValueKey());
+        assertTrue(fields.get(name).jsonLdValue().isEmpty());
+      }
+    }
+  }
 
   @Test public void anUnsetGroupOnTheInstanceIsNotWrittenAsAnEmptyMapping() throws Exception
   {

@@ -743,7 +743,11 @@ public class YamlArtifactReader implements ArtifactReader<LinkedHashMap<String, 
         LinkedHashMap<String, Object> fieldNode = (LinkedHashMap<String, Object>) fieldRaw;
         String fieldPath = below(below(path, key), fieldName);
         readAbsoluteUri(fieldNode, fieldPath, PROPERTY_IRI).ifPresent(iri -> contextSink.accept(fieldName, iri));
-        groupFields.put(fieldName, readFieldInstanceArtifact(fieldNode, fieldPath));
+        // A mapped attribute with only its IRI and optional datatype is an unanswered literal.
+        // Its JSON value key is required, and no template declares this dynamic child.
+        boolean unanswered = YamlKeyTracking.untracked(() -> fieldNode.keySet().equals(Set.of(PROPERTY_IRI))
+          || fieldNode.keySet().equals(Set.of(PROPERTY_IRI, DATATYPE)));
+        groupFields.put(fieldName, readFieldInstanceArtifact(fieldNode, fieldPath, unanswered));
       }
       sink.accept(key, groupFields);
     }
@@ -756,6 +760,12 @@ public class YamlArtifactReader implements ArtifactReader<LinkedHashMap<String, 
    * {@code label:}, {@code notation:}, {@code prefLabel:}, {@code language:}.
    */
   private FieldInstanceArtifact readFieldInstanceArtifact(LinkedHashMap<String, Object> sourceNode, String path)
+  {
+    return readFieldInstanceArtifact(sourceNode, path, false);
+  }
+
+  private FieldInstanceArtifact readFieldInstanceArtifact(LinkedHashMap<String, Object> sourceNode, String path,
+    boolean unansweredAttribute)
   {
     if (sourceNode.containsKey(ID) && sourceNode.containsKey(VALUE))
       throw new ArtifactParseException("A field cannot contain both id and value", VALUE, path);
@@ -808,7 +818,7 @@ public class YamlArtifactReader implements ArtifactReader<LinkedHashMap<String, 
     // label — a shape that is neither of the two empty forms and one the field's own sub-schema
     // rejects.
     return FieldInstanceArtifact.createWithIri(jsonLdTypes, jsonLdId, jsonLdValue, label, notation,
-      preferredLabel, language, sourceNode.containsKey(VALUE), Set.of(), provenance);
+      preferredLabel, language, unansweredAttribute || sourceNode.containsKey(VALUE), Set.of(), provenance);
   }
 
   /**

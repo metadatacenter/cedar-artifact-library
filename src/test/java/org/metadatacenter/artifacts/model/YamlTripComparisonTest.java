@@ -107,13 +107,12 @@ class YamlTripComparisonTest
     assertEquals(List.of(Optional.<Family>empty()), families(wrong));
   }
 
-  @Test void attributeDroppedForHoldingNothingTakesItsIri() throws Exception
+  @Test void droppingAnUnansweredMappedAttributeIsUnexplained() throws Exception
   {
     var differences = YamlTripComparison.compareInstances(NO_TEMPLATE,
       json("{\"@context\": {\"A\": \"https://example.org/a\"}, \"Names\": [\"A\"], \"A\": {\"@value\": null}}"),
       json("{\"@context\": {}, \"Names\": []}"));
-    assertTrue(families(differences).stream().allMatch(f -> f.equals(Optional.of(Family.INSTANCE_COMPLETION))),
-      differences.toString());
+    assertTrue(families(differences).stream().anyMatch(Optional::isEmpty), differences.toString());
   }
 
   @Test void ontologyAddressLostThroughYamlIsUnexplained() throws Exception
