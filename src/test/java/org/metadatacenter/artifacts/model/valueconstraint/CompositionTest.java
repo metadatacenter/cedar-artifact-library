@@ -84,10 +84,9 @@ class CompositionTest
           - type: reference
             id: https://repo.metadatacenter.org/value-constraints/10000000-0000-4000-8000-000000000004
             version: 2.0.0
-      - type: class
+      - type: term
         sourceAcronym: CL
         termIri: http://purl.obolibrary.org/obo/CL_0000540
-        termType: class
         termLabel: neuron
     exclude:
       - type: reference
@@ -188,10 +187,9 @@ class CompositionTest
   private static String classOperand(String code, String label)
   {
     return """
-        - type: class
+        - type: term
           sourceAcronym: CL
           termIri: http://purl.obolibrary.org/obo/CL_%s
-          termType: class
           termLabel: %s
       """.formatted(code, label);
   }
@@ -465,7 +463,7 @@ class CompositionTest
           - type: ontology
             sourceAcronym: CL
             sourceName: Cell Ontology
-            sourceUri: https://data.bioontology.org/ontologies/CL
+            sourceServiceUri: https://data.bioontology.org/ontologies/CL
             exclusions:
               - http://purl.obolibrary.org/obo/CL_9000001
         """, ValueConstraintFailure.FORBIDDEN_DEFINITION_KEY),
@@ -473,7 +471,7 @@ class CompositionTest
           - type: ontology
             sourceAcronym: CL
             sourceName: Cell Ontology
-            sourceUri: https://data.bioontology.org/ontologies/CL
+            sourceServiceUri: https://data.bioontology.org/ontologies/CL
             exclusions:
               - http://purl.obolibrary.org/obo/CL_9000001
         """, ValueConstraintFailure.FORBIDDEN_DEFINITION_KEY),
@@ -506,9 +504,10 @@ class CompositionTest
       () -> definition(source));
     assertEquals(expected, fromYaml.failure(), fromYaml::getMessage);
 
-    // The JSON form spells the rules as the YAML form does, so the same rules are refused in it too.
+    // Preserve the malformed composition while spelling the individual operands as JSON expects.
     ObjectNode document = jsonOf(definition(COMPOSED));
-    document.set("_valueConstraints", tree(yaml(rules)));
+    document.set("_valueConstraints", tree(yaml(rules.replace("sourceServiceUri:", "sourceUri:")
+      .replaceAll("(?m)^( *)- type: term$", "$1- type: class\n$1  termType: class"))));
     document.put("bibo:status", "bibo:draft");
     ValueConstraintParseException fromJson = assertThrows(ValueConstraintParseException.class,
       () -> new JsonValueConstraintReader().readValueConstraintArtifact(document));

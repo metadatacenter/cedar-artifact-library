@@ -12,7 +12,6 @@ import org.metadatacenter.artifacts.model.core.fields.constraints.BranchValueCon
 import org.metadatacenter.artifacts.model.core.fields.constraints.ClassValueConstraint;
 import org.metadatacenter.artifacts.model.core.fields.constraints.ControlledTermValueConstraints;
 import org.metadatacenter.artifacts.model.core.fields.constraints.OntologyValueConstraint;
-import org.metadatacenter.artifacts.model.core.fields.constraints.ValueSetValueConstraint;
 import org.metadatacenter.artifacts.model.core.fields.constraints.ValueType;
 import org.metadatacenter.artifacts.model.core.fields.constraints.VersionSpec;
 
@@ -31,7 +30,7 @@ import static org.junit.jupiter.api.Assertions.assertTrue;
 /** Edge cases and invariants beyond the freezer happy-path tests. */
 class VersionFreezerEdgeCaseTest {
 
-  private enum Kind { ONTOLOGY, BRANCH, CLASS, VALUE_SET }
+  private enum Kind { ONTOLOGY, BRANCH, CLASS }
 
   private static final VersionSpec CURRENT =
       new VersionSpec("current-id", Optional.of("2026-07-01"), Optional.of("v2026"));
@@ -127,7 +126,6 @@ class VersionFreezerEdgeCaseTest {
         .withOntologyValueConstraint(ontology("DOID", Optional.empty()))
         .withBranchValueConstraint(branch(Optional.empty()))
         .withClassValueConstraint(klass(Optional.empty()))
-        .withValueSetValueConstraint(valueSet(Optional.empty()))
         .build();
     TrackingResolver resolver = new TrackingResolver(true);
 
@@ -135,14 +133,12 @@ class VersionFreezerEdgeCaseTest {
 
     assertEquals(List.of("DOID", "DOID"), resolver.acronyms);
     assertEquals(List.of("local|DOID source|" + CLASS_URI), resolver.classes);
-    assertEquals(List.of("HRAVS"), resolver.collections);
     assertTrue(frozen.ontologies().get(0).version().isPresent());
     assertTrue(frozen.branches().get(0).version().isPresent());
     assertTrue(frozen.classes().get(0).version().isPresent());
-    assertTrue(frozen.valueSets().get(0).version().isPresent());
   }
 
-  // Six cases: missing and blank natural keys. A class entry without its keys is refused instead.
+  // Four cases: missing and blank natural keys. A class entry without its keys is refused instead.
   @ParameterizedTest(name = "{0}: {1}")
   @MethodSource("missingAndBlankKeys")
   void missingOrBlankLookupKeysAreIgnored(String collection, String key, String value) {
@@ -160,8 +156,7 @@ class VersionFreezerEdgeCaseTest {
   private static Stream<Arguments> missingAndBlankKeys() {
     return Stream.of(
         Arguments.of("ontologies", "acronym", null), Arguments.of("ontologies", "acronym", "  "),
-        Arguments.of("branches", "acronym", null), Arguments.of("branches", "acronym", "  "),
-        Arguments.of("valueSets", "vsCollection", null), Arguments.of("valueSets", "vsCollection", "  "));
+        Arguments.of("branches", "acronym", null), Arguments.of("branches", "acronym", "  "));
   }
 
   // Four cases: malformed collection shape for every entry kind.
@@ -181,7 +176,7 @@ class VersionFreezerEdgeCaseTest {
   }
 
   private static Stream<String> collectionNames() {
-    return Stream.of("ontologies", "branches", "classes", "valueSets");
+    return Stream.of("ontologies", "branches", "classes");
   }
 
   @Test
@@ -284,7 +279,6 @@ class VersionFreezerEdgeCaseTest {
       case ONTOLOGY -> builder.withOntologyValueConstraint(ontology("DOID", version)).build();
       case BRANCH -> builder.withBranchValueConstraint(branch(version)).build();
       case CLASS -> builder.withClassValueConstraint(klass(version)).build();
-      case VALUE_SET -> builder.withValueSetValueConstraint(valueSet(version)).build();
     };
   }
 
@@ -293,7 +287,6 @@ class VersionFreezerEdgeCaseTest {
       case ONTOLOGY -> constraints.ontologies().get(0).version();
       case BRANCH -> constraints.branches().get(0).version();
       case CLASS -> constraints.classes().get(0).version();
-      case VALUE_SET -> constraints.valueSets().get(0).version();
     };
   }
 
@@ -314,23 +307,15 @@ class VersionFreezerEdgeCaseTest {
         ValueType.ONTOLOGY_CLASS, Optional.of(CLASS_URI), Optional.of("local"), version);
   }
 
-  private static ValueSetValueConstraint valueSet(Optional<VersionSpec> version) {
-    URI uri = URI.create("https://example.org/value-sets/HRAVS");
-    return new ValueSetValueConstraint(uri, "HRAVS", "Area unit", Optional.of(40), Optional.of(uri),
-        Optional.of("local"), version);
-  }
-
   private static class EmptyResolver implements ControlledTermVersionFreezer.VersionResolver {
     @Override public Optional<VersionSpec> currentVersionByAcronym(String acronym) { return Optional.empty(); }
     @Override public Optional<VersionSpec> currentVersionByClassUri(URI classUri) { return Optional.empty(); }
-    @Override public Optional<VersionSpec> currentVersionByValueSetCollection(String collection) { return Optional.empty(); }
   }
 
   private static final class TrackingResolver extends EmptyResolver {
     private final boolean resolves;
     private final List<String> acronyms = new ArrayList<>();
     private final List<String> classes = new ArrayList<>();
-    private final List<String> collections = new ArrayList<>();
 
     private TrackingResolver(boolean resolves) { this.resolves = resolves; }
 
@@ -344,11 +329,6 @@ class VersionFreezerEdgeCaseTest {
       return resolves ? Optional.of(CURRENT) : Optional.empty();
     }
 
-    @Override public Optional<VersionSpec> currentVersionByValueSetCollection(String collection) {
-      collections.add(collection);
-      return resolves ? Optional.of(CURRENT) : Optional.empty();
-    }
-
-    private int totalCalls() { return acronyms.size() + classes.size() + collections.size(); }
+    private int totalCalls() { return acronyms.size() + classes.size(); }
   }
 }

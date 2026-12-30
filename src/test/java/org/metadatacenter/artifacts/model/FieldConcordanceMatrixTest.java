@@ -44,10 +44,10 @@ public class FieldConcordanceMatrixTest {
    * one routine that every kind shares, so the other forms a version can take are varied on the
    * ontology constraint alone. Those cells carry `iri` and `sourceSystem` too.
    */
-  private static final List<String> SOURCE_KINDS = List.of("ontology", "class", "branch", "valueSet");
+  private static final List<String> SOURCE_KINDS = List.of("ontology", "class", "branch", "localTerm");
   private static final List<String> VERSION_FORMS = List.of("absent", "id", "id-effectiveDate", "id-declaredVersion");
   private static final URI SOURCE_IRI = URI.create("http://purl.obolibrary.org/obo/doid.owl");
-  private static final URI VALUE_SET_SOURCE_IRI = URI.create("https://example.org/vocabularies/VS");
+  private static final URI LOCAL_SOURCE_IRI = URI.create("https://example.org/vocabularies/local");
   private static final String SOURCE_SYSTEM = "bioportal";
   private static final String VERSION_ID = "e1dc041e5f2a";
   private static final String VERSION_EFFECTIVE_DATE = "2026-07-01";
@@ -105,7 +105,7 @@ public class FieldConcordanceMatrixTest {
     if (b instanceof RadioField.RadioFieldBuilder || b instanceof CheckboxField.CheckboxFieldBuilder
         || b instanceof ListField.ListFieldBuilder) settings.add("options");
     if (b instanceof ControlledTermField.ControlledTermFieldBuilder) {
-      settings.addAll(List.of("ontology", "class", "branch", "valueSet", "actions"));
+      settings.addAll(List.of("ontology", "class", "branch", "localTerm", "actions"));
       for (String kind : SOURCE_KINDS) settings.add(kind + "-version-full");
       for (String form : VERSION_FORMS) settings.add("ontology-version-" + form);
     }
@@ -226,8 +226,8 @@ public class FieldConcordanceMatrixTest {
         "eyelid disease", "eyelid disease", ValueType.ONTOLOGY_CLASS);
       if (feature.equals("branch")) ct.withBranchValueConstraint(URI.create("http://purl.obolibrary.org/obo/DOID_4"), "DOID",
         "DOID", "disease", 3);
-      if (feature.equals("valueSet")) ct.withValueSetValueConstraint(URI.create("https://example.org/value-sets/colours"),
-        "VS", "Colours");
+      if (feature.equals("localTerm")) ct.withClassValueConstraint(URI.create("https://example.org/terms/red"),
+        "LOCAL", "Red", "Red", ValueType.VALUE);
       if (feature.equals("actions")) ct.withOntologyValueConstraint("DOID", "Disease Ontology")
         .withValueConstraintsAction(URI.create("http://purl.obolibrary.org/obo/DOID_530"), "DOID", ValueType.ONTOLOGY_CLASS,
           ValueConstraintsActionType.MOVE, URI.create("https://data.bioontology.org/ontologies/DOID"), 0);
@@ -273,7 +273,7 @@ public class FieldConcordanceMatrixTest {
    * its constraints in place of the empty ones the builder gave it.
    */
   private static ControlledTermField sourced(ControlledTermField f, String feature) {
-    Optional<URI> iri = Optional.of(sourceKind(feature).equals("valueSet") ? VALUE_SET_SOURCE_IRI : SOURCE_IRI);
+    Optional<URI> iri = Optional.of(sourceKind(feature).equals("localTerm") ? LOCAL_SOURCE_IRI : SOURCE_IRI);
     Optional<String> sourceSystem = Optional.of(SOURCE_SYSTEM);
     Optional<VersionSpec> version = version(versionForm(feature));
     var constraints = ControlledTermValueConstraints.builder();
@@ -286,8 +286,8 @@ public class FieldConcordanceMatrixTest {
         ValueType.ONTOLOGY_CLASS, iri, sourceSystem, version));
       case "branch" -> constraints.withBranchValueConstraint(new BranchValueConstraint(
         URI.create("http://purl.obolibrary.org/obo/DOID_4"), "DOID", "DOID", "disease", 3, iri, sourceSystem, version));
-      case "valueSet" -> constraints.withValueSetValueConstraint(new ValueSetValueConstraint(
-        URI.create("https://example.org/value-sets/colours"), "VS", "Colours", Optional.empty(), iri, sourceSystem, version));
+      case "localTerm" -> constraints.withClassValueConstraint(new ClassValueConstraint(
+        URI.create("https://example.org/terms/red"), "LOCAL", "Red", "Red", ValueType.VALUE, iri, sourceSystem, version));
       default -> throw new IllegalArgumentException(feature);
     }
     return ControlledTermField.create(f.internalName(), f.internalDescription(), f.jsonLdContext(), f.jsonLdTypes(),
@@ -416,7 +416,7 @@ public class FieldConcordanceMatrixTest {
       expect(json, "/_valueConstraints/branches/0/uri", "http://purl.obolibrary.org/obo/DOID_4");
       expect(json, "/_valueConstraints/branches/0/maxDepth", "3");
     }
-    if (feature.equals("valueSet")) expect(json, "/_valueConstraints/valueSets/0/uri", "https://example.org/value-sets/colours");
+    if (feature.equals("localTerm")) expect(json, "/_valueConstraints/classes/0/uri", "https://example.org/terms/red");
     if (feature.equals("actions")) {
       expect(json, "/_valueConstraints/actions/0/termUri", "http://purl.obolibrary.org/obo/DOID_530");
       expect(json, "/_valueConstraints/actions/0/action", "move");
@@ -424,13 +424,13 @@ public class FieldConcordanceMatrixTest {
     if (feature.contains("-version-")) {
       String kind = sourceKind(feature);
       String list = "/_valueConstraints/" + Map.of("ontology", "ontologies", "class", "classes", "branch", "branches",
-        "valueSet", "valueSets").get(kind) + "/0";
+        "localTerm", "classes").get(kind) + "/0";
       if (kind.equals("ontology"))
         assertTrue(json.at(list + "/uri").isMissingNode(), list + "/uri");
       else
         expect(json, list + "/uri", requireNonNull(Map.of("class", "http://purl.obolibrary.org/obo/DOID_530",
-          "branch", "http://purl.obolibrary.org/obo/DOID_4", "valueSet", "https://example.org/value-sets/colours").get(kind)));
-      expect(json, list + "/iri", (kind.equals("valueSet") ? VALUE_SET_SOURCE_IRI : SOURCE_IRI).toString());
+          "branch", "http://purl.obolibrary.org/obo/DOID_4", "localTerm", "https://example.org/terms/red").get(kind)));
+      expect(json, list + "/iri", (kind.equals("localTerm") ? LOCAL_SOURCE_IRI : SOURCE_IRI).toString());
       expect(json, list + "/sourceSystem", SOURCE_SYSTEM);
       String form = versionForm(feature);
       if (form.equals("absent")) assertTrue(json.at(list + "/version").isMissingNode(), "version");
@@ -713,19 +713,28 @@ public class FieldConcordanceMatrixTest {
     // The meta-schema admits the version "latest", which both readers take to mean the newest
     // snapshot, as they take an absent version. It refuses a version object with no `id`, or with an
     // empty or blank one, and both readers refuse them too.
-    String pinnedVersion = "    version:\n      id: \"" + VERSION_ID + "\"";
+    String pinnedVersion = "    sourceVersion:\n      id: \"" + VERSION_ID + "\"";
     inputs.add(input("controlledTerm", "ontology-version-latest").from("ontology-version-id")
-      .set("/_valueConstraints/ontologies/0/version", "latest").line(pinnedVersion, "    version: \"latest\"")
+      .set("/_valueConstraints/ontologies/0/version", "latest").line(pinnedVersion, "    sourceVersion: \"latest\"")
       .readsAs("ontology-version-absent"));
     inputs.add(input("controlledTerm", "ontology-version-empty-object").from("ontology-version-id")
-      .set("/_valueConstraints/ontologies/0/version", MAPPER.createObjectNode()).line(pinnedVersion, "    version: {}")
+      .set("/_valueConstraints/ontologies/0/version", MAPPER.createObjectNode())
       .refused().mentioning("version"));
+    inputs.add(input("controlledTerm", "ontology-version-empty-object-yaml").from("ontology-version-id")
+      .line(pinnedVersion, "    sourceVersion: {}")
+      .refused().mentioning("sourceVersion"));
     inputs.add(input("controlledTerm", "ontology-version-empty-id").from("ontology-version-id")
       .set("/_valueConstraints/ontologies/0/version", MAPPER.createObjectNode().put("id", ""))
-      .line(pinnedVersion, "    version:\n      id: \"\"").refused().mentioning("version"));
+      .refused().mentioning("version"));
+    inputs.add(input("controlledTerm", "ontology-version-empty-id-yaml").from("ontology-version-id")
+      .line(pinnedVersion, "    sourceVersion:\n      id: \"\"")
+      .refused().mentioning("sourceVersion"));
     inputs.add(input("controlledTerm", "ontology-version-blank-id").from("ontology-version-id")
       .set("/_valueConstraints/ontologies/0/version", MAPPER.createObjectNode().put("id", "   "))
-      .line(pinnedVersion, "    version:\n      id: \"   \"").refused().mentioning("version"));
+      .refused().mentioning("version"));
+    inputs.add(input("controlledTerm", "ontology-version-blank-id-yaml").from("ontology-version-id")
+      .line(pinnedVersion, "    sourceVersion:\n      id: \"   \"")
+      .refused().mentioning("sourceVersion"));
 
     names(inputs);
     defaults(inputs);
@@ -954,15 +963,15 @@ public class FieldConcordanceMatrixTest {
     String maxDepth = "    termMaxDepth: 3";
     inputs.add(input("controlledTerm", "branch-iri-empty-yaml").from("branch")
       .line(maxDepth, maxDepth + "\n    sourceIri: \"\"").refused().mentioning("sourceIri"));
-    String valueSetLabel = "    termBaseLabel: \"Colours\"";
-    inputs.add(input("controlledTerm", "valueSet-iri-empty-yaml").from("valueSet")
-      .line(valueSetLabel, valueSetLabel + "\n    sourceIri: \"\"").refused().mentioning("sourceIri"));
+    String localTermLabel = "    termLabel: \"Red\"";
+    inputs.add(input("controlledTerm", "localTerm-iri-empty-yaml").from("localTerm")
+      .line(localTermLabel, localTermLabel + "\n    sourceIri: \"\"").refused().mentioning("sourceIri"));
 
     // An action's source URI is required by the meta-schema, so YAML refuses an action that leaves it out
     // as well as one that states it empty.
-    String actionIri = "    sourceUri: \"https://data.bioontology.org/ontologies/DOID\"";
+    String actionIri = "    sourceServiceUri: \"https://data.bioontology.org/ontologies/DOID\"";
     inputs.add(input("controlledTerm", "action-iri-empty-yaml").from("actions")
-      .line(actionIri, "    sourceUri: \"\"").refused().mentioning("sourceUri"));
+      .line(actionIri, "    sourceServiceUri: \"\"").refused().mentioning("sourceServiceUri"));
     inputs.add(input("controlledTerm", "action-iri-absent-yaml").from("actions")
       .line(actionIri, null).refused());
   }

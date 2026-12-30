@@ -244,9 +244,8 @@ children:
   - action: move
     to: 0
     termIri: http://purl.obolibrary.org/obo/UO_0000031
-    sourceUri: template
+    sourceServiceUri: template
     sourceAcronym: HRAVS
-    termType: class
   createdOn: '2023-10-27T18:00:49-07:00'
   createdBy: https://metadatacenter.org/users/70417c1c-ffa6-49b2-9ddf-e4a2d73fe1e9
   modifiedOn: '2023-10-27T18:00:49-07:00'

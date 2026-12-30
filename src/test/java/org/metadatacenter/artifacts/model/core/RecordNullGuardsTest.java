@@ -15,7 +15,6 @@ import org.metadatacenter.artifacts.model.core.fields.constraints.LiteralValueCo
 import org.metadatacenter.artifacts.model.core.fields.constraints.OntologyValueConstraint;
 import org.metadatacenter.artifacts.model.core.fields.constraints.PhoneNumberValueConstraints;
 import org.metadatacenter.artifacts.model.core.fields.constraints.ValueConstraintsActionType;
-import org.metadatacenter.artifacts.model.core.fields.constraints.ValueSetValueConstraint;
 import org.metadatacenter.artifacts.model.core.fields.constraints.ValueType;
 import org.metadatacenter.artifacts.model.core.fields.constraints.VersionSpec;
 
@@ -78,9 +77,6 @@ public class RecordNullGuardsTest
       Optional.of("BioPortal"), Optional.of(version), Optional.of(links));
     ClassValueConstraint term = new ClassValueConstraint(TERM, "DOID", "disease", "disease", ValueType.ONTOLOGY_CLASS,
       Optional.of(TERM), Optional.of("BioPortal"), Optional.of(version), Optional.empty());
-    ValueSetValueConstraint valueSet = new ValueSetValueConstraint(URI.create("https://example.org/value-sets/units"),
-      "CADSR-VS", "Units", Optional.of(3), Optional.of(URI.create("https://example.org/value-sets/units")),
-      Optional.of("BioPortal"), Optional.of(version), Optional.empty());
     BranchValueConstraint branch = new BranchValueConstraint(TERM, "DOID", "DOID", "disease", 2, Optional.of(TERM),
       Optional.of("BioPortal"), Optional.of(version), Optional.empty());
     ControlledTermValueConstraintsAction action = new ControlledTermValueConstraintsAction(TERM, "DOID",
@@ -93,7 +89,7 @@ public class RecordNullGuardsTest
       .withDefaultValue("Heart").withAnnotations(annotations).build();
     List<FieldSchemaArtifact> fields = List.of(text,
       ControlledTermField.builder().withName("Disease").withOntologyValueConstraint(ontology)
-        .withClassValueConstraint(term).withValueSetValueConstraint(valueSet).withBranchValueConstraint(branch)
+        .withClassValueConstraint(term).withBranchValueConstraint(branch)
         .withValueConstraintsAction(action.termUri(), action.source(), action.type(), action.action(),
           action.sourceUri().orElseThrow(), action.to().orElseThrow()).withDefaultValue(TERM, "disease").build(),
       TextAreaField.builder().withName("Notes").build(),

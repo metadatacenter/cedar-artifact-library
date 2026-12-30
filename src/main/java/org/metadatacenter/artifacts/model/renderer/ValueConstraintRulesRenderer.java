@@ -1,11 +1,11 @@
 package org.metadatacenter.artifacts.model.renderer;
 
-import org.metadatacenter.artifacts.model.core.ControlledTermField;
 import org.metadatacenter.artifacts.model.valueconstraint.ValueConstraintModel;
 import org.metadatacenter.artifacts.model.valueconstraint.ValueConstraintRules;
 import org.metadatacenter.artifacts.model.valueconstraint.ValueConstraintRules.CodedOperand;
 import org.metadatacenter.artifacts.util.DecimalText;
 
+import org.metadatacenter.artifacts.model.yaml.YamlConstants;
 import org.metadatacenter.model.ModelNodeNames;
 
 import java.util.ArrayList;
@@ -28,8 +28,8 @@ import static org.metadatacenter.artifacts.model.yaml.YamlConstants.TYPE;
 import static org.metadatacenter.artifacts.model.yaml.YamlConstants.UNIT;
 
 /**
- * Writes the rules of a standalone value constraint as the mapping both wire forms share: the YAML document's rule
- * keys, or the JSON document's {@code _valueConstraints} object. The datatype comes first, then the rule keys in a
+ * Writes standalone rules at the top level of YAML or inside JSON {@code _valueConstraints}.
+ * The datatype comes first, then the rule keys in a
  * fixed order. An ontology, class or branch entry is written by the controlled-term field writer, so it reads back
  * through the field reader unchanged. A reference is written as its type, id and version, followed by its resolved
  * rules when it carries them, as only a bound field's snapshot does. An intersection is written as its type and
@@ -66,14 +66,17 @@ final class ValueConstraintRulesRenderer
         numeric.decimalPlaces().ifPresent(value -> rendering.put(DECIMAL_PLACES, value));
       }
       case ValueConstraintRules.TemporalRules temporal -> {
-        temporal.granularity().ifPresent(value -> rendering.put(GRANULARITY, value.getText()));
+        temporal.granularity().ifPresent(value -> rendering.put(GRANULARITY,
+          format == Format.YAML ? YamlConstants.granularity(value) : value.getText()));
         temporal.timezoneEnabled().ifPresent(value -> rendering.put(TIMEZONE_ENABLED, value));
       }
       case ValueConstraintRules.DurationRules duration -> {
         duration.minValue().ifPresent(value -> rendering.put(MIN_VALUE, value));
         duration.maxValue().ifPresent(value -> rendering.put(MAX_VALUE, value));
-        duration.coarsestGranularity().ifPresent(value -> rendering.put(COARSEST_GRANULARITY, value.getText()));
-        duration.finestGranularity().ifPresent(value -> rendering.put(FINEST_GRANULARITY, value.getText()));
+        duration.coarsestGranularity().ifPresent(value -> rendering.put(COARSEST_GRANULARITY,
+          format == Format.YAML ? YamlConstants.granularity(value) : value.getText()));
+        duration.finestGranularity().ifPresent(value -> rendering.put(FINEST_GRANULARITY,
+          format == Format.YAML ? YamlConstants.granularity(value) : value.getText()));
       }
       case ValueConstraintRules.CodedRules coded -> rendering.putAll(renderCoded(coded, format));
       case ValueConstraintRules.BooleanRules ignored -> { }
@@ -119,12 +122,9 @@ final class ValueConstraintRulesRenderer
     return rendering;
   }
 
-  @SuppressWarnings("unchecked")
   private static Map<String, Object> renderOperand(CodedOperand operand, Format format)
   {
-    ControlledTermField.ControlledTermFieldBuilder builder = new ControlledTermField.ControlledTermFieldBuilder()
-      .withName("Value constraint entry");
-    switch (operand) {
+    return switch (operand) {
       case CodedOperand.IntersectionOperand intersection -> {
         LinkedHashMap<String, Object> rendering = new LinkedHashMap<>();
         rendering.put(TYPE, ModelNodeNames.VALUE_CONSTRAINTS_OPERAND_INTERSECTION);
@@ -132,7 +132,7 @@ final class ValueConstraintRulesRenderer
         for (CodedOperand atom : intersection.of())
           of.add(renderOperand(atom, format));
         rendering.put(ModelNodeNames.VALUE_CONSTRAINTS_OF, of);
-        return rendering;
+        yield rendering;
       }
       case CodedOperand.ReferenceOperand reference -> {
         LinkedHashMap<String, Object> rendering = new LinkedHashMap<>();
@@ -141,17 +141,11 @@ final class ValueConstraintRulesRenderer
         rendering.put(ValueConstraintModel.REFERENCE_VERSION, reference.reference().version().toString());
         reference.resolved().ifPresent(
           resolved -> rendering.put(ModelNodeNames.VALUE_CONSTRAINTS_RESOLVED, renderResolved(resolved, format)));
-        return rendering;
+        yield rendering;
       }
-      case CodedOperand.OntologyOperand ontology -> builder.withOntologyValueConstraint(ontology.constraint());
-      case CodedOperand.ClassOperand cls -> builder.withClassValueConstraint(cls.constraint());
-      case CodedOperand.BranchOperand branch -> builder.withBranchValueConstraint(branch.constraint());
-    }
-    LinkedHashMap<String, Object> field = new YamlArtifactRenderer(true).renderFieldSchemaArtifact(builder.build());
-    Object values = field.get("values");
-    if (!(values instanceof List<?> list) || list.size() != 1 || !(list.get(0) instanceof Map<?, ?>))
-      throw new ArtifactRenderException("A coded entry could not be written");
-    Map<String, Object> entry = (Map<String, Object>) list.get(0);
-    return entry;
+      case CodedOperand.OntologyOperand ontology -> YamlArtifactRenderer.renderOntologyValueConstraint(ontology.constraint(), format);
+      case CodedOperand.ClassOperand cls -> YamlArtifactRenderer.renderClassValueConstraint(cls.constraint(), format);
+      case CodedOperand.BranchOperand branch -> YamlArtifactRenderer.renderBranchValueConstraint(branch.constraint(), format);
+    };
   }
 }

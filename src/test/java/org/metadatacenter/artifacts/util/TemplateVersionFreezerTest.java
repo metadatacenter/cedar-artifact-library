@@ -29,7 +29,7 @@ public class TemplateVersionFreezerTest {
       new VersionSpec("63ef56dff672", Optional.of("2026-07-01"), Optional.of("2026-06-30"));
 
   private ControlledTermVersionFreezer.VersionResolver resolver(@Nullable String acronym, @Nullable URI classUri,
-                                                                @Nullable String vsCollection, VersionSpec v) {
+                                                                VersionSpec v) {
     return new ControlledTermVersionFreezer.VersionResolver() {
       @Override public Optional<VersionSpec> currentVersionByAcronym(String a) {
         return a.equals(acronym) ? Optional.of(v) : Optional.empty();
@@ -39,9 +39,6 @@ public class TemplateVersionFreezerTest {
       }
       @Override public Optional<VersionSpec> currentVersionByClass(String system, String a, URI u) {
         return system.equals("bioportal") && a.equals(acronym) && u.equals(classUri) ? Optional.of(v) : Optional.empty();
-      }
-      @Override public Optional<VersionSpec> currentVersionByValueSetCollection(String c) {
-        return c.equals(vsCollection) ? Optional.of(v) : Optional.empty();
       }
     };
   }
@@ -65,7 +62,7 @@ public class TemplateVersionFreezerTest {
     ObjectNode field = fieldWithClass(source, term);
     ObjectNode before = field.deepCopy();
 
-    TemplateVersionFreezer.freeze(field, resolver(acronym, URI.create(term), null, DOID_V));
+    TemplateVersionFreezer.freeze(field, resolver(acronym, URI.create(term), DOID_V));
 
     ObjectNode entry = (ObjectNode) field.at("/_valueConstraints/classes/0");
     assertEquals(DOID_V.id(), entry.at("/version/id").asText());
@@ -77,7 +74,7 @@ public class TemplateVersionFreezerTest {
     URI term = URI.create("http://www.ebi.ac.uk/efo/EFO_0001794");
     ObjectNode field = fieldWithClass("CCONT", term.toString());
 
-    TemplateVersionFreezer.freeze(field, resolver("EFO", term, null, DOID_V));
+    TemplateVersionFreezer.freeze(field, resolver("EFO", term, DOID_V));
 
     assertFalse(field.at("/_valueConstraints/classes/0").has("version"));
   }
@@ -88,7 +85,7 @@ public class TemplateVersionFreezerTest {
     ObjectNode entry = (ObjectNode) field.at("/_valueConstraints/classes/0");
     entry.put("sourceSystem", "agroportal");
 
-    TemplateVersionFreezer.freeze(field, resolver("EX", term, null, DOID_V));
+    TemplateVersionFreezer.freeze(field, resolver("EX", term, DOID_V));
 
     assertFalse(entry.has("version"), "a BioPortal release cannot pin an AgroPortal class");
   }
@@ -102,7 +99,6 @@ public class TemplateVersionFreezerTest {
         asked.add(s + ":" + a);
         return Optional.empty();
       }
-      @Override public Optional<VersionSpec> currentVersionByValueSetCollection(String c) { throw new AssertionError(c); }
     };
     ObjectNode field = fieldWithClass("LOCAL", "https://repo.metadatacenter.org/cadsr/value-domains/1/codes/Yes");
     ObjectNode before = field.deepCopy();
@@ -132,7 +128,7 @@ public class TemplateVersionFreezerTest {
         fieldWithClass("CCONT", "http://example.org/not an IRI"), malformedSystem)) {
       ObjectNode before = field.deepCopy();
       assertThrows(IllegalStateException.class, () -> TemplateVersionFreezer.freeze(field,
-          resolver("CCONT", URI.create(term), null, DOID_V)), before.toString());
+          resolver("CCONT", URI.create(term), DOID_V)), before.toString());
       assertEquals(before, field);
     }
   }
@@ -146,7 +142,6 @@ public class TemplateVersionFreezerTest {
       }
       @Override public Optional<VersionSpec> currentVersionByAcronym(String a) { throw new AssertionError(a); }
       @Override public Optional<VersionSpec> currentVersionByClass(String s, String a, URI u) { throw new AssertionError(a); }
-      @Override public Optional<VersionSpec> currentVersionByValueSetCollection(String c) { throw new AssertionError(c); }
     };
     for (String id : List.of("ccont-historical", "efo-release")) {
       ObjectNode field = fieldWithClass("https://data.bioontology.org/ontologies/CCONT",
@@ -188,7 +183,7 @@ public class TemplateVersionFreezerTest {
     URI term = URI.create("https://example.org/class");
     field.putObject("_valueConstraints").putArray("classes").addObject().put("uri", term.toString());
     ObjectNode snapshot = field.deepCopy();
-    TemplateVersionFreezer.freeze(template, resolver("DOID", term, null, DOID_V));
+    TemplateVersionFreezer.freeze(template, resolver("DOID", term, DOID_V));
     assertEquals(snapshot, field);
     assertEquals(DOID_V.id(), firstOntology(template).at("/version/id").asText());
   }
@@ -196,7 +191,7 @@ public class TemplateVersionFreezerTest {
   @Test public void freezesUnpinnedOntologyEntryInPlace() {
     ObjectNode template = templateWithOntologyField();
 
-    TemplateVersionFreezer.freeze(template, resolver("DOID", null, null, DOID_V));
+    TemplateVersionFreezer.freeze(template, resolver("DOID", null, DOID_V));
 
     ObjectNode version = (ObjectNode) firstOntology(template).get("version");
     assertEquals("63ef56dff672", version.get("id").asText());
@@ -214,7 +209,7 @@ public class TemplateVersionFreezerTest {
     firstOntology(latestSentinel).put("version", "LATEST");
 
     for (ObjectNode template : new ObjectNode[]{missing, explicitNull, latestSentinel}) {
-      TemplateVersionFreezer.freeze(template, resolver("DOID", null, null, DOID_V));
+      TemplateVersionFreezer.freeze(template, resolver("DOID", null, DOID_V));
       assertEquals("63ef56dff672", firstOntology(template).get("version").get("id").asText());
     }
   }
@@ -224,7 +219,7 @@ public class TemplateVersionFreezerTest {
     ObjectNode existing = firstOntology(template).putObject("version");
     existing.put("id", "already-pinned");
 
-    TemplateVersionFreezer.freeze(template, resolver("DOID", null, null, DOID_V));
+    TemplateVersionFreezer.freeze(template, resolver("DOID", null, DOID_V));
 
     assertEquals("already-pinned", firstOntology(template).get("version").get("id").asText());
   }
@@ -233,7 +228,7 @@ public class TemplateVersionFreezerTest {
     ObjectNode template = templateWithOntologyField();
     firstOntology(template).put("acronym", "NOPE"); // resolver knows only DOID
 
-    TemplateVersionFreezer.freeze(template, resolver("DOID", null, null, DOID_V));
+    TemplateVersionFreezer.freeze(template, resolver("DOID", null, DOID_V));
 
     assertFalse(firstOntology(template).has("version"));
   }
@@ -251,7 +246,7 @@ public class TemplateVersionFreezerTest {
     branch.put("uri", "http://purl.obolibrary.org/obo/DOID_4");
 
     TemplateVersionFreezer.freeze(template,
-        resolver("DOID", URI.create("http://purl.obolibrary.org/obo/DOID_9351"), null, DOID_V));
+        resolver("DOID", URI.create("http://purl.obolibrary.org/obo/DOID_9351"), DOID_V));
 
     assertTrue(klass.has("version"));
     assertEquals("63ef56dff672", klass.get("version").get("id").asText());
@@ -264,7 +259,7 @@ public class TemplateVersionFreezerTest {
     ObjectNode template = templateWithOntologyField();
     String before = template.toString();
 
-    TemplateVersionFreezer.freeze(template, resolver("NOTHING", null, null, DOID_V));
+    TemplateVersionFreezer.freeze(template, resolver("NOTHING", null, DOID_V));
 
     assertEquals(before, template.toString());
   }
@@ -275,8 +270,7 @@ public class TemplateVersionFreezerTest {
     Map<String, String[]> keyOfKind = Map.of(
         "ontologies", new String[]{"acronym", "DOID"},
         "branches", new String[]{"acronym", "DOID"},
-        "classes", new String[]{"uri", "http://purl.obolibrary.org/obo/DOID_9351"},
-        "valueSets", new String[]{"vsCollection", "CEDARVS"});
+        "classes", new String[]{"uri", "http://purl.obolibrary.org/obo/DOID_9351"});
     ObjectNode template = mapper.createObjectNode();
     ObjectNode vc = template.putObject("properties").putObject("f").putObject("_valueConstraints");
     keyOfKind.forEach((kind, key) -> {
@@ -297,15 +291,11 @@ public class TemplateVersionFreezerTest {
         asked.incrementAndGet();
         return Optional.empty();
       }
-      @Override public Optional<VersionSpec> currentVersionByValueSetCollection(String c) {
-        asked.incrementAndGet();
-        return Optional.empty();
-      }
     };
 
     TemplateVersionFreezer.freeze(template, nothing);
 
-    assertEquals(12, asked.get(), "every entry is unpinned, so each one is looked up");
+    assertEquals(9, asked.get(), "every entry is unpinned, so each one is looked up");
     assertEquals(before, template);
   }
 
@@ -320,7 +310,7 @@ public class TemplateVersionFreezerTest {
     ObjectNode vc = element.putObject("properties").putObject("diseaseField").putObject("_valueConstraints");
     vc.putArray("ontologies").addObject().put("acronym", "DOID");
 
-    TemplateVersionFreezer.freeze(element, resolver("DOID", null, null, DOID_V));
+    TemplateVersionFreezer.freeze(element, resolver("DOID", null, DOID_V));
 
     ObjectNode ontology = (ObjectNode) element.get("properties").get("diseaseField")
         .get("_valueConstraints").get("ontologies").get(0);
@@ -336,7 +326,7 @@ public class TemplateVersionFreezerTest {
     ObjectNode vc = inner.putObject("properties").putObject("f").putObject("_valueConstraints");
     vc.putArray("branches").addObject().put("acronym", "DOID");
 
-    TemplateVersionFreezer.freeze(outer, resolver("DOID", null, null, DOID_V));
+    TemplateVersionFreezer.freeze(outer, resolver("DOID", null, DOID_V));
 
     ObjectNode branch = (ObjectNode) outer.get("properties").get("innerElement").get("properties")
         .get("f").get("_valueConstraints").get("branches").get(0);
@@ -349,11 +339,11 @@ public class TemplateVersionFreezerTest {
     ObjectNode field = mapper.createObjectNode();
     field.put("@type", FIELD_TYPE);
     ObjectNode vc = field.putObject("_valueConstraints");
-    vc.putArray("valueSets").addObject().put("vsCollection", "CEDARVS");
+    vc.putArray("ontologies").addObject().put("acronym", "DOID");
 
-    TemplateVersionFreezer.freeze(field, resolver(null, null, "CEDARVS", DOID_V));
+    TemplateVersionFreezer.freeze(field, resolver("DOID", null, DOID_V));
 
-    ObjectNode valueSet = (ObjectNode) field.get("_valueConstraints").get("valueSets").get(0);
-    assertEquals("63ef56dff672", valueSet.get("version").get("id").asText());
+    ObjectNode ontology = (ObjectNode) field.get("_valueConstraints").get("ontologies").get(0);
+    assertEquals("63ef56dff672", ontology.get("version").get("id").asText());
   }
 }

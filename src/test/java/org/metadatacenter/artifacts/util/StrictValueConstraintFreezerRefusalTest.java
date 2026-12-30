@@ -40,9 +40,6 @@ class StrictValueConstraintFreezerRefusalTest {
         @Override public Optional<VersionSpec> currentVersionByClassUri(URI classUri) {
           return Optional.empty();
         }
-        @Override public Optional<VersionSpec> currentVersionByValueSetCollection(String collection) {
-          return Optional.empty();
-        }
       };
 
   private static ObjectNode envelope() {
@@ -361,7 +358,6 @@ class StrictValueConstraintFreezerRefusalTest {
           return "CL".equals(acronym) ? CL_ONLY.currentVersionByAcronym(acronym) : Optional.of(invalid);
         }
         @Override public Optional<VersionSpec> currentVersionByClassUri(URI uri) { return Optional.empty(); }
-        @Override public Optional<VersionSpec> currentVersionByValueSetCollection(String name) { return Optional.empty(); }
       };
       ObjectNode draft = codedDraft(branch(), operand("ontology", "DOID", "bioportal"));
       ObjectNode before = draft.deepCopy();

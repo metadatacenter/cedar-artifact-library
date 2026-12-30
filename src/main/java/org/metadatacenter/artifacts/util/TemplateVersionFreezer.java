@@ -45,19 +45,21 @@ public final class TemplateVersionFreezer {
 
   private static void freezeConstraints(ObjectNode valueConstraints,
                                         ControlledTermVersionFreezer.VersionResolver resolver, boolean bound) {
+    JsonNode reserved = valueConstraints.get("valueSets");
+    if (reserved != null && (!reserved.isArray() || !reserved.isEmpty()))
+      throw new IllegalStateException("Expected valueSets to be an empty array");
     verifyOperands(valueConstraints, resolver);
-    for (String group : java.util.List.of("ontologies", "branches", "classes", "valueSets")) {
+    for (String group : java.util.List.of("ontologies", "branches", "classes")) {
       for (JsonNode node : valueConstraints.path(group)) {
         if (!(node instanceof ObjectNode entry)) continue;
         String system = sourceSystem(entry);
         String acronym = textValue(entry, switch (group) {
           case "classes" -> "source";
-          case "valueSets" -> "vsCollection";
           default -> "acronym";
         }).orElse("");
-        if (group.equals("classes") || group.equals("valueSets"))
+        if (group.equals("classes"))
           acronym = ControlledTermVersionFreezer.classAcronym(acronym);
-        if (isUnpinned(entry) && !group.equals("valueSets")
+        if (isUnpinned(entry)
             && ControlledTermVersionFreezer.reviewedSource(system, acronym)
             && resolver.servesUnversioned(system, acronym)) {
           if (entry.has("iri")) throw new IllegalStateException("Unverified source identity for " + acronym);
@@ -83,8 +85,6 @@ public final class TemplateVersionFreezer {
             textValue(e, "source").orElse(""), e.hasNonNull("iri")) ? Optional.empty()
             : ControlledTermVersionFreezer.currentClassVersion(classSourceSystem(e),
                 textValue(e, "source").orElse(""), classUri(e), resolver));
-    freezeEntries(valueConstraints.get("valueSets"),
-        e -> textValue(e, "vsCollection").flatMap(c -> resolver.currentVersionByValueSetCollection(sourceSystem(e), c)));
   }
 
   // Published references carry immutable composed caches. Check both sides of a rule, including

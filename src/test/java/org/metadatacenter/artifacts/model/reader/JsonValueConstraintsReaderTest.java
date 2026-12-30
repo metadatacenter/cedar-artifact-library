@@ -22,7 +22,6 @@ import org.metadatacenter.artifacts.model.core.fields.constraints.TemporalValueC
 import org.metadatacenter.artifacts.model.core.fields.constraints.TextValueConstraints;
 import org.metadatacenter.artifacts.model.core.fields.constraints.ValueConstraints;
 import org.metadatacenter.artifacts.model.core.fields.constraints.ValueConstraintsActionType;
-import org.metadatacenter.artifacts.model.core.fields.constraints.ValueSetValueConstraint;
 import org.metadatacenter.artifacts.model.core.fields.constraints.ValueType;
 
 import java.net.URI;
@@ -225,21 +224,6 @@ public class JsonValueConstraintsReaderTest
     assertEquals("LOINC", result.source());
     assertEquals("Homo Sapiens", result.label());
     assertEquals(ValueType.ONTOLOGY_CLASS, result.type());
-  }
-
-  @Test public void testReadValueSetValueConstraint()
-  {
-    ObjectNode node = mapper.createObjectNode();
-    node.put("uri", "https://purl.humanatlas.io/vocab/hravs#HRAVS_1000161");
-    node.put("name", "Area unit");
-    node.put("vsCollection", "HRAVS");
-    node.put("numTerms", 40);
-
-    ValueSetValueConstraint result = JsonValueConstraintsReader.readValueSetValueConstraint(node, "/");
-
-    assertEquals("HRAVS", result.vsCollection());
-    assertEquals("Area unit", result.name());
-    assertEquals(40, result.numTerms().get());
   }
 
   @Test public void testReadBranchValueConstraint()

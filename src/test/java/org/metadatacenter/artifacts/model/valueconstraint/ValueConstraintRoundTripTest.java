@@ -176,10 +176,9 @@ class ValueConstraintRoundTripTest
       modelVersion: 1.7.0
       datatype: iri
       values:
-        - type: class
+        - type: term
           sourceAcronym: CL
           termIri: http://purl.obolibrary.org/obo/CL_0000066
-          termType: class
           termLabel: epithelial cell
         - type: ontology
           sourceAcronym: UBERON
@@ -213,7 +212,7 @@ class ValueConstraintRoundTripTest
       modelVersion: 1.7.0
       datatype: iri
       values:
-        - type: valueSet
+        - type: value-set
           sourceAcronym: HRAVS
           termBaseIri: https://purl.humanatlas.io/vocab/hravs#HRAVS_1000161
           termBaseLabel: Area unit

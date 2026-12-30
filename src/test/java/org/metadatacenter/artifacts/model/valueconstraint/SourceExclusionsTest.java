@@ -10,7 +10,6 @@ import org.junit.jupiter.params.provider.ValueSource;
 import org.metadatacenter.artifacts.model.core.FieldSchemaArtifact;
 import org.metadatacenter.artifacts.model.core.fields.constraints.ControlledTermValueConstraints;
 import org.metadatacenter.artifacts.model.core.fields.constraints.OntologyValueConstraint;
-import org.metadatacenter.artifacts.model.core.fields.constraints.ValueSetValueConstraint;
 import org.metadatacenter.artifacts.model.core.fields.constraints.VersionSpec;
 import org.metadatacenter.artifacts.model.reader.ArtifactParseException;
 import org.metadatacenter.artifacts.model.reader.ArtifactSourceParser;
@@ -20,6 +19,7 @@ import org.metadatacenter.artifacts.model.reader.ValueConstraintParseException;
 import org.metadatacenter.artifacts.model.reader.YamlArtifactReader;
 import org.metadatacenter.artifacts.model.reader.YamlValueConstraintReader;
 import org.metadatacenter.artifacts.model.renderer.JsonArtifactRenderer;
+import org.metadatacenter.artifacts.model.renderer.ArtifactRenderException;
 import org.metadatacenter.artifacts.model.renderer.JsonValueConstraintRenderer;
 import org.metadatacenter.artifacts.model.renderer.YamlArtifactRenderer;
 import org.metadatacenter.artifacts.model.renderer.YamlValueConstraintRenderer;
@@ -44,7 +44,7 @@ import static org.junit.jupiter.api.Assertions.assertThrows;
 import static org.junit.jupiter.api.Assertions.assertTrue;
 
 /**
- * Per-source exclusions on an inline field's ontology and value-set entries, the projection of each coded operand
+ * Per-source exclusions on an inline field's ontology entries, the projection of each coded operand
  * kind between YAML and JSON, and the refusal of per-source exclusions on a standalone definition, which removes
  * terms with {@code exclude} instead. Every vector is synthetic and stated here.
  */
@@ -53,7 +53,7 @@ class SourceExclusionsTest
   private static final ObjectMapper MAPPER = new ObjectMapper();
 
   private static final String VERSION_A = """
-        version:
+        sourceVersion:
           id: aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa
           effectiveDate: "2026-07-01"
           declaredVersion: "2026-07-01"
@@ -62,12 +62,11 @@ class SourceExclusionsTest
   /** Each operand's YAML entry, indented as an item of a {@code values} list. */
   private static final Map<String, String> OPERAND_YAML = Map.of(
     "cell", """
-      - type: class
+      - type: term
         sourceAcronym: SYN
         sourceIri: https://example.org/ontology/cell
         sourceSystem: bioportal
         termIri: https://example.org/ontology/cell#Cell1
-        termType: class
         termLabel: cell
         termDisplayLabel: Cell of interest
         links:
@@ -75,14 +74,13 @@ class SourceExclusionsTest
           icon: https://example.org/icons/cell.svg
     """ + VERSION_A,
     "other", """
-      - type: class
+      - type: term
         sourceAcronym: SYN
         sourceIri: https://example.org/ontology/other
         sourceSystem: ols
         termIri: https://example.org/ontology/cell#Cell1
-        termType: class
         termLabel: cell
-        version:
+        sourceVersion:
           id: cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc
           effectiveDate: "2026-09-29"
           declaredVersion: "2026-09-29"
@@ -91,26 +89,14 @@ class SourceExclusionsTest
       - type: ontology
         sourceAcronym: SYN
         sourceName: Synthetic Cell Ontology
-        sourceUri: https://example.org/ontologies/SYN
+        sourceServiceUri: https://example.org/ontologies/SYN
         sourceIri: https://example.org/ontology/cell
         sourceSystem: bioportal
         termCount: 8
-        version:
+        sourceVersion:
           id: bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb
           effectiveDate: "2025-04-01"
           declaredVersion: "2025-04-01"
-    """,
-    "external", """
-      - type: valueSet
-        sourceAcronym: VS
-        termBaseIri: https://example.org/sets/colours
-        termBaseLabel: Colours
-        termCount: 3
-        sourceSystem: bioportal
-        version:
-          id: cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc
-          effectiveDate: "2026-09-29"
-          declaredVersion: "2026-09-29"
     """,
     "depth1", """
       - type: branch
@@ -155,11 +141,6 @@ class SourceExclusionsTest
        "numTerms": 8, "iri": "https://example.org/ontology/cell", "sourceSystem": "bioportal",
        "version": {"id": "%s", "effectiveDate": "2025-04-01", "declaredVersion": "2025-04-01"}}
       """.formatted("b".repeat(64)) },
-    "external", new String[] { "valueSets", """
-      {"uri": "https://example.org/sets/colours", "vsCollection": "VS", "name": "Colours", "numTerms": 3,
-       "sourceSystem": "bioportal",
-       "version": {"id": "%s", "effectiveDate": "2026-09-29", "declaredVersion": "2026-09-29"}}
-      """.formatted("c".repeat(64)) },
     "depth1", new String[] { "branches", """
       {"uri": "https://example.org/ontology/cell#Cell1", "source": "Synthetic Cell Ontology", "acronym": "SYN",
        "name": "cell", "maxDepth": 1, "iri": "https://example.org/ontology/cell", "sourceSystem": "bioportal", %s}
@@ -265,10 +246,16 @@ class SourceExclusionsTest
     return requireNonNull(OPERAND_JSON.get(name), name)[0];
   }
 
+  private static ObjectNode legacyField()
+  {
+    ObjectNode field = jsonOf(readYamlField(fieldYaml(operand("ontology"))));
+    return field;
+  }
+
   // Operand projections
 
   @ParameterizedTest
-  @ValueSource(strings = { "cell", "other", "ontology", "external", "depth1", "depth2" })
+  @ValueSource(strings = { "cell", "other", "ontology", "depth1", "depth2" })
   void eachOperandProjectsToItsLegacyGroupAndKeysAndBack(String name)
   {
     String source = fieldYaml(operand(name));
@@ -305,7 +292,7 @@ class SourceExclusionsTest
   @Test
   void mixedControlGroupsEachOperandAndKeepsEveryEntry()
   {
-    String source = fieldYaml(operand("cell"), operand("depth1"), operand("external"), operand("ontology"),
+    String source = fieldYaml(operand("cell"), operand("depth1"), operand("ontology"),
       operand("other"));
     FieldSchemaArtifact field = readYamlField(source);
 
@@ -313,35 +300,31 @@ class SourceExclusionsTest
     assertEquals(List.of(expectedEntry("ontology")), elements(constraints.get("ontologies")));
     assertEquals(List.of(expectedEntry("cell"), expectedEntry("other")), elements(constraints.get("classes")));
     assertEquals(List.of(expectedEntry("depth1")), elements(constraints.get("branches")));
-    assertEquals(List.of(expectedEntry("external")), elements(constraints.get("valueSets")));
+    assertTrue(constraints.get("valueSets").isEmpty());
     assertEquals(field, readJsonField(jsonOf(field)));
   }
 
-  // Per-source exclusions in field documents (retired in YAML; legacy JSON still supported)
-
-  @ParameterizedTest
-  @ValueSource(strings = { "ontology", "external" })
-  void yamlRefusesPerSourceExclusions(String name)
-  {
-    String excluded = name.equals("ontology") ? CELL1 : RED;
-    String source = fieldYaml(operand(name, excluded));
-    assertThrows(ArtifactParseException.class, () -> readYamlField(source));
+  @Test void onlyAnEmptyReservedArrayIsReadable() {
+    ObjectNode field = legacyField();
+    ArrayNode reserved = (ArrayNode)field.at("/_valueConstraints/valueSets");
+    assertTrue(reserved.isEmpty());
+    assertEquals(field, jsonOf(readJsonField(field)));
+    reserved.addObject().put("uri", "https://example.org/colours").put("vsCollection", "VS").put("name", "Colours");
+    assertThrows(ArtifactParseException.class, () -> readJsonField(field));
   }
 
-  @ParameterizedTest
-  @ValueSource(strings = { "ontology", "external" })
-  void legacyJsonExclusionsSurviveJsonRoundTripAndAreOmittedInYaml(String name)
+  @Test void inlineExclusionsApplyOnlyToTheirOwnOntology()
   {
-    String excluded = name.equals("ontology") ? CELL1 : RED;
-    ObjectNode legacy = jsonOf(readYamlField(fieldYaml(operand(name))));
-    ((ObjectNode)legacy.get("_valueConstraints").get(groupOf(name)).get(0)).putArray("exclusions").add(excluded);
+    String other = operand("ontology").replace("SYN", "OTHER");
+    var source = readYamlField(fieldYaml(operand("ontology", CELL1, RED), other));
+    ObjectNode json = jsonOf(source);
+    assertEquals(CELL1, json.at("/_valueConstraints/ontologies/0/exclusions/0").asText());
+    assertEquals(RED, json.at("/_valueConstraints/ontologies/0/exclusions/1").asText());
+    assertTrue(json.at("/_valueConstraints/ontologies/1/exclusions").isMissingNode());
 
-    FieldSchemaArtifact fromJson = readJsonField(legacy);
-    assertEquals(legacy, jsonOf(fromJson));
-    LinkedHashMap<String, Object> asYaml = yamlOf(fromJson);
-    @SuppressWarnings("unchecked")
-    List<Map<String, Object>> values = (List<Map<String, Object>>)asYaml.get("values");
-    requireNonNull(values).forEach(value -> assertFalse(value.containsKey("exclusions")));
+    var yaml = yamlOf(readJsonField(json));
+    assertEquals(source, new YamlArtifactReader().readFieldSchemaArtifact(yaml));
+    assertEquals(json, jsonOf(readJsonField(json)));
   }
 
   @Test
@@ -349,22 +332,17 @@ class SourceExclusionsTest
   {
     String blue = "https://example.org/sets/colours#blue";
     String green = "https://example.org/sets/colours#green";
-    ObjectNode source = jsonOf(readYamlField(fieldYaml(operand("ontology"), operand("external"))));
-    ((ObjectNode)source.get("_valueConstraints").get("ontologies").get(0)).putArray("exclusions").add(CELL1);
-    var vsExclusions = ((ObjectNode)source.get("_valueConstraints").get("valueSets").get(0)).putArray("exclusions");
-    vsExclusions.add(RED).add(blue).add(green);
+    ObjectNode source = legacyField();
+    ((ObjectNode)source.get("_valueConstraints").get("ontologies").get(0)).putArray("exclusions").add(CELL1).add(blue).add(green);
 
     FieldSchemaArtifact field = readJsonField(source);
     ControlledTermValueConstraints model = field.valueConstraints().orElseThrow()
       .asControlledTermValueConstraints();
-    assertEquals(List.of(URI.create(CELL1)), model.ontologies().get(0).exclusions());
-    assertEquals(List.of(URI.create(RED), URI.create(blue), URI.create(green)),
-      model.valueSets().get(0).exclusions());
+    assertEquals(List.of(URI.create(CELL1), URI.create(blue), URI.create(green)), model.ontologies().get(0).exclusions());
     assertTrue(model.actions().isEmpty());
 
     JsonNode constraints = jsonOf(field).get("_valueConstraints");
-    assertEquals(expectedEntry("ontology", CELL1), constraints.get("ontologies").get(0));
-    assertEquals(expectedEntry("external", RED, blue, green), constraints.get("valueSets").get(0));
+    assertEquals(expectedEntry("ontology", CELL1, blue, green), constraints.get("ontologies").get(0));
     assertFalse(constraints.has("exclusions"));
     assertFalse(constraints.has("exclude"));
     assertEquals(field, readJsonField(jsonOf(field)));
@@ -373,14 +351,13 @@ class SourceExclusionsTest
   @Test
   void anEntryWithoutExclusionsStatesNone()
   {
-    FieldSchemaArtifact field = readYamlField(fieldYaml(operand("ontology"), operand("external")));
+    FieldSchemaArtifact field = readJsonField(legacyField());
 
     JsonNode constraints = jsonOf(field).get("_valueConstraints");
     assertFalse(constraints.get("ontologies").get(0).has("exclusions"));
-    assertFalse(constraints.get("valueSets").get(0).has("exclusions"));
     assertEquals("1.6.0", jsonOf(field).get("schema:schemaVersion").asText());
     @SuppressWarnings("unchecked")
-    List<Map<String, Object>> values = (List<Map<String, Object>>)yamlOf(field).get("values");
+    List<Map<String, Object>> values = (List<Map<String, Object>>)yamlOf(readYamlField(fieldYaml(operand("ontology")))).get("values");
     requireNonNull(values).forEach(value -> assertFalse(value.containsKey("exclusions")));
   }
 
@@ -411,10 +388,10 @@ class SourceExclusionsTest
   @Test
   void malformedYamlExclusionsAreRefused()
   {
-    String scalar = OPERAND_YAML.get("external") + "    exclusions: " + RED + "\n";
-    String empty = OPERAND_YAML.get("external") + "    exclusions: []\n";
-    String relative = operand("external", "relative#term");
-    String repeated = operand("external", RED, RED);
+    String scalar = OPERAND_YAML.get("ontology") + "    exclusions: " + RED + "\n";
+    String empty = OPERAND_YAML.get("ontology") + "    exclusions: []\n";
+    String relative = operand("ontology", "relative#term");
+    String repeated = operand("ontology", RED, RED);
     for (String bad : List.of(scalar, empty, relative, repeated))
       assertThrows(ArtifactParseException.class, () -> readYamlField(fieldYaml(bad)), bad);
   }
@@ -425,11 +402,11 @@ class SourceExclusionsTest
     assertThrows(IllegalStateException.class, () -> new OntologyValueConstraint(Optional.of(URI.create(
       "https://example.org/ontologies/SYN")), "SYN", "Synthetic Cell Ontology", Optional.empty(), Optional.empty(),
       Optional.empty(), Optional.empty(), Optional.empty(), List.of(URI.create(CELL1), URI.create(CELL1))));
-    assertThrows(IllegalStateException.class, () -> new ValueSetValueConstraint(URI.create(
-      "https://example.org/sets/colours"), "VS", "Colours", Optional.empty(), Optional.empty(), Optional.empty(),
+    assertThrows(IllegalStateException.class, () -> new OntologyValueConstraint(Optional.of(URI.create(
+      "https://example.org/sets/colours")), "VS", "Colours", Optional.empty(), Optional.empty(), Optional.empty(),
       Optional.empty(), Optional.empty(), List.of(URI.create("relative"))));
     List<URI> mutable = new ArrayList<>(List.of(URI.create(RED)));
-    ValueSetValueConstraint entry = new ValueSetValueConstraint(URI.create("https://example.org/sets/colours"), "VS",
+    OntologyValueConstraint entry = new OntologyValueConstraint(Optional.of(URI.create("https://example.org/sets/colours")), "VS",
       "Colours", Optional.empty(), Optional.empty(), Optional.empty(), Optional.empty(), Optional.empty(), mutable);
     mutable.clear();
     assertEquals(List.of(URI.create(RED)), entry.exclusions());
@@ -438,21 +415,9 @@ class SourceExclusionsTest
   @Test
   void freezingAVersionKeepsTheExclusions()
   {
-    ObjectNode source = jsonOf(readYamlField(fieldYaml(
-      """
-        - type: ontology
-          sourceAcronym: SYN
-          sourceName: Synthetic Cell Ontology
-          sourceUri: https://example.org/ontologies/SYN
-      """,
-      """
-        - type: valueSet
-          sourceAcronym: VS
-          termBaseIri: https://example.org/sets/colours
-          termBaseLabel: Colours
-      """)));
+    ObjectNode source = legacyField();
+    ((ObjectNode)source.at("/_valueConstraints/ontologies/0")).remove("version");
     ((ObjectNode)source.get("_valueConstraints").get("ontologies").get(0)).putArray("exclusions").add(CELL1);
-    ((ObjectNode)source.get("_valueConstraints").get("valueSets").get(0)).putArray("exclusions").add(RED);
     FieldSchemaArtifact field = readJsonField(source);
     VersionSpec pin = new VersionSpec("d".repeat(64), Optional.empty(), Optional.empty());
     ControlledTermVersionFreezer.VersionResolver resolver = new ControlledTermVersionFreezer.VersionResolver()
@@ -461,10 +426,6 @@ class SourceExclusionsTest
 
       public Optional<VersionSpec> currentVersionByClassUri(URI classUri) { return Optional.of(pin); }
 
-      public Optional<VersionSpec> currentVersionByValueSetCollection(String vsCollection)
-      {
-        return Optional.of(pin);
-      }
     };
 
     ControlledTermValueConstraints frozen = ControlledTermVersionFreezer.freeze(
@@ -472,8 +433,6 @@ class SourceExclusionsTest
 
     assertEquals(Optional.of(pin), frozen.ontologies().get(0).version());
     assertEquals(List.of(URI.create(CELL1)), frozen.ontologies().get(0).exclusions());
-    assertEquals(Optional.of(pin), frozen.valueSets().get(0).version());
-    assertEquals(List.of(URI.create(RED)), frozen.valueSets().get(0).exclusions());
   }
 
   @Test
@@ -491,17 +450,14 @@ class SourceExclusionsTest
           "cell 2"), new TerminologyValue(URI.create(RED), "red"), new TerminologyValue(URI.create(blue), "blue"));
       }
     };
-    ObjectNode source = jsonOf(readYamlField(fieldYaml(operand("ontology"), operand("external"))));
-    ((ObjectNode)source.get("_valueConstraints").get("ontologies").get(0)).putArray("exclusions").add(CELL1);
-    ((ObjectNode)source.get("_valueConstraints").get("valueSets").get(0)).putArray("exclusions").add(RED);
-    FieldSchemaArtifact field = readJsonField(source);
-
+    String other = operand("ontology").replace("SYN", "OTHER");
+    ObjectNode source = jsonOf(readYamlField(fieldYaml(operand("ontology", CELL1), other)));
     @SuppressWarnings("unchecked")
     List<Map<String, Object>> values = (List<Map<String, Object>>)new YamlArtifactRenderer(false, stub)
-      .renderFieldSchemaArtifact(field).get("values");
+      .renderFieldSchemaArtifact(readJsonField(source)).get("values");
 
     List<Object> terms = requireNonNull(values).stream().map(value -> value.get("termIri")).toList();
-    assertEquals(List.of(cell2, RED, blue, CELL1, cell2, blue), terms);
+    assertEquals(List.of(cell2, RED, blue, CELL1, cell2, RED, blue), terms);
   }
 
   // Standalone definitions and bound projections
@@ -592,9 +548,10 @@ class SourceExclusionsTest
       assertEquals(expected, tree(requireNonNull(minimal.get(key))), key);
     }
 
-    // A standalone definition's JSON form spells its rules as the YAML form does.
+    // JSON retains the explicit class discriminator and the original source keys.
     ObjectNode asJson = new JsonValueConstraintRenderer().renderValueConstraintArtifact(definition);
-    assertEquals(tree(full.get("exclude")), asJson.at("/_valueConstraints/exclude"));
+    assertEquals("class", asJson.at("/_valueConstraints/exclude/0/type").asText());
+    assertEquals("class", asJson.at("/_valueConstraints/exclude/0/termType").asText());
     ValueConstraintArtifact fromJson = new JsonValueConstraintReader().readValueConstraintArtifact(asJson);
     assertEquals(definition, fromJson);
     assertEquals(tree(full), tree(new YamlValueConstraintRenderer(false).renderValueConstraintArtifact(fromJson)));

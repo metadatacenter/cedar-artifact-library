@@ -13,6 +13,7 @@ import org.metadatacenter.artifacts.model.valueconstraint.ModelVersions;
 import org.metadatacenter.artifacts.model.valueconstraint.ValueConstraintModel;
 import org.metadatacenter.artifacts.model.valueconstraint.ValueConstraintReference;
 
+import org.metadatacenter.artifacts.model.renderer.ValueConstraintRulesRenderer.Format;
 import java.net.URI;
 import java.time.OffsetDateTime;
 import org.metadatacenter.model.validation.TimestampPolicy;
@@ -217,22 +218,17 @@ public class YamlArtifactRenderer implements ArtifactRenderer<LinkedHashMap<Stri
    *   - type: ontology
    *     sourceAcronym: DOID
    *     sourceName: Human Disease Ontology
-   *   - type: class
+   *   - type: term
    *     sourceAcronym: LOINC
    *     termIri: "http://purl.bioontology.org/ontology/LNC/LA19711-3"
-   *     termType: class
    *     termLabel: Homo Sapiens
-   *     label: Human
+   *     termDisplayLabel: Human
    *   - type: branch
    *     sourceAcronym: DPCO
    *     sourceName: Diabetes Pharmacology Ontology
    *     termBaseIri: "http://purl.org/twc/dpo/ont/Disease"
    *     termBaseLabel: Disease
    *     termMaxDepth: 0
-   *   - type: valueSet
-   *     sourceAcronym: HRAVS
-   *     termBaseIri: "https://purl.humanatlas.io/vocab/hravs#HRAVS_1000161"
-   *     termBaseLabel: Area unit
    * </pre>
    */
   public LinkedHashMap<String, Object> renderFieldSchemaArtifact(FieldSchemaArtifact fieldSchemaArtifact)
@@ -263,22 +259,17 @@ public class YamlArtifactRenderer implements ArtifactRenderer<LinkedHashMap<Stri
    *   - type: ontology
    *     sourceAcronym: DOID
    *     sourceName: Human Disease Ontology
-   *   - type: class
+   *   - type: term
    *     sourceAcronym: LOINC
    *     termIri: http://purl.bioontology.org/ontology/LNC/LA19711-3
-   *     termType: class
    *     termLabel: Homo Sapiens
-   *     label: Human
+   *     termDisplayLabel: Human
    *   - type: branch
    *     sourceAcronym: DPCO
    *     sourceName: Diabetes Pharmacology Ontology
    *     termBaseIri: http://purl.org/twc/dpo/ont/Disease
    *     termBaseLabel: Disease
    *     termMaxDepth: 0
-   *   - type: valueSet
-   *     sourceAcronym: HRAVS
-   *     termBaseIri: https://purl.humanatlas.io/vocab/hravs#HRAVS_1000161
-   *     termBaseLabel: Area unit
    * </pre>
    */
   public LinkedHashMap<String, Object> renderFieldSchemaArtifact(String fieldKey,
@@ -699,7 +690,7 @@ public class YamlArtifactRenderer implements ArtifactRenderer<LinkedHashMap<Stri
     TermProvenance provenance = fieldInstanceArtifact.provenance();
     provenance.sourceSystem().ifPresent(value -> fieldInstanceArtifactRendering.put(SOURCE_SYSTEM, value));
     provenance.sourceIri().ifPresent(value -> fieldInstanceArtifactRendering.put(SOURCE_IRI, value));
-    provenance.version().ifPresent(version -> fieldInstanceArtifactRendering.put(VERSION, renderVersionSpec(version)));
+    provenance.version().ifPresent(version -> fieldInstanceArtifactRendering.put(SOURCE_VERSION, renderVersionSpec(version)));
 
     return fieldInstanceArtifactRendering;
   }
@@ -715,22 +706,17 @@ public class YamlArtifactRenderer implements ArtifactRenderer<LinkedHashMap<Stri
    *   - type: ontology
    *     sourceAcronym: DOID
    *     sourceName: Human Disease Ontology
-   *   - type: class
+   *   - type: term
    *     sourceAcronym: LOINC
    *     termIri: "http://purl.bioontology.org/ontology/LNC/LA19711-3"
-   *     termType: class
    *     termLabel: Homo Sapiens
-   *     label: Human
+   *     termDisplayLabel: Human
    *   - type: branch
    *     sourceAcronym: DPCO
    *     sourceName: Diabetes Pharmacology Ontology
    *     termBaseIri: "http://purl.org/twc/dpo/ont/Disease"
    *     termBaseLabel: Disease
    *     termMaxDepth: 0
-   *   - type: valueSet
-   *     sourceAcronym: HRAVS
-   *     termBaseIri: "https://purl.humanatlas.io/vocab/hravs#HRAVS_1000161"
-   *     termBaseLabel: Area unit
    * </pre>
    */
   private void addCoreFieldSchemaArtifactRendering(FieldSchemaArtifact fieldSchemaArtifact,
@@ -770,7 +756,7 @@ public class YamlArtifactRenderer implements ArtifactRenderer<LinkedHashMap<Stri
         .map(vc -> vc.asTemporalValueConstraints().temporalGranularity().isPresent()).orElse(false);
       boolean emitRules = !shared || fieldSchemaArtifact.valueConstraintBinding().isEmpty();
       if (emitRules)
-        rendering.put(GRANULARITY, templateUi.temporalGranularity().toString());
+        rendering.put(GRANULARITY, granularity(templateUi.temporalGranularity()));
       if (!templateUi.temporalGranularity().isYear() && !templateUi.temporalGranularity().isMonth()
         && !templateUi.temporalGranularity().isDay() && templateUi.inputTimeFormat().isPresent()) {
         rendering.put(INPUT_TIME_FORMAT, templateUi.inputTimeFormat().get().toString());
@@ -836,22 +822,17 @@ public class YamlArtifactRenderer implements ArtifactRenderer<LinkedHashMap<Stri
    *   - type: ontology
    *     sourceAcronym: DOID
    *     sourceName: Human Disease Ontology
-   *   - type: class
+   *   - type: term
    *     sourceAcronym: LOINC
    *     termIri: "http://purl.bioontology.org/ontology/LNC/LA19711-3"
-   *     termType: class
    *     termLabel: Homo Sapiens
-   *     label: Human
+   *     termDisplayLabel: Human
    *   - type: branch
    *     sourceAcronym: DPCO
    *     sourceName: Diabetes Pharmacology Ontology
    *     termBaseIri: "http://purl.org/twc/dpo/ont/Disease"
    *     termBaseLabel: Disease
    *     termMaxDepth: 0
-   *   - type: valueSet
-   *     sourceAcronym: HRAVS
-   *     termBaseIri: "https://purl.humanatlas.io/vocab/hravs#HRAVS_1000161"
-   *     termBaseLabel: Area unit
    * </pre>
    */
   private void renderValueConstraintsValues(ValueConstraints valueConstraints, LinkedHashMap<String, Object> rendering)
@@ -862,26 +843,18 @@ public class YamlArtifactRenderer implements ArtifactRenderer<LinkedHashMap<Stri
       ControlledTermValueConstraints controlledTermValueConstraints = (ControlledTermValueConstraints)valueConstraints;
 
       for (OntologyValueConstraint ontologyValueConstraint : controlledTermValueConstraints.ontologies()) {
-        LinkedHashMap<String, Object> ontologyValueConstraintRendering = renderOntologyValueConstraint(
-          ontologyValueConstraint);
+        LinkedHashMap<String, Object> ontologyValueConstraintRendering = renderOntologyValueConstraint(ontologyValueConstraint, Format.YAML);
         valuesRendering.add(ontologyValueConstraintRendering);
       }
 
       for (ClassValueConstraint classValueConstraint : controlledTermValueConstraints.classes()) {
-        LinkedHashMap<String, Object> classValueConstraintRendering = renderClassValueConstraint(classValueConstraint);
+        LinkedHashMap<String, Object> classValueConstraintRendering = renderClassValueConstraint(classValueConstraint, Format.YAML);
         valuesRendering.add(classValueConstraintRendering);
       }
 
       for (BranchValueConstraint branchValueConstraint : controlledTermValueConstraints.branches()) {
-        LinkedHashMap<String, Object> branchValueConstraintRendering = renderBranchValueConstraint(
-          branchValueConstraint);
+        LinkedHashMap<String, Object> branchValueConstraintRendering = renderBranchValueConstraint(branchValueConstraint, Format.YAML);
         valuesRendering.add(branchValueConstraintRendering);
-      }
-
-      for (ValueSetValueConstraint valueSetValueConstraint : controlledTermValueConstraints.valueSets()) {
-        LinkedHashMap<String, Object> valueSetValueConstraintRendering = renderValueSetValueConstraint(
-          valueSetValueConstraint);
-        valuesRendering.add(valueSetValueConstraintRendering);
       }
 
     } else if (valueConstraints instanceof TextValueConstraints) {
@@ -899,33 +872,28 @@ public class YamlArtifactRenderer implements ArtifactRenderer<LinkedHashMap<Stri
   }
 
   /**
-   * Generate YAML rendering of a field schema artifact _valueConstraints values specification with all the
-   * values inlined as class specifications. Essentially, all terms for ontologies, branches and values sets
-   * are retrieved for each of those specification types and each term is listed as a class value specification.
+   * Expand ontology and branch constraints into individual terms alongside explicit choices.
    * <p>
    * Useful for cases when a complete self-contained specification is needed.
    * <p>
    * e.g.,
    * <pre>
    * values:
-   *   - type: class
+   *   - type: term
    *     sourceAcronym: LOINC
    *     termIri: "http://purl.bioontology.org/ontology/LNC/LA19711-3"
-   *     termType: class
    *     termLabel: Homo Sapiens
-   *     label: Human
-   *   - type: class
-   *     sourceAcronym: HRAVS
+   *     termDisplayLabel: Human
+   *   - type: term
+   *     sourceAcronym: UO
    *     termIri: http://purl.obolibrary.org/obo/UO_0000082
-   *     termType: value
    *     termLabel: square millimeter
-   *     label: mm^2
-   *   - type: class
-   *     sourceAcronym: HRAVS
+   *     termDisplayLabel: mm^2
+   *   - type: term
+   *     sourceAcronym: UO
    *     termIri: http://purl.obolibrary.org/obo/UO_0010001
-   *     termType: value
    *     termLabel: square micrometer
-   *     label: um^2
+   *     termDisplayLabel: um^2
    * </pre>
    */
   private void renderValueConstraintsValuesInlined(ValueConstraints valueConstraints,
@@ -942,14 +910,13 @@ public class YamlArtifactRenderer implements ArtifactRenderer<LinkedHashMap<Stri
           ontologyValueConstraint);
 
         for (ClassValueConstraint classValueConstraint : classValueConstraints) {
-          LinkedHashMap<String, Object> classValueConstraintRendering = renderClassValueConstraint(
-            classValueConstraint);
+          LinkedHashMap<String, Object> classValueConstraintRendering = renderClassValueConstraint(classValueConstraint, Format.YAML);
           valuesRendering.add(classValueConstraintRendering);
         }
       }
 
       for (ClassValueConstraint classValueConstraint : controlledTermValueConstraints.classes()) {
-        LinkedHashMap<String, Object> classValueConstraintRendering = renderClassValueConstraint(classValueConstraint);
+        LinkedHashMap<String, Object> classValueConstraintRendering = renderClassValueConstraint(classValueConstraint, Format.YAML);
         valuesRendering.add(classValueConstraintRendering);
       }
 
@@ -958,19 +925,7 @@ public class YamlArtifactRenderer implements ArtifactRenderer<LinkedHashMap<Stri
           branchValueConstraint);
 
         for (ClassValueConstraint classValueConstraint : classValueConstraints) {
-          LinkedHashMap<String, Object> classValueConstraintRendering = renderClassValueConstraint(
-            classValueConstraint);
-          valuesRendering.add(classValueConstraintRendering);
-        }
-      }
-
-      for (ValueSetValueConstraint valueSetValueConstraint : controlledTermValueConstraints.valueSets()) {
-        List<ClassValueConstraint> classValueConstraints = valueSetValueConstraint2ClassValueConstraints(
-          valueSetValueConstraint);
-
-        for (ClassValueConstraint classValueConstraint : classValueConstraints) {
-          LinkedHashMap<String, Object> classValueConstraintRendering = renderClassValueConstraint(
-            classValueConstraint);
+          LinkedHashMap<String, Object> classValueConstraintRendering = renderClassValueConstraint(classValueConstraint, Format.YAML);
           valuesRendering.add(classValueConstraintRendering);
         }
       }
@@ -1038,32 +993,6 @@ public class YamlArtifactRenderer implements ArtifactRenderer<LinkedHashMap<Stri
     return classValueConstraints;
   }
 
-  private List<ClassValueConstraint> valueSetValueConstraint2ClassValueConstraints(
-    ValueSetValueConstraint valueSetValueConstraint)
-  {
-    if (this.terminologyServerClient == null)
-      throw new RuntimeException("no terminology server configured");
-
-    List<ClassValueConstraint> classValueConstraints = new ArrayList<>();
-
-    ControlledTermValueConstraints controlledTermValueConstraints = ControlledTermValueConstraints.builder()
-      .withValueSetValueConstraint(valueSetValueConstraint).build();
-
-    List<TerminologyValue> values = terminologyServerClient.getValuesFromTerminologyServer(
-      controlledTermValueConstraints);
-
-    // An excluded term is left out of this value set's expansion only.
-    for (TerminologyValue value : values) {
-      if (valueSetValueConstraint.exclusions().contains(value.uri()))
-        continue;
-      ClassValueConstraint classValueConstraint = new ClassValueConstraint(value.uri(),
-        valueSetValueConstraint.vsCollection(), value.prefLabel(), value.prefLabel(), ValueType.VALUE);
-      classValueConstraints.add(classValueConstraint);
-    }
-
-    return classValueConstraints;
-  }
-
   /**
    * Generate YAML rendering of a field schema artifact _valueConstraints action specification
    * <p>
@@ -1098,14 +1027,10 @@ public class YamlArtifactRenderer implements ArtifactRenderer<LinkedHashMap<Stri
             actionRendering.put(ACTION_TO, action.to().get());
           actionRendering.put(TERM_IRI, action.termUri().toString());
           if (action.sourceUri().isPresent())
-            actionRendering.put(SOURCE_URI, action.sourceUri().get().toString());
+            actionRendering.put(SOURCE_SERVICE_URI, action.sourceUri().get().toString());
           actionRendering.put(SOURCE_ACRONYM, action.source());
 
-          if (action.type() == ValueType.ONTOLOGY_CLASS)
-            actionRendering.put(TERM_TYPE, CLASS);
-          else
-            actionRendering.put(TERM_TYPE, VALUE);
-
+          requireTermType(action.source(), action.type());
           actionsRendering.add(actionRendering);
         }
       }
@@ -1126,7 +1051,7 @@ public class YamlArtifactRenderer implements ArtifactRenderer<LinkedHashMap<Stri
           rendering.put(DATATYPE, numericValueConstraints.numberType().toString());
       case TemporalValueConstraints temporalValueConstraints -> {
         rendering.put(DATATYPE, temporalValueConstraints.temporalType().toString());
-        rendering.put(GRANULARITY, fieldUi.asTemporalFieldUi().temporalGranularity().toString());
+        rendering.put(GRANULARITY, granularity(fieldUi.asTemporalFieldUi().temporalGranularity()));
       }
       case ControlledTermValueConstraints controlledTerm -> {
         rendering.put(DATATYPE, IRI);
@@ -1563,35 +1488,41 @@ public class YamlArtifactRenderer implements ArtifactRenderer<LinkedHashMap<Stri
     return m;
   }
 
+  private static void requireTermType(String source, ValueType actual)
+  {
+    if (termType(source) != actual)
+      throw new ArtifactRenderException("Cannot preserve JSON term type " + actual + " for source " + source + " in YAML");
+  }
+
   /**
-   * Generate YAML rendering of a field schema artifact _valueConstraints class values specification
+   * Render an explicit term in YAML or a standalone JSON operand.
    * <p>
    * e.g.,
    * <pre>
-   *   type: class
+   *   type: term
    *   sourceAcronym: LOINC
    *   termIri: "http://purl.bioontology.org/ontology/LNC/LA19711-3"
-   *   termType: class
    *   termLabel: Homo Sapiens
-   *   label: Human
+   *   termDisplayLabel: Human
    * </pre>
    */
-  private LinkedHashMap<String, Object> renderClassValueConstraint(ClassValueConstraint c)
+  static LinkedHashMap<String, Object> renderClassValueConstraint(ClassValueConstraint c, Format format)
   {
     LinkedHashMap<String, Object> m = new LinkedHashMap<>();
-    m.put(TYPE, CLASS);
+    if (format == Format.YAML) requireTermType(c.source(), c.type());
+    m.put(TYPE, format == Format.YAML ? TERM : "class");
     c.sourceSystem().ifPresent(s -> m.put(SOURCE_SYSTEM, s));
     m.put(SOURCE_ACRONYM, c.source());
     c.iri().ifPresent(i -> m.put(SOURCE_IRI, i.toString()));
     m.put(TERM_IRI, c.uri().toString());
-    m.put(TERM_TYPE, c.type() == ValueType.ONTOLOGY_CLASS ? CLASS : VALUE);
+    if (format == Format.JSON) m.put("termType", c.type() == ValueType.ONTOLOGY_CLASS ? "class" : VALUE);
     m.put(TERM_LABEL, c.prefLabel());
     // What the ontology calls the term, then what this template calls it, the second only when an
     // author has made them differ. A class read back with no display label of its own takes the
     // preferred one, so the common case stays a single key.
     if (!c.label().equals(c.prefLabel()))
       m.put(TERM_DISPLAY_LABEL, c.label());
-    c.version().ifPresent(v -> m.put(VERSION, renderVersionSpec(v)));
+    c.version().ifPresent(v -> m.put(format == Format.YAML ? SOURCE_VERSION : "version", renderVersionSpec(v)));
     c.links().ifPresent(l -> m.put(LINKS, l.asMap()));
     return m;
   }
@@ -1606,7 +1537,7 @@ public class YamlArtifactRenderer implements ArtifactRenderer<LinkedHashMap<Stri
    *   sourceName: Human Disease Ontology
    * </pre>
    */
-  private LinkedHashMap<String, Object> renderOntologyValueConstraint(OntologyValueConstraint o)
+  static LinkedHashMap<String, Object> renderOntologyValueConstraint(OntologyValueConstraint o, Format format)
   {
     LinkedHashMap<String, Object> m = new LinkedHashMap<>();
     m.put(TYPE, ONTOLOGY);
@@ -1615,9 +1546,11 @@ public class YamlArtifactRenderer implements ArtifactRenderer<LinkedHashMap<Stri
     m.put(SOURCE_NAME, o.name());
     o.iri().ifPresent(i -> m.put(SOURCE_IRI, i.toString()));
     // The reader derives no address, so an address the entry states is written, whatever its form.
-    o.uri().ifPresent(uri -> m.put(SOURCE_URI, uri.toString()));
+    o.uri().ifPresent(uri -> m.put(format == Format.YAML ? SOURCE_SERVICE_URI : "sourceUri", uri.toString()));
     o.numTerms().ifPresent(n -> m.put(TERM_COUNT, n));
-    o.version().ifPresent(v -> m.put(VERSION, renderVersionSpec(v)));
+    o.version().ifPresent(v -> m.put(format == Format.YAML ? SOURCE_VERSION : "version", renderVersionSpec(v)));
+    if (!o.exclusions().isEmpty())
+      m.put(EXCLUSIONS, o.exclusions().stream().map(URI::toString).toList());
     o.links().ifPresent(l -> m.put(LINKS, l.asMap()));
     return m;
   }
@@ -1635,7 +1568,7 @@ public class YamlArtifactRenderer implements ArtifactRenderer<LinkedHashMap<Stri
    *   termMaxDepth: 0
    * </pre>
    */
-  private LinkedHashMap<String, Object> renderBranchValueConstraint(BranchValueConstraint b)
+  static LinkedHashMap<String, Object> renderBranchValueConstraint(BranchValueConstraint b, Format format)
   {
     LinkedHashMap<String, Object> m = new LinkedHashMap<>();
     m.put(TYPE, BRANCH);
@@ -1647,34 +1580,8 @@ public class YamlArtifactRenderer implements ArtifactRenderer<LinkedHashMap<Stri
     m.put(TERM_BASE_LABEL, b.name());
     m.put(TERM_MAX_DEPTH, b.maxDepth());
     b.operator().ifPresent(o -> m.put(OPERATOR, o.getText()));
-    b.version().ifPresent(v -> m.put(VERSION, renderVersionSpec(v)));
+    b.version().ifPresent(v -> m.put(format == Format.YAML ? SOURCE_VERSION : "version", renderVersionSpec(v)));
     b.links().ifPresent(l -> m.put(LINKS, l.asMap()));
-    return m;
-  }
-
-  /**
-   * Generate YAML rendering of a field schema artifact _valueConstraints value set values specification
-   * <p>
-   * e.g.,
-   * <pre>
-   *   type: valueSet
-   *   sourceAcronym: HRAVS
-   *   termBaseIri: "https://purl.humanatlas.io/vocab/hravs#HRAVS_1000161"
-   *   termBaseLabel: Area unit
-   * </pre>
-   */
-  private LinkedHashMap<String, Object> renderValueSetValueConstraint(ValueSetValueConstraint vs)
-  {
-    LinkedHashMap<String, Object> m = new LinkedHashMap<>();
-    m.put(TYPE, VALUE_SET);
-    vs.sourceSystem().ifPresent(s -> m.put(SOURCE_SYSTEM, s));
-    m.put(SOURCE_ACRONYM, vs.vsCollection());
-    vs.iri().ifPresent(i -> m.put(SOURCE_IRI, i.toString()));
-    m.put(TERM_BASE_IRI, vs.uri().toString());
-    m.put(TERM_BASE_LABEL, vs.name());
-    vs.numTerms().ifPresent(n -> m.put(TERM_COUNT, n));
-    vs.version().ifPresent(v -> m.put(VERSION, renderVersionSpec(v)));
-    vs.links().ifPresent(l -> m.put(LINKS, l.asMap()));
     return m;
   }
 

@@ -101,25 +101,6 @@ class BuilderRefusalTest
     }
   }
 
-  @ParameterizedTest @ValueSource(strings = { "a b", "https://example.org/a b", "http:", "%zz" })
-  void valueSetCollections(String collection) throws Exception
-  {
-    refused(() -> ControlledTermField.builder().withValueSetValueConstraint(TERM, collection, "Values"));
-    refused(() -> ControlledTermField.builder().withValueSetValueConstraint(TERM, collection, "Values", 3));
-
-    ObjectNode document = JSON.renderFieldSchemaArtifact(
-      ControlledTermField.builder().withName("Term").withValueSetValueConstraint(TERM, "CADSR-VS", "Values").build());
-    ((ObjectNode)document.at("/_valueConstraints/valueSets/0")).put("vsCollection", collection);
-    invalidButReadable(document);
-  }
-
-  @ParameterizedTest @ValueSource(strings = { "CADSR-VS", "https://example.org/a", "https://é.org/ü", "" })
-  void otherValueSetCollectionsAreAccepted(String collection) throws Exception
-  {
-    valid(JSON.renderFieldSchemaArtifact(
-      ControlledTermField.builder().withName("Term").withValueSetValueConstraint(TERM, collection, "Values").build()));
-  }
-
   @Test void actionsWithoutASource() throws Exception
   {
     ControlledTermValueConstraintsAction.Builder action = new ControlledTermValueConstraintsAction.Builder()

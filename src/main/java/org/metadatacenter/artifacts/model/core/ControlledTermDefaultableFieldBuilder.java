@@ -9,7 +9,7 @@ import java.net.URI;
  *
  * <p>Compile-time guard parallel to {@link LiteralDefaultableFieldBuilder}. Only
  * {@link ControlledTermField.ControlledTermFieldBuilder} fits today; if the model ever
- * adds another constraint-bound IRI-with-label field shape (e.g. value-set-only), it
+ * adds another constraint-bound IRI-with-label field shape, it
  * would join here.
  */
 public sealed interface ControlledTermDefaultableFieldBuilder

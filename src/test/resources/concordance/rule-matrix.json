@@ -998,12 +998,11 @@
             "type" : "ontology",
             "sourceAcronym" : "SLOT",
             "sourceName" : "Slot ontology",
-            "sourceUri" : "https://example.org/slot/ontology"
+            "sourceServiceUri" : "https://example.org/slot/ontology"
           }, {
-            "type" : "class",
+            "type" : "term",
             "sourceAcronym" : "SLOT",
             "termIri" : "https://example.org/slot/class",
-            "termType" : "class",
             "termLabel" : "Slot class"
           } ],
           "configuration" : {

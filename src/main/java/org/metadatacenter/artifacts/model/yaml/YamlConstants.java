@@ -1,5 +1,8 @@
 package org.metadatacenter.artifacts.model.yaml;
 
+import org.metadatacenter.artifacts.model.core.fields.TemporalGranularity;
+
+import org.metadatacenter.artifacts.model.core.fields.constraints.ValueType;
 import java.util.Set;
 
 public class YamlConstants
@@ -73,6 +76,13 @@ public class YamlConstants
   public static final String DATATYPE = "datatype";
   public static final String IRI = "iri";
   public static final String GRANULARITY = "granularity";
+
+  /** The model and JSON retain decimalSecond. Only YAML spells this unit fractional-second. */
+  public static String granularity(TemporalGranularity unit)
+  {
+    return unit == TemporalGranularity.DECIMAL_SECOND ? "fractional-second" : unit.getText();
+  }
+
   public static final String TIMEZONE_ENABLED = "timezoneEnabled";
   public static final String COARSEST_GRANULARITY = "coarsestGranularity";
   public static final String FINEST_GRANULARITY = "finestGranularity";
@@ -88,13 +98,17 @@ public class YamlConstants
   public static final String MAX_LENGTH = "maxLength";
   public static final String VALUES = "values";
   public static final String ACTIONS = "actions";
-  public static final String TERM_TYPE = "termType";
+  /** Only locally enumerated terms have JSON type Value. YAML carries the source alone. */
+  public static ValueType termType(String source)
+  {
+    return "LOCAL".equals(source) ? ValueType.VALUE : ValueType.ONTOLOGY_CLASS;
+  }
+
   public static final String TERM_LABEL = "termLabel";
   public static final String TERM_DISPLAY_LABEL = "termDisplayLabel";
   public static final String ONTOLOGY = "ontology";
-  public static final String CLASS = "class";
+  public static final String TERM = "term";
   public static final String BRANCH = "branch";
-  public static final String VALUE_SET = "valueSet";
   public static final String REFERENCE = "reference";
   public static final String INTERSECTION = "intersection";
   public static final String LITERAL = "label";
@@ -111,13 +125,15 @@ public class YamlConstants
   public static final String SOURCE_NAME = "sourceName";         // source display name
   // An ontology's service address, which an entry may leave out. The reader reads an absent key as no
   // address and derives none, and the writer states the address an entry has, whatever its form.
-  public static final String SOURCE_URI = "sourceUri";
-  public static final String TERM_BASE_IRI = "termBaseIri";      // branch/valueSet: the base of a term set
-  public static final String TERM_BASE_LABEL = "termBaseLabel";  // branch/valueSet: the base's label
+  public static final String SOURCE_SERVICE_URI = "sourceServiceUri";
+  public static final String SOURCE_VERSION = "sourceVersion";
+  public static final String TERM_BASE_IRI = "termBaseIri";      // branch: the base of a term set
+  public static final String TERM_BASE_LABEL = "termBaseLabel";  // branch: the base's label
   public static final String TERM_MAX_DEPTH = "termMaxDepth";    // branch: how far below the base to descend
   public static final String OPERATOR = "operator";              // branch: which terms of the subtree it admits
   public static final String INCLUDE_INACTIVE = "includeInactive"; // coded: whether inactive terms are admitted
-  public static final String TERM_COUNT = "termCount";           // ontology/valueSet: number of terms
+  public static final String EXCLUSIONS = "exclusions";
+  public static final String TERM_COUNT = "termCount";           // ontology: number of terms
   public static final String LINKS = "links";                    // controlled-term entry: public URLs
   public static final String LANDING_PAGE = "landingPage";       // links: vocabulary/term landing page URL
   public static final String ICON = "icon";                      // links: vocabulary/term icon URL

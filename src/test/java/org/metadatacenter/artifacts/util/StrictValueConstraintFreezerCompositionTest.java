@@ -53,10 +53,6 @@ class StrictValueConstraintFreezerCompositionTest
         return Optional.empty();
       }
 
-      @Override public Optional<VersionSpec> currentVersionByValueSetCollection(String collection)
-      {
-        return Optional.empty();
-      }
     };
   }
 
@@ -254,10 +250,6 @@ class StrictValueConstraintFreezerCompositionTest
         return Optional.empty();
       }
 
-      @Override public Optional<VersionSpec> currentVersionByValueSetCollection(String collection)
-      {
-        return Optional.empty();
-      }
     }, (system, acronym, version) -> true);
 
     assertEquals(List.of("CL"), lookups);

@@ -103,7 +103,7 @@ public final class YamlValueConstraintReader
     }
 
     Optional<URI> jsonLdId = readId(source, path);
-    ValueConstraintRules valueConstraintRules = ValueConstraintRulesReader.read(rules, path);
+    ValueConstraintRules valueConstraintRules = ValueConstraintRulesReader.read(rules, path, ValueConstraintRulesReader.Mode.YAML);
     FieldSchemaArtifact envelope = new YamlArtifactReader(true).readFieldSchemaArtifact(metadata);
     return assemble(jsonLdId, envelope, valueConstraintRules, path);
   }

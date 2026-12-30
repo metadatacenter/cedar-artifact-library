@@ -213,14 +213,12 @@ public class YamlArtifactRoundTripTest
           URI.create("urn:root"), "Test", "TEST", "Root", 2, source, system, pin, links))
       .withClassValueConstraint(new org.metadatacenter.artifacts.model.core.fields.constraints.ClassValueConstraint(
           URI.create("urn:term"), "TEST", "Term", "Term", org.metadatacenter.artifacts.model.core.fields.constraints.ValueType.ONTOLOGY_CLASS,
-          source, system, pin, links))
-      .withValueSetValueConstraint(new org.metadatacenter.artifacts.model.core.fields.constraints.ValueSetValueConstraint(
-          URI.create("urn:set"), "TEST", "Set", java.util.Optional.of(2), source, system, pin, links)).build();
+          source, system, pin, links)).build();
     roundTripField(field);
     var json = new JsonArtifactRenderer().renderFieldSchemaArtifact(field);
     var reread = new JsonArtifactReader().readFieldSchemaArtifact(json);
     assertEquals(json, new JsonArtifactRenderer().renderFieldSchemaArtifact(reread));
-    for (String kind : java.util.List.of("ontologies", "classes", "branches", "valueSets")) {
+    for (String kind : java.util.List.of("ontologies", "classes", "branches")) {
       assertEquals("https://example.org/page", json.path("_valueConstraints").path(kind).get(0).path("links").path("landingPage").asText());
       assertEquals("snapshot", json.path("_valueConstraints").path(kind).get(0).path("version").path("id").asText());
     }
@@ -256,7 +254,7 @@ public class YamlArtifactRoundTripTest
       ControlledTermField original = ControlledTermField.builder().withName("Disease")
         .withOntologyValueConstraint(URI.create(address), "DOID", "Disease").build();
 
-      assertEquals(address, ontologyEntry(original).get("sourceUri"));
+      assertEquals(address, ontologyEntry(original).get("sourceServiceUri"));
       roundTripField(original);
     }
   }
@@ -266,7 +264,7 @@ public class YamlArtifactRoundTripTest
     ControlledTermField original = ControlledTermField.builder().withName("Disease")
       .withOntologyValueConstraint("DOID", "Disease", 11000).build();
 
-    assertFalse(ontologyEntry(original).containsKey("sourceUri"));
+    assertFalse(ontologyEntry(original).containsKey("sourceServiceUri"));
     roundTripField(original);
   }
 

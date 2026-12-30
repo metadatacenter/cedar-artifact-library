@@ -35593,27 +35593,27 @@
     } ],
     "yaml" : {
       "keep" : [ 8, 1 ],
-      "lines" : [ "values:", "  - type: class", "    sourceAcronym: \"DOID\"", "    termIri: \"http://purl.obolibrary.org/obo/DOID_530\"", "    termType: class", "    termLabel: \"eyelid disease\"" ]
+      "lines" : [ "values:", "  - type: term", "    sourceAcronym: \"DOID\"", "    termIri: \"http://purl.obolibrary.org/obo/DOID_530\"", "    termLabel: \"eyelid disease\"" ]
     },
     "compactYaml" : {
       "keep" : [ 5, 1 ],
-      "lines" : [ "values:", "  - type: class", "    sourceAcronym: \"DOID\"", "    termIri: \"http://purl.obolibrary.org/obo/DOID_530\"", "    termType: class", "    termLabel: \"eyelid disease\"" ]
+      "lines" : [ "values:", "  - type: term", "    sourceAcronym: \"DOID\"", "    termIri: \"http://purl.obolibrary.org/obo/DOID_530\"", "    termLabel: \"eyelid disease\"" ]
     },
     "templateYaml" : {
       "keep" : [ 17, 4 ],
-      "lines" : [ "    values:", "      - type: class", "        sourceAcronym: \"DOID\"", "        termIri: \"http://purl.obolibrary.org/obo/DOID_530\"", "        termType: class", "        termLabel: \"eyelid disease\"" ]
+      "lines" : [ "    values:", "      - type: term", "        sourceAcronym: \"DOID\"", "        termIri: \"http://purl.obolibrary.org/obo/DOID_530\"", "        termLabel: \"eyelid disease\"" ]
     },
     "templateCompactYaml" : {
       "keep" : [ 10, 4 ],
-      "lines" : [ "    values:", "      - type: class", "        sourceAcronym: \"DOID\"", "        termIri: \"http://purl.obolibrary.org/obo/DOID_530\"", "        termType: class", "        termLabel: \"eyelid disease\"" ]
+      "lines" : [ "    values:", "      - type: term", "        sourceAcronym: \"DOID\"", "        termIri: \"http://purl.obolibrary.org/obo/DOID_530\"", "        termLabel: \"eyelid disease\"" ]
     },
     "elementYaml" : {
       "keep" : [ 17, 4 ],
-      "lines" : [ "    values:", "      - type: class", "        sourceAcronym: \"DOID\"", "        termIri: \"http://purl.obolibrary.org/obo/DOID_530\"", "        termType: class", "        termLabel: \"eyelid disease\"" ]
+      "lines" : [ "    values:", "      - type: term", "        sourceAcronym: \"DOID\"", "        termIri: \"http://purl.obolibrary.org/obo/DOID_530\"", "        termLabel: \"eyelid disease\"" ]
     },
     "elementCompactYaml" : {
       "keep" : [ 10, 4 ],
-      "lines" : [ "    values:", "      - type: class", "        sourceAcronym: \"DOID\"", "        termIri: \"http://purl.obolibrary.org/obo/DOID_530\"", "        termType: class", "        termLabel: \"eyelid disease\"" ]
+      "lines" : [ "    values:", "      - type: term", "        sourceAcronym: \"DOID\"", "        termIri: \"http://purl.obolibrary.org/obo/DOID_530\"", "        termLabel: \"eyelid disease\"" ]
     },
     "elementJsonFromYaml" : [ ],
     "templateJsonFromYaml" : [ ],
@@ -35722,56 +35722,62 @@
       "set" : null
     } ]
   }, {
-    "id" : "controlledTerm/valueSet",
+    "id" : "controlledTerm/localTerm",
     "type" : "controlledTerm",
-    "feature" : "valueSet",
+    "feature" : "localTerm",
     "json" : [ {
-      "at" : [ "_valueConstraints", "valueSets" ],
+      "at" : [ "_valueConstraints", "classes" ],
       "set" : [ {
-        "uri" : "https://example.org/value-sets/colours",
-        "vsCollection" : "VS",
-        "name" : "Colours"
+        "uri" : "https://example.org/terms/red",
+        "source" : "LOCAL",
+        "label" : "Red",
+        "prefLabel" : "Red",
+        "type" : "Value"
       } ]
     } ],
     "templateJson" : [ {
-      "at" : [ "properties", "property-key", "_valueConstraints", "valueSets" ],
+      "at" : [ "properties", "property-key", "_valueConstraints", "classes" ],
       "set" : [ {
-        "uri" : "https://example.org/value-sets/colours",
-        "vsCollection" : "VS",
-        "name" : "Colours"
+        "uri" : "https://example.org/terms/red",
+        "source" : "LOCAL",
+        "label" : "Red",
+        "prefLabel" : "Red",
+        "type" : "Value"
       } ]
     } ],
     "elementJson" : [ {
-      "at" : [ "properties", "property-key", "_valueConstraints", "valueSets" ],
+      "at" : [ "properties", "property-key", "_valueConstraints", "classes" ],
       "set" : [ {
-        "uri" : "https://example.org/value-sets/colours",
-        "vsCollection" : "VS",
-        "name" : "Colours"
+        "uri" : "https://example.org/terms/red",
+        "source" : "LOCAL",
+        "label" : "Red",
+        "prefLabel" : "Red",
+        "type" : "Value"
       } ]
     } ],
     "yaml" : {
       "keep" : [ 8, 1 ],
-      "lines" : [ "values:", "  - type: valueSet", "    sourceAcronym: \"VS\"", "    termBaseIri: \"https://example.org/value-sets/colours\"", "    termBaseLabel: \"Colours\"" ]
+      "lines" : [ "values:", "  - type: term", "    sourceAcronym: \"LOCAL\"", "    termIri: \"https://example.org/terms/red\"", "    termLabel: \"Red\"" ]
     },
     "compactYaml" : {
       "keep" : [ 5, 1 ],
-      "lines" : [ "values:", "  - type: valueSet", "    sourceAcronym: \"VS\"", "    termBaseIri: \"https://example.org/value-sets/colours\"", "    termBaseLabel: \"Colours\"" ]
+      "lines" : [ "values:", "  - type: term", "    sourceAcronym: \"LOCAL\"", "    termIri: \"https://example.org/terms/red\"", "    termLabel: \"Red\"" ]
     },
     "templateYaml" : {
       "keep" : [ 17, 4 ],
-      "lines" : [ "    values:", "      - type: valueSet", "        sourceAcronym: \"VS\"", "        termBaseIri: \"https://example.org/value-sets/colours\"", "        termBaseLabel: \"Colours\"" ]
+      "lines" : [ "    values:", "      - type: term", "        sourceAcronym: \"LOCAL\"", "        termIri: \"https://example.org/terms/red\"", "        termLabel: \"Red\"" ]
     },
     "templateCompactYaml" : {
       "keep" : [ 10, 4 ],
-      "lines" : [ "    values:", "      - type: valueSet", "        sourceAcronym: \"VS\"", "        termBaseIri: \"https://example.org/value-sets/colours\"", "        termBaseLabel: \"Colours\"" ]
+      "lines" : [ "    values:", "      - type: term", "        sourceAcronym: \"LOCAL\"", "        termIri: \"https://example.org/terms/red\"", "        termLabel: \"Red\"" ]
     },
     "elementYaml" : {
       "keep" : [ 17, 4 ],
-      "lines" : [ "    values:", "      - type: valueSet", "        sourceAcronym: \"VS\"", "        termBaseIri: \"https://example.org/value-sets/colours\"", "        termBaseLabel: \"Colours\"" ]
+      "lines" : [ "    values:", "      - type: term", "        sourceAcronym: \"LOCAL\"", "        termIri: \"https://example.org/terms/red\"", "        termLabel: \"Red\"" ]
     },
     "elementCompactYaml" : {
       "keep" : [ 10, 4 ],
-      "lines" : [ "    values:", "      - type: valueSet", "        sourceAcronym: \"VS\"", "        termBaseIri: \"https://example.org/value-sets/colours\"", "        termBaseLabel: \"Colours\"" ]
+      "lines" : [ "    values:", "      - type: term", "        sourceAcronym: \"LOCAL\"", "        termIri: \"https://example.org/terms/red\"", "        termLabel: \"Red\"" ]
     },
     "elementJsonFromYaml" : [ ],
     "templateJsonFromYaml" : [ ],
@@ -35854,27 +35860,27 @@
     } ],
     "yaml" : {
       "keep" : [ 8, 1 ],
-      "lines" : [ "values:", "  - type: ontology", "    sourceAcronym: \"DOID\"", "    sourceName: \"Disease Ontology\"", "actions:", "  - action: move", "    to: 0", "    termIri: \"http://purl.obolibrary.org/obo/DOID_530\"", "    sourceUri: \"https://data.bioontology.org/ontologies/DOID\"", "    sourceAcronym: \"DOID\"", "    termType: class" ]
+      "lines" : [ "values:", "  - type: ontology", "    sourceAcronym: \"DOID\"", "    sourceName: \"Disease Ontology\"", "actions:", "  - action: move", "    to: 0", "    termIri: \"http://purl.obolibrary.org/obo/DOID_530\"", "    sourceServiceUri: \"https://data.bioontology.org/ontologies/DOID\"", "    sourceAcronym: \"DOID\"" ]
     },
     "compactYaml" : {
       "keep" : [ 5, 1 ],
-      "lines" : [ "values:", "  - type: ontology", "    sourceAcronym: \"DOID\"", "    sourceName: \"Disease Ontology\"", "actions:", "  - action: move", "    to: 0", "    termIri: \"http://purl.obolibrary.org/obo/DOID_530\"", "    sourceUri: \"https://data.bioontology.org/ontologies/DOID\"", "    sourceAcronym: \"DOID\"", "    termType: class" ]
+      "lines" : [ "values:", "  - type: ontology", "    sourceAcronym: \"DOID\"", "    sourceName: \"Disease Ontology\"", "actions:", "  - action: move", "    to: 0", "    termIri: \"http://purl.obolibrary.org/obo/DOID_530\"", "    sourceServiceUri: \"https://data.bioontology.org/ontologies/DOID\"", "    sourceAcronym: \"DOID\"" ]
     },
     "templateYaml" : {
       "keep" : [ 17, 4 ],
-      "lines" : [ "    values:", "      - type: ontology", "        sourceAcronym: \"DOID\"", "        sourceName: \"Disease Ontology\"", "    actions:", "      - action: move", "        to: 0", "        termIri: \"http://purl.obolibrary.org/obo/DOID_530\"", "        sourceUri: \"https://data.bioontology.org/ontologies/DOID\"", "        sourceAcronym: \"DOID\"", "        termType: class" ]
+      "lines" : [ "    values:", "      - type: ontology", "        sourceAcronym: \"DOID\"", "        sourceName: \"Disease Ontology\"", "    actions:", "      - action: move", "        to: 0", "        termIri: \"http://purl.obolibrary.org/obo/DOID_530\"", "        sourceServiceUri: \"https://data.bioontology.org/ontologies/DOID\"", "        sourceAcronym: \"DOID\"" ]
     },
     "templateCompactYaml" : {
       "keep" : [ 10, 4 ],
-      "lines" : [ "    values:", "      - type: ontology", "        sourceAcronym: \"DOID\"", "        sourceName: \"Disease Ontology\"", "    actions:", "      - action: move", "        to: 0", "        termIri: \"http://purl.obolibrary.org/obo/DOID_530\"", "        sourceUri: \"https://data.bioontology.org/ontologies/DOID\"", "        sourceAcronym: \"DOID\"", "        termType: class" ]
+      "lines" : [ "    values:", "      - type: ontology", "        sourceAcronym: \"DOID\"", "        sourceName: \"Disease Ontology\"", "    actions:", "      - action: move", "        to: 0", "        termIri: \"http://purl.obolibrary.org/obo/DOID_530\"", "        sourceServiceUri: \"https://data.bioontology.org/ontologies/DOID\"", "        sourceAcronym: \"DOID\"" ]
     },
     "elementYaml" : {
       "keep" : [ 17, 4 ],
-      "lines" : [ "    values:", "      - type: ontology", "        sourceAcronym: \"DOID\"", "        sourceName: \"Disease Ontology\"", "    actions:", "      - action: move", "        to: 0", "        termIri: \"http://purl.obolibrary.org/obo/DOID_530\"", "        sourceUri: \"https://data.bioontology.org/ontologies/DOID\"", "        sourceAcronym: \"DOID\"", "        termType: class" ]
+      "lines" : [ "    values:", "      - type: ontology", "        sourceAcronym: \"DOID\"", "        sourceName: \"Disease Ontology\"", "    actions:", "      - action: move", "        to: 0", "        termIri: \"http://purl.obolibrary.org/obo/DOID_530\"", "        sourceServiceUri: \"https://data.bioontology.org/ontologies/DOID\"", "        sourceAcronym: \"DOID\"" ]
     },
     "elementCompactYaml" : {
       "keep" : [ 10, 4 ],
-      "lines" : [ "    values:", "      - type: ontology", "        sourceAcronym: \"DOID\"", "        sourceName: \"Disease Ontology\"", "    actions:", "      - action: move", "        to: 0", "        termIri: \"http://purl.obolibrary.org/obo/DOID_530\"", "        sourceUri: \"https://data.bioontology.org/ontologies/DOID\"", "        sourceAcronym: \"DOID\"", "        termType: class" ]
+      "lines" : [ "    values:", "      - type: ontology", "        sourceAcronym: \"DOID\"", "        sourceName: \"Disease Ontology\"", "    actions:", "      - action: move", "        to: 0", "        termIri: \"http://purl.obolibrary.org/obo/DOID_530\"", "        sourceServiceUri: \"https://data.bioontology.org/ontologies/DOID\"", "        sourceAcronym: \"DOID\"" ]
     },
     "elementJsonFromYaml" : [ ],
     "templateJsonFromYaml" : [ ],
@@ -35948,27 +35954,27 @@
     } ],
     "yaml" : {
       "keep" : [ 8, 1 ],
-      "lines" : [ "values:", "  - type: ontology", "    sourceSystem: \"bioportal\"", "    sourceAcronym: \"DOID\"", "    sourceName: \"Disease Ontology\"", "    sourceIri: \"http://purl.obolibrary.org/obo/doid.owl\"", "    version:", "      id: \"e1dc041e5f2a\"", "      effectiveDate: \"2026-07-01\"", "      declaredVersion: \"2026-06-30\"" ]
+      "lines" : [ "values:", "  - type: ontology", "    sourceSystem: \"bioportal\"", "    sourceAcronym: \"DOID\"", "    sourceName: \"Disease Ontology\"", "    sourceIri: \"http://purl.obolibrary.org/obo/doid.owl\"", "    sourceVersion:", "      id: \"e1dc041e5f2a\"", "      effectiveDate: \"2026-07-01\"", "      declaredVersion: \"2026-06-30\"" ]
     },
     "compactYaml" : {
       "keep" : [ 5, 1 ],
-      "lines" : [ "values:", "  - type: ontology", "    sourceSystem: \"bioportal\"", "    sourceAcronym: \"DOID\"", "    sourceName: \"Disease Ontology\"", "    sourceIri: \"http://purl.obolibrary.org/obo/doid.owl\"", "    version:", "      id: \"e1dc041e5f2a\"", "      effectiveDate: \"2026-07-01\"", "      declaredVersion: \"2026-06-30\"" ]
+      "lines" : [ "values:", "  - type: ontology", "    sourceSystem: \"bioportal\"", "    sourceAcronym: \"DOID\"", "    sourceName: \"Disease Ontology\"", "    sourceIri: \"http://purl.obolibrary.org/obo/doid.owl\"", "    sourceVersion:", "      id: \"e1dc041e5f2a\"", "      effectiveDate: \"2026-07-01\"", "      declaredVersion: \"2026-06-30\"" ]
     },
     "templateYaml" : {
       "keep" : [ 17, 4 ],
-      "lines" : [ "    values:", "      - type: ontology", "        sourceSystem: \"bioportal\"", "        sourceAcronym: \"DOID\"", "        sourceName: \"Disease Ontology\"", "        sourceIri: \"http://purl.obolibrary.org/obo/doid.owl\"", "        version:", "          id: \"e1dc041e5f2a\"", "          effectiveDate: \"2026-07-01\"", "          declaredVersion: \"2026-06-30\"" ]
+      "lines" : [ "    values:", "      - type: ontology", "        sourceSystem: \"bioportal\"", "        sourceAcronym: \"DOID\"", "        sourceName: \"Disease Ontology\"", "        sourceIri: \"http://purl.obolibrary.org/obo/doid.owl\"", "        sourceVersion:", "          id: \"e1dc041e5f2a\"", "          effectiveDate: \"2026-07-01\"", "          declaredVersion: \"2026-06-30\"" ]
     },
     "templateCompactYaml" : {
       "keep" : [ 10, 4 ],
-      "lines" : [ "    values:", "      - type: ontology", "        sourceSystem: \"bioportal\"", "        sourceAcronym: \"DOID\"", "        sourceName: \"Disease Ontology\"", "        sourceIri: \"http://purl.obolibrary.org/obo/doid.owl\"", "        version:", "          id: \"e1dc041e5f2a\"", "          effectiveDate: \"2026-07-01\"", "          declaredVersion: \"2026-06-30\"" ]
+      "lines" : [ "    values:", "      - type: ontology", "        sourceSystem: \"bioportal\"", "        sourceAcronym: \"DOID\"", "        sourceName: \"Disease Ontology\"", "        sourceIri: \"http://purl.obolibrary.org/obo/doid.owl\"", "        sourceVersion:", "          id: \"e1dc041e5f2a\"", "          effectiveDate: \"2026-07-01\"", "          declaredVersion: \"2026-06-30\"" ]
     },
     "elementYaml" : {
       "keep" : [ 17, 4 ],
-      "lines" : [ "    values:", "      - type: ontology", "        sourceSystem: \"bioportal\"", "        sourceAcronym: \"DOID\"", "        sourceName: \"Disease Ontology\"", "        sourceIri: \"http://purl.obolibrary.org/obo/doid.owl\"", "        version:", "          id: \"e1dc041e5f2a\"", "          effectiveDate: \"2026-07-01\"", "          declaredVersion: \"2026-06-30\"" ]
+      "lines" : [ "    values:", "      - type: ontology", "        sourceSystem: \"bioportal\"", "        sourceAcronym: \"DOID\"", "        sourceName: \"Disease Ontology\"", "        sourceIri: \"http://purl.obolibrary.org/obo/doid.owl\"", "        sourceVersion:", "          id: \"e1dc041e5f2a\"", "          effectiveDate: \"2026-07-01\"", "          declaredVersion: \"2026-06-30\"" ]
     },
     "elementCompactYaml" : {
       "keep" : [ 10, 4 ],
-      "lines" : [ "    values:", "      - type: ontology", "        sourceSystem: \"bioportal\"", "        sourceAcronym: \"DOID\"", "        sourceName: \"Disease Ontology\"", "        sourceIri: \"http://purl.obolibrary.org/obo/doid.owl\"", "        version:", "          id: \"e1dc041e5f2a\"", "          effectiveDate: \"2026-07-01\"", "          declaredVersion: \"2026-06-30\"" ]
+      "lines" : [ "    values:", "      - type: ontology", "        sourceSystem: \"bioportal\"", "        sourceAcronym: \"DOID\"", "        sourceName: \"Disease Ontology\"", "        sourceIri: \"http://purl.obolibrary.org/obo/doid.owl\"", "        sourceVersion:", "          id: \"e1dc041e5f2a\"", "          effectiveDate: \"2026-07-01\"", "          declaredVersion: \"2026-06-30\"" ]
     },
     "elementJsonFromYaml" : [ ],
     "templateJsonFromYaml" : [ ],
@@ -36051,27 +36057,27 @@
     } ],
     "yaml" : {
       "keep" : [ 8, 1 ],
-      "lines" : [ "values:", "  - type: class", "    sourceSystem: \"bioportal\"", "    sourceAcronym: \"DOID\"", "    sourceIri: \"http://purl.obolibrary.org/obo/doid.owl\"", "    termIri: \"http://purl.obolibrary.org/obo/DOID_530\"", "    termType: class", "    termLabel: \"eyelid disease\"", "    version:", "      id: \"e1dc041e5f2a\"", "      effectiveDate: \"2026-07-01\"", "      declaredVersion: \"2026-06-30\"" ]
+      "lines" : [ "values:", "  - type: term", "    sourceSystem: \"bioportal\"", "    sourceAcronym: \"DOID\"", "    sourceIri: \"http://purl.obolibrary.org/obo/doid.owl\"", "    termIri: \"http://purl.obolibrary.org/obo/DOID_530\"", "    termLabel: \"eyelid disease\"", "    sourceVersion:", "      id: \"e1dc041e5f2a\"", "      effectiveDate: \"2026-07-01\"", "      declaredVersion: \"2026-06-30\"" ]
     },
     "compactYaml" : {
       "keep" : [ 5, 1 ],
-      "lines" : [ "values:", "  - type: class", "    sourceSystem: \"bioportal\"", "    sourceAcronym: \"DOID\"", "    sourceIri: \"http://purl.obolibrary.org/obo/doid.owl\"", "    termIri: \"http://purl.obolibrary.org/obo/DOID_530\"", "    termType: class", "    termLabel: \"eyelid disease\"", "    version:", "      id: \"e1dc041e5f2a\"", "      effectiveDate: \"2026-07-01\"", "      declaredVersion: \"2026-06-30\"" ]
+      "lines" : [ "values:", "  - type: term", "    sourceSystem: \"bioportal\"", "    sourceAcronym: \"DOID\"", "    sourceIri: \"http://purl.obolibrary.org/obo/doid.owl\"", "    termIri: \"http://purl.obolibrary.org/obo/DOID_530\"", "    termLabel: \"eyelid disease\"", "    sourceVersion:", "      id: \"e1dc041e5f2a\"", "      effectiveDate: \"2026-07-01\"", "      declaredVersion: \"2026-06-30\"" ]
     },
     "templateYaml" : {
       "keep" : [ 17, 4 ],
-      "lines" : [ "    values:", "      - type: class", "        sourceSystem: \"bioportal\"", "        sourceAcronym: \"DOID\"", "        sourceIri: \"http://purl.obolibrary.org/obo/doid.owl\"", "        termIri: \"http://purl.obolibrary.org/obo/DOID_530\"", "        termType: class", "        termLabel: \"eyelid disease\"", "        version:", "          id: \"e1dc041e5f2a\"", "          effectiveDate: \"2026-07-01\"", "          declaredVersion: \"2026-06-30\"" ]
+      "lines" : [ "    values:", "      - type: term", "        sourceSystem: \"bioportal\"", "        sourceAcronym: \"DOID\"", "        sourceIri: \"http://purl.obolibrary.org/obo/doid.owl\"", "        termIri: \"http://purl.obolibrary.org/obo/DOID_530\"", "        termLabel: \"eyelid disease\"", "        sourceVersion:", "          id: \"e1dc041e5f2a\"", "          effectiveDate: \"2026-07-01\"", "          declaredVersion: \"2026-06-30\"" ]
     },
     "templateCompactYaml" : {
       "keep" : [ 10, 4 ],
-      "lines" : [ "    values:", "      - type: class", "        sourceSystem: \"bioportal\"", "        sourceAcronym: \"DOID\"", "        sourceIri: \"http://purl.obolibrary.org/obo/doid.owl\"", "        termIri: \"http://purl.obolibrary.org/obo/DOID_530\"", "        termType: class", "        termLabel: \"eyelid disease\"", "        version:", "          id: \"e1dc041e5f2a\"", "          effectiveDate: \"2026-07-01\"", "          declaredVersion: \"2026-06-30\"" ]
+      "lines" : [ "    values:", "      - type: term", "        sourceSystem: \"bioportal\"", "        sourceAcronym: \"DOID\"", "        sourceIri: \"http://purl.obolibrary.org/obo/doid.owl\"", "        termIri: \"http://purl.obolibrary.org/obo/DOID_530\"", "        termLabel: \"eyelid disease\"", "        sourceVersion:", "          id: \"e1dc041e5f2a\"", "          effectiveDate: \"2026-07-01\"", "          declaredVersion: \"2026-06-30\"" ]
     },
     "elementYaml" : {
       "keep" : [ 17, 4 ],
-      "lines" : [ "    values:", "      - type: class", "        sourceSystem: \"bioportal\"", "        sourceAcronym: \"DOID\"", "        sourceIri: \"http://purl.obolibrary.org/obo/doid.owl\"", "        termIri: \"http://purl.obolibrary.org/obo/DOID_530\"", "        termType: class", "        termLabel: \"eyelid disease\"", "        version:", "          id: \"e1dc041e5f2a\"", "          effectiveDate: \"2026-07-01\"", "          declaredVersion: \"2026-06-30\"" ]
+      "lines" : [ "    values:", "      - type: term", "        sourceSystem: \"bioportal\"", "        sourceAcronym: \"DOID\"", "        sourceIri: \"http://purl.obolibrary.org/obo/doid.owl\"", "        termIri: \"http://purl.obolibrary.org/obo/DOID_530\"", "        termLabel: \"eyelid disease\"", "        sourceVersion:", "          id: \"e1dc041e5f2a\"", "          effectiveDate: \"2026-07-01\"", "          declaredVersion: \"2026-06-30\"" ]
     },
     "elementCompactYaml" : {
       "keep" : [ 10, 4 ],
-      "lines" : [ "    values:", "      - type: class", "        sourceSystem: \"bioportal\"", "        sourceAcronym: \"DOID\"", "        sourceIri: \"http://purl.obolibrary.org/obo/doid.owl\"", "        termIri: \"http://purl.obolibrary.org/obo/DOID_530\"", "        termType: class", "        termLabel: \"eyelid disease\"", "        version:", "          id: \"e1dc041e5f2a\"", "          effectiveDate: \"2026-07-01\"", "          declaredVersion: \"2026-06-30\"" ]
+      "lines" : [ "    values:", "      - type: term", "        sourceSystem: \"bioportal\"", "        sourceAcronym: \"DOID\"", "        sourceIri: \"http://purl.obolibrary.org/obo/doid.owl\"", "        termIri: \"http://purl.obolibrary.org/obo/DOID_530\"", "        termLabel: \"eyelid disease\"", "        sourceVersion:", "          id: \"e1dc041e5f2a\"", "          effectiveDate: \"2026-07-01\"", "          declaredVersion: \"2026-06-30\"" ]
     },
     "elementJsonFromYaml" : [ ],
     "templateJsonFromYaml" : [ ],
@@ -36154,27 +36160,27 @@
     } ],
     "yaml" : {
       "keep" : [ 8, 1 ],
-      "lines" : [ "values:", "  - type: branch", "    sourceSystem: \"bioportal\"", "    sourceAcronym: \"DOID\"", "    sourceName: \"DOID\"", "    sourceIri: \"http://purl.obolibrary.org/obo/doid.owl\"", "    termBaseIri: \"http://purl.obolibrary.org/obo/DOID_4\"", "    termBaseLabel: \"disease\"", "    termMaxDepth: 3", "    version:", "      id: \"e1dc041e5f2a\"", "      effectiveDate: \"2026-07-01\"", "      declaredVersion: \"2026-06-30\"" ]
+      "lines" : [ "values:", "  - type: branch", "    sourceSystem: \"bioportal\"", "    sourceAcronym: \"DOID\"", "    sourceName: \"DOID\"", "    sourceIri: \"http://purl.obolibrary.org/obo/doid.owl\"", "    termBaseIri: \"http://purl.obolibrary.org/obo/DOID_4\"", "    termBaseLabel: \"disease\"", "    termMaxDepth: 3", "    sourceVersion:", "      id: \"e1dc041e5f2a\"", "      effectiveDate: \"2026-07-01\"", "      declaredVersion: \"2026-06-30\"" ]
     },
     "compactYaml" : {
       "keep" : [ 5, 1 ],
-      "lines" : [ "values:", "  - type: branch", "    sourceSystem: \"bioportal\"", "    sourceAcronym: \"DOID\"", "    sourceName: \"DOID\"", "    sourceIri: \"http://purl.obolibrary.org/obo/doid.owl\"", "    termBaseIri: \"http://purl.obolibrary.org/obo/DOID_4\"", "    termBaseLabel: \"disease\"", "    termMaxDepth: 3", "    version:", "      id: \"e1dc041e5f2a\"", "      effectiveDate: \"2026-07-01\"", "      declaredVersion: \"2026-06-30\"" ]
+      "lines" : [ "values:", "  - type: branch", "    sourceSystem: \"bioportal\"", "    sourceAcronym: \"DOID\"", "    sourceName: \"DOID\"", "    sourceIri: \"http://purl.obolibrary.org/obo/doid.owl\"", "    termBaseIri: \"http://purl.obolibrary.org/obo/DOID_4\"", "    termBaseLabel: \"disease\"", "    termMaxDepth: 3", "    sourceVersion:", "      id: \"e1dc041e5f2a\"", "      effectiveDate: \"2026-07-01\"", "      declaredVersion: \"2026-06-30\"" ]
     },
     "templateYaml" : {
       "keep" : [ 17, 4 ],
-      "lines" : [ "    values:", "      - type: branch", "        sourceSystem: \"bioportal\"", "        sourceAcronym: \"DOID\"", "        sourceName: \"DOID\"", "        sourceIri: \"http://purl.obolibrary.org/obo/doid.owl\"", "        termBaseIri: \"http://purl.obolibrary.org/obo/DOID_4\"", "        termBaseLabel: \"disease\"", "        termMaxDepth: 3", "        version:", "          id: \"e1dc041e5f2a\"", "          effectiveDate: \"2026-07-01\"", "          declaredVersion: \"2026-06-30\"" ]
+      "lines" : [ "    values:", "      - type: branch", "        sourceSystem: \"bioportal\"", "        sourceAcronym: \"DOID\"", "        sourceName: \"DOID\"", "        sourceIri: \"http://purl.obolibrary.org/obo/doid.owl\"", "        termBaseIri: \"http://purl.obolibrary.org/obo/DOID_4\"", "        termBaseLabel: \"disease\"", "        termMaxDepth: 3", "        sourceVersion:", "          id: \"e1dc041e5f2a\"", "          effectiveDate: \"2026-07-01\"", "          declaredVersion: \"2026-06-30\"" ]
     },
     "templateCompactYaml" : {
       "keep" : [ 10, 4 ],
-      "lines" : [ "    values:", "      - type: branch", "        sourceSystem: \"bioportal\"", "        sourceAcronym: \"DOID\"", "        sourceName: \"DOID\"", "        sourceIri: \"http://purl.obolibrary.org/obo/doid.owl\"", "        termBaseIri: \"http://purl.obolibrary.org/obo/DOID_4\"", "        termBaseLabel: \"disease\"", "        termMaxDepth: 3", "        version:", "          id: \"e1dc041e5f2a\"", "          effectiveDate: \"2026-07-01\"", "          declaredVersion: \"2026-06-30\"" ]
+      "lines" : [ "    values:", "      - type: branch", "        sourceSystem: \"bioportal\"", "        sourceAcronym: \"DOID\"", "        sourceName: \"DOID\"", "        sourceIri: \"http://purl.obolibrary.org/obo/doid.owl\"", "        termBaseIri: \"http://purl.obolibrary.org/obo/DOID_4\"", "        termBaseLabel: \"disease\"", "        termMaxDepth: 3", "        sourceVersion:", "          id: \"e1dc041e5f2a\"", "          effectiveDate: \"2026-07-01\"", "          declaredVersion: \"2026-06-30\"" ]
     },
     "elementYaml" : {
       "keep" : [ 17, 4 ],
-      "lines" : [ "    values:", "      - type: branch", "        sourceSystem: \"bioportal\"", "        sourceAcronym: \"DOID\"", "        sourceName: \"DOID\"", "        sourceIri: \"http://purl.obolibrary.org/obo/doid.owl\"", "        termBaseIri: \"http://purl.obolibrary.org/obo/DOID_4\"", "        termBaseLabel: \"disease\"", "        termMaxDepth: 3", "        version:", "          id: \"e1dc041e5f2a\"", "          effectiveDate: \"2026-07-01\"", "          declaredVersion: \"2026-06-30\"" ]
+      "lines" : [ "    values:", "      - type: branch", "        sourceSystem: \"bioportal\"", "        sourceAcronym: \"DOID\"", "        sourceName: \"DOID\"", "        sourceIri: \"http://purl.obolibrary.org/obo/doid.owl\"", "        termBaseIri: \"http://purl.obolibrary.org/obo/DOID_4\"", "        termBaseLabel: \"disease\"", "        termMaxDepth: 3", "        sourceVersion:", "          id: \"e1dc041e5f2a\"", "          effectiveDate: \"2026-07-01\"", "          declaredVersion: \"2026-06-30\"" ]
     },
     "elementCompactYaml" : {
       "keep" : [ 10, 4 ],
-      "lines" : [ "    values:", "      - type: branch", "        sourceSystem: \"bioportal\"", "        sourceAcronym: \"DOID\"", "        sourceName: \"DOID\"", "        sourceIri: \"http://purl.obolibrary.org/obo/doid.owl\"", "        termBaseIri: \"http://purl.obolibrary.org/obo/DOID_4\"", "        termBaseLabel: \"disease\"", "        termMaxDepth: 3", "        version:", "          id: \"e1dc041e5f2a\"", "          effectiveDate: \"2026-07-01\"", "          declaredVersion: \"2026-06-30\"" ]
+      "lines" : [ "    values:", "      - type: branch", "        sourceSystem: \"bioportal\"", "        sourceAcronym: \"DOID\"", "        sourceName: \"DOID\"", "        sourceIri: \"http://purl.obolibrary.org/obo/doid.owl\"", "        termBaseIri: \"http://purl.obolibrary.org/obo/DOID_4\"", "        termBaseLabel: \"disease\"", "        termMaxDepth: 3", "        sourceVersion:", "          id: \"e1dc041e5f2a\"", "          effectiveDate: \"2026-07-01\"", "          declaredVersion: \"2026-06-30\"" ]
     },
     "elementJsonFromYaml" : [ ],
     "templateJsonFromYaml" : [ ],
@@ -36201,16 +36207,18 @@
       "set" : null
     } ]
   }, {
-    "id" : "controlledTerm/valueSet-version-full",
+    "id" : "controlledTerm/localTerm-version-full",
     "type" : "controlledTerm",
-    "feature" : "valueSet-version-full",
+    "feature" : "localTerm-version-full",
     "json" : [ {
-      "at" : [ "_valueConstraints", "valueSets" ],
+      "at" : [ "_valueConstraints", "classes" ],
       "set" : [ {
-        "uri" : "https://example.org/value-sets/colours",
-        "vsCollection" : "VS",
-        "name" : "Colours",
-        "iri" : "https://example.org/vocabularies/VS",
+        "uri" : "https://example.org/terms/red",
+        "source" : "LOCAL",
+        "label" : "Red",
+        "prefLabel" : "Red",
+        "type" : "Value",
+        "iri" : "https://example.org/vocabularies/local",
         "sourceSystem" : "bioportal",
         "version" : {
           "id" : "e1dc041e5f2a",
@@ -36220,12 +36228,14 @@
       } ]
     } ],
     "templateJson" : [ {
-      "at" : [ "properties", "property-key", "_valueConstraints", "valueSets" ],
+      "at" : [ "properties", "property-key", "_valueConstraints", "classes" ],
       "set" : [ {
-        "uri" : "https://example.org/value-sets/colours",
-        "vsCollection" : "VS",
-        "name" : "Colours",
-        "iri" : "https://example.org/vocabularies/VS",
+        "uri" : "https://example.org/terms/red",
+        "source" : "LOCAL",
+        "label" : "Red",
+        "prefLabel" : "Red",
+        "type" : "Value",
+        "iri" : "https://example.org/vocabularies/local",
         "sourceSystem" : "bioportal",
         "version" : {
           "id" : "e1dc041e5f2a",
@@ -36235,12 +36245,14 @@
       } ]
     } ],
     "elementJson" : [ {
-      "at" : [ "properties", "property-key", "_valueConstraints", "valueSets" ],
+      "at" : [ "properties", "property-key", "_valueConstraints", "classes" ],
       "set" : [ {
-        "uri" : "https://example.org/value-sets/colours",
-        "vsCollection" : "VS",
-        "name" : "Colours",
-        "iri" : "https://example.org/vocabularies/VS",
+        "uri" : "https://example.org/terms/red",
+        "source" : "LOCAL",
+        "label" : "Red",
+        "prefLabel" : "Red",
+        "type" : "Value",
+        "iri" : "https://example.org/vocabularies/local",
         "sourceSystem" : "bioportal",
         "version" : {
           "id" : "e1dc041e5f2a",
@@ -36251,27 +36263,27 @@
     } ],
     "yaml" : {
       "keep" : [ 8, 1 ],
-      "lines" : [ "values:", "  - type: valueSet", "    sourceSystem: \"bioportal\"", "    sourceAcronym: \"VS\"", "    sourceIri: \"https://example.org/vocabularies/VS\"", "    termBaseIri: \"https://example.org/value-sets/colours\"", "    termBaseLabel: \"Colours\"", "    version:", "      id: \"e1dc041e5f2a\"", "      effectiveDate: \"2026-07-01\"", "      declaredVersion: \"2026-06-30\"" ]
+      "lines" : [ "values:", "  - type: term", "    sourceSystem: \"bioportal\"", "    sourceAcronym: \"LOCAL\"", "    sourceIri: \"https://example.org/vocabularies/local\"", "    termIri: \"https://example.org/terms/red\"", "    termLabel: \"Red\"", "    sourceVersion:", "      id: \"e1dc041e5f2a\"", "      effectiveDate: \"2026-07-01\"", "      declaredVersion: \"2026-06-30\"" ]
     },
     "compactYaml" : {
       "keep" : [ 5, 1 ],
-      "lines" : [ "values:", "  - type: valueSet", "    sourceSystem: \"bioportal\"", "    sourceAcronym: \"VS\"", "    sourceIri: \"https://example.org/vocabularies/VS\"", "    termBaseIri: \"https://example.org/value-sets/colours\"", "    termBaseLabel: \"Colours\"", "    version:", "      id: \"e1dc041e5f2a\"", "      effectiveDate: \"2026-07-01\"", "      declaredVersion: \"2026-06-30\"" ]
+      "lines" : [ "values:", "  - type: term", "    sourceSystem: \"bioportal\"", "    sourceAcronym: \"LOCAL\"", "    sourceIri: \"https://example.org/vocabularies/local\"", "    termIri: \"https://example.org/terms/red\"", "    termLabel: \"Red\"", "    sourceVersion:", "      id: \"e1dc041e5f2a\"", "      effectiveDate: \"2026-07-01\"", "      declaredVersion: \"2026-06-30\"" ]
     },
     "templateYaml" : {
       "keep" : [ 17, 4 ],
-      "lines" : [ "    values:", "      - type: valueSet", "        sourceSystem: \"bioportal\"", "        sourceAcronym: \"VS\"", "        sourceIri: \"https://example.org/vocabularies/VS\"", "        termBaseIri: \"https://example.org/value-sets/colours\"", "        termBaseLabel: \"Colours\"", "        version:", "          id: \"e1dc041e5f2a\"", "          effectiveDate: \"2026-07-01\"", "          declaredVersion: \"2026-06-30\"" ]
+      "lines" : [ "    values:", "      - type: term", "        sourceSystem: \"bioportal\"", "        sourceAcronym: \"LOCAL\"", "        sourceIri: \"https://example.org/vocabularies/local\"", "        termIri: \"https://example.org/terms/red\"", "        termLabel: \"Red\"", "        sourceVersion:", "          id: \"e1dc041e5f2a\"", "          effectiveDate: \"2026-07-01\"", "          declaredVersion: \"2026-06-30\"" ]
     },
     "templateCompactYaml" : {
       "keep" : [ 10, 4 ],
-      "lines" : [ "    values:", "      - type: valueSet", "        sourceSystem: \"bioportal\"", "        sourceAcronym: \"VS\"", "        sourceIri: \"https://example.org/vocabularies/VS\"", "        termBaseIri: \"https://example.org/value-sets/colours\"", "        termBaseLabel: \"Colours\"", "        version:", "          id: \"e1dc041e5f2a\"", "          effectiveDate: \"2026-07-01\"", "          declaredVersion: \"2026-06-30\"" ]
+      "lines" : [ "    values:", "      - type: term", "        sourceSystem: \"bioportal\"", "        sourceAcronym: \"LOCAL\"", "        sourceIri: \"https://example.org/vocabularies/local\"", "        termIri: \"https://example.org/terms/red\"", "        termLabel: \"Red\"", "        sourceVersion:", "          id: \"e1dc041e5f2a\"", "          effectiveDate: \"2026-07-01\"", "          declaredVersion: \"2026-06-30\"" ]
     },
     "elementYaml" : {
       "keep" : [ 17, 4 ],
-      "lines" : [ "    values:", "      - type: valueSet", "        sourceSystem: \"bioportal\"", "        sourceAcronym: \"VS\"", "        sourceIri: \"https://example.org/vocabularies/VS\"", "        termBaseIri: \"https://example.org/value-sets/colours\"", "        termBaseLabel: \"Colours\"", "        version:", "          id: \"e1dc041e5f2a\"", "          effectiveDate: \"2026-07-01\"", "          declaredVersion: \"2026-06-30\"" ]
+      "lines" : [ "    values:", "      - type: term", "        sourceSystem: \"bioportal\"", "        sourceAcronym: \"LOCAL\"", "        sourceIri: \"https://example.org/vocabularies/local\"", "        termIri: \"https://example.org/terms/red\"", "        termLabel: \"Red\"", "        sourceVersion:", "          id: \"e1dc041e5f2a\"", "          effectiveDate: \"2026-07-01\"", "          declaredVersion: \"2026-06-30\"" ]
     },
     "elementCompactYaml" : {
       "keep" : [ 10, 4 ],
-      "lines" : [ "    values:", "      - type: valueSet", "        sourceSystem: \"bioportal\"", "        sourceAcronym: \"VS\"", "        sourceIri: \"https://example.org/vocabularies/VS\"", "        termBaseIri: \"https://example.org/value-sets/colours\"", "        termBaseLabel: \"Colours\"", "        version:", "          id: \"e1dc041e5f2a\"", "          effectiveDate: \"2026-07-01\"", "          declaredVersion: \"2026-06-30\"" ]
+      "lines" : [ "    values:", "      - type: term", "        sourceSystem: \"bioportal\"", "        sourceAcronym: \"LOCAL\"", "        sourceIri: \"https://example.org/vocabularies/local\"", "        termIri: \"https://example.org/terms/red\"", "        termLabel: \"Red\"", "        sourceVersion:", "          id: \"e1dc041e5f2a\"", "          effectiveDate: \"2026-07-01\"", "          declaredVersion: \"2026-06-30\"" ]
     },
     "elementJsonFromYaml" : [ ],
     "templateJsonFromYaml" : [ ],
@@ -36418,27 +36430,27 @@
     } ],
     "yaml" : {
       "keep" : [ 8, 1 ],
-      "lines" : [ "values:", "  - type: ontology", "    sourceSystem: \"bioportal\"", "    sourceAcronym: \"DOID\"", "    sourceName: \"Disease Ontology\"", "    sourceIri: \"http://purl.obolibrary.org/obo/doid.owl\"", "    version:", "      id: \"e1dc041e5f2a\"" ]
+      "lines" : [ "values:", "  - type: ontology", "    sourceSystem: \"bioportal\"", "    sourceAcronym: \"DOID\"", "    sourceName: \"Disease Ontology\"", "    sourceIri: \"http://purl.obolibrary.org/obo/doid.owl\"", "    sourceVersion:", "      id: \"e1dc041e5f2a\"" ]
     },
     "compactYaml" : {
       "keep" : [ 5, 1 ],
-      "lines" : [ "values:", "  - type: ontology", "    sourceSystem: \"bioportal\"", "    sourceAcronym: \"DOID\"", "    sourceName: \"Disease Ontology\"", "    sourceIri: \"http://purl.obolibrary.org/obo/doid.owl\"", "    version:", "      id: \"e1dc041e5f2a\"" ]
+      "lines" : [ "values:", "  - type: ontology", "    sourceSystem: \"bioportal\"", "    sourceAcronym: \"DOID\"", "    sourceName: \"Disease Ontology\"", "    sourceIri: \"http://purl.obolibrary.org/obo/doid.owl\"", "    sourceVersion:", "      id: \"e1dc041e5f2a\"" ]
     },
     "templateYaml" : {
       "keep" : [ 17, 4 ],
-      "lines" : [ "    values:", "      - type: ontology", "        sourceSystem: \"bioportal\"", "        sourceAcronym: \"DOID\"", "        sourceName: \"Disease Ontology\"", "        sourceIri: \"http://purl.obolibrary.org/obo/doid.owl\"", "        version:", "          id: \"e1dc041e5f2a\"" ]
+      "lines" : [ "    values:", "      - type: ontology", "        sourceSystem: \"bioportal\"", "        sourceAcronym: \"DOID\"", "        sourceName: \"Disease Ontology\"", "        sourceIri: \"http://purl.obolibrary.org/obo/doid.owl\"", "        sourceVersion:", "          id: \"e1dc041e5f2a\"" ]
     },
     "templateCompactYaml" : {
       "keep" : [ 10, 4 ],
-      "lines" : [ "    values:", "      - type: ontology", "        sourceSystem: \"bioportal\"", "        sourceAcronym: \"DOID\"", "        sourceName: \"Disease Ontology\"", "        sourceIri: \"http://purl.obolibrary.org/obo/doid.owl\"", "        version:", "          id: \"e1dc041e5f2a\"" ]
+      "lines" : [ "    values:", "      - type: ontology", "        sourceSystem: \"bioportal\"", "        sourceAcronym: \"DOID\"", "        sourceName: \"Disease Ontology\"", "        sourceIri: \"http://purl.obolibrary.org/obo/doid.owl\"", "        sourceVersion:", "          id: \"e1dc041e5f2a\"" ]
     },
     "elementYaml" : {
       "keep" : [ 17, 4 ],
-      "lines" : [ "    values:", "      - type: ontology", "        sourceSystem: \"bioportal\"", "        sourceAcronym: \"DOID\"", "        sourceName: \"Disease Ontology\"", "        sourceIri: \"http://purl.obolibrary.org/obo/doid.owl\"", "        version:", "          id: \"e1dc041e5f2a\"" ]
+      "lines" : [ "    values:", "      - type: ontology", "        sourceSystem: \"bioportal\"", "        sourceAcronym: \"DOID\"", "        sourceName: \"Disease Ontology\"", "        sourceIri: \"http://purl.obolibrary.org/obo/doid.owl\"", "        sourceVersion:", "          id: \"e1dc041e5f2a\"" ]
     },
     "elementCompactYaml" : {
       "keep" : [ 10, 4 ],
-      "lines" : [ "    values:", "      - type: ontology", "        sourceSystem: \"bioportal\"", "        sourceAcronym: \"DOID\"", "        sourceName: \"Disease Ontology\"", "        sourceIri: \"http://purl.obolibrary.org/obo/doid.owl\"", "        version:", "          id: \"e1dc041e5f2a\"" ]
+      "lines" : [ "    values:", "      - type: ontology", "        sourceSystem: \"bioportal\"", "        sourceAcronym: \"DOID\"", "        sourceName: \"Disease Ontology\"", "        sourceIri: \"http://purl.obolibrary.org/obo/doid.owl\"", "        sourceVersion:", "          id: \"e1dc041e5f2a\"" ]
     },
     "elementJsonFromYaml" : [ ],
     "templateJsonFromYaml" : [ ],
@@ -36509,27 +36521,27 @@
     } ],
     "yaml" : {
       "keep" : [ 8, 1 ],
-      "lines" : [ "values:", "  - type: ontology", "    sourceSystem: \"bioportal\"", "    sourceAcronym: \"DOID\"", "    sourceName: \"Disease Ontology\"", "    sourceIri: \"http://purl.obolibrary.org/obo/doid.owl\"", "    version:", "      id: \"e1dc041e5f2a\"", "      effectiveDate: \"2026-07-01\"" ]
+      "lines" : [ "values:", "  - type: ontology", "    sourceSystem: \"bioportal\"", "    sourceAcronym: \"DOID\"", "    sourceName: \"Disease Ontology\"", "    sourceIri: \"http://purl.obolibrary.org/obo/doid.owl\"", "    sourceVersion:", "      id: \"e1dc041e5f2a\"", "      effectiveDate: \"2026-07-01\"" ]
     },
     "compactYaml" : {
       "keep" : [ 5, 1 ],
-      "lines" : [ "values:", "  - type: ontology", "    sourceSystem: \"bioportal\"", "    sourceAcronym: \"DOID\"", "    sourceName: \"Disease Ontology\"", "    sourceIri: \"http://purl.obolibrary.org/obo/doid.owl\"", "    version:", "      id: \"e1dc041e5f2a\"", "      effectiveDate: \"2026-07-01\"" ]
+      "lines" : [ "values:", "  - type: ontology", "    sourceSystem: \"bioportal\"", "    sourceAcronym: \"DOID\"", "    sourceName: \"Disease Ontology\"", "    sourceIri: \"http://purl.obolibrary.org/obo/doid.owl\"", "    sourceVersion:", "      id: \"e1dc041e5f2a\"", "      effectiveDate: \"2026-07-01\"" ]
     },
     "templateYaml" : {
       "keep" : [ 17, 4 ],
-      "lines" : [ "    values:", "      - type: ontology", "        sourceSystem: \"bioportal\"", "        sourceAcronym: \"DOID\"", "        sourceName: \"Disease Ontology\"", "        sourceIri: \"http://purl.obolibrary.org/obo/doid.owl\"", "        version:", "          id: \"e1dc041e5f2a\"", "          effectiveDate: \"2026-07-01\"" ]
+      "lines" : [ "    values:", "      - type: ontology", "        sourceSystem: \"bioportal\"", "        sourceAcronym: \"DOID\"", "        sourceName: \"Disease Ontology\"", "        sourceIri: \"http://purl.obolibrary.org/obo/doid.owl\"", "        sourceVersion:", "          id: \"e1dc041e5f2a\"", "          effectiveDate: \"2026-07-01\"" ]
     },
     "templateCompactYaml" : {
       "keep" : [ 10, 4 ],
-      "lines" : [ "    values:", "      - type: ontology", "        sourceSystem: \"bioportal\"", "        sourceAcronym: \"DOID\"", "        sourceName: \"Disease Ontology\"", "        sourceIri: \"http://purl.obolibrary.org/obo/doid.owl\"", "        version:", "          id: \"e1dc041e5f2a\"", "          effectiveDate: \"2026-07-01\"" ]
+      "lines" : [ "    values:", "      - type: ontology", "        sourceSystem: \"bioportal\"", "        sourceAcronym: \"DOID\"", "        sourceName: \"Disease Ontology\"", "        sourceIri: \"http://purl.obolibrary.org/obo/doid.owl\"", "        sourceVersion:", "          id: \"e1dc041e5f2a\"", "          effectiveDate: \"2026-07-01\"" ]
     },
     "elementYaml" : {
       "keep" : [ 17, 4 ],
-      "lines" : [ "    values:", "      - type: ontology", "        sourceSystem: \"bioportal\"", "        sourceAcronym: \"DOID\"", "        sourceName: \"Disease Ontology\"", "        sourceIri: \"http://purl.obolibrary.org/obo/doid.owl\"", "        version:", "          id: \"e1dc041e5f2a\"", "          effectiveDate: \"2026-07-01\"" ]
+      "lines" : [ "    values:", "      - type: ontology", "        sourceSystem: \"bioportal\"", "        sourceAcronym: \"DOID\"", "        sourceName: \"Disease Ontology\"", "        sourceIri: \"http://purl.obolibrary.org/obo/doid.owl\"", "        sourceVersion:", "          id: \"e1dc041e5f2a\"", "          effectiveDate: \"2026-07-01\"" ]
     },
     "elementCompactYaml" : {
       "keep" : [ 10, 4 ],
-      "lines" : [ "    values:", "      - type: ontology", "        sourceSystem: \"bioportal\"", "        sourceAcronym: \"DOID\"", "        sourceName: \"Disease Ontology\"", "        sourceIri: \"http://purl.obolibrary.org/obo/doid.owl\"", "        version:", "          id: \"e1dc041e5f2a\"", "          effectiveDate: \"2026-07-01\"" ]
+      "lines" : [ "    values:", "      - type: ontology", "        sourceSystem: \"bioportal\"", "        sourceAcronym: \"DOID\"", "        sourceName: \"Disease Ontology\"", "        sourceIri: \"http://purl.obolibrary.org/obo/doid.owl\"", "        sourceVersion:", "          id: \"e1dc041e5f2a\"", "          effectiveDate: \"2026-07-01\"" ]
     },
     "elementJsonFromYaml" : [ ],
     "templateJsonFromYaml" : [ ],
@@ -36600,27 +36612,27 @@
     } ],
     "yaml" : {
       "keep" : [ 8, 1 ],
-      "lines" : [ "values:", "  - type: ontology", "    sourceSystem: \"bioportal\"", "    sourceAcronym: \"DOID\"", "    sourceName: \"Disease Ontology\"", "    sourceIri: \"http://purl.obolibrary.org/obo/doid.owl\"", "    version:", "      id: \"e1dc041e5f2a\"", "      declaredVersion: \"2026-06-30\"" ]
+      "lines" : [ "values:", "  - type: ontology", "    sourceSystem: \"bioportal\"", "    sourceAcronym: \"DOID\"", "    sourceName: \"Disease Ontology\"", "    sourceIri: \"http://purl.obolibrary.org/obo/doid.owl\"", "    sourceVersion:", "      id: \"e1dc041e5f2a\"", "      declaredVersion: \"2026-06-30\"" ]
     },
     "compactYaml" : {
       "keep" : [ 5, 1 ],
-      "lines" : [ "values:", "  - type: ontology", "    sourceSystem: \"bioportal\"", "    sourceAcronym: \"DOID\"", "    sourceName: \"Disease Ontology\"", "    sourceIri: \"http://purl.obolibrary.org/obo/doid.owl\"", "    version:", "      id: \"e1dc041e5f2a\"", "      declaredVersion: \"2026-06-30\"" ]
+      "lines" : [ "values:", "  - type: ontology", "    sourceSystem: \"bioportal\"", "    sourceAcronym: \"DOID\"", "    sourceName: \"Disease Ontology\"", "    sourceIri: \"http://purl.obolibrary.org/obo/doid.owl\"", "    sourceVersion:", "      id: \"e1dc041e5f2a\"", "      declaredVersion: \"2026-06-30\"" ]
     },
     "templateYaml" : {
       "keep" : [ 17, 4 ],
-      "lines" : [ "    values:", "      - type: ontology", "        sourceSystem: \"bioportal\"", "        sourceAcronym: \"DOID\"", "        sourceName: \"Disease Ontology\"", "        sourceIri: \"http://purl.obolibrary.org/obo/doid.owl\"", "        version:", "          id: \"e1dc041e5f2a\"", "          declaredVersion: \"2026-06-30\"" ]
+      "lines" : [ "    values:", "      - type: ontology", "        sourceSystem: \"bioportal\"", "        sourceAcronym: \"DOID\"", "        sourceName: \"Disease Ontology\"", "        sourceIri: \"http://purl.obolibrary.org/obo/doid.owl\"", "        sourceVersion:", "          id: \"e1dc041e5f2a\"", "          declaredVersion: \"2026-06-30\"" ]
     },
     "templateCompactYaml" : {
       "keep" : [ 10, 4 ],
-      "lines" : [ "    values:", "      - type: ontology", "        sourceSystem: \"bioportal\"", "        sourceAcronym: \"DOID\"", "        sourceName: \"Disease Ontology\"", "        sourceIri: \"http://purl.obolibrary.org/obo/doid.owl\"", "        version:", "          id: \"e1dc041e5f2a\"", "          declaredVersion: \"2026-06-30\"" ]
+      "lines" : [ "    values:", "      - type: ontology", "        sourceSystem: \"bioportal\"", "        sourceAcronym: \"DOID\"", "        sourceName: \"Disease Ontology\"", "        sourceIri: \"http://purl.obolibrary.org/obo/doid.owl\"", "        sourceVersion:", "          id: \"e1dc041e5f2a\"", "          declaredVersion: \"2026-06-30\"" ]
     },
     "elementYaml" : {
       "keep" : [ 17, 4 ],
-      "lines" : [ "    values:", "      - type: ontology", "        sourceSystem: \"bioportal\"", "        sourceAcronym: \"DOID\"", "        sourceName: \"Disease Ontology\"", "        sourceIri: \"http://purl.obolibrary.org/obo/doid.owl\"", "        version:", "          id: \"e1dc041e5f2a\"", "          declaredVersion: \"2026-06-30\"" ]
+      "lines" : [ "    values:", "      - type: ontology", "        sourceSystem: \"bioportal\"", "        sourceAcronym: \"DOID\"", "        sourceName: \"Disease Ontology\"", "        sourceIri: \"http://purl.obolibrary.org/obo/doid.owl\"", "        sourceVersion:", "          id: \"e1dc041e5f2a\"", "          declaredVersion: \"2026-06-30\"" ]
     },
     "elementCompactYaml" : {
       "keep" : [ 10, 4 ],
-      "lines" : [ "    values:", "      - type: ontology", "        sourceSystem: \"bioportal\"", "        sourceAcronym: \"DOID\"", "        sourceName: \"Disease Ontology\"", "        sourceIri: \"http://purl.obolibrary.org/obo/doid.owl\"", "        version:", "          id: \"e1dc041e5f2a\"", "          declaredVersion: \"2026-06-30\"" ]
+      "lines" : [ "    values:", "      - type: ontology", "        sourceSystem: \"bioportal\"", "        sourceAcronym: \"DOID\"", "        sourceName: \"Disease Ontology\"", "        sourceIri: \"http://purl.obolibrary.org/obo/doid.owl\"", "        sourceVersion:", "          id: \"e1dc041e5f2a\"", "          declaredVersion: \"2026-06-30\"" ]
     },
     "elementJsonFromYaml" : [ ],
     "templateJsonFromYaml" : [ ],
@@ -57261,7 +57273,7 @@
     } ],
     "yaml" : {
       "keep" : [ 14, 1 ],
-      "lines" : [ "    version: \"latest\"" ]
+      "lines" : [ "    sourceVersion: \"latest\"" ]
     }
   }, {
     "id" : "controlledTerm/ontology-version-empty-object",
@@ -57279,10 +57291,17 @@
         "sourceSystem" : "bioportal",
         "version" : { }
       } ]
-    } ],
+    } ]
+  }, {
+    "id" : "controlledTerm/ontology-version-empty-object-yaml",
+    "type" : "controlledTerm",
+    "feature" : "ontology-version-empty-object-yaml",
+    "against" : "controlledTerm/ontology-version-id",
+    "refused" : true,
+    "mentioning" : "sourceVersion",
     "yaml" : {
       "keep" : [ 14, 1 ],
-      "lines" : [ "    version: {}" ]
+      "lines" : [ "    sourceVersion: {}" ]
     }
   }, {
     "id" : "controlledTerm/ontology-version-empty-id",
@@ -57302,7 +57321,14 @@
           "id" : ""
         }
       } ]
-    } ],
+    } ]
+  }, {
+    "id" : "controlledTerm/ontology-version-empty-id-yaml",
+    "type" : "controlledTerm",
+    "feature" : "ontology-version-empty-id-yaml",
+    "against" : "controlledTerm/ontology-version-id",
+    "refused" : true,
+    "mentioning" : "sourceVersion",
     "yaml" : {
       "keep" : [ 15, 1 ],
       "lines" : [ "      id: \"\"" ]
@@ -57325,7 +57351,14 @@
           "id" : "   "
         }
       } ]
-    } ],
+    } ]
+  }, {
+    "id" : "controlledTerm/ontology-version-blank-id-yaml",
+    "type" : "controlledTerm",
+    "feature" : "ontology-version-blank-id-yaml",
+    "against" : "controlledTerm/ontology-version-id",
+    "refused" : true,
+    "mentioning" : "sourceVersion",
     "yaml" : {
       "keep" : [ 15, 1 ],
       "lines" : [ "      id: \"   \"" ]
@@ -59564,7 +59597,7 @@
     "refused" : true,
     "mentioning" : "sourceIri",
     "yaml" : {
-      "keep" : [ 14, 1 ],
+      "keep" : [ 13, 1 ],
       "lines" : [ "    sourceIri: \"\"" ]
     }
   }, {
@@ -59579,10 +59612,10 @@
       "lines" : [ "    sourceIri: \"\"" ]
     }
   }, {
-    "id" : "controlledTerm/valueSet-iri-empty-yaml",
+    "id" : "controlledTerm/localTerm-iri-empty-yaml",
     "type" : "controlledTerm",
-    "feature" : "valueSet-iri-empty-yaml",
-    "against" : "controlledTerm/valueSet",
+    "feature" : "localTerm-iri-empty-yaml",
+    "against" : "controlledTerm/localTerm",
     "refused" : true,
     "mentioning" : "sourceIri",
     "yaml" : {
@@ -59595,10 +59628,10 @@
     "feature" : "action-iri-empty-yaml",
     "against" : "controlledTerm/actions",
     "refused" : true,
-    "mentioning" : "sourceUri",
+    "mentioning" : "sourceServiceUri",
     "yaml" : {
-      "keep" : [ 16, 3 ],
-      "lines" : [ "    sourceUri: \"\"" ]
+      "keep" : [ 16, 2 ],
+      "lines" : [ "    sourceServiceUri: \"\"" ]
     }
   }, {
     "id" : "controlledTerm/action-iri-absent-yaml",
@@ -59607,7 +59640,7 @@
     "against" : "controlledTerm/actions",
     "refused" : true,
     "yaml" : {
-      "keep" : [ 16, 3 ],
+      "keep" : [ 16, 2 ],
       "lines" : [ ]
     }
   }, {

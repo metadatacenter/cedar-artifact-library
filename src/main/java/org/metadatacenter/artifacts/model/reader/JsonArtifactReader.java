@@ -459,7 +459,7 @@ public class JsonArtifactReader implements ArtifactReader<ObjectNode> {
     boolean composed = valueConstraints.orElse(null) instanceof ControlledTermValueConstraints coded
         && coded.isComposed();
     Optional<ValueConstraints> unboundConstraints = composed
-        ? Optional.of(ControlledTermValueConstraints.create(List.of(), List.of(), List.of(), List.of(),
+        ? Optional.of(ControlledTermValueConstraints.create(List.of(), List.of(), List.of(),
             Optional.empty(), List.of(), false, false, false))
         : valueConstraints;
     FieldSchemaArtifact field = FieldSchemaArtifact.create(internalName, internalDescription, jsonLdContext,

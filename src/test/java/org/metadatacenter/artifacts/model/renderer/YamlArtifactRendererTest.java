@@ -323,9 +323,8 @@ public class YamlArtifactRendererTest {
     actionRendering.put(ACTION, actionType.toString());
     actionRendering.put(ACTION_TO, actionTo);
     actionRendering.put(TERM_IRI, actionTermUri);
-    actionRendering.put(SOURCE_URI, actionSourceIri);
+    actionRendering.put(SOURCE_SERVICE_URI, actionSourceIri);
     actionRendering.put(SOURCE_ACRONYM, actionSourceAcronym);
-    actionRendering.put(TERM_TYPE, "class");
 
     expectedActionsRendering.add(actionRendering);
 
@@ -578,10 +577,9 @@ public class YamlArtifactRendererTest {
             description: ${description}
             datatype: iri
             values:
-              - type: class
+              - type: term
                 sourceAcronym: ${classSource}
                 termIri: ${classUri}
-                termType: class
                 termLabel: ${classPrefLabel}
                 termDisplayLabel: ${classLabel}
         """
@@ -727,7 +725,6 @@ public class YamlArtifactRendererTest {
     String actualYaml = mapper.writeValueAsString(actualRendering);
     assertEquals(expectedYaml, actualYaml);
   }
-
 
   @Test
   public void testRenderTemplateInstanceWithSingleInstanceControlledTermField() throws JsonProcessingException {
@@ -1252,24 +1249,6 @@ public class YamlArtifactRendererTest {
     // The ontology's backend URL is derivable from the acronym, so it is no longer a YAML key.
   }
 
-  @Test
-  public void testRenderControlledTermFieldWithValueSetConstraint() {
-    URI vsUri = java.net.URI.create("https://purl.humanatlas.io/vocab/hravs#HRAVS_1000161");
-    ControlledTermField field = ControlledTermField.builder().withName("AreaUnit")
-        .withValueSetValueConstraint(vsUri, "HRAVS", "Area unit", 40).build();
-
-    YamlArtifactRenderer renderer = new YamlArtifactRenderer(false);
-    LinkedHashMap<String, Object> rendering = renderer.renderFieldSchemaArtifact(field);
-    List<LinkedHashMap<String, Object>> values = valuesOf(rendering);
-
-    assertEquals(1, values.size());
-    assertEquals(VALUE_SET, values.get(0).get(TYPE));
-    assertEquals("HRAVS", values.get(0).get(SOURCE_ACRONYM));
-    assertEquals("Area unit", values.get(0).get(TERM_BASE_LABEL));
-    assertEquals(vsUri.toString(), values.get(0).get(TERM_BASE_IRI));
-    assertEquals(40, values.get(0).get(TERM_COUNT));
-  }
-
   // ---- Instance variants ----
 
   @Test
@@ -1446,7 +1425,6 @@ public class YamlArtifactRendererTest {
     assertFalse(reread.valueConstraints().get().requiredValue(), "a field written on its own is not required");
     assertFalse(reread.isMultiple(), "a field written on its own does not repeat");
   }
-
 
   @Test
   public void testRenderListFieldStatesOnlyStatedSelections()

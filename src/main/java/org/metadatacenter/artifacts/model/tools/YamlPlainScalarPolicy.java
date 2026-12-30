@@ -9,6 +9,8 @@ import org.metadatacenter.artifacts.model.core.fields.constraints.ValueConstrain
 import org.metadatacenter.artifacts.model.valueconstraint.ValueConstraintModel;
 import org.metadatacenter.artifacts.model.yaml.YamlConstants;
 
+import java.util.Arrays;
+import java.util.Collection;
 import java.util.HashMap;
 import java.util.HashSet;
 import java.util.Map;
@@ -73,9 +75,9 @@ final class YamlPlainScalarPolicy
     exemptions.put(VERSION, Version::isValidVersion);
     exemptions.put(DATATYPE, members(datatypeValues()));
     exemptions.put(ACTION, members(enumText(ValueConstraintsActionType.values())));
+    var units = members(Arrays.stream(TemporalGranularity.values()).map(YamlConstants::granularity).toList());
     for (String key : Set.of(GRANULARITY, COARSEST_GRANULARITY, FINEST_GRANULARITY))
-      exemptions.put(key, members(enumText(TemporalGranularity.values())));
-    exemptions.put(TERM_TYPE, members(Set.of(CLASS, VALUE)));
+      exemptions.put(key, units);
     exemptions.put(OPERATOR, members(enumText(BranchOperator.values())));
     exemptions.put(INPUT_TIME_FORMAT, members(enumText(InputTimeFormat.values())));
     return Map.copyOf(exemptions);
@@ -84,8 +86,8 @@ final class YamlPlainScalarPolicy
   private static Set<String> typeValues()
   {
     Set<String> values = new HashSet<>(YamlConstants.FIELD_TYPES);
-    values.addAll(Set.of(TEMPLATE, ELEMENT, INSTANCE, ELEMENT_INSTANCE, ValueConstraintModel.TYPE, CLASS, VALUE, ONTOLOGY,
-      BRANCH, VALUE_SET, REFERENCE, INTERSECTION));
+    values.addAll(Set.of(TEMPLATE, ELEMENT, INSTANCE, ELEMENT_INSTANCE, ValueConstraintModel.TYPE, TERM, ONTOLOGY,
+      BRANCH, REFERENCE, INTERSECTION));
     return Set.copyOf(values);
   }
 
@@ -96,7 +98,7 @@ final class YamlPlainScalarPolicy
     return Set.copyOf(values);
   }
 
-  private static Predicate<String> members(Set<String> members)
+  private static Predicate<String> members(Collection<String> members)
   {
     return members::contains;
   }

@@ -8,7 +8,6 @@ import org.metadatacenter.artifacts.model.core.fields.constraints.ControlledTerm
 import org.metadatacenter.artifacts.model.core.fields.constraints.OntologyValueConstraint;
 import org.metadatacenter.artifacts.model.core.fields.constraints.ValueConstraints;
 import org.metadatacenter.artifacts.model.core.fields.constraints.ValueConstraintsActionType;
-import org.metadatacenter.artifacts.model.core.fields.constraints.ValueSetValueConstraint;
 import org.metadatacenter.artifacts.model.core.fields.constraints.ValueType;
 import org.metadatacenter.artifacts.model.core.ui.FieldUi;
 import org.metadatacenter.artifacts.model.valueconstraint.ValueConstraintBinding;
@@ -161,21 +160,6 @@ public sealed interface ControlledTermField extends FieldSchemaArtifact
       return this;
     }
 
-    public ControlledTermFieldBuilder withValueSetValueConstraint(URI uri, String vsCollection, String name)
-    {
-      valueConstraintsBuilder.withValueSetValueConstraint(
-        new ValueSetValueConstraint(uri, vsCollection, name, Optional.empty()));
-      return this;
-    }
-
-    public ControlledTermFieldBuilder withValueSetValueConstraint(URI uri, String vsCollection, String name,
-      Integer numberOfTerms)
-    {
-      valueConstraintsBuilder.withValueSetValueConstraint(
-        new ValueSetValueConstraint(uri, vsCollection, name, Optional.of(numberOfTerms)));
-      return this;
-    }
-
     public ControlledTermFieldBuilder withClassValueConstraint(URI uri, String source, String label, String prefLabel,
       ValueType type)
     {
@@ -209,13 +193,6 @@ public sealed interface ControlledTermField extends FieldSchemaArtifact
     public ControlledTermFieldBuilder withClassValueConstraint(ClassValueConstraint constraint)
     {
       valueConstraintsBuilder.withClassValueConstraint(constraint);
-      return this;
-    }
-
-    /** Accepts a complete constraint, including source, version and public links. */
-    public ControlledTermFieldBuilder withValueSetValueConstraint(ValueSetValueConstraint constraint)
-    {
-      valueConstraintsBuilder.withValueSetValueConstraint(constraint);
       return this;
     }
 
@@ -290,7 +267,6 @@ implements ControlledTermField
                                  Optional<Annotations> annotations) {
     this(internalName, internalDescription, jsonLdContext, jsonLdTypes, jsonLdId, name, description, identifier, version, status, previousVersion, derivedFrom, isMultiple, minItems, maxItems, propertyUri, createdBy, modifiedBy, createdOn, lastUpdatedOn, preferredLabel, alternateLabels, language, fieldUi, valueConstraints, annotations, Optional.empty());
   }
-
 
   @Override public ControlledTermField withValueConstraintBinding(
     Optional<ValueConstraintBinding> valueConstraintBinding, Optional<ValueConstraints> valueConstraints) {

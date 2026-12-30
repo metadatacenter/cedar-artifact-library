@@ -4,7 +4,6 @@ import org.metadatacenter.artifacts.model.core.fields.constraints.BranchValueCon
 import org.metadatacenter.artifacts.model.core.fields.constraints.ClassValueConstraint;
 import org.metadatacenter.artifacts.model.core.fields.constraints.ControlledTermValueConstraints;
 import org.metadatacenter.artifacts.model.core.fields.constraints.OntologyValueConstraint;
-import org.metadatacenter.artifacts.model.core.fields.constraints.ValueSetValueConstraint;
 import org.metadatacenter.artifacts.model.core.fields.constraints.VersionSpec;
 import org.metadatacenter.model.validation.TextPolicy;
 
@@ -15,7 +14,7 @@ import java.util.Optional;
 /**
  * Freeze-on-publish for controlled-term value constraints (VERSIONING-ROADMAP "The Model" §7). Given a resolver
  * that maps a value space to its current version triple, returns a copy of the constraints with every
- * <b>unpinned</b> entry — ontology, branch, class, and value set — stamped with that triple, so a
+ * <b>unpinned</b> entry — ontology, branch, and class — stamped with that triple, so a
  * published template resolves to a fixed vocabulary state forever instead of drifting with "latest".
  *
  * The transformation is pure — the resolver is injected — so freezing is testable without a live
@@ -24,11 +23,11 @@ import java.util.Optional;
  * result. Entries that already carry a version are left untouched (idempotent), and an entry the
  * resolver cannot resolve is left unpinned rather than guessed.
  *
- * The four entry kinds identify their value space differently, so the resolver takes the identifier
+ * The three entry kinds identify their value space differently, so the resolver takes the identifier
  * natural to each: an <b>acronym</b> for ontology and branch entries, the <b>selected source and class
- * IRI</b> for class entries, and the <b>value-set collection</b> for value-set entries. A class IRI alone
+ * IRI</b> for class entries. A class IRI alone
  * does not identify a source, because an ontology can import another's classes. Mapping those to an
- * ontology/collection version is the resolver's job — the terminology-server knowledge lives there, not
+ * ontology version is the resolver's job — the terminology-server knowledge lives there, not
  * here.
  */
 public final class ControlledTermVersionFreezer {
@@ -85,17 +84,6 @@ public final class ControlledTermVersionFreezer {
     default Optional<VersionSpec> currentVersionByClass(String sourceSystem, String acronym, URI classUri) {
       return Optional.empty();
     }
-
-    /** By value-set collection (BioPortal default) — value-set entries. */
-    Optional<VersionSpec> currentVersionByValueSetCollection(String vsCollection);
-
-    /**
-     * By explicit {@code (sourceSystem, vsCollection)} pair — value-set entries.
-     * Defaults to {@link #currentVersionByValueSetCollection(String)} for single-system resolvers.
-     */
-    default Optional<VersionSpec> currentVersionByValueSetCollection(String sourceSystem, String vsCollection) {
-      return currentVersionByValueSetCollection(vsCollection);
-    }
   }
 
   /**
@@ -110,11 +98,9 @@ public final class ControlledTermVersionFreezer {
         .map(b -> freezeBranch(b, resolver)).toList();
     List<ClassValueConstraint> classes = constraints.classes().stream()
         .map(c -> freezeClass(c, resolver)).toList();
-    List<ValueSetValueConstraint> valueSets = constraints.valueSets().stream()
-        .map(v -> freezeValueSet(v, resolver)).toList();
 
     return (ControlledTermValueConstraints) ControlledTermValueConstraints.create(
-        ontologies, valueSets, classes, branches,
+        ontologies, classes, branches,
         constraints.defaultValue(), constraints.actions(), constraints.requiredValue(),
         constraints.recommendedValue(), constraints.multipleChoice(), constraints.includeInactive());
   }
@@ -167,20 +153,6 @@ public final class ControlledTermVersionFreezer {
         .map(v -> new ClassValueConstraint(c.uri(), c.source(), c.label(), c.prefLabel(), c.type(),
             c.iri(), c.sourceSystem(), Optional.of(v), c.links()))
         .orElse(c);
-  }
-
-  private static ValueSetValueConstraint freezeValueSet(ValueSetValueConstraint vs, VersionResolver resolver) {
-    if (CURRENT_SOURCE.equalsIgnoreCase(vs.sourceSystem().orElse("").trim()))
-      throw new IllegalStateException("Unversioned value-set collections are unsupported");
-    if (vs.version().isPresent()) {
-      resolver.verifyExistingPin(vs.sourceSystem().orElse("bioportal"), classAcronym(vs.vsCollection()), vs.version().get().id());
-      return vs;
-    }
-    String sourceSystem = vs.sourceSystem().orElse("bioportal");
-    return resolver.currentVersionByValueSetCollection(sourceSystem, vs.vsCollection())
-        .map(v -> new ValueSetValueConstraint(vs.uri(), vs.vsCollection(), vs.name(), vs.numTerms(),
-            vs.iri(), vs.sourceSystem(), Optional.of(v), vs.links(), vs.exclusions()))
-        .orElse(vs);
   }
 
   /**

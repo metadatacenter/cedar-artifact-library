@@ -69,7 +69,7 @@ final class ValueConstraintFixtures
         termBaseIri: http://purl.obolibrary.org/obo/CL_0000066
         termBaseLabel: epithelial cell
         termMaxDepth: 0
-        version:
+        sourceVersion:
           id: aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa
           effectiveDate: "2026-07-01"
           declaredVersion: "2026-07-01"

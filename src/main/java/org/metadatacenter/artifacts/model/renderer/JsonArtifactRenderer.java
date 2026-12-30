@@ -408,8 +408,19 @@ public class JsonArtifactRenderer implements ArtifactRenderer<ObjectNode> {
           numeric.maxValue().ifPresent(value -> valueConstraintRendering
             .set(VALUE_CONSTRAINTS_MAX_NUMBER_VALUE, MAPPER.valueToTree(DecimalText.number(value))));
         }
-        if (valueConstraints instanceof ControlledTermValueConstraints coded && coded.isComposed())
-          renderComposedSnapshot(coded, valueConstraintRendering);
+        if (valueConstraints instanceof ControlledTermValueConstraints coded) {
+          // Keep the reserved JSON member in its usual position after ontologies.
+          ObjectNode grouped = MAPPER.createObjectNode();
+          for (var entry : valueConstraintRendering.properties()) {
+            grouped.set(entry.getKey(), entry.getValue());
+            if (entry.getKey().equals(VALUE_CONSTRAINTS_ONTOLOGIES))
+              grouped.putArray(VALUE_CONSTRAINTS_VALUE_SETS);
+          }
+          valueConstraintRendering.removeAll();
+          valueConstraintRendering.setAll(grouped);
+          if (coded.isComposed())
+            renderComposedSnapshot(coded, valueConstraintRendering);
+        }
 
         // We render multiple choice for list, checkbox and radio fields only (even if false)
         if (fieldSchemaArtifact.fieldUi().isCheckbox()) {

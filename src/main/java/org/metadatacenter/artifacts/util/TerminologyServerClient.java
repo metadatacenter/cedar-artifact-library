@@ -190,7 +190,6 @@ public class TerminologyServerClient
    * public class ControlledTermValueConstraints
    *   private List<OntologyValueConstraint> ontologies;
    *   private List<BranchValueConstraint> branches;
-   *   private List<ValueSetValueConstraint> valueSets;
    *   private List<ClassValueConstraint> classes;
    *   private List<Action> actions;
    * <p>
@@ -200,10 +199,6 @@ public class TerminologyServerClient
    * <p>
    * public class OntologyValueConstraint
    *   private String acronym;
-   * <p>
-   * public class ValueSetValueConstraint
-   *   private String uri;
-   *   private String vsCollection;
    * <p>
    * public class ClassValueConstraint
    *   private String uri;

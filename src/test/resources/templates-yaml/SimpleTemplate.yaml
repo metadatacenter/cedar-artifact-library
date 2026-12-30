@@ -84,7 +84,7 @@ children:
   id: https://repo.metadatacenter.org/template-fields/15d1e991-0fef-4262-b29d-513224a5baa9
   modelVersion: 1.6.0
   datatype: xsd:dateTime
-  granularity: decimalSecond
+  granularity: fractional-second
   inputTimeFormat: 12h
   timezoneEnabled: true
   createdOn: '2022-12-01T14:25:30-08:00'
@@ -174,7 +174,7 @@ children:
   id: https://repo.metadatacenter.org/template-fields/ca79cc46-c567-42de-a4e4-c7e7d5f59164
   modelVersion: 1.6.0
   datatype: xsd:time
-  granularity: decimalSecond
+  granularity: fractional-second
   inputTimeFormat: 12h
   timezoneEnabled: true
   createdOn: '2022-12-01T14:25:30-08:00'
@@ -499,7 +499,7 @@ children:
   - type: ontology
     sourceAcronym: DOID
     sourceName: Human Disease Ontology
-    sourceUri: https://data.bioontology.org/ontologies/DOID
+    sourceServiceUri: https://data.bioontology.org/ontologies/DOID
     termCount: 18055
   createdOn: '2022-12-01T14:25:30-08:00'
   createdBy: https://metadatacenter.org/users/6d21a887-b704-49a9-922a-aa71632f3232
@@ -535,20 +535,17 @@ children:
   modelVersion: 1.6.0
   datatype: iri
   values:
-  - type: class
+  - type: term
     sourceAcronym: DOID
     termIri: http://purl.obolibrary.org/obo/DOID_530
-    termType: class
     termLabel: eyelid disease
-  - type: class
+  - type: term
     sourceAcronym: DOID
     termIri: http://purl.obolibrary.org/obo/DOID_2825
-    termType: class
     termLabel: nose disease
-  - type: class
+  - type: term
     sourceAcronym: DOID
     termIri: http://purl.obolibrary.org/obo/DOID_850
-    termType: class
     termLabel: lung disease
   createdOn: '2022-12-01T14:25:30-08:00'
   createdBy: https://metadatacenter.org/users/6d21a887-b704-49a9-922a-aa71632f3232

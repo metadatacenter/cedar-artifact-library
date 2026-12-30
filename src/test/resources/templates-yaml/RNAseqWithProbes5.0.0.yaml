@@ -497,10 +497,9 @@ children:
   prefLabel: Amount of input analyte unit
   datatype: iri
   values:
-  - type: class
+  - type: term
     sourceAcronym: HRAVS
     termIri: https://purl.humanatlas.io/vocab/hravs#HRAVS_1001221
-    termType: class
     termLabel: Amount of input analyte unit
   createdOn: '2023-11-22T10:32:08-08:00'
   createdBy: https://metadatacenter.org/users/70417c1c-ffa6-49b2-9ddf-e4a2d73fe1e9

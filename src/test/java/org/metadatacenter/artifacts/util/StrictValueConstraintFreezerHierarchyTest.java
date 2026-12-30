@@ -37,10 +37,6 @@ class StrictValueConstraintFreezerHierarchyTest
 
       @Override public Optional<VersionSpec> currentVersionByClassUri(URI classUri) { return Optional.empty(); }
 
-      @Override public Optional<VersionSpec> currentVersionByValueSetCollection(String vsCollection)
-      {
-        return Optional.empty();
-      }
     };
   private static final StrictValueConstraintFreezer.PinVerifier PINS = (system, acronym, id) -> true;
 

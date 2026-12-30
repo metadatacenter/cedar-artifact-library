@@ -152,10 +152,10 @@ public class TermProvenanceRoundTripTest
   @ValueSource(strings = {
       "    id: \"https://e.org/t\"\n    sourceSystem: 7\n",
       "    id: \"https://e.org/t\"\n    sourceIri: \"not an iri\"\n",
-      "    id: \"https://e.org/t\"\n    version: \"latest\"\n",
-      "    id: \"https://e.org/t\"\n    version:\n      id: \"  \"\n",
-      "    id: \"https://e.org/t\"\n    version:\n      id: \"a\"\n      declaredVersion: 1.40\n",
-      "    id: \"https://e.org/t\"\n    version:\n      id: \"a\"\n      released: \"2026\"\n",
+      "    id: \"https://e.org/t\"\n    sourceVersion: \"latest\"\n",
+      "    id: \"https://e.org/t\"\n    sourceVersion:\n      id: \"  \"\n",
+      "    id: \"https://e.org/t\"\n    sourceVersion:\n      id: \"a\"\n      declaredVersion: 1.40\n",
+      "    id: \"https://e.org/t\"\n    sourceVersion:\n      id: \"a\"\n      released: \"2026\"\n",
       "    sourceSystem: \"bioportal\"\n    label: \"x\"\n"
   })
   public void theYamlReaderRefusesMalformedProvenance(String field)
@@ -169,7 +169,7 @@ public class TermProvenanceRoundTripTest
   @Test public void anUnquotedYamlDateReadsAsTheSameString() throws Exception
   {
     String yaml = "type: instance\nname: \"i\"\nisBasedOn: \"https://repo.metadatacenter.org/templates/t1\"\n"
-        + "children:\n  Disease:\n    id: \"https://e.org/t\"\n    version:\n      id: \"a\"\n"
+        + "children:\n  Disease:\n    id: \"https://e.org/t\"\n    sourceVersion:\n      id: \"a\"\n"
         + "      effectiveDate: 2026-07-01\n";
     assertEquals(Optional.of("2026-07-01"), readYaml(yaml).singleInstanceFieldInstances().get("Disease").provenance()
         .version().orElseThrow().effectiveDate());

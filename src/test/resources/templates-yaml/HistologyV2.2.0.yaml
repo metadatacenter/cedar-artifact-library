@@ -502,24 +502,20 @@ children:
   actions:
   - action: delete
     termIri: https://purl.humanatlas.io/HRAVS_0000133
-    sourceUri: https://purl.humanatlas.io/HRAVS_0000005
+    sourceServiceUri: https://purl.humanatlas.io/HRAVS_0000005
     sourceAcronym: HRAVS
-    termType: class
   - action: delete
     termIri: https://purl.humanatlas.io/HRAVS_0000138
-    sourceUri: https://purl.humanatlas.io/HRAVS_0000005
+    sourceServiceUri: https://purl.humanatlas.io/HRAVS_0000005
     sourceAcronym: HRAVS
-    termType: class
   - action: delete
     termIri: https://purl.humanatlas.io/HRAVS_0000110
-    sourceUri: https://purl.humanatlas.io/HRAVS_0000005
+    sourceServiceUri: https://purl.humanatlas.io/HRAVS_0000005
     sourceAcronym: HRAVS
-    termType: class
   - action: delete
     termIri: https://purl.humanatlas.io/HRAVS_0000122
-    sourceUri: https://purl.humanatlas.io/HRAVS_0000005
+    sourceServiceUri: https://purl.humanatlas.io/HRAVS_0000005
     sourceAcronym: HRAVS
-    termType: class
   createdOn: '2024-01-09T12:03:11-08:00'
   createdBy: https://metadatacenter.org/users/70417c1c-ffa6-49b2-9ddf-e4a2d73fe1e9
   modifiedOn: '2024-01-09T12:03:11-08:00'

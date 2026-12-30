@@ -428,9 +428,9 @@ public class YamlArtifactReaderNegativePathsTest
     ValueType actionType)
   {
     return ControlledTermField.builder().withName("Disease")
-      .withClassValueConstraint(URI.create("http://purl.obolibrary.org/obo/DOID_530"), "DOID", "eyelid disease",
+      .withClassValueConstraint(URI.create("http://purl.obolibrary.org/obo/DOID_530"), classType == ValueType.VALUE ? "LOCAL" : "DOID", "eyelid disease",
         "eyelid disease", classType)
-      .withValueConstraintsAction(URI.create("http://purl.obolibrary.org/obo/DOID_162"), "DOID", actionType, action,
+      .withValueConstraintsAction(URI.create("http://purl.obolibrary.org/obo/DOID_162"), actionType == ValueType.VALUE ? "LOCAL" : "DOID", actionType, action,
         URI.create("https://data.bioontology.org/ontologies/DOID"), 0)
       .build();
   }
@@ -457,7 +457,7 @@ public class YamlArtifactReaderNegativePathsTest
   {
     int count = 0;
     if (node instanceof Map<?, ?> map) {
-      if (map.containsKey(marker) && map.containsKey(key)) {
+      if (map.containsKey(marker)) {
         ((Map<String, Object>) map).put(key, spelling);
         count++;
       }
@@ -502,16 +502,9 @@ public class YamlArtifactReaderNegativePathsTest
       ValueType.ONTOLOGY_CLASS);
     // marker, key, the spelling written in its place, and the refusal
     List<String[]> cases = List.of(
-      new String[] { "termLabel", "termType", "Class", "Invalid term type \"Class\"; should be class or value" },
-      new String[] { "termLabel", "termType", "VALUE", "Invalid term type \"VALUE\"; should be class or value" },
-      new String[] { "termLabel", "termType", "OntologyClass",
-        "Invalid term type \"OntologyClass\"; should be class or value" },
       new String[] { "action", "action", "Delete", "Invalid action \"Delete\"; should be delete or move" },
       new String[] { "action", "action", "MOVE", "Invalid action \"MOVE\"; should be delete or move" },
-      new String[] { "action", "action", "remove", "Invalid action \"remove\"; should be delete or move" },
-      new String[] { "action", "termType", "Class", "Invalid term type \"Class\"; should be class or value" },
-      new String[] { "action", "termType", "Value", "Invalid term type \"Value\"; should be class or value" },
-      new String[] { "action", "termType", "term", "Invalid term type \"term\"; should be class or value" });
+      new String[] { "action", "action", "remove", "Invalid action \"remove\"; should be delete or move" });
     for (String[] c : cases) {
       String label = c[1] + " " + c[2];
       LinkedHashMap<String, Object> yaml = termFieldYaml(field, child, compact);
@@ -522,6 +515,17 @@ public class YamlArtifactReaderNegativePathsTest
       assertEquals(c[3], thrown.getParseErrorMessage(), label);
       assertEquals(c[1], thrown.getFieldKey(), label);
       assertTrue(thrown.getPath().endsWith(child ? "/Disease" : "/"), label + ": " + thrown.getMessage());
+    }
+  }
+
+  @ParameterizedTest(name = "{0}") @MethodSource("termSpellingPositions")
+  public void termTypeIsRetiredOnBothTermsAndActions(String position, boolean child, boolean compact) throws Exception
+  {
+    for (String marker : List.of("termLabel", "action")) {
+      var field = termField(ValueType.ONTOLOGY_CLASS, ValueConstraintsActionType.DELETE, ValueType.ONTOLOGY_CLASS);
+      var yaml = termFieldYaml(field, child, compact);
+      assertEquals(1, respell(yaml, marker, "termType", "class"));
+      assertThrows(ArtifactParseException.class, () -> readTermFieldYaml(yaml, child, compact));
     }
   }
 
@@ -536,7 +540,6 @@ public class YamlArtifactReaderNegativePathsTest
         "eyelid disease", ValueType.ONTOLOGY_CLASS)
       .withBranchValueConstraint(URI.create("http://purl.obolibrary.org/obo/DOID_4"), "Human Disease Ontology", "DOID",
         "disease", 3)
-      .withValueSetValueConstraint(URI.create("https://example.org/value-sets/colours"), "VS", "Colours")
       .build();
   }
 
@@ -567,7 +570,7 @@ public class YamlArtifactReaderNegativePathsTest
   {
     ControlledTermField field = everyKindField();
     LinkedHashMap<String, Object> yaml = termFieldYaml(field, child, compact);
-    for (String type : List.of("ontology", "class", "branch", "valueSet"))
+    for (String type : List.of("ontology", "term", "branch"))
       assertEquals(1, retype(yaml, type, type), type);
 
     SchemaArtifact read = readTermFieldYaml(yaml, child, compact);
@@ -584,11 +587,11 @@ public class YamlArtifactReaderNegativePathsTest
     // the type the renderer writes, and a spelling written in its place
     List<Object[]> cases = List.of(
       new Object[] { "ontology", "Ontology" }, new Object[] { "ontology", "ONTOLOGY" },
-      new Object[] { "ontology", "ontologies" }, new Object[] { "class", "Class" },
-      new Object[] { "class", "CLASS" }, new Object[] { "class", "term" }, new Object[] { "branch", "Branch" },
-      new Object[] { "branch", "tree" }, new Object[] { "valueSet", "valueset" },
-      new Object[] { "valueSet", "ValueSet" }, new Object[] { "valueSet", "value-set" },
-      new Object[] { "class", "literal" }, new Object[] { "class", "" }, new Object[] { "branch", 1 });
+      new Object[] { "ontology", "ontologies" }, new Object[] { "term", "Class" },
+      new Object[] { "term", "CLASS" }, new Object[] { "term", "class" }, new Object[] { "branch", "Branch" },
+      new Object[] { "branch", "tree" }, new Object[] { "term", "value-set" },
+      new Object[] { "term", "ValueSet" }, new Object[] { "term", "valueSet" },
+      new Object[] { "term", "literal" }, new Object[] { "term", "" }, new Object[] { "branch", 1 });
     for (Object[] c : cases) {
       String label = c[0] + " as " + c[1];
       LinkedHashMap<String, Object> yaml = termFieldYaml(everyKindField(), child, compact);
@@ -596,7 +599,7 @@ public class YamlArtifactReaderNegativePathsTest
 
       ArtifactParseException thrown = assertThrows(ArtifactParseException.class,
         () -> readTermFieldYaml(yaml, child, compact), label);
-      assertEquals("Invalid value constraint type \"" + c[1] + "\"; should be ontology, class, branch or valueSet",
+      assertEquals("Invalid value constraint type \"" + c[1] + "\"; should be ontology, term or branch",
         thrown.getParseErrorMessage(), label);
       assertEquals("type", thrown.getFieldKey(), label);
       assertTrue(thrown.getPath().endsWith(child ? "/Disease" : "/"), label + ": " + thrown.getMessage());
@@ -678,12 +681,12 @@ public class YamlArtifactReaderNegativePathsTest
   public void anUnknownGranularityOrInputTimeFormatIsRefusedWithItsKeyAndPath(String position, boolean child,
     boolean compact)
   {
-    for (String granularity : List.of("week", "Second", "SECOND", "")) {
+    for (String granularity : List.of("week", "Second", "SECOND", "decimalSecond", "decimal-second", "")) {
       ArtifactParseException thrown = assertThrows(ArtifactParseException.class,
         () -> readRespelled(TIMED_FIELD, child, compact, "granularity", granularity), granularity);
       assertEquals("granularity", thrown.getFieldKey(), granularity);
       assertEquals("Invalid granularity \"" + granularity + "\"; should be year, month, day, hour, minute, second "
-        + "or decimalSecond", thrown.getParseErrorMessage(), granularity);
+        + "or fractional-second", thrown.getParseErrorMessage(), granularity);
       assertTrue(thrown.getPath().endsWith(child ? "/W" : "/"), granularity + ": " + thrown.getMessage());
     }
     for (String format : List.of("36h", "12H", "12-hour", "")) {
@@ -701,7 +704,7 @@ public class YamlArtifactReaderNegativePathsTest
   private static boolean setVersionId(Object node, String versionId)
   {
     if (node instanceof Map<?, ?> map) {
-      if (map.get("version") instanceof Map<?, ?> version && version.containsKey("id")) {
+      if (map.get("sourceVersion") instanceof Map<?, ?> version && version.containsKey("id")) {
         ((Map<String, Object>) version).put("id", versionId);
         return true;
       }

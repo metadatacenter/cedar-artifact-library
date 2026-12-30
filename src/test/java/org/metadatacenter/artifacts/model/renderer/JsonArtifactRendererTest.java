@@ -149,10 +149,6 @@ public class JsonArtifactRendererTest
     String classLabel= "Human";
     String classPrefLabel = "Homo Spiens";
     ValueType classValueType = ValueType.ONTOLOGY_CLASS;
-    URI valueSetUri = URI.create("https://cadsr.nci.nih.gov/metadata/CADSR-VS/77d61de250089d223d7153a4283e738043a15707");
-    String valueSetCollection = "CADSR-VS";
-    String valueSetName = "Stable Disease";
-    Integer valueSetNumTerms = 1;
     URI actionTermUri = URI.create("http://purl.obolibrary.org/obo/NCBITaxon_51291");
     URI actionSourceUri = URI.create("https://data.bioontology.org/ontologies/DOID");
     String actionSource = "DOID";
@@ -167,7 +163,6 @@ public class JsonArtifactRendererTest
       withOntologyValueConstraint(ontologyUri, ontologyAcronym, ontologyName).
       withBranchValueConstraint(branchUri, branchSource, branchAcronym, branchName, branchMaxDepth).
       withClassValueConstraint(classUri, classSource, classLabel, classPrefLabel, classValueType).
-      withValueSetValueConstraint(valueSetUri, valueSetCollection, valueSetName, valueSetNumTerms).
       withValueConstraintsAction(actionTermUri, actionSource, actionValueType, ValueConstraintsActionType.DELETE,
       actionSourceUri, actionTo).
       withDefaultValue(defaultUri, defaultLabel).

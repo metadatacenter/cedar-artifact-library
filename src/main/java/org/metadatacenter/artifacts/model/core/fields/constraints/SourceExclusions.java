@@ -6,7 +6,7 @@ import java.util.List;
 import static org.metadatacenter.artifacts.model.core.ValidationHelper.validateListFieldDoesNotHaveDuplicates;
 
 /**
- * Validation of the per-source {@code exclusions} list carried by ontology and value-set entries. The list holds
+ * Validation of the per-source {@code exclusions} list carried by ontology entries. The list holds
  * absolute term URIs, each at most once, in document order.
  */
 final class SourceExclusions {

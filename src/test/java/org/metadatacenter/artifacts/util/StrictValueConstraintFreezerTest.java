@@ -32,21 +32,14 @@ public class StrictValueConstraintFreezerTest {
   private static final VersionSpec DOID_V =
       new VersionSpec("bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
           Optional.of("2026-08-01"), Optional.empty());
-  private static final VersionSpec HRAVS_V =
-      new VersionSpec("cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
-          Optional.empty(), Optional.empty());
-
   private static ControlledTermVersionFreezer.VersionResolver resolverOf(
-      Map<String, VersionSpec> acronyms, Map<String, VersionSpec> valueSets) {
+      Map<String, VersionSpec> acronyms) {
     return new ControlledTermVersionFreezer.VersionResolver() {
       @Override public Optional<VersionSpec> currentVersionByAcronym(String acronym) {
         return Optional.ofNullable(acronyms.get(acronym));
       }
       @Override public Optional<VersionSpec> currentVersionByClassUri(URI classUri) {
         return Optional.empty();
-      }
-      @Override public Optional<VersionSpec> currentVersionByValueSetCollection(String vsCollection) {
-        return Optional.ofNullable(valueSets.get(vsCollection));
       }
     };
   }
@@ -130,7 +123,6 @@ public class StrictValueConstraintFreezerTest {
       public boolean servesUnversioned(String system, String acronym) { return true; }
       public Optional<VersionSpec> currentVersionByAcronym(String acronym) { return Optional.of(CL_V); }
       public Optional<VersionSpec> currentVersionByClassUri(URI uri) { return Optional.empty(); }
-      public Optional<VersionSpec> currentVersionByValueSetCollection(String collection) { return Optional.empty(); }
     };
     var draft = codedDraft(branchOperand("GAZ", null), branchOperand("CL", null));
     var doc = draft.deepCopy();
@@ -194,13 +186,13 @@ public class StrictValueConstraintFreezerTest {
     for (String datatype : List.of("xsd:boolean", "http://www.w3.org/2001/XMLSchema#boolean")) {
       ObjectNode draft = draftEnvelope("000000000042", "Observation");
       ObjectNode rules = draft.putObject("_valueConstraints").put("datatype", datatype);
-      StrictValueConstraintFreezer.freeze(draft, resolverOf(Map.of(), Map.of()), (a, v) -> {
+      StrictValueConstraintFreezer.freeze(draft, resolverOf(Map.of()), (a, v) -> {
         throw new AssertionError("A Boolean definition has no terminology source");
       });
       assertTrue(StrictValueConstraintFreezer.isFrozenPublication(draft, publishCopy(draft, "1.0.0")));
       rules.put("defaultValue", false);
       assertThrows(IllegalStateException.class, () -> StrictValueConstraintFreezer.freeze(
-        draft, resolverOf(Map.of(), Map.of()), (a, v) -> true));
+        draft, resolverOf(Map.of()), (a, v) -> true));
       assertFalse(StrictValueConstraintFreezer.isFrozenPublication(draft, publishCopy(draft, "1.0.0")));
     }
   }
@@ -209,7 +201,7 @@ public class StrictValueConstraintFreezerTest {
     for (String datatype : List.of("xsd:date", "xsd:time", "xsd:dateTime")) {
       ObjectNode draft = temporalDraft(datatype);
       ObjectNode before = draft.deepCopy();
-      StrictValueConstraintFreezer.freeze(draft, resolverOf(Map.of(), Map.of()), (a, v) -> {
+      StrictValueConstraintFreezer.freeze(draft, resolverOf(Map.of()), (a, v) -> {
         throw new AssertionError("a temporal rule names no source");
       });
       assertEquals(before, draft);
@@ -227,12 +219,12 @@ public class StrictValueConstraintFreezerTest {
     for (String datatype : List.of("xsd:Date", "XSD:TIME", "xsd:datetime", "date")) {
       ObjectNode misspelled = temporalDraft(datatype);
       assertThrows(IllegalStateException.class, () -> StrictValueConstraintFreezer.freeze(
-          misspelled, resolverOf(Map.of(), Map.of()), (a, v) -> true));
+          misspelled, resolverOf(Map.of()), (a, v) -> true));
     }
     ObjectNode withValues = temporalDraft("xsd:date");
     ((ObjectNode) withValues.get("_valueConstraints")).putArray("values");
     assertThrows(IllegalStateException.class, () -> StrictValueConstraintFreezer.freeze(
-        withValues, resolverOf(Map.of(), Map.of()), (a, v) -> true));
+        withValues, resolverOf(Map.of()), (a, v) -> true));
   }
 
   private ObjectNode publishCopy(ObjectNode draft, String newVersion) {
@@ -253,7 +245,6 @@ public class StrictValueConstraintFreezerTest {
         return Optional.of(calls.incrementAndGet() == 1 ? CL_V : DOID_V);
       }
       @Override public Optional<VersionSpec> currentVersionByClassUri(URI uri) { return Optional.empty(); }
-      @Override public Optional<VersionSpec> currentVersionByValueSetCollection(String key) { return Optional.empty(); }
     };
     var doc = codedDraft(branchOperand("CL", "bioportal"), ontologyOperand("CL"));
     StrictValueConstraintFreezer.freeze(doc, changing, (source, id) -> false);
@@ -270,7 +261,7 @@ public class StrictValueConstraintFreezerTest {
 
     StrictValueConstraintFreezer.freeze(
         doc,
-        resolverOf(Map.of("CL", CL_V, "DOID", DOID_V), Map.of()),
+        resolverOf(Map.of("CL", CL_V, "DOID", DOID_V)),
         (acronym, id) -> false);
 
     ArrayNode values = (ArrayNode) doc.get("_valueConstraints").get("values");
@@ -292,7 +283,7 @@ public class StrictValueConstraintFreezerTest {
     ObjectNode doc = codedDraft(valueSetOperand("HRAVS"));
     assertThrows(IllegalStateException.class, () -> StrictValueConstraintFreezer.freeze(
         doc,
-        resolverOf(Map.of(), Map.of("HRAVS", HRAVS_V)),
+        resolverOf(Map.of()),
         (acronym, id) -> true));
   }
 
@@ -303,7 +294,7 @@ public class StrictValueConstraintFreezerTest {
     ObjectNode latestSentinel = codedDraft(branchOperand("CL", "bioportal"));
     ((ObjectNode) latestSentinel.get("_valueConstraints").get("values").get(0)).put("version", "LATEST");
 
-    ControlledTermVersionFreezer.VersionResolver resolver = resolverOf(Map.of("CL", CL_V), Map.of());
+    ControlledTermVersionFreezer.VersionResolver resolver = resolverOf(Map.of("CL", CL_V));
     for (ObjectNode doc : new ObjectNode[]{missing, explicitNull, latestSentinel}) {
       StrictValueConstraintFreezer.freeze(doc, resolver, (a, v) -> false);
       JsonNode version = doc.get("_valueConstraints").get("values").get(0).get("version");
@@ -323,7 +314,7 @@ public class StrictValueConstraintFreezerTest {
       return true;
     };
 
-    StrictValueConstraintFreezer.freeze(doc, resolverOf(Map.of(), Map.of()), pinExists);
+    StrictValueConstraintFreezer.freeze(doc, resolverOf(Map.of()), pinExists);
 
     assertEquals(List.of("CL:existing-pin-1"), verified);
     assertEquals(before, doc);
@@ -337,7 +328,7 @@ public class StrictValueConstraintFreezerTest {
     ObjectNode before = doc.deepCopy();
 
     List<String> verified = new ArrayList<>();
-    StrictValueConstraintFreezer.freeze(doc, resolverOf(Map.of(), Map.of()), (a, v) -> {
+    StrictValueConstraintFreezer.freeze(doc, resolverOf(Map.of()), (a, v) -> {
       verified.add(a + ":" + v);
       return true;
     });
@@ -353,7 +344,6 @@ public class StrictValueConstraintFreezerTest {
       @Override public Optional<VersionSpec> currentVersionByClass(String system, String acronym, URI uri) {
         throw new AssertionError(uri);
       }
-      @Override public Optional<VersionSpec> currentVersionByValueSetCollection(String key) { throw new AssertionError(key); }
     };
     StrictValueConstraintFreezer.PinVerifier ccontOnly =
         (system, acronym, id) -> system.equals("bioportal") && acronym.equals("CCONT") && id.equals("ccont-release");
@@ -382,10 +372,6 @@ public class StrictValueConstraintFreezerTest {
             return Optional.empty();
           }
           @Override public Optional<VersionSpec> currentVersionByClassUri(URI u) {
-            calls.incrementAndGet();
-            return Optional.empty();
-          }
-          @Override public Optional<VersionSpec> currentVersionByValueSetCollection(String c) {
             calls.incrementAndGet();
             return Optional.empty();
           }
@@ -440,7 +426,7 @@ public class StrictValueConstraintFreezerTest {
     // First attempt: DOID resolves, GO does not -> must throw and leave DOID unmutated.
     assertThrows(IllegalStateException.class, () -> StrictValueConstraintFreezer.freeze(
         doc,
-        resolverOf(Map.of("DOID", DOID_V), Map.of()),
+        resolverOf(Map.of("DOID", DOID_V)),
         (a, v) -> "CL".equals(a) && "fixed-cl-pin".equals(v)));
     assertEquals(before, doc, "Failed freeze must not partially mutate document");
 
@@ -449,7 +435,7 @@ public class StrictValueConstraintFreezerTest {
         Optional.of("2026-09-01"), Optional.empty());
     StrictValueConstraintFreezer.freeze(
         doc,
-        resolverOf(Map.of("DOID", DOID_V, "GO", goV), Map.of()),
+        resolverOf(Map.of("DOID", DOID_V, "GO", goV)),
         (a, v) -> "CL".equals(a) && "fixed-cl-pin".equals(v));
 
     ArrayNode values = (ArrayNode) doc.get("_valueConstraints").get("values");
@@ -467,7 +453,7 @@ public class StrictValueConstraintFreezerTest {
 
     assertThrows(IllegalStateException.class, () -> StrictValueConstraintFreezer.freeze(
         doc,
-        resolverOf(Map.of("CL", CL_V), Map.of()),
+        resolverOf(Map.of("CL", CL_V)),
         (a, v) -> false));
     assertEquals(before, doc);
   }
@@ -475,17 +461,17 @@ public class StrictValueConstraintFreezerTest {
   @Test public void rejectsUnsupportedSourceSystemsAndMalformedSourceSystem() {
     ObjectNode olsBranch = codedDraft(branchOperand("CL", "ols"));
     assertThrows(IllegalStateException.class, () -> StrictValueConstraintFreezer.freeze(
-        olsBranch, resolverOf(Map.of("CL", CL_V), Map.of()), (a, v) -> true));
+        olsBranch, resolverOf(Map.of("CL", CL_V)), (a, v) -> true));
 
     ObjectNode pinnedOlsClass = classOperand("CL", "ols");
     pinnedOlsClass.putObject("version").put("id", "pin-1");
     ObjectNode pinnedOlsDoc = codedDraft(pinnedOlsClass);
     assertThrows(IllegalStateException.class, () -> StrictValueConstraintFreezer.freeze(
-        pinnedOlsDoc, resolverOf(Map.of(), Map.of()), (a, v) -> true));
+        pinnedOlsDoc, resolverOf(Map.of()), (a, v) -> true));
 
     ObjectNode blankSystem = codedDraft(branchOperand("CL", "   "));
     assertThrows(IllegalStateException.class, () -> StrictValueConstraintFreezer.freeze(
-        blankSystem, resolverOf(Map.of("CL", CL_V), Map.of()), (a, v) -> true));
+        blankSystem, resolverOf(Map.of("CL", CL_V)), (a, v) -> true));
   }
 
   @Test public void freezesAndVerifiesMultipleSourceSystemsIndependently() {
@@ -512,9 +498,6 @@ public class StrictValueConstraintFreezerTest {
       @Override public Optional<VersionSpec> currentVersionByClassUri(java.net.URI classUri) {
         return Optional.empty();
       }
-      @Override public Optional<VersionSpec> currentVersionByValueSetCollection(String vsCollection) {
-        return Optional.empty();
-      }
     };
 
     StrictValueConstraintFreezer.freeze(candidate, multiResolver,
@@ -535,7 +518,7 @@ public class StrictValueConstraintFreezerTest {
     ObjectNode before = unknownDoc.deepCopy();
 
     assertThrows(IllegalStateException.class, () -> StrictValueConstraintFreezer.freeze(
-        unknownDoc, resolverOf(Map.of("CL", CL_V), Map.of()), (a, v) -> true));
+        unknownDoc, resolverOf(Map.of("CL", CL_V)), (a, v) -> true));
     assertEquals(before, unknownDoc);
 
     ObjectNode intersectionOperand = mapper.createObjectNode();
@@ -543,43 +526,43 @@ public class StrictValueConstraintFreezerTest {
     intersectionOperand.putArray("of");
     ObjectNode compositeDoc = codedDraft(intersectionOperand);
     assertThrows(IllegalStateException.class, () -> StrictValueConstraintFreezer.freeze(
-        compositeDoc, resolverOf(Map.of("CL", CL_V), Map.of()), (a, v) -> true));
+        compositeDoc, resolverOf(Map.of("CL", CL_V)), (a, v) -> true));
 
     ObjectNode excludeDoc = codedDraft(branchOperand("CL", "bioportal"));
     ((ObjectNode) excludeDoc.get("_valueConstraints")).putArray("exclude").addObject().put("type", "reference");
     assertThrows(IllegalStateException.class, () -> StrictValueConstraintFreezer.freeze(
-        excludeDoc, resolverOf(Map.of("CL", CL_V), Map.of()), (a, v) -> true));
+        excludeDoc, resolverOf(Map.of("CL", CL_V)), (a, v) -> true));
   }
 
   @Test public void rejectsMalformedPinsAndInvalidDocumentShapes() {
     ObjectNode blankPin = branchOperand("CL", "bioportal");
     blankPin.putObject("version").put("id", "   ");
     assertThrows(IllegalStateException.class, () -> StrictValueConstraintFreezer.freeze(
-        codedDraft(blankPin), resolverOf(Map.of("CL", CL_V), Map.of()), (a, v) -> true));
+        codedDraft(blankPin), resolverOf(Map.of("CL", CL_V)), (a, v) -> true));
 
     ObjectNode nonLatestStringPin = branchOperand("CL", "bioportal");
     nonLatestStringPin.put("version", "1.0.0");
     assertThrows(IllegalStateException.class, () -> StrictValueConstraintFreezer.freeze(
-        codedDraft(nonLatestStringPin), resolverOf(Map.of("CL", CL_V), Map.of()), (a, v) -> true));
+        codedDraft(nonLatestStringPin), resolverOf(Map.of("CL", CL_V)), (a, v) -> true));
 
     ObjectNode extraKeyPin = branchOperand("CL", "bioportal");
     extraKeyPin.putObject("version").put("id", "pin-1").put("unexpected", "x");
     assertThrows(IllegalStateException.class, () -> StrictValueConstraintFreezer.freeze(
-        codedDraft(extraKeyPin), resolverOf(Map.of("CL", CL_V), Map.of()), (a, v) -> true));
+        codedDraft(extraKeyPin), resolverOf(Map.of("CL", CL_V)), (a, v) -> true));
 
     ObjectNode fieldDoc = codedDraft(branchOperand("CL", "bioportal"));
     fieldDoc.put("@type", "https://schema.metadatacenter.org/core/TemplateField");
     assertThrows(IllegalStateException.class, () -> StrictValueConstraintFreezer.freeze(
-        fieldDoc, resolverOf(Map.of("CL", CL_V), Map.of()), (a, v) -> true));
+        fieldDoc, resolverOf(Map.of("CL", CL_V)), (a, v) -> true));
 
     ObjectNode emptyValues = codedDraft();
     assertThrows(IllegalStateException.class, () -> StrictValueConstraintFreezer.freeze(
-        emptyValues, resolverOf(Map.of("CL", CL_V), Map.of()), (a, v) -> true));
+        emptyValues, resolverOf(Map.of("CL", CL_V)), (a, v) -> true));
 
     ObjectNode textWithValues = stringDraft();
     ((ObjectNode) textWithValues.get("_valueConstraints")).putArray("values");
     assertThrows(IllegalStateException.class, () -> StrictValueConstraintFreezer.freeze(
-        textWithValues, resolverOf(Map.of(), Map.of()), (a, v) -> true));
+        textWithValues, resolverOf(Map.of()), (a, v) -> true));
   }
 
   // --- isFrozenPublication ---
@@ -594,7 +577,7 @@ public class StrictValueConstraintFreezerTest {
     ObjectNode candidate = publishCopy(draft, "1.0.0");
     StrictValueConstraintFreezer.freeze(
         candidate,
-        resolverOf(Map.of("CL", CL_V), Map.of()),
+        resolverOf(Map.of("CL", CL_V)),
         (a, v) -> "DOID".equals(a) && "existing-doid-pin".equals(v));
 
     assertTrue(StrictValueConstraintFreezer.isFrozenPublication(draft, candidate));
@@ -673,7 +656,7 @@ public class StrictValueConstraintFreezerTest {
     ObjectNode validCandidate = publishCopy(draft, "1.0.0");
     StrictValueConstraintFreezer.freeze(
         validCandidate,
-        resolverOf(Map.of("CL", CL_V), Map.of()),
+        resolverOf(Map.of("CL", CL_V)),
         (a, v) -> "DOID".equals(a) && "existing-pin".equals(v));
     assertTrue(StrictValueConstraintFreezer.isFrozenPublication(draft, validCandidate));
 

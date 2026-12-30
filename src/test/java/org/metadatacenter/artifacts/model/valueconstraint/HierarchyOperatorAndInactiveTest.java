@@ -104,7 +104,7 @@ class HierarchyOperatorAndInactiveTest
     assertFalse(plain.equals(inactive));
 
     ControlledTermValueConstraints created = (ControlledTermValueConstraints)ControlledTermValueConstraints.create(
-      List.of(), List.of(), List.of(), plain.branches(), Optional.empty(), List.of(), false, false, false);
+      List.of(), List.of(), plain.branches(), Optional.empty(), List.of(), false, false, false);
     assertEquals(plain, created);
 
     assertFalse(new ValueConstraintRules.CodedRules(List.of(
@@ -316,10 +316,9 @@ class HierarchyOperatorAndInactiveTest
         () -> new YamlValueConstraintReader().readValueConstraintArtifact(yaml(source)), refused);
     }
     String onClass = definitionYaml("""
-        - type: class
+        - type: term
           sourceAcronym: SYN
           termIri: https://example.org/ontology/cell#Cell1
-          termType: class
           termLabel: cell
           operator: is-a
       """, "");
@@ -431,10 +430,6 @@ class HierarchyOperatorAndInactiveTest
 
       public Optional<VersionSpec> currentVersionByClassUri(URI classUri) { return Optional.of(pin); }
 
-      public Optional<VersionSpec> currentVersionByValueSetCollection(String vsCollection)
-      {
-        return Optional.of(pin);
-      }
     };
 
     ControlledTermValueConstraints frozen = ControlledTermVersionFreezer.freeze(constraints(field), resolver);
@@ -463,7 +458,7 @@ class HierarchyOperatorAndInactiveTest
           termBaseLabel: cell
           termMaxDepth: 0
       """ + extra + """
-          version:
+          sourceVersion:
             id: aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa
             effectiveDate: "2026-07-01"
             declaredVersion: "2026-07-01"

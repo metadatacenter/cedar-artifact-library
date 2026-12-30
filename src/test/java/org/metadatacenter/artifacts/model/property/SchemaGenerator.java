@@ -46,7 +46,6 @@ import org.metadatacenter.artifacts.model.core.fields.constraints.ClassValueCons
 import org.metadatacenter.artifacts.model.core.fields.constraints.ConstraintLinks;
 import org.metadatacenter.artifacts.model.core.fields.constraints.OntologyValueConstraint;
 import org.metadatacenter.artifacts.model.core.fields.constraints.ValueConstraintsActionType;
-import org.metadatacenter.artifacts.model.core.fields.constraints.ValueSetValueConstraint;
 import org.metadatacenter.artifacts.model.core.fields.constraints.ValueType;
 import org.metadatacenter.artifacts.model.valueconstraint.ValueConstraintRules;
 import org.metadatacenter.model.validation.NumericPolicy;
@@ -449,15 +448,13 @@ final class SchemaGenerator
     values.sometimes(6, () -> true, field::withValueRecommendationEnabled);
     values.sometimes(6, () -> true, field::withIncludeInactive);
     do {
-      switch (choices.below(4)) {
-        case 1 -> field.withValueSetValueConstraint(new ValueSetValueConstraint(values.iri(), values.iri().toString(),
-          values.text(), values.optional(3, () -> choices.below(100)), values.optional(4, values::iri),
-          values.optional(4, values::text), values.optional(4, values::vocabularyVersion),
-          values.optional(5, this::links), exclusions()));
-        case 2 -> field.withClassValueConstraint(new ClassValueConstraint(values.iri(), values.text(), values.text(),
-          values.text(), choices.pick(List.of(ValueType.values())), values.optional(4, values::iri),
-          values.optional(4, values::text), values.optional(4, values::vocabularyVersion),
-          values.optional(5, this::links)));
+      switch (choices.pick(List.of(0, 2, 3))) {
+        case 2 -> {
+          ValueType type = choices.pick(List.of(ValueType.values()));
+          field.withClassValueConstraint(new ClassValueConstraint(values.iri(), sourceFor(type), values.text(),
+            values.text(), type, values.optional(4, values::iri), values.optional(4, values::text),
+            values.optional(4, values::vocabularyVersion), values.optional(5, this::links)));
+        }
         case 3 -> field.withBranchValueConstraint(new BranchValueConstraint(values.iri(), values.text(), values.text(),
           values.text(), choices.below(5), values.optional(4, values::iri), values.optional(4, values::text),
           values.optional(4, values::vocabularyVersion), values.optional(5, this::links),
@@ -469,12 +466,18 @@ final class SchemaGenerator
       }
     } while (choices.chance(3));
     while (choices.chance(5)) {
-      field.withValueConstraintsAction(values.iri(), values.text(), choices.pick(List.of(ValueType.values())),
+      ValueType type = choices.pick(List.of(ValueType.values()));
+      field.withValueConstraintsAction(values.iri(), sourceFor(type), type,
         choices.pick(List.of(ValueConstraintsActionType.values())), values.iri(), choices.below(5));
     }
     if (choices.chance(4))
       field.withDefaultValue(values.iri(), values.text());
     return field;
+  }
+
+  private String sourceFor(ValueType type)
+  {
+    return form == Form.YAML && type == ValueType.VALUE ? "LOCAL" : values.text();
   }
 
   private List<URI> exclusions()

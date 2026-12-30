@@ -16,6 +16,7 @@ import org.metadatacenter.artifacts.model.valueconstraint.ValueConstraintReferen
 import org.metadatacenter.artifacts.model.valueconstraint.ValueConstraintRules.AtomicCodedOperand;
 import org.metadatacenter.artifacts.model.valueconstraint.ValueConstraintRules.CodedOperand;
 import org.metadatacenter.artifacts.model.valueconstraint.ValueConstraintRules.CodedRules;
+import org.metadatacenter.artifacts.model.yaml.YamlConstants;
 import org.metadatacenter.model.ModelNodeNames;
 
 import java.math.BigDecimal;
@@ -28,17 +29,14 @@ import java.util.Optional;
 import java.util.Set;
 
 /**
- * Reads the rules of a standalone value constraint from the mapping both wire forms share: the YAML document's rule
- * keys, or the JSON document's {@code _valueConstraints} object.
+ * Reads standalone rules at the top level of YAML or inside JSON {@code _valueConstraints}.
+ * Defaults and requiredness belong to the field. Each datatype permits only its own rule keys.
  *
- * <p>The mapping holds {@code datatype} and the rule keys of that datatype's family. A key that belongs to a field,
- * such as a default or a requiredness flag, is refused, as is a rule key of another family. A coded rule states
- * {@code values} and may state {@code exclude}. Each holds operands: an ontology, class or branch entry, a
- * {@code reference} to an exact published value constraint, or an {@code intersection} of at least two of those.
- * An ontology, class or branch entry is read by the controlled-term field reader, so a definition accepts the
- * entries an inline field accepts, with two exceptions. An entry's {@code version} is absent, the string
- * {@code latest} or a mapping that pins the entry, where the field reader takes any other value to mean the latest
- * version. An ontology entry states no per-source {@code exclusions}, since {@code exclude} replaces them.
+ * <p>Both {@code values} and {@code exclude} accept individual terms, ontologies, branches,
+ * exact constraint references and intersections. The field reader handles the first three
+ * in the requested format. A vocabulary pin is {@code sourceVersion} in YAML and {@code version}
+ * in JSON. References use {@code version} in both. An ontology entry cannot have per-source
+ * {@code exclusions} because a standalone constraint uses {@code exclude}.
  *
  * <p>A bound field's composed snapshot holds the same operands, read by {@link #readSnapshot}, except that each
  * reference also carries the referenced rules under {@code resolved}. A definition refuses that key.
@@ -71,17 +69,19 @@ final class ValueConstraintRulesReader
   private static final String INTERSECTION = ModelNodeNames.VALUE_CONSTRAINTS_OPERAND_INTERSECTION;
   private static final String ONTOLOGY = ModelNodeNames.VALUE_CONSTRAINTS_OPERAND_ONTOLOGY;
   private static final String EXCLUSIONS = ModelNodeNames.VALUE_CONSTRAINTS_EXCLUSIONS;
+  private static final Set<String> YAML_OPERAND_TYPES =
+    Set.of(ONTOLOGY, YamlConstants.TERM, YamlConstants.BRANCH, REFERENCE, INTERSECTION);
   private static final String OPERAND_TYPES = "ontology, class, branch, reference or intersection";
 
   /** Where coded rules are read: a standalone definition states them, a bound field's snapshot copies them. */
-  private enum Mode
+  enum Mode
   {
-    DEFINITION, SNAPSHOT;
+    YAML, JSON, SNAPSHOT;
 
     /** The reason a malformed rule is refused: an invalid rule in a definition, a malformed snapshot in a field. */
     ValueConstraintFailure invalid()
     {
-      return this == DEFINITION ? ValueConstraintFailure.INVALID_RULE : ValueConstraintFailure.MALFORMED_SNAPSHOT;
+      return this != SNAPSHOT ? ValueConstraintFailure.INVALID_RULE : ValueConstraintFailure.MALFORMED_SNAPSHOT;
     }
   }
 
@@ -97,6 +97,11 @@ final class ValueConstraintRulesReader
    * @param basePath the JSON Pointer of the mapping, ending in {@code /}
    */
   static ValueConstraintRules read(Map<String, Object> rules, String basePath)
+  {
+    return read(rules, basePath, Mode.JSON);
+  }
+
+  static ValueConstraintRules read(Map<String, Object> rules, String basePath, Mode mode)
   {
     for (Map.Entry<String, Object> entry : rules.entrySet()) {
       classifyKey(entry.getKey(), basePath);
@@ -128,7 +133,7 @@ final class ValueConstraintRulesReader
       }
       if (datatype.equals(ValueConstraintModel.IRI_DATATYPE)) {
         requireFamily(rules, CODED_KEYS, datatype, basePath);
-        return readCoded(rules, basePath, Mode.DEFINITION);
+        return readCoded(rules, basePath, mode);
       }
       if (isBoolean(datatype)) {
         requireFamily(rules, Set.of(), datatype, basePath);
@@ -136,7 +141,7 @@ final class ValueConstraintRulesReader
       }
       if (isDuration(datatype)) {
         requireFamily(rules, DURATION_KEYS, datatype, basePath);
-        return duration(rules, basePath);
+        return duration(rules, basePath, mode);
       }
       Optional<XsdTemporalDatatype> temporalType = temporalDatatype(datatype);
       if (temporalType.isPresent()) {
@@ -145,7 +150,7 @@ final class ValueConstraintRulesReader
         if (zone != null && !(zone instanceof Boolean))
           throw new ValueConstraintParseException(ValueConstraintFailure.INVALID_RULE,
             "Expected a Boolean", "timezoneEnabled", basePath);
-        return new ValueConstraintRules.TemporalRules(temporalType.get(), precision(rules, "granularity", basePath),
+        return new ValueConstraintRules.TemporalRules(temporalType.get(), precision(rules, "granularity", basePath, mode),
           Optional.ofNullable((Boolean)zone));
       }
     } catch (ValueConstraintException e) {
@@ -250,16 +255,21 @@ final class ValueConstraintRulesReader
 
   static ValueConstraintRules.DurationRules duration(Map<String, Object> rules, String path)
   {
-    return new ValueConstraintRules.DurationRules(readString(rules, "minValue", path),
-      readString(rules, "maxValue", path), precision(rules, "coarsestGranularity", path),
-      precision(rules, "finestGranularity", path));
+    return duration(rules, path, Mode.JSON);
   }
 
-  private static Optional<TemporalGranularity> precision(Map<String, Object> rules, String key, String path)
+  static ValueConstraintRules.DurationRules duration(Map<String, Object> rules, String path, Mode mode)
+  {
+    return new ValueConstraintRules.DurationRules(readString(rules, "minValue", path),
+      readString(rules, "maxValue", path), precision(rules, "coarsestGranularity", path, mode),
+      precision(rules, "finestGranularity", path, mode));
+  }
+
+  private static Optional<TemporalGranularity> precision(Map<String, Object> rules, String key, String path, Mode mode)
   {
     return readString(rules, key, path).map(value -> {
       for (TemporalGranularity unit : TemporalGranularity.values())
-        if (unit.getText().equals(value)) return unit;
+        if ((mode == Mode.YAML ? YamlConstants.granularity(unit) : unit.getText()).equals(value)) return unit;
       throw new ValueConstraintParseException(ValueConstraintFailure.INVALID_RULE, "Invalid granularity", key, path);
     });
   }
@@ -327,24 +337,26 @@ final class ValueConstraintRulesReader
     if (!(rawEntry instanceof Map<?, ?> entry))
       throw new ValueConstraintParseException(ValueConstraintFailure.INVALID_RULE, "a coded entry is a mapping", "",
         entryPath);
+    String allowed = mode == Mode.YAML ? "ontology, term, branch, reference or intersection" : OPERAND_TYPES;
     Object type = entry.get("type");
     if (type == null)
       throw new ValueConstraintParseException(ValueConstraintFailure.INVALID_RULE,
-        "a coded entry states its type: " + OPERAND_TYPES, "type", entryPath);
-    if (!(type instanceof String typeName) || !ModelNodeNames.VALUE_CONSTRAINTS_OPERAND_TYPES.contains(typeName))
+        "a coded entry states its type: " + allowed, "type", entryPath);
+    if (!(type instanceof String typeName) || !(mode == Mode.YAML
+      ? YAML_OPERAND_TYPES.contains(typeName) : ModelNodeNames.VALUE_CONSTRAINTS_OPERAND_TYPES.contains(typeName)))
       throw new ValueConstraintParseException(ValueConstraintFailure.UNSUPPORTED_OPERATOR,
-        "unsupported coded entry type \"" + type + "\"; should be " + OPERAND_TYPES, "type", entryPath);
+        "unsupported coded entry type \"" + type + "\"; should be " + allowed, "type", entryPath);
     if (typeName.equals(INTERSECTION)) {
       if (inIntersection)
         throw new ValueConstraintParseException(ValueConstraintFailure.UNSUPPORTED_OPERATOR,
-          "an intersection lists ontology, class, branch or reference operands, never another intersection", "type",
+          "an intersection cannot contain another intersection", "type",
           entryPath);
       return readIntersection(entry, entryPath, mode);
     }
     if (typeName.equals(REFERENCE))
       return readReference(entry, entryPath, mode);
     if (typeName.equals(ONTOLOGY) && entry.containsKey(EXCLUSIONS))
-      throw new ValueConstraintParseException(mode == Mode.DEFINITION ? ValueConstraintFailure.FORBIDDEN_DEFINITION_KEY
+      throw new ValueConstraintParseException(mode != Mode.SNAPSHOT ? ValueConstraintFailure.FORBIDDEN_DEFINITION_KEY
         : ValueConstraintFailure.MALFORMED_SNAPSHOT,
         "a coded rule removes terms with \"" + EXCLUDE + "\"; per-source exclusions belong to an inline field",
         EXCLUSIONS, entryPath);
@@ -352,11 +364,12 @@ final class ValueConstraintRulesReader
       throw new ValueConstraintParseException(ValueConstraintFailure.INVALID_RULE,
         "a branch depth must be zero, for unrestricted, or greater", "termMaxDepth", entryPath);
     // Only an absent version or the literal "latest" may select the current release.
-    Object version = entry.get("version");
-    if (entry.containsKey("version") && !(version instanceof Map<?, ?>) && !LATEST_VERSION.equals(version))
+    String versionKey = mode == Mode.YAML ? YamlConstants.SOURCE_VERSION : "version";
+    Object version = entry.get(versionKey);
+    if (entry.containsKey(versionKey) && !(version instanceof Map<?, ?>) && !LATEST_VERSION.equals(version))
       throw new ValueConstraintParseException(ValueConstraintFailure.INVALID_RULE,
         "a coded entry's version is a mapping that pins it or the string \"" + LATEST_VERSION
-          + "\"; omit it for the latest version", "version", entryPath);
+          + "\"; omit it for the latest version", versionKey, entryPath);
 
     LinkedHashMap<String, Object> synthetic = new LinkedHashMap<>();
     synthetic.put("type", "controlled-term-field");
@@ -364,7 +377,7 @@ final class ValueConstraintRulesReader
     synthetic.put("values", List.of(rawEntry));
     FieldSchemaArtifact field;
     try {
-      field = new YamlArtifactReader(true).readFieldSchemaArtifact(synthetic);
+      field = new YamlArtifactReader(true, mode).readFieldSchemaArtifact(synthetic);
     } catch (ArtifactParseException e) {
       String innerPath = e.getPath();
       String suffix = innerPath == null || innerPath.equals("/") ? "" : innerPath;
@@ -428,7 +441,7 @@ final class ValueConstraintRulesReader
     ValueConstraintReference reference = ValueConstraintBindingReader.reference(
       entry.get(ValueConstraintModel.REFERENCE_ID), entry.get(ValueConstraintModel.REFERENCE_VERSION), entryPath,
       "a reference");
-    if (mode == Mode.DEFINITION)
+    if (mode != Mode.SNAPSHOT)
       return new CodedOperand.ReferenceOperand(reference);
     if (!(entry.get(RESOLVED) instanceof Map<?, ?> resolved))
       throw new ValueConstraintParseException(ValueConstraintFailure.MALFORMED_SNAPSHOT,

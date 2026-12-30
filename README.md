@@ -73,7 +73,7 @@ String yaml = YamlSerializer.getYAML(templateSchemaArtifact, compact, fullQuotes
 ```
 
 The canonical form deliberately leaves values plain only for `type`, `modelVersion`, `status`,
-`version`, `datatype`, `action`, `granularity`, `termType`, and `inputTimeFormat`, after checking that
+`version`, `datatype`, `action`, `granularity`, and `inputTimeFormat`, after checking that
 the value belongs to that field's CEDAR-owned vocabulary. IRIs, timestamps, external vocabularies,
 and user-authored strings remain quoted. Use `YamlArtifactRenderer` directly only when a
 `LinkedHashMap<String, Object>` representation is needed; serializing that map with a generic YAML
@@ -326,11 +326,18 @@ An example temporal field representing the time of a patient visit recorded with
 
 The `ControlledTermField` builder can be used to create a CEDAR controlled-term field.
 
-Controlled term fields can have four possible value types: classes, ontologies, ontology branches, and value sets.
+For YAML, use `withOntologyValueConstraint` for an ontology, `withBranchValueConstraint` for a
+branch and `withClassValueConstraint` for an individual term. A term or action with source
+`LOCAL` takes `ValueType.VALUE`. All other sources take `ValueType.ONTOLOGY_CLASS`.
+The YAML writer emits `type: term` and infers the JSON type from the exact source acronym
+on read. The writer rejects contradictory types. In JSON, omit `valueSets` or leave it empty.
+A FHIR `ValueSet` maps to a coded CEDAR value constraint.
 
-The builder class has methods `withClassValueConstraint`, `withOntologyValueConstraint`, `withBranchValueConstraint`,  and `withValueSetValueConstraint` to allow specification of these types.
+The YAML keys `sourceServiceUri` and `sourceVersion` distinguish the service endpoint
+and vocabulary release from the canonical `sourceIri` and the artifact's own `version`.
+Temporal and duration granularities use `fractional-second` in YAML and `decimalSecond` in JSON.
 
-Here, for example, is the builder being used to create a field with all four types:
+The following field combines ontology, branch and term constraints.
 
 <!-- readme-test: compile -->
 ```java
@@ -351,16 +358,14 @@ Here, for example, is the builder being used to create a field with all four typ
     String classPrefLabel = "Human";
     ValueType classValueType = ValueType.ONTOLOGY_CLASS;
 
-    URI valueSetUri = URI.create("https://cadsr.nci.nih.gov/metadata/CADSR-VS/77d61de250089d223d7153a4283e738043a15707");
-    String valueSetCollection = "CADSR-VS";
-    String valueSetName = "Stable Disease";
+    URI localTerm = URI.create("urn:example:disease:other");
 
     ControlledTermField controlledTermField = ControlledTermField.builder().
       withName("Disease").
       withOntologyValueConstraint(ontologyAcronym, ontologyName).
       withBranchValueConstraint(branchUri, branchSource, branchAcronym, branchName, 3).
       withClassValueConstraint(classUri, classSource, classLabel, classPrefLabel, classValueType).
-      withValueSetValueConstraint(valueSetUri, valueSetCollection, valueSetName).
+      withClassValueConstraint(localTerm, "LOCAL", "Other", "Other", ValueType.VALUE).
       build();
 ```
 
@@ -651,9 +656,8 @@ If the `-f` option is omitted the output is written to the console.
 
 ### Expanded (Fully Materialized) YAML
 
-By default the YAML records a controlled-term field's value constraints as *references*: the
-ontology, branch, class, or value set its terms are drawn from. The individual terms are not
-listed, so the file stays small and needs no terminology server.
+By default YAML lists individual terms explicitly and keeps ontologies and branches as
+references. Writing these references requires no terminology server.
 
 Passing a terminology integrated-search endpoint with `-t`, together with an API key with `-k`,
 produces the **fully materialized** form instead. Each controlled-term constraint is expanded
@@ -678,7 +682,7 @@ ontology, or to a broad branch, materializes into every term beneath it, often t
 sometimes hundreds of thousands. Each such field in the template expands independently, so a
 template that is a few kilobytes as references can become tens or hundreds of megabytes once
 materialized. It also makes a network call per constraint, so it is slower. Materialize only
-when you need the terms inline, and prefer narrow branches or value sets to whole ontologies.
+when you need the terms inline, and prefer narrow branches to whole ontologies.
 
 To normalize a JSON Schema file from a CEDAR template stored in a file:
 

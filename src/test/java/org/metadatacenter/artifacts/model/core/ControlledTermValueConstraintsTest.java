@@ -9,7 +9,6 @@ import org.metadatacenter.artifacts.model.core.fields.constraints.ControlledTerm
 import org.metadatacenter.artifacts.model.core.fields.constraints.ControlledTermValueConstraintsAction;
 import org.metadatacenter.artifacts.model.core.fields.constraints.OntologyValueConstraint;
 import org.metadatacenter.artifacts.model.core.fields.constraints.ValueConstraintsActionType;
-import org.metadatacenter.artifacts.model.core.fields.constraints.ValueSetValueConstraint;
 import org.metadatacenter.artifacts.model.core.fields.constraints.ValueType;
 import org.metadatacenter.artifacts.model.core.fields.constraints.VersionSpec;
 
@@ -46,24 +45,17 @@ public class ControlledTermValueConstraintsTest
     assertTrue(constraints.hasExplicitConstraints());
   }
 
-  @Test public void testBuilderWithBranchAndValueSet()
+  @Test public void testBuilderWithBranch()
   {
     BranchValueConstraint branch = new BranchValueConstraint(
       URI.create("http://purl.org/twc/dpo/ont/Disease"), "DPCO", "Diabetes Pharmacology Ontology",
       "Disease", 3);
-    ValueSetValueConstraint valueSet = new ValueSetValueConstraint(
-      URI.create("https://purl.humanatlas.io/vocab/hravs#HRAVS_1000161"), "HRAVS", "Area unit",
-      Optional.of(40));
-
     ControlledTermValueConstraints constraints = ControlledTermValueConstraints.builder()
       .withBranchValueConstraint(branch)
-      .withValueSetValueConstraint(valueSet)
       .build();
 
     assertEquals(1, constraints.branches().size());
     assertEquals(branch, constraints.branches().get(0));
-    assertEquals(1, constraints.valueSets().size());
-    assertEquals(valueSet, constraints.valueSets().get(0));
     assertTrue(constraints.hasExplicitConstraints());
   }
 

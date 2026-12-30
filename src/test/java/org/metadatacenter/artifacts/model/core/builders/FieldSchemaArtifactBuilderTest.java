@@ -225,11 +225,6 @@ public class FieldSchemaArtifactBuilderTest {
     String classLabel = "Human";
     String classPrefLabel = "Homo Spiens";
     ValueType classValueType = ValueType.ONTOLOGY_CLASS;
-    URI valueSetUri = URI.create("https://cadsr.nci.nih" +
-        ".gov/metadata/CADSR-VS/77d61de250089d223d7153a4283e738043a15707");
-    String valueSetCollection = "CADSR-VS";
-    String valueSetName = "Stable Disease";
-    Integer valueSetNumTerms = 1;
     URI actionTermUri = URI.create("http://purl.obolibrary.org/obo/NCBITaxon_51291");
     URI actionSourceUri = URI.create("https://data.bioontology.org/ontologies/DOID");
     String actionSource = "DOID";
@@ -242,7 +237,6 @@ public class FieldSchemaArtifactBuilderTest {
         withOntologyValueConstraint(ontologyUri, ontologyAcronym, ontologyName).
         withBranchValueConstraint(branchUri, branchSource, branchAcronym, branchName, branchMaxDepth).
         withClassValueConstraint(classUri, classSource, classLabel, classPrefLabel, classValueType).
-        withValueSetValueConstraint(valueSetUri, valueSetCollection, valueSetName, valueSetNumTerms).
         withValueConstraintsAction(actionTermUri, actionSource, actionValueType, ValueConstraintsActionType.DELETE,
             actionSourceUri, actionTo).
         build();
@@ -276,14 +270,6 @@ public class FieldSchemaArtifactBuilderTest {
         controlledTermField.valueConstraints().get().asControlledTermValueConstraints().classes().get(0).prefLabel());
     Assertions.assertEquals(classValueType,
         controlledTermField.valueConstraints().get().asControlledTermValueConstraints().classes().get(0).type());
-    Assertions.assertEquals(valueSetUri,
-        controlledTermField.valueConstraints().get().asControlledTermValueConstraints().valueSets().get(0).uri());
-    Assertions.assertEquals(valueSetCollection,
-        controlledTermField.valueConstraints().get().asControlledTermValueConstraints().valueSets().get(0).vsCollection());
-    Assertions.assertEquals(valueSetName,
-        controlledTermField.valueConstraints().get().asControlledTermValueConstraints().valueSets().get(0).name());
-    Assertions.assertEquals(valueSetNumTerms,
-        controlledTermField.valueConstraints().get().asControlledTermValueConstraints().valueSets().get(0).numTerms().get());
     Assertions.assertEquals(actionTermUri,
         controlledTermField.valueConstraints().get().asControlledTermValueConstraints().actions().get(0).termUri());
     Assertions.assertEquals(actionSourceUri,
@@ -313,11 +299,6 @@ public class FieldSchemaArtifactBuilderTest {
     String classLabel = "Human";
     String classPrefLabel = "Homo Spiens";
     ValueType classValueType = ValueType.ONTOLOGY_CLASS;
-    URI valueSetUri = URI.create("https://cadsr.nci.nih" +
-        ".gov/metadata/CADSR-VS/77d61de250089d223d7153a4283e738043a15707");
-    String valueSetCollection = "CADSR-VS";
-    String valueSetName = "Stable Disease";
-    Integer valueSetNumTerms = 1;
     URI actionTermUri = URI.create("http://purl.obolibrary.org/obo/NCBITaxon_51291");
     URI actionSourceUri = URI.create("https://data.bioontology.org/ontologies/DOID");
     String actionSource = "DOID";
@@ -330,7 +311,6 @@ public class FieldSchemaArtifactBuilderTest {
         withOntologyValueConstraint(ontologyUri, ontologyAcronym, ontologyName).
         withBranchValueConstraint(branchUri, branchSource, branchAcronym, branchName, branchMaxDepth).
         withClassValueConstraint(classUri, classSource, classLabel, classPrefLabel, classValueType).
-        withValueSetValueConstraint(valueSetUri, valueSetCollection, valueSetName, valueSetNumTerms).
         withValueConstraintsAction(actionTermUri, actionSource, actionValueType, ValueConstraintsActionType.DELETE,
             actionSourceUri, actionTo).
         build();
@@ -367,14 +347,6 @@ public class FieldSchemaArtifactBuilderTest {
         clonedControlledTermField.valueConstraints().get().asControlledTermValueConstraints().classes().get(0).prefLabel());
     Assertions.assertEquals(classValueType,
         clonedControlledTermField.valueConstraints().get().asControlledTermValueConstraints().classes().get(0).type());
-    Assertions.assertEquals(valueSetUri,
-        clonedControlledTermField.valueConstraints().get().asControlledTermValueConstraints().valueSets().get(0).uri());
-    Assertions.assertEquals(valueSetCollection,
-        clonedControlledTermField.valueConstraints().get().asControlledTermValueConstraints().valueSets().get(0).vsCollection());
-    Assertions.assertEquals(valueSetName,
-        clonedControlledTermField.valueConstraints().get().asControlledTermValueConstraints().valueSets().get(0).name());
-    Assertions.assertEquals(valueSetNumTerms,
-        clonedControlledTermField.valueConstraints().get().asControlledTermValueConstraints().valueSets().get(0).numTerms().get());
     Assertions.assertEquals(actionTermUri,
         clonedControlledTermField.valueConstraints().get().asControlledTermValueConstraints().actions().get(0).termUri());
     Assertions.assertEquals(actionSourceUri,
@@ -1278,7 +1250,5 @@ public class FieldSchemaArtifactBuilderTest {
     Assertions.assertEquals(1, extended.valueConstraints().orElseThrow()
       .asControlledTermValueConstraints().ontologies().size());
   }
-
-
 
 }
