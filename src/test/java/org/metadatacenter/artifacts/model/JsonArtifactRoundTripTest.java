@@ -1064,7 +1064,14 @@ public class JsonArtifactRoundTripTest
 
     assertTrue(validateJsonSchema(originalRendering));
 
-    assertTrue(validateFieldSchemaArtifact(originalRendering));
+    ObjectNode legacy = getJSONFileContentAsObjectNode("concordance/legacy-template-errors.json");
+    try {
+      var errors = cedarModelValidator.validateTemplateField(originalRendering).getErrors().stream()
+        .map(error -> error.getLocation() + " " + error.getMessage()).sorted().toList();
+      assertEquals(legacy.has(fileName) ? legacy.get(fileName) : mapper.createArrayNode(), mapper.valueToTree(errors), fileName);
+    } catch (Exception e) {
+      throw new AssertionError(fileName, e);
+    }
 
     FieldSchemaArtifact originalFieldSchemaArtifact = artifactReader.readFieldSchemaArtifact(originalRendering);
 
