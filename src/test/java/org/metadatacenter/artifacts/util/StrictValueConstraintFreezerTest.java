@@ -479,11 +479,11 @@ public class StrictValueConstraintFreezerTest {
         Optional.of("2026-10-01"), Optional.of("2026-10-01"));
     ObjectNode bpBranch = branchOperand("CL", "bioportal");
     ObjectNode agroBranch = branchOperand("CL", "agroportal");
-    ObjectNode pinnedFhir = ontologyOperand("v2-0006");
-    pinnedFhir.put("sourceSystem", "fhir");
-    pinnedFhir.putObject("version").put("id", "fhir-pin-1");
+    ObjectNode pinnedEpa = ontologyOperand("SRS-CHEM");
+    pinnedEpa.put("sourceSystem", "epa");
+    pinnedEpa.putObject("version").put("id", "epa-pin-1");
 
-    ObjectNode draft = codedDraft(bpBranch, agroBranch, pinnedFhir);
+    ObjectNode draft = codedDraft(bpBranch, agroBranch, pinnedEpa);
     ObjectNode candidate = publishCopy(draft, "1.0.0");
 
     ControlledTermVersionFreezer.VersionResolver multiResolver = new ControlledTermVersionFreezer.VersionResolver() {
@@ -501,12 +501,12 @@ public class StrictValueConstraintFreezerTest {
     };
 
     StrictValueConstraintFreezer.freeze(candidate, multiResolver,
-        (system, acronym, versionId) -> "fhir".equals(system) && "v2-0006".equals(acronym) && "fhir-pin-1".equals(versionId));
+        (system, acronym, versionId) -> "epa".equals(system) && "SRS-CHEM".equals(acronym) && "epa-pin-1".equals(versionId));
 
     ArrayNode values = (ArrayNode) candidate.get("_valueConstraints").get("values");
     assertEquals(CL_V.id(), values.get(0).get("version").get("id").asText());
     assertEquals(agroCl.id(), values.get(1).get("version").get("id").asText());
-    assertEquals("fhir-pin-1", values.get(2).get("version").get("id").asText());
+    assertEquals("epa-pin-1", values.get(2).get("version").get("id").asText());
     assertTrue(StrictValueConstraintFreezer.isFrozenPublication(draft, candidate));
   }
 

@@ -107,7 +107,7 @@ public class TemplateVersionFreezerTest {
     assertEquals(List.of(), asked);
 
     ObjectNode entry = (ObjectNode) field.at("/_valueConstraints/classes/0");
-    entry.put("sourceSystem", "fhir");
+    entry.put("sourceSystem", "agroportal");
     TemplateVersionFreezer.freeze(field, lookups);
     entry.remove("sourceSystem");
     entry.put("iri", "https://example.org/vocabulary");
@@ -115,7 +115,7 @@ public class TemplateVersionFreezerTest {
     entry.remove("iri");
     entry.putObject("version").put("id", "1");
     TemplateVersionFreezer.freeze(field, lookups);
-    assertEquals(List.of("fhir:LOCAL", "bioportal:LOCAL", "pin LOCAL"), asked);
+    assertEquals(List.of("agroportal:LOCAL", "bioportal:LOCAL", "pin LOCAL"), asked);
   }
 
   @Test public void aClassWithoutAUsableSourceOrIriIsRefused() {

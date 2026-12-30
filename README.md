@@ -331,7 +331,6 @@ branch and `withClassValueConstraint` for an individual term. A term or action w
 `LOCAL` takes `ValueType.VALUE`. All other sources take `ValueType.ONTOLOGY_CLASS`.
 The YAML writer emits `type: term` and infers the JSON type from the exact source acronym
 on read. The writer rejects contradictory types. In JSON, omit `valueSets` or leave it empty.
-A FHIR `ValueSet` maps to a coded CEDAR value constraint.
 
 The YAML keys `sourceServiceUri` and `sourceVersion` distinguish the service endpoint
 and vocabulary release from the canonical `sourceIri` and the artifact's own `version`.
