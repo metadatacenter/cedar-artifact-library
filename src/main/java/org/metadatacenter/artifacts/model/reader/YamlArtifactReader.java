@@ -1024,6 +1024,9 @@ public class YamlArtifactReader implements ArtifactReader<LinkedHashMap<String, 
     Optional<Integer> minItems = isMultiple ? readInteger(configSource, path, MIN_ITEMS) : Optional.empty();
     Optional<Integer> maxItems = isMultiple ? readInteger(configSource, path, MAX_ITEMS) : Optional.empty();
     Optional<URI> propertyUri = readAbsoluteUri(configSource, path, PROPERTY_IRI);
+    if (!isRootPath(path) && !isCompact && propertyUri.isEmpty()) {
+      throw new ArtifactParseException("Missing propertyIri for child element", PROPERTY_IRI, path);
+    }
 
     return ElementSchemaArtifact.create(internalName, internalDescription, jsonLdContext, jsonLdTypes, jsonLdId,
       instanceJsonLdType, elementName, description, identifier, version, status, previousVersion, derivedFrom,
@@ -1085,6 +1088,10 @@ public class YamlArtifactReader implements ArtifactReader<LinkedHashMap<String, 
     Optional<Integer> minItems = bounded ? readInteger(configSource, path, MIN_ITEMS) : Optional.empty();
     Optional<Integer> maxItems = bounded ? readInteger(configSource, path, MAX_ITEMS) : Optional.empty();
     Optional<URI> propertyUri = readAbsoluteUri(configSource, path, PROPERTY_IRI);
+    if (!isRootPath(path) && !isCompact && !isStaticField && fieldInputType != FieldInputType.ATTRIBUTE_VALUE
+        && propertyUri.isEmpty()) {
+      throw new ArtifactParseException("Missing propertyIri for child field", PROPERTY_IRI, path);
+    }
 
     FieldSchemaArtifact field = FieldSchemaArtifact.create(internalName, internalDescription, jsonLdContext,
       jsonLdTypes, jsonLdId, fieldName, description, identifier, version, status, previousVersion, derivedFrom,

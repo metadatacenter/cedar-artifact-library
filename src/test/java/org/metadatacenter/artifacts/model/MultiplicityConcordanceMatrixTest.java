@@ -86,7 +86,8 @@ public class MultiplicityConcordanceMatrixTest {
       if (name.equals("element")) {
         var element = ElementSchemaArtifact.builder().withName("Child").withPropertyUri(URI.create("https://example.org/properties/child"))
             .withJsonLdId(URI.create("https://example.org/elements/child"))
-            .withFieldSchema("text", TextField.builder().withName("Text").build())
+            .withFieldSchema("text", TextField.builder().withName("Text")
+                .withPropertyUri(URI.create("https://example.org/properties/text")).build())
             .withIsMultiple(multiple);
         min.ifPresent(element::withMinItems);
         max.ifPresent(element::withMaxItems);
@@ -102,6 +103,7 @@ public class MultiplicityConcordanceMatrixTest {
         default -> throw new IllegalArgumentException(name);
       };
       field.withName("Child").withJsonLdId(URI.create("https://example.org/fields/child"));
+      if (!name.equals("attributeValue")) field.withPropertyUri(URI.create("https://example.org/properties/child"));
       if (!byNature) field.withIsMultiple(multiple);
       min.ifPresent(field::withMinItems);
       max.ifPresent(field::withMaxItems);

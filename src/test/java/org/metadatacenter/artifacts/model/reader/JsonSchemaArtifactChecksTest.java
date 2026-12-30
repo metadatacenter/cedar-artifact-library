@@ -34,7 +34,8 @@ public class JsonSchemaArtifactChecksTest
   {
     return ElementSchemaArtifact.builder().withName("Address")
       .withJsonLdId(URI.create("https://repo.metadatacenter.org/template-elements/checks"))
-      .withFieldSchema(TextField.builder().withName("Street").build())
+      .withFieldSchema(TextField.builder().withName("Street")
+        .withPropertyUri(URI.create("https://example.org/properties/street")).build())
       .build();
   }
 
@@ -48,7 +49,8 @@ public class JsonSchemaArtifactChecksTest
   {
     return TemplateSchemaArtifact.builder().withName("Study")
       .withJsonLdId(URI.create("https://repo.metadatacenter.org/templates/checks"))
-      .withElementSchema(element())
+      .withElementSchema(ElementSchemaArtifact.builder(element())
+        .withPropertyUri(URI.create("https://example.org/properties/address")).build())
       .build();
   }
 
@@ -210,7 +212,8 @@ public class JsonSchemaArtifactChecksTest
   {
     ObjectNode json = RENDERER.renderTemplateSchemaArtifact(TemplateSchemaArtifact.builder().withName("Study")
       .withJsonLdId(URI.create("https://repo.metadatacenter.org/templates/checks"))
-      .withFieldSchema(TextField.builder().withName("Title").build()).build());
+      .withFieldSchema(TextField.builder().withName("Title")
+        .withPropertyUri(URI.create("https://example.org/properties/title")).build()).build());
     ObjectNode properties = (ObjectNode) json.get("properties");
     ObjectNode title = (ObjectNode) properties.get("Title").deepCopy();
     title.putArray("@type").add("https://schema.metadatacenter.org/core/TemplateField");

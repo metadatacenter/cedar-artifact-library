@@ -279,7 +279,8 @@ public class YamlArtifactRoundTripTest
 
   @Test public void testRoundTripTemplateWithSingleField()
   {
-    TextField studyId = TextField.builder().withName("Study ID").withMinLength(2).withMaxLength(10).build();
+    TextField studyId = TextField.builder().withName("Study ID").withMinLength(2).withMaxLength(10)
+      .withPropertyUri(URI.create("https://example.org/properties/studyId")).build();
     TemplateSchemaArtifact original = TemplateSchemaArtifact.builder().withName("Study").withFieldSchema(studyId)
       .build();
     roundTripTemplate(original);
@@ -287,9 +288,11 @@ public class YamlArtifactRoundTripTest
 
   @Test public void testRoundTripTemplateWithTwoFields()
   {
-    TextField studyId = TextField.builder().withName("Study ID").withMinLength(2).withMaxLength(10).build();
+    TextField studyId = TextField.builder().withName("Study ID").withMinLength(2).withMaxLength(10)
+      .withPropertyUri(URI.create("https://example.org/properties/studyId")).build();
     NumericField pct = NumericField.builder().withName("Percent").withNumericType(XsdNumericDatatype.DOUBLE)
-      .withMinValue(0).withMaxValue(100).build();
+      .withMinValue(0).withMaxValue(100)
+      .withPropertyUri(URI.create("https://example.org/properties/percent")).build();
     TemplateSchemaArtifact original = TemplateSchemaArtifact.builder().withName("Study").withFieldSchema(studyId)
       .withFieldSchema(pct).build();
     roundTripTemplate(original);
@@ -297,18 +300,23 @@ public class YamlArtifactRoundTripTest
 
   @Test public void testRoundTripElementWithChildField()
   {
-    TextField zip = TextField.builder().withName("ZIP").withMinLength(5).withMaxLength(5).build();
+    TextField zip = TextField.builder().withName("ZIP").withMinLength(5).withMaxLength(5)
+      .withPropertyUri(URI.create("https://example.org/properties/zip")).build();
     ElementSchemaArtifact original = ElementSchemaArtifact.builder().withName("Address").withFieldSchema(zip).build();
     roundTripElement(original);
   }
 
   @Test public void testRoundTripTemplateWithNestedElement()
   {
-    TextField street = TextField.builder().withName("Street").build();
-    TextField zip = TextField.builder().withName("ZIP").withMinLength(5).withMaxLength(5).build();
-    ElementSchemaArtifact address = ElementSchemaArtifact.builder().withName("Address").withFieldSchema(street)
+    TextField street = TextField.builder().withName("Street")
+      .withPropertyUri(URI.create("https://example.org/properties/street")).build();
+    TextField zip = TextField.builder().withName("ZIP").withMinLength(5).withMaxLength(5)
+      .withPropertyUri(URI.create("https://example.org/properties/zip")).build();
+    ElementSchemaArtifact address = ElementSchemaArtifact.builder().withName("Address")
+      .withPropertyUri(URI.create("https://example.org/properties/address")).withFieldSchema(street)
       .withFieldSchema(zip).build();
-    TextField studyId = TextField.builder().withName("Study ID").build();
+    TextField studyId = TextField.builder().withName("Study ID")
+      .withPropertyUri(URI.create("https://example.org/properties/studyId")).build();
     TemplateSchemaArtifact original = TemplateSchemaArtifact.builder().withName("Study").withFieldSchema(studyId)
       .withElementSchema(address).build();
     roundTripTemplate(original);
@@ -320,10 +328,12 @@ public class YamlArtifactRoundTripTest
     // back into it. A nested element is rendered by its own method, separate from a top-level one's.
     ElementSchemaArtifact address = ElementSchemaArtifact.builder().withName("Address")
       .withJsonLdId(URI.create("https://repo.metadatacenter.org/template-elements/address"))
+      .withPropertyUri(URI.create("https://example.org/properties/address"))
       .withIdentifier("ADDR-1").withHeader("Postal address").withFooter("End of address")
       .withPreferredLabel("Address").withAlternateLabels(List.of("Mailing address", "Location"))
       .withAnnotations(Annotations.builder().withLiteralAnnotation("http://www.w3.org/2000/01/rdf-schema#comment", "a postal address").build())
-      .withFieldSchema(TextField.builder().withName("Street").build()).build();
+      .withFieldSchema(TextField.builder().withName("Street")
+        .withPropertyUri(URI.create("https://example.org/properties/street")).build()).build();
     TemplateSchemaArtifact original = TemplateSchemaArtifact.builder().withName("Study")
       .withElementSchema(address).build();
 

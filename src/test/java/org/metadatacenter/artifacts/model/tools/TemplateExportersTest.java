@@ -28,9 +28,11 @@ public class TemplateExportersTest
   {
     TemplateSchemaArtifact template = TemplateSchemaArtifact.builder().withName("Study")
       .withJsonLdId(URI.create("https://repo.metadatacenter.org/templates/exporters"))
-      .withFieldSchema(TextField.builder().withName("Title").withRequiredValue(true).build())
+      .withFieldSchema(TextField.builder().withName("Title").withRequiredValue(true)
+        .withPropertyUri(URI.create("https://example.org/properties/title")).build())
       .withFieldSchema(NumericField.builder().withName("Weight").withNumericType(XsdNumericDatatype.DECIMAL)
-        .withDecimalPlaces(2).withUnitOfMeasure("kg").build())
+        .withDecimalPlaces(2).withUnitOfMeasure("kg")
+        .withPropertyUri(URI.create("https://example.org/properties/weight")).build())
       .build();
     Path file = directory.resolve("template.json");
     Files.writeString(file, new JsonArtifactRenderer().renderTemplateSchemaArtifact(template).toString());

@@ -36,16 +36,21 @@ public class YamlUnknownKeyTest
         name: "Title"
         modelVersion: %s
         configuration:
+          propertyIri: "https://example.org/properties/title"
           required: true
       - key: "Block"
         type: element
         name: "Block"
         modelVersion: %s
+        configuration:
+          propertyIri: "https://example.org/properties/block"
         children:
           - key: "Inner"
             type: text-field
             name: "Inner"
             modelVersion: %s
+            configuration:
+              propertyIri: "https://example.org/properties/inner"
     """.formatted(MODEL_VERSION, MODEL_VERSION, MODEL_VERSION, MODEL_VERSION);
 
   private static final String INSTANCE = """
@@ -143,8 +148,8 @@ public class YamlUnknownKeyTest
   {
     for (String setting : java.util.List.of("continuePreviousLine", "valueRecommendation", "hidden", "required",
       "recommended")) {
-      String stated = TEMPLATE.replace("    type: element\n    name: \"Block\"\n",
-        "    type: element\n    name: \"Block\"\n    configuration:\n      " + setting + ": true\n");
+      String stated = TEMPLATE.replace("      propertyIri: \"https://example.org/properties/block\"\n",
+        "      propertyIri: \"https://example.org/properties/block\"\n      " + setting + ": true\n");
       assertRefused(setting, "/Block/configuration", () -> template(stated));
     }
   }

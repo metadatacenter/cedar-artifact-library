@@ -18,7 +18,9 @@ class YamlChildNamesTest {
     var names = List.of("true", "false", "yes", "no", "on", "off", "null", "~", "<<", "=",
         "123", "2026-09-25", "type", "name", "key", "children", "value", "description");
     var builder = TemplateSchemaArtifact.builder().withName("Keyword field names");
-    for (String name : names) builder.withFieldSchema(TextField.builder().withName(name).build());
+    int i = 0;
+    for (String name : names) builder.withFieldSchema(TextField.builder().withName(name)
+        .withPropertyUri(java.net.URI.create("https://example.org/properties/k" + (i++))).build());
     var original = builder.build();
     String yaml = YamlSerializer.getYAML(original, false, true);
     var map = new ObjectMapper(new YAMLFactory()).readValue(yaml, LinkedHashMap.class);
@@ -32,7 +34,8 @@ class YamlChildNamesTest {
   @Test void reservedInstanceNamesCannotEnterThroughYaml() throws Exception {
     for (String name : List.of("@value", "@id", "schema:name", "rdfs:label")) {
       var template = TemplateSchemaArtifact.builder().withName("Example")
-          .withFieldSchema(TextField.builder().withName("Field").build()).build();
+          .withFieldSchema(TextField.builder().withName("Field")
+              .withPropertyUri(java.net.URI.create("https://example.org/properties/field")).build()).build();
       var map = new org.metadatacenter.artifacts.model.renderer.YamlArtifactRenderer(false)
           .renderTemplateSchemaArtifact(template);
       ((LinkedHashMap<String, Object>) ((List<?>) requireNonNull(map.get("children"))).get(0)).put("key", name);

@@ -171,8 +171,9 @@ class CorpusFixtureVerifierTest
   @Test void committedMetadataDescribesTheThreeHistoricalDefaultsAndTheIntegerWithDecimalPlaces() throws Exception
   {
     var expectations = CorpusFixtureVerifier.expectedRejections();
-    assertEquals(4, expectations.size());
+    assertEquals(5, expectations.size());
     assertEquals("regex", requireNonNull(expectations.get(SOURCE)).code());
+    assertEquals("valueShape", requireNonNull(expectations.get("templates/003/template-003.json")).code());
     assertEquals("regex", requireNonNull(expectations.get("templates/008/template-008.json")).code());
     assertEquals("choiceMembership", requireNonNull(expectations.get("templates/020/template-020.json")).code());
     assertEquals("templateConstraint", requireNonNull(expectations.get("cee-suite/004/template-004.json")).code());
@@ -186,7 +187,8 @@ class CorpusFixtureVerifierTest
     var template = org.metadatacenter.artifacts.model.core.TemplateSchemaArtifact.builder().withName("Measures")
       .withFieldSchema(org.metadatacenter.artifacts.model.core.NumericField.builder().withName("Weight")
         .withNumericType(org.metadatacenter.artifacts.model.core.fields.XsdNumericDatatype.DECIMAL)
-        .withDecimalPlaces(2).build())
+        .withDecimalPlaces(2)
+        .withPropertyUri(java.net.URI.create("https://example.org/properties/weight")).build())
       .build();
     ObjectNode json = new org.metadatacenter.artifacts.model.renderer.JsonArtifactRenderer().renderTemplateSchemaArtifact(template);
     if (refused) json.withObject("/properties/Weight/_valueConstraints").put("numberType", "xsd:long");

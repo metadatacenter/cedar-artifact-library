@@ -164,6 +164,7 @@ public class ChoiceFieldLowerBoundTest
   @Test public void aCheckboxBoundOfOneSurvivesYaml()
   {
     CheckboxField checkbox = CheckboxField.builder().withName("Options")
+      .withPropertyUri(URI.create("https://example.org/properties/options"))
       .withOption("A").withMinItems(1).build();
 
     LinkedHashMap<String, Object> yaml =

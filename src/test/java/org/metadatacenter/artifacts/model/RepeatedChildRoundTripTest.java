@@ -36,6 +36,7 @@ import static org.junit.jupiter.api.Assertions.assertTrue;
  */
 public class RepeatedChildRoundTripTest
 {
+  private static final URI PROP = URI.create("https://example.org/properties/child");
   private final JsonArtifactRenderer jsonRenderer = new JsonArtifactRenderer();
   private final JsonArtifactReader jsonReader = new JsonArtifactReader();
   private final YamlArtifactRenderer yamlRenderer = new YamlArtifactRenderer(false);
@@ -50,15 +51,15 @@ public class RepeatedChildRoundTripTest
   {
     for (int minItems : List.of(0, 1)) {
       List<FieldSchemaArtifact> fields = List.of(
-        TextField.builder().withName("Keyword").withIsMultiple(true).withMinItems(minItems).build(),
-        NumericField.builder().withName("Dose").withNumericType(XsdNumericDatatype.DECIMAL).withIsMultiple(true)
+        TextField.builder().withName("Keyword").withPropertyUri(PROP).withIsMultiple(true).withMinItems(minItems).build(),
+        NumericField.builder().withName("Dose").withPropertyUri(PROP).withNumericType(XsdNumericDatatype.DECIMAL).withIsMultiple(true)
           .withMinItems(minItems).build(),
-        TemporalField.builder().withName("Visit")
+        TemporalField.builder().withName("Visit").withPropertyUri(PROP)
           .withTemporalRules(new org.metadatacenter.artifacts.model.valueconstraint.ValueConstraintRules.TemporalRules(
             XsdTemporalDatatype.DATE, Optional.of(TemporalGranularity.DAY), Optional.empty()))
           .withIsMultiple(true).withMinItems(minItems).build(),
-        LinkField.builder().withName("Home page").withIsMultiple(true).withMinItems(minItems).build(),
-        ControlledTermField.builder().withName("Disease")
+        LinkField.builder().withName("Home page").withPropertyUri(PROP).withIsMultiple(true).withMinItems(minItems).build(),
+        ControlledTermField.builder().withName("Disease").withPropertyUri(PROP)
           .withOntologyValueConstraint("DOID", "Human Disease Ontology")
           .withIsMultiple(true).withMinItems(minItems).build());
 
@@ -78,11 +79,11 @@ public class RepeatedChildRoundTripTest
   @Test public void testRepeatedChildBuiltWithoutLowerBoundReadsBackEqual()
   {
     List<FieldSchemaArtifact> fields = List.of(
-      CheckboxField.builder().withName("Symptoms").withOption("cough").withOption("fever").build(),
-      ListField.builder().withName("Sites").withMultipleChoice(true).withOption("arm").withOption("leg").build(),
-      TextField.builder().withName("Keyword").withIsMultiple(true).build(),
-      NumericField.builder().withName("Dose").withNumericType(XsdNumericDatatype.DECIMAL).withIsMultiple(true).build(),
-      ControlledTermField.builder().withName("Disease")
+      CheckboxField.builder().withName("Symptoms").withPropertyUri(PROP).withOption("cough").withOption("fever").build(),
+      ListField.builder().withName("Sites").withPropertyUri(PROP).withMultipleChoice(true).withOption("arm").withOption("leg").build(),
+      TextField.builder().withName("Keyword").withPropertyUri(PROP).withIsMultiple(true).build(),
+      NumericField.builder().withName("Dose").withPropertyUri(PROP).withNumericType(XsdNumericDatatype.DECIMAL).withIsMultiple(true).build(),
+      ControlledTermField.builder().withName("Disease").withPropertyUri(PROP)
         .withOntologyValueConstraint("DOID", "Human Disease Ontology")
         .withIsMultiple(true).build());
 
@@ -100,7 +101,8 @@ public class RepeatedChildRoundTripTest
   {
     ElementSchemaArtifact element = ElementSchemaArtifact.builder().withName("Visit details")
       .withJsonLdId(URI.create("https://repo.metadatacenter.org/template-elements/visit-details"))
-      .withFieldSchema(TextField.builder().withName("Site").build()).withIsMultiple(true).build();
+      .withPropertyUri(PROP)
+      .withFieldSchema(TextField.builder().withName("Site").withPropertyUri(PROP).build()).withIsMultiple(true).build();
     TemplateSchemaArtifact template = TemplateSchemaArtifact.builder().withName("Study")
       .withJsonLdId(URI.create("https://repo.metadatacenter.org/templates/study"))
       .withElementSchema(element).build();
@@ -121,7 +123,7 @@ public class RepeatedChildRoundTripTest
   /** A child that does not repeat holds no lower bound, and reads back with none. */
   @Test public void testSingleFieldHoldsNoLowerBound()
   {
-    TextField field = TextField.builder().withName("Title").build();
+    TextField field = TextField.builder().withName("Title").withPropertyUri(PROP).build();
 
     assertEquals(Optional.empty(), field.minItems());
     assertReadsBackEqual(field);
@@ -134,8 +136,8 @@ public class RepeatedChildRoundTripTest
    */
   @Test public void testCopiedFieldSetNotToRepeatHoldsNoLowerBound()
   {
-    TextField repeated = TextField.builder().withName("Keyword").withIsMultiple(true).build();
-    TextField single = TextField.builder().withName("Keyword").build();
+    TextField repeated = TextField.builder().withName("Keyword").withPropertyUri(PROP).withIsMultiple(true).build();
+    TextField single = TextField.builder().withName("Keyword").withPropertyUri(PROP).build();
 
     TextField copied = TextField.builder(repeated).withIsMultiple(false).build();
 
@@ -213,7 +215,7 @@ public class RepeatedChildRoundTripTest
   /** A field that does not repeat reads back with the multiple-choice setting its type gives it. */
   @Test public void testSingleChoiceFieldReadsBackEqual()
   {
-    assertReadsBackEqual(RadioField.builder().withName("Sex").withOption("female").withOption("male").build());
+    assertReadsBackEqual(RadioField.builder().withName("Sex").withPropertyUri(PROP).withOption("female").withOption("male").build());
   }
 
   private void assertReadsBackEqual(FieldSchemaArtifact field)

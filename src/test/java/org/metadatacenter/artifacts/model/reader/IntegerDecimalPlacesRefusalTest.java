@@ -33,7 +33,7 @@ public class IntegerDecimalPlacesRefusalTest
   {
     return TemplateSchemaArtifact.builder().withName("Measures")
       .withFieldSchema(NumericField.builder().withName("Weight").withNumericType(XsdNumericDatatype.DECIMAL)
-        .withDecimalPlaces(2).build())
+        .withDecimalPlaces(2).withPropertyUri(java.net.URI.create("https://example.org/properties/weight")).build())
       .build();
   }
 

@@ -428,6 +428,7 @@ public class YamlArtifactReaderNegativePathsTest
     ValueType actionType)
   {
     return ControlledTermField.builder().withName("Disease")
+      .withPropertyUri(URI.create("https://example.org/properties/disease"))
       .withClassValueConstraint(URI.create("http://purl.obolibrary.org/obo/DOID_530"), classType == ValueType.VALUE ? "LOCAL" : "DOID", "eyelid disease",
         "eyelid disease", classType)
       .withValueConstraintsAction(URI.create("http://purl.obolibrary.org/obo/DOID_162"), actionType == ValueType.VALUE ? "LOCAL" : "DOID", actionType, action,
@@ -535,6 +536,7 @@ public class YamlArtifactReaderNegativePathsTest
   private static ControlledTermField everyKindField()
   {
     return ControlledTermField.builder().withName("Disease")
+      .withPropertyUri(URI.create("https://example.org/properties/disease"))
       .withOntologyValueConstraint("DOID", "Human Disease Ontology")
       .withClassValueConstraint(URI.create("http://purl.obolibrary.org/obo/DOID_530"), "DOID", "eyelid disease",
         "eyelid disease", ValueType.ONTOLOGY_CLASS)
@@ -609,8 +611,9 @@ public class YamlArtifactReaderNegativePathsTest
   // ---- A numeric or temporal datatype is refused by the reader, naming the key and the path ----
 
   private static final NumericField NUMERIC_FIELD = NumericField.builder().withName("N")
-    .withNumericType(XsdNumericDatatype.INT).build();
+    .withPropertyUri(URI.create("https://example.org/properties/n")).withNumericType(XsdNumericDatatype.INT).build();
   private static final TemporalField TEMPORAL_FIELD = TemporalField.builder().withName("W")
+    .withPropertyUri(URI.create("https://example.org/properties/w"))
     .withTemporalType(XsdTemporalDatatype.DATE).withTemporalGranularity(TemporalGranularity.DAY).build();
 
   /** Reads the YAML of {@code field}, standalone or as a template's only child, with its datatype respelled. */
@@ -666,6 +669,7 @@ public class YamlArtifactReaderNegativePathsTest
   // ---- A temporal field's granularity and input time format: the renderer's spellings, refused by key ----
 
   private static final TemporalField TIMED_FIELD = TemporalField.builder().withName("W")
+    .withPropertyUri(URI.create("https://example.org/properties/w"))
     .withTemporalType(XsdTemporalDatatype.TIME).withTemporalGranularity(TemporalGranularity.SECOND)
     .withInputTimeFormat(InputTimeFormat.TWELVE_HOUR).build();
 

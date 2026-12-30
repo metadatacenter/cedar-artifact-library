@@ -154,10 +154,16 @@ public class FieldConcordanceMatrixTest {
   }
 
   private static FieldSchemaArtifact build(Supplier<FieldSchemaArtifactBuilder<?>> factory, String feature) {
+    return build(factory, feature, false);
+  }
+
+  private static FieldSchemaArtifact build(Supplier<FieldSchemaArtifactBuilder<?>> factory, String feature, boolean nested) {
     if (factory.get() instanceof AttributeValueField.AttributeValueFieldBuilder && Set.of("hidden", "continuePreviousLine").contains(feature))
       return storedAttributeValue(factory, feature);
     var b = factory.get().withName("Field").withDescription(feature.equals("emptyDescription") ? "" : "Field help")
       .withJsonLdId(URI.create("https://example.org/fields/field"));
+    if (nested && isDynamic(b) && !(b instanceof AttributeValueField.AttributeValueFieldBuilder))
+      b.withPropertyUri(URI.create("https://example.org/properties/property-key"));
     if (has(feature, "identifier")) b.withIdentifier("ID-42");
     if (has(feature, "language")) b.withLanguage("fr");
     if (has(feature, "annotations")) b.withAnnotations(Annotations.builder()
@@ -487,9 +493,10 @@ public class FieldConcordanceMatrixTest {
     }
     // A container's description is empty only in the case that names that.
     boolean emptyContainer = feature.equals("emptyContainerDescription");
+    FieldSchemaArtifact childField = build(factory, feature, true);
     var template = TemplateSchemaArtifact.builder().withName("Matrix").withDescription(emptyContainer ? "" : "Matrix template")
       .withJsonLdId(URI.create("https://example.org/templates/matrix"))
-      .withFieldSchema("property-key", field, "Display label", "Display description").build();
+      .withFieldSchema("property-key", childField, "Display label", "Display description").build();
     ObjectNode templateJson = JSON.renderTemplateSchemaArtifact(template);
     assertFeature(definition(templateJson.at("/properties/property-key")), feature);
     result.set("templateJson", templateJson);
@@ -505,7 +512,7 @@ public class FieldConcordanceMatrixTest {
     // setting kept in a template can still be lost in one.
     var element = ElementSchemaArtifact.builder().withName("Matrix element").withDescription(emptyContainer ? "" : "Matrix element")
       .withJsonLdId(URI.create("https://example.org/template-elements/matrix"))
-      .withFieldSchema("property-key", field, "Display label", "Display description").build();
+      .withFieldSchema("property-key", childField, "Display label", "Display description").build();
     ObjectNode elementJson = JSON.renderElementSchemaArtifact(element);
     assertFeature(definition(elementJson.at("/properties/property-key")), feature);
     result.set("elementJson", elementJson);

@@ -28,8 +28,9 @@ class InstanceTypesConformanceTest {
     for (int count : List.of(0, 1, 2, 64)) {
       var types = IntStream.range(0, count).mapToObj(i -> URI.create("urn:types:" + i)).toList();
       var element = ElementSchemaArtifact.builder().withName("Element").withDescription("Element description").withInstanceJsonLdTypes(types).build();
+      var nestedElement = ElementSchemaArtifact.builder(element).withPropertyUri(URI.create("https://example.org/properties/element")).build();
       var template = TemplateSchemaArtifact.builder().withName("Template").withDescription("Template description").withInstanceJsonLdTypes(types)
-        .withElementSchema("Element", element).build();
+        .withElementSchema("Element", nestedElement).build();
       var elementJson = JSON.renderElementSchemaArtifact(element);
       assertEquals(elementJson, JSON.renderElementSchemaArtifact(READER.readElementSchemaArtifact(elementJson)));
       for (boolean compact : List.of(false, true)) {

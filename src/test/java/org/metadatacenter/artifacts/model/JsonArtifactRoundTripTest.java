@@ -134,13 +134,17 @@ public class JsonArtifactRoundTripTest
   @Test public void testRoundTripSchemaArtifactsWithLanguage()
   {
     TextField field = TextField.builder().withName("Study ID").withLanguage("en").build();
+    TextField childField = TextField.builder(field)
+      .withPropertyUri(URI.create("https://example.org/properties/studyId")).build();
     ElementSchemaArtifact element = ElementSchemaArtifact.builder().withName("Subject").withLanguage("en")
-      .withFieldSchema(field).build();
+      .withFieldSchema(childField).build();
+    ElementSchemaArtifact childElement = ElementSchemaArtifact.builder(element)
+      .withPropertyUri(URI.create("https://example.org/properties/subject")).build();
 
     testRoundTripFieldSchemaArtifact(field);
     testRoundTripElementSchemaArtifact(element);
     testRoundTripTemplateSchemaArtifact(TemplateSchemaArtifact.builder().withName("Study").withLanguage("en")
-      .withElementSchema(element).build());
+      .withElementSchema(childElement).build());
   }
 
   @Test public void testRoundTripFieldSchemaArtifactWithAnnotations()

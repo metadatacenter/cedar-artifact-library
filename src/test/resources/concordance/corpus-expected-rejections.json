@@ -10,6 +10,15 @@
       "reason": "The historical default 'default value' does not match the field's regex 'regex'."
     },
     {
+      "source": "templates/003/template-003.json",
+      "sha256": "9531a953bd98407cba27aaa3dad6dd89b72fd78e38f06483d2e299f1cfff6900",
+      "code": "valueShape",
+      "path": "/properties/@context/properties/TextfieldChild",
+      "exceptionClass": "org.metadatacenter.artifacts.model.reader.ArtifactParseException",
+      "exceptionMessage": "Missing property IRI for child field for field TextfieldChild at /properties/@context/properties",
+      "reason": "Template 003 is irregular on purpose: child TextfieldChild has no property IRI mapping in @context (its context entry is misnamed TextfieldIRI), alongside corrupted context keys and dangling _ui entries."
+    },
+    {
       "source": "templates/008/template-008.json",
       "sha256": "a840275d1b355729310f77284c7776334e201a3a25586d60310e9f5c2ec5e625",
       "code": "regex",

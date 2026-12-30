@@ -128,7 +128,23 @@ import static org.metadatacenter.artifacts.model.reader.JsonValueConstraintsRead
 
 public class JsonArtifactReader implements ArtifactReader<ObjectNode> {
 
+  private final boolean requireChildPropertyIris;
+
   public JsonArtifactReader() {
+    this(true);
+  }
+
+  private JsonArtifactReader(boolean requireChildPropertyIris) {
+    this.requireChildPropertyIris = requireChildPropertyIris;
+  }
+
+  /**
+   * Returns a reader for pre-minting authoring drafts whose ordinary child fields and elements may
+   * omit {@code @context} property IRIs until server normalization assigns them. Any mapping that
+   * is present must still be a valid absolute IRI.
+   */
+  public static JsonArtifactReader forAuthoring() {
+    return new JsonArtifactReader(false);
   }
 
   /**
@@ -569,6 +585,10 @@ public class JsonArtifactReader implements ArtifactReader<ObjectNode> {
                   throw new ArtifactParseException("Invalid nesting of template schema artifact", childKey,
                       fieldOrElementPath);
               case ELEMENT_SCHEMA_ARTIFACT_TYPE_IRI -> {
+                if (requireChildPropertyIris && (propertyUri.isEmpty() || !propertyUri.get().isAbsolute())) {
+                  throw new ArtifactParseException("Missing property IRI for child element", childKey,
+                      path + "/properties/@context/properties");
+                }
                 ElementSchemaArtifact elementSchemaArtifact = readElementSchemaArtifact(
                     (ObjectNode) jsonFieldOrElementSchemaArtifactNode, fieldOrElementPath, childKey, isMultiInstance,
                     minItems, maxItems, propertyUri);
@@ -580,6 +600,13 @@ public class JsonArtifactReader implements ArtifactReader<ObjectNode> {
                     (ObjectNode) jsonFieldOrElementSchemaArtifactNode, fieldOrElementPath, childKey, isMultiInstance,
                     false,
                     minItems, maxItems, propertyUri);
+                if (requireChildPropertyIris
+                    && FIELD_SCHEMA_ARTIFACT_TYPE_IRI.equals(subSchemaArtifactJsonLdType.toString())
+                    && !fieldSchemaArtifact.isAttributeValue()
+                    && (propertyUri.isEmpty() || !propertyUri.get().isAbsolute())) {
+                  throw new ArtifactParseException("Missing property IRI for child field", childKey,
+                      path + "/properties/@context/properties");
+                }
                 fieldSchemas.put(childKey, fieldSchemaArtifact);
                 childSchemaOrgNames.put(childKey, fieldSchemaArtifact.name());
                 storedValueRequired.put(childKey, storedRequiredKeys(jsonFieldOrElementSchemaArtifactNode));

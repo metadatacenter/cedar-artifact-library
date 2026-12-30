@@ -42,14 +42,21 @@ public class WritePathRefusalsTest
   {
     return TemplateSchemaArtifact.builder().withName("Study")
       .withJsonLdId(URI.create("https://repo.metadatacenter.org/templates/write-path"))
-      .withFieldSchema(TextField.builder().withName("Title").build())
-      .withFieldSchema(TextField.builder().withName("Tags").withIsMultiple(true).build())
+      .withFieldSchema(TextField.builder().withName("Title")
+        .withPropertyUri(URI.create("https://example.org/properties/title")).build())
+      .withFieldSchema(TextField.builder().withName("Tags").withIsMultiple(true)
+        .withPropertyUri(URI.create("https://example.org/properties/tags")).build())
       .withFieldSchema(TemporalField.builder().withName("When").withTemporalType(XsdTemporalDatatype.DATETIME)
-        .withTemporalGranularity(TemporalGranularity.MINUTE).build())
-      .withFieldSchema(ControlledTermField.builder().withName("Term").build())
-      .withFieldSchema(NumericField.builder().withName("Count").withNumericType(XsdNumericDatatype.INT).build())
+        .withTemporalGranularity(TemporalGranularity.MINUTE)
+        .withPropertyUri(URI.create("https://example.org/properties/when")).build())
+      .withFieldSchema(ControlledTermField.builder().withName("Term")
+        .withPropertyUri(URI.create("https://example.org/properties/term")).build())
+      .withFieldSchema(NumericField.builder().withName("Count").withNumericType(XsdNumericDatatype.INT)
+        .withPropertyUri(URI.create("https://example.org/properties/count")).build())
       .withElementSchema(ElementSchemaArtifact.builder().withName("Address")
-        .withFieldSchema(TextField.builder().withName("Street").build()).build())
+        .withPropertyUri(URI.create("https://example.org/properties/address"))
+        .withFieldSchema(TextField.builder().withName("Street")
+          .withPropertyUri(URI.create("https://example.org/properties/street")).build()).build())
       .build();
   }
 

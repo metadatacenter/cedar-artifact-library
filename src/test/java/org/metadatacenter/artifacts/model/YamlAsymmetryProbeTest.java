@@ -62,7 +62,8 @@ public class YamlAsymmetryProbeTest
       .withName("Study details")
       .withHeader("Fill this section from the study protocol.")
       .withFooter("Contact the data steward with questions.")
-      .withFieldSchema(TextField.builder().withName("Title").build())
+      .withFieldSchema(TextField.builder().withName("Title")
+        .withPropertyUri(java.net.URI.create("https://example.org/properties/title")).build())
       .build();
 
     LinkedHashMap<String, Object> rendering = renderer.renderElementSchemaArtifact(original);
@@ -206,7 +207,8 @@ public class YamlAsymmetryProbeTest
     ImageField logo = ImageField.builder()
       .withName("Logo").withContent("https://example.org/logo.png").withWidth(120).withHeight(60).build();
     ElementSchemaArtifact branding = ElementSchemaArtifact.builder()
-      .withName("Branding").withFieldSchema(logo).build();
+      .withName("Branding").withPropertyUri(java.net.URI.create("https://example.org/properties/branding"))
+      .withFieldSchema(logo).build();
     TemplateSchemaArtifact original = TemplateSchemaArtifact.builder()
       .withName("Study").withElementSchema(branding).build();
 
@@ -280,7 +282,8 @@ public class YamlAsymmetryProbeTest
 
   @Test public void testOrdinaryFieldStillRecordsItsRequirement()
   {
-    TextField original = TextField.builder().withName("Title").withRequiredValue(true).build();
+    TextField original = TextField.builder().withName("Title").withRequiredValue(true)
+      .withPropertyUri(java.net.URI.create("https://example.org/properties/title")).build();
     TemplateSchemaArtifact template = TemplateSchemaArtifact.builder()
       .withJsonLdId(java.net.URI.create("https://repo.metadatacenter.org/templates/probe"))
       .withName("Template").withDescription("").withFieldSchema(original).build();

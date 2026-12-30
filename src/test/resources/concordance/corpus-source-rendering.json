@@ -18,7 +18,6 @@
       "field-021",
       "template-001",
       "template-002",
-      "template-003",
       "template-004",
       "template-005",
       "template-006",
@@ -198,7 +197,6 @@
       "cee-template-085"
     ],
     "legacyKeyDropped": [
-      "template-003",
       "template-029",
       "template-035",
       "cee-template-002",
@@ -320,18 +318,5 @@
     ],
     "danglingOrderEntry": []
   },
-  "recorded": {
-    "template-003": {
-      "reason": "Template 003 is irregular on purpose: a child its _ui.order leaves out, _ui labels and descriptions and @context entries that name no child, and a corrupted prefix name and type. The reader retains the omitted child after the explicitly ordered children. The writer regenerates the context and omits dangling display entries.",
-      "paths": [
-        "/_ui/propertyLabels/TextfieldLabel",
-        "/_ui/order/1",
-        "/_ui/propertyDescriptions/TextfieldDescription",
-        "/properties/@context/properties/rdfs--",
-        "/properties/@context/properties/xsd/type",
-        "/properties/@context/properties/TextfieldIRI",
-        "/properties/@context/properties/rdfs"
-      ]
-    }
-  }
+  "recorded": {}
 }

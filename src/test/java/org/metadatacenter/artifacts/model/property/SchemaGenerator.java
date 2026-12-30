@@ -170,7 +170,7 @@ final class SchemaGenerator
     values.sometimes(6, this::instanceTypes, element::withInstanceJsonLdTypes);
     values.sometimes(6, values::annotations, element::withAnnotations);
     if (nested) {
-      values.sometimes(4, values::iri, element::withPropertyUri);
+      element.withPropertyUri(values.iri());
       multiplicity(element::withIsMultiple, element::withMinItems, element::withMaxItems);
     }
     children(AttributeValueFieldParent.ELEMENT, depth, new ChildSetter(element::withFieldSchema,
@@ -273,7 +273,7 @@ final class SchemaGenerator
     if (nested) {
       values.sometimes(3, () -> true, field::withRequiredValue);
       values.sometimes(4, () -> true, field::withRecommendedValue);
-      values.sometimes(4, values::iri, field::withPropertyUri);
+      field.withPropertyUri(values.iri());
     }
     return field;
   }

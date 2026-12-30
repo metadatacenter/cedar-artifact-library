@@ -41,7 +41,8 @@ public class YamlEntryPointRulesTest
   private static TemplateSchemaArtifact template()
   {
     return TemplateSchemaArtifact.builder().withName("Study").withJsonLdId(TEMPLATE_ID)
-      .withFieldSchema(TextField.builder().withName("Title").withAlternateLabels(List.of("Name")).build())
+      .withFieldSchema(TextField.builder().withName("Title").withAlternateLabels(List.of("Name"))
+        .withPropertyUri(URI.create("https://example.org/properties/title")).build())
       .withFieldSchema(AttributeValueField.builder().withName("Extra").build())
       .withFieldSchema(SectionBreakField.builder().withName("Break").withContent("Part two").build())
       .build();
@@ -50,7 +51,8 @@ public class YamlEntryPointRulesTest
   private static ElementSchemaArtifact element()
   {
     return ElementSchemaArtifact.builder().withName("Address")
-      .withFieldSchema(TextField.builder().withName("Street").build()).build();
+      .withFieldSchema(TextField.builder().withName("Street")
+        .withPropertyUri(URI.create("https://example.org/properties/street")).build()).build();
   }
 
   private static TemplateInstanceArtifact instance()

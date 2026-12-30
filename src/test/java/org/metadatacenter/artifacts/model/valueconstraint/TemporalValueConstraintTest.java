@@ -151,6 +151,7 @@ class TemporalValueConstraintTest
         modelVersion: 1.7.0
         granularity: day
         configuration:
+          propertyIri: https://example.org/properties/collected-on
           required: true
       - key: logged-at
         type: temporal-field
@@ -159,6 +160,8 @@ class TemporalValueConstraintTest
         datatype: xsd:dateTime
         granularity: minute
         inputTimeFormat: 24h
+        configuration:
+          propertyIri: https://example.org/properties/logged-at
     """;
 
   private static JsonNode tree(Object value)

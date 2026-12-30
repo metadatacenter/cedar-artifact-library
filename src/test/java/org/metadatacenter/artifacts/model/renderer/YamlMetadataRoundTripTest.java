@@ -93,7 +93,8 @@ public class YamlMetadataRoundTripTest
     ElementSchemaArtifact original = ElementSchemaArtifact.builder().withName("Address")
       .withJsonLdId(URI.create("https://repo.metadatacenter.org/template-elements/address"))
       .withCreatedBy(CREATOR).withModifiedBy(MODIFIER).withCreatedOn(CREATED).withLastUpdatedOn(MODIFIED)
-      .withFieldSchema(TextField.builder().withName("Street").build())
+      .withFieldSchema(TextField.builder().withName("Street")
+        .withPropertyUri(URI.create("https://example.org/properties/street")).build())
       .build();
     LinkedHashMap<String, Object> yaml = new YamlArtifactRenderer(false).renderElementSchemaArtifact(original);
 

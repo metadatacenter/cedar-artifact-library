@@ -28,7 +28,8 @@ class PropertyCheckTest
     });
 
     TemplateSchemaArtifact expected = TemplateSchemaArtifact.builder().withName("a")
-      .withFieldSchema("a", NumericField.builder().withName("a").withNumericType(XsdNumericDatatype.values()[0]).build())
+      .withFieldSchema("a", NumericField.builder().withName("a").withNumericType(XsdNumericDatatype.values()[0])
+        .withPropertyUri(java.net.URI.create("https://example.org/a")).build())
       .build();
     failures(check).limit(20).forEach(failure -> assertEquals(expected, check.shrink(failure).subject()));
   }

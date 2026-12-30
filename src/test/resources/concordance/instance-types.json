@@ -187,9 +187,12 @@
             },
             "required" : [ "@type" ],
             "additionalProperties" : false
+          },
+          "Element" : {
+            "enum" : [ "https://example.org/properties/element" ]
           }
         },
-        "required" : [ "xsd", "pav", "schema", "oslc", "schema:isBasedOn", "schema:name", "schema:description", "pav:createdOn", "pav:createdBy", "pav:lastUpdatedOn", "oslc:modifiedBy" ],
+        "required" : [ "xsd", "pav", "schema", "oslc", "schema:isBasedOn", "schema:name", "schema:description", "pav:createdOn", "pav:createdBy", "pav:lastUpdatedOn", "oslc:modifiedBy", "Element" ],
         "additionalProperties" : false
       },
       "@id" : {
@@ -400,7 +403,10 @@
       "description" : "Element description",
       "status" : "draft",
       "version" : "0.0.1",
-      "modelVersion" : "1.6.0"
+      "modelVersion" : "1.6.0",
+      "configuration" : {
+        "propertyIri" : "https://example.org/properties/element"
+      }
     } ]
   },
   "compactYaml" : {
@@ -603,9 +609,12 @@
             },
             "required" : [ "@type" ],
             "additionalProperties" : false
+          },
+          "Element" : {
+            "enum" : [ "https://example.org/properties/element" ]
           }
         },
-        "required" : [ "xsd", "pav", "schema", "oslc", "schema:isBasedOn", "schema:name", "schema:description", "pav:createdOn", "pav:createdBy", "pav:lastUpdatedOn", "oslc:modifiedBy" ],
+        "required" : [ "xsd", "pav", "schema", "oslc", "schema:isBasedOn", "schema:name", "schema:description", "pav:createdOn", "pav:createdBy", "pav:lastUpdatedOn", "oslc:modifiedBy", "Element" ],
         "additionalProperties" : false
       },
       "@id" : {
@@ -822,7 +831,10 @@
       "status" : "draft",
       "version" : "0.0.1",
       "modelVersion" : "1.6.0",
-      "instanceType" : "urn:types:0"
+      "instanceType" : "urn:types:0",
+      "configuration" : {
+        "propertyIri" : "https://example.org/properties/element"
+      }
     } ]
   },
   "compactYaml" : {
@@ -1027,9 +1039,12 @@
             },
             "required" : [ "@type" ],
             "additionalProperties" : false
+          },
+          "Element" : {
+            "enum" : [ "https://example.org/properties/element" ]
           }
         },
-        "required" : [ "xsd", "pav", "schema", "oslc", "schema:isBasedOn", "schema:name", "schema:description", "pav:createdOn", "pav:createdBy", "pav:lastUpdatedOn", "oslc:modifiedBy" ],
+        "required" : [ "xsd", "pav", "schema", "oslc", "schema:isBasedOn", "schema:name", "schema:description", "pav:createdOn", "pav:createdBy", "pav:lastUpdatedOn", "oslc:modifiedBy", "Element" ],
         "additionalProperties" : false
       },
       "@id" : {
@@ -1246,7 +1261,10 @@
       "status" : "draft",
       "version" : "0.0.1",
       "modelVersion" : "1.6.0",
-      "instanceType" : [ "urn:types:0", "urn:types:1" ]
+      "instanceType" : [ "urn:types:0", "urn:types:1" ],
+      "configuration" : {
+        "propertyIri" : "https://example.org/properties/element"
+      }
     } ]
   },
   "compactYaml" : {
@@ -1451,9 +1469,12 @@
             },
             "required" : [ "@type" ],
             "additionalProperties" : false
+          },
+          "Element" : {
+            "enum" : [ "https://example.org/properties/element" ]
           }
         },
-        "required" : [ "xsd", "pav", "schema", "oslc", "schema:isBasedOn", "schema:name", "schema:description", "pav:createdOn", "pav:createdBy", "pav:lastUpdatedOn", "oslc:modifiedBy" ],
+        "required" : [ "xsd", "pav", "schema", "oslc", "schema:isBasedOn", "schema:name", "schema:description", "pav:createdOn", "pav:createdBy", "pav:lastUpdatedOn", "oslc:modifiedBy", "Element" ],
         "additionalProperties" : false
       },
       "@id" : {
@@ -1670,7 +1691,10 @@
       "status" : "draft",
       "version" : "0.0.1",
       "modelVersion" : "1.6.0",
-      "instanceType" : [ "urn:types:0", "urn:types:1", "urn:types:2", "urn:types:3", "urn:types:4", "urn:types:5", "urn:types:6", "urn:types:7", "urn:types:8", "urn:types:9", "urn:types:10", "urn:types:11", "urn:types:12", "urn:types:13", "urn:types:14", "urn:types:15", "urn:types:16", "urn:types:17", "urn:types:18", "urn:types:19", "urn:types:20", "urn:types:21", "urn:types:22", "urn:types:23", "urn:types:24", "urn:types:25", "urn:types:26", "urn:types:27", "urn:types:28", "urn:types:29", "urn:types:30", "urn:types:31", "urn:types:32", "urn:types:33", "urn:types:34", "urn:types:35", "urn:types:36", "urn:types:37", "urn:types:38", "urn:types:39", "urn:types:40", "urn:types:41", "urn:types:42", "urn:types:43", "urn:types:44", "urn:types:45", "urn:types:46", "urn:types:47", "urn:types:48", "urn:types:49", "urn:types:50", "urn:types:51", "urn:types:52", "urn:types:53", "urn:types:54", "urn:types:55", "urn:types:56", "urn:types:57", "urn:types:58", "urn:types:59", "urn:types:60", "urn:types:61", "urn:types:62", "urn:types:63" ]
+      "instanceType" : [ "urn:types:0", "urn:types:1", "urn:types:2", "urn:types:3", "urn:types:4", "urn:types:5", "urn:types:6", "urn:types:7", "urn:types:8", "urn:types:9", "urn:types:10", "urn:types:11", "urn:types:12", "urn:types:13", "urn:types:14", "urn:types:15", "urn:types:16", "urn:types:17", "urn:types:18", "urn:types:19", "urn:types:20", "urn:types:21", "urn:types:22", "urn:types:23", "urn:types:24", "urn:types:25", "urn:types:26", "urn:types:27", "urn:types:28", "urn:types:29", "urn:types:30", "urn:types:31", "urn:types:32", "urn:types:33", "urn:types:34", "urn:types:35", "urn:types:36", "urn:types:37", "urn:types:38", "urn:types:39", "urn:types:40", "urn:types:41", "urn:types:42", "urn:types:43", "urn:types:44", "urn:types:45", "urn:types:46", "urn:types:47", "urn:types:48", "urn:types:49", "urn:types:50", "urn:types:51", "urn:types:52", "urn:types:53", "urn:types:54", "urn:types:55", "urn:types:56", "urn:types:57", "urn:types:58", "urn:types:59", "urn:types:60", "urn:types:61", "urn:types:62", "urn:types:63" ],
+      "configuration" : {
+        "propertyIri" : "https://example.org/properties/element"
+      }
     } ]
   },
   "compactYaml" : {

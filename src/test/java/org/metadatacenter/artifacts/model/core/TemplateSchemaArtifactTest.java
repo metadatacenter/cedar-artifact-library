@@ -127,9 +127,12 @@ public class TemplateSchemaArtifactTest
   public void testRemovingAChildRemovesItsUiEntriesAndLeavesAValidTemplate() throws IOException
   {
     TemplateSchemaArtifact original = TemplateSchemaArtifact.builder().withName("Study")
-      .withFieldSchema("title", TextField.builder().withName("Title").build(), "Title label", "Title description")
-      .withElementSchema("address", ElementSchemaArtifact.builder().withName("Address").build())
-      .withFieldSchema("keyword", TextField.builder().withName("Keyword").build()).build();
+      .withFieldSchema("title", TextField.builder().withName("Title")
+        .withPropertyUri(java.net.URI.create("https://example.org/properties/title")).build(), "Title label", "Title description")
+      .withElementSchema("address", ElementSchemaArtifact.builder().withName("Address")
+        .withPropertyUri(java.net.URI.create("https://example.org/properties/address")).build())
+      .withFieldSchema("keyword", TextField.builder().withName("Keyword")
+        .withPropertyUri(java.net.URI.create("https://example.org/properties/keyword")).build()).build();
 
     TemplateSchemaArtifact pruned = TemplateSchemaArtifact.builder(original).withoutFieldSchema("title")
       .withoutElementSchema("address").build();

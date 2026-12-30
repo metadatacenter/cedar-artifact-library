@@ -50,12 +50,16 @@ public class ChildLinePlacementTest
         status: draft
         version: 0.0.1
         modelVersion: 1.6.0
+        configuration:
+          propertyIri: "https://example.org/properties/el"
         children:
           - key: "inner"
             type: text-field
             name: "inner"
             id: "https://repo.metadatacenter.org/template-fields/00000000-0000-0000-0000-000000000002"
             modelVersion: 1.6.0
+            configuration:
+              propertyIri: "https://example.org/properties/inner"
       - key: "rt"
         type: static-rich-text
         name: "rt"
@@ -68,6 +72,7 @@ public class ChildLinePlacementTest
         id: "https://repo.metadatacenter.org/template-fields/00000000-0000-0000-0000-000000000004"
         modelVersion: 1.6.0
         configuration:
+          propertyIri: "https://example.org/properties/f"
           continuePreviousLine: true
     """;
 
@@ -101,8 +106,8 @@ public class ChildLinePlacementTest
 
   @Test public void testLinePlacementOnElementOrStaticFieldIsRefused()
   {
-    String onElement = TEMPLATE_YAML.replace("        modelVersion: 1.6.0\n  - key: \"rt\"",
-      "        modelVersion: 1.6.0\n    configuration:\n      continuePreviousLine: true\n  - key: \"rt\"");
+    String onElement = TEMPLATE_YAML.replace("      propertyIri: \"https://example.org/properties/el\"\n",
+      "      propertyIri: \"https://example.org/properties/el\"\n      continuePreviousLine: true\n");
     assertFalse(TEMPLATE_YAML.equals(onElement));
     assertThrows(ArtifactParseException.class, () -> template(onElement));
 

@@ -116,14 +116,15 @@ public class JsonArtifactReaderNegativePathsTest
   // ---- An empty schema:name is refused by the reader, naming the key and the path ----
 
   private static final JsonArtifactRenderer RENDERER = new JsonArtifactRenderer();
-  private static final TextField FIELD = TextField.builder().withName("C").build();
-  private static final TextField MULTIPLE_FIELD = TextField.builder().withName("M").withIsMultiple(true).build();
+  private static final URI PROP = URI.create("https://example.org/properties/child");
+  private static final TextField FIELD = TextField.builder().withName("C").withPropertyUri(PROP).build();
+  private static final TextField MULTIPLE_FIELD = TextField.builder().withName("M").withPropertyUri(PROP).withIsMultiple(true).build();
   private static final SectionBreakField STATIC_FIELD = SectionBreakField.builder().withName("S").build();
   private static final AttributeValueField ATTRIBUTE_VALUE_FIELD = AttributeValueField.builder().withName("AV").build();
   private static final ElementSchemaArtifact ELEMENT = ElementSchemaArtifact.builder().withName("E")
-    .withFieldSchema("C", FIELD).build();
+    .withPropertyUri(PROP).withFieldSchema("C", FIELD).build();
   private static final ElementSchemaArtifact MULTIPLE_ELEMENT = ElementSchemaArtifact.builder().withName("ME")
-    .withFieldSchema("C", FIELD).withIsMultiple(true).build();
+    .withPropertyUri(PROP).withFieldSchema("C", FIELD).withIsMultiple(true).build();
   private static final TemplateSchemaArtifact TEMPLATE = TemplateSchemaArtifact.builder().withName("T")
     .withFieldSchema("C", FIELD).withFieldSchema("M", MULTIPLE_FIELD).withFieldSchema("S", STATIC_FIELD)
     .withFieldSchema("AV", ATTRIBUTE_VALUE_FIELD).withElementSchema("E", ELEMENT)
@@ -197,6 +198,7 @@ public class JsonArtifactReaderNegativePathsTest
   // ---- A controlled term's type and action are refused by the reader, naming the key and the path ----
 
   private static final ControlledTermField TERM_FIELD = ControlledTermField.builder().withName("D")
+    .withPropertyUri(PROP)
     .withClassValueConstraint(URI.create("http://purl.obolibrary.org/obo/DOID_530"), "DOID", "eyelid disease",
       "eyelid disease", ValueType.ONTOLOGY_CLASS)
     .withValueConstraintsAction(URI.create("http://purl.obolibrary.org/obo/DOID_162"), "DOID", ValueType.ONTOLOGY_CLASS,
@@ -306,9 +308,9 @@ public class JsonArtifactReaderNegativePathsTest
   }
 
   private static final NumericField NUMERIC_FIELD = NumericField.builder().withName("N")
-    .withNumericType(XsdNumericDatatype.INT).build();
+    .withPropertyUri(PROP).withNumericType(XsdNumericDatatype.INT).build();
   private static final TemporalField TEMPORAL_FIELD = TemporalField.builder().withName("W")
-    .withTemporalType(XsdTemporalDatatype.DATE).withTemporalGranularity(TemporalGranularity.DAY).build();
+    .withPropertyUri(PROP).withTemporalType(XsdTemporalDatatype.DATE).withTemporalGranularity(TemporalGranularity.DAY).build();
 
   static Stream<Arguments> datatypePositions()
   {

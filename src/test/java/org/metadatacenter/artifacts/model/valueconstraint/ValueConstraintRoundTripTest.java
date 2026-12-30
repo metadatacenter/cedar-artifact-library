@@ -395,6 +395,8 @@ class ValueConstraintRoundTripTest
           type: text-field
           name: Name
           minLength: 1
+          configuration:
+            propertyIri: https://example.org/properties/name
       """;
     TemplateSchemaArtifact template = template(ordinary);
 

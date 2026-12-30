@@ -145,9 +145,12 @@ public class ElementSchemaArtifactTest
   @Test public void testRemovingAChildRemovesItsUiEntriesAndLeavesAValidElement() throws IOException
   {
     ElementSchemaArtifact original = ElementSchemaArtifact.builder().withName("Address")
-      .withFieldSchema("street", TextField.builder().withName("Street").build(), "Street label", "Street description")
-      .withElementSchema("geo", ElementSchemaArtifact.builder().withName("Geo").build())
-      .withFieldSchema("zip", TextField.builder().withName("ZIP").build()).build();
+      .withFieldSchema("street", TextField.builder().withName("Street")
+        .withPropertyUri(URI.create("https://example.org/properties/street")).build(), "Street label", "Street description")
+      .withElementSchema("geo", ElementSchemaArtifact.builder().withName("Geo")
+        .withPropertyUri(URI.create("https://example.org/properties/geo")).build())
+      .withFieldSchema("zip", TextField.builder().withName("ZIP")
+        .withPropertyUri(URI.create("https://example.org/properties/zip")).build()).build();
 
     ElementSchemaArtifact pruned = ElementSchemaArtifact.builder(original).withoutFieldSchema("street")
       .withoutElementSchema("geo").build();

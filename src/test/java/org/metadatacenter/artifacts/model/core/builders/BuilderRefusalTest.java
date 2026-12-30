@@ -35,8 +35,10 @@ class BuilderRefusalTest
   private static final CedarValidator VALIDATOR = new CedarValidator();
   private static final URI TERM = URI.create("https://example.org/terms/1");
   private static final URI SOURCE = URI.create("https://example.org/ontology");
-  private static final TextField TEXT = TextField.builder().withName("Text").build();
-  private static final ElementSchemaArtifact ELEMENT = ElementSchemaArtifact.builder().withName("Element").build();
+  private static final TextField TEXT = TextField.builder().withName("Text")
+    .withPropertyUri(URI.create("https://example.org/properties/text")).build();
+  private static final ElementSchemaArtifact ELEMENT = ElementSchemaArtifact.builder().withName("Element")
+    .withPropertyUri(URI.create("https://example.org/properties/element")).build();
 
   @ParameterizedTest @ValueSource(strings = { "a.b", ".", "$a" })
   void childNames(String name) throws Exception
@@ -63,8 +65,11 @@ class BuilderRefusalTest
   @ParameterizedTest @ValueSource(strings = { "a$", "a b", "schema", "a\nb" })
   void otherChildNamesAreAccepted(String name) throws Exception
   {
+    TextField child = "schema".equals(name)
+      ? TextField.builder(TEXT).withPropertyUri(URI.create("http://schema.org/")).build()
+      : TEXT;
     valid(JSON.renderTemplateSchemaArtifact(
-      TemplateSchemaArtifact.builder().withName("Template").withFieldSchema(name, TEXT).build()));
+      TemplateSchemaArtifact.builder().withName("Template").withFieldSchema(name, child).build()));
   }
 
   @Test void repeatedAlternateLabels() throws Exception

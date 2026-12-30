@@ -32,7 +32,7 @@ public class IdentifierPositionTest
   private ObjectNode templateWithChild()
   {
     TextField text = TextField.builder().withName("Text").withJsonLdId(URI.create("https://example.org/fields/text"))
-      .build();
+      .withPropertyUri(URI.create("https://example.org/properties/text")).build();
     TemplateSchemaArtifact template = TemplateSchemaArtifact.builder().withName("Identifiers")
       .withJsonLdId(URI.create("https://example.org/templates/identifiers")).withFieldSchema("text", text).build();
     return jsonRenderer.renderTemplateSchemaArtifact(template);

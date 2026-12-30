@@ -237,11 +237,14 @@ final class ValueConstraintFixtures
         type: text-field
         name: Study
         modelVersion: 1.6.0
+        configuration:
+          propertyIri: https://example.org/properties/study
       - key: specimen
         type: element
         name: Specimen
         modelVersion: 1.7.0
         configuration:
+          propertyIri: https://example.org/properties/specimen
           multiple: true
           minItems: 1
           maxItems: 5
@@ -254,6 +257,7 @@ final class ValueConstraintFixtures
               version: 1.2.2
             modelVersion: 1.7.0
             configuration:
+              propertyIri: https://example.org/properties/specimen-id
               required: true
           - key: tumor-content
             type: numeric-field
@@ -263,6 +267,7 @@ final class ValueConstraintFixtures
               version: 1.3.3
             modelVersion: 1.7.0
             configuration:
+              propertyIri: https://example.org/properties/tumor-content
               multiple: true
               minItems: 0
               maxItems: 3
@@ -271,15 +276,21 @@ final class ValueConstraintFixtures
             name: Note
             minLength: 2
             modelVersion: 1.6.0
+            configuration:
+              propertyIri: https://example.org/properties/note
       - key: site
         type: element
         name: Site
         modelVersion: 1.6.0
+        configuration:
+          propertyIri: https://example.org/properties/site
         children:
           - key: site-name
             type: text-field
             name: Site name
             modelVersion: 1.6.0
+            configuration:
+              propertyIri: https://example.org/properties/site-name
     """;
 
   static LinkedHashMap<String, Object> yaml(String source)

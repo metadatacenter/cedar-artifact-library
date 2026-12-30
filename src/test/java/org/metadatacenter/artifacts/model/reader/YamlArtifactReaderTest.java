@@ -238,10 +238,13 @@ public class YamlArtifactReaderTest
     // version/status default to 0.0.1 / draft on the top-level artifact (matching the builder),
     // but a nested child that omits them is left untouched — so real templates with version-less
     // child fields still round-trip unchanged.
+    LinkedHashMap<String, Object> childConfig = new LinkedHashMap<>();
+    childConfig.put("propertyIri", "https://example.org/properties/patient_name");
     LinkedHashMap<String, Object> childField = new LinkedHashMap<>();
     childField.put("key", "patient_name");
     childField.put("type", "text-field");
     childField.put("name", "Patient name");
+    childField.put("configuration", childConfig);
 
     LinkedHashMap<String, Object> template = new LinkedHashMap<>();
     template.put("type", "template");
