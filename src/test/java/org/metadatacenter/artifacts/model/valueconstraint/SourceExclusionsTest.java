@@ -19,7 +19,6 @@ import org.metadatacenter.artifacts.model.reader.ValueConstraintParseException;
 import org.metadatacenter.artifacts.model.reader.YamlArtifactReader;
 import org.metadatacenter.artifacts.model.reader.YamlValueConstraintReader;
 import org.metadatacenter.artifacts.model.renderer.JsonArtifactRenderer;
-import org.metadatacenter.artifacts.model.renderer.ArtifactRenderException;
 import org.metadatacenter.artifacts.model.renderer.JsonValueConstraintRenderer;
 import org.metadatacenter.artifacts.model.renderer.YamlArtifactRenderer;
 import org.metadatacenter.artifacts.model.renderer.YamlValueConstraintRenderer;
