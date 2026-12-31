@@ -68,6 +68,11 @@ jobs:
           key: maven-${{ runner.os }}-${{ hashFiles('**/pom.xml') }}
           restore-keys: maven-${{ runner.os }}-
 
+      # Fails on an unused import, trailing whitespace or a missing final newline, and on a POM out of
+      # its sorted order. `./mvnw spotless:apply` fixes every violation it reports.
+      - name: Check formatting
+        run: ./mvnw --batch-mode --no-transfer-progress --update-snapshots spotless:check --settings .m2/nexus-settings.xml
+
       - name: Run Maven verification
         run: ./mvnw --batch-mode --no-transfer-progress --update-snapshots verify --settings .m2/nexus-settings.xml
 
