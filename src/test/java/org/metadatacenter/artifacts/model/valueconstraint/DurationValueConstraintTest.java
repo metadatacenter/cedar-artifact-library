@@ -2,11 +2,9 @@ package org.metadatacenter.artifacts.model.valueconstraint;
 
 import org.apache.poi.ss.usermodel.CellType;
 import org.apache.poi.ss.usermodel.WorkbookFactory;
-import org.metadatacenter.artifacts.ubkg.UbkgRendering;
 import org.metadatacenter.artifacts.util.TerminologyServerClient;
 import java.io.ByteArrayInputStream;
 import java.io.ByteArrayOutputStream;
-import java.util.Set;
 import com.fasterxml.jackson.databind.node.ObjectNode;
 import org.junit.jupiter.api.Test;
 import org.junit.jupiter.params.ParameterizedTest;
@@ -339,17 +337,6 @@ class DurationValueConstraintTest
     return List.of(DurationField.builder().withName("Blank").withJsonLdId(id).build(),
       DurationField.builder().withName("Signed").withJsonLdId(id).withDefaultValue("-P1DT2H0.250S").build(),
       DurationField.builder(projected).withJsonLdId(id).build());
-  }
-
-  @Test
-  void durationGraph()
-  {
-    for (var duration : exportFields()) {
-      var id = duration.jsonLdId().orElseThrow();
-      var graph = new UbkgArtifactRenderer(UbkgRendering.builder()).renderFieldSchemaArtifact(duration.name(), duration).build();
-      assertEquals(Set.of(DurationFieldInstance.TYPE), graph.getEdge(id).get("has_datatype"));
-      assertEquals("xsd:duration", graph.getNode(DurationFieldInstance.TYPE).get(UbkgRendering.NODE_LABEL));
-    }
   }
 
   @Test

@@ -11,7 +11,7 @@ The library uses this API to support the conversion of artifacts to and from var
 
 Currently, it supports (1) the reading of artifacts from their JSON Schema and JSON-LD serializations, 
 (2) the writing of JSON Schema and YAML serializations of templates, elements and fields, and 
-(3) the writing of Excel, TSV, CSV, YAML, and UBKG serializations of templates.
+(3) the writing of Excel, TSV, CSV, and YAML serializations of templates.
 
 ## Reading Schema Artifacts
 
@@ -38,7 +38,9 @@ The `JsonArtifactReader` class also provides methods to read CEDAR element, fiel
 
 ## Serializing Schema Artifacts
 
-Currently, the following serializations are supported: JSON Schema, YAML, Excel, CSV, TSV, and UBKG.
+Currently, the following serializations are supported: JSON Schema, YAML, Excel, CSV, and TSV.
+
+The [UBKG adapter](https://github.com/metadatacenter/cedar-adapters/tree/main/ubkg) exports templates to the Unified Biomedical Knowledge Graph.
 
 ### Serializing to JSON Schema 
 

@@ -96,14 +96,13 @@ rather than the setter.
 
 ## Principle 5: Per-format reader / renderer pairs
 
-Each wire format (JSON, YAML, Excel, UBKG) has its own reader + renderer pair.
+Each wire format (JSON, YAML, Excel) has its own reader + renderer pair.
 They share the model layer but nothing else.
 
 ```
 JsonArtifactReader      ↔  model  ↔  JsonArtifactRenderer
 YamlArtifactReader      ↔  model  ↔  YamlArtifactRenderer
                                   ↔  ExcelArtifactRenderer (no reader; one-way)
-                                  ↔  UbkgArtifactRenderer (one-way)
 ```
 
 Adding a new format = adding a new pair. **Do not** try to abstract over them with a
@@ -126,9 +125,9 @@ dropped `width` and `height` on YouTube and image fields. The suite fails if one
 
 The `model.core` package depends on nothing format-specific. The `model.reader.*` and
 `model.renderer.*` packages depend on the model. **I/O-bound utilities**
-(`TerminologyServerClient`, `ExcelArtifactRenderer`, `UbkgArtifactRenderer`,
-`ss.*`, `tools.*`) depend on heavy externals (Apache POI, HTTP clients,
-filesystem) and are candidates for extraction into separate repos eventually.
+(`TerminologyServerClient`, `ExcelArtifactRenderer`, `ss.*`, `tools.*`) depend on heavy
+externals (Apache POI, HTTP clients, filesystem) and are candidates for extraction into
+separate repos eventually.
 
 When adding code, ask: does this *need* to live in the core library, or is it a downstream
 concern? If a downstream consumer who only wants JSON/YAML would pay an unnecessary cost
