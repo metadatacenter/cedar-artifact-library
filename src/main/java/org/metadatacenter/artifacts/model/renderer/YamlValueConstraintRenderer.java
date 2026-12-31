@@ -57,7 +57,7 @@ public final class YamlValueConstraintRenderer
     Objects.requireNonNull(artifact, "artifact");
     LinkedHashMap<String, Object> rendering = new LinkedHashMap<>();
     rendering.put(TYPE, ValueConstraintModel.TYPE);
-    artifact.language().ifPresent(language -> rendering.put(LANGUAGE, language));
+    artifact.language().filter(language -> !language.isEmpty()).ifPresent(language -> rendering.put(LANGUAGE, language));
     rendering.put(NAME, artifact.name());
     if (!artifact.description().isEmpty())
       rendering.put(DESCRIPTION, artifact.description());

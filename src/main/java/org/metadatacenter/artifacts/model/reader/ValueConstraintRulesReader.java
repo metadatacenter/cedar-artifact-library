@@ -135,11 +135,11 @@ final class ValueConstraintRulesReader
         requireFamily(rules, CODED_KEYS, datatype, basePath);
         return readCoded(rules, basePath, mode);
       }
-      if (isBoolean(datatype)) {
+      if (mode == Mode.YAML ? XsdDatatype.BOOLEAN.getText().equals(datatype) : isBoolean(datatype)) {
         requireFamily(rules, Set.of(), datatype, basePath);
         return new ValueConstraintRules.BooleanRules();
       }
-      if (isDuration(datatype)) {
+      if (mode == Mode.YAML ? XsdDatatype.DURATION.getText().equals(datatype) : isDuration(datatype)) {
         requireFamily(rules, DURATION_KEYS, datatype, basePath);
         return duration(rules, basePath, mode);
       }
@@ -163,8 +163,7 @@ final class ValueConstraintRulesReader
   }
 
   /**
-   * The temporal datatype spelled exactly as the temporal field's vocabulary spells it. Unlike an inline field's
-   * temporal type, a definition's datatype matches case.
+   * The temporal datatype spelled exactly as the temporal field's vocabulary spells it.
    */
   static Optional<XsdTemporalDatatype> temporalDatatype(String datatype)
   {
@@ -243,11 +242,13 @@ final class ValueConstraintRulesReader
       ? (Number)number.intValue() : (Number)number.longValue());
   }
 
+  /** Whether JSON states a Boolean datatype, by name or by full IRI. YAML definitions state the name alone. */
   static boolean isBoolean(String datatype)
   {
     return XsdDatatype.BOOLEAN.getText().equals(datatype) || XsdDatatype.BOOLEAN.toUri().toString().equals(datatype);
   }
 
+  /** Whether JSON states a duration datatype, by name or by full IRI. YAML definitions state the name alone. */
   static boolean isDuration(String datatype)
   {
     return XsdDatatype.DURATION.getText().equals(datatype) || XsdDatatype.DURATION.toUri().toString().equals(datatype);

@@ -72,10 +72,9 @@ public record ValueConstraintArtifact(Optional<URI> jsonLdId, String name, Strin
           "a definition states a reference by its id and version; only a bound field's snapshot carries the "
             + "referenced rules", pointer);
       });
-      jsonLdId.ifPresent(id -> {
-        if (coded.references().anyMatch(reference -> reference.reference().id().equals(id)))
-          throw new ValueConstraintException(ValueConstraintFailure.DEPENDENCY_CYCLE,
-            "a value constraint cannot refer to itself", "/values");
+      jsonLdId.flatMap(coded::firstReferenceTo).ifPresent(pointer -> {
+        throw new ValueConstraintException(ValueConstraintFailure.DEPENDENCY_CYCLE,
+          "a value constraint cannot refer to itself", pointer);
       });
     }
     previousVersion.ifPresent(id -> requireAbsolute(id, "previousVersion"));

@@ -540,6 +540,7 @@ class CompositionTest
     String source = COMPOSED.replace(APPROVED_ID, COMPOSED_ID).replace("version: 2.0.0", "version: 1.0.0");
     ValueConstraintDiagnostic refused = refusal(() -> definition(source));
     assertEquals(ValueConstraintFailure.DEPENDENCY_CYCLE, refused.failure());
+    assertTrue(refused.path().matches("/(values/\\d+(/of/\\d+)?|exclude/\\d+)/id"), refused.path());
   }
 
   @Test

@@ -300,12 +300,17 @@ class DurationValueConstraintTest
     assertEquals(answer, restored.multiInstanceElementInstances().get("groups").get(1)
       .multiInstanceFieldInstances().get("elapsed").get(1));
     assertEquals("PT90M", jsonWriter.renderTemplateInstanceArtifact(restored).at("/groups/1/elapsed/1/@value").asText());
-    for (String invalid : List.of("", "P6W", "PT1.5H")) {
-      item.put("@value", invalid);
-      var error = assertThrows(ArtifactParseException.class, () -> jsonReader.readTemplateInstanceArtifact(json));
-      assertEquals("/groups[1]/elapsed[1]", error.getPath());
-      assertEquals("@value", error.getFieldKey());
+    // The reader keeps a malformed literal as the document spells it, and validation refuses it.
+    for (String malformed : List.of("", "P6W", "PT1.5H", "1 day")) {
+      item.put("@value", malformed);
+      var read = jsonReader.readTemplateInstanceArtifact(json);
+      assertEquals(malformed, jsonWriter.renderTemplateInstanceArtifact(read).at("/groups/1/elapsed/1/@value").asText());
+      var yaml = new YamlArtifactRenderer(false).renderTemplateInstanceArtifact(read);
+      assertTrue(yaml.toString().contains("{datatype=xsd:duration, value=" + malformed + "}"), yaml.toString());
+      assertEquals(yaml, new YamlArtifactRenderer(false).renderTemplateInstanceArtifact(
+        new YamlArtifactReader().readTemplateInstanceArtifact(yaml)));
     }
+    item.put("@value", "PT1.5H");
     item.put("@type", "xsd:string");
     assertEquals("PT1.5H", jsonWriter.renderTemplateInstanceArtifact(jsonReader.readTemplateInstanceArtifact(json))
       .at("/groups/1/elapsed/1/@value").asText());

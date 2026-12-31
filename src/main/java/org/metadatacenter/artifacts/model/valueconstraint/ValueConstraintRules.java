@@ -213,18 +213,34 @@ public sealed interface ValueConstraintRules
      */
     public Optional<String> firstResolvedReference()
     {
-      Optional<String> found = firstResolvedReference(values, "/values/");
-      return found.isPresent() ? found : firstResolvedReference(exclude, "/exclude/");
+      return firstReference(CodedOperand.ReferenceOperand::isResolved,
+        org.metadatacenter.model.ModelNodeNames.VALUE_CONSTRAINTS_RESOLVED);
     }
 
-    private static Optional<String> firstResolvedReference(List<CodedOperand> operands, String prefix)
+    /**
+     * The JSON Pointer, relative to the rules, of the identifier of the first reference to any version of the
+     * value constraint {@code id}, if any. A definition refuses a reference to itself.
+     */
+    public Optional<String> firstReferenceTo(java.net.URI id)
+    {
+      return firstReference(reference -> reference.reference().id().equals(id), ValueConstraintModel.REFERENCE_ID);
+    }
+
+    private Optional<String> firstReference(java.util.function.Predicate<CodedOperand.ReferenceOperand> wanted, String key)
+    {
+      Optional<String> found = firstReference(values, "/values/", wanted, key);
+      return found.isPresent() ? found : firstReference(exclude, "/exclude/", wanted, key);
+    }
+
+    private static Optional<String> firstReference(List<CodedOperand> operands, String prefix,
+      java.util.function.Predicate<CodedOperand.ReferenceOperand> wanted, String key)
     {
       for (int i = 0; i < operands.size(); i++) {
         List<AtomicCodedOperand> atoms = operands.get(i).atoms().toList();
         for (int j = 0; j < atoms.size(); j++)
-          if (atoms.get(j) instanceof CodedOperand.ReferenceOperand reference && reference.isResolved())
+          if (atoms.get(j) instanceof CodedOperand.ReferenceOperand reference && wanted.test(reference))
             return Optional.of(prefix + i + (operands.get(i) instanceof CodedOperand.IntersectionOperand
-              ? "/of/" + j : "") + "/" + org.metadatacenter.model.ModelNodeNames.VALUE_CONSTRAINTS_RESOLVED);
+              ? "/of/" + j : "") + "/" + key);
       }
       return Optional.empty();
     }

@@ -749,6 +749,7 @@ public class FieldConcordanceMatrixTest {
     flags(inputs);
     inapplicableRecommendations(inputs);
     settings(inputs);
+    yamlSpellings(inputs);
     labels(inputs);
     return inputs;
   }
@@ -981,6 +982,59 @@ public class FieldConcordanceMatrixTest {
       .line(actionIri, "      serviceUri: \"\"").refused().mentioning("serviceUri"));
     inputs.add(input("controlledTerm", "action-iri-absent-yaml").from("actions")
       .line(actionIri, null).refused());
+  }
+
+  /**
+   * Shapes the YAML form does not have: a version stated as a number, an empty language, two children
+   * with one key, a setting the field type leaves no choice about, and a datatype spelled other than
+   * by its name. Each refusal states the key.
+   */
+  private static void yamlSpellings(List<Input> inputs) {
+    inputs.add(input("text", "version-number-yaml").line("status: draft\nversion: 0.0.1", "status: draft\nversion: 1.0")
+      .refused().mentioning("version"));
+    inputs.add(input("controlledTerm", "ontology-version-declaredVersion-number-yaml")
+      .from("ontology-version-id-declaredVersion")
+      .line("        declaredVersion: \"2026-06-30\"", "        declaredVersion: 2026").refused().mentioning("declaredVersion"));
+    inputs.add(input("text", "language-empty-yaml").from("language").line("language: \"fr\"", "language: \"\"")
+      .refused().mentioning("language"));
+
+    String lastLine = "      overrideDescription: \"Display description\"";
+    String secondChild = String.join("\n", lastLine,
+      "  - key: \"property-key\"",
+      "    type: text-field",
+      "    name: \"Second\"",
+      "    modelVersion: 1.6.0",
+      "    configuration:",
+      "      propertyIri: \"https://example.org/properties/second\"");
+    for (Scope scope : List.of(Scope.TEMPLATE, Scope.ELEMENT)) {
+      String prefix = scope == Scope.TEMPLATE ? "template" : "element";
+      inputs.add(input("text", prefix + "-language-empty-yaml").in(scope)
+        .line("type: " + prefix, "type: " + prefix + "\nlanguage: \"\"").refused().mentioning("language"));
+      inputs.add(input("text", prefix + "-child-language-empty-yaml").in(scope).from("language")
+        .line("    language: \"fr\"", "    language: \"\"").refused().mentioning("language"));
+      inputs.add(input("text", prefix + "-child-key-repeated-yaml").in(scope).line(lastLine, secondChild)
+        .refused().mentioning("property-key"));
+      for (String type : List.of("checkbox", "multipleList", "attributeValue"))
+        for (boolean multiple : new boolean[] {true, false})
+          inputs.add(input(type, prefix + "-child-multiple-" + multiple + "-yaml").in(scope)
+            .line("      minItems: 0", "      multiple: " + multiple + "\n      minItems: 0")
+            .refused().mentioning("multiple"));
+      inputs.add(input("sectionBreak", prefix + "-child-propertyIri-yaml").in(scope)
+        .line(lastLine, lastLine + "\n      propertyIri: \"https://example.org/properties/property-key\"")
+        .refused().mentioning("propertyIri"));
+    }
+
+    inputs.add(input("temporal", "day-inputTimeFormat-yaml").line("granularity: day", "granularity: day\ninputTimeFormat: 24h")
+      .refused().mentioning("inputTimeFormat"));
+    Map<String, String> datatypes = Map.of("numeric", "decimal", "temporal", "date", "boolean", "boolean", "duration", "duration");
+    for (String type : List.of("numeric", "temporal", "boolean", "duration")) {
+      String name = datatypes.get(type);
+      inputs.add(input(type, "datatype-upper-case-yaml").line("datatype: xsd:" + name, "datatype: xsd:" + name.toUpperCase(Locale.ROOT))
+        .refused().mentioning("datatype"));
+      inputs.add(input(type, "datatype-expanded-yaml")
+        .line("datatype: xsd:" + name, "datatype: \"http://www.w3.org/2001/XMLSchema#" + name + "\"")
+        .refused().mentioning("datatype"));
+    }
   }
 
   /**

@@ -534,8 +534,8 @@ public class YamlArtifactRenderer implements ArtifactRenderer<LinkedHashMap<Stri
     if (fieldInstanceArtifact.preferredLabel().isPresent())
       fieldInstanceArtifactRendering.put(PREF_LABEL, fieldInstanceArtifact.preferredLabel().get());
 
-    if (fieldInstanceArtifact.language().isPresent())
-      fieldInstanceArtifactRendering.put(LANGUAGE, fieldInstanceArtifact.language().get());
+    fieldInstanceArtifact.language().filter(language -> !language.isEmpty())
+      .ifPresent(language -> fieldInstanceArtifactRendering.put(LANGUAGE, language));
 
     // Instance sourceVersion and constraint vocabulary.version share the same release mapping.
     // Keep its dates and declared label quoted.
@@ -1151,8 +1151,8 @@ public class YamlArtifactRenderer implements ArtifactRenderer<LinkedHashMap<Stri
   {
     rendering.put(TYPE, artifactTypeName);
 
-    if (schemaArtifact.language().isPresent())
-      rendering.put(LANGUAGE, schemaArtifact.language().get().toString());
+    schemaArtifact.language().filter(language -> !language.isEmpty())
+      .ifPresent(language -> rendering.put(LANGUAGE, language));
 
     rendering.put(NAME, schemaArtifact.name());
 

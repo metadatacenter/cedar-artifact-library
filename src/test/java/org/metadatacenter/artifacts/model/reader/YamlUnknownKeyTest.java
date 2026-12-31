@@ -6,6 +6,7 @@ import org.metadatacenter.artifacts.model.core.TemplateInstanceArtifact;
 import org.metadatacenter.artifacts.model.core.TemplateSchemaArtifact;
 
 import java.io.IOException;
+import java.util.List;
 import java.util.Objects;
 
 import static org.junit.jupiter.api.Assertions.assertEquals;
@@ -134,6 +135,44 @@ public class YamlUnknownKeyTest
     // A unit is a numeric field's. Read on a text field, it would be dropped.
     assertRefused("unit", "/Block/Inner", () -> template(TEMPLATE.replace("name: \"Inner\"\n",
       "name: \"Inner\"\n        unit: \"cm\"\n")));
+  }
+
+  @Test public void aSettingItsFieldTypeHasNoUseForIsRefusedWhereItIs() throws Exception
+  {
+    YamlArtifactReader compact = new YamlArtifactReader(true);
+    String child = "type: template\nname: T\nchildren:\n  - key: F\n    name: F\n    type: ";
+    String options = "\n    values: [{label: x}]";
+    // These types always hold a list, so whether they repeat is not a setting.
+    for (String type : List.of("checkbox-field" + options, "multi-select-list-field" + options, "attribute-value-field"))
+      for (boolean multiple : List.of(true, false)) {
+        String yaml = child + type + "\n    configuration: {minItems: 0, multiple: " + multiple + "}\n";
+        assertRefused("multiple", "/F/configuration",
+          () -> compact.readTemplateSchemaArtifact(ArtifactSourceParser.yaml(yaml)));
+        compact.readTemplateSchemaArtifact(ArtifactSourceParser.yaml(yaml.replace(", multiple: " + multiple, "")));
+      }
+    // A static field holds no answer, so it maps to no property.
+    assertRefused("propertyIri", "/F/configuration", () -> compact.readTemplateSchemaArtifact(ArtifactSourceParser.yaml(
+      child + "static-section-break\n    configuration: {propertyIri: \"https://example.org/p\"}\n")));
+  }
+
+  @Test public void aTimeFormatIsRefusedWhereThePrecisionHasNoTime() throws Exception
+  {
+    YamlArtifactReader compact = new YamlArtifactReader(true);
+    String field = "type: temporal-field\nname: F\ndatatype: xsd:%s\ngranularity: %s\ninputTimeFormat: 24h\n";
+    for (String granularity : List.of("year", "month", "day"))
+      assertRefused("inputTimeFormat", "/",
+        () -> compact.readFieldSchemaArtifact(ArtifactSourceParser.yaml(field.formatted("date", granularity))));
+    compact.readFieldSchemaArtifact(ArtifactSourceParser.yaml(field.formatted("time", "minute")));
+  }
+
+  @Test public void anElementOccurrenceMayStateItsTypeBesideItsChildren() throws Exception
+  {
+    String typed = INSTANCE.replace("  Block:\n", "  Block:\n    type: element-instance\n");
+    assertEquals(instance(INSTANCE), instance(typed));
+    ArtifactParseException refused = assertThrows(ArtifactParseException.class,
+      () -> instance(typed.replace("element-instance", "instance")));
+    assertEquals("type", refused.getFieldKey());
+    assertEquals("/Block", refused.getPath());
   }
 
   @Test public void aChoiceOptionIsALabelAndASelection() throws Exception

@@ -17,6 +17,7 @@ import org.metadatacenter.artifacts.model.tools.EmptyFieldInstances;
 import org.metadatacenter.artifacts.model.core.fields.constraints.TemporalValueConstraints;
 import org.metadatacenter.artifacts.model.core.ui.TemporalFieldUi;
 import org.metadatacenter.artifacts.model.reader.JsonArtifactReader;
+import org.metadatacenter.artifacts.model.reader.ArtifactParseException;
 import org.metadatacenter.artifacts.model.reader.YamlArtifactReader;
 import org.metadatacenter.artifacts.model.reader.YamlValueConstraintReader;
 import org.metadatacenter.artifacts.model.renderer.JsonArtifactRenderer;
@@ -591,11 +592,13 @@ class TemporalValueConstraintTest
         new YamlArtifactRenderer(false).renderFieldSchemaArtifact(inline).get("datatype"));
     }
 
-    // An inline field still reads its datatype ignoring case and still defaults to xsd:dateTime.
-    LinkedHashMap<String, Object> anyCase = without(yaml(BOUND_DATE), "constraint");
-    anyCase.put("modelVersion", "1.6.0");
-    anyCase.put("datatype", "XSD:DATE");
-    assertEquals(XsdTemporalDatatype.DATE, new YamlArtifactReader().readFieldSchemaArtifact(anyCase)
+    // An inline field spells its datatype as a definition does, and still defaults to xsd:dateTime.
+    LinkedHashMap<String, Object> otherCase = without(yaml(BOUND_DATE), "constraint");
+    otherCase.put("modelVersion", "1.6.0");
+    otherCase.put("datatype", "XSD:DATE");
+    assertThrows(ArtifactParseException.class, () -> new YamlArtifactReader().readFieldSchemaArtifact(otherCase));
+    otherCase.put("datatype", "xsd:date");
+    assertEquals(XsdTemporalDatatype.DATE, new YamlArtifactReader().readFieldSchemaArtifact(otherCase)
       .valueConstraints().orElseThrow().asTemporalValueConstraints().temporalType());
     LinkedHashMap<String, Object> untyped = without(yaml(BOUND_DATETIME), "constraint");
     untyped.put("modelVersion", "1.6.0");

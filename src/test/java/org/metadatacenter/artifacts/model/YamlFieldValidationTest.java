@@ -33,7 +33,7 @@ class YamlFieldValidationTest
     "type: static-image\nname: F\nwidth: 2.0",
     "type: temporal-field\nname: F\ndatatype: xsd:date\ngranularity: hour\ntimezoneEnabled: false",
     "type: template\nname: T\nchildren:\n  - key: F\n    type: element\n    name: F\n    configuration: {multiple: true, minItems: 2.0}",
-    "type: template\nname: T\nchildren:\n  - key: F\n    type: checkbox-field\n    name: F\n    configuration: {multiple: true, minItems: 2.0}",
+    "type: template\nname: T\nchildren:\n  - key: F\n    type: checkbox-field\n    name: F\n    configuration: {minItems: 2.0}",
     "type: template\nname: T\nchildren:\n  - key: F\n    type: single-select-list-field\n    name: F\n    configuration: {multiple: true, minItems: 2.0}"
   })
   void refusesInvalidSettingsBeforeWriting(String yaml) throws Exception

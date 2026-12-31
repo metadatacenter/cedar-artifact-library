@@ -9,8 +9,6 @@ import org.metadatacenter.artifacts.model.core.Annotations;
 import org.metadatacenter.artifacts.model.core.ElementInstanceArtifact;
 import org.metadatacenter.artifacts.model.core.ElementSchemaArtifact;
 import org.metadatacenter.artifacts.model.core.BooleanFieldInstance;
-import org.metadatacenter.artifacts.model.core.DurationFieldInstance;
-import org.metadatacenter.model.validation.DurationPolicy;
 import org.metadatacenter.artifacts.model.core.FieldInstanceArtifact;
 import org.metadatacenter.artifacts.model.core.TermProvenance;
 import org.metadatacenter.artifacts.model.core.fields.constraints.VersionSpec;
@@ -865,9 +863,6 @@ public class JsonArtifactReader implements ArtifactReader<ObjectNode> {
       return BooleanFieldInstance.create(jsonLdTypes, value.isNull() ? Optional.empty() : Optional.of(value.booleanValue()));
     }
     Optional<String> jsonLdValue = readPossiblyNullString(sourceNode, path, JSON_LD_VALUE);
-    if (DurationFieldInstance.hasDurationType(jsonLdTypes) && jsonLdValue.isPresent()
-        && !DurationPolicy.isValidLiteral(jsonLdValue.get()))
-      throw new ArtifactParseException("Invalid xsd:duration literal", JSON_LD_VALUE, path);
     Optional<String> rdfsLabel = readString(sourceNode, path, RDFS_LABEL);
     Optional<String> language = readString(sourceNode, path, JSON_LD_LANGUAGE);
     Optional<String> notation = readString(sourceNode, path, SKOS_NOTATION);
@@ -883,7 +878,7 @@ public class JsonArtifactReader implements ArtifactReader<ObjectNode> {
       if (sourceNode.has(key) && sourceNode.get(key).isNull())
         statedNulls.add(key);
 
-    return FieldInstanceArtifact.createWithIri(jsonLdTypes, jsonLdId, jsonLdValue, rdfsLabel, notation, preferredLabel,
+    return FieldInstanceFactory.create(jsonLdTypes, jsonLdId, jsonLdValue, rdfsLabel, notation, preferredLabel,
         language, carriesValueKey, statedNulls, provenance);
   }
 

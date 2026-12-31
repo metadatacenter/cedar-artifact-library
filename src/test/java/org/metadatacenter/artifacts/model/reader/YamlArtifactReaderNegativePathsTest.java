@@ -7,7 +7,10 @@ import org.metadatacenter.artifacts.model.core.fields.constraints.BranchValueCon
 import org.junit.jupiter.params.ParameterizedTest;
 import org.junit.jupiter.params.provider.Arguments;
 import org.junit.jupiter.params.provider.MethodSource;
+import org.metadatacenter.artifacts.model.core.BooleanField;
 import org.metadatacenter.artifacts.model.core.ControlledTermField;
+import org.metadatacenter.artifacts.model.core.DurationField;
+import org.metadatacenter.artifacts.model.core.FieldInstanceArtifact;
 import org.metadatacenter.artifacts.model.core.FieldSchemaArtifact;
 import org.metadatacenter.artifacts.model.core.NumericField;
 import org.metadatacenter.artifacts.model.core.SchemaArtifact;
@@ -15,6 +18,7 @@ import org.metadatacenter.artifacts.model.core.Status;
 import org.metadatacenter.artifacts.model.core.TemplateInstanceArtifact;
 import org.metadatacenter.artifacts.model.core.TemplateSchemaArtifact;
 import org.metadatacenter.artifacts.model.core.TemporalField;
+import org.metadatacenter.artifacts.model.core.TextField;
 import org.metadatacenter.artifacts.model.core.Version;
 import org.metadatacenter.artifacts.model.core.fields.InputTimeFormat;
 import org.metadatacenter.artifacts.model.core.fields.TemporalGranularity;
@@ -27,12 +31,14 @@ import org.metadatacenter.artifacts.model.core.fields.constraints.VersionSpec;
 import org.metadatacenter.artifacts.model.renderer.YamlArtifactRenderer;
 import org.metadatacenter.artifacts.model.tools.YamlSerializer;
 
+import java.io.IOException;
 import java.net.URI;
 import java.time.OffsetDateTime;
 import java.util.ArrayList;
 import java.util.Arrays;
 import java.util.LinkedHashMap;
 import java.util.List;
+import java.util.Locale;
 import java.util.Map;
 import java.util.Objects;
 import java.util.Optional;
@@ -40,6 +46,7 @@ import java.util.stream.Stream;
 
 import static org.junit.jupiter.api.Assertions.assertDoesNotThrow;
 import static org.junit.jupiter.api.Assertions.assertEquals;
+import static org.junit.jupiter.api.Assertions.assertFalse;
 import static org.junit.jupiter.api.Assertions.assertThrows;
 import static org.junit.jupiter.api.Assertions.assertTrue;
 import static org.metadatacenter.model.ModelNodeNames.MODEL_VERSION;
@@ -640,12 +647,127 @@ public class YamlArtifactReaderNegativePathsTest
   }
 
   @ParameterizedTest(name = "{0}") @MethodSource("termSpellingPositions")
-  public void aNumericOrTemporalDatatypeIsReadIgnoringCase(String position, boolean child, boolean compact)
+  public void aDatatypeIsSpelledExactlyAsItsName(String position, boolean child, boolean compact)
   {
-    for (String type : List.of("xsd:int", "XSD:INT", "Xsd:Int"))
-      assertDoesNotThrow(() -> readWithDatatype(NUMERIC_FIELD, child, compact, type), type);
-    for (String type : List.of("xsd:date", "XSD:DATE", "Xsd:Date"))
-      assertDoesNotThrow(() -> readWithDatatype(TEMPORAL_FIELD, child, compact, type), type);
+    Map<FieldSchemaArtifact, String> names = Map.of(NUMERIC_FIELD, "int", TEMPORAL_FIELD, "date",
+      BooleanField.builder().withName("B").withPropertyUri(URI.create("https://example.org/properties/b")).build(), "boolean",
+      DurationField.builder().withName("D").withPropertyUri(URI.create("https://example.org/properties/d")).build(), "duration");
+    names.forEach((field, name) -> {
+      assertDoesNotThrow(() -> readWithDatatype(field, child, compact, "xsd:" + name), name);
+      for (String spelling : List.of("XSD:" + name, "xsd:" + name.toUpperCase(Locale.ROOT),
+        "http://www.w3.org/2001/XMLSchema#" + name)) {
+        ArtifactParseException thrown = assertThrows(ArtifactParseException.class,
+          () -> readWithDatatype(field, child, compact, spelling), spelling);
+        assertEquals("datatype", thrown.getFieldKey(), spelling);
+        assertTrue(thrown.getPath().endsWith(child ? "/" + field.name() : "/"), spelling + ": " + thrown.getMessage());
+      }
+    });
+  }
+
+  @Test public void aStandaloneDatatypeIsSpelledExactlyAsItsName()
+  {
+    for (String name : List.of("string", "int", "date", "boolean", "duration")) {
+      assertDoesNotThrow(() -> readConstraint("xsd:" + name), name);
+      for (String spelling : List.of("XSD:" + name, "http://www.w3.org/2001/XMLSchema#" + name)) {
+        ArtifactParseException thrown = assertThrows(ArtifactParseException.class, () -> readConstraint(spelling), spelling);
+        assertEquals("datatype", thrown.getFieldKey(), spelling);
+      }
+    }
+  }
+
+  private void readConstraint(String datatype) throws IOException
+  {
+    new YamlValueConstraintReader().readValueConstraintArtifact(ArtifactSourceParser.yaml(
+      "type: value-constraint\nname: C\nmodelVersion: 1.7.0\ndatatype: " + datatype + "\n"));
+  }
+
+  @Test public void twoChildrenWithOneKeyAreRefusedWithTheKeyAndItsPath() throws Exception
+  {
+    String child = "  - {key: a, type: text-field, name: A}\n";
+    String nested = "  - key: e\n    type: element\n    name: E\n    children:\n";
+    for (String type : List.of("template", "element")) {
+      String root = "type: " + type + "\nname: T\nchildren:\n";
+      assertDuplicateKey("/a", type, root + child + child);
+      assertDuplicateKey("/e/a", type, root + nested + ("    " + child).repeat(2));
+    }
+  }
+
+  private static void assertDuplicateKey(String path, String type, String yaml) throws IOException
+  {
+    YamlArtifactReader compact = new YamlArtifactReader(true);
+    LinkedHashMap<String, Object> source = ArtifactSourceParser.yaml(yaml);
+    ArtifactParseException thrown = assertThrows(ArtifactParseException.class, () -> {
+      if (type.equals("template")) compact.readTemplateSchemaArtifact(source);
+      else compact.readElementSchemaArtifact(source);
+    });
+    assertEquals("Duplicate child key \"a\"", thrown.getParseErrorMessage());
+    assertEquals("key", thrown.getFieldKey());
+    assertEquals(path, thrown.getPath());
+  }
+
+  @Test public void anAttributeValueGroupNamedAsAChildIsRefusedWithItsNameAndPath()
+  {
+    ArtifactParseException thrown = refusalOf("children:\n  G: {value: x}\nG:\n  colour: {value: red}\n");
+    assertEquals("G", thrown.getFieldKey());
+    assertEquals("/", thrown.getPath());
+    thrown = refusalOf("children:\n  e:\n    children:\n      G: {value: x}\n    G:\n      colour: {value: red}\n");
+    assertEquals("G", thrown.getFieldKey());
+    assertEquals("/e", thrown.getPath());
+  }
+
+  @Test public void anEmptyLanguageIsRefusedWhereverItAppears() throws Exception
+  {
+    YamlArtifactReader compact = new YamlArtifactReader(true);
+    for (String yaml : List.of("type: template\nname: T\nlanguage: \"\"\n",
+      "type: template\nname: T\nchildren:\n  - {key: a, type: text-field, name: A, language: \"\"}\n")) {
+      LinkedHashMap<String, Object> source = ArtifactSourceParser.yaml(yaml);
+      assertLanguageRefused(yaml.contains("key:") ? "/a" : "/",
+        assertThrows(ArtifactParseException.class, () -> compact.readTemplateSchemaArtifact(source)));
+    }
+    LinkedHashMap<String, Object> element = ArtifactSourceParser.yaml("type: element\nname: E\nlanguage: \"\"\n");
+    assertLanguageRefused("/", assertThrows(ArtifactParseException.class, () -> compact.readElementSchemaArtifact(element)));
+    LinkedHashMap<String, Object> constraint = ArtifactSourceParser.yaml(
+      "type: value-constraint\nname: C\nlanguage: \"\"\ndatatype: xsd:string\n");
+    assertLanguageRefused("/",
+      assertThrows(ArtifactParseException.class, () -> new YamlValueConstraintReader(true).readValueConstraintArtifact(constraint)));
+    assertLanguageRefused("/a", refusalOf("children:\n  a: {value: x, language: \"\"}\n"));
+  }
+
+  private static void assertLanguageRefused(String path, ArtifactParseException thrown)
+  {
+    assertEquals("language", thrown.getFieldKey());
+    assertEquals(path, thrown.getPath());
+  }
+
+  @Test public void anAnswerThatContradictsItselfIsRefusedWithItsKeyAndPath()
+  {
+    String iri = "id: \"https://example.org/1\"";
+    Map<String, String> refusals = Map.of(
+      "{value: x, language: en, datatype: xsd:string}", "language",
+      "{" + iri + ", language: en}", "language",
+      "{value: x, datatype: iri}", "datatype",
+      "{" + iri + ", instanceType: [\"https://example.org/T\", \"https://example.org/T\"]}", "instanceType",
+      "{" + iri + ", sourceSystem: \"\"}", "sourceSystem");
+    refusals.forEach((answer, key) -> {
+      for (String at : List.of("children:\n  a: " + answer + "\n", "children:\n  a: {value: x}\nG:\n  a: " + answer + "\n")) {
+        ArtifactParseException thrown = refusalOf(at);
+        assertEquals(key, thrown.getFieldKey(), at);
+        assertEquals(at.contains("G:") ? "/G/a" : "/a", thrown.getPath(), at);
+      }
+    });
+  }
+
+  @Test public void theWritersOmitAnEmptyLanguage()
+  {
+    TemplateSchemaArtifact template = TemplateSchemaArtifact.builder().withName("T").withLanguage("")
+      .withFieldSchema(TextField.builder().withName("A").withLanguage("").build()).build();
+    for (boolean compact : List.of(true, false))
+      assertFalse(new YamlArtifactRenderer(compact).renderTemplateSchemaArtifact(template).toString().contains("language"));
+    FieldInstanceArtifact answer = FieldInstanceArtifact.create(List.of(), Optional.empty(), Optional.of("x"),
+      Optional.empty(), Optional.empty(), Optional.empty(), Optional.of(""));
+    TemplateInstanceArtifact instance = TemplateInstanceArtifact.builder().withName("I")
+      .withIsBasedOn(URI.create("https://example.org/t")).withSingleInstanceFieldInstance("a", answer).build();
+    assertFalse(new YamlArtifactRenderer(false).renderTemplateInstanceArtifact(instance).toString().contains("language"));
   }
 
   @ParameterizedTest(name = "{0}") @MethodSource("termSpellingPositions")

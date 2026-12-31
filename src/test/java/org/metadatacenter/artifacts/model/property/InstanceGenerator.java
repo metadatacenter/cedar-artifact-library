@@ -168,10 +168,12 @@ final class InstanceGenerator
     };
   }
 
+  /** A literal with a datatype has no language: the validator refuses the two together, and so does the YAML reader. */
   private FieldInstanceArtifact literal(List<URI> types, Optional<String> value)
   {
     return FieldInstanceArtifact.createWithIri(types, Optional.empty(), value, values.optional(8, values::text),
-      values.optional(8, values::text), values.optional(8, values::text), values.optional(8, values::language), true);
+      values.optional(8, values::text), values.optional(8, values::text),
+      types.isEmpty() ? values.optional(8, values::language) : Optional.empty(), true);
   }
 
   private FieldInstanceArtifact term()

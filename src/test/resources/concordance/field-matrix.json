@@ -64855,6 +64855,358 @@
       "lines" : [ ]
     }
   }, {
+    "id" : "text/version-number-yaml",
+    "type" : "text",
+    "feature" : "version-number-yaml",
+    "against" : "text/baseline",
+    "refused" : true,
+    "mentioning" : "version",
+    "yaml" : {
+      "keep" : [ 5, 2 ],
+      "lines" : [ "version: 1.0" ]
+    }
+  }, {
+    "id" : "controlledTerm/ontology-version-declaredVersion-number-yaml",
+    "type" : "controlledTerm",
+    "feature" : "ontology-version-declaredVersion-number-yaml",
+    "against" : "controlledTerm/ontology-version-id-declaredVersion",
+    "refused" : true,
+    "mentioning" : "declaredVersion",
+    "yaml" : {
+      "keep" : [ 17, 1 ],
+      "lines" : [ "        declaredVersion: 2026" ]
+    }
+  }, {
+    "id" : "text/language-empty-yaml",
+    "type" : "text",
+    "feature" : "language-empty-yaml",
+    "against" : "text/language",
+    "refused" : true,
+    "mentioning" : "language",
+    "yaml" : {
+      "keep" : [ 1, 7 ],
+      "lines" : [ "language: \"\"" ]
+    }
+  }, {
+    "id" : "text/template-language-empty-yaml",
+    "type" : "text",
+    "feature" : "template-language-empty-yaml",
+    "against" : "text/baseline",
+    "refused" : true,
+    "mentioning" : "language",
+    "templateYaml" : {
+      "keep" : [ 1, 20 ],
+      "lines" : [ "language: \"\"" ]
+    }
+  }, {
+    "id" : "text/template-child-language-empty-yaml",
+    "type" : "text",
+    "feature" : "template-child-language-empty-yaml",
+    "against" : "text/language",
+    "refused" : true,
+    "mentioning" : "language",
+    "templateYaml" : {
+      "keep" : [ 10, 11 ],
+      "lines" : [ "    language: \"\"" ]
+    }
+  }, {
+    "id" : "text/template-child-key-repeated-yaml",
+    "type" : "text",
+    "feature" : "template-child-key-repeated-yaml",
+    "against" : "text/baseline",
+    "refused" : true,
+    "mentioning" : "property-key",
+    "templateYaml" : {
+      "keep" : [ 20, 1 ],
+      "lines" : [ "  - key: \"property-key\"", "    type: text-field", "    name: \"Second\"", "    modelVersion: 1.6.0", "    configuration:", "      propertyIri: \"https://example.org/properties/second\"" ]
+    }
+  }, {
+    "id" : "checkbox/template-child-multiple-true-yaml",
+    "type" : "checkbox",
+    "feature" : "template-child-multiple-true-yaml",
+    "against" : "checkbox/baseline",
+    "refused" : true,
+    "mentioning" : "multiple",
+    "templateYaml" : {
+      "keep" : [ 20, 2 ],
+      "lines" : [ "      multiple: true" ]
+    }
+  }, {
+    "id" : "checkbox/template-child-multiple-false-yaml",
+    "type" : "checkbox",
+    "feature" : "template-child-multiple-false-yaml",
+    "against" : "checkbox/baseline",
+    "refused" : true,
+    "mentioning" : "multiple",
+    "templateYaml" : {
+      "keep" : [ 20, 2 ],
+      "lines" : [ "      multiple: false" ]
+    }
+  }, {
+    "id" : "multipleList/template-child-multiple-true-yaml",
+    "type" : "multipleList",
+    "feature" : "template-child-multiple-true-yaml",
+    "against" : "multipleList/baseline",
+    "refused" : true,
+    "mentioning" : "multiple",
+    "templateYaml" : {
+      "keep" : [ 20, 2 ],
+      "lines" : [ "      multiple: true" ]
+    }
+  }, {
+    "id" : "multipleList/template-child-multiple-false-yaml",
+    "type" : "multipleList",
+    "feature" : "template-child-multiple-false-yaml",
+    "against" : "multipleList/baseline",
+    "refused" : true,
+    "mentioning" : "multiple",
+    "templateYaml" : {
+      "keep" : [ 20, 2 ],
+      "lines" : [ "      multiple: false" ]
+    }
+  }, {
+    "id" : "attributeValue/template-child-multiple-true-yaml",
+    "type" : "attributeValue",
+    "feature" : "template-child-multiple-true-yaml",
+    "against" : "attributeValue/baseline",
+    "refused" : true,
+    "mentioning" : "multiple",
+    "templateYaml" : {
+      "keep" : [ 19, 2 ],
+      "lines" : [ "      multiple: true" ]
+    }
+  }, {
+    "id" : "attributeValue/template-child-multiple-false-yaml",
+    "type" : "attributeValue",
+    "feature" : "template-child-multiple-false-yaml",
+    "against" : "attributeValue/baseline",
+    "refused" : true,
+    "mentioning" : "multiple",
+    "templateYaml" : {
+      "keep" : [ 19, 2 ],
+      "lines" : [ "      multiple: false" ]
+    }
+  }, {
+    "id" : "sectionBreak/template-child-propertyIri-yaml",
+    "type" : "sectionBreak",
+    "feature" : "template-child-propertyIri-yaml",
+    "against" : "sectionBreak/baseline",
+    "refused" : true,
+    "mentioning" : "propertyIri",
+    "templateYaml" : {
+      "keep" : [ 19, 1 ],
+      "lines" : [ "      propertyIri: \"https://example.org/properties/property-key\"" ]
+    }
+  }, {
+    "id" : "text/element-language-empty-yaml",
+    "type" : "text",
+    "feature" : "element-language-empty-yaml",
+    "against" : "text/baseline",
+    "refused" : true,
+    "mentioning" : "language",
+    "elementYaml" : {
+      "keep" : [ 1, 20 ],
+      "lines" : [ "language: \"\"" ]
+    }
+  }, {
+    "id" : "text/element-child-language-empty-yaml",
+    "type" : "text",
+    "feature" : "element-child-language-empty-yaml",
+    "against" : "text/language",
+    "refused" : true,
+    "mentioning" : "language",
+    "elementYaml" : {
+      "keep" : [ 10, 11 ],
+      "lines" : [ "    language: \"\"" ]
+    }
+  }, {
+    "id" : "text/element-child-key-repeated-yaml",
+    "type" : "text",
+    "feature" : "element-child-key-repeated-yaml",
+    "against" : "text/baseline",
+    "refused" : true,
+    "mentioning" : "property-key",
+    "elementYaml" : {
+      "keep" : [ 20, 1 ],
+      "lines" : [ "  - key: \"property-key\"", "    type: text-field", "    name: \"Second\"", "    modelVersion: 1.6.0", "    configuration:", "      propertyIri: \"https://example.org/properties/second\"" ]
+    }
+  }, {
+    "id" : "checkbox/element-child-multiple-true-yaml",
+    "type" : "checkbox",
+    "feature" : "element-child-multiple-true-yaml",
+    "against" : "checkbox/baseline",
+    "refused" : true,
+    "mentioning" : "multiple",
+    "elementYaml" : {
+      "keep" : [ 20, 2 ],
+      "lines" : [ "      multiple: true" ]
+    }
+  }, {
+    "id" : "checkbox/element-child-multiple-false-yaml",
+    "type" : "checkbox",
+    "feature" : "element-child-multiple-false-yaml",
+    "against" : "checkbox/baseline",
+    "refused" : true,
+    "mentioning" : "multiple",
+    "elementYaml" : {
+      "keep" : [ 20, 2 ],
+      "lines" : [ "      multiple: false" ]
+    }
+  }, {
+    "id" : "multipleList/element-child-multiple-true-yaml",
+    "type" : "multipleList",
+    "feature" : "element-child-multiple-true-yaml",
+    "against" : "multipleList/baseline",
+    "refused" : true,
+    "mentioning" : "multiple",
+    "elementYaml" : {
+      "keep" : [ 20, 2 ],
+      "lines" : [ "      multiple: true" ]
+    }
+  }, {
+    "id" : "multipleList/element-child-multiple-false-yaml",
+    "type" : "multipleList",
+    "feature" : "element-child-multiple-false-yaml",
+    "against" : "multipleList/baseline",
+    "refused" : true,
+    "mentioning" : "multiple",
+    "elementYaml" : {
+      "keep" : [ 20, 2 ],
+      "lines" : [ "      multiple: false" ]
+    }
+  }, {
+    "id" : "attributeValue/element-child-multiple-true-yaml",
+    "type" : "attributeValue",
+    "feature" : "element-child-multiple-true-yaml",
+    "against" : "attributeValue/baseline",
+    "refused" : true,
+    "mentioning" : "multiple",
+    "elementYaml" : {
+      "keep" : [ 19, 2 ],
+      "lines" : [ "      multiple: true" ]
+    }
+  }, {
+    "id" : "attributeValue/element-child-multiple-false-yaml",
+    "type" : "attributeValue",
+    "feature" : "element-child-multiple-false-yaml",
+    "against" : "attributeValue/baseline",
+    "refused" : true,
+    "mentioning" : "multiple",
+    "elementYaml" : {
+      "keep" : [ 19, 2 ],
+      "lines" : [ "      multiple: false" ]
+    }
+  }, {
+    "id" : "sectionBreak/element-child-propertyIri-yaml",
+    "type" : "sectionBreak",
+    "feature" : "element-child-propertyIri-yaml",
+    "against" : "sectionBreak/baseline",
+    "refused" : true,
+    "mentioning" : "propertyIri",
+    "elementYaml" : {
+      "keep" : [ 19, 1 ],
+      "lines" : [ "      propertyIri: \"https://example.org/properties/property-key\"" ]
+    }
+  }, {
+    "id" : "temporal/day-inputTimeFormat-yaml",
+    "type" : "temporal",
+    "feature" : "day-inputTimeFormat-yaml",
+    "against" : "temporal/baseline",
+    "refused" : true,
+    "mentioning" : "inputTimeFormat",
+    "yaml" : {
+      "keep" : [ 9, 1 ],
+      "lines" : [ "inputTimeFormat: 24h" ]
+    }
+  }, {
+    "id" : "numeric/datatype-upper-case-yaml",
+    "type" : "numeric",
+    "feature" : "datatype-upper-case-yaml",
+    "against" : "numeric/baseline",
+    "refused" : true,
+    "mentioning" : "datatype",
+    "yaml" : {
+      "keep" : [ 7, 1 ],
+      "lines" : [ "datatype: xsd:DECIMAL" ]
+    }
+  }, {
+    "id" : "numeric/datatype-expanded-yaml",
+    "type" : "numeric",
+    "feature" : "datatype-expanded-yaml",
+    "against" : "numeric/baseline",
+    "refused" : true,
+    "mentioning" : "datatype",
+    "yaml" : {
+      "keep" : [ 7, 1 ],
+      "lines" : [ "datatype: \"http://www.w3.org/2001/XMLSchema#decimal\"" ]
+    }
+  }, {
+    "id" : "temporal/datatype-upper-case-yaml",
+    "type" : "temporal",
+    "feature" : "datatype-upper-case-yaml",
+    "against" : "temporal/baseline",
+    "refused" : true,
+    "mentioning" : "datatype",
+    "yaml" : {
+      "keep" : [ 7, 2 ],
+      "lines" : [ "datatype: xsd:DATE" ]
+    }
+  }, {
+    "id" : "temporal/datatype-expanded-yaml",
+    "type" : "temporal",
+    "feature" : "datatype-expanded-yaml",
+    "against" : "temporal/baseline",
+    "refused" : true,
+    "mentioning" : "datatype",
+    "yaml" : {
+      "keep" : [ 7, 2 ],
+      "lines" : [ "datatype: \"http://www.w3.org/2001/XMLSchema#date\"" ]
+    }
+  }, {
+    "id" : "boolean/datatype-upper-case-yaml",
+    "type" : "boolean",
+    "feature" : "datatype-upper-case-yaml",
+    "against" : "boolean/baseline",
+    "refused" : true,
+    "mentioning" : "datatype",
+    "yaml" : {
+      "keep" : [ 7, 1 ],
+      "lines" : [ "datatype: xsd:BOOLEAN" ]
+    }
+  }, {
+    "id" : "boolean/datatype-expanded-yaml",
+    "type" : "boolean",
+    "feature" : "datatype-expanded-yaml",
+    "against" : "boolean/baseline",
+    "refused" : true,
+    "mentioning" : "datatype",
+    "yaml" : {
+      "keep" : [ 7, 1 ],
+      "lines" : [ "datatype: \"http://www.w3.org/2001/XMLSchema#boolean\"" ]
+    }
+  }, {
+    "id" : "duration/datatype-upper-case-yaml",
+    "type" : "duration",
+    "feature" : "datatype-upper-case-yaml",
+    "against" : "duration/baseline",
+    "refused" : true,
+    "mentioning" : "datatype",
+    "yaml" : {
+      "keep" : [ 7, 1 ],
+      "lines" : [ "datatype: xsd:DURATION" ]
+    }
+  }, {
+    "id" : "duration/datatype-expanded-yaml",
+    "type" : "duration",
+    "feature" : "datatype-expanded-yaml",
+    "against" : "duration/baseline",
+    "refused" : true,
+    "mentioning" : "datatype",
+    "yaml" : {
+      "keep" : [ 7, 1 ],
+      "lines" : [ "datatype: \"http://www.w3.org/2001/XMLSchema#duration\"" ]
+    }
+  }, {
     "id" : "text/preferred-label-number",
     "type" : "text",
     "feature" : "preferred-label-number",
