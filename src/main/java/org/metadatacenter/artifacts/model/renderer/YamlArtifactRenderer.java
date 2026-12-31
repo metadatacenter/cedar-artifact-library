@@ -1,6 +1,7 @@
 package org.metadatacenter.artifacts.model.renderer;
 
 import org.metadatacenter.artifacts.model.core.*;
+import org.metadatacenter.artifacts.model.yaml.YamlVocabulary;
 import org.metadatacenter.artifacts.model.core.fields.*;
 import org.metadatacenter.artifacts.model.core.fields.constraints.*;
 import org.metadatacenter.artifacts.model.core.ui.FieldUi;
@@ -51,47 +52,8 @@ public class YamlArtifactRenderer implements ArtifactRenderer<LinkedHashMap<Stri
   }
 
   /**
-   * Generate YAML rendering of a template schema artifact
-   * <p>
-   * e.g.,
-   * <pre>
-   *   type: template
-   *   name: Study
-   *   description: Study template
-   *   identifier: SFY343
-   *   version: 1.0.0
-   *   status: published
-   *   children:
-   *   - key: study-name
-   *     type: text-field
-   *     name: Study Name
-   *     description: Study name field
-   *     configuration:
-   *       required: true
-   *   - type: text-field
-   *     name: Study ID
-   *     description: Study ID field
-   *     minLength: 2
-   *     configuration:
-   *       required: true
-   *   - key: address
-   *     type: element
-   *     name: Address
-   *     description: Address element
-   *     configuration:
-   *       isMultiple: true
-   *       minItems: 0
-   *       maxItems: 4
-   *     children:
-   *       - key: address-1
-   *         type: text-field
-   *         name: field: Address 1
-   *       - key: zip
-   *         type: text-field
-   *         name: field: ZIP
-   *         minLength: 5
-   *         maxLength: 5
-   * </pre>
+   * Render a template with children in display order. The parent adds each child's
+   * {@code configuration}, including its property binding in full YAML.
    */
   public LinkedHashMap<String, Object> renderTemplateSchemaArtifact(TemplateSchemaArtifact templateSchemaArtifact)
   {
@@ -117,30 +79,7 @@ public class YamlArtifactRenderer implements ArtifactRenderer<LinkedHashMap<Stri
     return rendering;
   }
 
-  /**
-   * Generate YAML rendering of an element schema artifact
-   * <p>
-   * e.g.,
-   * <pre>
-   *   - key: address
-   *     type: element
-   *     name: Address
-   *     description: Address element
-   *     configuration:
-   *       isMultiple: true
-   *       minItems: 0
-   *       maxItems: 4
-   *     children:
-   *       - key: address-1
-   *         type: text-field
-   *         name: field: Address 1
-   *       - key: zip
-   *         type: text-field
-   *         name: field: ZIP
-   *         minLength: 5
-   *         maxLength: 5
-   * </pre>
-   */
+  /** Render a standalone element without a parent key or placement settings. */
   public LinkedHashMap<String, Object> renderElementSchemaArtifact(ElementSchemaArtifact elementSchemaArtifact)
   {
     LinkedHashMap<String, Object> rendering = renderTopLevelSchemaArtifactBase(elementSchemaArtifact, ELEMENT);
@@ -207,30 +146,7 @@ public class YamlArtifactRenderer implements ArtifactRenderer<LinkedHashMap<Stri
     return rendering;
   }
 
-  /**
-   * Generate YAML rendering of a field schema artifact
-   * <p>
-   * e.g.,
-   * <pre>
-   * type: controlled-term-field
-   * name: Disease
-   * values:
-   *   - type: ontology
-   *     sourceAcronym: DOID
-   *     sourceName: Human Disease Ontology
-   *   - type: term
-   *     sourceAcronym: LOINC
-   *     termIri: "http://purl.bioontology.org/ontology/LNC/LA19711-3"
-   *     termLabel: Homo Sapiens
-   *     termDisplayLabel: Human
-   *   - type: branch
-   *     sourceAcronym: DPCO
-   *     sourceName: Diabetes Pharmacology Ontology
-   *     termBaseIri: "http://purl.org/twc/dpo/ont/Disease"
-   *     termBaseLabel: Disease
-   *     termMaxDepth: 0
-   * </pre>
-   */
+  /** Render a standalone field with its presentation settings at the top level. */
   public LinkedHashMap<String, Object> renderFieldSchemaArtifact(FieldSchemaArtifact fieldSchemaArtifact)
   {
     LinkedHashMap<String, Object> rendering = renderTopLevelSchemaArtifactBase(fieldSchemaArtifact,
@@ -247,31 +163,7 @@ public class YamlArtifactRenderer implements ArtifactRenderer<LinkedHashMap<Stri
     return rendering;
   }
 
-  /**
-   * Generate YAML rendering of a nested field schema artifact. Nested fields with have a key field
-   * <p>
-   * e.g.,
-   * <pre>
-   * key: disease
-   * type: controlled-term-field
-   * name: Disease
-   * values:
-   *   - type: ontology
-   *     sourceAcronym: DOID
-   *     sourceName: Human Disease Ontology
-   *   - type: term
-   *     sourceAcronym: LOINC
-   *     termIri: http://purl.bioontology.org/ontology/LNC/LA19711-3
-   *     termLabel: Homo Sapiens
-   *     termDisplayLabel: Human
-   *   - type: branch
-   *     sourceAcronym: DPCO
-   *     sourceName: Diabetes Pharmacology Ontology
-   *     termBaseIri: http://purl.org/twc/dpo/ont/Disease
-   *     termBaseLabel: Disease
-   *     termMaxDepth: 0
-   * </pre>
-   */
+  /** Render a child field with its key. The parent adds its placement settings in {@code configuration}. */
   public LinkedHashMap<String, Object> renderFieldSchemaArtifact(String fieldKey,
     FieldSchemaArtifact fieldSchemaArtifact)
   {
@@ -284,67 +176,27 @@ public class YamlArtifactRenderer implements ArtifactRenderer<LinkedHashMap<Stri
   }
 
   /**
-   * Generate YAML rendering of a template instance artifact.
-   * <p>
-   * e.g.,
+   * Render answers under their child keys. An element with no children needs a discriminator
+   * to distinguish it from a link. Attribute-value groups and annotations sit beside {@code children}.
    * <pre>
    * type: instance
-   * name: SDY232
-   * description: "Study SDY232 instance"
-   * id: https://repo.metadatacenter.org/template-instances/19f5261e-9259-45ec-b961-b3d17c92f27f
-   * isBasedOn: https://repo.metadatacenter.org/templates/ec3f500f-ddca-4ec1-9196-29932f9304fd
-   * createdOn: 2020-07-20T14:09:01-07:00
-   * createdBy: https://metadatacenter.org/users/2fa8910d-96e7-4e2f-ae60-4dfa8ec9877d
-   * modifiedOn: 2020-07-20T14:09:01-07:00
-   * modifiedBy: https://metadatacenter.org/users/2fa8910d-96e7-4e2f-ae60-4dfa8ec9877d
+   * name: "Study record"
+   * isBasedOn: "https://example.org/templates/study"
    * children:
-   *   "Study Id":
-   *     iri: https://example.com/p1
-   *     value: text value
-   *   "Participants":
-   *     value: "2323"
-   *     datatype: "xsd:int"
-   *   "Disease":
-   *     id: https://example.com/d2
-   *     label: label
-   *   "Protocol URL":
-   *     value: https://example.com/p2
-   *     datatype: iri
-   *   "Study Protocol":
-   *     iri: https://example.com/p2
-   *     children:
-   *       "Protocol Name":
-   *         value: Protocol 232
-   *       "Protocol ID":
-   *         value: P232
-   *       "pages":
-   *         datatype: "xsd:number"
-   *         values:
-   *           - "1"
-   *           - "23"
-   *           - "88"
-   *   "Contributors":
-   *     iri: https://example.com/p3
-   *     children:
-   *       - "Contributor Name":
-   *           value: "Dr Bob"
-   *         "Institution":
+   *   protocol:
+   *     id: "https://example.org/protocols/1"
+   *   visits:
+   *     - type: element-instance
+   *     - children:
+   *         site:
    *           value: "Stanford"
-   *       - "Contributor Name":
-   *           value: "Dr Joe"
-   *         "Institution":
-   *           value: "Stanford"
-   *   "Extra User-Supplied Attributes":
-   *     - name: "Study ZIP"
-   *       value: "94402"
-   *     - name: "Study Duration"
-   *       value: "2"
-   *   annotations:
-   *     - name: https://datacite.com/doi
-   *       type: iri
-   *       value: https://doi.org/10.82658/8vc1-abcd
-   *     - name: Preferred Ontology
-   *       value: DOID
+   * details:
+   *   Batch:
+   *     propertyIri: "https://example.org/batch"
+   *     value: "007"
+   * annotations:
+   *   "https://example.org/reviewedBy":
+   *     id: "https://example.org/people/1"
    * </pre>
    */
   public LinkedHashMap<String, Object> renderTemplateInstanceArtifact(TemplateInstanceArtifact templateInstanceArtifact)
@@ -685,8 +537,8 @@ public class YamlArtifactRenderer implements ArtifactRenderer<LinkedHashMap<Stri
     if (fieldInstanceArtifact.language().isPresent())
       fieldInstanceArtifactRendering.put(LANGUAGE, fieldInstanceArtifact.language().get());
 
-    // Where the term came from, under the JSON key names. The version is rendered as a value
-    // constraint's is, so its dates and declared label stay quoted strings.
+    // Instance sourceVersion and constraint vocabulary.version share the same release mapping.
+    // Keep its dates and declared label quoted.
     TermProvenance provenance = fieldInstanceArtifact.provenance();
     provenance.sourceSystem().ifPresent(value -> fieldInstanceArtifactRendering.put(SOURCE_SYSTEM, value));
     provenance.sourceIri().ifPresent(value -> fieldInstanceArtifactRendering.put(SOURCE_IRI, value));
@@ -704,18 +556,24 @@ public class YamlArtifactRenderer implements ArtifactRenderer<LinkedHashMap<Stri
    * altLabels: [ "Patient Diseases", "Diseases" ]
    * values:
    *   - type: ontology
-   *     sourceAcronym: DOID
-   *     sourceName: Human Disease Ontology
+   *     vocabulary:
+   *       acronym: DOID
+   *       system: bioportal
+   *       name: Human Disease Ontology
    *   - type: term
-   *     sourceAcronym: LOINC
    *     termIri: "http://purl.bioontology.org/ontology/LNC/LA19711-3"
    *     termLabel: Homo Sapiens
+   *     vocabulary:
+   *       acronym: LOINC
+   *       system: bioportal
    *     termDisplayLabel: Human
    *   - type: branch
-   *     sourceAcronym: DPCO
-   *     sourceName: Diabetes Pharmacology Ontology
    *     termBaseIri: "http://purl.org/twc/dpo/ont/Disease"
    *     termBaseLabel: Disease
+   *     vocabulary:
+   *       acronym: DPCO
+   *       system: bioportal
+   *       name: Diabetes Pharmacology Ontology
    *     termMaxDepth: 0
    * </pre>
    */
@@ -820,18 +678,24 @@ public class YamlArtifactRenderer implements ArtifactRenderer<LinkedHashMap<Stri
    * <pre>
    * values:
    *   - type: ontology
-   *     sourceAcronym: DOID
-   *     sourceName: Human Disease Ontology
+   *     vocabulary:
+   *       acronym: DOID
+   *       system: bioportal
+   *       name: Human Disease Ontology
    *   - type: term
-   *     sourceAcronym: LOINC
    *     termIri: "http://purl.bioontology.org/ontology/LNC/LA19711-3"
    *     termLabel: Homo Sapiens
+   *     vocabulary:
+   *       acronym: LOINC
+   *       system: bioportal
    *     termDisplayLabel: Human
    *   - type: branch
-   *     sourceAcronym: DPCO
-   *     sourceName: Diabetes Pharmacology Ontology
    *     termBaseIri: "http://purl.org/twc/dpo/ont/Disease"
    *     termBaseLabel: Disease
+   *     vocabulary:
+   *       acronym: DPCO
+   *       system: bioportal
+   *       name: Diabetes Pharmacology Ontology
    *     termMaxDepth: 0
    * </pre>
    */
@@ -880,19 +744,25 @@ public class YamlArtifactRenderer implements ArtifactRenderer<LinkedHashMap<Stri
    * <pre>
    * values:
    *   - type: term
-   *     sourceAcronym: LOINC
    *     termIri: "http://purl.bioontology.org/ontology/LNC/LA19711-3"
    *     termLabel: Homo Sapiens
+   *     vocabulary:
+   *       acronym: LOINC
+   *       system: bioportal
    *     termDisplayLabel: Human
    *   - type: term
-   *     sourceAcronym: UO
    *     termIri: http://purl.obolibrary.org/obo/UO_0000082
    *     termLabel: square millimeter
+   *     vocabulary:
+   *       acronym: UO
+   *       system: bioportal
    *     termDisplayLabel: mm^2
    *   - type: term
-   *     sourceAcronym: UO
    *     termIri: http://purl.obolibrary.org/obo/UO_0010001
    *     termLabel: square micrometer
+   *     vocabulary:
+   *       acronym: UO
+   *       system: bioportal
    *     termDisplayLabel: um^2
    * </pre>
    */
@@ -994,20 +864,16 @@ public class YamlArtifactRenderer implements ArtifactRenderer<LinkedHashMap<Stri
   }
 
   /**
-   * Generate YAML rendering of a field schema artifact _valueConstraints action specification
-   * <p>
-   * e.g.,
+   * Render field-wide result actions. A deletion names its source service separately from
+   * the term IRI. Preserve the position on legacy actions when present.
    * <pre>
    * actions:
    *   - action: delete
-   *     termIri: http://www.semanticweb.org/navyarenjith/ontologies/2021/3/untitled-ontology-5#Baton
-   *     sourceIri: https://data.bioontology.org/ontologies/HOME
-   *     sourceAcronym: HOME
-   *   - action: move
-   *     to: 0
-   *     termIri: http://www.semanticweb.org/navyarenjith/ontologies/2021/3/untitled-ontology-5#Denial_Of_Counseling_Preventive_Service
-   *     sourceIri: https://data.bioontology.org/ontologies/HOME
-   *     sourceAcronym: HOME
+   *     termIri: "http://purl.obolibrary.org/obo/OBI_0000185"
+   *     vocabulary:
+   *       acronym: "OBI"
+   *       system: "bioportal"
+   *       serviceUri: "https://data.bioontology.org/ontologies/OBI"
    * </pre>
    */
   private void renderValueConstraintsActions(ValueConstraints valueConstraints, LinkedHashMap<String, Object> rendering)
@@ -1026,11 +892,17 @@ public class YamlArtifactRenderer implements ArtifactRenderer<LinkedHashMap<Stri
           if (action.to().isPresent())
             actionRendering.put(ACTION_TO, action.to().get());
           actionRendering.put(TERM_IRI, action.termUri().toString());
-          if (action.sourceUri().isPresent())
-            actionRendering.put(SOURCE_SERVICE_URI, action.sourceUri().get().toString());
-          actionRendering.put(SOURCE_ACRONYM, action.source());
-
-          requireTermType(action.source(), action.type());
+          if (action.type() == ValueType.VALUE) {
+            writeListSource(actionRendering, action.source());
+            action.sourceUri().ifPresent(uri -> actionRendering.put(SOURCE_SERVICE_URI, uri.toString()));
+          } else {
+            var system = YamlVocabulary.actionSystem(action.source(), controlledTermValueConstraints.ontologies(),
+              controlledTermValueConstraints.classes(), controlledTermValueConstraints.branches());
+            if (system.isEmpty())
+              throw new ArtifactRenderException("Ambiguous vocabulary system for action on " + action.source());
+            var binding = vocabulary(actionRendering, Format.YAML, action.source(), system);
+            action.sourceUri().ifPresent(uri -> binding.put(SERVICE_URI, uri.toString()));
+          }
           actionsRendering.add(actionRendering);
         }
       }
@@ -1488,41 +1360,52 @@ public class YamlArtifactRenderer implements ArtifactRenderer<LinkedHashMap<Stri
     return m;
   }
 
-  private static void requireTermType(String source, ValueType actual)
+  private static void writeListSource(LinkedHashMap<String, Object> entry, String source)
   {
-    if (termType(source) != actual)
-      throw new ArtifactRenderException("Cannot preserve JSON term type " + actual + " for source " + source + " in YAML");
+    if (!DEFAULT_LIST_SOURCE.equals(source)) entry.put(SOURCE, source);
   }
 
-  /**
-   * Render an explicit term in YAML or a standalone JSON operand.
-   * <p>
-   * e.g.,
-   * <pre>
-   *   type: term
-   *   sourceAcronym: LOINC
-   *   termIri: "http://purl.bioontology.org/ontology/LNC/LA19711-3"
-   *   termLabel: Homo Sapiens
-   *   termDisplayLabel: Human
-   * </pre>
-   */
+  private static LinkedHashMap<String, Object> vocabulary(LinkedHashMap<String, Object> entry, Format format,
+    String acronym, Optional<String> system)
+  {
+    if (format == Format.JSON) {
+      system.ifPresent(value -> entry.put(SOURCE_SYSTEM, value));
+      entry.put(SOURCE_ACRONYM, acronym);
+      return entry;
+    }
+    LinkedHashMap<String, Object> binding = new LinkedHashMap<>();
+    binding.put(ACRONYM, acronym);
+    binding.put(SYSTEM, YamlVocabulary.system(system));
+    entry.put(VOCABULARY, binding);
+    return binding;
+  }
+
   static LinkedHashMap<String, Object> renderClassValueConstraint(ClassValueConstraint c, Format format)
   {
     LinkedHashMap<String, Object> m = new LinkedHashMap<>();
-    if (format == Format.YAML) requireTermType(c.source(), c.type());
     m.put(TYPE, format == Format.YAML ? TERM : "class");
-    c.sourceSystem().ifPresent(s -> m.put(SOURCE_SYSTEM, s));
-    m.put(SOURCE_ACRONYM, c.source());
-    c.iri().ifPresent(i -> m.put(SOURCE_IRI, i.toString()));
-    m.put(TERM_IRI, c.uri().toString());
-    if (format == Format.JSON) m.put("termType", c.type() == ValueType.ONTOLOGY_CLASS ? "class" : VALUE);
-    m.put(TERM_LABEL, c.prefLabel());
+    boolean listed = format == Format.YAML && c.type() == ValueType.VALUE;
+    if (listed && (c.iri().isPresent() || c.version().isPresent() || c.sourceSystem().isPresent()))
+      throw new ArtifactRenderException("Cannot export Value at termIri " + c.uri()
+          + " with vocabulary metadata. Review its JSON type, iri, sourceSystem and version.");
+    if (format == Format.YAML) {
+      m.put(TERM_IRI, c.uri().toString());
+      m.put(TERM_LABEL, c.prefLabel());
+      if (listed) writeListSource(m, c.source());
+    }
+    var binding = listed ? m : vocabulary(m, format, c.source(), c.sourceSystem());
+    c.iri().ifPresent(i -> binding.put(format == Format.YAML ? IRI : SOURCE_IRI, i.toString()));
+    if (format == Format.JSON) {
+      m.put(TERM_IRI, c.uri().toString());
+      m.put("termType", c.type() == ValueType.ONTOLOGY_CLASS ? "class" : VALUE);
+      m.put(TERM_LABEL, c.prefLabel());
+    }
     // What the ontology calls the term, then what this template calls it, the second only when an
     // author has made them differ. A class read back with no display label of its own takes the
     // preferred one, so the common case stays a single key.
     if (!c.label().equals(c.prefLabel()))
       m.put(TERM_DISPLAY_LABEL, c.label());
-    c.version().ifPresent(v -> m.put(format == Format.YAML ? SOURCE_VERSION : "version", renderVersionSpec(v)));
+    c.version().ifPresent(v -> binding.put(VERSION, renderVersionSpec(v)));
     c.links().ifPresent(l -> m.put(LINKS, l.asMap()));
     return m;
   }
@@ -1533,22 +1416,23 @@ public class YamlArtifactRenderer implements ArtifactRenderer<LinkedHashMap<Stri
    * e.g.,
    * <pre>
    *   type: ontology
-   *   sourceAcronym: DOID
-   *   sourceName: Human Disease Ontology
+   *   vocabulary:
+   *     acronym: DOID
+   *     system: bioportal
+   *     name: Human Disease Ontology
    * </pre>
    */
   static LinkedHashMap<String, Object> renderOntologyValueConstraint(OntologyValueConstraint o, Format format)
   {
     LinkedHashMap<String, Object> m = new LinkedHashMap<>();
     m.put(TYPE, ONTOLOGY);
-    o.sourceSystem().ifPresent(s -> m.put(SOURCE_SYSTEM, s));
-    m.put(SOURCE_ACRONYM, o.acronym());
-    m.put(SOURCE_NAME, o.name());
-    o.iri().ifPresent(i -> m.put(SOURCE_IRI, i.toString()));
+    var binding = vocabulary(m, format, o.acronym(), o.sourceSystem());
+    binding.put(format == Format.YAML ? NAME : SOURCE_NAME, o.name());
+    o.iri().ifPresent(i -> binding.put(format == Format.YAML ? IRI : SOURCE_IRI, i.toString()));
     // The reader derives no address, so an address the entry states is written, whatever its form.
-    o.uri().ifPresent(uri -> m.put(format == Format.YAML ? SOURCE_SERVICE_URI : "sourceUri", uri.toString()));
+    o.uri().ifPresent(uri -> binding.put(format == Format.YAML ? SERVICE_URI : "sourceUri", uri.toString()));
     o.numTerms().ifPresent(n -> m.put(TERM_COUNT, n));
-    o.version().ifPresent(v -> m.put(format == Format.YAML ? SOURCE_VERSION : "version", renderVersionSpec(v)));
+    o.version().ifPresent(v -> binding.put(VERSION, renderVersionSpec(v)));
     if (!o.exclusions().isEmpty())
       m.put(EXCLUSIONS, o.exclusions().stream().map(URI::toString).toList());
     o.links().ifPresent(l -> m.put(LINKS, l.asMap()));
@@ -1561,10 +1445,12 @@ public class YamlArtifactRenderer implements ArtifactRenderer<LinkedHashMap<Stri
    * e.g.,
    * <pre>
    *   type: branch
-   *   sourceAcronym: DPCO
-   *   sourceName: Diabetes Pharmacology Ontology
    *   termBaseIri: "http://purl.org/twc/dpo/ont/Disease"
    *   termBaseLabel: Disease
+   *   vocabulary:
+   *     acronym: DPCO
+   *     system: bioportal
+   *     name: Diabetes Pharmacology Ontology
    *   termMaxDepth: 0
    * </pre>
    */
@@ -1572,15 +1458,20 @@ public class YamlArtifactRenderer implements ArtifactRenderer<LinkedHashMap<Stri
   {
     LinkedHashMap<String, Object> m = new LinkedHashMap<>();
     m.put(TYPE, BRANCH);
-    b.sourceSystem().ifPresent(s -> m.put(SOURCE_SYSTEM, s));
-    m.put(SOURCE_ACRONYM, b.acronym());
-    m.put(SOURCE_NAME, b.source());
-    b.iri().ifPresent(i -> m.put(SOURCE_IRI, i.toString()));
-    m.put(TERM_BASE_IRI, b.uri().toString());
-    m.put(TERM_BASE_LABEL, b.name());
+    if (format == Format.YAML) {
+      m.put(TERM_BASE_IRI, b.uri().toString());
+      m.put(TERM_BASE_LABEL, b.name());
+    }
+    var binding = vocabulary(m, format, b.acronym(), b.sourceSystem());
+    binding.put(format == Format.YAML ? NAME : SOURCE_NAME, b.source());
+    b.iri().ifPresent(i -> binding.put(format == Format.YAML ? IRI : SOURCE_IRI, i.toString()));
+    if (format == Format.JSON) {
+      m.put(TERM_BASE_IRI, b.uri().toString());
+      m.put(TERM_BASE_LABEL, b.name());
+    }
     m.put(TERM_MAX_DEPTH, b.maxDepth());
     b.operator().ifPresent(o -> m.put(OPERATOR, o.getText()));
-    b.version().ifPresent(v -> m.put(format == Format.YAML ? SOURCE_VERSION : "version", renderVersionSpec(v)));
+    b.version().ifPresent(v -> binding.put(VERSION, renderVersionSpec(v)));
     b.links().ifPresent(l -> m.put(LINKS, l.asMap()));
     return m;
   }

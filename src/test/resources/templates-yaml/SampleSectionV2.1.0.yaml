@@ -106,10 +106,12 @@ children:
   datatype: iri
   values:
   - type: branch
-    sourceAcronym: HRAVS
-    sourceName: undefined (HRAVS)
     termBaseIri: https://purl.humanatlas.io/vocab/hravs#HRAVS_1000031
     termBaseLabel: Source storage duration unit
+    vocabulary:
+      acronym: HRAVS
+      system: bioportal
+      name: undefined (HRAVS)
     termMaxDepth: 0
   createdOn: '2023-12-13T11:45:25-08:00'
   createdBy: https://metadatacenter.org/users/70417c1c-ffa6-49b2-9ddf-e4a2d73fe1e9
@@ -130,10 +132,12 @@ children:
   datatype: iri
   values:
   - type: branch
-    sourceAcronym: HRAVS
-    sourceName: undefined (HRAVS)
     termBaseIri: https://purl.humanatlas.io/vocab/hravs#HRAVS_1000041
     termBaseLabel: Preparation medium
+    vocabulary:
+      acronym: HRAVS
+      system: bioportal
+      name: undefined (HRAVS)
     termMaxDepth: 0
   createdOn: '2023-12-13T11:45:25-08:00'
   createdBy: https://metadatacenter.org/users/70417c1c-ffa6-49b2-9ddf-e4a2d73fe1e9
@@ -154,10 +158,12 @@ children:
   datatype: iri
   values:
   - type: branch
-    sourceAcronym: HRAVS
-    sourceName: undefined (HRAVS)
     termBaseIri: https://purl.humanatlas.io/vocab/hravs#HRAVS_1000051
     termBaseLabel: Preparation condition
+    vocabulary:
+      acronym: HRAVS
+      system: bioportal
+      name: undefined (HRAVS)
     termMaxDepth: 0
   createdOn: '2023-12-13T11:45:25-08:00'
   createdBy: https://metadatacenter.org/users/70417c1c-ffa6-49b2-9ddf-e4a2d73fe1e9
@@ -195,17 +201,21 @@ children:
   datatype: iri
   values:
   - type: branch
-    sourceAcronym: HRAVS
-    sourceName: undefined (HRAVS)
     termBaseIri: https://purl.humanatlas.io/vocab/hravs#HRAVS_1000071
     termBaseLabel: Processing time unit
+    vocabulary:
+      acronym: HRAVS
+      system: bioportal
+      name: undefined (HRAVS)
     termMaxDepth: 0
   actions:
   - action: move
     to: 0
     termIri: http://purl.obolibrary.org/obo/UO_0000031
-    sourceServiceUri: template
-    sourceAcronym: HRAVS
+    vocabulary:
+      acronym: HRAVS
+      system: bioportal
+      serviceUri: template
   createdOn: '2023-12-13T11:45:25-08:00'
   createdBy: https://metadatacenter.org/users/70417c1c-ffa6-49b2-9ddf-e4a2d73fe1e9
   modifiedOn: '2023-12-13T11:45:25-08:00'
@@ -224,10 +234,12 @@ children:
   datatype: iri
   values:
   - type: branch
-    sourceAcronym: HRAVS
-    sourceName: undefined (HRAVS)
     termBaseIri: https://purl.humanatlas.io/vocab/hravs#HRAVS_1000081
     termBaseLabel: Storage medium
+    vocabulary:
+      acronym: HRAVS
+      system: bioportal
+      name: undefined (HRAVS)
     termMaxDepth: 0
   createdOn: '2023-12-13T11:45:25-08:00'
   createdBy: https://metadatacenter.org/users/70417c1c-ffa6-49b2-9ddf-e4a2d73fe1e9
@@ -248,10 +260,12 @@ children:
   datatype: iri
   values:
   - type: branch
-    sourceAcronym: HRAVS
-    sourceName: undefined (HRAVS)
     termBaseIri: https://purl.humanatlas.io/vocab/hravs#HRAVS_1000091
     termBaseLabel: Storage method
+    vocabulary:
+      acronym: HRAVS
+      system: bioportal
+      name: undefined (HRAVS)
     termMaxDepth: 0
   createdOn: '2023-12-13T11:45:25-08:00'
   createdBy: https://metadatacenter.org/users/70417c1c-ffa6-49b2-9ddf-e4a2d73fe1e9
@@ -320,10 +334,12 @@ children:
   datatype: iri
   values:
   - type: branch
-    sourceAcronym: HRAVS
-    sourceName: undefined (HRAVS)
     termBaseIri: https://purl.humanatlas.io/vocab/hravs#HRAVS_1000131
     termBaseLabel: Thickness unit
+    vocabulary:
+      acronym: HRAVS
+      system: bioportal
+      name: undefined (HRAVS)
     termMaxDepth: 0
   createdOn: '2023-12-13T11:45:25-08:00'
   createdBy: https://metadatacenter.org/users/70417c1c-ffa6-49b2-9ddf-e4a2d73fe1e9
@@ -379,10 +395,12 @@ children:
   datatype: iri
   values:
   - type: branch
-    sourceAcronym: HRAVS
-    sourceName: undefined (HRAVS)
     termBaseIri: https://purl.humanatlas.io/vocab/hravs#HRAVS_1000161
     termBaseLabel: Area unit
+    vocabulary:
+      acronym: HRAVS
+      system: bioportal
+      name: undefined (HRAVS)
     termMaxDepth: 0
   createdOn: '2023-12-13T11:45:25-08:00'
   createdBy: https://metadatacenter.org/users/70417c1c-ffa6-49b2-9ddf-e4a2d73fe1e9

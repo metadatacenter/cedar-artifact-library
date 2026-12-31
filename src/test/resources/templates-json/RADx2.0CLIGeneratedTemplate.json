@@ -1049,7 +1049,8 @@
           "ontologies" : [ {
             "uri" : "https://bioportal.bioontology.org/ontologies/MESH",
             "acronym" : "MESH",
-            "name" : "MESH"
+            "name" : "MESH",
+            "sourceSystem" : "bioportal"
           } ],
           "valueSets" : [ ],
           "classes" : [ ],
@@ -1453,7 +1454,8 @@
                 "source" : "https://bioportal.bioontology.org/ontologies/GDMT",
                 "acronym" : "GDMT",
                 "name" : "GDMT",
-                "maxDepth" : 2147483647
+                "maxDepth" : 2147483647,
+                "sourceSystem" : "bioportal"
               } ],
               "defaultValue" : {
                 "termUri" : "https://w3id.org/gdmt/Person",
@@ -2080,7 +2082,8 @@
                 "source" : "https://bioportal.bioontology.org/ontologies/GDMT",
                 "acronym" : "GDMT",
                 "name" : "GDMT",
-                "maxDepth" : 2147483647
+                "maxDepth" : 2147483647,
+                "sourceSystem" : "bioportal"
               } ],
               "requiredValue" : false
             },
@@ -2398,7 +2401,8 @@
                 "source" : "https://bioportal.bioontology.org/ontologies/GDMT",
                 "acronym" : "GDMT",
                 "name" : "GDMT",
-                "maxDepth" : 2147483647
+                "maxDepth" : 2147483647,
+                "sourceSystem" : "bioportal"
               } ],
               "requiredValue" : false
             },
@@ -2579,7 +2583,8 @@
                 "source" : "https://bioportal.bioontology.org/ontologies/GDMT",
                 "acronym" : "GDMT",
                 "name" : "GDMT",
-                "maxDepth" : 2147483647
+                "maxDepth" : 2147483647,
+                "sourceSystem" : "bioportal"
               } ],
               "requiredValue" : false
             },
@@ -2917,7 +2922,8 @@
                 "source" : "https://bioportal.bioontology.org/ontologies/GDMT",
                 "acronym" : "GDMT",
                 "name" : "GDMT",
-                "maxDepth" : 2147483647
+                "maxDepth" : 2147483647,
+                "sourceSystem" : "bioportal"
               } ],
               "defaultValue" : {
                 "termUri" : "https://w3id.org/gdmt/Person",
@@ -3544,7 +3550,8 @@
                 "source" : "https://bioportal.bioontology.org/ontologies/GDMT",
                 "acronym" : "GDMT",
                 "name" : "GDMT",
-                "maxDepth" : 2147483647
+                "maxDepth" : 2147483647,
+                "sourceSystem" : "bioportal"
               } ],
               "requiredValue" : false
             },
@@ -3774,7 +3781,8 @@
                 "source" : "https://bioportal.bioontology.org/ontologies/GDMT",
                 "acronym" : "GDMT",
                 "name" : "GDMT",
-                "maxDepth" : 2147483647
+                "maxDepth" : 2147483647,
+                "sourceSystem" : "bioportal"
               } ],
               "requiredValue" : false
             },
@@ -4077,7 +4085,8 @@
                 "source" : "https://bioportal.bioontology.org/ontologies/GDMT",
                 "acronym" : "GDMT",
                 "name" : "GDMT",
-                "maxDepth" : 2147483647
+                "maxDepth" : 2147483647,
+                "sourceSystem" : "bioportal"
               } ],
               "requiredValue" : false
             },
@@ -5538,7 +5547,8 @@
                 "source" : "https://bioportal.bioontology.org/ontologies/GDMT",
                 "acronym" : "GDMT",
                 "name" : "GDMT",
-                "maxDepth" : 2147483647
+                "maxDepth" : 2147483647,
+                "sourceSystem" : "bioportal"
               } ],
               "requiredValue" : false
             },
@@ -5719,7 +5729,8 @@
                 "source" : "https://bioportal.bioontology.org/ontologies/GDMT",
                 "acronym" : "GDMT",
                 "name" : "GDMT",
-                "maxDepth" : 2147483647
+                "maxDepth" : 2147483647,
+                "sourceSystem" : "bioportal"
               } ],
               "requiredValue" : false
             },
@@ -5900,7 +5911,8 @@
                 "source" : "https://bioportal.bioontology.org/ontologies/GDMT",
                 "acronym" : "GDMT",
                 "name" : "GDMT",
-                "maxDepth" : 2147483647
+                "maxDepth" : 2147483647,
+                "sourceSystem" : "bioportal"
               } ],
               "requiredValue" : false
             },

@@ -2,7 +2,6 @@ package org.metadatacenter.artifacts.model.yaml;
 
 import org.metadatacenter.artifacts.model.core.fields.TemporalGranularity;
 
-import org.metadatacenter.artifacts.model.core.fields.constraints.ValueType;
 import java.util.Set;
 
 public class YamlConstants
@@ -98,11 +97,12 @@ public class YamlConstants
   public static final String MAX_LENGTH = "maxLength";
   public static final String VALUES = "values";
   public static final String ACTIONS = "actions";
-  /** Only locally enumerated terms have JSON type Value. YAML carries the source alone. */
-  public static ValueType termType(String source)
-  {
-    return "LOCAL".equals(source) ? ValueType.VALUE : ValueType.ONTOLOGY_CLASS;
-  }
+  public static final String VOCABULARY = "vocabulary";
+  public static final String ACRONYM = "acronym";
+  public static final String SYSTEM = "system";
+  public static final String SERVICE_URI = "serviceUri";
+  public static final String SOURCE = "source";
+  public static final String DEFAULT_LIST_SOURCE = "CEDAR";
 
   public static final String TERM_LABEL = "termLabel";
   public static final String TERM_DISPLAY_LABEL = "termDisplayLabel";
@@ -120,11 +120,10 @@ public class YamlConstants
   public static final String SOURCE_ACRONYM = "sourceAcronym";
   public static final String SOURCE_IRI = "sourceIri";
   public static final String SELECTED_BY_DEFAULT = "selected";
-  // Value-constraint entry keys (VERSIONING-ROADMAP "The Model" §6). source* = the vocabulary, term* = the member.
+  // Flat source keys are retained for JSON operands and instance provenance.
   public static final String SOURCE_SYSTEM = "sourceSystem";     // backend; absent ⇒ bioportal
   public static final String SOURCE_NAME = "sourceName";         // source display name
-  // An ontology's service address, which an entry may leave out. The reader reads an absent key as no
-  // address and derives none, and the writer states the address an entry has, whatever its form.
+  // List actions retain their service address at action level.
   public static final String SOURCE_SERVICE_URI = "sourceServiceUri";
   public static final String SOURCE_VERSION = "sourceVersion";
   public static final String TERM_BASE_IRI = "termBaseIri";      // branch: the base of a term set

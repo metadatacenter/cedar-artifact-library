@@ -890,7 +890,8 @@
           "source" : "undefined (HRAVS)",
           "acronym" : "HRAVS",
           "name" : "Antibody concentration unit",
-          "maxDepth" : 0
+          "maxDepth" : 0,
+          "sourceSystem" : "bioportal"
         } ],
         "requiredValue" : false
       },

@@ -71,10 +71,12 @@ children:
   datatype: iri
   values:
   - type: branch
-    sourceAcronym: HRAVS
-    sourceName: undefined (HRAVS)
     termBaseIri: https://purl.humanatlas.io/vocab/hravs#HRAVS_1000362
     termBaseLabel: Dataset type v1
+    vocabulary:
+      acronym: HRAVS
+      system: bioportal
+      name: undefined (HRAVS)
     termMaxDepth: 0
   createdOn: '2023-11-15T10:37:54-08:00'
   createdBy: https://metadatacenter.org/users/70417c1c-ffa6-49b2-9ddf-e4a2d73fe1e9
@@ -146,10 +148,12 @@ children:
   datatype: iri
   values:
   - type: branch
-    sourceAcronym: HRAVS
-    sourceName: undefined (HRAVS)
     termBaseIri: https://purl.humanatlas.io/vocab/hravs#HRAVS_1001251
     termBaseLabel: Mapped area unit
+    vocabulary:
+      acronym: HRAVS
+      system: bioportal
+      name: undefined (HRAVS)
     termMaxDepth: 0
   createdOn: '2023-11-15T10:37:54-08:00'
   createdBy: https://metadatacenter.org/users/70417c1c-ffa6-49b2-9ddf-e4a2d73fe1e9
@@ -187,10 +191,12 @@ children:
   datatype: iri
   values:
   - type: branch
-    sourceAcronym: HRAVS
-    sourceName: undefined (HRAVS)
     termBaseIri: https://purl.humanatlas.io/vocab/hravs#HRAVS_1001271
     termBaseLabel: Spot size unit
+    vocabulary:
+      acronym: HRAVS
+      system: bioportal
+      name: undefined (HRAVS)
     termMaxDepth: 0
   createdOn: '2023-11-15T10:37:54-08:00'
   createdBy: https://metadatacenter.org/users/70417c1c-ffa6-49b2-9ddf-e4a2d73fe1e9
@@ -245,10 +251,12 @@ children:
   datatype: iri
   values:
   - type: branch
-    sourceAcronym: HRAVS
-    sourceName: undefined (HRAVS)
     termBaseIri: https://purl.humanatlas.io/vocab/hravs#HRAVS_1001301
     termBaseLabel: Spot spacing unit
+    vocabulary:
+      acronym: HRAVS
+      system: bioportal
+      name: undefined (HRAVS)
     termMaxDepth: 0
   createdOn: '2023-11-15T10:37:54-08:00'
   createdBy: https://metadatacenter.org/users/70417c1c-ffa6-49b2-9ddf-e4a2d73fe1e9
@@ -314,10 +322,12 @@ children:
   datatype: iri
   values:
   - type: branch
-    sourceAcronym: HRAVS
-    sourceName: undefined (HRAVS)
     termBaseIri: https://purl.humanatlas.io/vocab/hravs#HRAVS_1001331
     termBaseLabel: Permeabilization time unit
+    vocabulary:
+      acronym: HRAVS
+      system: bioportal
+      name: undefined (HRAVS)
     termMaxDepth: 0
   createdOn: '2023-11-15T10:37:54-08:00'
   createdBy: https://metadatacenter.org/users/70417c1c-ffa6-49b2-9ddf-e4a2d73fe1e9

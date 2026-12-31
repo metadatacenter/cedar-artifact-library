@@ -122,9 +122,11 @@ children:
   datatype: iri
   values:
   - type: ontology
-    sourceAcronym: MESH
-    sourceName: MESH
-    sourceServiceUri: https://bioportal.bioontology.org/ontologies/MESH
+    vocabulary:
+      acronym: MESH
+      system: bioportal
+      name: MESH
+      serviceUri: https://bioportal.bioontology.org/ontologies/MESH
   configuration:
     propertyIri: https://w3id.org/radx/radmo/subjectIdentifier
     multiple: true
@@ -175,10 +177,12 @@ children:
       label: Person
     values:
     - type: branch
-      sourceAcronym: GDMT
-      sourceName: https://bioportal.bioontology.org/ontologies/GDMT
       termBaseIri: https://w3id.org/gdmt/ResourceCreatorType
       termBaseLabel: GDMT
+      vocabulary:
+        acronym: GDMT
+        system: bioportal
+        name: https://bioportal.bioontology.org/ontologies/GDMT
       termMaxDepth: 2147483647
     configuration:
       propertyIri: https://w3id.org/radx/radmo/creatorType
@@ -267,10 +271,12 @@ children:
     datatype: iri
     values:
     - type: branch
-      sourceAcronym: GDMT
-      sourceName: https://bioportal.bioontology.org/ontologies/GDMT
       termBaseIri: https://w3id.org/gdmt/ContributorRole
       termBaseLabel: GDMT
+      vocabulary:
+        acronym: GDMT
+        system: bioportal
+        name: https://bioportal.bioontology.org/ontologies/GDMT
       termMaxDepth: 2147483647
     configuration:
       propertyIri: https://w3id.org/radx/radmo/creatorRole
@@ -308,10 +314,12 @@ children:
     datatype: iri
     values:
     - type: branch
-      sourceAcronym: GDMT
-      sourceName: https://bioportal.bioontology.org/ontologies/GDMT
       termBaseIri: https://w3id.org/gdmt/IdentifierType
       termBaseLabel: GDMT
+      vocabulary:
+        acronym: GDMT
+        system: bioportal
+        name: https://bioportal.bioontology.org/ontologies/GDMT
       termMaxDepth: 2147483647
     configuration:
       propertyIri: https://w3id.org/radx/radmo/relatedResourceIdentifierType
@@ -336,10 +344,12 @@ children:
     datatype: iri
     values:
     - type: branch
-      sourceAcronym: GDMT
-      sourceName: https://bioportal.bioontology.org/ontologies/GDMT
       termBaseIri: https://w3id.org/gdmt/ResourceTypeCategory
       termBaseLabel: GDMT
+      vocabulary:
+        acronym: GDMT
+        system: bioportal
+        name: https://bioportal.bioontology.org/ontologies/GDMT
       termMaxDepth: 2147483647
     configuration:
       propertyIri: https://w3id.org/radx/radmo/relatedResourceTypeCategory
@@ -380,10 +390,12 @@ children:
       label: Person
     values:
     - type: branch
-      sourceAcronym: GDMT
-      sourceName: https://bioportal.bioontology.org/ontologies/GDMT
       termBaseIri: https://w3id.org/gdmt/ResourceCreatorType
       termBaseLabel: GDMT
+      vocabulary:
+        acronym: GDMT
+        system: bioportal
+        name: https://bioportal.bioontology.org/ontologies/GDMT
       termMaxDepth: 2147483647
     configuration:
       propertyIri: https://w3id.org/radx/radmo/contributorType
@@ -472,10 +484,12 @@ children:
     datatype: iri
     values:
     - type: branch
-      sourceAcronym: GDMT
-      sourceName: https://bioportal.bioontology.org/ontologies/GDMT
       termBaseIri: https://w3id.org/gdmt/ContributorRole
       termBaseLabel: GDMT
+      vocabulary:
+        acronym: GDMT
+        system: bioportal
+        name: https://bioportal.bioontology.org/ontologies/GDMT
       termMaxDepth: 2147483647
     configuration:
       propertyIri: https://w3id.org/radx/radmo/contributorRole
@@ -503,10 +517,12 @@ children:
     datatype: iri
     values:
     - type: branch
-      sourceAcronym: GDMT
-      sourceName: https://bioportal.bioontology.org/ontologies/GDMT
       termBaseIri: https://w3id.org/gdmt/LicenseIdentifier
       termBaseLabel: GDMT
+      vocabulary:
+        acronym: GDMT
+        system: bioportal
+        name: https://bioportal.bioontology.org/ontologies/GDMT
       termMaxDepth: 2147483647
     configuration:
       propertyIri: https://w3id.org/radx/radmo/licenseName
@@ -550,10 +566,12 @@ children:
     datatype: iri
     values:
     - type: branch
-      sourceAcronym: GDMT
-      sourceName: https://bioportal.bioontology.org/ontologies/GDMT
       termBaseIri: https://w3id.org/gdmt/DateType
       termBaseLabel: GDMT
+      vocabulary:
+        acronym: GDMT
+        system: bioportal
+        name: https://bioportal.bioontology.org/ontologies/GDMT
       termMaxDepth: 2147483647
     configuration:
       propertyIri: https://w3id.org/radx/radmo/eventType
@@ -778,10 +796,12 @@ children:
     datatype: iri
     values:
     - type: branch
-      sourceAcronym: GDMT
-      sourceName: https://bioportal.bioontology.org/ontologies/GDMT
       termBaseIri: https://w3id.org/gdmt/IdentifierScheme
       termBaseLabel: GDMT
+      vocabulary:
+        acronym: GDMT
+        system: bioportal
+        name: https://bioportal.bioontology.org/ontologies/GDMT
       termMaxDepth: 2147483647
     configuration:
       propertyIri: https://w3id.org/radx/radmo/distributionPublisherIdentifier
@@ -806,10 +826,12 @@ children:
     datatype: iri
     values:
     - type: branch
-      sourceAcronym: GDMT
-      sourceName: https://bioportal.bioontology.org/ontologies/GDMT
       termBaseIri: https://w3id.org/gdmt/IdentifierType
       termBaseLabel: GDMT
+      vocabulary:
+        acronym: GDMT
+        system: bioportal
+        name: https://bioportal.bioontology.org/ontologies/GDMT
       termMaxDepth: 2147483647
     configuration:
       propertyIri: https://w3id.org/radx/radmo/distributionIdentifierType
@@ -834,10 +856,12 @@ children:
     datatype: iri
     values:
     - type: branch
-      sourceAcronym: GDMT
-      sourceName: https://bioportal.bioontology.org/ontologies/GDMT
       termBaseIri: https://w3id.org/gdmt/MIMEType
       termBaseLabel: GDMT
+      vocabulary:
+        acronym: GDMT
+        system: bioportal
+        name: https://bioportal.bioontology.org/ontologies/GDMT
       termMaxDepth: 2147483647
     configuration:
       propertyIri: https://w3id.org/radx/radmo/distributionMediaType

@@ -706,7 +706,8 @@
           "source" : "undefined (HRAVS)",
           "acronym" : "HRAVS",
           "name" : "Dataset type",
-          "maxDepth" : 0
+          "maxDepth" : 0,
+          "sourceSystem" : "bioportal"
         } ],
         "defaultValue" : {
           "termUri" : "https://purl.humanatlas.io/vocab/hravs#HRAVS_0000197",
@@ -819,7 +820,8 @@
           "source" : "undefined (HRAVS)",
           "acronym" : "HRAVS",
           "name" : "Analyte class",
-          "maxDepth" : 0
+          "maxDepth" : 0,
+          "sourceSystem" : "bioportal"
         } ],
         "requiredValue" : true
       },
@@ -1009,7 +1011,8 @@
           "source" : "undefined (HRAVS)",
           "acronym" : "HRAVS",
           "name" : "Acquisition instrument vendor",
-          "maxDepth" : 0
+          "maxDepth" : 0,
+          "sourceSystem" : "bioportal"
         } ],
         "requiredValue" : true
       },
@@ -1118,7 +1121,8 @@
           "source" : "undefined (HRAVS)",
           "acronym" : "HRAVS",
           "name" : "Acquisition instrument model",
-          "maxDepth" : 0
+          "maxDepth" : 0,
+          "sourceSystem" : "bioportal"
         } ],
         "requiredValue" : true
       },
@@ -1303,7 +1307,8 @@
           "source" : "undefined (HRAVS)",
           "acronym" : "HRAVS",
           "name" : "Source storage duration unit",
-          "maxDepth" : 0
+          "maxDepth" : 0,
+          "sourceSystem" : "bioportal"
         } ],
         "requiredValue" : true
       },
@@ -1488,7 +1493,8 @@
           "source" : "undefined (HRAVS)",
           "acronym" : "HRAVS",
           "name" : "Time since acquisition instrument calibration unit",
-          "maxDepth" : 0
+          "maxDepth" : 0,
+          "sourceSystem" : "bioportal"
         } ],
         "requiredValue" : false
       },
@@ -1827,7 +1833,8 @@
           "source" : "undefined (HRAVS)",
           "acronym" : "HRAVS",
           "name" : "Stain name",
-          "maxDepth" : 0
+          "maxDepth" : 0,
+          "sourceSystem" : "bioportal"
         } ],
         "requiredValue" : true
       },
@@ -1936,7 +1943,8 @@
           "source" : "undefined (HRAVS)",
           "acronym" : "HRAVS",
           "name" : "Stain technique",
-          "maxDepth" : 0
+          "maxDepth" : 0,
+          "sourceSystem" : "bioportal"
         } ],
         "requiredValue" : false
       },
@@ -2205,7 +2213,8 @@
           "source" : "undefined (HRAVS)",
           "acronym" : "HRAVS",
           "name" : "Preparation instrument vendor",
-          "maxDepth" : 0
+          "maxDepth" : 0,
+          "sourceSystem" : "bioportal"
         } ],
         "requiredValue" : false
       },
@@ -2314,7 +2323,8 @@
           "source" : "undefined (HRAVS)",
           "acronym" : "HRAVS",
           "name" : "Preparation instrument model",
-          "maxDepth" : 0
+          "maxDepth" : 0,
+          "sourceSystem" : "bioportal"
         } ],
         "requiredValue" : false
       },
@@ -2497,7 +2507,8 @@
           "source" : "undefined (HRAVS)",
           "acronym" : "HRAVS",
           "name" : "Tile configuration",
-          "maxDepth" : 0
+          "maxDepth" : 0,
+          "sourceSystem" : "bioportal"
         } ],
         "requiredValue" : false
       },
@@ -2606,7 +2617,8 @@
           "source" : "undefined (HRAVS)",
           "acronym" : "HRAVS",
           "name" : "Scan direction",
-          "maxDepth" : 0
+          "maxDepth" : 0,
+          "sourceSystem" : "bioportal"
         } ],
         "actions" : [ {
           "termUri" : "https://purl.humanatlas.io/HRAVS_0000133",

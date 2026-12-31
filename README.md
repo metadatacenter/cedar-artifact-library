@@ -73,7 +73,8 @@ String yaml = YamlSerializer.getYAML(templateSchemaArtifact, compact, fullQuotes
 ```
 
 The canonical form deliberately leaves values plain only for `type`, `modelVersion`, `status`,
-`version`, `datatype`, `action`, `granularity`, and `inputTimeFormat`, after checking that
+`version`, `datatype`, `action`, `granularity`, `coarsestGranularity`, `finestGranularity`,
+`operator` and `inputTimeFormat`, after checking that
 the value belongs to that field's CEDAR-owned vocabulary. IRIs, timestamps, external vocabularies,
 and user-authored strings remain quoted. Use `YamlArtifactRenderer` directly only when a
 `LinkedHashMap<String, Object>` representation is needed; serializing that map with a generic YAML
@@ -327,13 +328,16 @@ An example temporal field representing the time of a patient visit recorded with
 The `ControlledTermField` builder can be used to create a CEDAR controlled-term field.
 
 For YAML, use `withOntologyValueConstraint` for an ontology, `withBranchValueConstraint` for a
-branch and `withClassValueConstraint` for an individual term. A term or action with source
-`LOCAL` takes `ValueType.VALUE`. All other sources take `ValueType.ONTOLOGY_CLASS`.
-The YAML writer emits `type: term` and infers the JSON type from the exact source acronym
-on read. The writer rejects contradictory types. In JSON, omit `valueSets` or leave it empty.
+branch and `withClassValueConstraint` for an individual term. Use `ValueType.VALUE` for a listed
+answer and `ValueType.ONTOLOGY_CLASS` for a vocabulary term. The source string
+can be identical in both cases. The YAML writer uses `type: term` for both.
+Only a vocabulary term has `vocabulary: {acronym: CL, system: bioportal}`. A list may provide `source`
+as provenance. Its default is `CEDAR`. A stored Value with a vocabulary identity,
+system or release needs review before YAML export. Keep `valueSets` absent or empty.
 
-The YAML keys `sourceServiceUri` and `sourceVersion` distinguish the service endpoint
-and vocabulary release from the canonical `sourceIri` and the artifact's own `version`.
+`vocabulary.iri` identifies the vocabulary, `vocabulary.serviceUri` is the ontology
+service address and `vocabulary.version` selects a release. Instance answers keep
+`sourceVersion` and artifacts keep their own `version`.
 Temporal and duration granularities use `fractional-second` in YAML and `decimalSecond` in JSON.
 
 The following field combines ontology, branch and term constraints.
@@ -364,7 +368,7 @@ The following field combines ontology, branch and term constraints.
       withOntologyValueConstraint(ontologyAcronym, ontologyName).
       withBranchValueConstraint(branchUri, branchSource, branchAcronym, branchName, 3).
       withClassValueConstraint(classUri, classSource, classLabel, classPrefLabel, classValueType).
-      withClassValueConstraint(localTerm, "LOCAL", "Other", "Other", ValueType.VALUE).
+      withClassValueConstraint(localTerm, "CEDAR", "Other", "Other", ValueType.VALUE).
       build();
 ```
 

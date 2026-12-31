@@ -621,7 +621,8 @@
               "source" : "The Biblioteko Ontology (BIBLIOTEK-O)",
               "acronym" : "BIBLIOTEK-O",
               "name" : "Activity",
-              "maxDepth" : 0
+              "maxDepth" : 0,
+              "sourceSystem" : "bioportal"
             } ],
             "requiredValue" : false
           },

@@ -1,6 +1,7 @@
 package org.metadatacenter.artifacts.model;
 
 import org.junit.jupiter.api.Test;
+import org.metadatacenter.artifacts.model.core.fields.constraints.OntologyValueConstraint;
 import org.metadatacenter.artifacts.model.core.CheckboxField;
 import org.metadatacenter.artifacts.model.core.ControlledTermField;
 import org.metadatacenter.artifacts.model.core.ElementSchemaArtifact;
@@ -60,7 +61,8 @@ public class RepeatedChildRoundTripTest
           .withIsMultiple(true).withMinItems(minItems).build(),
         LinkField.builder().withName("Home page").withPropertyUri(PROP).withIsMultiple(true).withMinItems(minItems).build(),
         ControlledTermField.builder().withName("Disease").withPropertyUri(PROP)
-          .withOntologyValueConstraint("DOID", "Human Disease Ontology")
+          .withOntologyValueConstraint(new OntologyValueConstraint(Optional.empty(), "DOID", "Human Disease Ontology",
+          Optional.empty(), Optional.empty(), Optional.of("bioportal"), Optional.empty()))
           .withIsMultiple(true).withMinItems(minItems).build());
 
       for (FieldSchemaArtifact field : fields) {
@@ -84,7 +86,8 @@ public class RepeatedChildRoundTripTest
       TextField.builder().withName("Keyword").withPropertyUri(PROP).withIsMultiple(true).build(),
       NumericField.builder().withName("Dose").withPropertyUri(PROP).withNumericType(XsdNumericDatatype.DECIMAL).withIsMultiple(true).build(),
       ControlledTermField.builder().withName("Disease").withPropertyUri(PROP)
-        .withOntologyValueConstraint("DOID", "Human Disease Ontology")
+        .withOntologyValueConstraint(new OntologyValueConstraint(Optional.empty(), "DOID", "Human Disease Ontology",
+          Optional.empty(), Optional.empty(), Optional.of("bioportal"), Optional.empty()))
         .withIsMultiple(true).build());
 
     for (FieldSchemaArtifact field : fields) {

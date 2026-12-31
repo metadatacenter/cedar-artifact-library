@@ -791,7 +791,8 @@
           "source" : "undefined (HRAVS)",
           "acronym" : "HRAVS",
           "name" : "Dataset type",
-          "maxDepth" : 0
+          "maxDepth" : 0,
+          "sourceSystem" : "bioportal"
         } ],
         "defaultValue" : {
           "termUri" : "https://purl.humanatlas.io/vocab/hravs#HRAVS_0000194",
@@ -904,7 +905,8 @@
           "source" : "undefined (HRAVS)",
           "acronym" : "HRAVS",
           "name" : "Analyte class",
-          "maxDepth" : 0
+          "maxDepth" : 0,
+          "sourceSystem" : "bioportal"
         } ],
         "requiredValue" : true
       },
@@ -1094,7 +1096,8 @@
           "source" : "undefined (HRAVS)",
           "acronym" : "HRAVS",
           "name" : "Acquisition instrument vendor",
-          "maxDepth" : 0
+          "maxDepth" : 0,
+          "sourceSystem" : "bioportal"
         } ],
         "requiredValue" : true
       },
@@ -1203,7 +1206,8 @@
           "source" : "undefined (HRAVS)",
           "acronym" : "HRAVS",
           "name" : "Acquisition instrument model",
-          "maxDepth" : 0
+          "maxDepth" : 0,
+          "sourceSystem" : "bioportal"
         } ],
         "requiredValue" : true
       },
@@ -1388,7 +1392,8 @@
           "source" : "undefined (HRAVS)",
           "acronym" : "HRAVS",
           "name" : "Source storage duration unit",
-          "maxDepth" : 0
+          "maxDepth" : 0,
+          "sourceSystem" : "bioportal"
         } ],
         "requiredValue" : true
       },
@@ -1573,7 +1578,8 @@
           "source" : "undefined (HRAVS)",
           "acronym" : "HRAVS",
           "name" : "Time since acquisition instrument calibration unit",
-          "maxDepth" : 0
+          "maxDepth" : 0,
+          "sourceSystem" : "bioportal"
         } ],
         "requiredValue" : false
       },
@@ -1832,7 +1838,8 @@
           "source" : "undefined (HRAVS)",
           "acronym" : "HRAVS",
           "name" : "MS ionization technique",
-          "maxDepth" : 0
+          "maxDepth" : 0,
+          "sourceSystem" : "bioportal"
         } ],
         "requiredValue" : true
       },
@@ -1941,7 +1948,8 @@
           "source" : "undefined (HRAVS)",
           "acronym" : "HRAVS",
           "name" : "MS scan mode",
-          "maxDepth" : 0
+          "maxDepth" : 0,
+          "sourceSystem" : "bioportal"
         } ],
         "requiredValue" : true
       },
@@ -2050,7 +2058,8 @@
           "source" : "undefined (HRAVS)",
           "acronym" : "HRAVS",
           "name" : "Mass analysis polarity",
-          "maxDepth" : 0
+          "maxDepth" : 0,
+          "sourceSystem" : "bioportal"
         } ],
         "requiredValue" : true
       },
@@ -2459,7 +2468,8 @@
           "source" : "undefined (HRAVS)",
           "acronym" : "HRAVS",
           "name" : "Ion mobility",
-          "maxDepth" : 0
+          "maxDepth" : 0,
+          "sourceSystem" : "bioportal"
         } ],
         "requiredValue" : false
       },
@@ -2568,7 +2578,8 @@
           "source" : "undefined (HRAVS)",
           "acronym" : "HRAVS",
           "name" : "Data collection mode",
-          "maxDepth" : 0
+          "maxDepth" : 0,
+          "sourceSystem" : "bioportal"
         } ],
         "requiredValue" : false
       },
@@ -2751,7 +2762,8 @@
           "source" : "undefined (HRAVS)",
           "acronym" : "HRAVS",
           "name" : "LC instrument vendor",
-          "maxDepth" : 0
+          "maxDepth" : 0,
+          "sourceSystem" : "bioportal"
         } ],
         "requiredValue" : false
       },
@@ -2934,7 +2946,8 @@
           "source" : "undefined (HRAVS)",
           "acronym" : "HRAVS",
           "name" : "LC column vendor",
-          "maxDepth" : 0
+          "maxDepth" : 0,
+          "sourceSystem" : "bioportal"
         } ],
         "requiredValue" : false
       },
@@ -3266,7 +3279,8 @@
           "source" : "undefined (HRAVS)",
           "acronym" : "HRAVS",
           "name" : "LC column length unit",
-          "maxDepth" : 0
+          "maxDepth" : 0,
+          "sourceSystem" : "bioportal"
         } ],
         "requiredValue" : false
       },
@@ -3450,7 +3464,8 @@
           "source" : "undefined (HRAVS)",
           "acronym" : "HRAVS",
           "name" : "LC temperature unit",
-          "maxDepth" : 0
+          "maxDepth" : 0,
+          "sourceSystem" : "bioportal"
         } ],
         "requiredValue" : false
       },
@@ -3634,7 +3649,8 @@
           "source" : "undefined (HRAVS)",
           "acronym" : "HRAVS",
           "name" : "LC inner diameter unit",
-          "maxDepth" : 0
+          "maxDepth" : 0,
+          "sourceSystem" : "bioportal"
         } ],
         "requiredValue" : false
       },
@@ -3818,7 +3834,8 @@
           "source" : "undefined (HRAVS)",
           "acronym" : "HRAVS",
           "name" : "LC flow rate unit",
-          "maxDepth" : 0
+          "maxDepth" : 0,
+          "sourceSystem" : "bioportal"
         } ],
         "requiredValue" : false
       },
@@ -4002,7 +4019,8 @@
           "source" : "undefined (HRAVS)",
           "acronym" : "HRAVS",
           "name" : "LC gradient unit",
-          "maxDepth" : 0
+          "maxDepth" : 0,
+          "sourceSystem" : "bioportal"
         } ],
         "requiredValue" : false
       },
@@ -4259,7 +4277,8 @@
           "source" : "undefined (HRAVS)",
           "acronym" : "HRAVS",
           "name" : "Spatial sampling technique",
-          "maxDepth" : 0
+          "maxDepth" : 0,
+          "sourceSystem" : "bioportal"
         } ],
         "requiredValue" : false
       },
@@ -4442,7 +4461,8 @@
           "source" : "undefined (HRAVS)",
           "acronym" : "HRAVS",
           "name" : "Spatial sampling type",
-          "maxDepth" : 0
+          "maxDepth" : 0,
+          "sourceSystem" : "bioportal"
         } ],
         "requiredValue" : false
       },

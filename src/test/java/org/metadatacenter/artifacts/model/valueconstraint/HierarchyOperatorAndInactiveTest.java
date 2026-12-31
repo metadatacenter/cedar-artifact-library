@@ -317,7 +317,9 @@ class HierarchyOperatorAndInactiveTest
     }
     String onClass = definitionYaml("""
         - type: term
-          sourceAcronym: SYN
+          vocabulary:
+            acronym: SYN
+            system: bioportal
           termIri: https://example.org/ontology/cell#Cell1
           termLabel: cell
           operator: is-a
@@ -452,25 +454,28 @@ class HierarchyOperatorAndInactiveTest
   {
     return """
         - type: branch
-          sourceAcronym: SYN
-          sourceName: Synthetic Cell Ontology
+          vocabulary:
+            acronym: SYN
+            system: bioportal
+            name: Synthetic Cell Ontology
+            version:
+              id: aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa
+              effectiveDate: "2026-07-01"
+              declaredVersion: "2026-07-01"
           termBaseIri: https://example.org/ontology/cell#Cell1
           termBaseLabel: cell
           termMaxDepth: 0
-      """ + extra + """
-          sourceVersion:
-            id: aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa
-            effectiveDate: "2026-07-01"
-            declaredVersion: "2026-07-01"
-      """;
+      """ + extra;
   }
 
   private static String branchYamlUnpinned(String extra)
   {
     return """
         - type: branch
-          sourceAcronym: SYN
-          sourceName: Synthetic Cell Ontology
+          vocabulary:
+            acronym: SYN
+            system: bioportal
+            name: Synthetic Cell Ontology
           termBaseIri: https://example.org/ontology/cell#Cell1
           termBaseLabel: cell
           termMaxDepth: 0

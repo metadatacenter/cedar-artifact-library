@@ -1380,7 +1380,8 @@
               "source" : "https://bioportal.bioontology.org/ontologies/FDC-GDMT",
               "acronym" : "FDC-GDMT",
               "name" : "FDC-GDMT",
-              "maxDepth" : 2147483647
+              "maxDepth" : 2147483647,
+              "sourceSystem" : "bioportal"
             } ],
             "requiredValue" : false
           },
@@ -3088,7 +3089,8 @@
               "ontologies" : [ {
                 "uri" : "https://bioportal.bioontology.org/ontologies/MESH",
                 "acronym" : "MESH",
-                "name" : "MESH"
+                "name" : "MESH",
+                "sourceSystem" : "bioportal"
               } ],
               "valueSets" : [ ],
               "classes" : [ ],
@@ -4116,7 +4118,8 @@
                 "source" : "GDMT",
                 "label" : "Dataset",
                 "prefLabel" : "Dataset",
-                "type" : "OntologyClass"
+                "type" : "OntologyClass",
+                "sourceSystem" : "bioportal"
               } ],
               "branches" : [ ],
               "defaultValue" : {
@@ -4582,7 +4585,8 @@
                 "source" : "https://bioportal.bioontology.org/ontologies/FDC-GDMT",
                 "acronym" : "FDC-GDMT",
                 "name" : "FDC-GDMT",
-                "maxDepth" : 2147483647
+                "maxDepth" : 2147483647,
+                "sourceSystem" : "bioportal"
               } ],
               "defaultValue" : {
                 "termUri" : "http://vocab.fairdatacollective.org/gdmt/Person",
@@ -4986,7 +4990,8 @@
                 "source" : "https://bioportal.bioontology.org/ontologies/FDC-GDMT",
                 "acronym" : "FDC-GDMT",
                 "name" : "FDC-GDMT",
-                "maxDepth" : 2147483647
+                "maxDepth" : 2147483647,
+                "sourceSystem" : "bioportal"
               } ],
               "requiredValue" : false
             },
@@ -5313,7 +5318,8 @@
                 "source" : "https://bioportal.bioontology.org/ontologies/FDC-GDMT",
                 "acronym" : "FDC-GDMT",
                 "name" : "FDC-GDMT",
-                "maxDepth" : 2147483647
+                "maxDepth" : 2147483647,
+                "sourceSystem" : "bioportal"
               } ],
               "requiredValue" : false
             },
@@ -5421,7 +5427,8 @@
                 "source" : "https://bioportal.bioontology.org/ontologies/FDC-GDMT",
                 "acronym" : "FDC-GDMT",
                 "name" : "FDC-GDMT",
-                "maxDepth" : 2147483647
+                "maxDepth" : 2147483647,
+                "sourceSystem" : "bioportal"
               } ],
               "requiredValue" : false
             },
@@ -5739,7 +5746,8 @@
                 "source" : "https://bioportal.bioontology.org/ontologies/FDC-GDMT",
                 "acronym" : "FDC-GDMT",
                 "name" : "FDC-GDMT",
-                "maxDepth" : 2147483647
+                "maxDepth" : 2147483647,
+                "sourceSystem" : "bioportal"
               } ],
               "requiredValue" : false
             },
@@ -5920,7 +5928,8 @@
                 "source" : "https://bioportal.bioontology.org/ontologies/FDC-GDMT",
                 "acronym" : "FDC-GDMT",
                 "name" : "FDC-GDMT",
-                "maxDepth" : 2147483647
+                "maxDepth" : 2147483647,
+                "sourceSystem" : "bioportal"
               } ],
               "requiredValue" : false
             },
@@ -6268,7 +6277,8 @@
                 "source" : "https://bioportal.bioontology.org/ontologies/FDC-GDMT",
                 "acronym" : "FDC-GDMT",
                 "name" : "FDC-GDMT",
-                "maxDepth" : 2147483647
+                "maxDepth" : 2147483647,
+                "sourceSystem" : "bioportal"
               } ],
               "defaultValue" : {
                 "termUri" : "http://vocab.fairdatacollective.org/gdmt/Person",
@@ -6672,7 +6682,8 @@
                 "source" : "https://bioportal.bioontology.org/ontologies/FDC-GDMT",
                 "acronym" : "FDC-GDMT",
                 "name" : "FDC-GDMT",
-                "maxDepth" : 2147483647
+                "maxDepth" : 2147483647,
+                "sourceSystem" : "bioportal"
               } ],
               "requiredValue" : false
             },
@@ -6926,7 +6937,8 @@
                 "source" : "https://bioportal.bioontology.org/ontologies/FDC-GDMT",
                 "acronym" : "FDC-GDMT",
                 "name" : "FDC-GDMT",
-                "maxDepth" : 2147483647
+                "maxDepth" : 2147483647,
+                "sourceSystem" : "bioportal"
               } ],
               "requiredValue" : false
             },
@@ -7107,7 +7119,8 @@
                 "source" : "https://bioportal.bioontology.org/ontologies/FDC-GDMT",
                 "acronym" : "FDC-GDMT",
                 "name" : "FDC-GDMT",
-                "maxDepth" : 2147483647
+                "maxDepth" : 2147483647,
+                "sourceSystem" : "bioportal"
               } ],
               "requiredValue" : false
             },
@@ -7337,7 +7350,8 @@
                 "source" : "https://bioportal.bioontology.org/ontologies/FDC-GDMT",
                 "acronym" : "FDC-GDMT",
                 "name" : "FDC-GDMT",
-                "maxDepth" : 2147483647
+                "maxDepth" : 2147483647,
+                "sourceSystem" : "bioportal"
               } ],
               "requiredValue" : false
             },
@@ -7640,7 +7654,8 @@
                 "source" : "https://bioportal.bioontology.org/ontologies/FDC-GDMT",
                 "acronym" : "FDC-GDMT",
                 "name" : "FDC-GDMT",
-                "maxDepth" : 2147483647
+                "maxDepth" : 2147483647,
+                "sourceSystem" : "bioportal"
               } ],
               "requiredValue" : false
             },
@@ -8111,7 +8126,8 @@
                 "source" : "https://bioportal.bioontology.org/ontologies/FDC-GDMT",
                 "acronym" : "FDC-GDMT",
                 "name" : "FDC-GDMT",
-                "maxDepth" : 2147483647
+                "maxDepth" : 2147483647,
+                "sourceSystem" : "bioportal"
               } ],
               "requiredValue" : false
             },
@@ -8974,7 +8990,8 @@
                 "source" : "https://bioportal.bioontology.org/ontologies/FDC-GDMT",
                 "acronym" : "FDC-GDMT",
                 "name" : "FDC-GDMT",
-                "maxDepth" : 2147483647
+                "maxDepth" : 2147483647,
+                "sourceSystem" : "bioportal"
               } ],
               "requiredValue" : false
             },
@@ -9327,7 +9344,8 @@
                 "source" : "https://bioportal.bioontology.org/ontologies/FDC-GDMT",
                 "acronym" : "FDC-GDMT",
                 "name" : "FDC-GDMT",
-                "maxDepth" : 2147483647
+                "maxDepth" : 2147483647,
+                "sourceSystem" : "bioportal"
               } ],
               "requiredValue" : false
             },
@@ -9435,7 +9453,8 @@
                 "source" : "https://bioportal.bioontology.org/ontologies/FDC-GDMT",
                 "acronym" : "FDC-GDMT",
                 "name" : "FDC-GDMT",
-                "maxDepth" : 2147483647
+                "maxDepth" : 2147483647,
+                "sourceSystem" : "bioportal"
               } ],
               "requiredValue" : false
             },
@@ -9616,7 +9635,8 @@
                 "source" : "https://bioportal.bioontology.org/ontologies/FDC-GDMT",
                 "acronym" : "FDC-GDMT",
                 "name" : "FDC-GDMT",
-                "maxDepth" : 2147483647
+                "maxDepth" : 2147483647,
+                "sourceSystem" : "bioportal"
               } ],
               "requiredValue" : false
             },
@@ -9797,7 +9817,8 @@
                 "source" : "https://bioportal.bioontology.org/ontologies/FDC-GDMT",
                 "acronym" : "FDC-GDMT",
                 "name" : "FDC-GDMT",
-                "maxDepth" : 2147483647
+                "maxDepth" : 2147483647,
+                "sourceSystem" : "bioportal"
               } ],
               "requiredValue" : false
             },
@@ -11154,7 +11175,8 @@
                 "source" : "https://bioportal.bioontology.org/ontologies/FDC-GDMT",
                 "acronym" : "FDC-GDMT",
                 "name" : "FDC-GDMT",
-                "maxDepth" : 2147483647
+                "maxDepth" : 2147483647,
+                "sourceSystem" : "bioportal"
               } ],
               "requiredValue" : false
             },
@@ -11545,7 +11567,8 @@
                 "source" : "https://bioportal.bioontology.org/ontologies/FDC-GDMT",
                 "acronym" : "FDC-GDMT",
                 "name" : "FDC-GDMT",
-                "maxDepth" : 2147483647
+                "maxDepth" : 2147483647,
+                "sourceSystem" : "bioportal"
               } ],
               "requiredValue" : false
             },

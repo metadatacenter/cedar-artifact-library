@@ -580,7 +580,8 @@
           "source" : "undefined (HHEARVS)",
           "acronym" : "HHEARVS",
           "name" : "Study Design Classification",
-          "maxDepth" : 0
+          "maxDepth" : 0,
+          "sourceSystem" : "bioportal"
         } ],
         "requiredValue" : false
       },
@@ -687,7 +688,8 @@
           "source" : "undefined (NCIT)",
           "acronym" : "NCIT",
           "name" : "Country",
-          "maxDepth" : 0
+          "maxDepth" : 0,
+          "sourceSystem" : "bioportal"
         } ],
         "requiredValue" : false
       },
@@ -794,7 +796,8 @@
           "source" : "undefined (HHEARVS)",
           "acronym" : "HHEARVS",
           "name" : "Study State",
-          "maxDepth" : 0
+          "maxDepth" : 0,
+          "sourceSystem" : "bioportal"
         } ],
         "requiredValue" : false
       },
@@ -1049,7 +1052,8 @@
           "source" : "undefined (EVS)",
           "acronym" : "EVS",
           "name" : "Study Population Sampling Design",
-          "maxDepth" : 0
+          "maxDepth" : 0,
+          "sourceSystem" : "bioportal"
         } ],
         "requiredValue" : false
       },
@@ -1214,7 +1218,8 @@
           "source" : "undefined (HHEARVS)",
           "acronym" : "HHEARVS",
           "name" : "Study Life Stages",
-          "maxDepth" : 0
+          "maxDepth" : 0,
+          "sourceSystem" : "bioportal"
         } ],
         "requiredValue" : false
       },
@@ -1321,7 +1326,8 @@
           "source" : "undefined (SDOHO)",
           "acronym" : "SDOHO",
           "name" : "Biological_Sex",
-          "maxDepth" : 0
+          "maxDepth" : 0,
+          "sourceSystem" : "bioportal"
         } ],
         "requiredValue" : false
       },
@@ -1428,7 +1434,8 @@
           "source" : "undefined (SDOHO)",
           "acronym" : "SDOHO",
           "name" : "Gender_Identity",
-          "maxDepth" : 0
+          "maxDepth" : 0,
+          "sourceSystem" : "bioportal"
         } ],
         "requiredValue" : false
       },
@@ -1535,7 +1542,8 @@
           "source" : "undefined (SDOHO)",
           "acronym" : "SDOHO",
           "name" : "Ethnicity",
-          "maxDepth" : 0
+          "maxDepth" : 0,
+          "sourceSystem" : "bioportal"
         } ],
         "requiredValue" : false
       },
@@ -1642,7 +1650,8 @@
           "source" : "undefined (SDOHO)",
           "acronym" : "SDOHO",
           "name" : "Race",
-          "maxDepth" : 0
+          "maxDepth" : 0,
+          "sourceSystem" : "bioportal"
         } ],
         "requiredValue" : false
       },
@@ -1749,7 +1758,8 @@
           "source" : "SNOMED CT (SNOMEDCT)",
           "acronym" : "SNOMEDCT",
           "name" : "Occupation",
-          "maxDepth" : 0
+          "maxDepth" : 0,
+          "sourceSystem" : "bioportal"
         } ],
         "requiredValue" : false
       },
@@ -1914,7 +1924,8 @@
           "source" : "undefined (EVS)",
           "acronym" : "EVS",
           "name" : "Environmental Stressor",
-          "maxDepth" : 0
+          "maxDepth" : 0,
+          "sourceSystem" : "bioportal"
         } ],
         "requiredValue" : false
       },
@@ -2021,7 +2032,8 @@
           "source" : "Exposure Value Set (EVS)",
           "acronym" : "EVS",
           "name" : "Exposure Assessment Method",
-          "maxDepth" : 0
+          "maxDepth" : 0,
+          "sourceSystem" : "bioportal"
         } ],
         "requiredValue" : false
       },
@@ -2128,7 +2140,8 @@
           "source" : "undefined (HHEARVS)",
           "acronym" : "HHEARVS",
           "name" : "Study Environmental Exposures Assessed",
-          "maxDepth" : 0
+          "maxDepth" : 0,
+          "sourceSystem" : "bioportal"
         } ],
         "requiredValue" : false
       },
@@ -2235,7 +2248,8 @@
           "source" : "undefined (EVS)",
           "acronym" : "EVS",
           "name" : "Exposure Route",
-          "maxDepth" : 0
+          "maxDepth" : 0,
+          "sourceSystem" : "bioportal"
         } ],
         "requiredValue" : false
       },
@@ -2479,7 +2493,8 @@
           "source" : "Exposure Value Set (EVS)",
           "acronym" : "EVS",
           "name" : "Survey Assessment Method",
-          "maxDepth" : 0
+          "maxDepth" : 0,
+          "sourceSystem" : "bioportal"
         } ],
         "requiredValue" : false
       },
@@ -2726,7 +2741,8 @@
           "source" : "Exposure Value Set (EVS)",
           "acronym" : "EVS",
           "name" : "Sampled Environmental Media",
-          "maxDepth" : 0
+          "maxDepth" : 0,
+          "sourceSystem" : "bioportal"
         } ],
         "requiredValue" : false
       },
@@ -2833,7 +2849,8 @@
           "source" : "Exposure Value Set (EVS)",
           "acronym" : "EVS",
           "name" : "Type of Water Sampled",
-          "maxDepth" : 0
+          "maxDepth" : 0,
+          "sourceSystem" : "bioportal"
         } ],
         "requiredValue" : false
       },
@@ -2940,7 +2957,8 @@
           "source" : "undefined (EVS)",
           "acronym" : "EVS",
           "name" : "Air Sampling Location",
-          "maxDepth" : 0
+          "maxDepth" : 0,
+          "sourceSystem" : "bioportal"
         } ],
         "requiredValue" : false
       },
@@ -3047,7 +3065,8 @@
           "source" : "undefined (EVS)",
           "acronym" : "EVS",
           "name" : "Type of Dermal Sample",
-          "maxDepth" : 0
+          "maxDepth" : 0,
+          "sourceSystem" : "bioportal"
         } ],
         "requiredValue" : false
       },
@@ -3294,7 +3313,8 @@
           "source" : "undefined (EVS)",
           "acronym" : "EVS",
           "name" : "Sampled Biological Media",
-          "maxDepth" : 0
+          "maxDepth" : 0,
+          "sourceSystem" : "bioportal"
         } ],
         "requiredValue" : false
       },
@@ -3541,7 +3561,8 @@
           "source" : "undefined (EVS)",
           "acronym" : "EVS",
           "name" : "Exposure Model",
-          "maxDepth" : 0
+          "maxDepth" : 0,
+          "sourceSystem" : "bioportal"
         } ],
         "requiredValue" : false
       },

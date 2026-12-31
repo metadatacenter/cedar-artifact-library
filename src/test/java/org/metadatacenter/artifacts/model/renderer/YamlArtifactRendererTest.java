@@ -297,9 +297,8 @@ public class YamlArtifactRendererTest {
 
     LinkedHashMap<String, Object> doidDiseaseBranchRendering = new LinkedHashMap<>();
     doidDiseaseBranchRendering.put(TYPE, BRANCH);
-    doidDiseaseBranchRendering.put(SOURCE_ACRONYM, doidSourceAcronym);
-    doidDiseaseBranchRendering.put(SOURCE_NAME, doidSource);
-    doidDiseaseBranchRendering.put(TERM_BASE_IRI, doidDiseaseBranchIri);
+    doidDiseaseBranchRendering.put(VOCABULARY, java.util.Map.of(SYSTEM, "bioportal", ACRONYM, doidSourceAcronym, NAME, doidSource));
+    doidDiseaseBranchRendering.put(TERM_BASE_IRI, doidDiseaseBranchIri.toString());
     doidDiseaseBranchRendering.put(TERM_BASE_LABEL, doidDiseaseBranchName);
     doidDiseaseBranchRendering.put(TERM_MAX_DEPTH, doidDiseaseBranchDepth);
 
@@ -307,9 +306,8 @@ public class YamlArtifactRendererTest {
 
     LinkedHashMap<String, Object> pmrDiseaseBranchRendering = new LinkedHashMap<>();
     pmrDiseaseBranchRendering.put(TYPE, BRANCH);
-    pmrDiseaseBranchRendering.put(SOURCE_ACRONYM, pmrSourceAcronym);
-    pmrDiseaseBranchRendering.put(SOURCE_NAME, pmrSource);
-    pmrDiseaseBranchRendering.put(TERM_BASE_IRI, pmrDiseaseBranchIri);
+    pmrDiseaseBranchRendering.put(VOCABULARY, java.util.Map.of(SYSTEM, "bioportal", ACRONYM, pmrSourceAcronym, NAME, pmrSource));
+    pmrDiseaseBranchRendering.put(TERM_BASE_IRI, pmrDiseaseBranchIri.toString());
     pmrDiseaseBranchRendering.put(TERM_BASE_LABEL, pmrDiseaseBranchName);
     pmrDiseaseBranchRendering.put(TERM_MAX_DEPTH, pmrDiseaseBranchDepth);
 
@@ -322,15 +320,14 @@ public class YamlArtifactRendererTest {
     LinkedHashMap<String, Object> actionRendering = new LinkedHashMap<>();
     actionRendering.put(ACTION, actionType.toString());
     actionRendering.put(ACTION_TO, actionTo);
-    actionRendering.put(TERM_IRI, actionTermUri);
-    actionRendering.put(SOURCE_SERVICE_URI, actionSourceIri);
-    actionRendering.put(SOURCE_ACRONYM, actionSourceAcronym);
+    actionRendering.put(TERM_IRI, actionTermUri.toString());
+    actionRendering.put(VOCABULARY, java.util.Map.of(SYSTEM, "bioportal", ACRONYM, actionSourceAcronym, SERVICE_URI, actionSourceIri.toString()));
 
     expectedActionsRendering.add(actionRendering);
 
     expectedBaseFieldRendering.put(ACTIONS, expectedActionsRendering);
 
-    assertEquals(expectedBaseFieldRendering.toString(), actualRendering.toString());
+    assertEquals(expectedBaseFieldRendering, actualRendering);
   }
 
   @Test
@@ -578,7 +575,9 @@ public class YamlArtifactRendererTest {
             datatype: iri
             values:
               - type: term
-                sourceAcronym: ${classSource}
+                vocabulary:
+                  acronym: ${classSource}
+                  system: bioportal
                 termIri: ${classUri}
                 termLabel: ${classPrefLabel}
                 termDisplayLabel: ${classLabel}
@@ -1244,8 +1243,8 @@ public class YamlArtifactRendererTest {
 
     assertEquals(1, values.size());
     assertEquals(ONTOLOGY, values.get(0).get(TYPE));
-    assertEquals("DOID", values.get(0).get(SOURCE_ACRONYM));
-    assertEquals("Human Disease Ontology", values.get(0).get(SOURCE_NAME));
+    assertEquals("DOID", ((java.util.Map<?, ?>)values.get(0).get(VOCABULARY)).get(ACRONYM));
+    assertEquals("Human Disease Ontology", ((java.util.Map<?, ?>)values.get(0).get(VOCABULARY)).get(NAME));
     // The ontology's backend URL is derivable from the acronym, so it is no longer a YAML key.
   }
 

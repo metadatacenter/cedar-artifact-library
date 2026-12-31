@@ -74,10 +74,12 @@ children:
     label: RNAseq (with probes)
   values:
   - type: branch
-    sourceAcronym: HRAVS
-    sourceName: undefined (HRAVS)
     termBaseIri: https://purl.humanatlas.io/vocab/hravs#HRAVS_1000361
     termBaseLabel: Dataset type
+    vocabulary:
+      acronym: HRAVS
+      system: bioportal
+      name: undefined (HRAVS)
     termMaxDepth: 0
   createdOn: '2023-11-22T10:32:08-08:00'
   createdBy: https://metadatacenter.org/users/70417c1c-ffa6-49b2-9ddf-e4a2d73fe1e9
@@ -98,10 +100,12 @@ children:
   datatype: iri
   values:
   - type: branch
-    sourceAcronym: HRAVS
-    sourceName: undefined (HRAVS)
     termBaseIri: https://purl.humanatlas.io/vocab/hravs#HRAVS_1000371
     termBaseLabel: Analyte class
+    vocabulary:
+      acronym: HRAVS
+      system: bioportal
+      name: undefined (HRAVS)
     termMaxDepth: 0
   createdOn: '2023-11-22T10:32:08-08:00'
   createdBy: https://metadatacenter.org/users/70417c1c-ffa6-49b2-9ddf-e4a2d73fe1e9
@@ -142,10 +146,12 @@ children:
   datatype: iri
   values:
   - type: branch
-    sourceAcronym: HRAVS
-    sourceName: undefined (HRAVS)
     termBaseIri: https://purl.humanatlas.io/vocab/hravs#HRAVS_1000391
     termBaseLabel: Acquisition instrument vendor
+    vocabulary:
+      acronym: HRAVS
+      system: bioportal
+      name: undefined (HRAVS)
     termMaxDepth: 0
   createdOn: '2023-11-22T10:32:08-08:00'
   createdBy: https://metadatacenter.org/users/70417c1c-ffa6-49b2-9ddf-e4a2d73fe1e9
@@ -166,10 +172,12 @@ children:
   datatype: iri
   values:
   - type: branch
-    sourceAcronym: HRAVS
-    sourceName: undefined (HRAVS)
     termBaseIri: https://purl.humanatlas.io/vocab/hravs#HRAVS_1000401
     termBaseLabel: Acquisition instrument model
+    vocabulary:
+      acronym: HRAVS
+      system: bioportal
+      name: undefined (HRAVS)
     termMaxDepth: 0
   createdOn: '2023-11-22T10:32:08-08:00'
   createdBy: https://metadatacenter.org/users/70417c1c-ffa6-49b2-9ddf-e4a2d73fe1e9
@@ -208,10 +216,12 @@ children:
   datatype: iri
   values:
   - type: branch
-    sourceAcronym: HRAVS
-    sourceName: undefined (HRAVS)
     termBaseIri: https://purl.humanatlas.io/vocab/hravs#HRAVS_1000031
     termBaseLabel: Source storage duration unit
+    vocabulary:
+      acronym: HRAVS
+      system: bioportal
+      name: undefined (HRAVS)
     termMaxDepth: 0
   createdOn: '2023-11-22T10:32:08-08:00'
   createdBy: https://metadatacenter.org/users/70417c1c-ffa6-49b2-9ddf-e4a2d73fe1e9
@@ -249,10 +259,12 @@ children:
   datatype: iri
   values:
   - type: branch
-    sourceAcronym: HRAVS
-    sourceName: undefined (HRAVS)
     termBaseIri: https://purl.humanatlas.io/vocab/hravs#HRAVS_1000421
     termBaseLabel: Time since acquisition instrument calibration unit
+    vocabulary:
+      acronym: HRAVS
+      system: bioportal
+      name: undefined (HRAVS)
     termMaxDepth: 0
   createdOn: '2023-11-22T10:32:08-08:00'
   createdBy: https://metadatacenter.org/users/70417c1c-ffa6-49b2-9ddf-e4a2d73fe1e9
@@ -329,10 +341,12 @@ children:
   datatype: iri
   values:
   - type: branch
-    sourceAcronym: HRAVS
-    sourceName: undefined (HRAVS)
     termBaseIri: https://purl.humanatlas.io/vocab/hravs#HRAVS_1001031
     termBaseLabel: Barcode read
+    vocabulary:
+      acronym: HRAVS
+      system: bioportal
+      name: undefined (HRAVS)
     termMaxDepth: 0
   createdOn: '2023-11-22T10:32:08-08:00'
   createdBy: https://metadatacenter.org/users/70417c1c-ffa6-49b2-9ddf-e4a2d73fe1e9
@@ -396,10 +410,12 @@ children:
   datatype: iri
   values:
   - type: branch
-    sourceAcronym: HRAVS
-    sourceName: undefined (HRAVS)
     termBaseIri: https://purl.humanatlas.io/vocab/hravs#HRAVS_1001061
     termBaseLabel: UMI read
+    vocabulary:
+      acronym: HRAVS
+      system: bioportal
+      name: undefined (HRAVS)
     termMaxDepth: 0
   createdOn: '2023-11-22T10:32:08-08:00'
   createdBy: https://metadatacenter.org/users/70417c1c-ffa6-49b2-9ddf-e4a2d73fe1e9
@@ -442,10 +458,12 @@ children:
   datatype: iri
   values:
   - type: branch
-    sourceAcronym: HRAVS
-    sourceName: undefined (HRAVS)
     termBaseIri: https://purl.humanatlas.io/vocab/hravs#HRAVS_1001181
     termBaseLabel: Assay input entity
+    vocabulary:
+      acronym: HRAVS
+      system: bioportal
+      name: undefined (HRAVS)
     termMaxDepth: 0
   createdOn: '2023-11-22T10:32:08-08:00'
   createdBy: https://metadatacenter.org/users/70417c1c-ffa6-49b2-9ddf-e4a2d73fe1e9
@@ -498,9 +516,11 @@ children:
   datatype: iri
   values:
   - type: term
-    sourceAcronym: HRAVS
     termIri: https://purl.humanatlas.io/vocab/hravs#HRAVS_1001221
     termLabel: Amount of input analyte unit
+    vocabulary:
+      acronym: HRAVS
+      system: bioportal
   createdOn: '2023-11-22T10:32:08-08:00'
   createdBy: https://metadatacenter.org/users/70417c1c-ffa6-49b2-9ddf-e4a2d73fe1e9
   modifiedOn: '2023-11-22T10:32:08-08:00'
@@ -568,10 +588,12 @@ children:
   datatype: iri
   values:
   - type: branch
-    sourceAcronym: HRAVS
-    sourceName: undefined (HRAVS)
     termBaseIri: https://purl.humanatlas.io/vocab/hravs#HRAVS_1000881
     termBaseLabel: Library input amount unit
+    vocabulary:
+      acronym: HRAVS
+      system: bioportal
+      name: undefined (HRAVS)
     termMaxDepth: 0
   createdOn: '2023-11-22T10:32:08-08:00'
   createdBy: https://metadatacenter.org/users/70417c1c-ffa6-49b2-9ddf-e4a2d73fe1e9
@@ -607,10 +629,12 @@ children:
   datatype: iri
   values:
   - type: branch
-    sourceAcronym: HRAVS
-    sourceName: undefined (HRAVS)
     termBaseIri: https://purl.humanatlas.io/vocab/hravs#HRAVS_1000901
     termBaseLabel: Library output amount unit
+    vocabulary:
+      acronym: HRAVS
+      system: bioportal
+      name: undefined (HRAVS)
     termMaxDepth: 0
   createdOn: '2023-11-22T10:32:08-08:00'
   createdBy: https://metadatacenter.org/users/70417c1c-ffa6-49b2-9ddf-e4a2d73fe1e9
@@ -647,10 +671,12 @@ children:
   datatype: iri
   values:
   - type: branch
-    sourceAcronym: HRAVS
-    sourceName: undefined (HRAVS)
     termBaseIri: https://purl.humanatlas.io/vocab/hravs#HRAVS_1000921
     termBaseLabel: Library concentration unit
+    vocabulary:
+      acronym: HRAVS
+      system: bioportal
+      name: undefined (HRAVS)
     termMaxDepth: 0
   createdOn: '2023-11-22T10:32:08-08:00'
   createdBy: https://metadatacenter.org/users/70417c1c-ffa6-49b2-9ddf-e4a2d73fe1e9
@@ -671,10 +697,12 @@ children:
   datatype: iri
   values:
   - type: branch
-    sourceAcronym: HRAVS
-    sourceName: undefined (HRAVS)
     termBaseIri: https://purl.humanatlas.io/vocab/hravs#HRAVS_1000931
     termBaseLabel: Library layout
+    vocabulary:
+      acronym: HRAVS
+      system: bioportal
+      name: undefined (HRAVS)
     termMaxDepth: 0
   createdOn: '2023-11-22T10:32:08-08:00'
   createdBy: https://metadatacenter.org/users/70417c1c-ffa6-49b2-9ddf-e4a2d73fe1e9
@@ -729,10 +757,12 @@ children:
   datatype: iri
   values:
   - type: branch
-    sourceAcronym: HRAVS
-    sourceName: undefined (HRAVS)
     termBaseIri: https://purl.humanatlas.io/vocab/hravs#HRAVS_1000961
     termBaseLabel: Library preparation kit
+    vocabulary:
+      acronym: HRAVS
+      system: bioportal
+      name: undefined (HRAVS)
     termMaxDepth: 0
   createdOn: '2023-11-22T10:32:08-08:00'
   createdBy: https://metadatacenter.org/users/70417c1c-ffa6-49b2-9ddf-e4a2d73fe1e9
@@ -752,10 +782,12 @@ children:
   datatype: iri
   values:
   - type: branch
-    sourceAcronym: HRAVS
-    sourceName: Human Reference Atlas Value Set (HRAVS)
     termBaseIri: https://purl.humanatlas.io/vocab/hravs#HRAVS_1000971
     termBaseLabel: Sample indexing kit
+    vocabulary:
+      acronym: HRAVS
+      system: bioportal
+      name: Human Reference Atlas Value Set (HRAVS)
     termMaxDepth: 0
   createdOn: '2023-11-22T10:32:08-08:00'
   createdBy: https://metadatacenter.org/users/70417c1c-ffa6-49b2-9ddf-e4a2d73fe1e9
@@ -825,10 +857,12 @@ children:
   datatype: iri
   values:
   - type: branch
-    sourceAcronym: HRAVS
-    sourceName: undefined (HRAVS)
     termBaseIri: https://purl.humanatlas.io/vocab/hravs#HRAVS_1001081
     termBaseLabel: Sequencing reagent kit
+    vocabulary:
+      acronym: HRAVS
+      system: bioportal
+      name: undefined (HRAVS)
     termMaxDepth: 0
   createdOn: '2023-11-22T10:32:08-08:00'
   createdBy: https://metadatacenter.org/users/70417c1c-ffa6-49b2-9ddf-e4a2d73fe1e9
@@ -895,10 +929,12 @@ children:
   datatype: iri
   values:
   - type: branch
-    sourceAcronym: HRAVS
-    sourceName: undefined (HRAVS)
     termBaseIri: https://purl.humanatlas.io/vocab/hravs#HRAVS_1000501
     termBaseLabel: Preparation instrument vendor
+    vocabulary:
+      acronym: HRAVS
+      system: bioportal
+      name: undefined (HRAVS)
     termMaxDepth: 0
   createdOn: '2023-11-22T10:32:08-08:00'
   createdBy: https://metadatacenter.org/users/70417c1c-ffa6-49b2-9ddf-e4a2d73fe1e9
@@ -918,10 +954,12 @@ children:
   datatype: iri
   values:
   - type: branch
-    sourceAcronym: HRAVS
-    sourceName: undefined (HRAVS)
     termBaseIri: https://purl.humanatlas.io/vocab/hravs#HRAVS_1000511
     termBaseLabel: Preparation instrument model
+    vocabulary:
+      acronym: HRAVS
+      system: bioportal
+      name: undefined (HRAVS)
     termMaxDepth: 0
   createdOn: '2023-11-22T10:32:08-08:00'
   createdBy: https://metadatacenter.org/users/70417c1c-ffa6-49b2-9ddf-e4a2d73fe1e9
@@ -941,10 +979,12 @@ children:
   datatype: iri
   values:
   - type: branch
-    sourceAcronym: HRAVS
-    sourceName: undefined (HRAVS)
     termBaseIri: https://purl.humanatlas.io/vocab/hravs#HRAVS_1001201
     termBaseLabel: Preparation instrument kit
+    vocabulary:
+      acronym: HRAVS
+      system: bioportal
+      name: undefined (HRAVS)
     termMaxDepth: 0
   createdOn: '2023-11-22T10:32:08-08:00'
   createdBy: https://metadatacenter.org/users/70417c1c-ffa6-49b2-9ddf-e4a2d73fe1e9
@@ -981,10 +1021,12 @@ children:
   datatype: iri
   values:
   - type: branch
-    sourceAcronym: HRAVS
-    sourceName: undefined (HRAVS)
     termBaseIri: https://purl.humanatlas.io/vocab/hravs#HRAVS_1002031
     termBaseLabel: Probe hybridization time unit
+    vocabulary:
+      acronym: HRAVS
+      system: bioportal
+      name: undefined (HRAVS)
     termMaxDepth: 0
   createdOn: '2023-11-22T10:32:08-08:00'
   createdBy: https://metadatacenter.org/users/70417c1c-ffa6-49b2-9ddf-e4a2d73fe1e9
@@ -1005,10 +1047,12 @@ children:
   datatype: iri
   values:
   - type: branch
-    sourceAcronym: HRAVS
-    sourceName: undefined (HRAVS)
     termBaseIri: https://purl.humanatlas.io/vocab/hravs#HRAVS_1002041
     termBaseLabel: Oligo probe panel
+    vocabulary:
+      acronym: HRAVS
+      system: bioportal
+      name: undefined (HRAVS)
     termMaxDepth: 0
   createdOn: '2023-11-22T10:32:08-08:00'
   createdBy: https://metadatacenter.org/users/70417c1c-ffa6-49b2-9ddf-e4a2d73fe1e9

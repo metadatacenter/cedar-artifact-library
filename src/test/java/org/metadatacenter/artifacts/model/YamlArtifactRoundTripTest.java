@@ -2,6 +2,8 @@ package org.metadatacenter.artifacts.model;
 
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
+import org.metadatacenter.artifacts.model.core.fields.constraints.OntologyValueConstraint;
+import org.metadatacenter.artifacts.model.core.fields.constraints.ClassValueConstraint;
 import org.metadatacenter.artifacts.model.core.Annotations;
 import org.metadatacenter.artifacts.model.core.CheckboxField;
 import org.metadatacenter.artifacts.model.core.ControlledTermField;
@@ -191,10 +193,12 @@ public class YamlArtifactRoundTripTest
   @Test public void testRoundTripControlledTermFieldWithOntologyAndClass()
   {
     ControlledTermField original = ControlledTermField.builder().withName("Disease")
-      .withOntologyValueConstraint("DOID", "Human Disease Ontology")
-      .withClassValueConstraint(URI.create("http://purl.bioontology.org/ontology/LNC/LA19711-3"), "LOINC", "Human",
+      .withOntologyValueConstraint(new OntologyValueConstraint(Optional.empty(), "DOID", "Human Disease Ontology",
+          Optional.empty(), Optional.empty(), Optional.of("bioportal"), Optional.empty()))
+       .withClassValueConstraint(new ClassValueConstraint(URI.create("http://purl.bioontology.org/ontology/LNC/LA19711-3"), "LOINC", "Human",
         "Human",
-        org.metadatacenter.artifacts.model.core.fields.constraints.ValueType.ONTOLOGY_CLASS)
+        org.metadatacenter.artifacts.model.core.fields.constraints.ValueType.ONTOLOGY_CLASS,
+        Optional.empty(), Optional.of("bioportal"), Optional.empty()))
       .build();
     roundTripField(original);
   }
@@ -252,9 +256,10 @@ public class YamlArtifactRoundTripTest
       "http://data.bioontology.org/ontologies/DOID", "https://bioportal.bioontology.org/ontologies/DOID",
       "http://purl.obolibrary.org/obo/doid.owl", "https://data.bioontology.org/ontologies/DOID-OLD")) {
       ControlledTermField original = ControlledTermField.builder().withName("Disease")
-        .withOntologyValueConstraint(URI.create(address), "DOID", "Disease").build();
+        .withOntologyValueConstraint(new OntologyValueConstraint(Optional.of(URI.create(address)), "DOID", "Disease",
+          Optional.empty(), Optional.empty(), Optional.of("bioportal"), Optional.empty())).build();
 
-      assertEquals(address, ontologyEntry(original).get("sourceServiceUri"));
+      assertEquals(address, ontologyEntry(original).get("serviceUri"));
       roundTripField(original);
     }
   }
@@ -262,9 +267,10 @@ public class YamlArtifactRoundTripTest
   @Test public void testRoundTripKeepsAnOntologyWithoutAnAddress()
   {
     ControlledTermField original = ControlledTermField.builder().withName("Disease")
-      .withOntologyValueConstraint("DOID", "Disease", 11000).build();
+      .withOntologyValueConstraint(new OntologyValueConstraint(Optional.empty(), "DOID", "Disease",
+          Optional.of(11000), Optional.empty(), Optional.of("bioportal"), Optional.empty())).build();
 
-    assertFalse(ontologyEntry(original).containsKey("sourceServiceUri"));
+    assertFalse(ontologyEntry(original).containsKey("serviceUri"));
     roundTripField(original);
   }
 
@@ -272,7 +278,8 @@ public class YamlArtifactRoundTripTest
   private java.util.Map<String, Object> ontologyEntry(FieldSchemaArtifact field)
   {
     LinkedHashMap<String, Object> rendering = yamlArtifactRenderer.renderFieldSchemaArtifact(field);
-    return (java.util.Map<String, Object>)((List<?>)requireNonNull(rendering.get("values"))).get(0);
+    var entry = (java.util.Map<String, Object>)((List<?>)requireNonNull(rendering.get("values"))).get(0);
+    return (java.util.Map<String, Object>)entry.get("vocabulary");
   }
 
   // -------- Schemas with child schemas --------

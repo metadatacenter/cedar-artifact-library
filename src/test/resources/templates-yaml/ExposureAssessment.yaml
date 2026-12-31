@@ -64,8 +64,10 @@ children:
   datatype: iri
   values:
   - type: branch
-    sourceAcronym: HHEARVS
-    sourceName: undefined (HHEARVS)
+    vocabulary:
+      acronym: HHEARVS
+      system: bioportal
+      name: undefined (HHEARVS)
     termBaseIri: http://purl.org/twc/HHEARVS_00004
     termBaseLabel: Study Design Classification
     termMaxDepth: 0
@@ -85,8 +87,10 @@ children:
   datatype: iri
   values:
   - type: branch
-    sourceAcronym: NCIT
-    sourceName: undefined (NCIT)
+    vocabulary:
+      acronym: NCIT
+      system: bioportal
+      name: undefined (NCIT)
     termBaseIri: http://ncicb.nci.nih.gov/xml/owl/EVS/Thesaurus.owl#C25464
     termBaseLabel: Country
     termMaxDepth: 0
@@ -106,8 +110,10 @@ children:
   datatype: iri
   values:
   - type: branch
-    sourceAcronym: HHEARVS
-    sourceName: undefined (HHEARVS)
+    vocabulary:
+      acronym: HHEARVS
+      system: bioportal
+      name: undefined (HHEARVS)
     termBaseIri: http://purl.org/twc/HHEARVS_00003
     termBaseLabel: Study State
     termMaxDepth: 0
@@ -157,8 +163,10 @@ children:
   datatype: iri
   values:
   - type: branch
-    sourceAcronym: EVS
-    sourceName: undefined (EVS)
+    vocabulary:
+      acronym: EVS
+      system: bioportal
+      name: undefined (EVS)
     termBaseIri: https://purl.exposure.io/vocab/evs/EVS_0000001
     termBaseLabel: Study Population Sampling Design
     termMaxDepth: 0
@@ -205,8 +213,10 @@ children:
   datatype: iri
   values:
   - type: branch
-    sourceAcronym: HHEARVS
-    sourceName: undefined (HHEARVS)
+    vocabulary:
+      acronym: HHEARVS
+      system: bioportal
+      name: undefined (HHEARVS)
     termBaseIri: http://purl.org/twc/HHEARVS_00006
     termBaseLabel: Study Life Stages
     termMaxDepth: 0
@@ -226,8 +236,10 @@ children:
   datatype: iri
   values:
   - type: branch
-    sourceAcronym: SDOHO
-    sourceName: undefined (SDOHO)
+    vocabulary:
+      acronym: SDOHO
+      system: bioportal
+      name: undefined (SDOHO)
     termBaseIri: https://sbmi.uth.edu/bsdi/SDoHO#209
     termBaseLabel: Biological_Sex
     termMaxDepth: 0
@@ -247,8 +259,10 @@ children:
   datatype: iri
   values:
   - type: branch
-    sourceAcronym: SDOHO
-    sourceName: undefined (SDOHO)
+    vocabulary:
+      acronym: SDOHO
+      system: bioportal
+      name: undefined (SDOHO)
     termBaseIri: https://sbmi.uth.edu/bsdi/SDoHO#210
     termBaseLabel: Gender_Identity
     termMaxDepth: 0
@@ -268,8 +282,10 @@ children:
   datatype: iri
   values:
   - type: branch
-    sourceAcronym: SDOHO
-    sourceName: undefined (SDOHO)
+    vocabulary:
+      acronym: SDOHO
+      system: bioportal
+      name: undefined (SDOHO)
     termBaseIri: https://sbmi.uth.edu/bsdi/SDoHO#352
     termBaseLabel: Ethnicity
     termMaxDepth: 0
@@ -289,8 +305,10 @@ children:
   datatype: iri
   values:
   - type: branch
-    sourceAcronym: SDOHO
-    sourceName: undefined (SDOHO)
+    vocabulary:
+      acronym: SDOHO
+      system: bioportal
+      name: undefined (SDOHO)
     termBaseIri: https://sbmi.uth.edu/bsdi/SDoHO#222
     termBaseLabel: Race
     termMaxDepth: 0
@@ -310,8 +328,10 @@ children:
   datatype: iri
   values:
   - type: branch
-    sourceAcronym: SNOMEDCT
-    sourceName: SNOMED CT (SNOMEDCT)
+    vocabulary:
+      acronym: SNOMEDCT
+      system: bioportal
+      name: SNOMED CT (SNOMEDCT)
     termBaseIri: http://purl.bioontology.org/ontology/SNOMEDCT/14679004
     termBaseLabel: Occupation
     termMaxDepth: 0
@@ -358,8 +378,10 @@ children:
   datatype: iri
   values:
   - type: branch
-    sourceAcronym: EVS
-    sourceName: undefined (EVS)
+    vocabulary:
+      acronym: EVS
+      system: bioportal
+      name: undefined (EVS)
     termBaseIri: https://purl.exposure.io/vocab/evs/EVS_0000030
     termBaseLabel: Environmental Stressor
     termMaxDepth: 0
@@ -379,8 +401,10 @@ children:
   datatype: iri
   values:
   - type: branch
-    sourceAcronym: EVS
-    sourceName: Exposure Value Set (EVS)
+    vocabulary:
+      acronym: EVS
+      system: bioportal
+      name: Exposure Value Set (EVS)
     termBaseIri: https://purl.exposure.io/vocab/evs/EVS_0000002
     termBaseLabel: Exposure Assessment Method
     termMaxDepth: 0
@@ -400,8 +424,10 @@ children:
   datatype: iri
   values:
   - type: branch
-    sourceAcronym: HHEARVS
-    sourceName: undefined (HHEARVS)
+    vocabulary:
+      acronym: HHEARVS
+      system: bioportal
+      name: undefined (HHEARVS)
     termBaseIri: http://purl.org/twc/HHEARVS_00008
     termBaseLabel: Study Environmental Exposures Assessed
     termMaxDepth: 0
@@ -421,8 +447,10 @@ children:
   datatype: iri
   values:
   - type: branch
-    sourceAcronym: EVS
-    sourceName: undefined (EVS)
+    vocabulary:
+      acronym: EVS
+      system: bioportal
+      name: undefined (EVS)
     termBaseIri: https://purl.exposure.io/vocab/evs/EVS_0000023
     termBaseLabel: Exposure Route
     termMaxDepth: 0
@@ -486,8 +514,10 @@ children:
   datatype: iri
   values:
   - type: branch
-    sourceAcronym: EVS
-    sourceName: Exposure Value Set (EVS)
+    vocabulary:
+      acronym: EVS
+      system: bioportal
+      name: Exposure Value Set (EVS)
     termBaseIri: https://purl.exposure.io/vocab/evs/EVS_0000007
     termBaseLabel: Survey Assessment Method
     termMaxDepth: 0
@@ -552,8 +582,10 @@ children:
   datatype: iri
   values:
   - type: branch
-    sourceAcronym: EVS
-    sourceName: Exposure Value Set (EVS)
+    vocabulary:
+      acronym: EVS
+      system: bioportal
+      name: Exposure Value Set (EVS)
     termBaseIri: https://purl.exposure.io/vocab/evs/EVS_0000016
     termBaseLabel: Sampled Environmental Media
     termMaxDepth: 0
@@ -573,8 +605,10 @@ children:
   datatype: iri
   values:
   - type: branch
-    sourceAcronym: EVS
-    sourceName: Exposure Value Set (EVS)
+    vocabulary:
+      acronym: EVS
+      system: bioportal
+      name: Exposure Value Set (EVS)
     termBaseIri: https://purl.exposure.io/vocab/evs/EVS_0000037
     termBaseLabel: Type of Water Sampled
     termMaxDepth: 0
@@ -594,8 +628,10 @@ children:
   datatype: iri
   values:
   - type: branch
-    sourceAcronym: EVS
-    sourceName: undefined (EVS)
+    vocabulary:
+      acronym: EVS
+      system: bioportal
+      name: undefined (EVS)
     termBaseIri: https://purl.exposure.io/vocab/evs/EVS_0000033
     termBaseLabel: Air Sampling Location
     termMaxDepth: 0
@@ -615,8 +651,10 @@ children:
   datatype: iri
   values:
   - type: branch
-    sourceAcronym: EVS
-    sourceName: undefined (EVS)
+    vocabulary:
+      acronym: EVS
+      system: bioportal
+      name: undefined (EVS)
     termBaseIri: https://purl.exposure.io/vocab/evs/EVS_0000043
     termBaseLabel: Type of Dermal Sample
     termMaxDepth: 0
@@ -681,8 +719,10 @@ children:
   datatype: iri
   values:
   - type: branch
-    sourceAcronym: EVS
-    sourceName: undefined (EVS)
+    vocabulary:
+      acronym: EVS
+      system: bioportal
+      name: undefined (EVS)
     termBaseIri: https://purl.exposure.io/vocab/evs/EVS_0000015
     termBaseLabel: Sampled Biological Media
     termMaxDepth: 0
@@ -749,8 +789,10 @@ children:
   datatype: iri
   values:
   - type: branch
-    sourceAcronym: EVS
-    sourceName: undefined (EVS)
+    vocabulary:
+      acronym: EVS
+      system: bioportal
+      name: undefined (EVS)
     termBaseIri: https://purl.exposure.io/vocab/evs/EVS_0000017
     termBaseLabel: Exposure Model
     termMaxDepth: 0

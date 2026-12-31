@@ -451,23 +451,25 @@ final class SchemaGenerator
       switch (choices.pick(List.of(0, 2, 3))) {
         case 2 -> {
           ValueType type = choices.pick(List.of(ValueType.values()));
-          field.withClassValueConstraint(new ClassValueConstraint(values.iri(), sourceFor(type), values.text(),
-            values.text(), type, values.optional(4, values::iri), values.optional(4, values::text),
-            values.optional(4, values::vocabularyVersion), values.optional(5, this::links)));
+          boolean bound = type == ValueType.ONTOLOGY_CLASS || form != Form.YAML;
+          field.withClassValueConstraint(new ClassValueConstraint(values.iri(), values.text(), values.text(),
+            values.text(), type, bound ? values.optional(4, values::iri) : Optional.empty(),
+            bound ? vocabularySystem() : Optional.empty(),
+            bound ? values.optional(4, values::vocabularyVersion) : Optional.empty(), values.optional(5, this::links)));
         }
         case 3 -> field.withBranchValueConstraint(new BranchValueConstraint(values.iri(), values.text(), values.text(),
-          values.text(), choices.below(5), values.optional(4, values::iri), values.optional(4, values::text),
+          values.text(), choices.below(5), values.optional(4, values::iri), vocabularySystem(),
           values.optional(4, values::vocabularyVersion), values.optional(5, this::links),
           values.optional(4, () -> choices.pick(List.of(BranchOperator.values())))));
         default -> field.withOntologyValueConstraint(new OntologyValueConstraint(values.optional(3, values::iri),
           values.text(), values.text(), values.optional(3, () -> choices.below(100)), values.optional(4, values::iri),
-          values.optional(4, values::text), values.optional(4, values::vocabularyVersion),
+          vocabularySystem(), values.optional(4, values::vocabularyVersion),
           values.optional(5, this::links), exclusions()));
       }
     } while (choices.chance(3));
     while (choices.chance(5)) {
       ValueType type = choices.pick(List.of(ValueType.values()));
-      field.withValueConstraintsAction(values.iri(), sourceFor(type), type,
+      field.withValueConstraintsAction(values.iri(), values.text(), type,
         choices.pick(List.of(ValueConstraintsActionType.values())), values.iri(), choices.below(5));
     }
     if (choices.chance(4))
@@ -475,9 +477,10 @@ final class SchemaGenerator
     return field;
   }
 
-  private String sourceFor(ValueType type)
-  {
-    return form == Form.YAML && type == ValueType.VALUE ? "LOCAL" : values.text();
+  // These equality probes build canonical inputs. Separate tests exercise implicit systems in JSON.
+  private Optional<String> vocabularySystem() {
+    Optional<String> system = values.optional(4, values::text);
+    return form == Form.YAML && system.isEmpty() ? Optional.of("bioportal") : system;
   }
 
   private List<URI> exclusions()

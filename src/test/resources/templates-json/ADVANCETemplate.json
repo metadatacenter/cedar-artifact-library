@@ -828,7 +828,8 @@
                 "uri" : "https://data.bioontology.org/ontologies/ENVTHES",
                 "acronym" : "ENVTHES",
                 "name" : "Thesaurus for long-term ecological research, monitoring, experiments",
-                "numTerms" : 2
+                "numTerms" : 2,
+                "sourceSystem" : "bioportal"
               } ],
               "valueSets" : [ ],
               "classes" : [ ],
@@ -1405,14 +1406,16 @@
                     "source" : "ELTER_CL",
                     "label" : "other",
                     "prefLabel" : "other",
-                    "type" : "OntologyClass"
+                    "type" : "OntologyClass",
+                    "sourceSystem" : "bioportal"
                   } ],
                   "branches" : [ {
                     "uri" : "http://vocabs.lter-europe.net/elter_cl/10461",
                     "source" : "eLTER Controlled Lists (ELTER_CL)",
                     "acronym" : "ELTER_CL",
                     "name" : "institution type",
-                    "maxDepth" : 0
+                    "maxDepth" : 0,
+                    "sourceSystem" : "bioportal"
                   } ],
                   "actions" : [ {
                     "termUri" : "http://vocabs.lter-europe.net/elter_cl/10195",
@@ -1680,7 +1683,8 @@
               "uri" : "https://data.bioontology.org/ontologies/ISO19115ROLES",
               "acronym" : "ISO19115ROLES",
               "name" : "ISO 19115 Role Codes",
-              "numTerms" : 2
+              "numTerms" : 2,
+              "sourceSystem" : "bioportal"
             } ],
             "valueSets" : [ ],
             "classes" : [ ],
@@ -2203,13 +2207,15 @@
                   "source" : "undefined (ELTER_CL)",
                   "acronym" : "ELTER_CL",
                   "name" : "funding source",
-                  "maxDepth" : 0
+                  "maxDepth" : 0,
+                  "sourceSystem" : "bioportal"
                 }, {
                   "uri" : "http://vocabs.lter-europe.net/elter_cl/10192",
                   "source" : "undefined (ELTER_CL)",
                   "acronym" : "ELTER_CL",
                   "name" : "generic answer option",
-                  "maxDepth" : 0
+                  "maxDepth" : 0,
+                  "sourceSystem" : "bioportal"
                 } ],
                 "actions" : [ {
                   "termUri" : "http://ncicb.nci.nih.gov/xml/owl/EVS/Thesaurus.owl#C45252",
@@ -2858,7 +2864,8 @@
               "source" : "eLTER Controlled Lists (ELTER_CL)",
               "acronym" : "ELTER_CL",
               "name" : "data availability",
-              "maxDepth" : 0
+              "maxDepth" : 0,
+              "sourceSystem" : "bioportal"
             } ],
             "actions" : [ {
               "termUri" : "http://vocabs.lter-europe.net/elter_cl/10469",
@@ -3076,13 +3083,15 @@
                   "source" : "undefined (ELTER_CL)",
                   "acronym" : "ELTER_CL",
                   "name" : "license",
-                  "maxDepth" : 0
+                  "maxDepth" : 0,
+                  "sourceSystem" : "bioportal"
                 }, {
                   "uri" : "http://vocabs.lter-europe.net/elter_cl/10192",
                   "source" : "eLTER Controlled Lists (ELTER_CL)",
                   "acronym" : "ELTER_CL",
                   "name" : "generic answer option",
-                  "maxDepth" : 0
+                  "maxDepth" : 0,
+                  "sourceSystem" : "bioportal"
                 } ],
                 "actions" : [ {
                   "termUri" : "http://vocabs.lter-europe.net/elter_cl/10595",
@@ -3322,7 +3331,8 @@
               "source" : "undefined (ELTER_CL)",
               "acronym" : "ELTER_CL",
               "name" : "willingness to share data",
-              "maxDepth" : 0
+              "maxDepth" : 0,
+              "sourceSystem" : "bioportal"
             } ],
             "actions" : [ {
               "termUri" : "http://vocabs.lter-europe.net/elter_cl/10475",
@@ -3711,7 +3721,8 @@
                     "source" : "undefined (ELTER_CL)",
                     "acronym" : "ELTER_CL",
                     "name" : "motivation to launch monitoring scheme",
-                    "maxDepth" : 0
+                    "maxDepth" : 0,
+                    "sourceSystem" : "bioportal"
                   } ],
                   "actions" : [ {
                     "termUri" : "http://vocabs.lter-europe.net/elter_cl/10571",
@@ -4029,13 +4040,15 @@
                   "source" : "undefined (ELTER_CL)",
                   "acronym" : "ELTER_CL",
                   "name" : "scope of monitoring",
-                  "maxDepth" : 0
+                  "maxDepth" : 0,
+                  "sourceSystem" : "bioportal"
                 }, {
                   "uri" : "http://vocabs.lter-europe.net/elter_cl/10192",
                   "source" : "undefined (ELTER_CL)",
                   "acronym" : "ELTER_CL",
                   "name" : "generic answer option",
-                  "maxDepth" : 0
+                  "maxDepth" : 0,
+                  "sourceSystem" : "bioportal"
                 } ],
                 "actions" : [ {
                   "termUri" : "http://vocabs.lter-europe.net/elter_cl/10576",
@@ -4421,7 +4434,8 @@
                   "source" : "eLTER Controlled Lists (ELTER_CL)",
                   "acronym" : "ELTER_CL",
                   "name" : "type of data collected",
-                  "maxDepth" : 0
+                  "maxDepth" : 0,
+                  "sourceSystem" : "bioportal"
                 } ],
                 "actions" : [ {
                   "termUri" : "http://vocabs.lter-europe.net/elter_cl/10585",
@@ -4790,13 +4804,15 @@
                     "source" : "eLTER Controlled Lists (ELTER_CL)",
                     "acronym" : "ELTER_CL",
                     "name" : "biodiversity threats and pressures addressed",
-                    "maxDepth" : 0
+                    "maxDepth" : 0,
+                    "sourceSystem" : "bioportal"
                   }, {
                     "uri" : "http://vocabs.lter-europe.net/elter_cl/10192",
                     "source" : "undefined (ELTER_CL)",
                     "acronym" : "ELTER_CL",
                     "name" : "generic answer option",
-                    "maxDepth" : 0
+                    "maxDepth" : 0,
+                    "sourceSystem" : "bioportal"
                   } ],
                   "actions" : [ {
                     "termUri" : "http://vocabs.lter-europe.net/EnvThes/20387",
@@ -5107,7 +5123,8 @@
               "source" : "eLTER Controlled Lists (ELTER_CL)",
               "acronym" : "ELTER_CL",
               "name" : "generic answer option",
-              "maxDepth" : 0
+              "maxDepth" : 0,
+              "sourceSystem" : "bioportal"
             } ],
             "actions" : [ {
               "termUri" : "http://vocabs.lter-europe.net/elter_cl/10595",
@@ -5835,7 +5852,8 @@
                 "source" : "ELTER_CL",
                 "label" : "geographical scope",
                 "prefLabel" : "geographical scope",
-                "type" : "OntologyClass"
+                "type" : "OntologyClass",
+                "sourceSystem" : "bioportal"
               } ],
               "branches" : [ ],
               "requiredValue" : false
@@ -5942,7 +5960,8 @@
               "source" : "NCIT",
               "label" : "Country Code",
               "prefLabel" : "Country Code",
-              "type" : "OntologyClass"
+              "type" : "OntologyClass",
+              "sourceSystem" : "bioportal"
             } ],
             "branches" : [ ],
             "requiredValue" : false
@@ -6049,7 +6068,8 @@
               "source" : "undefined (ELTER_CL)",
               "acronym" : "ELTER_CL",
               "name" : "Bio-geographical Region",
-              "maxDepth" : 0
+              "maxDepth" : 0,
+              "sourceSystem" : "bioportal"
             } ],
             "requiredValue" : false
           },
@@ -6253,7 +6273,8 @@
               "source" : "eLTER Controlled Lists (ELTER_CL)",
               "acronym" : "ELTER_CL",
               "name" : "generic answer option",
-              "maxDepth" : 0
+              "maxDepth" : 0,
+              "sourceSystem" : "bioportal"
             } ],
             "actions" : [ {
               "termUri" : "http://vocabs.lter-europe.net/elter_cl/10194",
@@ -6571,7 +6592,8 @@
               "source" : "undefined (ELTER_CL)",
               "acronym" : "ELTER_CL",
               "name" : "habitat classification authority",
-              "maxDepth" : 0
+              "maxDepth" : 0,
+              "sourceSystem" : "bioportal"
             } ],
             "actions" : [ {
               "termUri" : "http://vocabs.lter-europe.net/elter_cl/10599",
@@ -7468,7 +7490,8 @@
               "source" : "undefined (ELTER_CL)",
               "acronym" : "ELTER_CL",
               "name" : "experimental design",
-              "maxDepth" : 0
+              "maxDepth" : 0,
+              "sourceSystem" : "bioportal"
             } ],
             "requiredValue" : false
           },
@@ -7678,13 +7701,15 @@
                   "source" : "undefined (ELTER_CL)",
                   "acronym" : "ELTER_CL",
                   "name" : "site selection",
-                  "maxDepth" : 0
+                  "maxDepth" : 0,
+                  "sourceSystem" : "bioportal"
                 }, {
                   "uri" : "http://vocabs.lter-europe.net/elter_cl/10192",
                   "source" : "undefined (ELTER_CL)",
                   "acronym" : "ELTER_CL",
                   "name" : "generic answer option",
-                  "maxDepth" : 0
+                  "maxDepth" : 0,
+                  "sourceSystem" : "bioportal"
                 } ],
                 "actions" : [ {
                   "termUri" : "http://vocabs.lter-europe.net/elter_cl/10595",
@@ -8101,7 +8126,8 @@
               "source" : "undefined (ELTER_CL)",
               "acronym" : "ELTER_CL",
               "name" : "generic answer option",
-              "maxDepth" : 0
+              "maxDepth" : 0,
+              "sourceSystem" : "bioportal"
             } ],
             "actions" : [ {
               "termUri" : "http://purl.org/zonmw/generic/10100",
@@ -8535,7 +8561,8 @@
                   "source" : "undefined (ELTER_CL)",
                   "acronym" : "ELTER_CL",
                   "name" : "generic answer option",
-                  "maxDepth" : 0
+                  "maxDepth" : 0,
+                  "sourceSystem" : "bioportal"
                 } ],
                 "actions" : [ {
                   "termUri" : "http://vocabs.lter-europe.net/elter_cl/10595",

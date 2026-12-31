@@ -174,9 +174,9 @@ class ValueConstraintRefusalTest
   }
 
   @SuppressWarnings("unchecked")
-  private static Map<String, Object> firstYamlEntry(LinkedHashMap<String, Object> definition)
+  private static Map<String, Object> firstVocabulary(LinkedHashMap<String, Object> definition)
   {
-    return ((List<Map<String, Object>>)requireNonNull(definition.get("values"))).get(0);
+    return (Map<String, Object>)((List<Map<String, Object>>)requireNonNull(definition.get("values"))).get(0).get("vocabulary");
   }
 
   /** The JSON value a test states for an entry's version. */
@@ -205,11 +205,11 @@ class ValueConstraintRefusalTest
     assertEquals(Optional.of(pin), firstEntryVersion(jsonDefinition(definitionJson(BRANCH_DEFINITION))));
 
     LinkedHashMap<String, Object> absentYaml = yaml(BRANCH_DEFINITION);
-    firstYamlEntry(absentYaml).remove("sourceVersion");
+    firstVocabulary(absentYaml).remove("version");
     assertEquals(Optional.empty(),
       firstEntryVersion(new YamlValueConstraintReader().readValueConstraintArtifact(absentYaml)));
     LinkedHashMap<String, Object> latestYaml = yaml(BRANCH_DEFINITION);
-    firstYamlEntry(latestYaml).put("sourceVersion", "latest");
+    firstVocabulary(latestYaml).put("version", "latest");
     assertEquals(Optional.empty(),
       firstEntryVersion(new YamlValueConstraintReader().readValueConstraintArtifact(latestYaml)));
 
@@ -233,10 +233,10 @@ class ValueConstraintRefusalTest
       assertEquals("/_valueConstraints/values/0/version", diagnostic.path(), bad);
 
       LinkedHashMap<String, Object> yamlSource = yaml(BRANCH_DEFINITION);
-      firstYamlEntry(yamlSource).put("sourceVersion", versionValue(bad));
+      firstVocabulary(yamlSource).put("version", versionValue(bad));
       diagnostic = refused(ValueConstraintFailure.INVALID_RULE,
         () -> new YamlValueConstraintReader().readValueConstraintArtifact(yamlSource));
-      assertEquals("/values/0/sourceVersion", diagnostic.path(), bad);
+      assertEquals("/values/0/vocabulary/version", diagnostic.path(), bad);
     }
   }
 
@@ -254,7 +254,7 @@ class ValueConstraintRefusalTest
       assertTrue(diagnostic.path().startsWith("/_valueConstraints/values/0"), bad + " " + diagnostic.path());
 
       LinkedHashMap<String, Object> yamlSource = yaml(BRANCH_DEFINITION);
-      firstYamlEntry(yamlSource).put("sourceVersion", versionValue(bad));
+      firstVocabulary(yamlSource).put("version", versionValue(bad));
       diagnostic = refused(ValueConstraintFailure.INVALID_RULE,
         () -> new YamlValueConstraintReader().readValueConstraintArtifact(yamlSource));
       assertTrue(diagnostic.path().startsWith("/values/0"), bad + " " + diagnostic.path());

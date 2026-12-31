@@ -76,8 +76,10 @@ class CompositionTest
       - type: intersection
         of:
           - type: branch
-            sourceAcronym: CL
-            sourceName: Cell Ontology
+            vocabulary:
+              acronym: CL
+              system: bioportal
+              name: Cell Ontology
             termBaseIri: http://purl.obolibrary.org/obo/CL_0000066
             termBaseLabel: epithelial cell
             termMaxDepth: 0
@@ -85,7 +87,9 @@ class CompositionTest
             id: https://repo.metadatacenter.org/value-constraints/10000000-0000-4000-8000-000000000004
             version: 2.0.0
       - type: term
-        sourceAcronym: CL
+        vocabulary:
+          acronym: CL
+          system: bioportal
         termIri: http://purl.obolibrary.org/obo/CL_0000540
         termLabel: neuron
     exclude:
@@ -106,6 +110,7 @@ class CompositionTest
             "of": [
               {
                 "type": "branch",
+                "sourceSystem": "bioportal",
                 "sourceAcronym": "CL",
                 "sourceName": "Cell Ontology",
                 "termBaseIri": "http://purl.obolibrary.org/obo/CL_0000066",
@@ -121,6 +126,7 @@ class CompositionTest
           },
           {
             "type": "class",
+            "sourceSystem": "bioportal",
             "sourceAcronym": "CL",
             "termIri": "http://purl.obolibrary.org/obo/CL_0000540",
             "termType": "class",
@@ -188,7 +194,9 @@ class CompositionTest
   {
     return """
         - type: term
-          sourceAcronym: CL
+          vocabulary:
+            acronym: CL
+            system: bioportal
           termIri: http://purl.obolibrary.org/obo/CL_%s
           termLabel: %s
       """.formatted(code, label);
@@ -411,8 +419,10 @@ class CompositionTest
   {
     String branch = """
         - type: branch
-          sourceAcronym: CL
-          sourceName: Cell Ontology
+          vocabulary:
+            acronym: CL
+            system: bioportal
+            name: Cell Ontology
           termBaseIri: http://purl.obolibrary.org/obo/CL_0000066
           termBaseLabel: epithelial cell
           termMaxDepth: 0
@@ -461,17 +471,21 @@ class CompositionTest
         """ + indent(cell, 6), ValueConstraintFailure.FORBIDDEN_DEFINITION_KEY),
       Arguments.of("per-source exclusions", "datatype: iri\nvalues:\n" + """
           - type: ontology
-            sourceAcronym: CL
-            sourceName: Cell Ontology
-            sourceServiceUri: https://data.bioontology.org/ontologies/CL
+            vocabulary:
+              acronym: CL
+              system: bioportal
+              name: Cell Ontology
+              serviceUri: https://data.bioontology.org/ontologies/CL
             exclusions:
               - http://purl.obolibrary.org/obo/CL_9000001
         """, ValueConstraintFailure.FORBIDDEN_DEFINITION_KEY),
       Arguments.of("per-source exclusions inside exclude", "datatype: iri\nvalues:\n" + cell + "exclude:\n" + """
           - type: ontology
-            sourceAcronym: CL
-            sourceName: Cell Ontology
-            sourceServiceUri: https://data.bioontology.org/ontologies/CL
+            vocabulary:
+              acronym: CL
+              system: bioportal
+              name: Cell Ontology
+              serviceUri: https://data.bioontology.org/ontologies/CL
             exclusions:
               - http://purl.obolibrary.org/obo/CL_9000001
         """, ValueConstraintFailure.FORBIDDEN_DEFINITION_KEY),
@@ -506,7 +520,10 @@ class CompositionTest
 
     // Preserve the malformed composition while spelling the individual operands as JSON expects.
     ObjectNode document = jsonOf(definition(COMPOSED));
-    document.set("_valueConstraints", tree(yaml(rules.replace("sourceServiceUri:", "sourceUri:")
+    document.set("_valueConstraints", tree(yaml(rules.replaceAll("(?m)^( *)vocabulary:\\n  \\1acronym:", "$1sourceAcronym:")
+      .replaceAll("(?m)^( *)  system:", "$1sourceSystem:")
+      .replaceAll("(?m)^( *)  name:", "$1sourceName:")
+      .replaceAll("(?m)^( *)  serviceUri:", "$1sourceUri:")
       .replaceAll("(?m)^( *)- type: term$", "$1- type: class\n$1  termType: class"))));
     document.put("bibo:status", "bibo:draft");
     ValueConstraintParseException fromJson = assertThrows(ValueConstraintParseException.class,

@@ -2,6 +2,8 @@ package org.metadatacenter.artifacts.model.reader;
 
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
+import org.metadatacenter.artifacts.model.core.fields.constraints.ClassValueConstraint;
+import org.metadatacenter.artifacts.model.core.fields.constraints.BranchValueConstraint;
 import org.junit.jupiter.params.ParameterizedTest;
 import org.junit.jupiter.params.provider.Arguments;
 import org.junit.jupiter.params.provider.MethodSource;
@@ -429,9 +431,10 @@ public class YamlArtifactReaderNegativePathsTest
   {
     return ControlledTermField.builder().withName("Disease")
       .withPropertyUri(URI.create("https://example.org/properties/disease"))
-      .withClassValueConstraint(URI.create("http://purl.obolibrary.org/obo/DOID_530"), classType == ValueType.VALUE ? "LOCAL" : "DOID", "eyelid disease",
-        "eyelid disease", classType)
-      .withValueConstraintsAction(URI.create("http://purl.obolibrary.org/obo/DOID_162"), actionType == ValueType.VALUE ? "LOCAL" : "DOID", actionType, action,
+      .withClassValueConstraint(new ClassValueConstraint(URI.create("http://purl.obolibrary.org/obo/DOID_530"), "DOID", "eyelid disease",
+        "eyelid disease", classType, Optional.empty(),
+        classType == ValueType.VALUE ? Optional.empty() : Optional.of("bioportal"), Optional.empty()))
+      .withValueConstraintsAction(URI.create("http://purl.obolibrary.org/obo/DOID_162"), "DOID", actionType, action,
         URI.create("https://data.bioontology.org/ontologies/DOID"), 0)
       .build();
   }
@@ -537,11 +540,12 @@ public class YamlArtifactReaderNegativePathsTest
   {
     return ControlledTermField.builder().withName("Disease")
       .withPropertyUri(URI.create("https://example.org/properties/disease"))
-      .withOntologyValueConstraint("DOID", "Human Disease Ontology")
-      .withClassValueConstraint(URI.create("http://purl.obolibrary.org/obo/DOID_530"), "DOID", "eyelid disease",
-        "eyelid disease", ValueType.ONTOLOGY_CLASS)
-      .withBranchValueConstraint(URI.create("http://purl.obolibrary.org/obo/DOID_4"), "Human Disease Ontology", "DOID",
-        "disease", 3)
+      .withOntologyValueConstraint(new OntologyValueConstraint(Optional.empty(), "DOID", "Human Disease Ontology",
+          Optional.empty(), Optional.empty(), Optional.of("bioportal"), Optional.empty()))
+      .withClassValueConstraint(new ClassValueConstraint(URI.create("http://purl.obolibrary.org/obo/DOID_530"), "DOID", "eyelid disease",
+        "eyelid disease", ValueType.ONTOLOGY_CLASS, Optional.empty(), Optional.of("bioportal"), Optional.empty()))
+      .withBranchValueConstraint(new BranchValueConstraint(URI.create("http://purl.obolibrary.org/obo/DOID_4"), "Human Disease Ontology", "DOID",
+        "disease", 3, Optional.empty(), Optional.of("bioportal"), Optional.empty()))
       .build();
   }
 
@@ -708,7 +712,7 @@ public class YamlArtifactReaderNegativePathsTest
   private static boolean setVersionId(Object node, String versionId)
   {
     if (node instanceof Map<?, ?> map) {
-      if (map.get("sourceVersion") instanceof Map<?, ?> version && version.containsKey("id")) {
+      if (map.get("version") instanceof Map<?, ?> version && version.containsKey("id")) {
         ((Map<String, Object>) version).put("id", versionId);
         return true;
       }

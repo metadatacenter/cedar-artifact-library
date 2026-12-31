@@ -73,8 +73,10 @@ children:
     label: Segmentation Mask
   values:
   - type: branch
-    sourceAcronym: HRAVS
-    sourceName: undefined (HRAVS)
+    vocabulary:
+      acronym: HRAVS
+      system: bioportal
+      name: undefined (HRAVS)
     termBaseIri: https://purl.humanatlas.io/vocab/hravs#HRAVS_1002101
     termBaseLabel: Derived dataset type
     termMaxDepth: 0

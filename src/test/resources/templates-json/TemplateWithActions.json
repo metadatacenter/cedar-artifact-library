@@ -318,7 +318,8 @@
           "source" : "DATACITE V4.4 (DATACITE-VOCAB)",
           "acronym" : "DATACITE-VOCAB",
           "name" : "Title Type",
-          "maxDepth" : 0
+          "maxDepth" : 0,
+          "sourceSystem" : "bioportal"
         } ],
         "actions" : [ {
           "termUri" : "http://purl.org/datacite/v4.4/OtherTitle",

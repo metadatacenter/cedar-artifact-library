@@ -63,16 +63,17 @@ final class ValueConstraintFixtures
     datatype: iri
     values:
       - type: branch
-        sourceAcronym: CL
-        sourceName: Cell Ontology
-        sourceSystem: bioportal
+        vocabulary:
+          acronym: CL
+          system: bioportal
+          name: Cell Ontology
+          version:
+            id: aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa
+            effectiveDate: "2026-07-01"
+            declaredVersion: "2026-07-01"
         termBaseIri: http://purl.obolibrary.org/obo/CL_0000066
         termBaseLabel: epithelial cell
         termMaxDepth: 0
-        sourceVersion:
-          id: aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa
-          effectiveDate: "2026-07-01"
-          declaredVersion: "2026-07-01"
     """;
 
   static final String BOUND_TEXT = """

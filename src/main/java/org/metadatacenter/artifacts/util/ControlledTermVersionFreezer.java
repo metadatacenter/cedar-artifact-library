@@ -4,6 +4,7 @@ import org.metadatacenter.artifacts.model.core.fields.constraints.BranchValueCon
 import org.metadatacenter.artifacts.model.core.fields.constraints.ClassValueConstraint;
 import org.metadatacenter.artifacts.model.core.fields.constraints.ControlledTermValueConstraints;
 import org.metadatacenter.artifacts.model.core.fields.constraints.OntologyValueConstraint;
+import org.metadatacenter.artifacts.model.core.fields.constraints.ValueType;
 import org.metadatacenter.artifacts.model.core.fields.constraints.VersionSpec;
 import org.metadatacenter.model.validation.TextPolicy;
 
@@ -40,14 +41,9 @@ public final class ControlledTermVersionFreezer {
         && ("GAZ".equals(acronym) || "HHEARVS".equals(acronym));
   }
 
-  /**
-   * The source of an answer that a list defines itself, such as a caDSR permissible value. It belongs to no vocabulary,
-   * so it has no release to record. The terminology server's membership check reads the same source.
-   */
-  public static final String LIST_SOURCE = "LOCAL";
-
-  static boolean definedByTheList(String system, String source, boolean identifiesVocabulary) {
-    return LIST_SOURCE.equals(source) && "bioportal".equalsIgnoreCase(system) && !identifiesVocabulary;
+  /** An ordinary Value needs no release. Keep verification for explicit vocabulary metadata. */
+  static boolean definedByTheList(String system, boolean value, boolean identifiesVocabulary) {
+    return value && "bioportal".equalsIgnoreCase(system) && !identifiesVocabulary;
   }
 
   /** Resolves a value space at publication time. */
@@ -145,7 +141,7 @@ public final class ControlledTermVersionFreezer {
       resolver.verifyExistingPin(c.sourceSystem().orElse("bioportal"), classAcronym(c.source()), c.version().get().id());
       return c;
     }
-    if (definedByTheList(c.sourceSystem().orElse("bioportal"), c.source(), c.iri().isPresent())) return c;
+    if (definedByTheList(c.sourceSystem().orElse("bioportal"), c.type() == ValueType.VALUE, c.iri().isPresent())) return c;
     if (currentOnly(c.sourceSystem().orElse("bioportal"), classAcronym(c.source()), c.iri(), resolver))
       return new ClassValueConstraint(c.uri(), c.source(), c.label(), c.prefLabel(), c.type(), c.iri(),
           Optional.of(CURRENT_SOURCE), Optional.empty(), c.links());

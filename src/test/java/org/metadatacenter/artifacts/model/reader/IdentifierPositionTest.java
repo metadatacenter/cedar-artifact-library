@@ -2,6 +2,7 @@ package org.metadatacenter.artifacts.model.reader;
 
 import com.fasterxml.jackson.databind.node.ObjectNode;
 import org.junit.jupiter.api.Test;
+import org.metadatacenter.artifacts.model.core.fields.constraints.ClassValueConstraint;
 import org.metadatacenter.artifacts.model.core.ControlledTermField;
 import org.metadatacenter.artifacts.model.core.FieldSchemaArtifact;
 import org.metadatacenter.artifacts.model.core.TemplateSchemaArtifact;
@@ -61,8 +62,8 @@ public class IdentifierPositionTest
   private static ControlledTermField fieldWithAction(URI sourceUri)
   {
     return ControlledTermField.builder().withName("Term").withJsonLdId(URI.create("https://example.org/fields/term"))
-      .withClassValueConstraint(URI.create("https://example.org/classes/kept"), "SLOT", "Kept", "Kept",
-        ValueType.ONTOLOGY_CLASS)
+      .withClassValueConstraint(new ClassValueConstraint(URI.create("https://example.org/classes/kept"), "SLOT", "Kept", "Kept",
+        ValueType.ONTOLOGY_CLASS, Optional.empty(), Optional.of("bioportal"), Optional.empty()))
       .withValueConstraintsAction(URI.create("https://example.org/classes/moved"), "SLOT", ValueType.ONTOLOGY_CLASS,
         ValueConstraintsActionType.MOVE, sourceUri, 0)
       .build();

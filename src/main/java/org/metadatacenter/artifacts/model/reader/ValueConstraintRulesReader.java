@@ -34,7 +34,7 @@ import java.util.Set;
  *
  * <p>Both {@code values} and {@code exclude} accept individual terms, ontologies, branches,
  * exact constraint references and intersections. The field reader handles the first three
- * in the requested format. A vocabulary pin is {@code sourceVersion} in YAML and {@code version}
+ * in the requested format. A vocabulary pin is {@code vocabulary.version} in YAML and {@code version}
  * in JSON. References use {@code version} in both. An ontology entry cannot have per-source
  * {@code exclusions} because a standalone constraint uses {@code exclude}.
  *
@@ -364,12 +364,14 @@ final class ValueConstraintRulesReader
       throw new ValueConstraintParseException(ValueConstraintFailure.INVALID_RULE,
         "a branch depth must be zero, for unrestricted, or greater", "termMaxDepth", entryPath);
     // Only an absent version or the literal "latest" may select the current release.
-    String versionKey = mode == Mode.YAML ? YamlConstants.SOURCE_VERSION : "version";
-    Object version = entry.get(versionKey);
-    if (entry.containsKey(versionKey) && !(version instanceof Map<?, ?>) && !LATEST_VERSION.equals(version))
+    String versionKey = "version";
+    Map<?, ?> binding = mode != Mode.YAML ? entry :
+      entry.get(YamlConstants.VOCABULARY) instanceof Map<?, ?> vocabulary ? vocabulary : Map.of();
+    Object version = binding.get(versionKey);
+    if (binding.containsKey(versionKey) && !(version instanceof Map<?, ?>) && !LATEST_VERSION.equals(version))
       throw new ValueConstraintParseException(ValueConstraintFailure.INVALID_RULE,
         "a coded entry's version is a mapping that pins it or the string \"" + LATEST_VERSION
-          + "\"; omit it for the latest version", versionKey, entryPath);
+          + "\"; omit it for the latest version", versionKey, mode == Mode.YAML ? entryPath + "/vocabulary" : entryPath);
 
     LinkedHashMap<String, Object> synthetic = new LinkedHashMap<>();
     synthetic.put("type", "controlled-term-field");

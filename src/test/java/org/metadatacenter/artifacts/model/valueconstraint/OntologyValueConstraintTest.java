@@ -31,12 +31,13 @@ class OntologyValueConstraintTest
     datatype: iri
     values:
       - type: ontology
-        sourceAcronym: CL
-        sourceName: Cell Ontology
-        sourceSystem: bioportal
-        sourceIri: %s
-        sourceVersion:
-          id: aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa
+        vocabulary:
+          acronym: CL
+          system: bioportal
+          name: Cell Ontology
+          iri: %s
+          version:
+            id: aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa
     """.formatted(BRANCH_ID, SOURCE_IRI);
 
   @ParameterizedTest
@@ -45,7 +46,7 @@ class OntologyValueConstraintTest
     "http://purl.obolibrary.org/obo/cl.owl" })
   void serviceUriSurvivesSerializationAndBinding(String uri) throws Exception
   {
-    var revision = definition(DEFINITION + "    sourceServiceUri: " + uri + "\n");
+    var revision = definition(DEFINITION + "      serviceUri: " + uri + "\n");
     var source = new JsonValueConstraintRenderer().renderValueConstraintArtifact(revision);
     assertEquals(uri, source.at("/_valueConstraints/values/0/sourceUri").asText());
     assertEquals(SOURCE_IRI, source.at("/_valueConstraints/values/0/sourceIri").asText());
@@ -54,7 +55,7 @@ class OntologyValueConstraintTest
     assertTrue(validator.validateValueConstraint(source).canSave());
     for (boolean compact : List.of(false, true)) {
       String document = YamlSerializer.getYAML(revision, compact, true);
-      assertTrue(document.contains("sourceServiceUri:") && document.contains(uri), document);
+      assertTrue(document.contains("serviceUri:") && document.contains(uri), document);
       var restored = new YamlValueConstraintReader(compact).readValueConstraintArtifact(yaml(document));
       assertEquals(revision.rules(), restored.rules());
     }
@@ -82,7 +83,7 @@ class OntologyValueConstraintTest
     assertTrue(validator.validateValueConstraint(source).canSave());
     for (boolean compact : List.of(false, true)) {
       String document = YamlSerializer.getYAML(revision, compact, true);
-      assertFalse(document.contains("sourceServiceUri:"));
+      assertFalse(document.contains("serviceUri:"));
       assertEquals(revision.rules(), new YamlValueConstraintReader(compact).readValueConstraintArtifact(yaml(document)).rules());
     }
 

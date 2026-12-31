@@ -110,9 +110,11 @@ children:
     datatype: iri
     values:
     - type: ontology
-      sourceAcronym: ENVTHES
-      sourceName: Thesaurus for long-term ecological research, monitoring, experiments
-      sourceServiceUri: https://data.bioontology.org/ontologies/ENVTHES
+      vocabulary:
+        acronym: ENVTHES
+        system: bioportal
+        name: Thesaurus for long-term ecological research, monitoring, experiments
+        serviceUri: https://data.bioontology.org/ontologies/ENVTHES
       termCount: 2
     createdOn: '2022-10-05T05:11:11-07:00'
     createdBy: https://metadatacenter.org/users/1de50ba2-aac9-462d-8298-0c8cc0da0662
@@ -206,21 +208,27 @@ children:
       datatype: iri
       values:
       - type: term
-        sourceAcronym: ELTER_CL
         termIri: http://vocabs.lter-europe.net/elter_cl/10195
         termLabel: other
+        vocabulary:
+          acronym: ELTER_CL
+          system: bioportal
       - type: branch
-        sourceAcronym: ELTER_CL
-        sourceName: eLTER Controlled Lists (ELTER_CL)
         termBaseIri: http://vocabs.lter-europe.net/elter_cl/10461
         termBaseLabel: institution type
+        vocabulary:
+          acronym: ELTER_CL
+          system: bioportal
+          name: eLTER Controlled Lists (ELTER_CL)
         termMaxDepth: 0
       actions:
       - action: move
         to: 4
         termIri: http://vocabs.lter-europe.net/elter_cl/10195
-        sourceServiceUri: template
-        sourceAcronym: ELTER_CL
+        vocabulary:
+          acronym: ELTER_CL
+          system: bioportal
+          serviceUri: template
       createdOn: '2022-10-05T04:53:59-07:00'
       createdBy: https://metadatacenter.org/users/1de50ba2-aac9-462d-8298-0c8cc0da0662
       modifiedOn: '2022-10-05T04:53:59-07:00'
@@ -264,21 +272,27 @@ children:
     datatype: iri
     values:
     - type: ontology
-      sourceAcronym: ISO19115ROLES
-      sourceName: ISO 19115 Role Codes
-      sourceServiceUri: https://data.bioontology.org/ontologies/ISO19115ROLES
+      vocabulary:
+        acronym: ISO19115ROLES
+        system: bioportal
+        name: ISO 19115 Role Codes
+        serviceUri: https://data.bioontology.org/ontologies/ISO19115ROLES
       termCount: 2
     actions:
     - action: move
       to: 7
       termIri: http://def.isotc211.org/iso19115/-1/2014/CitationAndResponsiblePartyInformation/code/CI_RoleCode/owner
-      sourceServiceUri: https://data.bioontology.org/ontologies/ISO19115ROLES
-      sourceAcronym: ISO19115ROLES
+      vocabulary:
+        acronym: ISO19115ROLES
+        system: bioportal
+        serviceUri: https://data.bioontology.org/ontologies/ISO19115ROLES
     - action: move
       to: 0
       termIri: http://def.isotc211.org/iso19115/-1/2014/CitationAndResponsiblePartyInformation/code/CI_RoleCode/owner
-      sourceServiceUri: https://data.bioontology.org/ontologies/ISO19115ROLES
-      sourceAcronym: ISO19115ROLES
+      vocabulary:
+        acronym: ISO19115ROLES
+        system: bioportal
+        serviceUri: https://data.bioontology.org/ontologies/ISO19115ROLES
     createdOn: '2022-10-05T05:10:31-07:00'
     createdBy: https://metadatacenter.org/users/1de50ba2-aac9-462d-8298-0c8cc0da0662
     modifiedOn: '2022-10-05T05:10:31-07:00'
@@ -346,90 +360,128 @@ children:
       datatype: iri
       values:
       - type: branch
-        sourceAcronym: ELTER_CL
-        sourceName: undefined (ELTER_CL)
         termBaseIri: http://vocabs.lter-europe.net/elter_cl/10563
         termBaseLabel: funding source
+        vocabulary:
+          acronym: ELTER_CL
+          system: bioportal
+          name: undefined (ELTER_CL)
         termMaxDepth: 0
       - type: branch
-        sourceAcronym: ELTER_CL
-        sourceName: undefined (ELTER_CL)
         termBaseIri: http://vocabs.lter-europe.net/elter_cl/10192
         termBaseLabel: generic answer option
+        vocabulary:
+          acronym: ELTER_CL
+          system: bioportal
+          name: undefined (ELTER_CL)
         termMaxDepth: 0
       actions:
       - action: delete
         termIri: http://ncicb.nci.nih.gov/xml/owl/EVS/Thesaurus.owl#C45252
-        sourceServiceUri: template
-        sourceAcronym: NCIT
+        vocabulary:
+          acronym: NCIT
+          system: bioportal
+          serviceUri: template
       - action: delete
         termIri: http://ncicb.nci.nih.gov/xml/owl/EVS/Thesaurus.owl#C61423
-        sourceServiceUri: template
-        sourceAcronym: NCIT
+        vocabulary:
+          acronym: NCIT
+          system: bioportal
+          serviceUri: template
       - action: delete
         termIri: http://vocabs.lter-europe.net/elter_cl/10195
-        sourceServiceUri: template
-        sourceAcronym: ELTER_CL
+        vocabulary:
+          acronym: ELTER_CL
+          system: bioportal
+          serviceUri: template
       - action: delete
         termIri: http://ncicb.nci.nih.gov/xml/owl/EVS/Thesaurus.owl#C17649
-        sourceServiceUri: template
-        sourceAcronym: NCIT
+        vocabulary:
+          acronym: NCIT
+          system: bioportal
+          serviceUri: template
       - action: delete
         termIri: http://ncicb.nci.nih.gov/xml/owl/EVS/Thesaurus.owl#C25643
-        sourceServiceUri: template
-        sourceAcronym: NCIT
+        vocabulary:
+          acronym: NCIT
+          system: bioportal
+          serviceUri: template
       - action: move
         to: 2
         termIri: http://vocabs.lter-europe.net/elter_cl/10566
-        sourceServiceUri: http://vocabs.lter-europe.net/elter_cl/10563
-        sourceAcronym: ELTER_CL
+        vocabulary:
+          acronym: ELTER_CL
+          system: bioportal
+          serviceUri: http://vocabs.lter-europe.net/elter_cl/10563
       - action: move
         to: 3
         termIri: http://vocabs.lter-europe.net/elter_cl/10568
-        sourceServiceUri: http://vocabs.lter-europe.net/elter_cl/10563
-        sourceAcronym: ELTER_CL
+        vocabulary:
+          acronym: ELTER_CL
+          system: bioportal
+          serviceUri: http://vocabs.lter-europe.net/elter_cl/10563
       - action: move
         to: 3
         termIri: http://vocabs.lter-europe.net/elter_cl/10567
-        sourceServiceUri: http://vocabs.lter-europe.net/elter_cl/10563
-        sourceAcronym: ELTER_CL
+        vocabulary:
+          acronym: ELTER_CL
+          system: bioportal
+          serviceUri: http://vocabs.lter-europe.net/elter_cl/10563
       - action: delete
         termIri: http://vocabs.lter-europe.net/elter_cl/10595
-        sourceServiceUri: http://vocabs.lter-europe.net/elter_cl/10192
-        sourceAcronym: ELTER_CL
+        vocabulary:
+          acronym: ELTER_CL
+          system: bioportal
+          serviceUri: http://vocabs.lter-europe.net/elter_cl/10192
       - action: delete
         termIri: http://vocabs.lter-europe.net/elter_cl/10193
-        sourceServiceUri: http://vocabs.lter-europe.net/elter_cl/10192
-        sourceAcronym: ELTER_CL
+        vocabulary:
+          acronym: ELTER_CL
+          system: bioportal
+          serviceUri: http://vocabs.lter-europe.net/elter_cl/10192
       - action: delete
         termIri: http://vocabs.lter-europe.net/elter_cl/10194
-        sourceServiceUri: http://vocabs.lter-europe.net/elter_cl/10192
-        sourceAcronym: ELTER_CL
+        vocabulary:
+          acronym: ELTER_CL
+          system: bioportal
+          serviceUri: http://vocabs.lter-europe.net/elter_cl/10192
       - action: delete
         termIri: http://vocabs.lter-europe.net/elter_cl/10227
-        sourceServiceUri: http://vocabs.lter-europe.net/elter_cl/10192
-        sourceAcronym: ELTER_CL
+        vocabulary:
+          acronym: ELTER_CL
+          system: bioportal
+          serviceUri: http://vocabs.lter-europe.net/elter_cl/10192
       - action: delete
         termIri: http://vocabs.lter-europe.net/elter_cl/10469
-        sourceServiceUri: http://vocabs.lter-europe.net/elter_cl/10192
-        sourceAcronym: ELTER_CL
+        vocabulary:
+          acronym: ELTER_CL
+          system: bioportal
+          serviceUri: http://vocabs.lter-europe.net/elter_cl/10192
       - action: delete
         termIri: http://vocabs.lter-europe.net/elter_cl/10594
-        sourceServiceUri: http://vocabs.lter-europe.net/elter_cl/10192
-        sourceAcronym: ELTER_CL
+        vocabulary:
+          acronym: ELTER_CL
+          system: bioportal
+          serviceUri: http://vocabs.lter-europe.net/elter_cl/10192
       - action: delete
         termIri: http://vocabs.lter-europe.net/elter_cl/10196
-        sourceServiceUri: http://vocabs.lter-europe.net/elter_cl/10192
-        sourceAcronym: ELTER_CL
+        vocabulary:
+          acronym: ELTER_CL
+          system: bioportal
+          serviceUri: http://vocabs.lter-europe.net/elter_cl/10192
       - action: delete
         termIri: http://vocabs.lter-europe.net/elter_cl/10197
-        sourceServiceUri: http://vocabs.lter-europe.net/elter_cl/10192
-        sourceAcronym: ELTER_CL
+        vocabulary:
+          acronym: ELTER_CL
+          system: bioportal
+          serviceUri: http://vocabs.lter-europe.net/elter_cl/10192
       - action: move
         to: 1
         termIri: http://vocabs.lter-europe.net/elter_cl/10565
-        sourceServiceUri: http://vocabs.lter-europe.net/elter_cl/10563
-        sourceAcronym: ELTER_CL
+        vocabulary:
+          acronym: ELTER_CL
+          system: bioportal
+          serviceUri: http://vocabs.lter-europe.net/elter_cl/10563
       createdOn: '2022-10-05T04:54:59-07:00'
       createdBy: https://metadatacenter.org/users/1de50ba2-aac9-462d-8298-0c8cc0da0662
       modifiedOn: '2022-10-05T04:54:59-07:00'
@@ -506,17 +558,21 @@ children:
     datatype: iri
     values:
     - type: branch
-      sourceAcronym: ELTER_CL
-      sourceName: eLTER Controlled Lists (ELTER_CL)
       termBaseIri: http://vocabs.lter-europe.net/elter_cl/10466
       termBaseLabel: data availability
+      vocabulary:
+        acronym: ELTER_CL
+        system: bioportal
+        name: eLTER Controlled Lists (ELTER_CL)
       termMaxDepth: 0
     actions:
     - action: move
       to: 3
       termIri: http://vocabs.lter-europe.net/elter_cl/10469
-      sourceServiceUri: http://vocabs.lter-europe.net/elter_cl/10466
-      sourceAcronym: ELTER_CL
+      vocabulary:
+        acronym: ELTER_CL
+        system: bioportal
+        serviceUri: http://vocabs.lter-europe.net/elter_cl/10466
     createdOn: '2022-10-05T05:09:54-07:00'
     createdBy: https://metadatacenter.org/users/1de50ba2-aac9-462d-8298-0c8cc0da0662
     modifiedOn: '2022-10-05T05:09:54-07:00'
@@ -544,50 +600,70 @@ children:
       datatype: iri
       values:
       - type: branch
-        sourceAcronym: ELTER_CL
-        sourceName: undefined (ELTER_CL)
         termBaseIri: http://vocabs.lter-europe.net/elter_cl/10611
         termBaseLabel: license
+        vocabulary:
+          acronym: ELTER_CL
+          system: bioportal
+          name: undefined (ELTER_CL)
         termMaxDepth: 0
       - type: branch
-        sourceAcronym: ELTER_CL
-        sourceName: eLTER Controlled Lists (ELTER_CL)
         termBaseIri: http://vocabs.lter-europe.net/elter_cl/10192
         termBaseLabel: generic answer option
+        vocabulary:
+          acronym: ELTER_CL
+          system: bioportal
+          name: eLTER Controlled Lists (ELTER_CL)
         termMaxDepth: 0
       actions:
       - action: delete
         termIri: http://vocabs.lter-europe.net/elter_cl/10595
-        sourceServiceUri: http://vocabs.lter-europe.net/elter_cl/10192
-        sourceAcronym: ELTER_CL
+        vocabulary:
+          acronym: ELTER_CL
+          system: bioportal
+          serviceUri: http://vocabs.lter-europe.net/elter_cl/10192
       - action: delete
         termIri: http://vocabs.lter-europe.net/elter_cl/10193
-        sourceServiceUri: http://vocabs.lter-europe.net/elter_cl/10192
-        sourceAcronym: ELTER_CL
+        vocabulary:
+          acronym: ELTER_CL
+          system: bioportal
+          serviceUri: http://vocabs.lter-europe.net/elter_cl/10192
       - action: delete
         termIri: http://vocabs.lter-europe.net/elter_cl/10194
-        sourceServiceUri: http://vocabs.lter-europe.net/elter_cl/10192
-        sourceAcronym: ELTER_CL
+        vocabulary:
+          acronym: ELTER_CL
+          system: bioportal
+          serviceUri: http://vocabs.lter-europe.net/elter_cl/10192
       - action: delete
         termIri: http://vocabs.lter-europe.net/elter_cl/10227
-        sourceServiceUri: http://vocabs.lter-europe.net/elter_cl/10192
-        sourceAcronym: ELTER_CL
+        vocabulary:
+          acronym: ELTER_CL
+          system: bioportal
+          serviceUri: http://vocabs.lter-europe.net/elter_cl/10192
       - action: delete
         termIri: http://vocabs.lter-europe.net/elter_cl/10469
-        sourceServiceUri: http://vocabs.lter-europe.net/elter_cl/10192
-        sourceAcronym: ELTER_CL
+        vocabulary:
+          acronym: ELTER_CL
+          system: bioportal
+          serviceUri: http://vocabs.lter-europe.net/elter_cl/10192
       - action: delete
         termIri: http://vocabs.lter-europe.net/elter_cl/10594
-        sourceServiceUri: http://vocabs.lter-europe.net/elter_cl/10192
-        sourceAcronym: ELTER_CL
+        vocabulary:
+          acronym: ELTER_CL
+          system: bioportal
+          serviceUri: http://vocabs.lter-europe.net/elter_cl/10192
       - action: delete
         termIri: http://vocabs.lter-europe.net/elter_cl/10196
-        sourceServiceUri: http://vocabs.lter-europe.net/elter_cl/10192
-        sourceAcronym: ELTER_CL
+        vocabulary:
+          acronym: ELTER_CL
+          system: bioportal
+          serviceUri: http://vocabs.lter-europe.net/elter_cl/10192
       - action: delete
         termIri: http://vocabs.lter-europe.net/elter_cl/10197
-        sourceServiceUri: http://vocabs.lter-europe.net/elter_cl/10192
-        sourceAcronym: ELTER_CL
+        vocabulary:
+          acronym: ELTER_CL
+          system: bioportal
+          serviceUri: http://vocabs.lter-europe.net/elter_cl/10192
       createdOn: '2022-10-05T04:48:45-07:00'
       createdBy: https://metadatacenter.org/users/1de50ba2-aac9-462d-8298-0c8cc0da0662
       modifiedOn: '2022-10-05T04:48:45-07:00'
@@ -615,22 +691,28 @@ children:
     datatype: iri
     values:
     - type: branch
-      sourceAcronym: ELTER_CL
-      sourceName: undefined (ELTER_CL)
       termBaseIri: http://vocabs.lter-europe.net/elter_cl/10471
       termBaseLabel: willingness to share data
+      vocabulary:
+        acronym: ELTER_CL
+        system: bioportal
+        name: undefined (ELTER_CL)
       termMaxDepth: 0
     actions:
     - action: move
       to: 3
       termIri: http://vocabs.lter-europe.net/elter_cl/10475
-      sourceServiceUri: http://vocabs.lter-europe.net/elter_cl/10471
-      sourceAcronym: ELTER_CL
+      vocabulary:
+        acronym: ELTER_CL
+        system: bioportal
+        serviceUri: http://vocabs.lter-europe.net/elter_cl/10471
     - action: move
       to: 0
       termIri: http://vocabs.lter-europe.net/elter_cl/10474
-      sourceServiceUri: http://vocabs.lter-europe.net/elter_cl/10471
-      sourceAcronym: ELTER_CL
+      vocabulary:
+        acronym: ELTER_CL
+        system: bioportal
+        serviceUri: http://vocabs.lter-europe.net/elter_cl/10471
     createdOn: '2022-10-05T05:09:54-07:00'
     createdBy: https://metadatacenter.org/users/1de50ba2-aac9-462d-8298-0c8cc0da0662
     modifiedOn: '2022-10-05T05:09:54-07:00'
@@ -671,27 +753,35 @@ children:
       datatype: iri
       values:
       - type: branch
-        sourceAcronym: ELTER_CL
-        sourceName: undefined (ELTER_CL)
         termBaseIri: http://vocabs.lter-europe.net/elter_cl/10569
         termBaseLabel: motivation to launch monitoring scheme
+        vocabulary:
+          acronym: ELTER_CL
+          system: bioportal
+          name: undefined (ELTER_CL)
         termMaxDepth: 0
       actions:
       - action: move
         to: 1
         termIri: http://vocabs.lter-europe.net/elter_cl/10571
-        sourceServiceUri: http://vocabs.lter-europe.net/elter_cl/10569
-        sourceAcronym: ELTER_CL
+        vocabulary:
+          acronym: ELTER_CL
+          system: bioportal
+          serviceUri: http://vocabs.lter-europe.net/elter_cl/10569
       - action: move
         to: 2
         termIri: http://vocabs.lter-europe.net/elter_cl/10572
-        sourceServiceUri: http://vocabs.lter-europe.net/elter_cl/10569
-        sourceAcronym: ELTER_CL
+        vocabulary:
+          acronym: ELTER_CL
+          system: bioportal
+          serviceUri: http://vocabs.lter-europe.net/elter_cl/10569
       - action: move
         to: 3
         termIri: http://vocabs.lter-europe.net/elter_cl/10573
-        sourceServiceUri: http://vocabs.lter-europe.net/elter_cl/10569
-        sourceAcronym: ELTER_CL
+        vocabulary:
+          acronym: ELTER_CL
+          system: bioportal
+          serviceUri: http://vocabs.lter-europe.net/elter_cl/10569
       createdOn: '2022-10-05T04:46:37-07:00'
       createdBy: https://metadatacenter.org/users/1de50ba2-aac9-462d-8298-0c8cc0da0662
       modifiedOn: '2022-10-05T04:46:37-07:00'
@@ -733,80 +823,112 @@ children:
       datatype: iri
       values:
       - type: branch
-        sourceAcronym: ELTER_CL
-        sourceName: undefined (ELTER_CL)
         termBaseIri: http://vocabs.lter-europe.net/elter_cl/10575
         termBaseLabel: scope of monitoring
+        vocabulary:
+          acronym: ELTER_CL
+          system: bioportal
+          name: undefined (ELTER_CL)
         termMaxDepth: 0
       - type: branch
-        sourceAcronym: ELTER_CL
-        sourceName: undefined (ELTER_CL)
         termBaseIri: http://vocabs.lter-europe.net/elter_cl/10192
         termBaseLabel: generic answer option
+        vocabulary:
+          acronym: ELTER_CL
+          system: bioportal
+          name: undefined (ELTER_CL)
         termMaxDepth: 0
       actions:
       - action: move
         to: 0
         termIri: http://vocabs.lter-europe.net/elter_cl/10576
-        sourceServiceUri: http://vocabs.lter-europe.net/elter_cl/10575
-        sourceAcronym: ELTER_CL
+        vocabulary:
+          acronym: ELTER_CL
+          system: bioportal
+          serviceUri: http://vocabs.lter-europe.net/elter_cl/10575
       - action: move
         to: 1
         termIri: http://vocabs.lter-europe.net/elter_cl/10577
-        sourceServiceUri: http://vocabs.lter-europe.net/elter_cl/10575
-        sourceAcronym: ELTER_CL
+        vocabulary:
+          acronym: ELTER_CL
+          system: bioportal
+          serviceUri: http://vocabs.lter-europe.net/elter_cl/10575
       - action: move
         to: 2
         termIri: http://vocabs.lter-europe.net/elter_cl/10578
-        sourceServiceUri: http://vocabs.lter-europe.net/elter_cl/10575
-        sourceAcronym: ELTER_CL
+        vocabulary:
+          acronym: ELTER_CL
+          system: bioportal
+          serviceUri: http://vocabs.lter-europe.net/elter_cl/10575
       - action: move
         to: 3
         termIri: http://vocabs.lter-europe.net/EnvThes/30299
-        sourceServiceUri: http://vocabs.lter-europe.net/elter_cl/10575
-        sourceAcronym: ELTER_CL
+        vocabulary:
+          acronym: ELTER_CL
+          system: bioportal
+          serviceUri: http://vocabs.lter-europe.net/elter_cl/10575
       - action: move
         to: 5
         termIri: http://vocabs.lter-europe.net/EnvThes/21478
-        sourceServiceUri: http://vocabs.lter-europe.net/elter_cl/10575
-        sourceAcronym: ELTER_CL
+        vocabulary:
+          acronym: ELTER_CL
+          system: bioportal
+          serviceUri: http://vocabs.lter-europe.net/elter_cl/10575
       - action: delete
         termIri: http://vocabs.lter-europe.net/elter_cl/10197
-        sourceServiceUri: http://vocabs.lter-europe.net/elter_cl/10192
-        sourceAcronym: ELTER_CL
+        vocabulary:
+          acronym: ELTER_CL
+          system: bioportal
+          serviceUri: http://vocabs.lter-europe.net/elter_cl/10192
       - action: delete
         termIri: http://vocabs.lter-europe.net/elter_cl/10196
-        sourceServiceUri: http://vocabs.lter-europe.net/elter_cl/10192
-        sourceAcronym: ELTER_CL
+        vocabulary:
+          acronym: ELTER_CL
+          system: bioportal
+          serviceUri: http://vocabs.lter-europe.net/elter_cl/10192
       - action: delete
         termIri: http://vocabs.lter-europe.net/elter_cl/10193
-        sourceServiceUri: http://vocabs.lter-europe.net/elter_cl/10192
-        sourceAcronym: ELTER_CL
+        vocabulary:
+          acronym: ELTER_CL
+          system: bioportal
+          serviceUri: http://vocabs.lter-europe.net/elter_cl/10192
       - action: delete
         termIri: http://vocabs.lter-europe.net/elter_cl/10194
-        sourceServiceUri: http://vocabs.lter-europe.net/elter_cl/10192
-        sourceAcronym: ELTER_CL
+        vocabulary:
+          acronym: ELTER_CL
+          system: bioportal
+          serviceUri: http://vocabs.lter-europe.net/elter_cl/10192
       - action: delete
         termIri: http://vocabs.lter-europe.net/elter_cl/10227
-        sourceServiceUri: http://vocabs.lter-europe.net/elter_cl/10192
-        sourceAcronym: ELTER_CL
+        vocabulary:
+          acronym: ELTER_CL
+          system: bioportal
+          serviceUri: http://vocabs.lter-europe.net/elter_cl/10192
       - action: delete
         termIri: http://vocabs.lter-europe.net/elter_cl/10469
-        sourceServiceUri: http://vocabs.lter-europe.net/elter_cl/10192
-        sourceAcronym: ELTER_CL
+        vocabulary:
+          acronym: ELTER_CL
+          system: bioportal
+          serviceUri: http://vocabs.lter-europe.net/elter_cl/10192
       - action: delete
         termIri: http://vocabs.lter-europe.net/elter_cl/10594
-        sourceServiceUri: http://vocabs.lter-europe.net/elter_cl/10192
-        sourceAcronym: ELTER_CL
+        vocabulary:
+          acronym: ELTER_CL
+          system: bioportal
+          serviceUri: http://vocabs.lter-europe.net/elter_cl/10192
       - action: move
         to: 8
         termIri: http://vocabs.lter-europe.net/elter_cl/10579
-        sourceServiceUri: http://vocabs.lter-europe.net/elter_cl/10575
-        sourceAcronym: ELTER_CL
+        vocabulary:
+          acronym: ELTER_CL
+          system: bioportal
+          serviceUri: http://vocabs.lter-europe.net/elter_cl/10575
       - action: delete
         termIri: http://vocabs.lter-europe.net/elter_cl/10595
-        sourceServiceUri: http://vocabs.lter-europe.net/elter_cl/10192
-        sourceAcronym: ELTER_CL
+        vocabulary:
+          acronym: ELTER_CL
+          system: bioportal
+          serviceUri: http://vocabs.lter-europe.net/elter_cl/10192
       createdOn: '2022-10-05T04:46:14-07:00'
       createdBy: https://metadatacenter.org/users/1de50ba2-aac9-462d-8298-0c8cc0da0662
       modifiedOn: '2022-10-05T04:46:14-07:00'
@@ -846,62 +968,84 @@ children:
       datatype: iri
       values:
       - type: branch
-        sourceAcronym: ELTER_CL
-        sourceName: eLTER Controlled Lists (ELTER_CL)
         termBaseIri: http://vocabs.lter-europe.net/elter_cl/10584
         termBaseLabel: type of data collected
+        vocabulary:
+          acronym: ELTER_CL
+          system: bioportal
+          name: eLTER Controlled Lists (ELTER_CL)
         termMaxDepth: 0
       actions:
       - action: move
         to: 0
         termIri: http://vocabs.lter-europe.net/elter_cl/10585
-        sourceServiceUri: http://vocabs.lter-europe.net/elter_cl/10584
-        sourceAcronym: ELTER_CL
+        vocabulary:
+          acronym: ELTER_CL
+          system: bioportal
+          serviceUri: http://vocabs.lter-europe.net/elter_cl/10584
       - action: move
         to: 1
         termIri: http://vocabs.lter-europe.net/EnvThes/21548
-        sourceServiceUri: http://vocabs.lter-europe.net/elter_cl/10584
-        sourceAcronym: ELTER_CL
+        vocabulary:
+          acronym: ELTER_CL
+          system: bioportal
+          serviceUri: http://vocabs.lter-europe.net/elter_cl/10584
       - action: move
         to: 2
         termIri: http://vocabs.lter-europe.net/EnvThes/21541
-        sourceServiceUri: http://vocabs.lter-europe.net/elter_cl/10584
-        sourceAcronym: ELTER_CL
+        vocabulary:
+          acronym: ELTER_CL
+          system: bioportal
+          serviceUri: http://vocabs.lter-europe.net/elter_cl/10584
       - action: move
         to: 3
         termIri: http://vocabs.lter-europe.net/EnvThes/21539
-        sourceServiceUri: http://vocabs.lter-europe.net/elter_cl/10584
-        sourceAcronym: ELTER_CL
+        vocabulary:
+          acronym: ELTER_CL
+          system: bioportal
+          serviceUri: http://vocabs.lter-europe.net/elter_cl/10584
       - action: move
         to: 4
         termIri: http://vocabs.lter-europe.net/elter_cl/10586
-        sourceServiceUri: http://vocabs.lter-europe.net/elter_cl/10584
-        sourceAcronym: ELTER_CL
+        vocabulary:
+          acronym: ELTER_CL
+          system: bioportal
+          serviceUri: http://vocabs.lter-europe.net/elter_cl/10584
       - action: move
         to: 5
         termIri: http://vocabs.lter-europe.net/elter_cl/10587
-        sourceServiceUri: http://vocabs.lter-europe.net/elter_cl/10584
-        sourceAcronym: ELTER_CL
+        vocabulary:
+          acronym: ELTER_CL
+          system: bioportal
+          serviceUri: http://vocabs.lter-europe.net/elter_cl/10584
       - action: move
         to: 6
         termIri: http://vocabs.lter-europe.net/EnvThes/20986
-        sourceServiceUri: http://vocabs.lter-europe.net/elter_cl/10584
-        sourceAcronym: ELTER_CL
+        vocabulary:
+          acronym: ELTER_CL
+          system: bioportal
+          serviceUri: http://vocabs.lter-europe.net/elter_cl/10584
       - action: move
         to: 7
         termIri: http://vocabs.lter-europe.net/elter_cl/10588
-        sourceServiceUri: http://vocabs.lter-europe.net/elter_cl/10584
-        sourceAcronym: ELTER_CL
+        vocabulary:
+          acronym: ELTER_CL
+          system: bioportal
+          serviceUri: http://vocabs.lter-europe.net/elter_cl/10584
       - action: move
         to: 8
         termIri: http://vocabs.lter-europe.net/elter_cl/10589
-        sourceServiceUri: http://vocabs.lter-europe.net/elter_cl/10584
-        sourceAcronym: ELTER_CL
+        vocabulary:
+          acronym: ELTER_CL
+          system: bioportal
+          serviceUri: http://vocabs.lter-europe.net/elter_cl/10584
       - action: move
         to: 9
         termIri: http://vocabs.lter-europe.net/EnvThes/21647
-        sourceServiceUri: http://vocabs.lter-europe.net/elter_cl/10584
-        sourceAcronym: ELTER_CL
+        vocabulary:
+          acronym: ELTER_CL
+          system: bioportal
+          serviceUri: http://vocabs.lter-europe.net/elter_cl/10584
       createdOn: '2022-10-05T04:42:55-07:00'
       createdBy: https://metadatacenter.org/users/1de50ba2-aac9-462d-8298-0c8cc0da0662
       modifiedOn: '2022-10-05T04:42:55-07:00'
@@ -941,100 +1085,140 @@ children:
       datatype: iri
       values:
       - type: branch
-        sourceAcronym: ELTER_CL
-        sourceName: eLTER Controlled Lists (ELTER_CL)
         termBaseIri: http://vocabs.lter-europe.net/elter_cl/10580
         termBaseLabel: biodiversity threats and pressures addressed
+        vocabulary:
+          acronym: ELTER_CL
+          system: bioportal
+          name: eLTER Controlled Lists (ELTER_CL)
         termMaxDepth: 0
       - type: branch
-        sourceAcronym: ELTER_CL
-        sourceName: undefined (ELTER_CL)
         termBaseIri: http://vocabs.lter-europe.net/elter_cl/10192
         termBaseLabel: generic answer option
+        vocabulary:
+          acronym: ELTER_CL
+          system: bioportal
+          name: undefined (ELTER_CL)
         termMaxDepth: 0
       actions:
       - action: move
         to: 0
         termIri: http://vocabs.lter-europe.net/EnvThes/20387
-        sourceServiceUri: http://vocabs.lter-europe.net/elter_cl/10580
-        sourceAcronym: ELTER_CL
+        vocabulary:
+          acronym: ELTER_CL
+          system: bioportal
+          serviceUri: http://vocabs.lter-europe.net/elter_cl/10580
       - action: move
         to: 0
         termIri: http://vocabs.lter-europe.net/EnvThes/22143
-        sourceServiceUri: http://vocabs.lter-europe.net/elter_cl/10580
-        sourceAcronym: ELTER_CL
+        vocabulary:
+          acronym: ELTER_CL
+          system: bioportal
+          serviceUri: http://vocabs.lter-europe.net/elter_cl/10580
       - action: move
         to: 1
         termIri: http://vocabs.lter-europe.net/EnvThes/30300
-        sourceServiceUri: http://vocabs.lter-europe.net/elter_cl/10580
-        sourceAcronym: ELTER_CL
+        vocabulary:
+          acronym: ELTER_CL
+          system: bioportal
+          serviceUri: http://vocabs.lter-europe.net/elter_cl/10580
       - action: move
         to: 3
         termIri: http://vocabs.lter-europe.net/EnvThes/20728
-        sourceServiceUri: http://vocabs.lter-europe.net/elter_cl/10580
-        sourceAcronym: ELTER_CL
+        vocabulary:
+          acronym: ELTER_CL
+          system: bioportal
+          serviceUri: http://vocabs.lter-europe.net/elter_cl/10580
       - action: move
         to: 3
         termIri: http://vocabs.lter-europe.net/elter_cl/10581
-        sourceServiceUri: http://vocabs.lter-europe.net/elter_cl/10580
-        sourceAcronym: ELTER_CL
+        vocabulary:
+          acronym: ELTER_CL
+          system: bioportal
+          serviceUri: http://vocabs.lter-europe.net/elter_cl/10580
       - action: move
         to: 4
         termIri: http://vocabs.lter-europe.net/elter_cl/10582
-        sourceServiceUri: http://vocabs.lter-europe.net/elter_cl/10580
-        sourceAcronym: ELTER_CL
+        vocabulary:
+          acronym: ELTER_CL
+          system: bioportal
+          serviceUri: http://vocabs.lter-europe.net/elter_cl/10580
       - action: move
         to: 2
         termIri: http://vocabs.lter-europe.net/elter_cl/10581
-        sourceServiceUri: http://vocabs.lter-europe.net/elter_cl/10580
-        sourceAcronym: ELTER_CL
+        vocabulary:
+          acronym: ELTER_CL
+          system: bioportal
+          serviceUri: http://vocabs.lter-europe.net/elter_cl/10580
       - action: move
         to: 4
         termIri: http://vocabs.lter-europe.net/EnvThes/20728
-        sourceServiceUri: http://vocabs.lter-europe.net/elter_cl/10580
-        sourceAcronym: ELTER_CL
+        vocabulary:
+          acronym: ELTER_CL
+          system: bioportal
+          serviceUri: http://vocabs.lter-europe.net/elter_cl/10580
       - action: move
         to: 6
         termIri: http://vocabs.lter-europe.net/EnvThes/20383
-        sourceServiceUri: http://vocabs.lter-europe.net/elter_cl/10580
-        sourceAcronym: ELTER_CL
+        vocabulary:
+          acronym: ELTER_CL
+          system: bioportal
+          serviceUri: http://vocabs.lter-europe.net/elter_cl/10580
       - action: move
         to: 6
         termIri: http://vocabs.lter-europe.net/EnvThes/21126
-        sourceServiceUri: http://vocabs.lter-europe.net/elter_cl/10580
-        sourceAcronym: ELTER_CL
+        vocabulary:
+          acronym: ELTER_CL
+          system: bioportal
+          serviceUri: http://vocabs.lter-europe.net/elter_cl/10580
       - action: delete
         termIri: http://vocabs.lter-europe.net/elter_cl/10595
-        sourceServiceUri: http://vocabs.lter-europe.net/elter_cl/10192
-        sourceAcronym: ELTER_CL
+        vocabulary:
+          acronym: ELTER_CL
+          system: bioportal
+          serviceUri: http://vocabs.lter-europe.net/elter_cl/10192
       - action: delete
         termIri: http://vocabs.lter-europe.net/elter_cl/10193
-        sourceServiceUri: http://vocabs.lter-europe.net/elter_cl/10192
-        sourceAcronym: ELTER_CL
+        vocabulary:
+          acronym: ELTER_CL
+          system: bioportal
+          serviceUri: http://vocabs.lter-europe.net/elter_cl/10192
       - action: delete
         termIri: http://vocabs.lter-europe.net/elter_cl/10194
-        sourceServiceUri: http://vocabs.lter-europe.net/elter_cl/10192
-        sourceAcronym: ELTER_CL
+        vocabulary:
+          acronym: ELTER_CL
+          system: bioportal
+          serviceUri: http://vocabs.lter-europe.net/elter_cl/10192
       - action: delete
         termIri: http://vocabs.lter-europe.net/elter_cl/10227
-        sourceServiceUri: http://vocabs.lter-europe.net/elter_cl/10192
-        sourceAcronym: ELTER_CL
+        vocabulary:
+          acronym: ELTER_CL
+          system: bioportal
+          serviceUri: http://vocabs.lter-europe.net/elter_cl/10192
       - action: delete
         termIri: http://vocabs.lter-europe.net/elter_cl/10469
-        sourceServiceUri: http://vocabs.lter-europe.net/elter_cl/10192
-        sourceAcronym: ELTER_CL
+        vocabulary:
+          acronym: ELTER_CL
+          system: bioportal
+          serviceUri: http://vocabs.lter-europe.net/elter_cl/10192
       - action: delete
         termIri: http://vocabs.lter-europe.net/elter_cl/10594
-        sourceServiceUri: http://vocabs.lter-europe.net/elter_cl/10192
-        sourceAcronym: ELTER_CL
+        vocabulary:
+          acronym: ELTER_CL
+          system: bioportal
+          serviceUri: http://vocabs.lter-europe.net/elter_cl/10192
       - action: delete
         termIri: http://vocabs.lter-europe.net/elter_cl/10196
-        sourceServiceUri: http://vocabs.lter-europe.net/elter_cl/10192
-        sourceAcronym: ELTER_CL
+        vocabulary:
+          acronym: ELTER_CL
+          system: bioportal
+          serviceUri: http://vocabs.lter-europe.net/elter_cl/10192
       - action: delete
         termIri: http://vocabs.lter-europe.net/elter_cl/10197
-        sourceServiceUri: http://vocabs.lter-europe.net/elter_cl/10192
-        sourceAcronym: ELTER_CL
+        vocabulary:
+          acronym: ELTER_CL
+          system: bioportal
+          serviceUri: http://vocabs.lter-europe.net/elter_cl/10192
       createdOn: '2022-10-05T04:44:46-07:00'
       createdBy: https://metadatacenter.org/users/1de50ba2-aac9-462d-8298-0c8cc0da0662
       modifiedOn: '2022-10-05T04:44:46-07:00'
@@ -1064,45 +1248,63 @@ children:
     datatype: iri
     values:
     - type: branch
-      sourceAcronym: ELTER_CL
-      sourceName: eLTER Controlled Lists (ELTER_CL)
       termBaseIri: http://vocabs.lter-europe.net/elter_cl/10192
       termBaseLabel: generic answer option
+      vocabulary:
+        acronym: ELTER_CL
+        system: bioportal
+        name: eLTER Controlled Lists (ELTER_CL)
       termMaxDepth: 0
     actions:
     - action: delete
       termIri: http://vocabs.lter-europe.net/elter_cl/10595
-      sourceServiceUri: http://vocabs.lter-europe.net/elter_cl/10192
-      sourceAcronym: ELTER_CL
+      vocabulary:
+        acronym: ELTER_CL
+        system: bioportal
+        serviceUri: http://vocabs.lter-europe.net/elter_cl/10192
     - action: delete
       termIri: http://vocabs.lter-europe.net/elter_cl/10194
-      sourceServiceUri: http://vocabs.lter-europe.net/elter_cl/10192
-      sourceAcronym: ELTER_CL
+      vocabulary:
+        acronym: ELTER_CL
+        system: bioportal
+        serviceUri: http://vocabs.lter-europe.net/elter_cl/10192
     - action: delete
       termIri: http://vocabs.lter-europe.net/elter_cl/10227
-      sourceServiceUri: http://vocabs.lter-europe.net/elter_cl/10192
-      sourceAcronym: ELTER_CL
+      vocabulary:
+        acronym: ELTER_CL
+        system: bioportal
+        serviceUri: http://vocabs.lter-europe.net/elter_cl/10192
     - action: delete
       termIri: http://vocabs.lter-europe.net/elter_cl/10469
-      sourceServiceUri: http://vocabs.lter-europe.net/elter_cl/10192
-      sourceAcronym: ELTER_CL
+      vocabulary:
+        acronym: ELTER_CL
+        system: bioportal
+        serviceUri: http://vocabs.lter-europe.net/elter_cl/10192
     - action: delete
       termIri: http://vocabs.lter-europe.net/elter_cl/10195
-      sourceServiceUri: http://vocabs.lter-europe.net/elter_cl/10192
-      sourceAcronym: ELTER_CL
+      vocabulary:
+        acronym: ELTER_CL
+        system: bioportal
+        serviceUri: http://vocabs.lter-europe.net/elter_cl/10192
     - action: delete
       termIri: http://vocabs.lter-europe.net/elter_cl/10594
-      sourceServiceUri: http://vocabs.lter-europe.net/elter_cl/10192
-      sourceAcronym: ELTER_CL
+      vocabulary:
+        acronym: ELTER_CL
+        system: bioportal
+        serviceUri: http://vocabs.lter-europe.net/elter_cl/10192
     - action: delete
       termIri: http://vocabs.lter-europe.net/elter_cl/10196
-      sourceServiceUri: http://vocabs.lter-europe.net/elter_cl/10192
-      sourceAcronym: ELTER_CL
+      vocabulary:
+        acronym: ELTER_CL
+        system: bioportal
+        serviceUri: http://vocabs.lter-europe.net/elter_cl/10192
     - action: move
       to: 0
       termIri: http://vocabs.lter-europe.net/elter_cl/10197
-      sourceServiceUri: http://vocabs.lter-europe.net/elter_cl/10192
-      sourceAcronym: ELTER_CL
+      vocabulary:
+        acronym: ELTER_CL
+        system: bioportal
+        serviceUri: http://vocabs.lter-europe.net/elter_cl/10192
     createdOn: '2022-10-05T05:07:30-07:00'
     createdBy: https://metadatacenter.org/users/1de50ba2-aac9-462d-8298-0c8cc0da0662
     modifiedOn: '2022-10-05T05:07:30-07:00'
@@ -1232,9 +1434,11 @@ children:
     datatype: iri
     values:
     - type: term
-      sourceAcronym: ELTER_CL
       termIri: http://vocabs.lter-europe.net/elter_cl/10591
       termLabel: geographical scope
+      vocabulary:
+        acronym: ELTER_CL
+        system: bioportal
     createdOn: '2022-10-05T05:05:21-07:00'
     createdBy: https://metadatacenter.org/users/1de50ba2-aac9-462d-8298-0c8cc0da0662
     modifiedOn: '2022-10-05T05:05:21-07:00'
@@ -1251,9 +1455,11 @@ children:
     datatype: iri
     values:
     - type: term
-      sourceAcronym: NCIT
       termIri: http://ncicb.nci.nih.gov/xml/owl/EVS/Thesaurus.owl#C20108
       termLabel: Country Code
+      vocabulary:
+        acronym: NCIT
+        system: bioportal
     createdOn: '2022-10-05T05:05:21-07:00'
     createdBy: https://metadatacenter.org/users/1de50ba2-aac9-462d-8298-0c8cc0da0662
     modifiedOn: '2022-10-05T05:05:21-07:00'
@@ -1268,10 +1474,12 @@ children:
     datatype: iri
     values:
     - type: branch
-      sourceAcronym: ELTER_CL
-      sourceName: undefined (ELTER_CL)
       termBaseIri: http://vocabs.lter-europe.net/elter_cl/10546
       termBaseLabel: Bio-geographical Region
+      vocabulary:
+        acronym: ELTER_CL
+        system: bioportal
+        name: undefined (ELTER_CL)
       termMaxDepth: 0
     createdOn: '2022-10-05T05:05:21-07:00'
     createdBy: https://metadatacenter.org/users/1de50ba2-aac9-462d-8298-0c8cc0da0662
@@ -1310,41 +1518,57 @@ children:
     datatype: iri
     values:
     - type: branch
-      sourceAcronym: ELTER_CL
-      sourceName: eLTER Controlled Lists (ELTER_CL)
       termBaseIri: http://vocabs.lter-europe.net/elter_cl/10192
       termBaseLabel: generic answer option
+      vocabulary:
+        acronym: ELTER_CL
+        system: bioportal
+        name: eLTER Controlled Lists (ELTER_CL)
       termMaxDepth: 0
     actions:
     - action: delete
       termIri: http://vocabs.lter-europe.net/elter_cl/10194
-      sourceServiceUri: http://vocabs.lter-europe.net/elter_cl/10192
-      sourceAcronym: ELTER_CL
+      vocabulary:
+        acronym: ELTER_CL
+        system: bioportal
+        serviceUri: http://vocabs.lter-europe.net/elter_cl/10192
     - action: delete
       termIri: http://vocabs.lter-europe.net/elter_cl/10227
-      sourceServiceUri: http://vocabs.lter-europe.net/elter_cl/10192
-      sourceAcronym: ELTER_CL
+      vocabulary:
+        acronym: ELTER_CL
+        system: bioportal
+        serviceUri: http://vocabs.lter-europe.net/elter_cl/10192
     - action: delete
       termIri: http://vocabs.lter-europe.net/elter_cl/10469
-      sourceServiceUri: http://vocabs.lter-europe.net/elter_cl/10192
-      sourceAcronym: ELTER_CL
+      vocabulary:
+        acronym: ELTER_CL
+        system: bioportal
+        serviceUri: http://vocabs.lter-europe.net/elter_cl/10192
     - action: delete
       termIri: http://vocabs.lter-europe.net/elter_cl/10195
-      sourceServiceUri: http://vocabs.lter-europe.net/elter_cl/10192
-      sourceAcronym: ELTER_CL
+      vocabulary:
+        acronym: ELTER_CL
+        system: bioportal
+        serviceUri: http://vocabs.lter-europe.net/elter_cl/10192
     - action: delete
       termIri: http://vocabs.lter-europe.net/elter_cl/10196
-      sourceServiceUri: http://vocabs.lter-europe.net/elter_cl/10192
-      sourceAcronym: ELTER_CL
+      vocabulary:
+        acronym: ELTER_CL
+        system: bioportal
+        serviceUri: http://vocabs.lter-europe.net/elter_cl/10192
     - action: delete
       termIri: http://vocabs.lter-europe.net/elter_cl/10197
-      sourceServiceUri: http://vocabs.lter-europe.net/elter_cl/10192
-      sourceAcronym: ELTER_CL
+      vocabulary:
+        acronym: ELTER_CL
+        system: bioportal
+        serviceUri: http://vocabs.lter-europe.net/elter_cl/10192
     - action: move
       to: 0
       termIri: http://vocabs.lter-europe.net/elter_cl/10594
-      sourceServiceUri: http://vocabs.lter-europe.net/elter_cl/10192
-      sourceAcronym: ELTER_CL
+      vocabulary:
+        acronym: ELTER_CL
+        system: bioportal
+        serviceUri: http://vocabs.lter-europe.net/elter_cl/10192
     createdOn: '2022-10-05T05:05:21-07:00'
     createdBy: https://metadatacenter.org/users/1de50ba2-aac9-462d-8298-0c8cc0da0662
     modifiedOn: '2022-10-05T05:05:21-07:00'
@@ -1392,17 +1616,21 @@ children:
     datatype: iri
     values:
     - type: branch
-      sourceAcronym: ELTER_CL
-      sourceName: undefined (ELTER_CL)
       termBaseIri: http://vocabs.lter-europe.net/elter_cl/10596
       termBaseLabel: habitat classification authority
+      vocabulary:
+        acronym: ELTER_CL
+        system: bioportal
+        name: undefined (ELTER_CL)
       termMaxDepth: 0
     actions:
     - action: move
       to: 0
       termIri: http://vocabs.lter-europe.net/elter_cl/10599
-      sourceServiceUri: http://vocabs.lter-europe.net/elter_cl/10596
-      sourceAcronym: ELTER_CL
+      vocabulary:
+        acronym: ELTER_CL
+        system: bioportal
+        serviceUri: http://vocabs.lter-europe.net/elter_cl/10596
     createdOn: '2022-10-05T05:05:21-07:00'
     createdBy: https://metadatacenter.org/users/1de50ba2-aac9-462d-8298-0c8cc0da0662
     modifiedOn: '2022-10-05T05:05:21-07:00'
@@ -1527,10 +1755,12 @@ children:
     datatype: iri
     values:
     - type: branch
-      sourceAcronym: ELTER_CL
-      sourceName: undefined (ELTER_CL)
       termBaseIri: http://vocabs.lter-europe.net/elter_cl/10601
       termBaseLabel: experimental design
+      vocabulary:
+        acronym: ELTER_CL
+        system: bioportal
+        name: undefined (ELTER_CL)
       termMaxDepth: 0
     createdOn: '2022-10-05T05:00:25-07:00'
     createdBy: https://metadatacenter.org/users/1de50ba2-aac9-462d-8298-0c8cc0da0662
@@ -1558,55 +1788,77 @@ children:
       datatype: iri
       values:
       - type: branch
-        sourceAcronym: ELTER_CL
-        sourceName: undefined (ELTER_CL)
         termBaseIri: http://vocabs.lter-europe.net/elter_cl/10605
         termBaseLabel: site selection
+        vocabulary:
+          acronym: ELTER_CL
+          system: bioportal
+          name: undefined (ELTER_CL)
         termMaxDepth: 0
       - type: branch
-        sourceAcronym: ELTER_CL
-        sourceName: undefined (ELTER_CL)
         termBaseIri: http://vocabs.lter-europe.net/elter_cl/10192
         termBaseLabel: generic answer option
+        vocabulary:
+          acronym: ELTER_CL
+          system: bioportal
+          name: undefined (ELTER_CL)
         termMaxDepth: 0
       actions:
       - action: delete
         termIri: http://vocabs.lter-europe.net/elter_cl/10595
-        sourceServiceUri: http://vocabs.lter-europe.net/elter_cl/10192
-        sourceAcronym: ELTER_CL
+        vocabulary:
+          acronym: ELTER_CL
+          system: bioportal
+          serviceUri: http://vocabs.lter-europe.net/elter_cl/10192
       - action: delete
         termIri: http://vocabs.lter-europe.net/elter_cl/10193
-        sourceServiceUri: http://vocabs.lter-europe.net/elter_cl/10192
-        sourceAcronym: ELTER_CL
+        vocabulary:
+          acronym: ELTER_CL
+          system: bioportal
+          serviceUri: http://vocabs.lter-europe.net/elter_cl/10192
       - action: delete
         termIri: http://vocabs.lter-europe.net/elter_cl/10194
-        sourceServiceUri: http://vocabs.lter-europe.net/elter_cl/10192
-        sourceAcronym: ELTER_CL
+        vocabulary:
+          acronym: ELTER_CL
+          system: bioportal
+          serviceUri: http://vocabs.lter-europe.net/elter_cl/10192
       - action: delete
         termIri: http://vocabs.lter-europe.net/elter_cl/10227
-        sourceServiceUri: http://vocabs.lter-europe.net/elter_cl/10192
-        sourceAcronym: ELTER_CL
+        vocabulary:
+          acronym: ELTER_CL
+          system: bioportal
+          serviceUri: http://vocabs.lter-europe.net/elter_cl/10192
       - action: delete
         termIri: http://vocabs.lter-europe.net/elter_cl/10469
-        sourceServiceUri: http://vocabs.lter-europe.net/elter_cl/10192
-        sourceAcronym: ELTER_CL
+        vocabulary:
+          acronym: ELTER_CL
+          system: bioportal
+          serviceUri: http://vocabs.lter-europe.net/elter_cl/10192
       - action: delete
         termIri: http://vocabs.lter-europe.net/elter_cl/10196
-        sourceServiceUri: http://vocabs.lter-europe.net/elter_cl/10192
-        sourceAcronym: ELTER_CL
+        vocabulary:
+          acronym: ELTER_CL
+          system: bioportal
+          serviceUri: http://vocabs.lter-europe.net/elter_cl/10192
       - action: delete
         termIri: http://vocabs.lter-europe.net/elter_cl/10197
-        sourceServiceUri: http://vocabs.lter-europe.net/elter_cl/10192
-        sourceAcronym: ELTER_CL
+        vocabulary:
+          acronym: ELTER_CL
+          system: bioportal
+          serviceUri: http://vocabs.lter-europe.net/elter_cl/10192
       - action: move
         to: 6
         termIri: http://vocabs.lter-europe.net/elter_cl/10195
-        sourceServiceUri: http://vocabs.lter-europe.net/elter_cl/10192
-        sourceAcronym: ELTER_CL
+        vocabulary:
+          acronym: ELTER_CL
+          system: bioportal
+          serviceUri: http://vocabs.lter-europe.net/elter_cl/10192
       - action: delete
         termIri: http://vocabs.lter-europe.net/elter_cl/10594
-        sourceServiceUri: http://vocabs.lter-europe.net/elter_cl/10192
-        sourceAcronym: ELTER_CL
+        vocabulary:
+          acronym: ELTER_CL
+          system: bioportal
+          serviceUri: http://vocabs.lter-europe.net/elter_cl/10192
       createdOn: '2022-10-05T04:42:10-07:00'
       createdBy: https://metadatacenter.org/users/1de50ba2-aac9-462d-8298-0c8cc0da0662
       modifiedOn: '2022-10-05T04:42:10-07:00'
@@ -1669,49 +1921,69 @@ children:
     datatype: iri
     values:
     - type: branch
-      sourceAcronym: ELTER_CL
-      sourceName: undefined (ELTER_CL)
       termBaseIri: http://vocabs.lter-europe.net/elter_cl/10192
       termBaseLabel: generic answer option
+      vocabulary:
+        acronym: ELTER_CL
+        system: bioportal
+        name: undefined (ELTER_CL)
       termMaxDepth: 0
     actions:
     - action: delete
       termIri: http://purl.org/zonmw/generic/10100
-      sourceServiceUri: template
-      sourceAcronym: ZONMW-GENERIC
+      vocabulary:
+        acronym: ZONMW-GENERIC
+        system: bioportal
+        serviceUri: template
     - action: delete
       termIri: http://purl.org/zonmw/generic/10101
-      sourceServiceUri: template
-      sourceAcronym: ZONMW-GENERIC
+      vocabulary:
+        acronym: ZONMW-GENERIC
+        system: bioportal
+        serviceUri: template
     - action: delete
       termIri: http://vocabs.lter-europe.net/elter_cl/10595
-      sourceServiceUri: http://vocabs.lter-europe.net/elter_cl/10192
-      sourceAcronym: ELTER_CL
+      vocabulary:
+        acronym: ELTER_CL
+        system: bioportal
+        serviceUri: http://vocabs.lter-europe.net/elter_cl/10192
     - action: delete
       termIri: http://vocabs.lter-europe.net/elter_cl/10194
-      sourceServiceUri: http://vocabs.lter-europe.net/elter_cl/10192
-      sourceAcronym: ELTER_CL
+      vocabulary:
+        acronym: ELTER_CL
+        system: bioportal
+        serviceUri: http://vocabs.lter-europe.net/elter_cl/10192
     - action: delete
       termIri: http://vocabs.lter-europe.net/elter_cl/10227
-      sourceServiceUri: http://vocabs.lter-europe.net/elter_cl/10192
-      sourceAcronym: ELTER_CL
+      vocabulary:
+        acronym: ELTER_CL
+        system: bioportal
+        serviceUri: http://vocabs.lter-europe.net/elter_cl/10192
     - action: delete
       termIri: http://vocabs.lter-europe.net/elter_cl/10469
-      sourceServiceUri: http://vocabs.lter-europe.net/elter_cl/10192
-      sourceAcronym: ELTER_CL
+      vocabulary:
+        acronym: ELTER_CL
+        system: bioportal
+        serviceUri: http://vocabs.lter-europe.net/elter_cl/10192
     - action: delete
       termIri: http://vocabs.lter-europe.net/elter_cl/10195
-      sourceServiceUri: http://vocabs.lter-europe.net/elter_cl/10192
-      sourceAcronym: ELTER_CL
+      vocabulary:
+        acronym: ELTER_CL
+        system: bioportal
+        serviceUri: http://vocabs.lter-europe.net/elter_cl/10192
     - action: delete
       termIri: http://vocabs.lter-europe.net/elter_cl/10594
-      sourceServiceUri: http://vocabs.lter-europe.net/elter_cl/10192
-      sourceAcronym: ELTER_CL
+      vocabulary:
+        acronym: ELTER_CL
+        system: bioportal
+        serviceUri: http://vocabs.lter-europe.net/elter_cl/10192
     - action: move
       to: 0
       termIri: http://vocabs.lter-europe.net/elter_cl/10197
-      sourceServiceUri: http://vocabs.lter-europe.net/elter_cl/10192
-      sourceAcronym: ELTER_CL
+      vocabulary:
+        acronym: ELTER_CL
+        system: bioportal
+        serviceUri: http://vocabs.lter-europe.net/elter_cl/10192
     createdOn: '2022-10-05T05:00:25-07:00'
     createdBy: https://metadatacenter.org/users/1de50ba2-aac9-462d-8298-0c8cc0da0662
     modifiedOn: '2022-10-05T05:00:25-07:00'
@@ -1771,40 +2043,56 @@ children:
       datatype: iri
       values:
       - type: branch
-        sourceAcronym: ELTER_CL
-        sourceName: undefined (ELTER_CL)
         termBaseIri: http://vocabs.lter-europe.net/elter_cl/10192
         termBaseLabel: generic answer option
+        vocabulary:
+          acronym: ELTER_CL
+          system: bioportal
+          name: undefined (ELTER_CL)
         termMaxDepth: 0
       actions:
       - action: delete
         termIri: http://vocabs.lter-europe.net/elter_cl/10595
-        sourceServiceUri: http://vocabs.lter-europe.net/elter_cl/10192
-        sourceAcronym: ELTER_CL
+        vocabulary:
+          acronym: ELTER_CL
+          system: bioportal
+          serviceUri: http://vocabs.lter-europe.net/elter_cl/10192
       - action: delete
         termIri: http://vocabs.lter-europe.net/elter_cl/10194
-        sourceServiceUri: http://vocabs.lter-europe.net/elter_cl/10192
-        sourceAcronym: ELTER_CL
+        vocabulary:
+          acronym: ELTER_CL
+          system: bioportal
+          serviceUri: http://vocabs.lter-europe.net/elter_cl/10192
       - action: delete
         termIri: http://vocabs.lter-europe.net/elter_cl/10227
-        sourceServiceUri: http://vocabs.lter-europe.net/elter_cl/10192
-        sourceAcronym: ELTER_CL
+        vocabulary:
+          acronym: ELTER_CL
+          system: bioportal
+          serviceUri: http://vocabs.lter-europe.net/elter_cl/10192
       - action: delete
         termIri: http://vocabs.lter-europe.net/elter_cl/10469
-        sourceServiceUri: http://vocabs.lter-europe.net/elter_cl/10192
-        sourceAcronym: ELTER_CL
+        vocabulary:
+          acronym: ELTER_CL
+          system: bioportal
+          serviceUri: http://vocabs.lter-europe.net/elter_cl/10192
       - action: delete
         termIri: http://vocabs.lter-europe.net/elter_cl/10195
-        sourceServiceUri: http://vocabs.lter-europe.net/elter_cl/10192
-        sourceAcronym: ELTER_CL
+        vocabulary:
+          acronym: ELTER_CL
+          system: bioportal
+          serviceUri: http://vocabs.lter-europe.net/elter_cl/10192
       - action: delete
         termIri: http://vocabs.lter-europe.net/elter_cl/10594
-        sourceServiceUri: http://vocabs.lter-europe.net/elter_cl/10192
-        sourceAcronym: ELTER_CL
+        vocabulary:
+          acronym: ELTER_CL
+          system: bioportal
+          serviceUri: http://vocabs.lter-europe.net/elter_cl/10192
       - action: delete
         termIri: http://vocabs.lter-europe.net/elter_cl/10196
-        sourceServiceUri: http://vocabs.lter-europe.net/elter_cl/10192
-        sourceAcronym: ELTER_CL
+        vocabulary:
+          acronym: ELTER_CL
+          system: bioportal
+          serviceUri: http://vocabs.lter-europe.net/elter_cl/10192
       createdOn: '2022-10-05T04:59:48-07:00'
       createdBy: https://metadatacenter.org/users/1de50ba2-aac9-462d-8298-0c8cc0da0662
       modifiedOn: '2022-10-05T04:59:48-07:00'

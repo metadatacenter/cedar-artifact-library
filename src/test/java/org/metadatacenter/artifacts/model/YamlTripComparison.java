@@ -54,7 +54,9 @@ final class YamlTripComparison
      * moving legacy {@code _ui.temporalGranularity} and {@code _ui.timezoneEnabled} into
      * {@code _valueConstraints} with the same values.
      */
-    TEMPORAL_RULES("temporalRules");
+    TEMPORAL_RULES("temporalRules"),
+    /** A legacy JSON constraint with no system acquires the explicit YAML BioPortal default. */
+    VOCABULARY_SYSTEM("vocabularySystem");
 
     private final String key;
 
@@ -178,6 +180,12 @@ final class YamlTripComparison
     @Nullable ObjectNode fieldViaYaml, List<String> at, @Nullable JsonNode direct, @Nullable JsonNode viaYaml)
   {
     String key = at.get(at.size() - 1);
+    if (direct == null && viaYaml != null && "bioportal".equals(viaYaml.textValue())
+        && (endsWith(at, "_valueConstraints", "ontologies", "*", "sourceSystem")
+          || endsWith(at, "_valueConstraints", "branches", "*", "sourceSystem")
+          || (endsWith(at, "_valueConstraints", "classes", "*", "sourceSystem")
+            && "OntologyClass".equals(parent.path("type").textValue()))))
+      return Optional.of(Family.VOCABULARY_SYSTEM);
     if (parent.has("$schema") && (key.equals("title") || key.equals("description")) && isText(direct) && isText(viaYaml))
       return Optional.of(Family.SCHEMA_TEXT);
     if (endsWith(at, "_ui", "propertyLabels", "*") || endsWith(at, "_ui", "propertyDescriptions", "*"))

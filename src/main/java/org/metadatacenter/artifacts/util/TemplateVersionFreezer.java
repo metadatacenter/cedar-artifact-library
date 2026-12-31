@@ -52,6 +52,7 @@ public final class TemplateVersionFreezer {
     for (String group : java.util.List.of("ontologies", "branches", "classes")) {
       for (JsonNode node : valueConstraints.path(group)) {
         if (!(node instanceof ObjectNode entry)) continue;
+        if (group.equals("classes") && isUnpinned(entry) && listed(entry)) continue;
         String system = sourceSystem(entry);
         String acronym = textValue(entry, switch (group) {
           case "classes" -> "source";
@@ -81,8 +82,7 @@ public final class TemplateVersionFreezer {
     freezeEntries(valueConstraints.get("branches"),
         e -> textValue(e, "acronym").flatMap(a -> resolver.currentVersionByAcronym(sourceSystem(e), a)));
     freezeEntries(valueConstraints.get("classes"),
-        e -> ControlledTermVersionFreezer.definedByTheList(classSourceSystem(e),
-            textValue(e, "source").orElse(""), e.hasNonNull("iri")) ? Optional.empty()
+        e -> listed(e) ? Optional.empty()
             : ControlledTermVersionFreezer.currentClassVersion(classSourceSystem(e),
                 textValue(e, "source").orElse(""), classUri(e), resolver));
   }
@@ -153,6 +153,11 @@ public final class TemplateVersionFreezer {
     JsonNode node = entry.get(field);
     return node != null && node.isTextual() && !TextPolicy.isBlank(node.asText())
         ? Optional.of(node.asText()) : Optional.empty();
+  }
+
+  private static boolean listed(ObjectNode entry) {
+    return ControlledTermVersionFreezer.definedByTheList(classSourceSystem(entry),
+        "Value".equalsIgnoreCase(entry.path("type").asText()), entry.hasNonNull("iri"));
   }
 
   /** A stated source system that is not text selects no source, so it is not read as the default one. */

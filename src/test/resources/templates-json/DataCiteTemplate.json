@@ -683,13 +683,15 @@
                 "source" : "PATEL",
                 "label" : "Personal",
                 "prefLabel" : "Personal",
-                "type" : "OntologyClass"
+                "type" : "OntologyClass",
+                "sourceSystem" : "bioportal"
               }, {
                 "uri" : "http://www.w3.org/2006/vcard/ns#Organizational",
                 "source" : "VIVO",
                 "label" : "Organizational",
                 "prefLabel" : "Organizational",
-                "type" : "OntologyClass"
+                "type" : "OntologyClass",
+                "sourceSystem" : "bioportal"
               } ],
               "branches" : [ ],
               "requiredValue" : false
@@ -1893,7 +1895,8 @@
                 "source" : "DATACITE V4.4 (DATACITE-VOCAB)",
                 "acronym" : "DATACITE-VOCAB",
                 "name" : "Title Type",
-                "maxDepth" : 0
+                "maxDepth" : 0,
+                "sourceSystem" : "bioportal"
               } ],
               "requiredValue" : false
             },
@@ -2932,13 +2935,15 @@
                 "source" : "PATEL",
                 "label" : "Personal",
                 "prefLabel" : "Personal",
-                "type" : "OntologyClass"
+                "type" : "OntologyClass",
+                "sourceSystem" : "bioportal"
               }, {
                 "uri" : "http://www.w3.org/2006/vcard/ns#Organizational",
                 "source" : "VIVO",
                 "label" : "Organizational",
                 "prefLabel" : "Organizational",
-                "type" : "OntologyClass"
+                "type" : "OntologyClass",
+                "sourceSystem" : "bioportal"
               } ],
               "branches" : [ ],
               "requiredValue" : false
@@ -3196,7 +3201,8 @@
                 "source" : "undefined (DATACITE-VOCAB)",
                 "acronym" : "DATACITE-VOCAB",
                 "name" : "Contributor Type",
-                "maxDepth" : 0
+                "maxDepth" : 0,
+                "sourceSystem" : "bioportal"
               } ],
               "requiredValue" : false
             },
@@ -4258,7 +4264,8 @@
                 "source" : "undefined (DATACITE-VOCAB)",
                 "acronym" : "DATACITE-VOCAB",
                 "name" : "Date Type",
-                "maxDepth" : 0
+                "maxDepth" : 0,
+                "sourceSystem" : "bioportal"
               } ],
               "requiredValue" : false
             },
@@ -4453,7 +4460,8 @@
           "uri" : "https://data.bioontology.org/ontologies/ISO639-1",
           "acronym" : "ISO639-1",
           "name" : "ISO 639-1: Codes for the Representation of Names of Languages - Part 1: Two-letter codes for languages",
-          "numTerms" : 2
+          "numTerms" : 2,
+          "sourceSystem" : "bioportal"
         } ],
         "valueSets" : [ ],
         "classes" : [ ],
@@ -5042,7 +5050,8 @@
                 "source" : "DATACITE V4.4 (DATACITE-VOCAB)",
                 "acronym" : "DATACITE-VOCAB",
                 "name" : "Related Identifier Type",
-                "maxDepth" : 0
+                "maxDepth" : 0,
+                "sourceSystem" : "bioportal"
               } ],
               "requiredValue" : false
             },
@@ -5151,7 +5160,8 @@
                 "source" : "undefined (DATACITE-VOCAB)",
                 "acronym" : "DATACITE-VOCAB",
                 "name" : "Relation Type",
-                "maxDepth" : 0
+                "maxDepth" : 0,
+                "sourceSystem" : "bioportal"
               } ],
               "requiredValue" : false
             },
@@ -5507,7 +5517,8 @@
                 "source" : "undefined (DATACITE-VOCAB)",
                 "acronym" : "DATACITE-VOCAB",
                 "name" : "Resource Type General",
-                "maxDepth" : 0
+                "maxDepth" : 0,
+                "sourceSystem" : "bioportal"
               } ],
               "requiredValue" : false
             },
@@ -6601,7 +6612,8 @@
                 "source" : "undefined (DATACITE-VOCAB)",
                 "acronym" : "DATACITE-VOCAB",
                 "name" : "Description Type",
-                "maxDepth" : 0
+                "maxDepth" : 0,
+                "sourceSystem" : "bioportal"
               } ],
               "requiredValue" : false
             },
@@ -7917,25 +7929,29 @@
                 "source" : "FDC-GDMT",
                 "label" : "GRID",
                 "prefLabel" : "GRID",
-                "type" : "OntologyClass"
+                "type" : "OntologyClass",
+                "sourceSystem" : "bioportal"
               }, {
                 "uri" : "http://id.loc.gov/ontologies/bibframe/Isni",
                 "source" : "BIBFRAME",
                 "label" : "ISNI",
                 "prefLabel" : "ISNI",
-                "type" : "OntologyClass"
+                "type" : "OntologyClass",
+                "sourceSystem" : "bioportal"
               }, {
                 "uri" : "http://purl.obolibrary.org/obo/BE_ROR",
                 "source" : "BE",
                 "label" : "ROR",
                 "prefLabel" : "ROR",
-                "type" : "OntologyClass"
+                "type" : "OntologyClass",
+                "sourceSystem" : "bioportal"
               }, {
                 "uri" : "http://ncicb.nci.nih.gov/xml/owl/EVS/Thesaurus.owl#C17649",
                 "source" : "NCIT",
                 "label" : "Other",
                 "prefLabel" : "Other",
-                "type" : "OntologyClass"
+                "type" : "OntologyClass",
+                "sourceSystem" : "bioportal"
               } ],
               "branches" : [ ],
               "requiredValue" : false
@@ -8599,7 +8615,8 @@
                 "source" : "DATACITE V4.4 (DATACITE-VOCAB)",
                 "acronym" : "DATACITE-VOCAB",
                 "name" : "Resource Type General",
-                "maxDepth" : 0
+                "maxDepth" : 0,
+                "sourceSystem" : "bioportal"
               } ],
               "requiredValue" : false
             },
@@ -8708,7 +8725,8 @@
                 "source" : "undefined (DATACITE-VOCAB)",
                 "acronym" : "DATACITE-VOCAB",
                 "name" : "Relation Type",
-                "maxDepth" : 0
+                "maxDepth" : 0,
+                "sourceSystem" : "bioportal"
               } ],
               "requiredValue" : false
             },
@@ -8891,7 +8909,8 @@
                 "source" : "DATACITE V4.4 (DATACITE-VOCAB)",
                 "acronym" : "DATACITE-VOCAB",
                 "name" : "Related Identifier Type",
-                "maxDepth" : 0
+                "maxDepth" : 0,
+                "sourceSystem" : "bioportal"
               } ],
               "requiredValue" : false
             },
@@ -9437,13 +9456,15 @@
                       "source" : "PATEL",
                       "label" : "Personal",
                       "prefLabel" : "Personal",
-                      "type" : "OntologyClass"
+                      "type" : "OntologyClass",
+                      "sourceSystem" : "bioportal"
                     }, {
                       "uri" : "http://www.w3.org/2006/vcard/ns#Organizational",
                       "source" : "VIVO",
                       "label" : "Organizational",
                       "prefLabel" : "Organizational",
-                      "type" : "OntologyClass"
+                      "type" : "OntologyClass",
+                      "sourceSystem" : "bioportal"
                     } ],
                     "branches" : [ ],
                     "requiredValue" : false
@@ -9898,7 +9919,8 @@
                       "source" : "DATACITE V4.4 (DATACITE-VOCAB)",
                       "acronym" : "DATACITE-VOCAB",
                       "name" : "Title Type",
-                      "maxDepth" : 0
+                      "maxDepth" : 0,
+                      "sourceSystem" : "bioportal"
                     } ],
                     "requiredValue" : false
                   },
@@ -10096,25 +10118,29 @@
                 "source" : "NCIT",
                 "label" : "Article",
                 "prefLabel" : "Article",
-                "type" : "OntologyClass"
+                "type" : "OntologyClass",
+                "sourceSystem" : "bioportal"
               }, {
                 "uri" : "http://purl.org/ontology/bibo/Chapter",
                 "source" : "G-PROV",
                 "label" : "Chapter",
                 "prefLabel" : "Chapter",
-                "type" : "OntologyClass"
+                "type" : "OntologyClass",
+                "sourceSystem" : "bioportal"
               }, {
                 "uri" : "http://purl.bioontology.org/ontology/SNOMEDCT/229059009",
                 "source" : "SNOMEDCT",
                 "label" : "Report",
                 "prefLabel" : "Report",
-                "type" : "OntologyClass"
+                "type" : "OntologyClass",
+                "sourceSystem" : "bioportal"
               }, {
                 "uri" : "http://ncicb.nci.nih.gov/xml/owl/EVS/Thesaurus.owl#C17649",
                 "source" : "NCIT",
                 "label" : "Other",
                 "prefLabel" : "Other",
-                "type" : "OntologyClass"
+                "type" : "OntologyClass",
+                "sourceSystem" : "bioportal"
               } ],
               "branches" : [ ],
               "requiredValue" : false
@@ -10866,7 +10892,8 @@
                       "source" : "undefined (DATACITE-VOCAB)",
                       "acronym" : "DATACITE-VOCAB",
                       "name" : "Contributor Type",
-                      "maxDepth" : 0
+                      "maxDepth" : 0,
+                      "sourceSystem" : "bioportal"
                     } ],
                     "requiredValue" : false
                   },
@@ -11048,13 +11075,15 @@
                       "source" : "PATEL",
                       "label" : "Personal",
                       "prefLabel" : "Personal",
-                      "type" : "OntologyClass"
+                      "type" : "OntologyClass",
+                      "sourceSystem" : "bioportal"
                     }, {
                       "uri" : "http://www.w3.org/2006/vcard/ns#Organizational",
                       "source" : "VIVO",
                       "label" : "Organizational",
                       "prefLabel" : "Organizational",
-                      "type" : "OntologyClass"
+                      "type" : "OntologyClass",
+                      "sourceSystem" : "bioportal"
                     } ],
                     "branches" : [ ],
                     "requiredValue" : false

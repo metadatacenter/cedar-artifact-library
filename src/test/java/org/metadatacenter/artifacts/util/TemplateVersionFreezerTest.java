@@ -100,7 +100,8 @@ public class TemplateVersionFreezerTest {
         return Optional.empty();
       }
     };
-    ObjectNode field = fieldWithClass("LOCAL", "https://repo.metadatacenter.org/cadsr/value-domains/1/codes/Yes");
+    ObjectNode field = fieldWithClass("caDSR", "https://repo.metadatacenter.org/cadsr/value-domains/1/codes/Yes");
+    ((ObjectNode) field.at("/_valueConstraints/classes/0")).put("type", "Value");
     ObjectNode before = field.deepCopy();
     TemplateVersionFreezer.freeze(field, lookups);
     assertEquals(before, field);
@@ -115,7 +116,8 @@ public class TemplateVersionFreezerTest {
     entry.remove("iri");
     entry.putObject("version").put("id", "1");
     TemplateVersionFreezer.freeze(field, lookups);
-    assertEquals(List.of("agroportal:LOCAL", "bioportal:LOCAL", "pin LOCAL"), asked);
+    TemplateVersionFreezer.freeze(fieldWithClass("LOCAL", "urn:test:red"), lookups);
+    assertEquals(List.of("agroportal:caDSR", "bioportal:caDSR", "pin caDSR", "bioportal:LOCAL"), asked);
   }
 
   @Test public void aClassWithoutAUsableSourceOrIriIsRefused() {

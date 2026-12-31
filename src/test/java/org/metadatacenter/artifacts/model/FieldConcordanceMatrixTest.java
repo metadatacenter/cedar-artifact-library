@@ -44,7 +44,7 @@ public class FieldConcordanceMatrixTest {
    * one routine that every kind shares, so the other forms a version can take are varied on the
    * ontology constraint alone. Those cells carry `iri` and `sourceSystem` too.
    */
-  private static final List<String> SOURCE_KINDS = List.of("ontology", "class", "branch", "localTerm");
+  private static final List<String> SOURCE_KINDS = List.of("ontology", "class", "branch", "localAcronym");
   private static final List<String> VERSION_FORMS = List.of("absent", "id", "id-effectiveDate", "id-declaredVersion");
   private static final URI SOURCE_IRI = URI.create("http://purl.obolibrary.org/obo/doid.owl");
   private static final URI LOCAL_SOURCE_IRI = URI.create("https://example.org/vocabularies/local");
@@ -279,7 +279,7 @@ public class FieldConcordanceMatrixTest {
    * its constraints in place of the empty ones the builder gave it.
    */
   private static ControlledTermField sourced(ControlledTermField f, String feature) {
-    Optional<URI> iri = Optional.of(sourceKind(feature).equals("localTerm") ? LOCAL_SOURCE_IRI : SOURCE_IRI);
+    Optional<URI> iri = Optional.of(sourceKind(feature).equals("localAcronym") ? LOCAL_SOURCE_IRI : SOURCE_IRI);
     Optional<String> sourceSystem = Optional.of(SOURCE_SYSTEM);
     Optional<VersionSpec> version = version(versionForm(feature));
     var constraints = ControlledTermValueConstraints.builder();
@@ -292,8 +292,8 @@ public class FieldConcordanceMatrixTest {
         ValueType.ONTOLOGY_CLASS, iri, sourceSystem, version));
       case "branch" -> constraints.withBranchValueConstraint(new BranchValueConstraint(
         URI.create("http://purl.obolibrary.org/obo/DOID_4"), "DOID", "DOID", "disease", 3, iri, sourceSystem, version));
-      case "localTerm" -> constraints.withClassValueConstraint(new ClassValueConstraint(
-        URI.create("https://example.org/terms/red"), "LOCAL", "Red", "Red", ValueType.VALUE, iri, sourceSystem, version));
+      case "localAcronym" -> constraints.withClassValueConstraint(new ClassValueConstraint(
+        URI.create("https://example.org/terms/red"), "LOCAL", "Red", "Red", ValueType.ONTOLOGY_CLASS, iri, sourceSystem, version));
       default -> throw new IllegalArgumentException(feature);
     }
     return ControlledTermField.create(f.internalName(), f.internalDescription(), f.jsonLdContext(), f.jsonLdTypes(),
@@ -430,13 +430,13 @@ public class FieldConcordanceMatrixTest {
     if (feature.contains("-version-")) {
       String kind = sourceKind(feature);
       String list = "/_valueConstraints/" + Map.of("ontology", "ontologies", "class", "classes", "branch", "branches",
-        "localTerm", "classes").get(kind) + "/0";
+        "localAcronym", "classes").get(kind) + "/0";
       if (kind.equals("ontology"))
         assertTrue(json.at(list + "/uri").isMissingNode(), list + "/uri");
       else
         expect(json, list + "/uri", requireNonNull(Map.of("class", "http://purl.obolibrary.org/obo/DOID_530",
-          "branch", "http://purl.obolibrary.org/obo/DOID_4", "localTerm", "https://example.org/terms/red").get(kind)));
-      expect(json, list + "/iri", (kind.equals("localTerm") ? LOCAL_SOURCE_IRI : SOURCE_IRI).toString());
+          "branch", "http://purl.obolibrary.org/obo/DOID_4", "localAcronym", "https://example.org/terms/red").get(kind)));
+      expect(json, list + "/iri", (kind.equals("localAcronym") ? LOCAL_SOURCE_IRI : SOURCE_IRI).toString());
       expect(json, list + "/sourceSystem", SOURCE_SYSTEM);
       String form = versionForm(feature);
       if (form.equals("absent")) assertTrue(json.at(list + "/version").isMissingNode(), "version");
@@ -720,28 +720,28 @@ public class FieldConcordanceMatrixTest {
     // The meta-schema admits the version "latest", which both readers take to mean the newest
     // snapshot, as they take an absent version. It refuses a version object with no `id`, or with an
     // empty or blank one, and both readers refuse them too.
-    String pinnedVersion = "    sourceVersion:\n      id: \"" + VERSION_ID + "\"";
+    String pinnedVersion = "      version:\n        id: \"" + VERSION_ID + "\"";
     inputs.add(input("controlledTerm", "ontology-version-latest").from("ontology-version-id")
-      .set("/_valueConstraints/ontologies/0/version", "latest").line(pinnedVersion, "    sourceVersion: \"latest\"")
+      .set("/_valueConstraints/ontologies/0/version", "latest").line(pinnedVersion, "      version: \"latest\"")
       .readsAs("ontology-version-absent"));
     inputs.add(input("controlledTerm", "ontology-version-empty-object").from("ontology-version-id")
       .set("/_valueConstraints/ontologies/0/version", MAPPER.createObjectNode())
       .refused().mentioning("version"));
     inputs.add(input("controlledTerm", "ontology-version-empty-object-yaml").from("ontology-version-id")
-      .line(pinnedVersion, "    sourceVersion: {}")
-      .refused().mentioning("sourceVersion"));
+      .line(pinnedVersion, "      version: {}")
+      .refused().mentioning("version"));
     inputs.add(input("controlledTerm", "ontology-version-empty-id").from("ontology-version-id")
       .set("/_valueConstraints/ontologies/0/version", MAPPER.createObjectNode().put("id", ""))
       .refused().mentioning("version"));
     inputs.add(input("controlledTerm", "ontology-version-empty-id-yaml").from("ontology-version-id")
-      .line(pinnedVersion, "    sourceVersion:\n      id: \"\"")
-      .refused().mentioning("sourceVersion"));
+      .line(pinnedVersion, "      version:\n        id: \"\"")
+      .refused().mentioning("version"));
     inputs.add(input("controlledTerm", "ontology-version-blank-id").from("ontology-version-id")
       .set("/_valueConstraints/ontologies/0/version", MAPPER.createObjectNode().put("id", "   "))
       .refused().mentioning("version"));
     inputs.add(input("controlledTerm", "ontology-version-blank-id-yaml").from("ontology-version-id")
-      .line(pinnedVersion, "    sourceVersion:\n      id: \"   \"")
-      .refused().mentioning("sourceVersion"));
+      .line(pinnedVersion, "      version:\n        id: \"   \"")
+      .refused().mentioning("version"));
 
     names(inputs);
     defaults(inputs);
@@ -950,11 +950,11 @@ public class FieldConcordanceMatrixTest {
 
     // JSON reads a term constraint's source IRI stated as null as no IRI, as it reads the empty
     // string. YAML refuses null.
-    String sourceName = "    sourceName: \"Disease Ontology\"";
+    String sourceName = "      name: \"Disease Ontology\"";
     inputs.add(input("controlledTerm", "ontology-iri-null-json").from("ontology")
       .set("/_valueConstraints/ontologies/0/iri", null).readsAs("ontology"));
     inputs.add(input("controlledTerm", "ontology-iri-null-yaml").from("ontology")
-      .line(sourceName, sourceName + "\n    sourceIri: null").refused());
+      .line(sourceName, sourceName + "\n      iri: null").refused());
     inputs.add(input("controlledTerm", "ontology-iri-empty-json").from("ontology")
       .set("/_valueConstraints/ontologies/0/iri", "").readsAs("ontology"));
     inputs.add(input("controlledTerm", "class-iri-null").from("class").set("/_valueConstraints/classes/0/iri", null)
@@ -963,22 +963,22 @@ public class FieldConcordanceMatrixTest {
     // YAML refuses a source IRI stated as the empty string on every kind of term constraint, as it refuses
     // any other empty IRI. An optional one is left out where there is none.
     inputs.add(input("controlledTerm", "ontology-iri-empty-yaml").from("ontology")
-      .line(sourceName, sourceName + "\n    sourceIri: \"\"").refused().mentioning("sourceIri"));
-    String termLabel = "    termLabel: \"eyelid disease\"";
+      .line(sourceName, sourceName + "\n      iri: \"\"").refused().mentioning("iri"));
+    String termLabel = "      acronym: \"DOID\"";
     inputs.add(input("controlledTerm", "class-iri-empty-yaml").from("class")
-      .line(termLabel, termLabel + "\n    sourceIri: \"\"").refused().mentioning("sourceIri"));
-    String maxDepth = "    termMaxDepth: 3";
+      .line(termLabel, termLabel + "\n      iri: \"\"").refused().mentioning("iri"));
+    String maxDepth = "      acronym: \"DOID\"";
     inputs.add(input("controlledTerm", "branch-iri-empty-yaml").from("branch")
-      .line(maxDepth, maxDepth + "\n    sourceIri: \"\"").refused().mentioning("sourceIri"));
-    String localTermLabel = "    termLabel: \"Red\"";
+      .line(maxDepth, maxDepth + "\n      iri: \"\"").refused().mentioning("iri"));
+    String localTermLabel = "    source: \"LOCAL\"";
     inputs.add(input("controlledTerm", "localTerm-iri-empty-yaml").from("localTerm")
-      .line(localTermLabel, localTermLabel + "\n    sourceIri: \"\"").refused().mentioning("sourceIri"));
+      .line(localTermLabel, "    source: {name: LOCAL, iri: \"\"}").refused().mentioning("source"));
 
     // An action's source URI is required by the meta-schema, so YAML refuses an action that leaves it out
     // as well as one that states it empty.
-    String actionIri = "    sourceServiceUri: \"https://data.bioontology.org/ontologies/DOID\"";
+    String actionIri = "      serviceUri: \"https://data.bioontology.org/ontologies/DOID\"";
     inputs.add(input("controlledTerm", "action-iri-empty-yaml").from("actions")
-      .line(actionIri, "    sourceServiceUri: \"\"").refused().mentioning("sourceServiceUri"));
+      .line(actionIri, "      serviceUri: \"\"").refused().mentioning("serviceUri"));
     inputs.add(input("controlledTerm", "action-iri-absent-yaml").from("actions")
       .line(actionIri, null).refused());
   }
@@ -986,7 +986,7 @@ public class FieldConcordanceMatrixTest {
   /**
    * Preferred and alternate labels, and the labels and descriptions a parent states of its child, are
    * text. JSON reads a single alternate label stated as a string as the list's one entry, and the
-   * empty string as no entry. YAML passes over alternate labels that are not a list.
+   * empty string as no entry. YAML requires a list of strings.
    */
   private static void labels(List<Input> inputs) {
     inputs.add(input("text", "preferred-label-number").from("labels").set("/skos:prefLabel", 5)
@@ -999,11 +999,12 @@ public class FieldConcordanceMatrixTest {
     inputs.add(input("text", "alternate-label-text-json").from("alternateLabel").set("/skos:altLabel", "Alternate")
       .readsAs("alternateLabel"));
     inputs.add(input("text", "alternate-label-text-yaml").from("alternateLabel")
-      .line("altLabels:\n  - \"Alternate\"", "altLabels: \"Alternate\"").readsAs("baseline"));
-    inputs.add(input("text", "alternate-label-empty-text").set("/skos:altLabel", "")
-      .line(description, description + "\naltLabels: \"\"").readsAs("baseline"));
+      .line("altLabels:\n  - \"Alternate\"", "altLabels: \"Alternate\"").refused());
+    inputs.add(input("text", "alternate-label-empty-text-json").set("/skos:altLabel", "").readsAs("baseline"));
+    inputs.add(input("text", "alternate-label-empty-text-yaml")
+      .line(description, description + "\naltLabels: \"\"").refused());
     inputs.add(input("text", "alternate-label-number-json").set("/skos:altLabel", 5).refused());
-    inputs.add(input("text", "alternate-label-number-yaml").line(description, description + "\naltLabels: 5").readsAs("baseline"));
+    inputs.add(input("text", "alternate-label-number-yaml").line(description, description + "\naltLabels: 5").refused());
     for (Scope scope : List.of(Scope.TEMPLATE, Scope.ELEMENT)) {
       String prefix = scope == Scope.TEMPLATE ? "template" : "element";
       inputs.add(input("text", prefix + "-child-label-number").in(scope).set("/_ui/propertyLabels/property-key", 5)

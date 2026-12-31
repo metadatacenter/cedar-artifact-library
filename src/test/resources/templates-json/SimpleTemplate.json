@@ -2891,7 +2891,8 @@
           "uri" : "https://data.bioontology.org/ontologies/DOID",
           "acronym" : "DOID",
           "name" : "Human Disease Ontology",
-          "numTerms" : 18055
+          "numTerms" : 18055,
+          "sourceSystem" : "bioportal"
         } ],
         "valueSets" : [ ],
         "classes" : [ ],
@@ -3000,7 +3001,8 @@
           "source" : "Human Disease Ontology (DOID)",
           "acronym" : "DOID",
           "name" : "disease",
-          "maxDepth" : 0
+          "maxDepth" : 0,
+          "sourceSystem" : "bioportal"
         } ],
         "requiredValue" : false
       },
@@ -3105,19 +3107,22 @@
           "source" : "DOID",
           "label" : "eyelid disease",
           "prefLabel" : "eyelid disease",
-          "type" : "OntologyClass"
+          "type" : "OntologyClass",
+          "sourceSystem" : "bioportal"
         }, {
           "uri" : "http://purl.obolibrary.org/obo/DOID_2825",
           "source" : "DOID",
           "label" : "nose disease",
           "prefLabel" : "nose disease",
-          "type" : "OntologyClass"
+          "type" : "OntologyClass",
+          "sourceSystem" : "bioportal"
         }, {
           "uri" : "http://purl.obolibrary.org/obo/DOID_850",
           "source" : "DOID",
           "label" : "lung disease",
           "prefLabel" : "lung disease",
-          "type" : "OntologyClass"
+          "type" : "OntologyClass",
+          "sourceSystem" : "bioportal"
         } ],
         "branches" : [ ],
         "requiredValue" : false

@@ -177,15 +177,21 @@ class ValueConstraintRoundTripTest
       datatype: iri
       values:
         - type: term
-          sourceAcronym: CL
+          vocabulary:
+            acronym: CL
+            system: bioportal
           termIri: http://purl.obolibrary.org/obo/CL_0000066
           termLabel: epithelial cell
         - type: ontology
-          sourceAcronym: UBERON
-          sourceName: Uber Anatomy Ontology
+          vocabulary:
+            acronym: UBERON
+            system: bioportal
+            name: Uber Anatomy Ontology
         - type: branch
-          sourceAcronym: CL
-          sourceName: Cell Ontology
+          vocabulary:
+            acronym: CL
+            system: bioportal
+            name: Cell Ontology
           termBaseIri: http://purl.obolibrary.org/obo/CL_0000000
           termBaseLabel: cell
           termMaxDepth: 2

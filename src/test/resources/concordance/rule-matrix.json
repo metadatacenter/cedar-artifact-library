@@ -996,12 +996,18 @@
           "datatype" : "iri",
           "values" : [ {
             "type" : "ontology",
-            "sourceAcronym" : "SLOT",
-            "sourceName" : "Slot ontology",
-            "sourceServiceUri" : "https://example.org/slot/ontology"
+            "vocabulary" : {
+              "acronym" : "SLOT",
+              "system" : "bioportal",
+              "name" : "Slot ontology",
+              "serviceUri" : "https://example.org/slot/ontology"
+            }
           }, {
             "type" : "term",
-            "sourceAcronym" : "SLOT",
+            "vocabulary" : {
+              "acronym" : "SLOT",
+              "system" : "bioportal"
+            },
             "termIri" : "https://example.org/slot/class",
             "termLabel" : "Slot class"
           } ],

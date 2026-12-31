@@ -52,72 +52,85 @@ class SourceExclusionsTest
 {
   private static final ObjectMapper MAPPER = new ObjectMapper();
 
-  private static final String VERSION_A = """
-        sourceVersion:
-          id: aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa
-          effectiveDate: "2026-07-01"
-          declaredVersion: "2026-07-01"
-    """;
-
   /** Each operand's YAML entry, indented as an item of a {@code values} list. */
   private static final Map<String, String> OPERAND_YAML = Map.of(
     "cell", """
       - type: term
-        sourceAcronym: SYN
-        sourceIri: https://example.org/ontology/cell
-        sourceSystem: bioportal
+        vocabulary:
+          acronym: SYN
+          system: bioportal
+          iri: https://example.org/ontology/cell
+          version:
+            id: aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa
+            effectiveDate: "2026-07-01"
+            declaredVersion: "2026-07-01"
         termIri: https://example.org/ontology/cell#Cell1
         termLabel: cell
         termDisplayLabel: Cell of interest
         links:
           landingPage: https://example.org/catalog/cell
           icon: https://example.org/icons/cell.svg
-    """ + VERSION_A,
+
+    """,
     "other", """
       - type: term
-        sourceAcronym: SYN
-        sourceIri: https://example.org/ontology/other
-        sourceSystem: ols
+        vocabulary:
+          acronym: SYN
+          system: ols
+          iri: https://example.org/ontology/other
+          version:
+            id: cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc
+            effectiveDate: "2026-09-29"
+            declaredVersion: "2026-09-29"
         termIri: https://example.org/ontology/cell#Cell1
         termLabel: cell
-        sourceVersion:
-          id: cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc
-          effectiveDate: "2026-09-29"
-          declaredVersion: "2026-09-29"
     """,
     "ontology", """
       - type: ontology
-        sourceAcronym: SYN
-        sourceName: Synthetic Cell Ontology
-        sourceServiceUri: https://example.org/ontologies/SYN
-        sourceIri: https://example.org/ontology/cell
-        sourceSystem: bioportal
+        vocabulary:
+          acronym: SYN
+          system: bioportal
+          name: Synthetic Cell Ontology
+          iri: https://example.org/ontology/cell
+          serviceUri: https://example.org/ontologies/SYN
+          version:
+            id: bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb
+            effectiveDate: "2025-04-01"
+            declaredVersion: "2025-04-01"
         termCount: 8
-        sourceVersion:
-          id: bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb
-          effectiveDate: "2025-04-01"
-          declaredVersion: "2025-04-01"
     """,
     "depth1", """
       - type: branch
-        sourceAcronym: SYN
-        sourceName: Synthetic Cell Ontology
-        sourceIri: https://example.org/ontology/cell
-        sourceSystem: bioportal
+        vocabulary:
+          acronym: SYN
+          system: bioportal
+          name: Synthetic Cell Ontology
+          iri: https://example.org/ontology/cell
+          version:
+            id: aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa
+            effectiveDate: "2026-07-01"
+            declaredVersion: "2026-07-01"
         termBaseIri: https://example.org/ontology/cell#Cell1
         termBaseLabel: cell
         termMaxDepth: 1
-    """ + VERSION_A,
+
+    """,
     "depth2", """
       - type: branch
-        sourceAcronym: SYN
-        sourceName: Synthetic Cell Ontology
-        sourceIri: https://example.org/ontology/cell
-        sourceSystem: bioportal
+        vocabulary:
+          acronym: SYN
+          system: bioportal
+          name: Synthetic Cell Ontology
+          iri: https://example.org/ontology/cell
+          version:
+            id: aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa
+            effectiveDate: "2026-07-01"
+            declaredVersion: "2026-07-01"
         termBaseIri: https://example.org/ontology/cell#Cell1
         termBaseLabel: cell
         termMaxDepth: 2
-    """ + VERSION_A);
+
+    """);
 
   private static final String VERSION_A_JSON =
     "\"version\": {\"id\": \"" + "a".repeat(64) + "\", \"effectiveDate\": \"2026-07-01\", "
