@@ -18,7 +18,6 @@ import org.metadatacenter.artifacts.model.core.FieldInstanceArtifact;
 import org.metadatacenter.artifacts.model.core.LinkField;
 import org.metadatacenter.artifacts.model.core.LinkFieldInstance;
 import org.metadatacenter.artifacts.model.core.ReservedNames;
-import org.metadatacenter.artifacts.model.core.ReservedNames.AttributeValueFieldParent;
 import org.metadatacenter.artifacts.model.core.SectionBreakField;
 import org.metadatacenter.artifacts.model.core.TemplateInstanceArtifact;
 import org.metadatacenter.artifacts.model.core.TemplateSchemaArtifact;
@@ -63,8 +62,8 @@ import static org.junit.jupiter.api.Assertions.assertTrue;
  *
  * <p>Each case puts one input into one position of an artifact every checker accepts, and asks
  * each checker whether it takes the result unchanged, rewrites it or refuses it. The expected
- * verdict comes from the rule, not from any checker. A name {@link ReservedNames} reserves is
- * refused, and so is one with no visible character. A version is three numbers without leading
+ * verdict comes from the rule, not from any checker. A name {@link ReservedNames} reserves for
+ * a child or for an attribute is refused there, and so is one with no visible character. A version is three numbers without leading
  * zeros, each of which fits an int, and is not 0.0.0. A field's value is an absolute RFC 3987 IRI
  * kept as spelled. Every other position holds an identifier, which is such an IRI without a space
  * separator; an empty link default is read as no default. The validator cannot rewrite, so where a
@@ -104,36 +103,36 @@ public class RuleConcordanceMatrixTest {
    * Where a rule applies: an artifact of a kind, and the value it holds there, which a case replaces
    * with its input wherever that value occurs as a key or a string.
    */
-  private record Position(String rule, String name, String base, String slot, @Nullable AttributeValueFieldParent parent,
-                          @Nullable String sibling) {}
+  private record Position(String rule, String name, String base, String slot, @Nullable String sibling) {
+
+    /** Whether the slot is an attribute's name, which may not take a key of an answer or an element occurrence. */
+    private boolean attribute() {
+      return name.startsWith("attribute name");
+    }
+  }
 
   private static final List<Position> POSITIONS = List.of(
-      new Position("names", "template child key", "template", "slotchild", null, null),
-      new Position("names", "element child key", "element", "slotchild", null, null),
-      new Position("names", "attribute-value field key in a template", "template", "slotav",
-          AttributeValueFieldParent.TEMPLATE, null),
-      new Position("names", "attribute-value field key in an element", "element", "slotav",
-          AttributeValueFieldParent.ELEMENT, null),
-      new Position("names", "attribute name in a template instance", "templateInstance", "slotattr", null,
-          "slotchild"),
-      new Position("names", "attribute name in a nested element instance", "templateInstance", "slotnestedattr", null,
-          "slotelementchild"),
-      new Position("names", "attribute name in an element instance", "elementInstance", "slotelementattr", null,
-          "slotchild"),
-      new Position("versions", "template version", "template", "4.5.6", null, null),
-      new Position("versions", "element version", "element", "4.5.7", null, null),
-      new Position("versions", "field version", "field", "4.5.8", null, null),
-      new Position("versions", "static field version", "staticField", "4.5.9", null, null),
-      new Position("iris", "template identifier", "template", TEMPLATE_ID, null, null),
-      new Position("iris", "derived from", "template", DERIVED_FROM, null, null),
-      new Position("iris", "property IRI", "template", PROPERTY, null, null),
-      new Position("iris", "ontology constraint", "template", ONTOLOGY, null, null),
-      new Position("iris", "class constraint", "template", CLASS, null, null),
-      new Position("iris", "default value", "template", DEFAULT_IRI, null, null),
-      new Position("iris", "instance identifier", "templateInstance", INSTANCE_ID, null, null),
-      new Position("iris", "based on", "templateInstance", TEMPLATE_ID, null, null),
-      new Position("iris", "element occurrence identifier", "templateInstance", OCCURRENCE, null, null),
-      new Position("iris", "field value", "templateInstance", VALUE_IRI, null, null));
+      new Position("names", "template child key", "template", "slotchild", null),
+      new Position("names", "element child key", "element", "slotchild", null),
+      new Position("names", "attribute-value field key in a template", "template", "slotav", null),
+      new Position("names", "attribute-value field key in an element", "element", "slotav", null),
+      new Position("names", "attribute name in a template instance", "templateInstance", "slotattr", "slotchild"),
+      new Position("names", "attribute name in a nested element instance", "templateInstance", "slotnestedattr", "slotelementchild"),
+      new Position("names", "attribute name in an element instance", "elementInstance", "slotelementattr", "slotchild"),
+      new Position("versions", "template version", "template", "4.5.6", null),
+      new Position("versions", "element version", "element", "4.5.7", null),
+      new Position("versions", "field version", "field", "4.5.8", null),
+      new Position("versions", "static field version", "staticField", "4.5.9", null),
+      new Position("iris", "template identifier", "template", TEMPLATE_ID, null),
+      new Position("iris", "derived from", "template", DERIVED_FROM, null),
+      new Position("iris", "property IRI", "template", PROPERTY, null),
+      new Position("iris", "ontology constraint", "template", ONTOLOGY, null),
+      new Position("iris", "class constraint", "template", CLASS, null),
+      new Position("iris", "default value", "template", DEFAULT_IRI, null),
+      new Position("iris", "instance identifier", "templateInstance", INSTANCE_ID, null),
+      new Position("iris", "based on", "templateInstance", TEMPLATE_ID, null),
+      new Position("iris", "element occurrence identifier", "templateInstance", OCCURRENCE, null),
+      new Position("iris", "field value", "templateInstance", VALUE_IRI, null));
 
   /** Inputs that stand for another name in the same position, resolved when a case is built. */
   private static final String SIBLING = "<sibling child key>";
@@ -143,7 +142,9 @@ public class RuleConcordanceMatrixTest {
       "@context", "@type", "@value", "@language", "schema:name", "schema:description", "schema:identifier",
       "schema:isBasedOn", "pav:derivedFrom", "pav:createdOn", "oslc:modifiedBy", "rdfs:label", "skos:prefLabel",
       "skos:notation", "skos:altLabel", "_annotations", "__proto__", "constructor", "prototype", "name",
-      "description", "id", "type", "children", "isBasedOn", "derivedFrom", "annotations", "createdOn", "", " ",
+      "description", "id", "type", "children", "isBasedOn", "derivedFrom", "annotations", "createdOn", "value", "label",
+      "notation", "prefLabel", "language", "datatype", "instanceType", "sourceSystem", "sourceIri", "sourceVersion",
+      "Language", "propertyIri", "", " ",
       "\u001c", "\u001d", "\u001e", "\u001f", "\u00a0", "\u2007", "\u202f", "\ufeff",
       "é", "e\u0301", "\ud83d\ude00", SIBLING, DUPLICATE);
 
@@ -387,8 +388,8 @@ public class RuleConcordanceMatrixTest {
     return switch (position.rule()) {
       case "names" -> {
         if (input.isBlank() || input.equals(SIBLING) || input.equals(DUPLICATE)) yield REFUSED;
-        boolean reserved = position.parent() == null ? ReservedNames.isReservedName(input)
-            : ReservedNames.isReservedAttributeValueFieldName(input, position.parent());
+        boolean reserved = position.attribute() ? ReservedNames.isReservedAttributeName(input)
+            : ReservedNames.isReservedName(input);
         yield reserved ? REFUSED : ACCEPTED;
       }
       case "versions" -> {

@@ -156,8 +156,8 @@ public class InstanceDatatypeRoundTripTest
   /** The datatype a YAML document states for the value F. */
   private static Object datatypeIn(Map<?, ?> yaml, String position)
   {
-    var parent = position.equals("field") ? yaml.get("children")
-      : ((Map<?, ?>) requireNonNull(yaml.get("attributeGroups"))).get("A");
+    var children = (Map<?, ?>) requireNonNull(yaml.get("children"));
+    var parent = position.equals("field") ? children : children.get("A");
     var field = (Map<?, ?>) requireNonNull(((Map<?, ?>) requireNonNull(parent)).get("F"));
     return requireNonNull(field.get("datatype"));
   }
@@ -173,7 +173,7 @@ public class InstanceDatatypeRoundTripTest
   /** The value F where YAML writes it: under the instance's children, or in the attribute-value group A. */
   private static String answer(String position, String datatype, String value)
   {
-    return (position.equals("field") ? "children: {F: " : "attributeGroups: {A: {F: ") + "{datatype: " + datatype
+    return (position.equals("field") ? "children: {F: " : "children: {A: {F: ") + "{datatype: " + datatype
       + ", value: \"" + value + "\"}" + (position.equals("field") ? "}\n" : "}}\n");
   }
 

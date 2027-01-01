@@ -905,7 +905,7 @@ public class YamlArtifactRendererTest {
         name: {instanceName}
         id: {instanceUri}
         isBasedOn: {isBasedOn}
-        attributeGroups:
+        children:
           {attributeValueFieldGroupName}:
             {attributeValueFieldInstanceName1}:
               value: {attributeValueValue1}

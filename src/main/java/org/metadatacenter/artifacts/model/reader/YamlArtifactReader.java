@@ -71,7 +71,6 @@ import java.time.OffsetDateTime;
 import java.time.format.DateTimeParseException;
 import java.util.ArrayList;
 import java.util.Arrays;
-import java.util.HashSet;
 import java.util.LinkedHashMap;
 import java.util.List;
 import java.util.Map;
@@ -84,7 +83,6 @@ import static org.metadatacenter.artifacts.model.yaml.YamlConstants.ACTIONS;
 import static org.metadatacenter.artifacts.model.yaml.YamlConstants.ACTION_TO;
 import static org.metadatacenter.artifacts.model.yaml.YamlConstants.ALT_LABEL;
 import static org.metadatacenter.artifacts.model.yaml.YamlConstants.ANNOTATIONS;
-import static org.metadatacenter.artifacts.model.yaml.YamlConstants.ATTRIBUTE_GROUPS;
 import static org.metadatacenter.artifacts.model.yaml.YamlConstants.ATTRIBUTE_VALUE_FIELD;
 import static org.metadatacenter.artifacts.model.yaml.YamlConstants.BRANCH;
 import static org.metadatacenter.artifacts.model.yaml.YamlConstants.DOI_FIELD;
@@ -417,10 +415,13 @@ public class YamlArtifactReader implements ArtifactReader<LinkedHashMap<String, 
       @Override public void visitMultiElement(String key, List<ElementInstanceArtifact> es) {
         builder.withMultiInstanceElementInstances(key, es);
       }
-    });
 
-    readAttributeGroups(sourceNode, path, ReservedNames.TEMPLATE_INSTANCE_YAML_KEYS,
-      builder::withAttributeValueFieldGroup, builder::withJsonLdContextEntry);
+      @Override public void visitAttributeGroup(String key, LinkedHashMap<String, FieldInstanceArtifact> attributes,
+        Map<String, URI> propertyIris) {
+        builder.withAttributeValueFieldGroup(key, attributes);
+        propertyIris.forEach(builder::withJsonLdContextEntry);
+      }
+    });
 
     readAnnotations(sourceNode, path).ifPresent(builder::withAnnotations);
 
@@ -467,10 +468,13 @@ public class YamlArtifactReader implements ArtifactReader<LinkedHashMap<String, 
       @Override public void visitMultiElement(String key, List<ElementInstanceArtifact> es) {
         builder.withMultiInstanceElementInstances(key, es);
       }
-    });
 
-    readAttributeGroups(sourceNode, path, ReservedNames.STANDALONE_ELEMENT_INSTANCE_YAML_KEYS,
-      builder::withAttributeValueFieldGroup, builder::withJsonLdContextEntry);
+      @Override public void visitAttributeGroup(String key, LinkedHashMap<String, FieldInstanceArtifact> attributes,
+        Map<String, URI> propertyIris) {
+        builder.withAttributeValueFieldGroup(key, attributes);
+        propertyIris.forEach(builder::withJsonLdContextEntry);
+      }
+    });
 
     ElementInstanceArtifact artifact = builder.build();
     YamlKeyTracking.requireUsed(sourceNode);
@@ -536,13 +540,13 @@ public class YamlArtifactReader implements ArtifactReader<LinkedHashMap<String, 
 
   /**
    * Walk the {@code children:} map of a template/element instance. Distinguishes single
-   * vs. multi-instance by whether the value is a Map or a List; distinguishes field vs.
-   * element instances by the presence of {@code children} or an explicit {@code type: element-instance}.
-   * Calls the visitor for each bucket.
+   * vs. multi-instance by whether the value is a Map or a List; {@link #childKind} distinguishes an
+   * element occurrence, an answer and an attribute-value group. Calls the visitor for each bucket.
    */
   @SuppressWarnings("unchecked")
   private ChildInstancesAccumulator readChildInstanceArtifacts(LinkedHashMap<String, Object> sourceNode, String path)
   {
+    refuseMappingBesideChildren(sourceNode, path);
     ChildInstancesAccumulator acc = new ChildInstancesAccumulator();
     LinkedHashMap<String, Object> childrenNode = readChildNode(sourceNode, path, CHILDREN);
     if (childrenNode == null)
@@ -562,12 +566,17 @@ public class YamlArtifactReader implements ArtifactReader<LinkedHashMap<String, 
             if (!(list.get(i) instanceof LinkedHashMap<?, ?>))
               throw new ArtifactParseException("Expected map entries in multi-instance list", childKey,
                 childPath + "[" + i + "]");
-          boolean isElement = isElementInstanceMap((LinkedHashMap<String, Object>) list.get(0));
-          for (int i = 1; i < list.size(); i++)
-            if (isElementInstanceMap((LinkedHashMap<String, Object>) list.get(i)) != isElement)
+          ChildKind kind = childKind((LinkedHashMap<String, Object>) list.get(0));
+          for (int i = 0; i < list.size(); i++) {
+            ChildKind entryKind = childKind((LinkedHashMap<String, Object>) list.get(i));
+            if (entryKind == ChildKind.ATTRIBUTE_GROUP)
+              throw new ArtifactParseException("A list holds answers or element occurrences, and this entry is neither",
+                childKey, childPath + "[" + i + "]");
+            if (entryKind != kind)
               throw new ArtifactParseException("A repeated child mixes element and field entries", childKey,
                 childPath + "[" + i + "]");
-          if (isElement) {
+          }
+          if (kind == ChildKind.ELEMENT) {
             List<ElementInstanceArtifact> elements = new ArrayList<>();
             for (Object e : list)
               elements.add(readElementInstanceArtifact((LinkedHashMap<String, Object>) e, childPath));
@@ -581,10 +590,10 @@ public class YamlArtifactReader implements ArtifactReader<LinkedHashMap<String, 
         }
         case LinkedHashMap<?, ?> ignored -> {
           LinkedHashMap<String, Object> mapValue = (LinkedHashMap<String, Object>) rawValue;
-          if (isElementInstanceMap(mapValue)) {
-            acc.singleElement(childKey, readElementInstanceArtifact(mapValue, childPath));
-          } else {
-            acc.singleField(childKey, readFieldInstanceArtifact(mapValue, childPath));
+          switch (childKind(mapValue)) {
+            case ELEMENT -> acc.singleElement(childKey, readElementInstanceArtifact(mapValue, childPath));
+            case ANSWER -> acc.singleField(childKey, readFieldInstanceArtifact(mapValue, childPath));
+            case ATTRIBUTE_GROUP -> readAttributeGroup(childKey, mapValue, childPath, acc);
           }
         }
         // null is never a valid value. rejectNullAndEmptyValues refuses it at the entry point, along
@@ -599,15 +608,33 @@ public class YamlArtifactReader implements ArtifactReader<LinkedHashMap<String, 
     return acc;
   }
 
+  /** What a mapping under {@code children} is. */
+  private enum ChildKind { ELEMENT, ANSWER, ATTRIBUTE_GROUP }
+
   /**
-   * A child-instance map is an element instance when it carries a {@code children:} block, or
-   * when it is an all-empty element instance stub carrying the {@code type: element-instance}
-   * discriminator (the renderer emits the stub for empty entries in a multi-instance list,
-   * whose count must survive the round trip).
+   * What a mapping under {@code children} is, by the keys it has. {@code children} or {@code type} makes it an
+   * element occurrence, and any other key of {@link ReservedNames#CHILD_INSTANCE_YAML_KEYS} makes it an answer.
+   * A mapping with none of them is an attribute-value group, since no attribute may take one of those names.
    */
-  private static boolean isElementInstanceMap(LinkedHashMap<String, Object> map)
+  private static ChildKind childKind(LinkedHashMap<String, Object> map)
   {
-    return map.containsKey(CHILDREN) || ELEMENT_INSTANCE.equals(map.get(TYPE));
+    if (map.containsKey(CHILDREN) || map.containsKey(TYPE))
+      return ChildKind.ELEMENT;
+    return YamlKeyTracking.untracked(() -> map.keySet().stream().anyMatch(ReservedNames.CHILD_INSTANCE_YAML_KEYS::contains))
+      ? ChildKind.ANSWER : ChildKind.ATTRIBUTE_GROUP;
+  }
+
+  /**
+   * Refuse a mapping beside {@code children}. Annotations are the only one the form has there, so any other could only
+   * be meant as an attribute-value group, and the message says where a group is written. Every other unknown key is
+   * refused once the document is read.
+   */
+  private static void refuseMappingBesideChildren(LinkedHashMap<String, Object> sourceNode, String path)
+  {
+    YamlKeyTracking.untracked(() -> sourceNode.forEach((key, value) -> {
+      if (value instanceof Map<?, ?> && !key.equals(CHILDREN) && !key.equals(ANNOTATIONS))
+        throw new ArtifactParseException("unknown key; an attribute-value group is written under " + CHILDREN, key, path);
+    }));
   }
 
   private ElementInstanceArtifact readElementInstanceArtifact(LinkedHashMap<String, Object> sourceNode, String path)
@@ -639,67 +666,45 @@ public class YamlArtifactReader implements ArtifactReader<LinkedHashMap<String, 
       @Override public void visitMultiElement(String key, List<ElementInstanceArtifact> es) {
         builder.withMultiInstanceElementInstances(key, es);
       }
-    });
 
-    readAttributeGroups(sourceNode, path, ReservedNames.NESTED_ELEMENT_INSTANCE_YAML_KEYS,
-      builder::withAttributeValueFieldGroup, builder::withJsonLdContextEntry);
+      @Override public void visitAttributeGroup(String key, LinkedHashMap<String, FieldInstanceArtifact> attributes,
+        Map<String, URI> propertyIris) {
+        builder.withAttributeValueFieldGroup(key, attributes);
+        propertyIris.forEach(builder::withJsonLdContextEntry);
+      }
+    });
 
     return builder.build();
   }
 
   /**
-   * Read the attribute-value groups of an instance or element occurrence, which {@code attributeGroups} holds by
-   * group key. Each attribute is read as a {@link FieldInstanceArtifact}. An attribute's {@code propertyIri}, when
-   * stated, is its {@code @context} entry in the instance or element that holds it; no template can supply it, since
-   * the attribute's name and IRI are the instance's own.
-   *
-   * <p>A group is the only data a mapping beside {@code children} could be meant as, so a mapping under any key but
-   * the {@code envelopeKeys} is refused with the key that holds groups. Every other unknown key is refused once the
-   * document is read.
+   * Read one attribute-value group, whose mapping holds its attributes by name. Each attribute is read as a {@link
+   * FieldInstanceArtifact}. An attribute's {@code propertyIri}, when stated, is its {@code @context} entry in the
+   * instance or element that holds it; no template can supply it, since the attribute's name and IRI are the
+   * instance's own.
    */
   @SuppressWarnings("unchecked")
-  private void readAttributeGroups(LinkedHashMap<String, Object> sourceNode, String path, Set<String> envelopeKeys,
-    java.util.function.BiConsumer<String, LinkedHashMap<String, FieldInstanceArtifact>> sink,
-    java.util.function.BiConsumer<String, URI> contextSink)
+  private void readAttributeGroup(String key, LinkedHashMap<String, Object> group, String path,
+    ChildInstancesAccumulator acc)
   {
-    YamlKeyTracking.untracked(() -> sourceNode.forEach((key, value) -> {
-      if (value instanceof Map<?, ?> && !key.equals(ATTRIBUTE_GROUPS) && !envelopeKeys.contains(key))
-        throw new ArtifactParseException("unknown key; an attribute-value group is written under " + ATTRIBUTE_GROUPS,
-          key, path);
-    }));
-    if (!sourceNode.containsKey(ATTRIBUTE_GROUPS))
-      return;
-    if (!(sourceNode.get(ATTRIBUTE_GROUPS) instanceof LinkedHashMap<?, ?> groups))
-      throw new ArtifactParseException("Expected a mapping of attribute-value groups", ATTRIBUTE_GROUPS, path);
-
-    String groupsPath = below(path, ATTRIBUTE_GROUPS);
-    Set<?> childNames = YamlKeyTracking.untracked(
-      () -> sourceNode.get(CHILDREN) instanceof Map<?, ?> children ? new HashSet<>(children.keySet()) : Set.of());
-    for (Map.Entry<String, Object> entry : ((LinkedHashMap<String, Object>)groups).entrySet()) {
-      String key = entry.getKey();
-      if (childNames.contains(key))
-        throw new ArtifactParseException("An attribute-value group has the name of a child", key, groupsPath);
-      if (!(entry.getValue() instanceof LinkedHashMap<?, ?> group))
-        throw new ArtifactParseException("Expected a mapping of attributes", key, groupsPath);
-      LinkedHashMap<String, FieldInstanceArtifact> groupFields = new LinkedHashMap<>();
-      for (Map.Entry<String, Object> fieldEntry : ((LinkedHashMap<String, Object>)group).entrySet()) {
-        String fieldName = fieldEntry.getKey();
-        Object fieldRaw = fieldEntry.getValue();
-        if (TextPolicy.isBlank(fieldName))
-          throw new ArtifactParseException("Blank attribute-value field name", key, groupsPath);
-        if (!(fieldRaw instanceof LinkedHashMap<?, ?>))
-          throw new ArtifactParseException("Expected map value for attribute-value field " + fieldName, key, groupsPath);
-        LinkedHashMap<String, Object> fieldNode = (LinkedHashMap<String, Object>) fieldRaw;
-        String fieldPath = below(below(groupsPath, key), fieldName);
-        readAbsoluteUri(fieldNode, fieldPath, PROPERTY_IRI).ifPresent(iri -> contextSink.accept(fieldName, iri));
-        // A mapped attribute with only its IRI and optional datatype is an unanswered literal.
-        // Its JSON value key is required, and no template declares this dynamic child.
-        boolean unanswered = YamlKeyTracking.untracked(() -> fieldNode.keySet().equals(Set.of(PROPERTY_IRI))
-          || fieldNode.keySet().equals(Set.of(PROPERTY_IRI, DATATYPE)));
-        groupFields.put(fieldName, readFieldInstanceArtifact(fieldNode, fieldPath, unanswered));
-      }
-      sink.accept(key, groupFields);
+    LinkedHashMap<String, FieldInstanceArtifact> attributes = new LinkedHashMap<>();
+    LinkedHashMap<String, URI> propertyIris = new LinkedHashMap<>();
+    for (Map.Entry<String, Object> entry : group.entrySet()) {
+      String name = entry.getKey();
+      if (TextPolicy.isBlank(name))
+        throw new ArtifactParseException("Blank attribute-value field name", name, path);
+      if (!(entry.getValue() instanceof LinkedHashMap<?, ?>))
+        throw new ArtifactParseException("Expected a mapping for the attribute " + name + " of an attribute-value group", name, path);
+      LinkedHashMap<String, Object> attribute = (LinkedHashMap<String, Object>) entry.getValue();
+      String attributePath = below(path, name);
+      readAbsoluteUri(attribute, attributePath, PROPERTY_IRI).ifPresent(iri -> propertyIris.put(name, iri));
+      // A mapped attribute with only its IRI and optional datatype is an unanswered literal.
+      // Its JSON value key is required, and no template declares this dynamic child.
+      boolean unanswered = YamlKeyTracking.untracked(() -> attribute.keySet().equals(Set.of(PROPERTY_IRI))
+        || attribute.keySet().equals(Set.of(PROPERTY_IRI, DATATYPE)));
+      attributes.put(name, readFieldInstanceArtifact(attribute, attributePath, unanswered));
     }
+    acc.attributeGroup(key, attributes, propertyIris);
   }
 
   /**
@@ -878,6 +883,8 @@ public class YamlArtifactReader implements ArtifactReader<LinkedHashMap<String, 
     void visitSingleElement(String key, ElementInstanceArtifact e);
     void visitMultiField(String key, List<FieldInstanceArtifact> fs);
     void visitMultiElement(String key, List<ElementInstanceArtifact> es);
+    void visitAttributeGroup(String key, LinkedHashMap<String, FieldInstanceArtifact> attributes,
+      Map<String, URI> propertyIris);
   }
 
   private static final class ChildInstancesAccumulator
@@ -898,6 +905,11 @@ public class YamlArtifactReader implements ArtifactReader<LinkedHashMap<String, 
 
     void multiElement(String key, List<ElementInstanceArtifact> es) {
       dispatches.add(visitor -> visitor.visitMultiElement(key, es));
+    }
+
+    void attributeGroup(String key, LinkedHashMap<String, FieldInstanceArtifact> attributes,
+      Map<String, URI> propertyIris) {
+      dispatches.add(visitor -> visitor.visitAttributeGroup(key, attributes, propertyIris));
     }
 
     void accept(InstanceChildVisitor visitor) {

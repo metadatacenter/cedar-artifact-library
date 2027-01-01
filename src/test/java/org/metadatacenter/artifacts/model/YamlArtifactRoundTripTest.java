@@ -637,9 +637,8 @@ public class YamlArtifactRoundTripTest
     FieldInstanceArtifact attr1 = simpleLiteralField("foo");
     FieldInstanceArtifact attr2 = simpleLiteralField("bar");
     LinkedHashMap<String, FieldInstanceArtifact> group = new LinkedHashMap<>();
-    // "value" is a legal JSON-LD property name even though it is also the
-    // YAML field-literal key; the nested group shape must keep it unambiguous.
-    group.put("value", attr1);
+    // "name" is a key of the instance's own mapping, which a group does not share.
+    group.put("name", attr1);
     group.put("attr2", attr2);
 
     TemplateInstanceArtifact original = TemplateInstanceArtifact.builder().withName("SDY232")
@@ -666,7 +665,7 @@ public class YamlArtifactRoundTripTest
 
     LinkedHashMap<String, Object> rendering = yamlArtifactRenderer.renderTemplateInstanceArtifact(original);
     @SuppressWarnings("unchecked")
-    LinkedHashMap<String, Object> groups = (LinkedHashMap<String, Object>) requireNonNull(rendering.get("attributeGroups"));
+    LinkedHashMap<String, Object> groups = (LinkedHashMap<String, Object>) requireNonNull(rendering.get("children"));
     @SuppressWarnings("unchecked")
     LinkedHashMap<String, Object> attributes = (LinkedHashMap<String, Object>) requireNonNull(groups.get("custom-attrs"));
 
@@ -681,7 +680,6 @@ public class YamlArtifactRoundTripTest
     ordinaryValue.put("value", "ordinary");
     LinkedHashMap<String, Object> children = new LinkedHashMap<>();
     children.put("title", ordinaryValue);
-
     LinkedHashMap<String, Object> attributeValue = new LinkedHashMap<>();
     attributeValue.put("value", "attribute");
     LinkedHashMap<String, Object> attributes = new LinkedHashMap<>();
@@ -691,8 +689,8 @@ public class YamlArtifactRoundTripTest
     instance.put("type", "instance");
     instance.put("name", "Collision");
     instance.put("isBasedOn", "https://repo.metadatacenter.org/templates/abc");
+    children.put("attributes", attributes);
     instance.put("children", children);
-    instance.put("attributeGroups", new LinkedHashMap<>(Map.of("attributes", attributes)));
 
     IllegalArgumentException ex = assertThrows(IllegalArgumentException.class,
       () -> yamlArtifactReader.readTemplateInstanceArtifact(instance));

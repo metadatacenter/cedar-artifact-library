@@ -366,7 +366,7 @@ public non-sealed interface TemplateInstanceArtifact extends InstanceArtifact, P
       Set<String> attributeValueFieldInstanceNames = attributeValueFieldInstances.keySet();
 
       for (String name : attributeValueFieldInstanceNames)
-        if (InstanceArtifactInvariants.isReservedAttributeValueName(name))
+        if (ReservedNames.isReservedAttributeName(name))
           throw new IllegalArgumentException("attribute-value field name " + name + " is reserved for instance metadata");
 
       if (childKeys.contains(attributeValueFieldGroupName)) {
@@ -440,8 +440,6 @@ record TemplateInstanceArtifactRecord(LinkedHashMap<String, URI> jsonLdContext, 
     InstanceArtifactInvariants.validate(this, jsonLdContext, jsonLdTypes, jsonLdId, name, description, createdBy,
       modifiedBy, createdOn, lastUpdatedOn, childKeys, singleInstanceFieldInstances, multiInstanceFieldInstances,
       singleInstanceElementInstances, multiInstanceElementInstances, attributeValueFieldInstanceGroups);
-    InstanceArtifactInvariants.validateAttributeValueFieldNames(this, attributeValueFieldInstanceGroups.keySet(),
-      ReservedNames.AttributeValueFieldParent.TEMPLATE);
     validateOptionalFieldNotNull(this, derivedFrom, PAV_DERIVED_FROM);
     validateUriFieldNotNull(this, isBasedOn, SCHEMA_IS_BASED_ON);
     validateOptionalFieldNotNull(this, annotations, "annotations");

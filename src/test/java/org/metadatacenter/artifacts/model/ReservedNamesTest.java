@@ -17,8 +17,6 @@ import static org.junit.jupiter.api.Assertions.assertDoesNotThrow;
 import static org.junit.jupiter.api.Assertions.assertFalse;
 import static org.junit.jupiter.api.Assertions.assertThrows;
 import static org.junit.jupiter.api.Assertions.assertTrue;
-import static org.metadatacenter.artifacts.model.core.ReservedNames.AttributeValueFieldParent.ELEMENT;
-import static org.metadatacenter.artifacts.model.core.ReservedNames.AttributeValueFieldParent.TEMPLATE;
 
 class ReservedNamesTest
 {
@@ -31,18 +29,15 @@ class ReservedNamesTest
       assertFalse(ReservedNames.isReservedName(name), name);
   }
 
-  @Test void reservesAParentsYamlKeysForAnAttributeValueField()
+  @Test void reservesTheKeysOfAnAnswerOrAnElementForAnAttributeAlone()
   {
-    for (String name : ReservedNames.TEMPLATE_INSTANCE_YAML_KEYS)
-      assertTrue(ReservedNames.isReservedAttributeValueFieldName(name, TEMPLATE), name);
-    for (String name : ReservedNames.STANDALONE_ELEMENT_INSTANCE_YAML_KEYS)
-      assertTrue(ReservedNames.isReservedAttributeValueFieldName(name, ELEMENT), name);
-    // Template-only metadata remains available to element groups.
-    for (String name : List.of("derivedFrom", "isBasedOn"))
-      assertFalse(ReservedNames.isReservedAttributeValueFieldName(name, ELEMENT), name);
-    assertTrue(ReservedNames.isReservedAttributeValueFieldName("annotations", ELEMENT));
-    assertFalse(ReservedNames.isReservedAttributeValueFieldName("Channel type", TEMPLATE));
-    assertTrue(ReservedNames.isReservedAttributeValueFieldName("schema:name", ELEMENT));
+    for (String name : ReservedNames.CHILD_INSTANCE_YAML_KEYS) {
+      assertTrue(ReservedNames.isReservedAttributeName(name), name);
+      assertFalse(ReservedNames.isReservedName(name), name);
+    }
+    assertTrue(ReservedNames.isReservedAttributeName("schema:name"));
+    for (String name : List.of("name", "Language", "Channel type"))
+      assertFalse(ReservedNames.isReservedAttributeName(name), name);
   }
 
   private static AttributeValueField attributeValueField(String name)
@@ -50,31 +45,16 @@ class ReservedNamesTest
     return AttributeValueField.builder().withName(name).build();
   }
 
-  @Test void aTemplateRefusesAnAttributeValueFieldNamedAfterItsYamlKeys()
+  @Test void anyFieldMayTakeAYamlKeyName()
   {
-    Exception e = assertThrows(IllegalStateException.class, () -> TemplateSchemaArtifact.builder()
-        .withName("T").withFieldSchema(attributeValueField("type")).build());
-    assertTrue(requireNonNull(e.getMessage()).contains("reserved for CEDAR instance metadata"), e.getMessage());
-    assertThrows(IllegalStateException.class, () -> TemplateSchemaArtifact.builder()
-        .withName("T").withFieldSchema(attributeValueField("name")).build());
-  }
-
-  @Test void anOrdinaryFieldMayTakeAYamlKeyName()
-  {
-    assertDoesNotThrow(() -> TemplateSchemaArtifact.builder()
-        .withName("T").withFieldSchema(TextField.builder().withName("type").build()).build());
-  }
-
-  @Test void anElementReservesBothNestedAndStandaloneYamlKeys()
-  {
-    assertThrows(IllegalStateException.class, () -> ElementSchemaArtifact.builder()
-        .withName("E").withFieldSchema(attributeValueField("type")).build());
-    assertThrows(IllegalStateException.class, () -> ElementSchemaArtifact.builder()
-        .withName("E").withFieldSchema(attributeValueField("annotations")).build());
-    assertDoesNotThrow(() -> ElementSchemaArtifact.builder()
-        .withName("E").withFieldSchema(attributeValueField("isBasedOn")).build());
-    assertThrows(IllegalStateException.class, () -> ElementSchemaArtifact.builder()
-        .withName("E").withFieldSchema(attributeValueField("name")).build());
+    for (String name : List.of("type", "name", "children", "value", "isBasedOn", "annotations")) {
+      assertDoesNotThrow(() -> TemplateSchemaArtifact.builder().withName("T")
+        .withFieldSchema(TextField.builder().withName(name).build()).build(), name);
+      assertDoesNotThrow(() -> TemplateSchemaArtifact.builder().withName("T")
+        .withFieldSchema(attributeValueField(name)).build(), name);
+      assertDoesNotThrow(() -> ElementSchemaArtifact.builder().withName("E")
+        .withFieldSchema(attributeValueField(name)).build(), name);
+    }
   }
 
   @Test void noChildMayTakeAReservedName()
@@ -83,13 +63,16 @@ class ReservedNamesTest
         .withName("T").withFieldSchema(TextField.builder().withName("constructor").build()).build());
   }
 
-  @Test void theJsonReaderRefusesAnInstanceWhoseAttributeValueGroupIsNamedType() throws Exception
+  @Test void theJsonReaderTakesAGroupNamedTypeAndRefusesAnAttributeNamedType() throws Exception
   {
-    ObjectNode source = (ObjectNode)new ObjectMapper().readTree("{\"schema:name\":\"Example\","
-        + "\"schema:isBasedOn\":\"https://example.org/t\",\"type\":[\"qeeq\"],\"qeeq\":{\"@value\":\"x\"}}");
+    String source = "{\"schema:name\":\"Example\",\"schema:isBasedOn\":\"https://example.org/t\","
+        + "\"%1$s\":[\"%2$s\"],\"%2$s\":{\"@value\":\"x\"}}";
+    ObjectNode group = (ObjectNode)new ObjectMapper().readTree(source.formatted("type", "Colour"));
+    ObjectNode attribute = (ObjectNode)new ObjectMapper().readTree(source.formatted("Extra", "type"));
 
+    assertDoesNotThrow(() -> new JsonArtifactReader().readTemplateInstanceArtifact(group));
     Exception e = assertThrows(RuntimeException.class,
-        () -> new JsonArtifactReader().readTemplateInstanceArtifact(source));
-    assertTrue(requireNonNull(e.getMessage()).contains("reserved for CEDAR instance metadata"), e.getMessage());
+        () -> new JsonArtifactReader().readTemplateInstanceArtifact(attribute));
+    assertTrue(requireNonNull(e.getMessage()).contains("reserved for instance metadata"), e.getMessage());
   }
 }

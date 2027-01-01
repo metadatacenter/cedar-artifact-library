@@ -1,13 +1,20 @@
 package org.metadatacenter.artifacts.model.reader;
 
 import org.junit.jupiter.api.Test;
+import org.junit.jupiter.params.ParameterizedTest;
+import org.junit.jupiter.params.provider.ValueSource;
 import org.metadatacenter.artifacts.model.core.ElementInstanceArtifact;
 import org.metadatacenter.artifacts.model.core.TemplateInstanceArtifact;
 import org.metadatacenter.artifacts.model.core.TemplateSchemaArtifact;
+import org.metadatacenter.artifacts.model.core.TextFieldInstance;
 
 import java.io.IOException;
+import java.util.LinkedHashMap;
 import java.util.List;
+import java.util.Locale;
+import java.util.Map;
 import java.util.Objects;
+import java.util.Set;
 
 import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.junit.jupiter.api.Assertions.assertThrows;
@@ -20,7 +27,7 @@ import static org.metadatacenter.model.ModelNodeNames.MODEL_VERSION;
  * <p>The same mistake in JSON is refused by the validator, so a misspelled {@code descripton:}
  * was the one edit that could reach the repository without its value and without a word. The
  * keys a document chooses itself stay open: children, annotations, and the attribute names of an
- * attribute-value group under {@code attributeGroups:}.
+ * attribute-value group.
  */
 public class YamlUnknownKeyTest
 {
@@ -65,11 +72,9 @@ public class YamlUnknownKeyTest
         children:
           Inner:
             value: "x"
-        attributeGroups:
           More:
             Weight:
               value: "3"
-    attributeGroups:
       Extra:
         Colour:
           value: "red"
@@ -231,9 +236,9 @@ public class YamlUnknownKeyTest
 
   @Test public void aMisspelledKeyInsideAnAttributeIsRefusedWhereItIs() throws Exception
   {
-    assertRefused("valu", "/attributeGroups/Extra/Colour", () -> instance(INSTANCE.replace("value: \"red\"",
+    assertRefused("valu", "/Extra/Colour", () -> instance(INSTANCE.replace("value: \"red\"",
       "valu: \"red\"")));
-    assertRefused("valu", "/Block/attributeGroups/More/Weight", () -> instance(INSTANCE.replace("value: \"3\"",
+    assertRefused("valu", "/Block/More/Weight", () -> instance(INSTANCE.replace("value: \"3\"",
       "valu: \"3\"")));
   }
 
@@ -245,16 +250,16 @@ public class YamlUnknownKeyTest
 
   @Test public void aScalarBesideAnElementsChildrenIsRefused() throws Exception
   {
-    assertRefused("labl", "/Block", () -> instance(INSTANCE.replace("    attributeGroups:\n",
-      "    labl: \"x\"\n    attributeGroups:\n")));
+    assertRefused("labl", "/Block", () -> instance(INSTANCE.replace("    children:\n",
+      "    labl: \"x\"\n    children:\n")));
   }
 
-  @Test public void aGroupBesideChildrenIsRefusedWithTheKeyThatHoldsGroups() throws Exception
+  @Test public void aGroupBesideChildrenIsRefusedWithThePlaceForGroups() throws Exception
   {
     String group = "%sMore:\n%s  Weight:\n%s    value: \"3\"\n";
     assertGroupMisplaced("/", () -> instance(INSTANCE + group.formatted("", "", "")));
-    assertGroupMisplaced("/Block", () -> instance(INSTANCE.replace("    attributeGroups:\n",
-      group.formatted("    ", "    ", "    ") + "    attributeGroups:\n")));
+    assertGroupMisplaced("/Block", () -> instance(INSTANCE.replace("    children:\n",
+      group.formatted("    ", "    ", "    ") + "    children:\n")));
     assertGroupMisplaced("/", () -> reader.readElementInstanceArtifact(
       ArtifactSourceParser.yaml("type: element-instance\n" + group.formatted("", "", ""))));
   }
@@ -263,22 +268,65 @@ public class YamlUnknownKeyTest
   {
     assertRefused("More", path, read);
     assertTrue(Objects.requireNonNull(assertThrows(ArtifactParseException.class, read::run).getMessage())
-      .contains("an attribute-value group is written under attributeGroups"));
+      .contains("an attribute-value group is written under children"));
   }
 
-  @Test public void aGroupHoldsAttributesAndHasItsOwnName() throws Exception
+  /** Each key an answer or an element occurrence can have makes its mapping one of those, and never a group. */
+  @ParameterizedTest
+  @ValueSource(strings = {"value", "id", "label", "notation", "prefLabel", "language", "datatype", "instanceType",
+    "sourceSystem", "sourceIri", "sourceVersion", "type", "children", "annotations"})
+  public void anAttributeMayNotTakeAKeyOfAnAnswerOrAnElement(String name) throws Exception
   {
-    String container = "attributeGroups:\n  Extra:\n    Colour:\n      value: \"red\"\n";
-    assertGroupRefused("attributeGroups", "/", container, "attributeGroups: \"red\"\n");
-    assertGroupRefused("Extra", "/attributeGroups", container, "attributeGroups:\n  Extra: \"red\"\n");
-    assertGroupRefused("Extra", "/attributeGroups", container, "attributeGroups:\n  Extra:\n  - \"red\"\n");
-    assertGroupRefused("Title", "/attributeGroups", container, container.replace("Extra", "Title"));
+    assertThrows(RuntimeException.class, () -> instance(INSTANCE.replace("Colour:", name + ":")));
+    assertThrows(IllegalArgumentException.class, () -> TemplateInstanceArtifact.builder().withAttributeValueFieldGroup(
+      "Extra", new LinkedHashMap<>(Map.of(name, TextFieldInstance.builder().withValue("red").build()))));
+    String capitalized = name.substring(0, 1).toUpperCase(Locale.ROOT) + name.substring(1);
+    assertEquals(Set.of(capitalized), Objects.requireNonNull(instance(INSTANCE.replace("Colour:", capitalized + ":"))
+      .attributeValueFieldInstanceGroups().get("Extra")).keySet());
   }
 
-  private void assertGroupRefused(String key, String path, String container, String replacement)
+  @Test public void theKeysOfAMappingSayWhatItIs() throws Exception
   {
-    ArtifactParseException refused = assertThrows(ArtifactParseException.class,
-      () -> instance(INSTANCE.replace(container, replacement)));
+    TemplateInstanceArtifact instance = instance("""
+      type: instance
+      name: "Kinds"
+      isBasedOn: "https://repo.metadatacenter.org/templates/t1"
+      children:
+        children:
+          Colour:
+            value: "red"
+        Stub:
+          type: element-instance
+        Term:
+          id: "https://example.org/terms/1"
+        type:
+          Weight:
+            value: "3"
+      """);
+    assertEquals(Set.of("children", "type"), instance.attributeValueFieldInstanceGroups().keySet());
+    assertEquals(Set.of("Stub"), instance.singleInstanceElementInstances().keySet());
+    assertEquals(Set.of("Term"), instance.singleInstanceFieldInstances().keySet());
+  }
+
+  @Test public void aMappingThatIsNoneOfTheThreeIsRefused()
+  {
+    String answer = "value: \"A title\"";
+    String group = "  Extra:\n    Colour:\n      value: \"red\"\n";
+    // A misspelled answer key leaves a group whose attribute is not a mapping.
+    assertMalformed("valeu", "/Title", "Expected a mapping for the attribute valeu", answer, "valeu: \"A title\"");
+    assertMalformed("type", "/Title", "Invalid type", answer, answer + "\n    type: \"text-field\"");
+    // A list holds answers or element occurrences, and a group is neither.
+    assertMalformed("Extra", "/Extra[0]", "A list holds answers or element occurrences", group,
+      "  Extra:\n  - Colour:\n      value: \"red\"\n");
+    assertMalformed("Extra", "/Extra[1]", "A list holds answers or element occurrences", group,
+      "  Extra:\n  - value: \"red\"\n  - Colour:\n      value: \"red\"\n");
+  }
+
+  private void assertMalformed(String key, String path, String message, String from, String to)
+  {
+    assertTrue(INSTANCE.contains(from), from);
+    ArtifactParseException refused = assertThrows(ArtifactParseException.class, () -> instance(INSTANCE.replace(from, to)));
+    assertTrue(refused.getParseErrorMessage().startsWith(message), refused.getMessage());
     assertEquals(key, refused.getFieldKey(), refused.getMessage());
     assertEquals(path, refused.getPath(), refused.getMessage());
   }

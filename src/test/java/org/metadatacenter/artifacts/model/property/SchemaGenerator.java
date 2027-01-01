@@ -22,7 +22,6 @@ import org.metadatacenter.artifacts.model.core.PhoneNumberField;
 import org.metadatacenter.artifacts.model.core.PubMedField;
 import org.metadatacenter.artifacts.model.core.RadioField;
 import org.metadatacenter.artifacts.model.core.ReservedNames;
-import org.metadatacenter.artifacts.model.core.ReservedNames.AttributeValueFieldParent;
 import org.metadatacenter.artifacts.model.core.RichTextField;
 import org.metadatacenter.artifacts.model.core.RorField;
 import org.metadatacenter.artifacts.model.core.RridField;
@@ -125,7 +124,7 @@ final class SchemaGenerator
     values.sometimes(6, values::text, template::withFooter);
     values.sometimes(6, this::instanceTypes, template::withInstanceJsonLdTypes);
     values.sometimes(6, values::annotations, template::withAnnotations);
-    children(AttributeValueFieldParent.TEMPLATE, 0, new ChildSetter(template::withFieldSchema,
+    children(0, new ChildSetter(template::withFieldSchema,
       template::withFieldSchema, template::withFieldSchema, template::withElementSchema, template::withElementSchema,
       template::withElementSchema));
     return template.build();
@@ -170,7 +169,7 @@ final class SchemaGenerator
       element.withPropertyUri(values.iri());
       multiplicity(element::withIsMultiple, element::withMinItems, element::withMaxItems);
     }
-    children(AttributeValueFieldParent.ELEMENT, depth, new ChildSetter(element::withFieldSchema,
+    children(depth, new ChildSetter(element::withFieldSchema,
       element::withFieldSchema, element::withFieldSchema, element::withElementSchema, element::withElementSchema,
       element::withElementSchema));
     return element.build();
@@ -193,14 +192,14 @@ final class SchemaGenerator
                              WithLabel<ElementSchemaArtifact> labelledElement,
                              WithLabelAndDescription<ElementSchemaArtifact> describedElement) {}
 
-  private void children(AttributeValueFieldParent parent, int depth, ChildSetter setter)
+  private void children(int depth, ChildSetter setter)
   {
     Set<String> keys = new HashSet<>();
     while (keys.size() < MAX_CHILDREN && choices.below(4) != 0) {
       switch (choices.below(8)) {
         case 5 -> add(key(keys, ReservedNames::isReservedName), choices.pick(staticFieldTypes).apply(true).build(),
           setter.field, setter.labelledField, setter.describedField);
-        case 6 -> add(key(keys, name -> ReservedNames.isReservedAttributeValueFieldName(name, parent)),
+        case 6 -> add(key(keys, ReservedNames::isReservedName),
           attributeValueField(true).build(), setter.field, setter.labelledField, setter.describedField);
         case 7 -> {
           if (depth < MAX_DEPTH)

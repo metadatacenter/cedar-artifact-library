@@ -1541,9 +1541,7 @@
             "children" : {
               "slotelementchild" : {
                 "value" : "nested"
-              }
-            },
-            "attributeGroups" : {
+              },
               "slotelementav" : {
                 "slotnestedattr" : {
                   "value" : "value of slotnestedattr",
@@ -1554,9 +1552,7 @@
           },
           "link" : {
             "id" : "https://example.org/slot/value"
-          }
-        },
-        "attributeGroups" : {
+          },
           "slotav" : {
             "slotattr" : {
               "value" : "value of slotattr",
@@ -1591,9 +1587,7 @@
         "children" : {
           "slotchild" : {
             "value" : "text"
-          }
-        },
-        "attributeGroups" : {
+          },
           "slotav" : {
             "slotelementattr" : {
               "value" : "value of slotelementattr",
@@ -1875,6 +1869,102 @@
       }
     }, {
       "input" : "createdOn",
+      "expected" : "accepted",
+      "java" : {
+        "validator" : "accepted",
+        "json" : "accepted",
+        "yaml" : "accepted"
+      }
+    }, {
+      "input" : "value",
+      "expected" : "accepted",
+      "java" : {
+        "validator" : "accepted",
+        "json" : "accepted",
+        "yaml" : "accepted"
+      }
+    }, {
+      "input" : "label",
+      "expected" : "accepted",
+      "java" : {
+        "validator" : "accepted",
+        "json" : "accepted",
+        "yaml" : "accepted"
+      }
+    }, {
+      "input" : "notation",
+      "expected" : "accepted",
+      "java" : {
+        "validator" : "accepted",
+        "json" : "accepted",
+        "yaml" : "accepted"
+      }
+    }, {
+      "input" : "prefLabel",
+      "expected" : "accepted",
+      "java" : {
+        "validator" : "accepted",
+        "json" : "accepted",
+        "yaml" : "accepted"
+      }
+    }, {
+      "input" : "language",
+      "expected" : "accepted",
+      "java" : {
+        "validator" : "accepted",
+        "json" : "accepted",
+        "yaml" : "accepted"
+      }
+    }, {
+      "input" : "datatype",
+      "expected" : "accepted",
+      "java" : {
+        "validator" : "accepted",
+        "json" : "accepted",
+        "yaml" : "accepted"
+      }
+    }, {
+      "input" : "instanceType",
+      "expected" : "accepted",
+      "java" : {
+        "validator" : "accepted",
+        "json" : "accepted",
+        "yaml" : "accepted"
+      }
+    }, {
+      "input" : "sourceSystem",
+      "expected" : "accepted",
+      "java" : {
+        "validator" : "accepted",
+        "json" : "accepted",
+        "yaml" : "accepted"
+      }
+    }, {
+      "input" : "sourceIri",
+      "expected" : "accepted",
+      "java" : {
+        "validator" : "accepted",
+        "json" : "accepted",
+        "yaml" : "accepted"
+      }
+    }, {
+      "input" : "sourceVersion",
+      "expected" : "accepted",
+      "java" : {
+        "validator" : "accepted",
+        "json" : "accepted",
+        "yaml" : "accepted"
+      }
+    }, {
+      "input" : "Language",
+      "expected" : "accepted",
+      "java" : {
+        "validator" : "accepted",
+        "json" : "accepted",
+        "yaml" : "accepted"
+      }
+    }, {
+      "input" : "propertyIri",
       "expected" : "accepted",
       "java" : {
         "validator" : "accepted",
@@ -2264,6 +2354,102 @@
         "yaml" : "accepted"
       }
     }, {
+      "input" : "value",
+      "expected" : "accepted",
+      "java" : {
+        "validator" : "accepted",
+        "json" : "accepted",
+        "yaml" : "accepted"
+      }
+    }, {
+      "input" : "label",
+      "expected" : "accepted",
+      "java" : {
+        "validator" : "accepted",
+        "json" : "accepted",
+        "yaml" : "accepted"
+      }
+    }, {
+      "input" : "notation",
+      "expected" : "accepted",
+      "java" : {
+        "validator" : "accepted",
+        "json" : "accepted",
+        "yaml" : "accepted"
+      }
+    }, {
+      "input" : "prefLabel",
+      "expected" : "accepted",
+      "java" : {
+        "validator" : "accepted",
+        "json" : "accepted",
+        "yaml" : "accepted"
+      }
+    }, {
+      "input" : "language",
+      "expected" : "accepted",
+      "java" : {
+        "validator" : "accepted",
+        "json" : "accepted",
+        "yaml" : "accepted"
+      }
+    }, {
+      "input" : "datatype",
+      "expected" : "accepted",
+      "java" : {
+        "validator" : "accepted",
+        "json" : "accepted",
+        "yaml" : "accepted"
+      }
+    }, {
+      "input" : "instanceType",
+      "expected" : "accepted",
+      "java" : {
+        "validator" : "accepted",
+        "json" : "accepted",
+        "yaml" : "accepted"
+      }
+    }, {
+      "input" : "sourceSystem",
+      "expected" : "accepted",
+      "java" : {
+        "validator" : "accepted",
+        "json" : "accepted",
+        "yaml" : "accepted"
+      }
+    }, {
+      "input" : "sourceIri",
+      "expected" : "accepted",
+      "java" : {
+        "validator" : "accepted",
+        "json" : "accepted",
+        "yaml" : "accepted"
+      }
+    }, {
+      "input" : "sourceVersion",
+      "expected" : "accepted",
+      "java" : {
+        "validator" : "accepted",
+        "json" : "accepted",
+        "yaml" : "accepted"
+      }
+    }, {
+      "input" : "Language",
+      "expected" : "accepted",
+      "java" : {
+        "validator" : "accepted",
+        "json" : "accepted",
+        "yaml" : "accepted"
+      }
+    }, {
+      "input" : "propertyIri",
+      "expected" : "accepted",
+      "java" : {
+        "validator" : "accepted",
+        "json" : "accepted",
+        "yaml" : "accepted"
+      }
+    }, {
       "input" : "",
       "expected" : "refused",
       "java" : {
@@ -2575,75 +2761,171 @@
       }
     }, {
       "input" : "name",
-      "expected" : "refused",
+      "expected" : "accepted",
       "java" : {
-        "validator" : "refused",
-        "json" : "refused",
-        "yaml" : "refused"
+        "validator" : "accepted",
+        "json" : "accepted",
+        "yaml" : "accepted"
       }
     }, {
       "input" : "description",
-      "expected" : "refused",
+      "expected" : "accepted",
       "java" : {
-        "validator" : "refused",
-        "json" : "refused",
-        "yaml" : "refused"
+        "validator" : "accepted",
+        "json" : "accepted",
+        "yaml" : "accepted"
       }
     }, {
       "input" : "id",
-      "expected" : "refused",
+      "expected" : "accepted",
       "java" : {
-        "validator" : "refused",
-        "json" : "refused",
-        "yaml" : "refused"
+        "validator" : "accepted",
+        "json" : "accepted",
+        "yaml" : "accepted"
       }
     }, {
       "input" : "type",
-      "expected" : "refused",
+      "expected" : "accepted",
       "java" : {
-        "validator" : "refused",
-        "json" : "refused",
-        "yaml" : "refused"
+        "validator" : "accepted",
+        "json" : "accepted",
+        "yaml" : "accepted"
       }
     }, {
       "input" : "children",
-      "expected" : "refused",
+      "expected" : "accepted",
       "java" : {
-        "validator" : "refused",
-        "json" : "refused",
-        "yaml" : "refused"
+        "validator" : "accepted",
+        "json" : "accepted",
+        "yaml" : "accepted"
       }
     }, {
       "input" : "isBasedOn",
-      "expected" : "refused",
+      "expected" : "accepted",
       "java" : {
-        "validator" : "refused",
-        "json" : "refused",
-        "yaml" : "refused"
+        "validator" : "accepted",
+        "json" : "accepted",
+        "yaml" : "accepted"
       }
     }, {
       "input" : "derivedFrom",
-      "expected" : "refused",
+      "expected" : "accepted",
       "java" : {
-        "validator" : "refused",
-        "json" : "refused",
-        "yaml" : "refused"
+        "validator" : "accepted",
+        "json" : "accepted",
+        "yaml" : "accepted"
       }
     }, {
       "input" : "annotations",
-      "expected" : "refused",
+      "expected" : "accepted",
       "java" : {
-        "validator" : "refused",
-        "json" : "refused",
-        "yaml" : "refused"
+        "validator" : "accepted",
+        "json" : "accepted",
+        "yaml" : "accepted"
       }
     }, {
       "input" : "createdOn",
-      "expected" : "refused",
+      "expected" : "accepted",
       "java" : {
-        "validator" : "refused",
-        "json" : "refused",
-        "yaml" : "refused"
+        "validator" : "accepted",
+        "json" : "accepted",
+        "yaml" : "accepted"
+      }
+    }, {
+      "input" : "value",
+      "expected" : "accepted",
+      "java" : {
+        "validator" : "accepted",
+        "json" : "accepted",
+        "yaml" : "accepted"
+      }
+    }, {
+      "input" : "label",
+      "expected" : "accepted",
+      "java" : {
+        "validator" : "accepted",
+        "json" : "accepted",
+        "yaml" : "accepted"
+      }
+    }, {
+      "input" : "notation",
+      "expected" : "accepted",
+      "java" : {
+        "validator" : "accepted",
+        "json" : "accepted",
+        "yaml" : "accepted"
+      }
+    }, {
+      "input" : "prefLabel",
+      "expected" : "accepted",
+      "java" : {
+        "validator" : "accepted",
+        "json" : "accepted",
+        "yaml" : "accepted"
+      }
+    }, {
+      "input" : "language",
+      "expected" : "accepted",
+      "java" : {
+        "validator" : "accepted",
+        "json" : "accepted",
+        "yaml" : "accepted"
+      }
+    }, {
+      "input" : "datatype",
+      "expected" : "accepted",
+      "java" : {
+        "validator" : "accepted",
+        "json" : "accepted",
+        "yaml" : "accepted"
+      }
+    }, {
+      "input" : "instanceType",
+      "expected" : "accepted",
+      "java" : {
+        "validator" : "accepted",
+        "json" : "accepted",
+        "yaml" : "accepted"
+      }
+    }, {
+      "input" : "sourceSystem",
+      "expected" : "accepted",
+      "java" : {
+        "validator" : "accepted",
+        "json" : "accepted",
+        "yaml" : "accepted"
+      }
+    }, {
+      "input" : "sourceIri",
+      "expected" : "accepted",
+      "java" : {
+        "validator" : "accepted",
+        "json" : "accepted",
+        "yaml" : "accepted"
+      }
+    }, {
+      "input" : "sourceVersion",
+      "expected" : "accepted",
+      "java" : {
+        "validator" : "accepted",
+        "json" : "accepted",
+        "yaml" : "accepted"
+      }
+    }, {
+      "input" : "Language",
+      "expected" : "accepted",
+      "java" : {
+        "validator" : "accepted",
+        "json" : "accepted",
+        "yaml" : "accepted"
+      }
+    }, {
+      "input" : "propertyIri",
+      "expected" : "accepted",
+      "java" : {
+        "validator" : "accepted",
+        "json" : "accepted",
+        "yaml" : "accepted"
       }
     }, {
       "input" : "",
@@ -2957,43 +3239,43 @@
       }
     }, {
       "input" : "name",
-      "expected" : "refused",
+      "expected" : "accepted",
       "java" : {
-        "validator" : "refused",
-        "json" : "refused",
-        "yaml" : "refused"
+        "validator" : "accepted",
+        "json" : "accepted",
+        "yaml" : "accepted"
       }
     }, {
       "input" : "description",
-      "expected" : "refused",
+      "expected" : "accepted",
       "java" : {
-        "validator" : "refused",
-        "json" : "refused",
-        "yaml" : "refused"
+        "validator" : "accepted",
+        "json" : "accepted",
+        "yaml" : "accepted"
       }
     }, {
       "input" : "id",
-      "expected" : "refused",
+      "expected" : "accepted",
       "java" : {
-        "validator" : "refused",
-        "json" : "refused",
-        "yaml" : "refused"
+        "validator" : "accepted",
+        "json" : "accepted",
+        "yaml" : "accepted"
       }
     }, {
       "input" : "type",
-      "expected" : "refused",
+      "expected" : "accepted",
       "java" : {
-        "validator" : "refused",
-        "json" : "refused",
-        "yaml" : "refused"
+        "validator" : "accepted",
+        "json" : "accepted",
+        "yaml" : "accepted"
       }
     }, {
       "input" : "children",
-      "expected" : "refused",
+      "expected" : "accepted",
       "java" : {
-        "validator" : "refused",
-        "json" : "refused",
-        "yaml" : "refused"
+        "validator" : "accepted",
+        "json" : "accepted",
+        "yaml" : "accepted"
       }
     }, {
       "input" : "isBasedOn",
@@ -3013,19 +3295,115 @@
       }
     }, {
       "input" : "annotations",
-      "expected" : "refused",
+      "expected" : "accepted",
       "java" : {
-        "validator" : "refused",
-        "json" : "refused",
-        "yaml" : "refused"
+        "validator" : "accepted",
+        "json" : "accepted",
+        "yaml" : "accepted"
       }
     }, {
       "input" : "createdOn",
-      "expected" : "refused",
+      "expected" : "accepted",
       "java" : {
-        "validator" : "refused",
-        "json" : "refused",
-        "yaml" : "refused"
+        "validator" : "accepted",
+        "json" : "accepted",
+        "yaml" : "accepted"
+      }
+    }, {
+      "input" : "value",
+      "expected" : "accepted",
+      "java" : {
+        "validator" : "accepted",
+        "json" : "accepted",
+        "yaml" : "accepted"
+      }
+    }, {
+      "input" : "label",
+      "expected" : "accepted",
+      "java" : {
+        "validator" : "accepted",
+        "json" : "accepted",
+        "yaml" : "accepted"
+      }
+    }, {
+      "input" : "notation",
+      "expected" : "accepted",
+      "java" : {
+        "validator" : "accepted",
+        "json" : "accepted",
+        "yaml" : "accepted"
+      }
+    }, {
+      "input" : "prefLabel",
+      "expected" : "accepted",
+      "java" : {
+        "validator" : "accepted",
+        "json" : "accepted",
+        "yaml" : "accepted"
+      }
+    }, {
+      "input" : "language",
+      "expected" : "accepted",
+      "java" : {
+        "validator" : "accepted",
+        "json" : "accepted",
+        "yaml" : "accepted"
+      }
+    }, {
+      "input" : "datatype",
+      "expected" : "accepted",
+      "java" : {
+        "validator" : "accepted",
+        "json" : "accepted",
+        "yaml" : "accepted"
+      }
+    }, {
+      "input" : "instanceType",
+      "expected" : "accepted",
+      "java" : {
+        "validator" : "accepted",
+        "json" : "accepted",
+        "yaml" : "accepted"
+      }
+    }, {
+      "input" : "sourceSystem",
+      "expected" : "accepted",
+      "java" : {
+        "validator" : "accepted",
+        "json" : "accepted",
+        "yaml" : "accepted"
+      }
+    }, {
+      "input" : "sourceIri",
+      "expected" : "accepted",
+      "java" : {
+        "validator" : "accepted",
+        "json" : "accepted",
+        "yaml" : "accepted"
+      }
+    }, {
+      "input" : "sourceVersion",
+      "expected" : "accepted",
+      "java" : {
+        "validator" : "accepted",
+        "json" : "accepted",
+        "yaml" : "accepted"
+      }
+    }, {
+      "input" : "Language",
+      "expected" : "accepted",
+      "java" : {
+        "validator" : "accepted",
+        "json" : "accepted",
+        "yaml" : "accepted"
+      }
+    }, {
+      "input" : "propertyIri",
+      "expected" : "accepted",
+      "java" : {
+        "validator" : "accepted",
+        "json" : "accepted",
+        "yaml" : "accepted"
       }
     }, {
       "input" : "",
@@ -3355,27 +3733,27 @@
       }
     }, {
       "input" : "id",
-      "expected" : "accepted",
+      "expected" : "refused",
       "java" : {
-        "validator" : "accepted",
-        "json" : "accepted",
-        "yaml" : "accepted"
+        "validator" : "refused",
+        "json" : "refused",
+        "yaml" : "refused"
       }
     }, {
       "input" : "type",
-      "expected" : "accepted",
+      "expected" : "refused",
       "java" : {
-        "validator" : "accepted",
-        "json" : "accepted",
-        "yaml" : "accepted"
+        "validator" : "refused",
+        "json" : "refused",
+        "yaml" : "refused"
       }
     }, {
       "input" : "children",
-      "expected" : "accepted",
+      "expected" : "refused",
       "java" : {
-        "validator" : "accepted",
-        "json" : "accepted",
-        "yaml" : "accepted"
+        "validator" : "refused",
+        "json" : "refused",
+        "yaml" : "refused"
       }
     }, {
       "input" : "isBasedOn",
@@ -3395,6 +3773,14 @@
       }
     }, {
       "input" : "annotations",
+      "expected" : "refused",
+      "java" : {
+        "validator" : "refused",
+        "json" : "refused",
+        "yaml" : "refused"
+      }
+    }, {
+      "input" : "createdOn",
       "expected" : "accepted",
       "java" : {
         "validator" : "accepted",
@@ -3402,7 +3788,95 @@
         "yaml" : "accepted"
       }
     }, {
-      "input" : "createdOn",
+      "input" : "value",
+      "expected" : "refused",
+      "java" : {
+        "validator" : "refused",
+        "json" : "refused",
+        "yaml" : "refused"
+      }
+    }, {
+      "input" : "label",
+      "expected" : "refused",
+      "java" : {
+        "validator" : "refused",
+        "json" : "refused",
+        "yaml" : "refused"
+      }
+    }, {
+      "input" : "notation",
+      "expected" : "refused",
+      "java" : {
+        "validator" : "refused",
+        "json" : "refused",
+        "yaml" : "refused"
+      }
+    }, {
+      "input" : "prefLabel",
+      "expected" : "refused",
+      "java" : {
+        "validator" : "refused",
+        "json" : "refused",
+        "yaml" : "refused"
+      }
+    }, {
+      "input" : "language",
+      "expected" : "refused",
+      "java" : {
+        "validator" : "refused",
+        "json" : "refused",
+        "yaml" : "refused"
+      }
+    }, {
+      "input" : "datatype",
+      "expected" : "refused",
+      "java" : {
+        "validator" : "refused",
+        "json" : "refused",
+        "yaml" : "refused"
+      }
+    }, {
+      "input" : "instanceType",
+      "expected" : "refused",
+      "java" : {
+        "validator" : "refused",
+        "json" : "refused",
+        "yaml" : "refused"
+      }
+    }, {
+      "input" : "sourceSystem",
+      "expected" : "refused",
+      "java" : {
+        "validator" : "refused",
+        "json" : "refused",
+        "yaml" : "refused"
+      }
+    }, {
+      "input" : "sourceIri",
+      "expected" : "refused",
+      "java" : {
+        "validator" : "refused",
+        "json" : "refused",
+        "yaml" : "refused"
+      }
+    }, {
+      "input" : "sourceVersion",
+      "expected" : "refused",
+      "java" : {
+        "validator" : "refused",
+        "json" : "refused",
+        "yaml" : "refused"
+      }
+    }, {
+      "input" : "Language",
+      "expected" : "accepted",
+      "java" : {
+        "validator" : "accepted",
+        "json" : "accepted",
+        "yaml" : "accepted"
+      }
+    }, {
+      "input" : "propertyIri",
       "expected" : "accepted",
       "java" : {
         "validator" : "accepted",
@@ -3753,27 +4227,27 @@
       }
     }, {
       "input" : "id",
-      "expected" : "accepted",
+      "expected" : "refused",
       "java" : {
-        "validator" : "accepted",
-        "json" : "accepted",
-        "yaml" : "accepted"
+        "validator" : "refused",
+        "json" : "refused",
+        "yaml" : "refused"
       }
     }, {
       "input" : "type",
-      "expected" : "accepted",
+      "expected" : "refused",
       "java" : {
-        "validator" : "accepted",
-        "json" : "accepted",
-        "yaml" : "accepted"
+        "validator" : "refused",
+        "json" : "refused",
+        "yaml" : "refused"
       }
     }, {
       "input" : "children",
-      "expected" : "accepted",
+      "expected" : "refused",
       "java" : {
-        "validator" : "accepted",
-        "json" : "accepted",
-        "yaml" : "accepted"
+        "validator" : "refused",
+        "json" : "refused",
+        "yaml" : "refused"
       }
     }, {
       "input" : "isBasedOn",
@@ -3793,6 +4267,14 @@
       }
     }, {
       "input" : "annotations",
+      "expected" : "refused",
+      "java" : {
+        "validator" : "refused",
+        "json" : "refused",
+        "yaml" : "refused"
+      }
+    }, {
+      "input" : "createdOn",
       "expected" : "accepted",
       "java" : {
         "validator" : "accepted",
@@ -3800,7 +4282,95 @@
         "yaml" : "accepted"
       }
     }, {
-      "input" : "createdOn",
+      "input" : "value",
+      "expected" : "refused",
+      "java" : {
+        "validator" : "refused",
+        "json" : "refused",
+        "yaml" : "refused"
+      }
+    }, {
+      "input" : "label",
+      "expected" : "refused",
+      "java" : {
+        "validator" : "refused",
+        "json" : "refused",
+        "yaml" : "refused"
+      }
+    }, {
+      "input" : "notation",
+      "expected" : "refused",
+      "java" : {
+        "validator" : "refused",
+        "json" : "refused",
+        "yaml" : "refused"
+      }
+    }, {
+      "input" : "prefLabel",
+      "expected" : "refused",
+      "java" : {
+        "validator" : "refused",
+        "json" : "refused",
+        "yaml" : "refused"
+      }
+    }, {
+      "input" : "language",
+      "expected" : "refused",
+      "java" : {
+        "validator" : "refused",
+        "json" : "refused",
+        "yaml" : "refused"
+      }
+    }, {
+      "input" : "datatype",
+      "expected" : "refused",
+      "java" : {
+        "validator" : "refused",
+        "json" : "refused",
+        "yaml" : "refused"
+      }
+    }, {
+      "input" : "instanceType",
+      "expected" : "refused",
+      "java" : {
+        "validator" : "refused",
+        "json" : "refused",
+        "yaml" : "refused"
+      }
+    }, {
+      "input" : "sourceSystem",
+      "expected" : "refused",
+      "java" : {
+        "validator" : "refused",
+        "json" : "refused",
+        "yaml" : "refused"
+      }
+    }, {
+      "input" : "sourceIri",
+      "expected" : "refused",
+      "java" : {
+        "validator" : "refused",
+        "json" : "refused",
+        "yaml" : "refused"
+      }
+    }, {
+      "input" : "sourceVersion",
+      "expected" : "refused",
+      "java" : {
+        "validator" : "refused",
+        "json" : "refused",
+        "yaml" : "refused"
+      }
+    }, {
+      "input" : "Language",
+      "expected" : "accepted",
+      "java" : {
+        "validator" : "accepted",
+        "json" : "accepted",
+        "yaml" : "accepted"
+      }
+    }, {
+      "input" : "propertyIri",
       "expected" : "accepted",
       "java" : {
         "validator" : "accepted",
@@ -4143,27 +4713,27 @@
       }
     }, {
       "input" : "id",
-      "expected" : "accepted",
+      "expected" : "refused",
       "java" : {
-        "validator" : "accepted",
-        "json" : "accepted",
-        "yaml" : "accepted"
+        "validator" : "refused",
+        "json" : "refused",
+        "yaml" : "refused"
       }
     }, {
       "input" : "type",
-      "expected" : "accepted",
+      "expected" : "refused",
       "java" : {
-        "validator" : "accepted",
-        "json" : "accepted",
-        "yaml" : "accepted"
+        "validator" : "refused",
+        "json" : "refused",
+        "yaml" : "refused"
       }
     }, {
       "input" : "children",
-      "expected" : "accepted",
+      "expected" : "refused",
       "java" : {
-        "validator" : "accepted",
-        "json" : "accepted",
-        "yaml" : "accepted"
+        "validator" : "refused",
+        "json" : "refused",
+        "yaml" : "refused"
       }
     }, {
       "input" : "isBasedOn",
@@ -4183,6 +4753,14 @@
       }
     }, {
       "input" : "annotations",
+      "expected" : "refused",
+      "java" : {
+        "validator" : "refused",
+        "json" : "refused",
+        "yaml" : "refused"
+      }
+    }, {
+      "input" : "createdOn",
       "expected" : "accepted",
       "java" : {
         "validator" : "accepted",
@@ -4190,7 +4768,95 @@
         "yaml" : "accepted"
       }
     }, {
-      "input" : "createdOn",
+      "input" : "value",
+      "expected" : "refused",
+      "java" : {
+        "validator" : "refused",
+        "json" : "refused",
+        "yaml" : "refused"
+      }
+    }, {
+      "input" : "label",
+      "expected" : "refused",
+      "java" : {
+        "validator" : "refused",
+        "json" : "refused",
+        "yaml" : "refused"
+      }
+    }, {
+      "input" : "notation",
+      "expected" : "refused",
+      "java" : {
+        "validator" : "refused",
+        "json" : "refused",
+        "yaml" : "refused"
+      }
+    }, {
+      "input" : "prefLabel",
+      "expected" : "refused",
+      "java" : {
+        "validator" : "refused",
+        "json" : "refused",
+        "yaml" : "refused"
+      }
+    }, {
+      "input" : "language",
+      "expected" : "refused",
+      "java" : {
+        "validator" : "refused",
+        "json" : "refused",
+        "yaml" : "refused"
+      }
+    }, {
+      "input" : "datatype",
+      "expected" : "refused",
+      "java" : {
+        "validator" : "refused",
+        "json" : "refused",
+        "yaml" : "refused"
+      }
+    }, {
+      "input" : "instanceType",
+      "expected" : "refused",
+      "java" : {
+        "validator" : "refused",
+        "json" : "refused",
+        "yaml" : "refused"
+      }
+    }, {
+      "input" : "sourceSystem",
+      "expected" : "refused",
+      "java" : {
+        "validator" : "refused",
+        "json" : "refused",
+        "yaml" : "refused"
+      }
+    }, {
+      "input" : "sourceIri",
+      "expected" : "refused",
+      "java" : {
+        "validator" : "refused",
+        "json" : "refused",
+        "yaml" : "refused"
+      }
+    }, {
+      "input" : "sourceVersion",
+      "expected" : "refused",
+      "java" : {
+        "validator" : "refused",
+        "json" : "refused",
+        "yaml" : "refused"
+      }
+    }, {
+      "input" : "Language",
+      "expected" : "accepted",
+      "java" : {
+        "validator" : "accepted",
+        "json" : "accepted",
+        "yaml" : "accepted"
+      }
+    }, {
+      "input" : "propertyIri",
       "expected" : "accepted",
       "java" : {
         "validator" : "accepted",

@@ -43,17 +43,4 @@ class ReservedInstanceNamesTest
         .withSingleInstanceFieldInstance(key, TextFieldInstance.builder().withValue("KEEP").build()).build());
     }
   }
-
-  @Test void elementGroupsMustBeWritableNestedAndStandalone()
-  {
-    var fields = new LinkedHashMap<String, FieldInstanceArtifact>();
-    fields.put("given", TextFieldInstance.builder().withValue("KEEP").build());
-    for (String key : ReservedNames.STANDALONE_ELEMENT_INSTANCE_YAML_KEYS)
-      assertThrows(IllegalStateException.class, () -> ElementInstanceArtifact.builder()
-        .withAttributeValueFieldGroup(key, fields).build(), key);
-    var element = ElementInstanceArtifact.builder().withAttributeValueFieldGroup("isBasedOn", fields).build();
-    var rendered = new YamlArtifactRenderer(false).renderElementInstanceArtifact(element);
-    var restored = new YamlArtifactReader().readElementInstanceArtifact(rendered);
-    assertEquals(rendered, new YamlArtifactRenderer(false).renderElementInstanceArtifact(restored));
-  }
 }

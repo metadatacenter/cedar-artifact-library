@@ -385,7 +385,7 @@ public non-sealed interface ElementInstanceArtifact extends InstanceArtifact, Pa
       Set<String> attributeValueFieldInstanceKeys = attributeValueFieldInstances.keySet();
 
       for (String name : attributeValueFieldInstanceKeys)
-        if (InstanceArtifactInvariants.isReservedAttributeValueName(name))
+        if (ReservedNames.isReservedAttributeName(name))
           throw new IllegalArgumentException("attribute-value field name " + name + " is reserved for instance metadata");
 
       if (childKeys.contains(attributeValueFieldGroupName))
@@ -461,8 +461,6 @@ record ElementInstanceArtifactRecord(LinkedHashMap<String, URI> jsonLdContext, L
     InstanceArtifactInvariants.validate(this, jsonLdContext, jsonLdTypes, jsonLdId, name, description, createdBy,
       modifiedBy, createdOn, lastUpdatedOn, childKeys, singleInstanceFieldInstances, multiInstanceFieldInstances,
       singleInstanceElementInstances, multiInstanceElementInstances, attributeValueFieldInstanceGroups);
-    InstanceArtifactInvariants.validateAttributeValueFieldNames(this, attributeValueFieldInstanceGroups.keySet(),
-      ReservedNames.AttributeValueFieldParent.ELEMENT);
 
     InstanceArtifactInvariants.validateChildKeyConsistency(this, childKeys, singleInstanceFieldInstances,
       multiInstanceFieldInstances, singleInstanceElementInstances, multiInstanceElementInstances,

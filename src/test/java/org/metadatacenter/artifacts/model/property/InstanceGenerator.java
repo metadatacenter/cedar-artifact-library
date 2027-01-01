@@ -4,7 +4,6 @@ import org.metadatacenter.artifacts.model.core.BooleanFieldInstance;
 import org.metadatacenter.artifacts.model.core.ElementInstanceArtifact;
 import org.metadatacenter.artifacts.model.core.FieldInstanceArtifact;
 import org.metadatacenter.artifacts.model.core.ReservedNames;
-import org.metadatacenter.artifacts.model.core.ReservedNames.AttributeValueFieldParent;
 import org.metadatacenter.artifacts.model.core.TemplateInstanceArtifact;
 import org.metadatacenter.artifacts.model.core.TermProvenance;
 import org.metadatacenter.artifacts.model.core.fields.XsdDatatype;
@@ -60,7 +59,7 @@ final class InstanceGenerator
     values.sometimes(4, values::date, instance::withCreatedOn);
     values.sometimes(4, values::date, instance::withLastUpdatedOn);
     values.sometimes(6, values::annotations, instance::withAnnotations);
-    children(AttributeValueFieldParent.TEMPLATE, 0, false, new ChildSetter(instance::withSingleInstanceFieldInstance,
+    children(0, false, new ChildSetter(instance::withSingleInstanceFieldInstance,
       instance::withMultiInstanceFieldInstances, instance::withSingleInstanceElementInstance,
       instance::withMultiInstanceElementInstances, instance::withAttributeValueFieldGroup,
       instance::withJsonLdContextEntry));
@@ -85,7 +84,7 @@ final class InstanceGenerator
       values.sometimes(8, values::date, instance::withCreatedOn);
       values.sometimes(8, values::date, instance::withLastUpdatedOn);
     }
-    children(AttributeValueFieldParent.ELEMENT, depth, mustHoldSomething, new ChildSetter(
+    children(depth, mustHoldSomething, new ChildSetter(
       instance::withSingleInstanceFieldInstance, instance::withMultiInstanceFieldInstances,
       instance::withSingleInstanceElementInstance, instance::withMultiInstanceElementInstances,
       instance::withAttributeValueFieldGroup, instance::withJsonLdContextEntry));
@@ -99,7 +98,7 @@ final class InstanceGenerator
                              BiConsumer<String, LinkedHashMap<String, FieldInstanceArtifact>> attributes,
                              BiConsumer<String, URI> propertyIri) {}
 
-  private void children(AttributeValueFieldParent parent, int depth, boolean mustHoldSomething, ChildSetter setter)
+  private void children(int depth, boolean mustHoldSomething, ChildSetter setter)
   {
     Set<String> keys = new HashSet<>();
     if (mustHoldSomething)
@@ -130,10 +129,10 @@ final class InstanceGenerator
           }
         }
         case 7 -> {
-          String key = values.freshName(keys, name -> ReservedNames.isReservedAttributeValueFieldName(name, parent));
+          String key = values.freshName(keys, ReservedNames::isReservedName);
           LinkedHashMap<String, FieldInstanceArtifact> attributes = new LinkedHashMap<>();
           do {
-            String name = values.freshName(keys, ReservedNames::isReservedName);
+            String name = values.freshName(keys, ReservedNames::isReservedAttributeName);
             attributes.put(name, literal(List.of(), Optional.of(values.text())));
             values.sometimes(2, values::iri, iri -> setter.propertyIri.accept(name, iri));
           } while (choices.chance(2));

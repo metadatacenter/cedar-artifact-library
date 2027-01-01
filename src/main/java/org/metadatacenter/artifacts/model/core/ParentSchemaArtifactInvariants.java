@@ -96,28 +96,24 @@ final class ParentSchemaArtifactInvariants
   }
 
   /**
-   * Refuse a child whose key {@link ReservedNames} reserves: any reserved name for every child, and the
-   * parent's YAML metadata keys as well for an attribute-value field. A key with no visible character
-   * names a property no one can tell from another, so it is refused too.
+   * Refuse a child whose key {@link ReservedNames} reserves. A key with no visible character names a
+   * property no one can tell from another, so it is refused too.
    */
   static void validateChildNames(Object self, Map<String, ? extends FieldSchemaArtifact> fieldSchemas,
-                                 Map<String, ?> elementSchemas, ReservedNames.AttributeValueFieldParent parent)
+                                 Map<String, ?> elementSchemas)
   {
     for (String key : fieldSchemas.keySet())
-      requireVisibleChildName(self, key);
+      requireChildName(self, key);
     for (String key : elementSchemas.keySet())
-      requireVisibleChildName(self, key);
-    for (String key : elementSchemas.keySet())
-      if (ReservedNames.isReservedName(key))
-        throw new IllegalStateException("child name \"" + key + "\" in " + self.getClass().getSimpleName()
-          + " is reserved for CEDAR instance metadata");
-    for (Map.Entry<String, ? extends FieldSchemaArtifact> field : fieldSchemas.entrySet()) {
-      if (field.getValue() instanceof AttributeValueField)
-        ReservedNames.requireAttributeValueFieldName(self, field.getKey(), parent);
-      else if (ReservedNames.isReservedName(field.getKey()))
-        throw new IllegalStateException("child name \"" + field.getKey() + "\" in "
-          + self.getClass().getSimpleName() + " is reserved for CEDAR instance metadata");
-    }
+      requireChildName(self, key);
+  }
+
+  private static void requireChildName(Object self, String key)
+  {
+    requireVisibleChildName(self, key);
+    if (ReservedNames.isReservedName(key))
+      throw new IllegalStateException("child name \"" + key + "\" in " + self.getClass().getSimpleName()
+        + " is reserved for CEDAR instance metadata");
   }
 
   static void requireVisibleChildName(Object self, String key)

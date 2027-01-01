@@ -131,19 +131,6 @@ final class InstanceArtifactInvariants
       singleInstanceElementInstances, multiInstanceElementInstances, attributeValueFieldInstanceGroups);
   }
 
-  static boolean isReservedAttributeValueName(String name)
-  {
-    return ReservedNames.isReservedName(name);
-  }
-
-  /** Refuse an attribute-value field key that is a metadata key of its parent. */
-  static void validateAttributeValueFieldNames(Object self, Set<String> attributeValueFieldNames,
-                                               ReservedNames.AttributeValueFieldParent parent)
-  {
-    for (String name : attributeValueFieldNames)
-      ReservedNames.requireAttributeValueFieldName(self, name, parent);
-  }
-
   private static void validateAttributeValueNames(Object self,
                                                   Map<String, ?> singleInstanceFieldInstances,
                                                   Map<String, ?> multiInstanceFieldInstances,
@@ -161,7 +148,7 @@ final class InstanceArtifactInvariants
     Map<String, String> firstGroupForName = new java.util.HashMap<>();
     for (Map.Entry<String, ? extends Map<String, ?>> group : attributeValueFieldInstanceGroups.entrySet()) {
       for (String name : group.getValue().keySet()) {
-        if (isReservedAttributeValueName(name))
+        if (ReservedNames.isReservedAttributeName(name))
           throw new IllegalStateException("attribute-value name " + name + " in " + group.getKey()
             + " of " + self.getClass().getSimpleName() + " is reserved for instance metadata");
         if (siblingNames.contains(name))

@@ -749,10 +749,10 @@ public class YamlArtifactReaderNegativePathsTest
       "{" + iri + ", instanceType: [\"https://example.org/T\", \"https://example.org/T\"]}", "instanceType",
       "{" + iri + ", sourceSystem: \"\"}", "sourceSystem");
     refusals.forEach((answer, key) -> {
-      for (String at : List.of("children:\n  a: " + answer + "\n", "children:\n  a: {value: x}\nattributeGroups:\n  G:\n    a: " + answer + "\n")) {
+      for (String at : List.of("children:\n  a: " + answer + "\n", "children:\n  a: {value: x}\n  G:\n    b: " + answer + "\n")) {
         ArtifactParseException thrown = refusalOf(at);
         assertEquals(key, thrown.getFieldKey(), at);
-        assertEquals(at.contains("G:") ? "/attributeGroups/G/a" : "/a", thrown.getPath(), at);
+        assertEquals(at.contains("G:") ? "/G/b" : "/a", thrown.getPath(), at);
       }
     });
   }

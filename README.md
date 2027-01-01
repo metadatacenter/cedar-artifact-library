@@ -99,7 +99,7 @@ attribute states its IRI beside its value under `propertyIri`, the key a templat
 property IRI, in the full and the compact form alike:
 
 ```yaml
-attributeGroups:
+children:
   Sample Attribute Value:
     Attribute name 1:
       value: "value 1"

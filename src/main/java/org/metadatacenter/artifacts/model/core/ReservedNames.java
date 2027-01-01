@@ -10,9 +10,10 @@ import java.util.Set;
  * Such a name therefore may not be a JSON-LD keyword, a CEDAR instance property or an object
  * internal that JavaScript consumers of the same document cannot hold as an ordinary key.
  *
- * An attribute-value field's own key has one more constraint. It may not be one of the metadata keys
- * below, which an instance of its parent carries in YAML. An element reserves the keys of its
- * standalone mapping, which include those of its nested one.
+ * An attribute's name has one more constraint. In YAML an attribute-value field sits under {@code
+ * children} beside answers and element occurrences, and only its keys tell a reader which of the three
+ * a mapping is. An attribute therefore may not take a key that an answer or an element occurrence can
+ * have there.
  *
  * The sets are the validation library's {@link org.metadatacenter.model.validation.ReservedNames},
  * which the validator asks too, so what this library refuses to read the validator refuses to pass.
@@ -21,42 +22,21 @@ import java.util.Set;
  */
 public final class ReservedNames
 {
-  /** The artifact an attribute-value field is a child of, which decides the metadata keys it may not take. */
-  public enum AttributeValueFieldParent { TEMPLATE, ELEMENT }
-
-  /** The metadata keys of a template instance's YAML mapping. */
-  public static final Set<String> TEMPLATE_INSTANCE_YAML_KEYS =
-    org.metadatacenter.model.validation.ReservedNames.TEMPLATE_INSTANCE_YAML_KEYS;
-
-  /** The metadata keys of an element instance's YAML mapping when it is written inside its parent. */
-  public static final Set<String> NESTED_ELEMENT_INSTANCE_YAML_KEYS =
-    org.metadatacenter.model.validation.ReservedNames.NESTED_ELEMENT_INSTANCE_YAML_KEYS;
-
-  /** The metadata keys of an element instance's YAML mapping when it is written on its own. */
-  public static final Set<String> STANDALONE_ELEMENT_INSTANCE_YAML_KEYS =
-    org.metadatacenter.model.validation.ReservedNames.STANDALONE_ELEMENT_INSTANCE_YAML_KEYS;
+  /** The keys an answer or an element occurrence can have under {@code children} in an instance's YAML. */
+  public static final Set<String> CHILD_INSTANCE_YAML_KEYS =
+    org.metadatacenter.model.validation.ReservedNames.CHILD_INSTANCE_YAML_KEYS;
 
   private ReservedNames() {}
 
-  /** Whether no child, and no attribute a form-filler invents, may take this name. */
+  /** Whether neither a child nor an attribute may take this name. */
   public static boolean isReservedName(String name)
   {
     return org.metadatacenter.model.validation.ReservedNames.isReservedName(name);
   }
 
-  /** Whether an attribute-value field that is a child of {@code parent} may not take this name. */
-  public static boolean isReservedAttributeValueFieldName(String name, AttributeValueFieldParent parent)
+  /** Whether an attribute of an attribute-value field may not take this name. */
+  public static boolean isReservedAttributeName(String name)
   {
-    return org.metadatacenter.model.validation.ReservedNames.isReservedAttributeValueFieldName(name,
-      parent == AttributeValueFieldParent.TEMPLATE ? org.metadatacenter.model.validation.ReservedNames.Parent.TEMPLATE
-        : org.metadatacenter.model.validation.ReservedNames.Parent.ELEMENT);
-  }
-
-  /** Refuse an attribute-value field name {@link #isReservedAttributeValueFieldName} rejects. */
-  static void requireAttributeValueFieldName(Object self, String name, AttributeValueFieldParent parent)
-  {
-    if (isReservedAttributeValueFieldName(name, parent))
-      throw new IllegalStateException("attribute-value field name \"" + name + "\" in "
-        + self.getClass().getSimpleName() + " is reserved for CEDAR instance metadata");
+    return org.metadatacenter.model.validation.ReservedNames.isReservedAttributeName(name);
   }
 }
