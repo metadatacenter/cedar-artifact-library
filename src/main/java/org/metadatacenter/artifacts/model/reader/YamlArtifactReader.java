@@ -1990,7 +1990,7 @@ public class YamlArtifactReader implements ArtifactReader<LinkedHashMap<String, 
       ValueType valueType = listed ? ValueType.VALUE : ValueType.ONTOLOGY_CLASS;
 
       if (!listed && !YamlVocabulary.actionSystem(sourceAcronym, ontologies, classes, branches)
-          .filter(binding.get(SYSTEM)::equals).isPresent())
+          .filter(system -> system.equals(binding.get(SYSTEM))).isPresent())
         throw new ArtifactParseException("The action system must match one unambiguous field vocabulary or "
           + "be bioportal for an unmatched acronym", SYSTEM, at);
       result.add(new ControlledTermValueConstraintsAction(termIri, sourceAcronym, valueType, actionType, sourceUri, to));
