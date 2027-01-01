@@ -15,6 +15,8 @@ import org.metadatacenter.artifacts.model.reader.YamlArtifactReader;
 import org.metadatacenter.artifacts.model.renderer.JsonArtifactRenderer;
 import org.metadatacenter.artifacts.model.renderer.YamlArtifactRenderer;
 import org.metadatacenter.artifacts.model.tools.YamlSerializer;
+import org.metadatacenter.artifacts.model.valueconstraint.ValueConstraintBinding;
+import org.metadatacenter.artifacts.model.valueconstraint.ValueConstraintReference;
 
 import java.net.URI;
 import java.nio.file.Files;
@@ -527,6 +529,52 @@ public class FieldConcordanceMatrixTest {
     return result;
   }
 
+  /**
+   * A text field bound to a value constraint, with an identifier of its own, alone and as a child. A bound
+   * field read from YAML holds no rules until its constraint is supplied, and the JSON renderer refuses it
+   * until then, so this is no case: a case records the JSON of each document read back. Its documents are
+   * recorded whole.
+   */
+  private static ObjectNode boundField() throws Exception {
+    var reference = new ValueConstraintReference(
+      URI.create("https://repo.metadatacenter.org/value-constraints/10000000-0000-4000-8000-000000000001"),
+      Version.fromString("1.2.2"));
+    TextField rules = TextField.builder().withName("Field").withDescription("Field help").withIdentifier("ID-42")
+      .withJsonLdId(URI.create("https://example.org/fields/field"))
+      .withPropertyUri(URI.create("https://example.org/properties/property-key"))
+      .withMinLength(6).withMaxLength(20).build();
+    FieldSchemaArtifact field = rules.withValueConstraintBinding(Optional.of(ValueConstraintBinding.snapshot(reference)),
+      rules.valueConstraints());
+    var template = TemplateSchemaArtifact.builder().withName("Matrix").withDescription("Matrix template")
+      .withJsonLdId(URI.create("https://example.org/templates/matrix"))
+      .withFieldSchema("property-key", field, "Display label", "Display description").build();
+    var element = ElementSchemaArtifact.builder().withName("Matrix element").withDescription("Matrix element")
+      .withJsonLdId(URI.create("https://example.org/template-elements/matrix"))
+      .withFieldSchema("property-key", field, "Display label", "Display description").build();
+    ObjectNode row = MAPPER.createObjectNode().put("id", "text/bound");
+    row.set("json", JSON.renderFieldSchemaArtifact(field));
+    row.set("templateJson", JSON.renderTemplateSchemaArtifact(template));
+    row.set("elementJson", JSON.renderElementSchemaArtifact(element));
+    for (boolean compact : List.of(false, true)) {
+      var renderer = new YamlArtifactRenderer(compact);
+      var reader = new YamlArtifactReader(compact);
+      row.put(compact ? "compactYaml" : "yaml", sameReadBack(YamlSerializer.getYAML(field, compact, true),
+        YamlSerializer.getYAML(reader.readFieldSchemaArtifact(renderer.renderFieldSchemaArtifact(field)), compact, true)));
+      row.put(compact ? "templateCompactYaml" : "templateYaml", sameReadBack(YamlSerializer.getYAML(template, compact, true),
+        YamlSerializer.getYAML(reader.readTemplateSchemaArtifact(renderer.renderTemplateSchemaArtifact(template)), compact, true)));
+      row.put(compact ? "elementCompactYaml" : "elementYaml", sameReadBack(YamlSerializer.getYAML(element, compact, true),
+        YamlSerializer.getYAML(reader.readElementSchemaArtifact(renderer.renderElementSchemaArtifact(element)), compact, true)));
+    }
+    return row;
+  }
+
+  /** The YAML of a bound field, which reads back to itself and states the identifier before the constraint. */
+  private static String sameReadBack(String written, String readBack) {
+    assertEquals(written, readBack);
+    assertTrue(written.matches("(?s).*\\n *identifier: \"ID-42\"\\n *constraint:\\n.*"), written);
+    return written;
+  }
+
   @Test public void fieldConcordanceMatrix() throws Exception {
     var factories = types();
     Set<Class<?>> covered = new HashSet<>();
@@ -549,6 +597,7 @@ public class FieldConcordanceMatrixTest {
       for (String setting : settings(b)) cases.add(renderCase(type, factory, setting));
     });
     ObjectNode fixture = compress(cases);
+    fixture.set("bound", MAPPER.createArrayNode().add(boundField()));
     fixture.set("inputs", inputs(cases));
     if (Boolean.getBoolean("updateFieldConcordance")) {
       Files.createDirectories(FIXTURE.getParent());
