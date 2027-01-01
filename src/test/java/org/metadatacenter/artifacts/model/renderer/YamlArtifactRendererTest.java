@@ -905,11 +905,12 @@ public class YamlArtifactRendererTest {
         name: {instanceName}
         id: {instanceUri}
         isBasedOn: {isBasedOn}
-        {attributeValueFieldGroupName}:
-          {attributeValueFieldInstanceName1}:
-            value: {attributeValueValue1}
-          {attributeValueFieldInstanceName2}:
-            value: {attributeValueValue2}
+        attributeGroups:
+          {attributeValueFieldGroupName}:
+            {attributeValueFieldInstanceName1}:
+              value: {attributeValueValue1}
+            {attributeValueFieldInstanceName2}:
+              value: {attributeValueValue2}
         """
         .replace("{isBasedOn}", isBasedOnTemplateUri.toString())
         .replace("{instanceName}", instanceName)

@@ -139,7 +139,7 @@ public class InstanceDatatypeRoundTripTest
   private static TemplateInstanceArtifact fromYaml(String type, String value, String position) throws Exception
   {
     String yaml = "type: instance\nname: Typed\nisBasedOn: \"https://repo.metadatacenter.org/templates/t1\"\n"
-      + parentKey(position) + ":\n  F:\n    datatype: \"" + type + "\"\n    value: \"" + value + "\"\n";
+      + answer(position, "\"" + type + "\"", value);
     return new YamlArtifactReader().readTemplateInstanceArtifact(ArtifactSourceParser.yaml(yaml));
   }
 
@@ -156,8 +156,9 @@ public class InstanceDatatypeRoundTripTest
   /** The datatype a YAML document states for the value F. */
   private static Object datatypeIn(Map<?, ?> yaml, String position)
   {
-    var parent = (Map<?, ?>) requireNonNull(yaml.get(parentKey(position)));
-    var field = (Map<?, ?>) requireNonNull(parent.get("F"));
+    var parent = position.equals("field") ? yaml.get("children")
+      : ((Map<?, ?>) requireNonNull(yaml.get("attributeGroups"))).get("A");
+    var field = (Map<?, ?>) requireNonNull(((Map<?, ?>) requireNonNull(parent)).get("F"));
     return requireNonNull(field.get("datatype"));
   }
 
@@ -169,10 +170,11 @@ public class InstanceDatatypeRoundTripTest
     return lines.get(0);
   }
 
-  /** Where YAML writes the value: under the instance's children, or under the attribute-value group. */
-  private static String parentKey(String position)
+  /** The value F where YAML writes it: under the instance's children, or in the attribute-value group A. */
+  private static String answer(String position, String datatype, String value)
   {
-    return position.equals("field") ? "children" : "A";
+    return (position.equals("field") ? "children: {F: " : "attributeGroups: {A: {F: ") + "{datatype: " + datatype
+      + ", value: \"" + value + "\"}" + (position.equals("field") ? "}\n" : "}}\n");
   }
 
   /** The types the model holds for the value F. */
@@ -194,7 +196,7 @@ public class InstanceDatatypeRoundTripTest
   public void aDatatypeReadFromYamlIsWrittenAsJson(String datatype, String position) throws Exception
   {
     String yaml = "type: instance\nname: Typed\nisBasedOn: \"https://repo.metadatacenter.org/templates/t1\"\n"
-      + parentKey(position) + ":\n  F:\n    datatype: " + datatype + "\n    value: \"" + DATATYPES.get(datatype) + "\"\n";
+      + answer(position, datatype, DATATYPES.get(datatype));
 
     TemplateInstanceArtifact instance = new YamlArtifactReader().readTemplateInstanceArtifact(
       ArtifactSourceParser.yaml(yaml));

@@ -84,6 +84,7 @@ import static org.metadatacenter.artifacts.model.yaml.YamlConstants.ACTIONS;
 import static org.metadatacenter.artifacts.model.yaml.YamlConstants.ACTION_TO;
 import static org.metadatacenter.artifacts.model.yaml.YamlConstants.ALT_LABEL;
 import static org.metadatacenter.artifacts.model.yaml.YamlConstants.ANNOTATIONS;
+import static org.metadatacenter.artifacts.model.yaml.YamlConstants.ATTRIBUTE_GROUPS;
 import static org.metadatacenter.artifacts.model.yaml.YamlConstants.ATTRIBUTE_VALUE_FIELD;
 import static org.metadatacenter.artifacts.model.yaml.YamlConstants.BRANCH;
 import static org.metadatacenter.artifacts.model.yaml.YamlConstants.DOI_FIELD;
@@ -418,7 +419,7 @@ public class YamlArtifactReader implements ArtifactReader<LinkedHashMap<String, 
       }
     });
 
-    readAttributeValueFieldInstanceGroups(sourceNode, path, TEMPLATE_INSTANCE_RESERVED_KEYS,
+    readAttributeGroups(sourceNode, path, ReservedNames.TEMPLATE_INSTANCE_YAML_KEYS,
       builder::withAttributeValueFieldGroup, builder::withJsonLdContextEntry);
 
     readAnnotations(sourceNode, path).ifPresent(builder::withAnnotations);
@@ -468,7 +469,7 @@ public class YamlArtifactReader implements ArtifactReader<LinkedHashMap<String, 
       }
     });
 
-    readAttributeValueFieldInstanceGroups(sourceNode, path, STANDALONE_ELEMENT_INSTANCE_RESERVED_KEYS,
+    readAttributeGroups(sourceNode, path, ReservedNames.STANDALONE_ELEMENT_INSTANCE_YAML_KEYS,
       builder::withAttributeValueFieldGroup, builder::withJsonLdContextEntry);
 
     ElementInstanceArtifact artifact = builder.build();
@@ -640,73 +641,56 @@ public class YamlArtifactReader implements ArtifactReader<LinkedHashMap<String, 
       }
     });
 
-    readAttributeValueFieldInstanceGroups(sourceNode, path, ELEMENT_INSTANCE_RESERVED_KEYS,
+    readAttributeGroups(sourceNode, path, ReservedNames.NESTED_ELEMENT_INSTANCE_YAML_KEYS,
       builder::withAttributeValueFieldGroup, builder::withJsonLdContextEntry);
 
     return builder.build();
   }
 
   /**
-   * Top-level YAML keys reserved by the template-instance renderer. Any other top-level key is
-   * treated as an attribute-value field instance group whose value is a map of attribute names
-   * to field instances.
-   */
-  private static final Set<String> TEMPLATE_INSTANCE_RESERVED_KEYS = ReservedNames.TEMPLATE_INSTANCE_YAML_KEYS;
-
-  /**
-   * Top-level YAML keys reserved by the element-instance renderer. Element instances are nested
-   * (they appear as values in a parent's {@code children:} map) and carry {@code type}, {@code id},
-   * {@code instanceType}, {@code annotations}, and {@code children} as reserved keys.
-   */
-  private static final Set<String> ELEMENT_INSTANCE_RESERVED_KEYS = ReservedNames.NESTED_ELEMENT_INSTANCE_YAML_KEYS;
-
-  /**
-   * Top-level YAML keys reserved by the standalone element-instance form ({@code type:
-   * element-instance}) — the nested set plus the document-level keys the standalone
-   * renderer emits.
-   */
-  private static final Set<String> STANDALONE_ELEMENT_INSTANCE_RESERVED_KEYS =
-    ReservedNames.STANDALONE_ELEMENT_INSTANCE_YAML_KEYS;
-
-  /**
-   * Walk top-level keys of an instance YAML map looking for attribute-value field groups. Each
-   * non-reserved key whose value is a map is treated as a group; each entry in that map is
-   * read as a {@link FieldInstanceArtifact} (so the inner shape is the same one written by
-   * {@code renderAttributeValueFieldInstanceGroupFields}). An attribute's {@code propertyIri}, when
-   * stated, is its {@code @context} entry in the instance or element that holds it; no template can
-   * supply it, since the attribute's name and IRI are the instance's own.
+   * Read the attribute-value groups of an instance or element occurrence, which {@code attributeGroups} holds by
+   * group key. Each attribute is read as a {@link FieldInstanceArtifact}. An attribute's {@code propertyIri}, when
+   * stated, is its {@code @context} entry in the instance or element that holds it; no template can supply it, since
+   * the attribute's name and IRI are the instance's own.
+   *
+   * <p>A group is the only data a mapping beside {@code children} could be meant as, so a mapping under any key but
+   * the {@code envelopeKeys} is refused with the key that holds groups. Every other unknown key is refused once the
+   * document is read.
    */
   @SuppressWarnings("unchecked")
-  private void readAttributeValueFieldInstanceGroups(LinkedHashMap<String, Object> sourceNode, String path,
-    Set<String> reservedKeys, java.util.function.BiConsumer<String, LinkedHashMap<String, FieldInstanceArtifact>> sink,
+  private void readAttributeGroups(LinkedHashMap<String, Object> sourceNode, String path, Set<String> envelopeKeys,
+    java.util.function.BiConsumer<String, LinkedHashMap<String, FieldInstanceArtifact>> sink,
     java.util.function.BiConsumer<String, URI> contextSink)
   {
-    // A template-free reader can not tell a misspelled key holding a mapping from a group whose name
-    // the form-filler chose, so every mapping-valued key is a group and the template judges it. A key
-    // holding anything else is no group, and is left unread, so the document is refused for it.
+    YamlKeyTracking.untracked(() -> sourceNode.forEach((key, value) -> {
+      if (value instanceof Map<?, ?> && !key.equals(ATTRIBUTE_GROUPS) && !envelopeKeys.contains(key))
+        throw new ArtifactParseException("unknown key; an attribute-value group is written under " + ATTRIBUTE_GROUPS,
+          key, path);
+    }));
+    if (!sourceNode.containsKey(ATTRIBUTE_GROUPS))
+      return;
+    if (!(sourceNode.get(ATTRIBUTE_GROUPS) instanceof LinkedHashMap<?, ?> groups))
+      throw new ArtifactParseException("Expected a mapping of attribute-value groups", ATTRIBUTE_GROUPS, path);
+
+    String groupsPath = below(path, ATTRIBUTE_GROUPS);
     Set<?> childNames = YamlKeyTracking.untracked(
       () -> sourceNode.get(CHILDREN) instanceof Map<?, ?> children ? new HashSet<>(children.keySet()) : Set.of());
-    for (Map.Entry<String, Object> entry : YamlKeyTracking.untracked(() -> new java.util.ArrayList<>(sourceNode.entrySet()))) {
+    for (Map.Entry<String, Object> entry : ((LinkedHashMap<String, Object>)groups).entrySet()) {
       String key = entry.getKey();
-      if (reservedKeys.contains(key))
-        continue;
-      Object rawValue = entry.getValue();
-      if (!(rawValue instanceof LinkedHashMap<?, ?>))
-        continue;
-      YamlKeyTracking.use(sourceNode, key);
       if (childNames.contains(key))
-        throw new ArtifactParseException("An attribute-value group has the name of a child", key, path);
-      LinkedHashMap<String, Object> groupNode = (LinkedHashMap<String, Object>) rawValue;
+        throw new ArtifactParseException("An attribute-value group has the name of a child", key, groupsPath);
+      if (!(entry.getValue() instanceof LinkedHashMap<?, ?> group))
+        throw new ArtifactParseException("Expected a mapping of attributes", key, groupsPath);
       LinkedHashMap<String, FieldInstanceArtifact> groupFields = new LinkedHashMap<>();
-      for (Map.Entry<String, Object> fieldEntry : groupNode.entrySet()) {
+      for (Map.Entry<String, Object> fieldEntry : ((LinkedHashMap<String, Object>)group).entrySet()) {
         String fieldName = fieldEntry.getKey();
         Object fieldRaw = fieldEntry.getValue();
         if (TextPolicy.isBlank(fieldName))
-          throw new ArtifactParseException("Blank attribute-value field name", key, path);
+          throw new ArtifactParseException("Blank attribute-value field name", key, groupsPath);
         if (!(fieldRaw instanceof LinkedHashMap<?, ?>))
-          throw new ArtifactParseException("Expected map value for attribute-value field " + fieldName, key, path);
+          throw new ArtifactParseException("Expected map value for attribute-value field " + fieldName, key, groupsPath);
         LinkedHashMap<String, Object> fieldNode = (LinkedHashMap<String, Object>) fieldRaw;
-        String fieldPath = below(below(path, key), fieldName);
+        String fieldPath = below(below(groupsPath, key), fieldName);
         readAbsoluteUri(fieldNode, fieldPath, PROPERTY_IRI).ifPresent(iri -> contextSink.accept(fieldName, iri));
         // A mapped attribute with only its IRI and optional datatype is an unanswered literal.
         // Its JSON value key is required, and no template declares this dynamic child.

@@ -1004,12 +1004,12 @@
             }
           }, {
             "type" : "term",
+            "termIri" : "https://example.org/slot/class",
+            "termLabel" : "Slot class",
             "vocabulary" : {
               "acronym" : "SLOT",
               "system" : "bioportal"
-            },
-            "termIri" : "https://example.org/slot/class",
-            "termLabel" : "Slot class"
+            }
           } ],
           "configuration" : {
             "propertyIri" : "https://example.org/properties/term"
@@ -1543,10 +1543,12 @@
                 "value" : "nested"
               }
             },
-            "slotelementav" : {
-              "slotnestedattr" : {
-                "value" : "value of slotnestedattr",
-                "propertyIri" : "https://example.org/properties/slotnestedattr"
+            "attributeGroups" : {
+              "slotelementav" : {
+                "slotnestedattr" : {
+                  "value" : "value of slotnestedattr",
+                  "propertyIri" : "https://example.org/properties/slotnestedattr"
+                }
               }
             }
           },
@@ -1554,14 +1556,16 @@
             "id" : "https://example.org/slot/value"
           }
         },
-        "slotav" : {
-          "slotattr" : {
-            "value" : "value of slotattr",
-            "propertyIri" : "https://example.org/properties/slotattr"
-          },
-          "slotattrtwo" : {
-            "value" : "value of slotattrtwo",
-            "propertyIri" : "https://example.org/properties/slotattrtwo"
+        "attributeGroups" : {
+          "slotav" : {
+            "slotattr" : {
+              "value" : "value of slotattr",
+              "propertyIri" : "https://example.org/properties/slotattr"
+            },
+            "slotattrtwo" : {
+              "value" : "value of slotattrtwo",
+              "propertyIri" : "https://example.org/properties/slotattrtwo"
+            }
           }
         }
       }
@@ -1589,10 +1593,12 @@
             "value" : "text"
           }
         },
-        "slotav" : {
-          "slotelementattr" : {
-            "value" : "value of slotelementattr",
-            "propertyIri" : "https://example.org/properties/slotelementattr"
+        "attributeGroups" : {
+          "slotav" : {
+            "slotelementattr" : {
+              "value" : "value of slotelementattr",
+              "propertyIri" : "https://example.org/properties/slotelementattr"
+            }
           }
         }
       }

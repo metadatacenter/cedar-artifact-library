@@ -26,16 +26,6 @@ import org.jspecify.annotations.Nullable;
 
 public class YamlArtifactRenderer implements ArtifactRenderer<LinkedHashMap<String, Object>>
 {
-  private static final Set<String> INSTANCE_ENVELOPE_KEYS = ReservedNames.TEMPLATE_INSTANCE_YAML_KEYS;
-  private static final Set<String> STANDALONE_ELEMENT_KEYS = ReservedNames.STANDALONE_ELEMENT_INSTANCE_YAML_KEYS;
-  private static final Set<String> NESTED_ELEMENT_KEYS = ReservedNames.NESTED_ELEMENT_INSTANCE_YAML_KEYS;
-
-  private static void requireAttributeGroupName(String name, Set<String> reserved)
-  {
-    if (reserved.contains(name))
-      throw new ArtifactRenderException("Attribute-value field key \"" + name
-        + "\" is reserved for CEDAR YAML metadata.");
-  }
   private final boolean isCompact;
   private final @Nullable TerminologyServerClient terminologyServerClient;
 
@@ -177,7 +167,7 @@ public class YamlArtifactRenderer implements ArtifactRenderer<LinkedHashMap<Stri
 
   /**
    * Render answers under their child keys. An element with no children needs a discriminator
-   * to distinguish it from a link. Attribute-value groups and annotations sit beside {@code children}.
+   * to distinguish it from a link. {@code attributeGroups} and annotations sit beside {@code children}.
    * <pre>
    * type: instance
    * name: "Study record"
@@ -190,10 +180,11 @@ public class YamlArtifactRenderer implements ArtifactRenderer<LinkedHashMap<Stri
    *     - children:
    *         site:
    *           value: "Stanford"
-   * details:
-   *   Batch:
-   *     propertyIri: "https://example.org/batch"
-   *     value: "007"
+   * attributeGroups:
+   *   details:
+   *     Batch:
+   *       propertyIri: "https://example.org/batch"
+   *       value: "007"
    * annotations:
    *   "https://example.org/reviewedBy":
    *     id: "https://example.org/people/1"
@@ -244,24 +235,7 @@ public class YamlArtifactRenderer implements ArtifactRenderer<LinkedHashMap<Stri
     if (!childInstanceArtifactsRendering.isEmpty())
       rendering.put(CHILDREN, childInstanceArtifactsRendering);
 
-    for (Map.Entry<String, Map<String, FieldInstanceArtifact>> attributeValueFieldInstanceGroup : templateInstanceArtifact.attributeValueFieldInstanceGroups()
-      .entrySet()) {
-      String attributeValueFieldInstanceGroupKey = attributeValueFieldInstanceGroup.getKey();
-      requireAttributeGroupName(attributeValueFieldInstanceGroupKey, INSTANCE_ENVELOPE_KEYS);
-      Map<String, FieldInstanceArtifact> attributeValueFieldInstanceGroupFields = attributeValueFieldInstanceGroup.getValue();
-
-      // The group is judged by what it renders to, not by how many attributes it holds. A group
-      // whose every attribute is unset renders to nothing, and writing the key anyway produces
-      // `name: {}` — a placeholder the strict reader rejects, so the document does not survive
-      // its own round trip. An instance says what it holds by omission, and the server completes
-      // it against its template.
-      LinkedHashMap<String, Object> attributeValueFieldInstanceGroupRendering =
-        renderAttributeValueFieldInstanceGroupFields(attributeValueFieldInstanceGroupFields,
-          templateInstanceArtifact.jsonLdContext());
-      if (!attributeValueFieldInstanceGroupRendering.isEmpty()) {
-        rendering.put(attributeValueFieldInstanceGroupKey, attributeValueFieldInstanceGroupRendering);
-      }
-    }
+    putAttributeGroups(rendering, templateInstanceArtifact);
 
     templateInstanceArtifact.annotations().filter(a -> !a.isEmpty())
       .ifPresent(a -> rendering.put(ANNOTATIONS, renderAnnotations(a)));
@@ -309,15 +283,7 @@ public class YamlArtifactRenderer implements ArtifactRenderer<LinkedHashMap<Stri
     if (!childInstanceArtifactsRendering.isEmpty())
       rendering.put(CHILDREN, childInstanceArtifactsRendering);
 
-    for (Map.Entry<String, Map<String, FieldInstanceArtifact>> attributeValueFieldInstanceGroup : elementInstanceArtifact.attributeValueFieldInstanceGroups()
-      .entrySet()) {
-      requireAttributeGroupName(attributeValueFieldInstanceGroup.getKey(), STANDALONE_ELEMENT_KEYS);
-      Map<String, FieldInstanceArtifact> fields = attributeValueFieldInstanceGroup.getValue();
-      LinkedHashMap<String, Object> groupRendering = renderAttributeValueFieldInstanceGroupFields(fields,
-        elementInstanceArtifact.jsonLdContext());
-      if (!groupRendering.isEmpty())
-        rendering.put(attributeValueFieldInstanceGroup.getKey(), groupRendering);
-    }
+    putAttributeGroups(rendering, elementInstanceArtifact);
 
     elementInstanceArtifact.annotations().filter(a -> !a.isEmpty())
       .ifPresent(a -> rendering.put(ANNOTATIONS, renderAnnotations(a)));
@@ -345,20 +311,11 @@ public class YamlArtifactRenderer implements ArtifactRenderer<LinkedHashMap<Stri
     LinkedHashMap<String, Object> childInstanceArtifactsRendering = renderChildInstanceArtifacts(
       elementInstanceArtifact);
 
-    LinkedHashMap<String, Object> attributeValueGroups = new LinkedHashMap<>();
-    for (Map.Entry<String, Map<String, FieldInstanceArtifact>> attributeValueFieldInstanceGroup : elementInstanceArtifact.attributeValueFieldInstanceGroups()
-      .entrySet()) {
-      requireAttributeGroupName(attributeValueFieldInstanceGroup.getKey(), NESTED_ELEMENT_KEYS);
-      Map<String, FieldInstanceArtifact> fields = attributeValueFieldInstanceGroup.getValue();
-      LinkedHashMap<String, Object> groupRendering = renderAttributeValueFieldInstanceGroupFields(fields,
-        elementInstanceArtifact.jsonLdContext());
-      if (!groupRendering.isEmpty())
-        attributeValueGroups.put(attributeValueFieldInstanceGroup.getKey(), groupRendering);
-    }
+    LinkedHashMap<String, Object> attributeGroups = renderAttributeGroups(elementInstanceArtifact);
 
     // The template can recreate an empty slot, but only full YAML can retain its original id.
     boolean writeId = !isCompact && elementInstanceArtifact.jsonLdId().isPresent();
-    if (!writeId && childInstanceArtifactsRendering.isEmpty() && attributeValueGroups.isEmpty()
+    if (!writeId && childInstanceArtifactsRendering.isEmpty() && attributeGroups.isEmpty()
       && elementInstanceArtifact.jsonLdTypes().isEmpty() && elementInstanceArtifact.annotations().filter(a -> !a.isEmpty()).isEmpty())
       return rendering;
 
@@ -378,7 +335,8 @@ public class YamlArtifactRenderer implements ArtifactRenderer<LinkedHashMap<Stri
     if (!childInstanceArtifactsRendering.isEmpty())
       rendering.put(CHILDREN, childInstanceArtifactsRendering);
 
-    rendering.putAll(attributeValueGroups);
+    if (!attributeGroups.isEmpty())
+      rendering.put(ATTRIBUTE_GROUPS, attributeGroups);
 
     return rendering;
   }
@@ -1293,6 +1251,29 @@ public class YamlArtifactRenderer implements ArtifactRenderer<LinkedHashMap<Stri
             "Unknown field input type " + fieldSchemaArtifact.fieldUi().inputType() + " for field "
                 + fieldSchemaArtifact.name());
     }
+  }
+
+  private void putAttributeGroups(LinkedHashMap<String, Object> rendering, ParentInstanceArtifact parent)
+  {
+    LinkedHashMap<String, Object> attributeGroups = renderAttributeGroups(parent);
+    if (!attributeGroups.isEmpty())
+      rendering.put(ATTRIBUTE_GROUPS, attributeGroups);
+  }
+
+  /**
+   * The attribute-value groups of one instance or element occurrence, by group key. The reader refuses
+   * an empty mapping, so a group whose attributes are all unset is left out, as an unset child is.
+   */
+  private LinkedHashMap<String, Object> renderAttributeGroups(ParentInstanceArtifact parent)
+  {
+    LinkedHashMap<String, Object> attributeGroups = new LinkedHashMap<>();
+    for (Map.Entry<String, Map<String, FieldInstanceArtifact>> group : parent.attributeValueFieldInstanceGroups().entrySet()) {
+      LinkedHashMap<String, Object> attributes = renderAttributeValueFieldInstanceGroupFields(group.getValue(),
+        parent.jsonLdContext());
+      if (!attributes.isEmpty())
+        attributeGroups.put(group.getKey(), attributes);
+    }
+    return attributeGroups;
   }
 
   /**

@@ -30,6 +30,8 @@ public class YamlConstants
   public static final String NIH_GRANT_ID_FIELD = "ext-nih-grant-id-field";
   public static final String DOI_FIELD = "ext-doi-field";
   public static final String ATTRIBUTE_VALUE_FIELD = "attribute-value-field";
+  /** Holds an instance's or element occurrence's attribute-value groups, by the key of each group's field. */
+  public static final String ATTRIBUTE_GROUPS = "attributeGroups";
   public static final String STATIC_PAGE_BREAK = "static-page-break";
   public static final String STATIC_SECTION_BREAK = "static-section-break";
   public static final String STATIC_IMAGE = "static-image";

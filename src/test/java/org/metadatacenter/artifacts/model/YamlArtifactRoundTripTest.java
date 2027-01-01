@@ -38,6 +38,7 @@ import java.io.IOException;
 import java.net.URI;
 import java.util.LinkedHashMap;
 import java.util.List;
+import java.util.Map;
 import java.util.Optional;
 
 import static java.util.Objects.requireNonNull;
@@ -665,7 +666,9 @@ public class YamlArtifactRoundTripTest
 
     LinkedHashMap<String, Object> rendering = yamlArtifactRenderer.renderTemplateInstanceArtifact(original);
     @SuppressWarnings("unchecked")
-    LinkedHashMap<String, Object> attributes = (LinkedHashMap<String, Object>) requireNonNull(rendering.get("custom-attrs"));
+    LinkedHashMap<String, Object> groups = (LinkedHashMap<String, Object>) requireNonNull(rendering.get("attributeGroups"));
+    @SuppressWarnings("unchecked")
+    LinkedHashMap<String, Object> attributes = (LinkedHashMap<String, Object>) requireNonNull(groups.get("custom-attrs"));
 
     assertFalse(attributes.containsKey("empty"), "an unset attribute must be omitted, not rendered as {}");
     assertTrue(attributes.containsKey("filled"));
@@ -689,7 +692,7 @@ public class YamlArtifactRoundTripTest
     instance.put("name", "Collision");
     instance.put("isBasedOn", "https://repo.metadatacenter.org/templates/abc");
     instance.put("children", children);
-    instance.put("attributes", attributes);
+    instance.put("attributeGroups", new LinkedHashMap<>(Map.of("attributes", attributes)));
 
     IllegalArgumentException ex = assertThrows(IllegalArgumentException.class,
       () -> yamlArtifactReader.readTemplateInstanceArtifact(instance));

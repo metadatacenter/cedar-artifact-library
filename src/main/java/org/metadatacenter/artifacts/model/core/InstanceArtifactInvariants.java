@@ -136,7 +136,7 @@ final class InstanceArtifactInvariants
     return ReservedNames.isReservedName(name);
   }
 
-  /** Refuse an attribute-value field key the YAML form reserves beside its parent's metadata. */
+  /** Refuse an attribute-value field key that is a metadata key of its parent. */
   static void validateAttributeValueFieldNames(Object self, Set<String> attributeValueFieldNames,
                                                ReservedNames.AttributeValueFieldParent parent)
   {

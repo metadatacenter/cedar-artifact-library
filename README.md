@@ -99,10 +99,11 @@ attribute states its IRI beside its value under `propertyIri`, the key a templat
 property IRI, in the full and the compact form alike:
 
 ```yaml
-Sample Attribute Value:
-  Attribute name 1:
-    value: "value 1"
-    propertyIri: "https://schema.metadatacenter.org/properties/d6b2e884-9791-4aca-b412-5d7947fed203"
+attributeGroups:
+  Sample Attribute Value:
+    Attribute name 1:
+      value: "value 1"
+      propertyIri: "https://schema.metadatacenter.org/properties/d6b2e884-9791-4aca-b412-5d7947fed203"
 ```
 
 The reader puts the IRI back in the `@context` of the instance or element that holds the attribute.

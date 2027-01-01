@@ -10,10 +10,9 @@ import java.util.Set;
  * Such a name therefore may not be a JSON-LD keyword, a CEDAR instance property or an object
  * internal that JavaScript consumers of the same document cannot hold as an ordinary key.
  *
- * An attribute-value field's own key has one more constraint. The YAML form writes it beside its
- * parent's metadata rather than under {@code children}, so it may not be one of the metadata keys
- * that parent's YAML mapping carries. Elements reserve the union of their nested and standalone metadata keys, so the same
- * element instance remains writable in either form.
+ * An attribute-value field's own key has one more constraint. It may not be one of the metadata keys
+ * below, which an instance of its parent carries in YAML. An element reserves the keys of its
+ * standalone mapping, which include those of its nested one.
  *
  * The sets are the validation library's {@link org.metadatacenter.model.validation.ReservedNames},
  * which the validator asks too, so what this library refuses to read the validator refuses to pass.
@@ -22,7 +21,7 @@ import java.util.Set;
  */
 public final class ReservedNames
 {
-  /** The artifact an attribute-value field is a child of, which decides the YAML keys beside it. */
+  /** The artifact an attribute-value field is a child of, which decides the metadata keys it may not take. */
   public enum AttributeValueFieldParent { TEMPLATE, ELEMENT }
 
   /** The metadata keys of a template instance's YAML mapping. */
