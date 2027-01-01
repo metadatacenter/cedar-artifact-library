@@ -329,6 +329,11 @@ final class ValueConstraintRulesReader
     List<CodedOperand> operands = new ArrayList<>();
     for (int i = 0; i < entries.size(); i++)
       operands.add(readCodedEntry(entries.get(i), basePath + key + "/" + i, mode, false));
+    if (mode == Mode.YAML)
+      YamlArtifactReader.firstRepeat(entries).ifPresent(i -> {
+        throw new ValueConstraintParseException(mode.invalid(), "this entry repeats an earlier one", String.valueOf(i),
+          basePath + key);
+      });
     return operands;
   }
 

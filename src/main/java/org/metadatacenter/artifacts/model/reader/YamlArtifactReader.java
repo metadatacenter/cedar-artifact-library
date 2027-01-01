@@ -5,6 +5,7 @@ import org.metadatacenter.artifacts.model.core.fields.DurationDefaultValue;
 import org.metadatacenter.artifacts.model.core.fields.constraints.BooleanValueConstraints;
 import org.metadatacenter.artifacts.model.core.fields.constraints.DurationValueConstraints;
 import org.metadatacenter.artifacts.model.valueconstraint.ValueConstraintRules.TemporalRules;
+import org.metadatacenter.model.validation.CodedEntries;
 import org.metadatacenter.model.validation.TextPolicy;
 
 import static org.metadatacenter.model.ModelNodeNames.TEMPLATE_INSTANCE_ARTIFACT_KEYWORDS;
@@ -1296,6 +1297,10 @@ public class YamlArtifactReader implements ArtifactReader<LinkedHashMap<String, 
       List<OntologyValueConstraint> ontologies = readOntologyValueConstraints(sourceNode, path);
       List<ClassValueConstraint> classes = readClassValueConstraints(sourceNode, path);
       List<BranchValueConstraint> branches = readBranchValueConstraints(sourceNode, path);
+      if (!jsonOperand)
+        firstRepeat(readMappings(sourceNode, VALUES, path)).ifPresent(i -> {
+          throw new ArtifactParseException("This entry repeats an earlier one", String.valueOf(i), below(path, VALUES));
+        });
       List<ControlledTermValueConstraintsAction> actions = readValueConstraintsActions(sourceNode, path, ontologies, classes, branches);
       Optional<String> datatype = readString(sourceNode, path, DATATYPE);
       if (datatype.isPresent() && !datatype.get().equals(IRI))
@@ -1836,6 +1841,15 @@ public class YamlArtifactReader implements ArtifactReader<LinkedHashMap<String, 
     if (!jsonOperand && TextPolicy.isBlank(text))
       throw new ArtifactParseException("Expected a nonblank string", key, path);
     return text;
+  }
+
+  /**
+   * The position of the first entry of a list that repeats an earlier one, whatever defaults either states. The
+   * entries are inspected without counting their keys as read.
+   */
+  static Optional<Integer> firstRepeat(List<?> entries)
+  {
+    return YamlKeyTracking.untracked(() -> CodedEntries.repeats(MAPPER.valueToTree(entries))).stream().findFirst();
   }
 
   private List<OntologyValueConstraint> readOntologyValueConstraints(LinkedHashMap<String, Object> sourceNode,
