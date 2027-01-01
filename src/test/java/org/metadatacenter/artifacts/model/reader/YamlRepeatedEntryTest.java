@@ -44,8 +44,7 @@ class YamlRepeatedEntryTest
   {
     var field = assertThrows(ArtifactParseException.class,
       () -> new YamlArtifactReader(true).readFieldSchemaArtifact(yaml(FIELD + entries)));
-    assertEquals("/values", field.getPath());
-    assertEquals(String.valueOf(repeat), field.getFieldKey());
+    assertEquals("This entry repeats an earlier one at /values/" + repeat, field.getMessage());
 
     assertDefinitionRefused(DEFINITION + entries, "/values", repeat);
     assertDefinitionRefused(DEFINITION + list(OTHER) + "exclude:\n" + entries, "/exclude", repeat);
@@ -56,8 +55,8 @@ class YamlRepeatedEntryTest
     var refusal = assertThrows(ValueConstraintParseException.class,
       () -> new YamlValueConstraintReader(true).readValueConstraintArtifact(yaml(source)));
     assertEquals(ValueConstraintFailure.INVALID_RULE, refusal.failure());
-    assertEquals(path, refusal.getPath());
-    assertEquals(String.valueOf(repeat), refusal.getFieldKey());
+    assertEquals(path + "/" + repeat, refusal.path());
+    assertEquals("invalid-rule: this entry repeats an earlier one at " + path + "/" + repeat, refusal.getMessage());
   }
 
   private static void assertRead(String entries)

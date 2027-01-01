@@ -8,6 +8,7 @@ import java.util.Optional;
 
 /**
  * A resolver over an explicit, bounded set of revisions. Each revision must have an IRI, and no two may share one.
+ * The same revision can be given more than once.
  */
 public final class MapValueConstraintResolver implements ValueConstraintResolver
 {
@@ -42,7 +43,8 @@ public final class MapValueConstraintResolver implements ValueConstraintResolver
     for (ValueConstraintArtifact revision : revisions) {
       URI id = revision.jsonLdId().orElseThrow(
         () -> new IllegalArgumentException("a resolvable value constraint needs an IRI: " + revision.name()));
-      if (byId.putIfAbsent(id, revision) != null)
+      ValueConstraintArtifact held = byId.putIfAbsent(id, revision);
+      if (held != null && !held.equals(revision))
         throw new IllegalArgumentException("two revisions share the IRI " + id);
     }
     return new MapValueConstraintResolver(Map.copyOf(byId));

@@ -1283,7 +1283,7 @@ public class YamlArtifactReader implements ArtifactReader<LinkedHashMap<String, 
       List<BranchValueConstraint> branches = readBranchValueConstraints(sourceNode, path);
       if (!jsonOperand)
         firstRepeat(readMappings(sourceNode, VALUES, path)).ifPresent(i -> {
-          throw new ArtifactParseException("This entry repeats an earlier one", String.valueOf(i), below(path, VALUES));
+          throw new ArtifactParseException("This entry repeats an earlier one", "", below(path, VALUES) + "/" + i);
         });
       List<ControlledTermValueConstraintsAction> actions = readValueConstraintsActions(sourceNode, path, ontologies, classes, branches);
       Optional<String> datatype = readString(sourceNode, path, DATATYPE);

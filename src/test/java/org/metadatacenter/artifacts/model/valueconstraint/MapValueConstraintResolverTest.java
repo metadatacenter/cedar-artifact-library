@@ -1,6 +1,7 @@
 package org.metadatacenter.artifacts.model.valueconstraint;
 
 import org.junit.jupiter.api.Test;
+import org.metadatacenter.artifacts.model.core.Version;
 
 import java.net.URI;
 import java.util.List;
@@ -48,5 +49,13 @@ class MapValueConstraintResolverTest
 
     ValueConstraintArtifact renamed = ValueConstraintArtifact.builder(text).withName("Specimen code").build();
     assertThrows(IllegalArgumentException.class, () -> MapValueConstraintResolver.of(text, renamed));
+    ValueConstraintArtifact later = ValueConstraintArtifact.builder(text).withVersion(new Version(9, 0, 0)).build();
+    assertThrows(IllegalArgumentException.class, () -> MapValueConstraintResolver.of(text, later));
+  }
+
+  @Test
+  void holdsARevisionGivenTwiceOnce()
+  {
+    assertEquals(1, MapValueConstraintResolver.of(text, ValueConstraintArtifact.builder(text).build()).size());
   }
 }
