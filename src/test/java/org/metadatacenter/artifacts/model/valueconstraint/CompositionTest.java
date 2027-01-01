@@ -15,6 +15,7 @@ import org.metadatacenter.artifacts.model.reader.ArtifactParseException;
 import org.metadatacenter.artifacts.model.reader.ArtifactSourceParser;
 import org.metadatacenter.artifacts.model.reader.JsonArtifactReader;
 import org.metadatacenter.artifacts.model.reader.JsonValueConstraintReader;
+import org.metadatacenter.artifacts.model.reader.Refusals;
 import org.metadatacenter.artifacts.model.reader.ValueConstraintParseException;
 import org.metadatacenter.artifacts.model.reader.YamlArtifactReader;
 import org.metadatacenter.artifacts.model.reader.YamlValueConstraintReader;
@@ -28,11 +29,13 @@ import org.metadatacenter.artifacts.model.valueconstraint.ValueConstraintRules.C
 import org.metadatacenter.model.validation.CedarValidator;
 import org.metadatacenter.model.validation.ValidationFinding;
 import org.metadatacenter.model.validation.ValueConstraintBindingValidator;
+import org.metadatacenter.model.validation.VocabularySystem;
 import org.metadatacenter.model.validation.report.ValidationReport;
 
 import java.io.IOException;
 import java.io.UncheckedIOException;
 import java.net.URI;
+import java.util.ArrayList;
 import java.util.HashMap;
 import java.util.LinkedHashMap;
 import java.util.List;
@@ -532,6 +535,81 @@ class CompositionTest
 
     // The schema validator, which the server applies to every write, refuses the same document.
     assertFalse(validateDefinition(document).getErrors().isEmpty(), name);
+  }
+
+  /** The pointer of every {@code sourceSystem} in a document's rules. */
+  private static List<String> systemPointers(ObjectNode document)
+  {
+    return systemPointers(document.path("_valueConstraints"), "/_valueConstraints");
+  }
+
+  private static List<String> systemPointers(JsonNode node, String at)
+  {
+    List<String> pointers = new ArrayList<>();
+    if (node.isObject()) {
+      node.properties().forEach(entry -> {
+        String below = at + "/" + entry.getKey();
+        if (entry.getKey().equals("sourceSystem"))
+          pointers.add(below);
+        else
+          pointers.addAll(systemPointers(entry.getValue(), below));
+      });
+    } else if (node.isArray()) {
+      for (int i = 0; i < node.size(); i++)
+        pointers.addAll(systemPointers(node.get(i), at + "/" + i));
+    }
+    return pointers;
+  }
+
+  private static ObjectNode withSystem(ObjectNode source, String pointer, String system)
+  {
+    ObjectNode changed = source.deepCopy();
+    ((ObjectNode)changed.at(pointer.substring(0, pointer.lastIndexOf('/')))).put("sourceSystem", system);
+    return changed;
+  }
+
+  private static void assertSystemRefused(ValidationReport report, String pointer)
+  {
+    assertEquals(List.of(pointer), report.getFindings().stream()
+      .filter(finding -> finding.message().equals(VocabularySystem.MESSAGE)).map(ValidationFinding::path).toList());
+    assertFalse(report.canSave());
+  }
+
+  @Test
+  void aVocabularySystemIsATokenWhereverARuleStatesOne()
+  {
+    String source = COMPOSED.replace("exclude:\n", "exclude:\n" + classOperand("9000004", "withdrawn cell"));
+    ObjectNode definition = jsonOf(definition(source));
+    List<String> pointers = systemPointers(definition);
+    assertEquals(List.of("/_valueConstraints/values/0/of/0/sourceSystem", "/_valueConstraints/values/1/sourceSystem",
+      "/_valueConstraints/exclude/0/sourceSystem"), pointers);
+    String[] parts = source.split("system: bioportal", -1);
+    for (int i = 0; i < pointers.size(); i++) {
+      String pointer = pointers.get(i);
+      ObjectNode changed = withSystem(definition, pointer, "BioPortal");
+      assertSystemRefused(validateDefinition(changed), pointer);
+      assertTrue(Refusals.messages(() -> new JsonValueConstraintReader().readValueConstraintArtifact(changed))
+        .contains(VocabularySystem.MESSAGE), pointer);
+
+      StringBuilder yaml = new StringBuilder(parts[0]);
+      for (int part = 1; part < parts.length; part++)
+        yaml.append(part == i + 1 ? "system: BioPortal" : "system: bioportal").append(parts[part]);
+      assertTrue(Refusals.messages(() -> definition(yaml.toString())).contains(VocabularySystem.MESSAGE), pointer);
+    }
+  }
+
+  @Test
+  void aVocabularySystemIsATokenInASnapshotToo()
+  {
+    ObjectNode field = jsonOf(ValueConstraintProjection.resolve(readYamlField(BOUND), everyRevision()));
+    assertValid(validateField(field));
+    List<String> pointers = systemPointers(field);
+    assertTrue(pointers.stream().anyMatch(pointer -> pointer.contains("/resolved/")), pointers.toString());
+    for (String pointer : pointers) {
+      ObjectNode changed = withSystem(field, pointer, "BioPortal");
+      assertSystemRefused(validateField(changed), pointer);
+      assertTrue(Refusals.messages(() -> readJsonField(changed)).contains(VocabularySystem.MESSAGE), pointer);
+    }
   }
 
   @Test

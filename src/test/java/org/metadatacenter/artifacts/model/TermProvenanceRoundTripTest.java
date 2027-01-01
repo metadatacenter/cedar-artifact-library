@@ -27,8 +27,9 @@ import java.util.Optional;
 import static org.junit.jupiter.api.Assertions.*;
 
 /**
- * Where a filled term came from: {@code sourceSystem}, {@code sourceIri} and {@code version} beside a
- * value's {@code @id}, through the JSON and YAML readers and writers.
+ * Where a filled term came from, through the JSON and YAML readers and writers: {@code sourceSystem},
+ * {@code sourceIri} and {@code version} beside a value's {@code @id} in JSON, and {@code system},
+ * {@code iri} and {@code version} under {@code vocabulary} in YAML.
  */
 public class TermProvenanceRoundTripTest
 {
@@ -101,10 +102,15 @@ public class TermProvenanceRoundTripTest
     TemplateInstanceArtifact read = readJson(instanceWith("\"Disease\": " + DISEASE));
     for (boolean compact : List.of(false, true)) {
       String yaml = YamlSerializer.getYAML(read, compact, true);
-      assertTrue(yaml.contains("sourceSystem: \"bioportal\""), yaml);
-      assertTrue(yaml.contains("sourceIri: \"http://purl.obolibrary.org/obo/doid\""), yaml);
-      assertTrue(yaml.contains("effectiveDate: \"2026-07-01\""), yaml);
-      assertTrue(yaml.contains("declaredVersion: \"1.40\""), yaml);
+      assertTrue(yaml.contains("""
+              vocabulary:
+                system: "bioportal"
+                iri: "http://purl.obolibrary.org/obo/doid"
+                version:
+                  id: "63ef56df1a"
+                  effectiveDate: "2026-07-01"
+                  declaredVersion: "1.40"
+          """), yaml);
       TemplateInstanceArtifact back = readYaml(yaml);
       assertEquals(read.singleInstanceFieldInstances().get("Disease").provenance(),
           back.singleInstanceFieldInstances().get("Disease").provenance());
@@ -122,7 +128,7 @@ public class TermProvenanceRoundTripTest
     ObjectNode rendered = new JsonArtifactRenderer().renderTemplateInstanceArtifact(read);
     assertEquals(MAPPER.readTree(plain), rendered.get("Disease"));
     String yaml = YamlSerializer.getYAML(read, false, true);
-    assertFalse(yaml.contains("source"), yaml);
+    assertFalse(yaml.contains("vocabulary"), yaml);
     assertFalse(yaml.contains("version"), yaml);
   }
 
@@ -150,18 +156,28 @@ public class TermProvenanceRoundTripTest
 
   @ParameterizedTest
   @ValueSource(strings = {
-      "    id: \"https://e.org/t\"\n    sourceSystem: 7\n",
-      "    id: \"https://e.org/t\"\n    sourceIri: \"not an iri\"\n",
-      "    id: \"https://e.org/t\"\n    sourceVersion: \"latest\"\n",
-      "    id: \"https://e.org/t\"\n    sourceVersion:\n      id: \"  \"\n",
-      "    id: \"https://e.org/t\"\n    sourceVersion:\n      id: \"a\"\n      declaredVersion: 1.40\n",
-      "    id: \"https://e.org/t\"\n    sourceVersion:\n      id: \"a\"\n      released: \"2026\"\n",
-      "    sourceSystem: \"bioportal\"\n    label: \"x\"\n"
+      "id: 'https://e.org/t', vocabulary: {system: 7}",
+      "id: 'https://e.org/t', vocabulary: {system: ''}",
+      "id: 'https://e.org/t', vocabulary: {iri: 'not an iri'}",
+      "id: 'https://e.org/t', vocabulary: {iri: ''}",
+      "id: 'https://e.org/t', vocabulary: {version: latest}",
+      "id: 'https://e.org/t', vocabulary: {version: {id: '  '}}",
+      "id: 'https://e.org/t', vocabulary: {version: {id: a, declaredVersion: 1.40}}",
+      "id: 'https://e.org/t', vocabulary: {version: {id: a, released: '2026'}}",
+      "id: 'https://e.org/t', vocabulary: {system: bioportal, acronym: DOID}",
+      "id: 'https://e.org/t', vocabulary: {}",
+      "id: 'https://e.org/t', vocabulary: null",
+      "id: 'https://e.org/t', vocabulary: bioportal",
+      "id: 'https://e.org/t', sourceSystem: bioportal",
+      "id: 'https://e.org/t', sourceIri: 'https://e.org/v'",
+      "id: 'https://e.org/t', sourceVersion: {id: a}",
+      "value: x, vocabulary: {system: bioportal}",
+      "label: x, vocabulary: {system: bioportal}"
   })
   public void theYamlReaderRefusesMalformedProvenance(String field)
   {
     String yaml = "type: instance\nname: \"i\"\nisBasedOn: \"https://repo.metadatacenter.org/templates/t1\"\n"
-        + "children:\n  Disease:\n" + field;
+        + "children:\n  Disease: {" + field + "}\n";
     assertThrows(ArtifactParseException.class, () -> readYaml(yaml));
   }
 
@@ -169,8 +185,8 @@ public class TermProvenanceRoundTripTest
   @Test public void anUnquotedYamlDateReadsAsTheSameString() throws Exception
   {
     String yaml = "type: instance\nname: \"i\"\nisBasedOn: \"https://repo.metadatacenter.org/templates/t1\"\n"
-        + "children:\n  Disease:\n    id: \"https://e.org/t\"\n    sourceVersion:\n      id: \"a\"\n"
-        + "      effectiveDate: 2026-07-01\n";
+        + "children:\n  Disease:\n    id: \"https://e.org/t\"\n    vocabulary:\n      version:\n"
+        + "        id: \"a\"\n        effectiveDate: 2026-07-01\n";
     assertEquals(Optional.of("2026-07-01"), readYaml(yaml).singleInstanceFieldInstances().get("Disease").provenance()
         .version().orElseThrow().effectiveDate());
   }

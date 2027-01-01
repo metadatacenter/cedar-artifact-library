@@ -274,7 +274,7 @@ public class YamlUnknownKeyTest
   /** Each key an answer or an element occurrence can have makes its mapping one of those, and never a group. */
   @ParameterizedTest
   @ValueSource(strings = {"value", "id", "label", "notation", "prefLabel", "language", "datatype", "instanceType",
-    "sourceSystem", "sourceIri", "sourceVersion", "type", "children", "annotations"})
+    "vocabulary", "type", "children", "annotations"})
   public void anAttributeMayNotTakeAKeyOfAnAnswerOrAnElement(String name) throws Exception
   {
     assertThrows(RuntimeException.class, () -> instance(INSTANCE.replace("Colour:", name + ":")));

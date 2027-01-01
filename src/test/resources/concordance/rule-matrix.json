@@ -728,6 +728,11 @@
                 "uri" : "https://example.org/slot/ontology",
                 "acronym" : "SLOT",
                 "name" : "Slot ontology"
+              }, {
+                "uri" : "https://example.org/ontologies/system",
+                "acronym" : "ONTOLOGY",
+                "name" : "Ontology system",
+                "sourceSystem" : "slot-ontology-system"
               } ],
               "valueSets" : [ ],
               "classes" : [ {
@@ -736,8 +741,22 @@
                 "label" : "Slot class",
                 "prefLabel" : "Slot class",
                 "type" : "OntologyClass"
+              }, {
+                "uri" : "https://example.org/classes/system",
+                "source" : "CLASS",
+                "label" : "Class system",
+                "prefLabel" : "Class system",
+                "type" : "OntologyClass",
+                "sourceSystem" : "slot-class-system"
               } ],
-              "branches" : [ ],
+              "branches" : [ {
+                "uri" : "https://example.org/branches/system",
+                "source" : "BRANCH",
+                "acronym" : "BRANCH",
+                "name" : "Branch system",
+                "maxDepth" : 0,
+                "sourceSystem" : "slot-branch-system"
+              } ],
               "requiredValue" : false
             },
             "properties" : {
@@ -1003,6 +1022,14 @@
               "serviceUri" : "https://example.org/slot/ontology"
             }
           }, {
+            "type" : "ontology",
+            "vocabulary" : {
+              "acronym" : "ONTOLOGY",
+              "system" : "slot-ontology-system",
+              "name" : "Ontology system",
+              "serviceUri" : "https://example.org/ontologies/system"
+            }
+          }, {
             "type" : "term",
             "termIri" : "https://example.org/slot/class",
             "termLabel" : "Slot class",
@@ -1010,6 +1037,24 @@
               "acronym" : "SLOT",
               "system" : "bioportal"
             }
+          }, {
+            "type" : "term",
+            "termIri" : "https://example.org/classes/system",
+            "termLabel" : "Class system",
+            "vocabulary" : {
+              "acronym" : "CLASS",
+              "system" : "slot-class-system"
+            }
+          }, {
+            "type" : "branch",
+            "termBaseIri" : "https://example.org/branches/system",
+            "termBaseLabel" : "Branch system",
+            "vocabulary" : {
+              "acronym" : "BRANCH",
+              "system" : "slot-branch-system",
+              "name" : "BRANCH"
+            },
+            "termMaxDepth" : 0
           } ],
           "configuration" : {
             "propertyIri" : "https://example.org/properties/term"
@@ -1932,23 +1977,15 @@
         "yaml" : "accepted"
       }
     }, {
+      "input" : "vocabulary",
+      "expected" : "accepted",
+      "java" : {
+        "validator" : "accepted",
+        "json" : "accepted",
+        "yaml" : "accepted"
+      }
+    }, {
       "input" : "sourceSystem",
-      "expected" : "accepted",
-      "java" : {
-        "validator" : "accepted",
-        "json" : "accepted",
-        "yaml" : "accepted"
-      }
-    }, {
-      "input" : "sourceIri",
-      "expected" : "accepted",
-      "java" : {
-        "validator" : "accepted",
-        "json" : "accepted",
-        "yaml" : "accepted"
-      }
-    }, {
-      "input" : "sourceVersion",
       "expected" : "accepted",
       "java" : {
         "validator" : "accepted",
@@ -2410,23 +2447,15 @@
         "yaml" : "accepted"
       }
     }, {
+      "input" : "vocabulary",
+      "expected" : "accepted",
+      "java" : {
+        "validator" : "accepted",
+        "json" : "accepted",
+        "yaml" : "accepted"
+      }
+    }, {
       "input" : "sourceSystem",
-      "expected" : "accepted",
-      "java" : {
-        "validator" : "accepted",
-        "json" : "accepted",
-        "yaml" : "accepted"
-      }
-    }, {
-      "input" : "sourceIri",
-      "expected" : "accepted",
-      "java" : {
-        "validator" : "accepted",
-        "json" : "accepted",
-        "yaml" : "accepted"
-      }
-    }, {
-      "input" : "sourceVersion",
       "expected" : "accepted",
       "java" : {
         "validator" : "accepted",
@@ -2888,23 +2917,15 @@
         "yaml" : "accepted"
       }
     }, {
+      "input" : "vocabulary",
+      "expected" : "accepted",
+      "java" : {
+        "validator" : "accepted",
+        "json" : "accepted",
+        "yaml" : "accepted"
+      }
+    }, {
       "input" : "sourceSystem",
-      "expected" : "accepted",
-      "java" : {
-        "validator" : "accepted",
-        "json" : "accepted",
-        "yaml" : "accepted"
-      }
-    }, {
-      "input" : "sourceIri",
-      "expected" : "accepted",
-      "java" : {
-        "validator" : "accepted",
-        "json" : "accepted",
-        "yaml" : "accepted"
-      }
-    }, {
-      "input" : "sourceVersion",
       "expected" : "accepted",
       "java" : {
         "validator" : "accepted",
@@ -3366,23 +3387,15 @@
         "yaml" : "accepted"
       }
     }, {
+      "input" : "vocabulary",
+      "expected" : "accepted",
+      "java" : {
+        "validator" : "accepted",
+        "json" : "accepted",
+        "yaml" : "accepted"
+      }
+    }, {
       "input" : "sourceSystem",
-      "expected" : "accepted",
-      "java" : {
-        "validator" : "accepted",
-        "json" : "accepted",
-        "yaml" : "accepted"
-      }
-    }, {
-      "input" : "sourceIri",
-      "expected" : "accepted",
-      "java" : {
-        "validator" : "accepted",
-        "json" : "accepted",
-        "yaml" : "accepted"
-      }
-    }, {
-      "input" : "sourceVersion",
       "expected" : "accepted",
       "java" : {
         "validator" : "accepted",
@@ -3844,28 +3857,20 @@
         "yaml" : "refused"
       }
     }, {
+      "input" : "vocabulary",
+      "expected" : "refused",
+      "java" : {
+        "validator" : "refused",
+        "json" : "refused",
+        "yaml" : "refused"
+      }
+    }, {
       "input" : "sourceSystem",
-      "expected" : "refused",
+      "expected" : "accepted",
       "java" : {
-        "validator" : "refused",
-        "json" : "refused",
-        "yaml" : "refused"
-      }
-    }, {
-      "input" : "sourceIri",
-      "expected" : "refused",
-      "java" : {
-        "validator" : "refused",
-        "json" : "refused",
-        "yaml" : "refused"
-      }
-    }, {
-      "input" : "sourceVersion",
-      "expected" : "refused",
-      "java" : {
-        "validator" : "refused",
-        "json" : "refused",
-        "yaml" : "refused"
+        "validator" : "accepted",
+        "json" : "accepted",
+        "yaml" : "accepted"
       }
     }, {
       "input" : "Language",
@@ -4338,28 +4343,20 @@
         "yaml" : "refused"
       }
     }, {
+      "input" : "vocabulary",
+      "expected" : "refused",
+      "java" : {
+        "validator" : "refused",
+        "json" : "refused",
+        "yaml" : "refused"
+      }
+    }, {
       "input" : "sourceSystem",
-      "expected" : "refused",
+      "expected" : "accepted",
       "java" : {
-        "validator" : "refused",
-        "json" : "refused",
-        "yaml" : "refused"
-      }
-    }, {
-      "input" : "sourceIri",
-      "expected" : "refused",
-      "java" : {
-        "validator" : "refused",
-        "json" : "refused",
-        "yaml" : "refused"
-      }
-    }, {
-      "input" : "sourceVersion",
-      "expected" : "refused",
-      "java" : {
-        "validator" : "refused",
-        "json" : "refused",
-        "yaml" : "refused"
+        "validator" : "accepted",
+        "json" : "accepted",
+        "yaml" : "accepted"
       }
     }, {
       "input" : "Language",
@@ -4824,28 +4821,20 @@
         "yaml" : "refused"
       }
     }, {
+      "input" : "vocabulary",
+      "expected" : "refused",
+      "java" : {
+        "validator" : "refused",
+        "json" : "refused",
+        "yaml" : "refused"
+      }
+    }, {
       "input" : "sourceSystem",
-      "expected" : "refused",
+      "expected" : "accepted",
       "java" : {
-        "validator" : "refused",
-        "json" : "refused",
-        "yaml" : "refused"
-      }
-    }, {
-      "input" : "sourceIri",
-      "expected" : "refused",
-      "java" : {
-        "validator" : "refused",
-        "json" : "refused",
-        "yaml" : "refused"
-      }
-    }, {
-      "input" : "sourceVersion",
-      "expected" : "refused",
-      "java" : {
-        "validator" : "refused",
-        "json" : "refused",
-        "yaml" : "refused"
+        "validator" : "accepted",
+        "json" : "accepted",
+        "yaml" : "accepted"
       }
     }, {
       "input" : "Language",
@@ -7301,6 +7290,504 @@
       }
     }, {
       "input" : "https://example.org/#\uE000",
+      "expected" : "refused",
+      "java" : {
+        "validator" : "refused",
+        "json" : "refused",
+        "yaml" : "refused"
+      }
+    } ]
+  }, {
+    "rule" : "systems",
+    "name" : "ontology constraint system",
+    "base" : "template",
+    "slot" : "slot-ontology-system",
+    "cases" : [ {
+      "input" : "bioportal",
+      "expected" : "accepted",
+      "java" : {
+        "validator" : "accepted",
+        "json" : "accepted",
+        "yaml" : "accepted"
+      }
+    }, {
+      "input" : "bioportal-current",
+      "expected" : "accepted",
+      "java" : {
+        "validator" : "accepted",
+        "json" : "accepted",
+        "yaml" : "accepted"
+      }
+    }, {
+      "input" : "fhir",
+      "expected" : "accepted",
+      "java" : {
+        "validator" : "accepted",
+        "json" : "accepted",
+        "yaml" : "accepted"
+      }
+    }, {
+      "input" : "a",
+      "expected" : "accepted",
+      "java" : {
+        "validator" : "accepted",
+        "json" : "accepted",
+        "yaml" : "accepted"
+      }
+    }, {
+      "input" : "a1",
+      "expected" : "accepted",
+      "java" : {
+        "validator" : "accepted",
+        "json" : "accepted",
+        "yaml" : "accepted"
+      }
+    }, {
+      "input" : "a-",
+      "expected" : "accepted",
+      "java" : {
+        "validator" : "accepted",
+        "json" : "accepted",
+        "yaml" : "accepted"
+      }
+    }, {
+      "input" : "BioPortal",
+      "expected" : "refused",
+      "java" : {
+        "validator" : "refused",
+        "json" : "refused",
+        "yaml" : "refused"
+      }
+    }, {
+      "input" : "bioPortal",
+      "expected" : "refused",
+      "java" : {
+        "validator" : "refused",
+        "json" : "refused",
+        "yaml" : "refused"
+      }
+    }, {
+      "input" : "1a",
+      "expected" : "refused",
+      "java" : {
+        "validator" : "refused",
+        "json" : "refused",
+        "yaml" : "refused"
+      }
+    }, {
+      "input" : "-a",
+      "expected" : "refused",
+      "java" : {
+        "validator" : "refused",
+        "json" : "refused",
+        "yaml" : "refused"
+      }
+    }, {
+      "input" : "bio portal",
+      "expected" : "refused",
+      "java" : {
+        "validator" : "refused",
+        "json" : "refused",
+        "yaml" : "refused"
+      }
+    }, {
+      "input" : " bioportal",
+      "expected" : "refused",
+      "java" : {
+        "validator" : "refused",
+        "json" : "refused",
+        "yaml" : "refused"
+      }
+    }, {
+      "input" : "bioportal ",
+      "expected" : "refused",
+      "java" : {
+        "validator" : "refused",
+        "json" : "refused",
+        "yaml" : "refused"
+      }
+    }, {
+      "input" : "bioportal\n",
+      "expected" : "refused",
+      "java" : {
+        "validator" : "refused",
+        "json" : "refused",
+        "yaml" : "refused"
+      }
+    }, {
+      "input" : "bio_portal",
+      "expected" : "refused",
+      "java" : {
+        "validator" : "refused",
+        "json" : "refused",
+        "yaml" : "refused"
+      }
+    }, {
+      "input" : "bio.portal",
+      "expected" : "refused",
+      "java" : {
+        "validator" : "refused",
+        "json" : "refused",
+        "yaml" : "refused"
+      }
+    }, {
+      "input" : "https://data.bioontology.org",
+      "expected" : "refused",
+      "java" : {
+        "validator" : "refused",
+        "json" : "refused",
+        "yaml" : "refused"
+      }
+    }, {
+      "input" : "caf\u00E9",
+      "expected" : "refused",
+      "java" : {
+        "validator" : "refused",
+        "json" : "refused",
+        "yaml" : "refused"
+      }
+    }, {
+      "input" : " ",
+      "expected" : "refused",
+      "java" : {
+        "validator" : "refused",
+        "json" : "refused",
+        "yaml" : "refused"
+      }
+    }, {
+      "input" : "",
+      "expected" : "refused",
+      "java" : {
+        "validator" : "refused",
+        "json" : "refused",
+        "yaml" : "refused"
+      }
+    } ]
+  }, {
+    "rule" : "systems",
+    "name" : "class constraint system",
+    "base" : "template",
+    "slot" : "slot-class-system",
+    "cases" : [ {
+      "input" : "bioportal",
+      "expected" : "accepted",
+      "java" : {
+        "validator" : "accepted",
+        "json" : "accepted",
+        "yaml" : "accepted"
+      }
+    }, {
+      "input" : "bioportal-current",
+      "expected" : "accepted",
+      "java" : {
+        "validator" : "accepted",
+        "json" : "accepted",
+        "yaml" : "accepted"
+      }
+    }, {
+      "input" : "fhir",
+      "expected" : "accepted",
+      "java" : {
+        "validator" : "accepted",
+        "json" : "accepted",
+        "yaml" : "accepted"
+      }
+    }, {
+      "input" : "a",
+      "expected" : "accepted",
+      "java" : {
+        "validator" : "accepted",
+        "json" : "accepted",
+        "yaml" : "accepted"
+      }
+    }, {
+      "input" : "a1",
+      "expected" : "accepted",
+      "java" : {
+        "validator" : "accepted",
+        "json" : "accepted",
+        "yaml" : "accepted"
+      }
+    }, {
+      "input" : "a-",
+      "expected" : "accepted",
+      "java" : {
+        "validator" : "accepted",
+        "json" : "accepted",
+        "yaml" : "accepted"
+      }
+    }, {
+      "input" : "BioPortal",
+      "expected" : "refused",
+      "java" : {
+        "validator" : "refused",
+        "json" : "refused",
+        "yaml" : "refused"
+      }
+    }, {
+      "input" : "bioPortal",
+      "expected" : "refused",
+      "java" : {
+        "validator" : "refused",
+        "json" : "refused",
+        "yaml" : "refused"
+      }
+    }, {
+      "input" : "1a",
+      "expected" : "refused",
+      "java" : {
+        "validator" : "refused",
+        "json" : "refused",
+        "yaml" : "refused"
+      }
+    }, {
+      "input" : "-a",
+      "expected" : "refused",
+      "java" : {
+        "validator" : "refused",
+        "json" : "refused",
+        "yaml" : "refused"
+      }
+    }, {
+      "input" : "bio portal",
+      "expected" : "refused",
+      "java" : {
+        "validator" : "refused",
+        "json" : "refused",
+        "yaml" : "refused"
+      }
+    }, {
+      "input" : " bioportal",
+      "expected" : "refused",
+      "java" : {
+        "validator" : "refused",
+        "json" : "refused",
+        "yaml" : "refused"
+      }
+    }, {
+      "input" : "bioportal ",
+      "expected" : "refused",
+      "java" : {
+        "validator" : "refused",
+        "json" : "refused",
+        "yaml" : "refused"
+      }
+    }, {
+      "input" : "bioportal\n",
+      "expected" : "refused",
+      "java" : {
+        "validator" : "refused",
+        "json" : "refused",
+        "yaml" : "refused"
+      }
+    }, {
+      "input" : "bio_portal",
+      "expected" : "refused",
+      "java" : {
+        "validator" : "refused",
+        "json" : "refused",
+        "yaml" : "refused"
+      }
+    }, {
+      "input" : "bio.portal",
+      "expected" : "refused",
+      "java" : {
+        "validator" : "refused",
+        "json" : "refused",
+        "yaml" : "refused"
+      }
+    }, {
+      "input" : "https://data.bioontology.org",
+      "expected" : "refused",
+      "java" : {
+        "validator" : "refused",
+        "json" : "refused",
+        "yaml" : "refused"
+      }
+    }, {
+      "input" : "caf\u00E9",
+      "expected" : "refused",
+      "java" : {
+        "validator" : "refused",
+        "json" : "refused",
+        "yaml" : "refused"
+      }
+    }, {
+      "input" : " ",
+      "expected" : "refused",
+      "java" : {
+        "validator" : "refused",
+        "json" : "refused",
+        "yaml" : "refused"
+      }
+    }, {
+      "input" : "",
+      "expected" : "refused",
+      "java" : {
+        "validator" : "refused",
+        "json" : "refused",
+        "yaml" : "refused"
+      }
+    } ]
+  }, {
+    "rule" : "systems",
+    "name" : "branch constraint system",
+    "base" : "template",
+    "slot" : "slot-branch-system",
+    "cases" : [ {
+      "input" : "bioportal",
+      "expected" : "accepted",
+      "java" : {
+        "validator" : "accepted",
+        "json" : "accepted",
+        "yaml" : "accepted"
+      }
+    }, {
+      "input" : "bioportal-current",
+      "expected" : "accepted",
+      "java" : {
+        "validator" : "accepted",
+        "json" : "accepted",
+        "yaml" : "accepted"
+      }
+    }, {
+      "input" : "fhir",
+      "expected" : "accepted",
+      "java" : {
+        "validator" : "accepted",
+        "json" : "accepted",
+        "yaml" : "accepted"
+      }
+    }, {
+      "input" : "a",
+      "expected" : "accepted",
+      "java" : {
+        "validator" : "accepted",
+        "json" : "accepted",
+        "yaml" : "accepted"
+      }
+    }, {
+      "input" : "a1",
+      "expected" : "accepted",
+      "java" : {
+        "validator" : "accepted",
+        "json" : "accepted",
+        "yaml" : "accepted"
+      }
+    }, {
+      "input" : "a-",
+      "expected" : "accepted",
+      "java" : {
+        "validator" : "accepted",
+        "json" : "accepted",
+        "yaml" : "accepted"
+      }
+    }, {
+      "input" : "BioPortal",
+      "expected" : "refused",
+      "java" : {
+        "validator" : "refused",
+        "json" : "refused",
+        "yaml" : "refused"
+      }
+    }, {
+      "input" : "bioPortal",
+      "expected" : "refused",
+      "java" : {
+        "validator" : "refused",
+        "json" : "refused",
+        "yaml" : "refused"
+      }
+    }, {
+      "input" : "1a",
+      "expected" : "refused",
+      "java" : {
+        "validator" : "refused",
+        "json" : "refused",
+        "yaml" : "refused"
+      }
+    }, {
+      "input" : "-a",
+      "expected" : "refused",
+      "java" : {
+        "validator" : "refused",
+        "json" : "refused",
+        "yaml" : "refused"
+      }
+    }, {
+      "input" : "bio portal",
+      "expected" : "refused",
+      "java" : {
+        "validator" : "refused",
+        "json" : "refused",
+        "yaml" : "refused"
+      }
+    }, {
+      "input" : " bioportal",
+      "expected" : "refused",
+      "java" : {
+        "validator" : "refused",
+        "json" : "refused",
+        "yaml" : "refused"
+      }
+    }, {
+      "input" : "bioportal ",
+      "expected" : "refused",
+      "java" : {
+        "validator" : "refused",
+        "json" : "refused",
+        "yaml" : "refused"
+      }
+    }, {
+      "input" : "bioportal\n",
+      "expected" : "refused",
+      "java" : {
+        "validator" : "refused",
+        "json" : "refused",
+        "yaml" : "refused"
+      }
+    }, {
+      "input" : "bio_portal",
+      "expected" : "refused",
+      "java" : {
+        "validator" : "refused",
+        "json" : "refused",
+        "yaml" : "refused"
+      }
+    }, {
+      "input" : "bio.portal",
+      "expected" : "refused",
+      "java" : {
+        "validator" : "refused",
+        "json" : "refused",
+        "yaml" : "refused"
+      }
+    }, {
+      "input" : "https://data.bioontology.org",
+      "expected" : "refused",
+      "java" : {
+        "validator" : "refused",
+        "json" : "refused",
+        "yaml" : "refused"
+      }
+    }, {
+      "input" : "caf\u00E9",
+      "expected" : "refused",
+      "java" : {
+        "validator" : "refused",
+        "json" : "refused",
+        "yaml" : "refused"
+      }
+    }, {
+      "input" : " ",
+      "expected" : "refused",
+      "java" : {
+        "validator" : "refused",
+        "json" : "refused",
+        "yaml" : "refused"
+      }
+    }, {
+      "input" : "",
       "expected" : "refused",
       "java" : {
         "validator" : "refused",

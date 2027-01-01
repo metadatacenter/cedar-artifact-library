@@ -747,7 +747,7 @@ public class YamlArtifactReaderNegativePathsTest
       "{" + iri + ", language: en}", "language",
       "{value: x, datatype: iri}", "datatype",
       "{" + iri + ", instanceType: [\"https://example.org/T\", \"https://example.org/T\"]}", "instanceType",
-      "{" + iri + ", sourceSystem: \"\"}", "sourceSystem");
+      "{value: x, vocabulary: {system: bioportal}}", "vocabulary");
     refusals.forEach((answer, key) -> {
       for (String at : List.of("children:\n  a: " + answer + "\n", "children:\n  a: {value: x}\n  G:\n    b: " + answer + "\n")) {
         ArtifactParseException thrown = refusalOf(at);

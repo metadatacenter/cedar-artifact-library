@@ -12,10 +12,12 @@ import org.metadatacenter.artifacts.model.core.TextField;
 import org.metadatacenter.artifacts.model.core.Version;
 import org.metadatacenter.artifacts.model.core.fields.constraints.VersionSpec;
 import org.metadatacenter.artifacts.model.reader.JsonArtifactReader;
+import org.metadatacenter.artifacts.model.reader.Refusals;
 import org.metadatacenter.artifacts.model.reader.YamlArtifactReader;
 import org.metadatacenter.artifacts.model.reader.YamlValueConstraintReader;
 import org.metadatacenter.artifacts.model.renderer.JsonArtifactRenderer;
 import org.metadatacenter.artifacts.model.renderer.JsonValueConstraintRenderer;
+import org.metadatacenter.model.validation.CedarValidator;
 
 import java.net.URI;
 import java.util.LinkedHashMap;
@@ -25,6 +27,7 @@ import java.util.Optional;
 
 import static java.util.Objects.requireNonNull;
 import static org.junit.jupiter.api.Assertions.assertEquals;
+import static org.junit.jupiter.api.Assertions.assertFalse;
 import static org.junit.jupiter.api.Assertions.assertTrue;
 import static org.junit.jupiter.api.Assertions.fail;
 import static org.metadatacenter.artifacts.model.valueconstraint.ValueConstraintFixtures.*;
@@ -35,6 +38,8 @@ import static org.metadatacenter.artifacts.model.valueconstraint.ValueConstraint
  */
 class ValueConstraintRefusalTest
 {
+  private static final ObjectMapper MAPPER = new ObjectMapper();
+
   private static ValueConstraintDiagnostic refused(ValueConstraintFailure expected, Executable work)
   {
     try {
@@ -100,6 +105,23 @@ class ValueConstraintRefusalTest
     ObjectNode withUi = definitionJson(TEXT_DEFINITION);
     withUi.putObject("_ui").put("inputType", "textfield");
     refused(ValueConstraintFailure.FORBIDDEN_DEFINITION_KEY, () -> jsonDefinition(withUi));
+  }
+
+  @Test
+  void definitionRefusesALanguageThatIsNoLanguageTag() throws Exception
+  {
+    for (String language : List.of("\"en\"", "\"pt-BR\"")) {
+      ObjectNode tagged = definitionJson(TEXT_DEFINITION);
+      ((ObjectNode)tagged.get("@context")).set("@language", MAPPER.readTree(language));
+      assertTrue(new CedarValidator().validateValueConstraint(tagged).canSave(), language);
+      assertEquals(tagged, new JsonValueConstraintRenderer().renderValueConstraintArtifact(jsonDefinition(tagged)));
+    }
+    for (String language : List.of("\"\"", "\"not a tag\"", "\"en_US\"", "\"en-\"", "\"12\"", "null", "7")) {
+      ObjectNode malformed = definitionJson(TEXT_DEFINITION);
+      ((ObjectNode)malformed.get("@context")).set("@language", MAPPER.readTree(language));
+      assertFalse(new CedarValidator().validateValueConstraint(malformed).canSave(), language);
+      assertTrue(Refusals.keyAndPath(() -> jsonDefinition(malformed)).startsWith("@language at "), language);
+    }
   }
 
   @Test

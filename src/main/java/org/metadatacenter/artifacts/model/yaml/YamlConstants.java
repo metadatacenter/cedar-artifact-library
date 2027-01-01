@@ -120,12 +120,11 @@ public class YamlConstants
   public static final String SOURCE_ACRONYM = "sourceAcronym";
   public static final String SOURCE_IRI = "sourceIri";
   public static final String SELECTED_BY_DEFAULT = "selected";
-  // Flat source keys are retained for JSON operands and instance provenance.
+  // Flat source keys are retained for JSON operands.
   public static final String SOURCE_SYSTEM = "sourceSystem";     // backend; absent ⇒ bioportal
   public static final String SOURCE_NAME = "sourceName";         // source display name
   // List actions retain their service address at action level.
   public static final String SOURCE_SERVICE_URI = "sourceServiceUri";
-  public static final String SOURCE_VERSION = "sourceVersion";
   public static final String TERM_BASE_IRI = "termBaseIri";      // branch: the base of a term set
   public static final String TERM_BASE_LABEL = "termBaseLabel";  // branch: the base's label
   public static final String TERM_MAX_DEPTH = "termMaxDepth";    // branch: how far below the base to descend

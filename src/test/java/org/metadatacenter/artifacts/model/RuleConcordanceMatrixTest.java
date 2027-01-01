@@ -24,6 +24,9 @@ import org.metadatacenter.artifacts.model.core.TemplateSchemaArtifact;
 import org.metadatacenter.artifacts.model.core.TextField;
 import org.metadatacenter.artifacts.model.core.TextFieldInstance;
 import org.metadatacenter.artifacts.model.core.Version;
+import org.metadatacenter.artifacts.model.core.fields.constraints.BranchValueConstraint;
+import org.metadatacenter.artifacts.model.core.fields.constraints.ClassValueConstraint;
+import org.metadatacenter.artifacts.model.core.fields.constraints.OntologyValueConstraint;
 import org.metadatacenter.artifacts.model.core.fields.constraints.ValueType;
 import org.metadatacenter.artifacts.model.reader.ArtifactParseException;
 import org.metadatacenter.artifacts.model.reader.JsonArtifactReader;
@@ -42,6 +45,7 @@ import java.util.ArrayList;
 import java.util.LinkedHashMap;
 import java.util.List;
 import java.util.Map;
+import java.util.Optional;
 import java.util.Set;
 import java.util.TreeMap;
 import java.util.function.Predicate;
@@ -51,11 +55,12 @@ import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.junit.jupiter.api.Assertions.assertTrue;
 
 /**
- * Every name, version and IRI rule, at each position the rule governs, as each Java checker judges
+ * Every name, version, IRI and vocabulary-system rule, at each position the rule governs, as each Java checker judges
  * it; TypeScript reads the same cases.
  *
- * <p>Three rules are each implemented several times over: which names a child or an invented
- * attribute may take, what a version looks like, and what an IRI is. The validator, this library's
+ * <p>Four rules are each implemented several times over: which names a child or an invented
+ * attribute may take, what a version looks like, what an IRI is, and how a vocabulary's system is
+ * spelled. The validator, this library's
  * JSON and YAML readers, the server's {@code ResourceVersion} and the TypeScript library each hold
  * their own copy. When the copies disagree, one component stores what another cannot read, or a
  * read silently changes what was stored.
@@ -66,7 +71,8 @@ import static org.junit.jupiter.api.Assertions.assertTrue;
  * a child or for an attribute is refused there, and so is one with no visible character. A version is three numbers without leading
  * zeros, each of which fits an int, and is not 0.0.0. A field's value is an absolute RFC 3987 IRI
  * kept as spelled. Every other position holds an identifier, which is such an IRI without a space
- * separator; an empty link default is read as no default. The validator cannot rewrite, so where a
+ * separator; an empty link default is read as no default. A vocabulary's system is a lowercase letter
+ * followed by lowercase letters, digits or hyphens. The validator cannot rewrite, so where a
  * reader is expected to, the validator is expected to accept. Where the rule has not been decided,
  * the case records the verdicts and expects nothing. A disagreement fails the matrix unless it is
  * listed in {@link #KNOWN}, and a listed one that no longer occurs fails it too.
@@ -132,7 +138,10 @@ public class RuleConcordanceMatrixTest {
       new Position("iris", "instance identifier", "templateInstance", INSTANCE_ID, null),
       new Position("iris", "based on", "templateInstance", TEMPLATE_ID, null),
       new Position("iris", "element occurrence identifier", "templateInstance", OCCURRENCE, null),
-      new Position("iris", "field value", "templateInstance", VALUE_IRI, null));
+      new Position("iris", "field value", "templateInstance", VALUE_IRI, null),
+      new Position("systems", "ontology constraint system", "template", "slot-ontology-system", null),
+      new Position("systems", "class constraint system", "template", "slot-class-system", null),
+      new Position("systems", "branch constraint system", "template", "slot-branch-system", null));
 
   /** Inputs that stand for another name in the same position, resolved when a case is built. */
   private static final String SIBLING = "<sibling child key>";
@@ -143,7 +152,7 @@ public class RuleConcordanceMatrixTest {
       "schema:isBasedOn", "pav:derivedFrom", "pav:createdOn", "oslc:modifiedBy", "rdfs:label", "skos:prefLabel",
       "skos:notation", "skos:altLabel", "_annotations", "__proto__", "constructor", "prototype", "name",
       "description", "id", "type", "children", "isBasedOn", "derivedFrom", "annotations", "createdOn", "value", "label",
-      "notation", "prefLabel", "language", "datatype", "instanceType", "sourceSystem", "sourceIri", "sourceVersion",
+      "notation", "prefLabel", "language", "datatype", "instanceType", "vocabulary", "sourceSystem",
       "Language", "propertyIri", "", " ",
       "\u001c", "\u001d", "\u001e", "\u001f", "\u00a0", "\u2007", "\u202f", "\ufeff",
       "é", "e\u0301", "\ud83d\ude00", SIBLING, DUPLICATE);
@@ -158,6 +167,10 @@ public class RuleConcordanceMatrixTest {
       "relative/path", "https://example.org/a b", "https://example.org/a\tb", "https://example.org/\u0085",
       "https://example.org/%xx", "https://example.org/a#b#c", "://example.org/a", "https://example.org/\ud800",
       "https://example.org/\uffff", "https://example.org/\ue000", "https://example.org/#\ue000");
+
+  private static final List<String> SYSTEMS = List.of("bioportal", "bioportal-current", "fhir", "a", "a1", "a-",
+      "BioPortal", "bioPortal", "1a", "-a", "bio portal", " bioportal", "bioportal ", "bioportal\n", "bio_portal",
+      "bio.portal", "https://data.bioontology.org", "caf\u00e9", " ", "");
 
   /** One checker's verdict on one case, where it differs from the rule's or, with no rule, from the JSON reader's. */
   private record Disagreement(Position position, String input, String checker, String verdict) {}
@@ -202,6 +215,14 @@ public class RuleConcordanceMatrixTest {
         .withPropertyUri(URI.create(property("term")))
         .withOntologyValueConstraint(URI.create(ONTOLOGY), "SLOT", "Slot ontology")
         .withClassValueConstraint(URI.create(CLASS), "SLOT", "Slot class", "Slot class", ValueType.ONTOLOGY_CLASS)
+        .withOntologyValueConstraint(new OntologyValueConstraint(
+            Optional.of(URI.create("https://example.org/ontologies/system")), "ONTOLOGY", "Ontology system", Optional.empty(),
+            Optional.empty(), Optional.of("slot-ontology-system"), Optional.empty()))
+        .withClassValueConstraint(new ClassValueConstraint(URI.create("https://example.org/classes/system"), "CLASS",
+            "Class system", "Class system", ValueType.ONTOLOGY_CLASS, Optional.empty(), Optional.of("slot-class-system"),
+            Optional.empty()))
+        .withBranchValueConstraint(new BranchValueConstraint(URI.create("https://example.org/branches/system"), "BRANCH",
+            "BRANCH", "Branch system", 0, Optional.empty(), Optional.of("slot-branch-system"), Optional.empty()))
         .build();
     var link = LinkField.builder().withName("Link").withJsonLdId(URI.create("https://example.org/fields/link"))
         .withPropertyUri(URI.create(property("link")))
@@ -408,6 +429,7 @@ public class RuleConcordanceMatrixTest {
           yield REFUSED;
         }
       }
+      case "systems" -> input.matches("[a-z][a-z0-9-]*") ? ACCEPTED : REFUSED;
       default -> throw new IllegalArgumentException(position.rule());
     };
   }
@@ -424,6 +446,7 @@ public class RuleConcordanceMatrixTest {
           .filter(name -> !(name.equals(DUPLICATE) && !position.slot().equals("slotattr"))).toList();
       case "versions" -> VERSIONS;
       case "iris" -> IRIS;
+      case "systems" -> SYSTEMS;
       default -> throw new IllegalArgumentException(position.rule());
     };
   }

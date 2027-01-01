@@ -22,6 +22,7 @@ import java.util.Map;
 import java.util.Objects;
 import java.util.Optional;
 import java.util.Set;
+import java.util.regex.Pattern;
 
 /**
  * Reads a standalone value constraint from its JSON form.
@@ -36,6 +37,8 @@ public final class JsonValueConstraintReader
   private static final ObjectMapper MAPPER = new ObjectMapper()
     .enable(DeserializationFeature.USE_BIG_DECIMAL_FOR_FLOATS);
   private static final String VALUE_CONSTRAINTS = "_valueConstraints";
+  /** A language tag as the value-constraint meta-schema spells it. */
+  private static final Pattern LANGUAGE_TAG = Pattern.compile("[a-zA-Z]+(-[a-zA-Z0-9]+)*");
 
   /** Each JSON metadata key and the YAML key that states the same thing. */
   private static final Map<String, String> METADATA_KEYS = metadataKeys();
@@ -151,10 +154,10 @@ public final class JsonValueConstraintReader
     if (context == null || !context.isObject())
       throw new ArtifactParseException("A value constraint has a JSON-LD @context object", "@context", path);
     JsonNode language = context.get("@language");
-    if (language == null || language.isNull())
+    if (language == null)
       return Optional.empty();
-    if (!language.isTextual())
-      throw new ArtifactParseException("@language is a language tag", "@language", path + "@context");
+    if (!language.isTextual() || !LANGUAGE_TAG.matcher(language.textValue()).matches())
+      throw new ArtifactParseException("@language is a language tag such as \"en\"", "@language", path + "@context");
     return Optional.of(language.textValue());
   }
 

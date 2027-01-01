@@ -103,7 +103,7 @@ public class JsonValueConstraintsReaderTest
     node.put("acronym", "DOID");
     node.put("name", "Human Disease Ontology");
     node.put("iri", "http://purl.obolibrary.org/obo/doid");
-    node.put("sourceSystem", "BioPortal");
+    node.put("sourceSystem", "bioportal");
     ObjectNode version = node.putObject("version");
     version.put("id", "63ef56dff672");
     version.put("effectiveDate", "2026-07-01");
@@ -112,7 +112,7 @@ public class JsonValueConstraintsReaderTest
     OntologyValueConstraint result = JsonValueConstraintsReader.readOntologyValueConstraint(node, "/");
 
     assertEquals(URI.create("http://purl.obolibrary.org/obo/doid"), result.iri().get());
-    assertEquals("BioPortal", result.sourceSystem().get());
+    assertEquals("bioportal", result.sourceSystem().get());
     assertTrue(result.version().isPresent());
     assertEquals("63ef56dff672", result.version().get().id());
     assertEquals("2026-07-01", result.version().get().effectiveDate().get());
@@ -170,12 +170,12 @@ public class JsonValueConstraintsReaderTest
     OntologyValueConstraint pinned = new OntologyValueConstraint(
       Optional.of(URI.create("https://data.bioontology.org/ontologies/DOID")), "DOID", "Human Disease Ontology",
       Optional.of(19578), Optional.of(URI.create("http://purl.obolibrary.org/obo/doid")),
-      Optional.of("BioPortal"),
+      Optional.of("bioportal"),
       Optional.of(new VersionSpec("63ef56dff672", Optional.of("2026-07-01"), Optional.of("2026-06-30"))));
 
     ObjectNode rendered = renderMapper.valueToTree(pinned);
     assertEquals("http://purl.obolibrary.org/obo/doid", rendered.get("iri").asText());
-    assertEquals("BioPortal", rendered.get("sourceSystem").asText());
+    assertEquals("bioportal", rendered.get("sourceSystem").asText());
     assertEquals("63ef56dff672", rendered.get("version").get("id").asText());
 
     assertEquals(pinned, JsonValueConstraintsReader.readOntologyValueConstraint(rendered, "/"));

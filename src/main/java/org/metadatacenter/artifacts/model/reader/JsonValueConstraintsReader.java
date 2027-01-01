@@ -10,6 +10,7 @@ import org.metadatacenter.artifacts.model.valueconstraint.ValueConstraintModel;
 import org.metadatacenter.artifacts.model.valueconstraint.ValueConstraintRules.CodedRules;
 import org.metadatacenter.artifacts.model.valueconstraint.ValueConstraintRules.TemporalRules;
 import org.metadatacenter.model.validation.TextPolicy;
+import org.metadatacenter.model.validation.VocabularySystem;
 
 import com.fasterxml.jackson.databind.JsonNode;
 import com.fasterxml.jackson.databind.ObjectMapper;
@@ -607,7 +608,10 @@ final class JsonValueConstraintsReader {
   }
 
   private static Optional<String> readSourceSystem(ObjectNode sourceNode, String path) {
-    return readString(sourceNode, path, VALUE_CONSTRAINTS_SOURCE_SYSTEM);
+    Optional<String> system = readString(sourceNode, path, VALUE_CONSTRAINTS_SOURCE_SYSTEM);
+    if (system.isPresent() && !VocabularySystem.isValid(system.get()))
+      throw new ArtifactParseException(VocabularySystem.MESSAGE, VALUE_CONSTRAINTS_SOURCE_SYSTEM, path);
+    return system;
   }
 
   /** Reads the version triple. Absent, or the explicit string {@code "latest"}, means latest (empty);

@@ -97,7 +97,7 @@ public class YamlPlainScalarPolicyTest
   private static Stream<Arguments> nonMembers()
   {
     return Stream.of(
-      Arguments.of("sourceSystem", "bioportal"),
+      Arguments.of("system", "bioportal"),
       Arguments.of("id", "https://repo.metadatacenter.org/templates/example"),
       Arguments.of("createdOn", "2026-08-18T08:00:00-07:00"),
       Arguments.of("language", "no"),

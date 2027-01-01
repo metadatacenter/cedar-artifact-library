@@ -475,7 +475,7 @@ final class SchemaGenerator
 
   // These equality probes build canonical inputs. Separate tests exercise implicit systems in JSON.
   private Optional<String> vocabularySystem() {
-    Optional<String> system = values.optional(4, values::text);
+    Optional<String> system = values.optional(4, () -> choices.pick(List.of("bioportal", "bioportal-current", "fhir", "a1-")));
     return form == Form.YAML && system.isEmpty() ? Optional.of("bioportal") : system;
   }
 

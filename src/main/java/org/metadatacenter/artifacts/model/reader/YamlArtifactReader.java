@@ -7,6 +7,7 @@ import org.metadatacenter.artifacts.model.core.fields.constraints.DurationValueC
 import org.metadatacenter.artifacts.model.valueconstraint.ValueConstraintRules.TemporalRules;
 import org.metadatacenter.model.validation.CodedEntries;
 import org.metadatacenter.model.validation.TextPolicy;
+import org.metadatacenter.model.validation.VocabularySystem;
 
 import static org.metadatacenter.model.ModelNodeNames.TEMPLATE_INSTANCE_ARTIFACT_KEYWORDS;
 import static org.metadatacenter.model.ModelNodeNames.FIELD_INSTANCE_ARTIFACT_KEYWORDS;
@@ -214,7 +215,6 @@ import static org.metadatacenter.model.ModelNodeNames.PARENT_SCHEMA_ARTIFACT_CON
 import static org.metadatacenter.model.ModelNodeNames.STATIC_FIELD_SCHEMA_ARTIFACT_CONTEXT_PREFIX_MAPPINGS;
 import static org.metadatacenter.model.ModelNodeNames.STATIC_FIELD_SCHEMA_ARTIFACT_TYPE_IRI;
 import static org.metadatacenter.model.ModelNodeNames.TEMPLATE_SCHEMA_ARTIFACT_TYPE_IRI;
-import static org.metadatacenter.artifacts.model.yaml.YamlConstants.SOURCE_VERSION;
 import static org.metadatacenter.model.ModelNodeValues.TIME_FORMATS;
 import org.jspecify.annotations.Nullable;
 
@@ -795,42 +795,38 @@ public class YamlArtifactReader implements ArtifactReader<LinkedHashMap<String, 
   }
 
   /**
-   * Where the term a field value holds came from, as the JSON reader reads it: {@code sourceSystem},
-   * {@code sourceIri} and a {@code sourceVersion} map, each optional, each beside an {@code id} only. The
-   * version is always a map here, since an instance records the release a term was picked from, and
-   * its labels must be strings: an unquoted date or number is refused rather than converted.
+   * Where the term a field value holds came from. An answer states it under {@code vocabulary}, in the keys a
+   * definition uses: {@code system}, {@code iri} and {@code version}, each optional. JSON states the same three parts
+   * as {@code sourceSystem}, {@code sourceIri} and {@code version}. The mapping belongs beside an {@code id} only. The
+   * version is always a mapping here, since an instance records the release a term was picked from, and its labels
+   * must be strings: an unquoted date or number is refused rather than converted.
    */
   private TermProvenance readTermProvenance(LinkedHashMap<String, Object> sourceNode, String path, boolean holdsTerm)
   {
-    for (String key : List.of(SOURCE_SYSTEM, SOURCE_IRI, SOURCE_VERSION)) {
-      if (sourceNode.containsKey(key) && !holdsTerm)
-        throw new ArtifactParseException("Vocabulary provenance requires a term id", key, path);
-    }
-    Optional<String> sourceSystem = readString(sourceNode, path, SOURCE_SYSTEM);
-    if (sourceSystem.isPresent() && sourceSystem.get().isEmpty())
-      throw new ArtifactParseException("Expecting non-empty string value", SOURCE_SYSTEM, path);
-    Optional<String> sourceIri = readString(sourceNode, path, SOURCE_IRI, false);
-    if (sourceIri.isPresent()) {
+    if (!sourceNode.containsKey(VOCABULARY))
+      return TermProvenance.NONE;
+    if (!holdsTerm)
+      throw new ArtifactParseException("A vocabulary requires a term id", VOCABULARY, path);
+    LinkedHashMap<String, Object> vocabulary = readChildNode(sourceNode, path, VOCABULARY);
+    if (vocabulary == null)
+      throw new ArtifactParseException("Expected a vocabulary mapping", VOCABULARY, path);
+    String at = below(path, VOCABULARY);
+    String system = vocabulary.containsKey(SYSTEM) ? readRequiredString(vocabulary, at, SYSTEM, false) : null;
+    String iri = vocabulary.containsKey(IRI) ? readRequiredString(vocabulary, at, IRI, false) : null;
+    if (iri != null) {
       try {
-        org.metadatacenter.model.validation.IriReference.toUri(sourceIri.get());
+        org.metadatacenter.model.validation.IriReference.toUri(iri);
       } catch (java.net.URISyntaxException | IllegalArgumentException e) {
-        throw new ArtifactParseException("Value must be a valid nonempty IRI", SOURCE_IRI, path);
+        throw new ArtifactParseException("Value must be a valid IRI", IRI, at);
       }
     }
-    Optional<VersionSpec> version = Optional.empty();
-    if (sourceNode.containsKey(SOURCE_VERSION)) {
-      if (!(sourceNode.get(SOURCE_VERSION) instanceof LinkedHashMap<?, ?>))
-        throw new ArtifactParseException("A term's version must be a map", SOURCE_VERSION, path);
-      @SuppressWarnings("unchecked")
-      LinkedHashMap<String, Object> versionMap = (LinkedHashMap<String, Object>) sourceNode.get(SOURCE_VERSION);
-      String versionPath = below(path, SOURCE_VERSION);
-      String id = readRequiredString(versionMap, versionPath, VERSION_ID, false);
-      if (TextPolicy.isBlank(id))
-        throw new ArtifactParseException("A version id must not be blank", VERSION_ID, versionPath);
-      version = Optional.of(new VersionSpec(id, readString(versionMap, versionPath, VERSION_EFFECTIVE_DATE),
-        readString(versionMap, versionPath, VERSION_DECLARED_VERSION)));
+    VersionSpec version = null;
+    if (vocabulary.containsKey(VERSION)) {
+      if (!(vocabulary.get(VERSION) instanceof LinkedHashMap<?, ?>))
+        throw new ArtifactParseException("A term's version must be a mapping", VERSION, at);
+      version = readSourceVersion(vocabulary, at).orElseThrow();
     }
-    return TermProvenance.of(sourceSystem.orElse(null), sourceIri.orElse(null), version.orElse(null));
+    return TermProvenance.of(system, iri, version);
   }
 
   /**
@@ -1230,8 +1226,7 @@ public class YamlArtifactReader implements ArtifactReader<LinkedHashMap<String, 
     // Each key below is read only for the field types that have it, so a document stating one for
     // another type, a unit on a text field say, is refused rather than read and dropped.
     if (fieldInputType.isBoolean()) {
-      if (!bound && !XsdDatatype.BOOLEAN.getText().equals(readString(sourceNode, path, DATATYPE).orElse("")))
-        throw new ArtifactParseException("Expected xsd:boolean", DATATYPE, path);
+      checkSingleDatatype(sourceNode, path, XsdDatatype.BOOLEAN, bound);
       Object value = sourceNode.get(DEFAULT);
       if (sourceNode.containsKey(DEFAULT) && !(value instanceof Boolean))
         throw new ArtifactParseException("Expected a Boolean default", DEFAULT, path);
@@ -1239,8 +1234,7 @@ public class YamlArtifactReader implements ArtifactReader<LinkedHashMap<String, 
         Optional.ofNullable((Boolean)value).map(BooleanDefaultValue::new), requiredValue, recommendedValue, false));
     }
     if (fieldInputType.isDuration()) {
-      if (!bound && !XsdDatatype.DURATION.getText().equals(readString(sourceNode, path, DATATYPE).orElse("")))
-        throw new ArtifactParseException("Expected xsd:duration", DATATYPE, path);
+      checkSingleDatatype(sourceNode, path, XsdDatatype.DURATION, bound);
       for (String key : ValueConstraintRulesReader.DURATION_KEYS)
         if (sourceNode.containsKey(key) && sourceNode.get(key) == null)
           throw new ArtifactParseException("Expected a duration rule", key, path);
@@ -1308,6 +1302,8 @@ public class YamlArtifactReader implements ArtifactReader<LinkedHashMap<String, 
           actions, requiredValue, recommendedValue, multipleChoice, readIncludeInactive(sourceNode, path)));
     } else {
       boolean isText = fieldInputType == FieldInputType.TEXTFIELD;
+      if (isText)
+        checkSingleDatatype(sourceNode, path, XsdDatatype.STRING, bound);
       boolean hasLength = isText || fieldInputType == FieldInputType.TEXTAREA
         || fieldInputType == FieldInputType.EMAIL || fieldInputType == FieldInputType.PHONE_NUMBER;
       boolean isChoice = fieldInputType == FieldInputType.RADIO || fieldInputType == FieldInputType.CHECKBOX
@@ -1327,6 +1323,18 @@ public class YamlArtifactReader implements ArtifactReader<LinkedHashMap<String, 
       return Optional.of(TextValueConstraints.create(minLength, maxLength, textDefaultValue, literals, requiredValue,
         recommendedValue, multipleChoice, regex));
     }
+  }
+
+  /**
+   * The datatype of a field type that has only one. An inline field can leave it out, and a stated one is that
+   * datatype. A bound field takes it from its value constraint.
+   */
+  private void checkSingleDatatype(LinkedHashMap<String, Object> sourceNode, String path, XsdDatatype datatype,
+    boolean bound)
+  {
+    if (!bound && sourceNode.containsKey(DATATYPE)
+      && !datatype.getText().equals(readString(sourceNode, path, DATATYPE).orElse("")))
+      throw new ArtifactParseException("Expected " + datatype.getText(), DATATYPE, path);
   }
 
   private String readRequiredString(LinkedHashMap<String, Object> sourceNode, String path, String fieldKey,
@@ -1826,6 +1834,16 @@ public class YamlArtifactReader implements ArtifactReader<LinkedHashMap<String, 
     return binding;
   }
 
+  /** The system that holds the vocabulary. A YAML vocabulary states one, and a JSON operand can omit it. */
+  private Optional<String> readSystem(LinkedHashMap<String, Object> binding, String path)
+  {
+    String key = jsonOperand ? SOURCE_SYSTEM : SYSTEM;
+    Optional<String> system = readString(binding, path, key);
+    if (system.isPresent() && !VocabularySystem.isValid(system.get()))
+      throw new ArtifactParseException(VocabularySystem.MESSAGE, key, path);
+    return system;
+  }
+
   private String listSource(LinkedHashMap<String, Object> entry, String path)
   {
     return entry.containsKey(SOURCE) ? bindingText(entry, path, SOURCE) : DEFAULT_LIST_SOURCE;
@@ -1865,7 +1883,7 @@ public class YamlArtifactReader implements ArtifactReader<LinkedHashMap<String, 
           throw new ArtifactParseException("Expected at least one excluded term", YamlConstants.EXCLUSIONS, path);
       }
       return new OntologyValueConstraint(uri, acronym, name, numTerms,
-        readUri(binding, at, jsonOperand ? SOURCE_IRI : IRI), readString(binding, at, jsonOperand ? SOURCE_SYSTEM : SYSTEM),
+        readUri(binding, at, jsonOperand ? SOURCE_IRI : IRI), readSystem(binding, at),
         readSourceVersion(binding, at), readLinks(entry, path),
         exclusions);
     });
@@ -1886,7 +1904,7 @@ public class YamlArtifactReader implements ArtifactReader<LinkedHashMap<String, 
       // label otherwise. The model and the JSON Schema carry both either way.
       String displayLabel = readString(entry, path, TERM_DISPLAY_LABEL).orElse(termLabel);
       return new ClassValueConstraint(uri, acronym, displayLabel, termLabel, valueType,
-        readUri(binding, at, jsonOperand ? SOURCE_IRI : IRI), readString(binding, at, jsonOperand ? SOURCE_SYSTEM : SYSTEM),
+        readUri(binding, at, jsonOperand ? SOURCE_IRI : IRI), readSystem(binding, at),
         readSourceVersion(binding, at), readLinks(entry, path));
     });
   }
@@ -1902,7 +1920,7 @@ public class YamlArtifactReader implements ArtifactReader<LinkedHashMap<String, 
       URI uri = readRequiredAbsoluteUri(entry, path, TERM_BASE_IRI);
       Optional<Integer> maxDepth = readInteger(entry, path, TERM_MAX_DEPTH);
       return new BranchValueConstraint(uri, ontologyName, acronym, termLabel, maxDepth.orElse(0),
-        readUri(binding, at, jsonOperand ? SOURCE_IRI : IRI), readString(binding, at, jsonOperand ? SOURCE_SYSTEM : SYSTEM),
+        readUri(binding, at, jsonOperand ? SOURCE_IRI : IRI), readSystem(binding, at),
         readSourceVersion(binding, at), readLinks(entry, path),
         readBranchOperator(entry, path));
     });

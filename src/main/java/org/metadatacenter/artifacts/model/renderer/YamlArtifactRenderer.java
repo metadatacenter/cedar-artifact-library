@@ -495,12 +495,15 @@ public class YamlArtifactRenderer implements ArtifactRenderer<LinkedHashMap<Stri
     fieldInstanceArtifact.language().filter(language -> !language.isEmpty())
       .ifPresent(language -> fieldInstanceArtifactRendering.put(LANGUAGE, language));
 
-    // Instance sourceVersion and constraint vocabulary.version share the same release mapping.
-    // Keep its dates and declared label quoted.
+    // The vocabulary of an answer and of a definition's entry share their keys and the release mapping.
     TermProvenance provenance = fieldInstanceArtifact.provenance();
-    provenance.sourceSystem().ifPresent(value -> fieldInstanceArtifactRendering.put(SOURCE_SYSTEM, value));
-    provenance.sourceIri().ifPresent(value -> fieldInstanceArtifactRendering.put(SOURCE_IRI, value));
-    provenance.version().ifPresent(version -> fieldInstanceArtifactRendering.put(SOURCE_VERSION, renderVersionSpec(version)));
+    if (!provenance.isEmpty()) {
+      LinkedHashMap<String, Object> vocabulary = new LinkedHashMap<>();
+      provenance.sourceSystem().ifPresent(value -> vocabulary.put(SYSTEM, value));
+      provenance.sourceIri().ifPresent(value -> vocabulary.put(IRI, value));
+      provenance.version().ifPresent(version -> vocabulary.put(VERSION, renderVersionSpec(version)));
+      fieldInstanceArtifactRendering.put(VOCABULARY, vocabulary);
+    }
 
     return fieldInstanceArtifactRendering;
   }
