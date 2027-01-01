@@ -7,12 +7,14 @@ import org.junit.jupiter.api.Test;
 import org.junit.jupiter.params.ParameterizedTest;
 import org.junit.jupiter.params.provider.Arguments;
 import org.junit.jupiter.params.provider.MethodSource;
+import org.junit.jupiter.params.provider.ValueSource;
 import org.metadatacenter.artifacts.model.core.AttributeValueField;
 import org.metadatacenter.artifacts.model.core.ControlledTermField;
 import org.metadatacenter.artifacts.model.core.ElementSchemaArtifact;
 import org.metadatacenter.artifacts.model.core.FieldSchemaArtifact;
 import org.metadatacenter.artifacts.model.core.NumericField;
 import org.metadatacenter.artifacts.model.core.SectionBreakField;
+import org.metadatacenter.artifacts.model.core.TemplateInstanceArtifact;
 import org.metadatacenter.artifacts.model.core.TemplateSchemaArtifact;
 import org.metadatacenter.artifacts.model.core.TemporalField;
 import org.metadatacenter.artifacts.model.core.TextField;
@@ -27,6 +29,7 @@ import java.net.URI;
 import java.util.List;
 import java.util.Map;
 import java.util.Objects;
+import java.util.Set;
 import java.util.function.Function;
 import java.util.function.Supplier;
 import java.util.stream.Stream;
@@ -383,6 +386,38 @@ public class JsonArtifactReaderNegativePathsTest
     node.put(SCHEMA_ORG_DESCRIPTION, "d");
 
     assertEquals(SCHEMA_IS_BASED_ON + " at ", Refusals.keyAndPath(() -> reader.readTemplateInstanceArtifact(node)));
+  }
+
+  @ParameterizedTest
+  @ValueSource(strings = {
+    "{\"@id\": null}",
+    "{\"@id\": null, \"rdfs:label\": \"Label\"}",
+    "{\"@id\": null, \"@type\": \"https://example.org/Class\"}"
+  })
+  public void testReadTemplateInstanceRejectsNullIdOnFieldValue(String value) throws Exception
+  {
+    // A single value, an entry of a list, an attribute and a value inside an element.
+    Map<String, String> places = Map.of(
+      "{\"Site\": " + value + "}", "@id at /Site",
+      "{\"Site\": [{}, " + value + "]}", "@id at /Site[1]",
+      "{\"Extra\": [\"colour\"], \"colour\": " + value + "}", "@id at /colour",
+      "{\"Visit\": {\"@context\": {}, \"@id\": null, \"Site\": " + value + "}}", "@id at /Visit/Site");
+    for (Map.Entry<String, String> place : places.entrySet()) {
+      ObjectNode node = (ObjectNode) mapper.readTree(place.getKey());
+      node.put(SCHEMA_IS_BASED_ON, "https://repo.metadatacenter.org/templates/abc");
+      assertEquals(place.getValue(), Refusals.keyAndPath(() -> reader.readTemplateInstanceArtifact(node)));
+    }
+  }
+
+  @Test public void testReadTemplateInstanceReadsNullIdOnElementOccurrence() throws Exception
+  {
+    // The server assigns an identifier to an occurrence that states none, so the null is not a value's.
+    ObjectNode node = (ObjectNode) mapper.readTree("{\"Visit\": {\"@context\": {}, \"@id\": null},"
+      + "\"Visits\": [{\"@context\": {}, \"@id\": null}, {\"@id\": null}], \"Site\": {}}");
+    node.put(SCHEMA_IS_BASED_ON, "https://repo.metadatacenter.org/templates/abc");
+    TemplateInstanceArtifact instance = reader.readTemplateInstanceArtifact(node);
+    assertEquals(Set.of("Visit"), instance.singleInstanceElementInstances().keySet());
+    assertEquals(2, Objects.requireNonNull(instance.multiInstanceElementInstances().get("Visits")).size());
   }
 
   @Test public void testReadTemplateInstanceRejectsDuplicateAttributeValueName()

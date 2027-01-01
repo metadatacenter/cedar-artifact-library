@@ -846,6 +846,11 @@ public class JsonArtifactReader implements ArtifactReader<ObjectNode> {
     refuseChildWithoutContext(sourceNode, path, TermProvenancePolicy.KEYS);
     if (sourceNode.has(JSON_LD_ID) && sourceNode.has(JSON_LD_VALUE))
       throw new ArtifactParseException("A field cannot contain both @id and @value", JSON_LD_VALUE, path);
+    // JSON-LD gives a null @id no meaning, and no template allows one. Reading it as an unfilled value would
+    // turn a document the validator refuses into one it accepts.
+    if (sourceNode.path(JSON_LD_ID).isNull())
+      throw new ArtifactParseException("An IRI-valued field with nothing in it is an empty object, not a null @id",
+          JSON_LD_ID, path);
     // A value may state a list of types, which JSON-LD and the value schema allow and the validator
     // accepts, whatever else the value holds. The model keeps the list as stated.
     JsonNode type = sourceNode.path(JSON_LD_TYPE);
