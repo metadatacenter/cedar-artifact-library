@@ -7,7 +7,6 @@ import com.fasterxml.jackson.databind.node.ObjectNode;
 import org.junit.jupiter.api.Test;
 import org.metadatacenter.artifacts.model.core.*;
 import org.metadatacenter.artifacts.model.reader.*;
-import org.metadatacenter.artifacts.model.renderer.YamlArtifactRenderer;
 
 import java.util.LinkedHashMap;
 import java.util.List;
