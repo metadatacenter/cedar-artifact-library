@@ -344,6 +344,7 @@ public class YamlAsymmetryProbeTest
     // Some stored temporal fields state no `timezoneEnabled`. The JSON writes nothing for them, and the
     // YAML has to read back as nothing too rather than as a time zone turned off.
     String json = "{\"@type\":\"https://schema.metadatacenter.org/core/TemplateField\","
+      + "\"@context\":" + SchemaContexts.field() + ","
       + "\"@id\":\"https://repo.metadatacenter.org/template-fields/00000000-0000-0000-0000-000000000000\","
       + "\"schema:name\":\"Collected at\",\"schema:description\":\"d\","
       + "\"schema:schemaVersion\":\"" + MODEL_VERSION + "\","
@@ -388,10 +389,10 @@ public class YamlAsymmetryProbeTest
 
   @Test public void testRoundTripKeepsALiteralThatStatesItIsNotSelected() throws Exception
   {
-    // The literals array is `uniqueItems` in the meta-schema, so an option written both ways is two
-    // entries to a validator. Writing the stated `false` back as nothing makes them one repeated
-    // value and takes the whole field down with it, turning a valid template into an invalid one.
+    // The validator refuses two options of one label, and the reader still opens them. Each entry is
+    // written back as it was stated, so a stated `false` is never lost.
     String json = "{\"@type\":\"https://schema.metadatacenter.org/core/TemplateField\","
+      + "\"@context\":" + SchemaContexts.field() + ","
       + "\"@id\":\"https://repo.metadatacenter.org/template-fields/00000000-0000-0000-0000-000000000000\","
       + "\"schema:name\":\"Theme\",\"schema:description\":\"d\","
       + "\"schema:schemaVersion\":\"" + MODEL_VERSION + "\","

@@ -8,6 +8,7 @@ import org.junit.jupiter.params.ParameterizedTest;
 import org.junit.jupiter.params.provider.Arguments;
 import org.junit.jupiter.params.provider.MethodSource;
 import org.junit.jupiter.params.provider.ValueSource;
+import org.metadatacenter.artifacts.model.SchemaContexts;
 import org.metadatacenter.artifacts.model.core.AttributeValueField;
 import org.metadatacenter.artifacts.model.core.ControlledTermField;
 import org.metadatacenter.artifacts.model.core.ElementSchemaArtifact;
@@ -40,7 +41,6 @@ import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.junit.jupiter.api.Assertions.assertTrue;
 import static org.metadatacenter.model.ModelNodeNames.BIBO_STATUS;
 import static org.metadatacenter.model.ModelNodeNames.ELEMENT_SCHEMA_ARTIFACT_TYPE_IRI;
-import static org.metadatacenter.model.ModelNodeNames.FIELD_SCHEMA_ARTIFACT_CONTEXT_PREFIX_MAPPINGS;
 import static org.metadatacenter.model.ModelNodeNames.FIELD_SCHEMA_ARTIFACT_TYPE_IRI;
 import static org.metadatacenter.model.ModelNodeNames.JSON_LD_CONTEXT;
 import static org.metadatacenter.model.ModelNodeNames.JSON_LD_TYPE;
@@ -54,7 +54,6 @@ import static org.metadatacenter.model.ModelNodeNames.JSON_SCHEMA_SCHEMA_IRI;
 import static org.metadatacenter.model.ModelNodeNames.JSON_SCHEMA_TITLE;
 import static org.metadatacenter.model.ModelNodeNames.JSON_SCHEMA_TYPE;
 import static org.metadatacenter.model.ModelNodeNames.MODEL_VERSION;
-import static org.metadatacenter.model.ModelNodeNames.PARENT_SCHEMA_ARTIFACT_CONTEXT_PREFIX_MAPPINGS;
 import static org.metadatacenter.model.ModelNodeNames.PAV_VERSION;
 import static org.metadatacenter.model.ModelNodeNames.SCHEMA_ORG_DESCRIPTION;
 import static org.metadatacenter.model.ModelNodeNames.SCHEMA_ORG_NAME;
@@ -556,7 +555,7 @@ public class JsonArtifactReaderNegativePathsTest
   private ObjectNode baseTemplate(String name, String description)
   {
     ObjectNode node = baseSchema(name, description);
-    node.put(JSON_LD_CONTEXT, createContextMap(PARENT_SCHEMA_ARTIFACT_CONTEXT_PREFIX_MAPPINGS));
+    node.put(JSON_LD_CONTEXT, SchemaContexts.parent());
     node.put(JSON_LD_TYPE, TEMPLATE_SCHEMA_ARTIFACT_TYPE_IRI);
     return node;
   }
@@ -564,7 +563,7 @@ public class JsonArtifactReaderNegativePathsTest
   private ObjectNode baseElement(String name, String description)
   {
     ObjectNode node = baseSchema(name, description);
-    node.put(JSON_LD_CONTEXT, createContextMap(PARENT_SCHEMA_ARTIFACT_CONTEXT_PREFIX_MAPPINGS));
+    node.put(JSON_LD_CONTEXT, SchemaContexts.parent());
     node.put(JSON_LD_TYPE, ELEMENT_SCHEMA_ARTIFACT_TYPE_IRI);
     return node;
   }
@@ -572,7 +571,7 @@ public class JsonArtifactReaderNegativePathsTest
   private ObjectNode baseField(String name, String description)
   {
     ObjectNode node = baseSchema(name, description);
-    node.put(JSON_LD_CONTEXT, createContextMap(FIELD_SCHEMA_ARTIFACT_CONTEXT_PREFIX_MAPPINGS));
+    node.put(JSON_LD_CONTEXT, SchemaContexts.field());
     node.put(JSON_LD_TYPE, FIELD_SCHEMA_ARTIFACT_TYPE_IRI);
     node.withObject("/" + UI).put("inputType", "textfield");
     return node;
@@ -591,14 +590,6 @@ public class JsonArtifactReaderNegativePathsTest
     node.put(JSON_SCHEMA_PROPERTIES, mapper.createObjectNode());
     node.put(JSON_SCHEMA_ADDITIONAL_PROPERTIES, false);
     node.put(UI, mapper.createObjectNode());
-    return node;
-  }
-
-  private ObjectNode createContextMap(Map<String, java.net.URI> contextMap)
-  {
-    ObjectNode node = mapper.createObjectNode();
-    for (var e : contextMap.entrySet())
-      node.put(e.getKey(), e.getValue().toString());
     return node;
   }
 

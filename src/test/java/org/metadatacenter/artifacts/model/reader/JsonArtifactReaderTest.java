@@ -5,6 +5,7 @@ import com.fasterxml.jackson.databind.ObjectMapper;
 import com.fasterxml.jackson.databind.node.ObjectNode;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
+import org.metadatacenter.artifacts.model.SchemaContexts;
 import org.metadatacenter.artifacts.model.core.ElementSchemaArtifact;
 import org.metadatacenter.artifacts.model.core.FieldSchemaArtifact;
 import org.metadatacenter.artifacts.model.core.FieldSchemaArtifactBuilder;
@@ -30,7 +31,6 @@ import static org.junit.jupiter.api.Assertions.assertNotNull;
 import static org.junit.jupiter.api.Assertions.assertTrue;
 import static org.metadatacenter.model.ModelNodeNames.ELEMENT_SCHEMA_ARTIFACT_TYPE_IRI;
 import static org.metadatacenter.model.ModelNodeNames.FIELD_INPUT_TYPE_TEXTFIELD;
-import static org.metadatacenter.model.ModelNodeNames.FIELD_SCHEMA_ARTIFACT_CONTEXT_PREFIX_MAPPINGS;
 import static org.metadatacenter.model.ModelNodeNames.MODEL_VERSION;
 import static org.metadatacenter.model.ModelNodeNames.FIELD_SCHEMA_ARTIFACT_TYPE_IRI;
 import static org.metadatacenter.model.ModelNodeNames.JSON_LD_CONTEXT;
@@ -43,7 +43,6 @@ import static org.metadatacenter.model.ModelNodeNames.JSON_SCHEMA_SCHEMA;
 import static org.metadatacenter.model.ModelNodeNames.JSON_SCHEMA_SCHEMA_IRI;
 import static org.metadatacenter.model.ModelNodeNames.JSON_SCHEMA_TITLE;
 import static org.metadatacenter.model.ModelNodeNames.JSON_SCHEMA_TYPE;
-import static org.metadatacenter.model.ModelNodeNames.PARENT_SCHEMA_ARTIFACT_CONTEXT_PREFIX_MAPPINGS;
 import static org.metadatacenter.model.ModelNodeNames.SCHEMA_ORG_DESCRIPTION;
 import static org.metadatacenter.model.ModelNodeNames.SCHEMA_ORG_NAME;
 import static org.metadatacenter.model.ModelNodeNames.SCHEMA_ORG_SCHEMA_VERSION;
@@ -350,7 +349,7 @@ public class JsonArtifactReaderTest
   {
     ObjectNode objectNode = createBaseSchemaArtifact(title, description);
 
-    objectNode.put(JSON_LD_CONTEXT, createContextMap(PARENT_SCHEMA_ARTIFACT_CONTEXT_PREFIX_MAPPINGS));
+    objectNode.put(JSON_LD_CONTEXT, SchemaContexts.parent());
     objectNode.put(JSON_LD_TYPE, TEMPLATE_SCHEMA_ARTIFACT_TYPE_IRI);
 
     return objectNode;
@@ -360,7 +359,7 @@ public class JsonArtifactReaderTest
   {
     ObjectNode objectNode = createBaseSchemaArtifact(title, description);
 
-    objectNode.put(JSON_LD_CONTEXT, createContextMap(PARENT_SCHEMA_ARTIFACT_CONTEXT_PREFIX_MAPPINGS));
+    objectNode.put(JSON_LD_CONTEXT, SchemaContexts.parent());
     objectNode.put(JSON_LD_TYPE, ELEMENT_SCHEMA_ARTIFACT_TYPE_IRI);
 
     return objectNode;
@@ -370,7 +369,7 @@ public class JsonArtifactReaderTest
   {
     ObjectNode objectNode = createBaseSchemaArtifact(title, description);
 
-    objectNode.put(JSON_LD_CONTEXT, createContextMap(FIELD_SCHEMA_ARTIFACT_CONTEXT_PREFIX_MAPPINGS));
+    objectNode.put(JSON_LD_CONTEXT, SchemaContexts.field());
     objectNode.put(JSON_LD_TYPE, FIELD_SCHEMA_ARTIFACT_TYPE_IRI);
 
     return objectNode;
@@ -392,16 +391,6 @@ public class JsonArtifactReaderTest
     objectNode.put(JSON_SCHEMA_ADDITIONAL_PROPERTIES, false);
 
     objectNode.put(UI, mapper.createObjectNode());
-
-    return objectNode;
-  }
-
-  private ObjectNode createContextMap(Map<String, URI> contextMap)
-  {
-    ObjectNode objectNode = mapper.createObjectNode();
-
-    for (var entry : contextMap.entrySet())
-      objectNode.put(entry.getKey(), entry.getValue().toString());
 
     return objectNode;
   }

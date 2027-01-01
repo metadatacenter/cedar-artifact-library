@@ -4,9 +4,9 @@ import com.fasterxml.jackson.databind.ObjectMapper;
 import com.fasterxml.jackson.databind.node.ObjectNode;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
+import org.metadatacenter.artifacts.model.SchemaContexts;
 
 import java.util.LinkedHashMap;
-import java.util.Map;
 import java.util.Objects;
 
 import static org.junit.jupiter.api.Assertions.assertThrows;
@@ -22,7 +22,6 @@ import static org.metadatacenter.model.ModelNodeNames.JSON_SCHEMA_SCHEMA_IRI;
 import static org.metadatacenter.model.ModelNodeNames.JSON_SCHEMA_TITLE;
 import static org.metadatacenter.model.ModelNodeNames.JSON_SCHEMA_TYPE;
 import static org.metadatacenter.model.ModelNodeNames.MODEL_VERSION;
-import static org.metadatacenter.model.ModelNodeNames.PARENT_SCHEMA_ARTIFACT_CONTEXT_PREFIX_MAPPINGS;
 import static org.metadatacenter.model.ModelNodeNames.SCHEMA_ORG_DESCRIPTION;
 import static org.metadatacenter.model.ModelNodeNames.SCHEMA_ORG_NAME;
 import static org.metadatacenter.model.ModelNodeNames.SCHEMA_ORG_SCHEMA_VERSION;
@@ -136,7 +135,7 @@ public class ModelVersionEnforcementTest
     node.put(JSON_SCHEMA_PROPERTIES, mapper.createObjectNode());
     node.put(JSON_SCHEMA_ADDITIONAL_PROPERTIES, false);
     node.put(UI, mapper.createObjectNode());
-    node.put(JSON_LD_CONTEXT, contextMap(PARENT_SCHEMA_ARTIFACT_CONTEXT_PREFIX_MAPPINGS));
+    node.put(JSON_LD_CONTEXT, SchemaContexts.parent());
     node.put(JSON_LD_TYPE, TEMPLATE_SCHEMA_ARTIFACT_TYPE_IRI);
 
     return node;
@@ -151,14 +150,6 @@ public class ModelVersionEnforcementTest
     node.put("name", "T");
     node.put(YAML_MODEL_VERSION, MODEL_VERSION);
 
-    return node;
-  }
-
-  private ObjectNode contextMap(Map<String, java.net.URI> contextMap)
-  {
-    ObjectNode node = mapper.createObjectNode();
-    for (var entry : contextMap.entrySet())
-      node.put(entry.getKey(), entry.getValue().toString());
     return node;
   }
 }

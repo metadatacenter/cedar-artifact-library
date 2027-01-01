@@ -1,0 +1,5688 @@
+{
+  "contractVersion": 1,
+  "contract": "Each case changes the @context of the schema artifact at a JSON Pointer of the named artifact. context sets entries, omit removes one, replaced states another value for the whole @context, and removed leaves the @context out. valid says whether the validator accepts the whole artifact and whether the JSON reader reads it. The meta-schemas define every entry. A field and a value constraint may leave out bibo, and a static field may leave out its whole @context.",
+  "artifacts": {
+    "template": {
+      "@id": "https://repo.metadatacenter.org/templates/00000000-0000-4000-8000-000000000004",
+      "@type": "https://schema.metadatacenter.org/core/Template",
+      "@context": {
+        "xsd": "http://www.w3.org/2001/XMLSchema#",
+        "pav": "http://purl.org/pav/",
+        "bibo": "http://purl.org/ontology/bibo/",
+        "oslc": "http://open-services.net/ns/core#",
+        "schema": "http://schema.org/",
+        "schema:name": {
+          "@type": "xsd:string"
+        },
+        "schema:description": {
+          "@type": "xsd:string"
+        },
+        "pav:createdOn": {
+          "@type": "xsd:dateTime"
+        },
+        "pav:createdBy": {
+          "@type": "@id"
+        },
+        "pav:lastUpdatedOn": {
+          "@type": "xsd:dateTime"
+        },
+        "oslc:modifiedBy": {
+          "@type": "@id"
+        }
+      },
+      "type": "object",
+      "title": "Contexts template schema",
+      "description": "Context entries",
+      "_ui": {
+        "order": [
+          "Group",
+          "Labels",
+          "Extras",
+          "Heading"
+        ],
+        "propertyLabels": {},
+        "propertyDescriptions": {}
+      },
+      "properties": {
+        "@context": {
+          "type": "object",
+          "properties": {
+            "_annotations": {
+              "type": "string",
+              "enum": [
+                "@nest"
+              ]
+            },
+            "rdfs": {
+              "type": "string",
+              "format": "uri",
+              "enum": [
+                "http://www.w3.org/2000/01/rdf-schema#"
+              ]
+            },
+            "xsd": {
+              "type": "string",
+              "format": "uri",
+              "enum": [
+                "http://www.w3.org/2001/XMLSchema#"
+              ]
+            },
+            "pav": {
+              "type": "string",
+              "format": "uri",
+              "enum": [
+                "http://purl.org/pav/"
+              ]
+            },
+            "schema": {
+              "type": "string",
+              "format": "uri",
+              "enum": [
+                "http://schema.org/"
+              ]
+            },
+            "oslc": {
+              "type": "string",
+              "format": "uri",
+              "enum": [
+                "http://open-services.net/ns/core#"
+              ]
+            },
+            "skos": {
+              "type": "string",
+              "format": "uri",
+              "enum": [
+                "http://www.w3.org/2004/02/skos/core#"
+              ]
+            },
+            "rdfs:label": {
+              "type": "object",
+              "properties": {
+                "@type": {
+                  "type": "string",
+                  "enum": [
+                    "xsd:string"
+                  ]
+                }
+              },
+              "required": [
+                "@type"
+              ],
+              "additionalProperties": false
+            },
+            "schema:isBasedOn": {
+              "type": "object",
+              "properties": {
+                "@type": {
+                  "type": "string",
+                  "enum": [
+                    "@id"
+                  ]
+                }
+              },
+              "required": [
+                "@type"
+              ],
+              "additionalProperties": false
+            },
+            "schema:name": {
+              "type": "object",
+              "properties": {
+                "@type": {
+                  "type": "string",
+                  "enum": [
+                    "xsd:string"
+                  ]
+                }
+              },
+              "required": [
+                "@type"
+              ],
+              "additionalProperties": false
+            },
+            "schema:description": {
+              "type": "object",
+              "properties": {
+                "@type": {
+                  "type": "string",
+                  "enum": [
+                    "xsd:string"
+                  ]
+                }
+              },
+              "required": [
+                "@type"
+              ],
+              "additionalProperties": false
+            },
+            "pav:derivedFrom": {
+              "type": "object",
+              "properties": {
+                "@type": {
+                  "type": "string",
+                  "enum": [
+                    "@id"
+                  ]
+                }
+              },
+              "required": [
+                "@type"
+              ],
+              "additionalProperties": false
+            },
+            "pav:createdOn": {
+              "type": "object",
+              "properties": {
+                "@type": {
+                  "type": "string",
+                  "enum": [
+                    "xsd:dateTime"
+                  ]
+                }
+              },
+              "required": [
+                "@type"
+              ],
+              "additionalProperties": false
+            },
+            "pav:createdBy": {
+              "type": "object",
+              "properties": {
+                "@type": {
+                  "type": "string",
+                  "enum": [
+                    "@id"
+                  ]
+                }
+              },
+              "required": [
+                "@type"
+              ],
+              "additionalProperties": false
+            },
+            "pav:lastUpdatedOn": {
+              "type": "object",
+              "properties": {
+                "@type": {
+                  "type": "string",
+                  "enum": [
+                    "xsd:dateTime"
+                  ]
+                }
+              },
+              "required": [
+                "@type"
+              ],
+              "additionalProperties": false
+            },
+            "oslc:modifiedBy": {
+              "type": "object",
+              "properties": {
+                "@type": {
+                  "type": "string",
+                  "enum": [
+                    "@id"
+                  ]
+                }
+              },
+              "required": [
+                "@type"
+              ],
+              "additionalProperties": false
+            },
+            "skos:notation": {
+              "type": "object",
+              "properties": {
+                "@type": {
+                  "type": "string",
+                  "enum": [
+                    "xsd:string"
+                  ]
+                }
+              },
+              "required": [
+                "@type"
+              ],
+              "additionalProperties": false
+            },
+            "Group": {
+              "enum": [
+                "https://schema.metadatacenter.org/properties/3"
+              ]
+            },
+            "Labels": {
+              "enum": [
+                "https://schema.metadatacenter.org/properties/2"
+              ]
+            }
+          },
+          "required": [
+            "xsd",
+            "pav",
+            "schema",
+            "oslc",
+            "schema:isBasedOn",
+            "schema:name",
+            "schema:description",
+            "pav:createdOn",
+            "pav:createdBy",
+            "pav:lastUpdatedOn",
+            "oslc:modifiedBy",
+            "Group",
+            "Labels"
+          ],
+          "additionalProperties": {
+            "type": "string",
+            "format": "uri"
+          }
+        },
+        "@id": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "format": "uri"
+        },
+        "@type": {
+          "oneOf": [
+            {
+              "type": "string",
+              "format": "uri"
+            },
+            {
+              "type": "array",
+              "minItems": 1,
+              "items": {
+                "type": "string",
+                "format": "uri"
+              },
+              "uniqueItems": true
+            }
+          ]
+        },
+        "schema:isBasedOn": {
+          "type": "string",
+          "format": "uri"
+        },
+        "schema:name": {
+          "type": "string",
+          "minLength": 1
+        },
+        "schema:description": {
+          "type": "string"
+        },
+        "pav:derivedFrom": {
+          "type": "string",
+          "format": "uri"
+        },
+        "pav:createdOn": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "format": "date-time"
+        },
+        "pav:createdBy": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "format": "uri"
+        },
+        "pav:lastUpdatedOn": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "format": "date-time"
+        },
+        "oslc:modifiedBy": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "format": "uri"
+        },
+        "_annotations": {
+          "type": "object",
+          "patternProperties": {
+            "^.+$": {
+              "oneOf": [
+                {
+                  "type": "object",
+                  "properties": {
+                    "@id": {
+                      "type": "string",
+                      "format": "uri"
+                    }
+                  },
+                  "additionalProperties": false
+                },
+                {
+                  "type": "object",
+                  "properties": {
+                    "@value": {
+                      "type": [
+                        "string",
+                        "number",
+                        "boolean",
+                        "null"
+                      ]
+                    }
+                  },
+                  "additionalProperties": false
+                }
+              ]
+            }
+          },
+          "additionalProperties": false
+        },
+        "Group": {
+          "@id": "https://repo.metadatacenter.org/template-elements/00000000-0000-4000-8000-000000000003",
+          "@type": "https://schema.metadatacenter.org/core/TemplateElement",
+          "@context": {
+            "xsd": "http://www.w3.org/2001/XMLSchema#",
+            "pav": "http://purl.org/pav/",
+            "bibo": "http://purl.org/ontology/bibo/",
+            "oslc": "http://open-services.net/ns/core#",
+            "schema": "http://schema.org/",
+            "schema:name": {
+              "@type": "xsd:string"
+            },
+            "schema:description": {
+              "@type": "xsd:string"
+            },
+            "pav:createdOn": {
+              "@type": "xsd:dateTime"
+            },
+            "pav:createdBy": {
+              "@type": "@id"
+            },
+            "pav:lastUpdatedOn": {
+              "@type": "xsd:dateTime"
+            },
+            "oslc:modifiedBy": {
+              "@type": "@id"
+            }
+          },
+          "type": "object",
+          "title": "Group element schema",
+          "description": "Context entries",
+          "_ui": {
+            "order": [
+              "Label"
+            ],
+            "propertyLabels": {},
+            "propertyDescriptions": {}
+          },
+          "properties": {
+            "@context": {
+              "type": "object",
+              "properties": {
+                "_annotations": {
+                  "type": "string",
+                  "enum": [
+                    "@nest"
+                  ]
+                },
+                "Label": {
+                  "enum": [
+                    "https://schema.metadatacenter.org/properties/1"
+                  ]
+                }
+              },
+              "required": [
+                "Label"
+              ],
+              "additionalProperties": false
+            },
+            "@id": {
+              "type": [
+                "string",
+                "null"
+              ],
+              "format": "uri"
+            },
+            "@type": {
+              "oneOf": [
+                {
+                  "type": "string",
+                  "format": "uri"
+                },
+                {
+                  "type": "array",
+                  "minItems": 1,
+                  "items": {
+                    "type": "string",
+                    "format": "uri"
+                  },
+                  "uniqueItems": true
+                }
+              ]
+            },
+            "_annotations": {
+              "type": "object",
+              "patternProperties": {
+                "^.+$": {
+                  "oneOf": [
+                    {
+                      "type": "object",
+                      "properties": {
+                        "@id": {
+                          "type": "string",
+                          "format": "uri"
+                        }
+                      },
+                      "additionalProperties": false
+                    },
+                    {
+                      "type": "object",
+                      "properties": {
+                        "@value": {
+                          "type": [
+                            "string",
+                            "number",
+                            "boolean",
+                            "null"
+                          ]
+                        }
+                      },
+                      "additionalProperties": false
+                    }
+                  ]
+                }
+              },
+              "additionalProperties": false
+            },
+            "Label": {
+              "@id": "https://repo.metadatacenter.org/template-fields/00000000-0000-4000-8000-000000000001",
+              "@type": "https://schema.metadatacenter.org/core/TemplateField",
+              "@context": {
+                "xsd": "http://www.w3.org/2001/XMLSchema#",
+                "pav": "http://purl.org/pav/",
+                "bibo": "http://purl.org/ontology/bibo/",
+                "oslc": "http://open-services.net/ns/core#",
+                "schema": "http://schema.org/",
+                "skos": "http://www.w3.org/2004/02/skos/core#",
+                "schema:name": {
+                  "@type": "xsd:string"
+                },
+                "schema:description": {
+                  "@type": "xsd:string"
+                },
+                "skos:prefLabel": {
+                  "@type": "xsd:string"
+                },
+                "skos:altLabel": {
+                  "@type": "xsd:string"
+                },
+                "pav:createdOn": {
+                  "@type": "xsd:dateTime"
+                },
+                "pav:createdBy": {
+                  "@type": "@id"
+                },
+                "pav:lastUpdatedOn": {
+                  "@type": "xsd:dateTime"
+                },
+                "oslc:modifiedBy": {
+                  "@type": "@id"
+                }
+              },
+              "type": "object",
+              "title": "Label field schema",
+              "description": "Context entries",
+              "_ui": {
+                "inputType": "textfield"
+              },
+              "_valueConstraints": {
+                "requiredValue": false
+              },
+              "properties": {
+                "@type": {
+                  "type": "string",
+                  "format": "uri"
+                },
+                "rdfs:label": {
+                  "type": [
+                    "string",
+                    "null"
+                  ]
+                },
+                "@value": {
+                  "type": [
+                    "string",
+                    "null"
+                  ]
+                },
+                "@language": {
+                  "type": [
+                    "string",
+                    "null"
+                  ],
+                  "minLength": 1
+                }
+              },
+              "required": [
+                "@value"
+              ],
+              "schema:name": "Label",
+              "schema:description": "",
+              "pav:createdOn": null,
+              "pav:createdBy": null,
+              "pav:lastUpdatedOn": null,
+              "oslc:modifiedBy": null,
+              "pav:version": "0.0.1",
+              "bibo:status": "bibo:draft",
+              "schema:schemaVersion": "1.6.0",
+              "additionalProperties": false,
+              "$schema": "http://json-schema.org/draft-04/schema#"
+            }
+          },
+          "required": [
+            "@context",
+            "@id",
+            "Label"
+          ],
+          "schema:name": "Group",
+          "schema:description": "",
+          "pav:createdOn": null,
+          "pav:createdBy": null,
+          "pav:lastUpdatedOn": null,
+          "oslc:modifiedBy": null,
+          "pav:version": "0.0.1",
+          "bibo:status": "bibo:draft",
+          "schema:schemaVersion": "1.6.0",
+          "additionalProperties": false,
+          "$schema": "http://json-schema.org/draft-04/schema#"
+        },
+        "Labels": {
+          "type": "array",
+          "minItems": 0,
+          "items": {
+            "@id": "https://repo.metadatacenter.org/template-fields/00000000-0000-4000-8000-000000000002",
+            "@type": "https://schema.metadatacenter.org/core/TemplateField",
+            "@context": {
+              "xsd": "http://www.w3.org/2001/XMLSchema#",
+              "pav": "http://purl.org/pav/",
+              "bibo": "http://purl.org/ontology/bibo/",
+              "oslc": "http://open-services.net/ns/core#",
+              "schema": "http://schema.org/",
+              "skos": "http://www.w3.org/2004/02/skos/core#",
+              "schema:name": {
+                "@type": "xsd:string"
+              },
+              "schema:description": {
+                "@type": "xsd:string"
+              },
+              "skos:prefLabel": {
+                "@type": "xsd:string"
+              },
+              "skos:altLabel": {
+                "@type": "xsd:string"
+              },
+              "pav:createdOn": {
+                "@type": "xsd:dateTime"
+              },
+              "pav:createdBy": {
+                "@type": "@id"
+              },
+              "pav:lastUpdatedOn": {
+                "@type": "xsd:dateTime"
+              },
+              "oslc:modifiedBy": {
+                "@type": "@id"
+              }
+            },
+            "type": "object",
+            "title": "Labels field schema",
+            "description": "Context entries",
+            "_ui": {
+              "inputType": "textfield"
+            },
+            "_valueConstraints": {
+              "requiredValue": false
+            },
+            "properties": {
+              "@type": {
+                "type": "string",
+                "format": "uri"
+              },
+              "rdfs:label": {
+                "type": [
+                  "string",
+                  "null"
+                ]
+              },
+              "@value": {
+                "type": [
+                  "string",
+                  "null"
+                ]
+              },
+              "@language": {
+                "type": [
+                  "string",
+                  "null"
+                ],
+                "minLength": 1
+              }
+            },
+            "required": [
+              "@value"
+            ],
+            "schema:name": "Labels",
+            "schema:description": "",
+            "pav:createdOn": null,
+            "pav:createdBy": null,
+            "pav:lastUpdatedOn": null,
+            "oslc:modifiedBy": null,
+            "pav:version": "0.0.1",
+            "bibo:status": "bibo:draft",
+            "schema:schemaVersion": "1.6.0",
+            "additionalProperties": false,
+            "$schema": "http://json-schema.org/draft-04/schema#"
+          }
+        },
+        "Extras": {
+          "type": "array",
+          "minItems": 0,
+          "items": {
+            "@id": "https://repo.metadatacenter.org/template-fields/00000000-0000-4000-8000-000000000005",
+            "@type": "https://schema.metadatacenter.org/core/TemplateField",
+            "@context": {
+              "xsd": "http://www.w3.org/2001/XMLSchema#",
+              "pav": "http://purl.org/pav/",
+              "bibo": "http://purl.org/ontology/bibo/",
+              "oslc": "http://open-services.net/ns/core#",
+              "schema": "http://schema.org/",
+              "skos": "http://www.w3.org/2004/02/skos/core#",
+              "schema:name": {
+                "@type": "xsd:string"
+              },
+              "schema:description": {
+                "@type": "xsd:string"
+              },
+              "skos:prefLabel": {
+                "@type": "xsd:string"
+              },
+              "skos:altLabel": {
+                "@type": "xsd:string"
+              },
+              "pav:createdOn": {
+                "@type": "xsd:dateTime"
+              },
+              "pav:createdBy": {
+                "@type": "@id"
+              },
+              "pav:lastUpdatedOn": {
+                "@type": "xsd:dateTime"
+              },
+              "oslc:modifiedBy": {
+                "@type": "@id"
+              }
+            },
+            "type": "string",
+            "title": "Extras field schema",
+            "description": "Context entries",
+            "_ui": {
+              "inputType": "attribute-value"
+            },
+            "schema:name": "Extras",
+            "schema:description": "",
+            "pav:createdOn": null,
+            "pav:createdBy": null,
+            "pav:lastUpdatedOn": null,
+            "oslc:modifiedBy": null,
+            "pav:version": "0.0.1",
+            "bibo:status": "bibo:draft",
+            "schema:schemaVersion": "1.6.0",
+            "additionalProperties": false,
+            "$schema": "http://json-schema.org/draft-04/schema#"
+          }
+        },
+        "Heading": {
+          "@id": "https://repo.metadatacenter.org/template-fields/00000000-0000-4000-8000-000000000006",
+          "@type": "https://schema.metadatacenter.org/core/StaticTemplateField",
+          "@context": {
+            "schema": "http://schema.org/",
+            "pav": "http://purl.org/pav/",
+            "bibo": "http://purl.org/ontology/bibo/",
+            "oslc": "http://open-services.net/ns/core#"
+          },
+          "type": "object",
+          "title": "Heading field schema",
+          "description": "Context entries",
+          "_ui": {
+            "inputType": "section-break",
+            "_content": null
+          },
+          "schema:name": "Heading",
+          "schema:description": "",
+          "pav:createdOn": null,
+          "pav:createdBy": null,
+          "pav:lastUpdatedOn": null,
+          "oslc:modifiedBy": null,
+          "pav:version": "0.0.1",
+          "bibo:status": "bibo:draft",
+          "schema:schemaVersion": "1.6.0",
+          "additionalProperties": false,
+          "$schema": "http://json-schema.org/draft-04/schema#"
+        }
+      },
+      "required": [
+        "@context",
+        "@id",
+        "schema:isBasedOn",
+        "schema:name",
+        "schema:description",
+        "pav:createdOn",
+        "pav:createdBy",
+        "pav:lastUpdatedOn",
+        "oslc:modifiedBy",
+        "Group",
+        "Labels"
+      ],
+      "additionalProperties": {
+        "type": "object",
+        "properties": {
+          "@value": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "@type": {
+            "type": "string",
+            "format": "uri"
+          }
+        },
+        "required": [
+          "@value"
+        ],
+        "additionalProperties": false
+      },
+      "schema:name": "Contexts",
+      "schema:description": "",
+      "pav:createdOn": null,
+      "pav:createdBy": null,
+      "pav:lastUpdatedOn": null,
+      "oslc:modifiedBy": null,
+      "pav:version": "0.0.1",
+      "bibo:status": "bibo:draft",
+      "schema:schemaVersion": "1.6.0",
+      "$schema": "http://json-schema.org/draft-04/schema#"
+    },
+    "element": {
+      "@id": "https://repo.metadatacenter.org/template-elements/00000000-0000-4000-8000-000000000003",
+      "@type": "https://schema.metadatacenter.org/core/TemplateElement",
+      "@context": {
+        "xsd": "http://www.w3.org/2001/XMLSchema#",
+        "pav": "http://purl.org/pav/",
+        "bibo": "http://purl.org/ontology/bibo/",
+        "oslc": "http://open-services.net/ns/core#",
+        "schema": "http://schema.org/",
+        "schema:name": {
+          "@type": "xsd:string"
+        },
+        "schema:description": {
+          "@type": "xsd:string"
+        },
+        "pav:createdOn": {
+          "@type": "xsd:dateTime"
+        },
+        "pav:createdBy": {
+          "@type": "@id"
+        },
+        "pav:lastUpdatedOn": {
+          "@type": "xsd:dateTime"
+        },
+        "oslc:modifiedBy": {
+          "@type": "@id"
+        }
+      },
+      "type": "object",
+      "title": "Group element schema",
+      "description": "Context entries",
+      "_ui": {
+        "order": [
+          "Label"
+        ],
+        "propertyLabels": {},
+        "propertyDescriptions": {}
+      },
+      "properties": {
+        "@context": {
+          "type": "object",
+          "properties": {
+            "_annotations": {
+              "type": "string",
+              "enum": [
+                "@nest"
+              ]
+            },
+            "Label": {
+              "enum": [
+                "https://schema.metadatacenter.org/properties/1"
+              ]
+            }
+          },
+          "required": [
+            "Label"
+          ],
+          "additionalProperties": false
+        },
+        "@id": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "format": "uri"
+        },
+        "@type": {
+          "oneOf": [
+            {
+              "type": "string",
+              "format": "uri"
+            },
+            {
+              "type": "array",
+              "minItems": 1,
+              "items": {
+                "type": "string",
+                "format": "uri"
+              },
+              "uniqueItems": true
+            }
+          ]
+        },
+        "_annotations": {
+          "type": "object",
+          "patternProperties": {
+            "^.+$": {
+              "oneOf": [
+                {
+                  "type": "object",
+                  "properties": {
+                    "@id": {
+                      "type": "string",
+                      "format": "uri"
+                    }
+                  },
+                  "additionalProperties": false
+                },
+                {
+                  "type": "object",
+                  "properties": {
+                    "@value": {
+                      "type": [
+                        "string",
+                        "number",
+                        "boolean",
+                        "null"
+                      ]
+                    }
+                  },
+                  "additionalProperties": false
+                }
+              ]
+            }
+          },
+          "additionalProperties": false
+        },
+        "Label": {
+          "@id": "https://repo.metadatacenter.org/template-fields/00000000-0000-4000-8000-000000000001",
+          "@type": "https://schema.metadatacenter.org/core/TemplateField",
+          "@context": {
+            "xsd": "http://www.w3.org/2001/XMLSchema#",
+            "pav": "http://purl.org/pav/",
+            "bibo": "http://purl.org/ontology/bibo/",
+            "oslc": "http://open-services.net/ns/core#",
+            "schema": "http://schema.org/",
+            "skos": "http://www.w3.org/2004/02/skos/core#",
+            "schema:name": {
+              "@type": "xsd:string"
+            },
+            "schema:description": {
+              "@type": "xsd:string"
+            },
+            "skos:prefLabel": {
+              "@type": "xsd:string"
+            },
+            "skos:altLabel": {
+              "@type": "xsd:string"
+            },
+            "pav:createdOn": {
+              "@type": "xsd:dateTime"
+            },
+            "pav:createdBy": {
+              "@type": "@id"
+            },
+            "pav:lastUpdatedOn": {
+              "@type": "xsd:dateTime"
+            },
+            "oslc:modifiedBy": {
+              "@type": "@id"
+            }
+          },
+          "type": "object",
+          "title": "Label field schema",
+          "description": "Context entries",
+          "_ui": {
+            "inputType": "textfield"
+          },
+          "_valueConstraints": {
+            "requiredValue": false
+          },
+          "properties": {
+            "@type": {
+              "type": "string",
+              "format": "uri"
+            },
+            "rdfs:label": {
+              "type": [
+                "string",
+                "null"
+              ]
+            },
+            "@value": {
+              "type": [
+                "string",
+                "null"
+              ]
+            },
+            "@language": {
+              "type": [
+                "string",
+                "null"
+              ],
+              "minLength": 1
+            }
+          },
+          "required": [
+            "@value"
+          ],
+          "schema:name": "Label",
+          "schema:description": "",
+          "pav:createdOn": null,
+          "pav:createdBy": null,
+          "pav:lastUpdatedOn": null,
+          "oslc:modifiedBy": null,
+          "pav:version": "0.0.1",
+          "bibo:status": "bibo:draft",
+          "schema:schemaVersion": "1.6.0",
+          "additionalProperties": false,
+          "$schema": "http://json-schema.org/draft-04/schema#"
+        }
+      },
+      "required": [
+        "@context",
+        "@id",
+        "Label"
+      ],
+      "schema:name": "Group",
+      "schema:description": "",
+      "pav:createdOn": null,
+      "pav:createdBy": null,
+      "pav:lastUpdatedOn": null,
+      "oslc:modifiedBy": null,
+      "pav:version": "0.0.1",
+      "bibo:status": "bibo:draft",
+      "schema:schemaVersion": "1.6.0",
+      "additionalProperties": false,
+      "$schema": "http://json-schema.org/draft-04/schema#"
+    },
+    "field": {
+      "@id": "https://repo.metadatacenter.org/template-fields/00000000-0000-4000-8000-000000000001",
+      "@type": "https://schema.metadatacenter.org/core/TemplateField",
+      "@context": {
+        "xsd": "http://www.w3.org/2001/XMLSchema#",
+        "pav": "http://purl.org/pav/",
+        "bibo": "http://purl.org/ontology/bibo/",
+        "oslc": "http://open-services.net/ns/core#",
+        "schema": "http://schema.org/",
+        "skos": "http://www.w3.org/2004/02/skos/core#",
+        "schema:name": {
+          "@type": "xsd:string"
+        },
+        "schema:description": {
+          "@type": "xsd:string"
+        },
+        "skos:prefLabel": {
+          "@type": "xsd:string"
+        },
+        "skos:altLabel": {
+          "@type": "xsd:string"
+        },
+        "pav:createdOn": {
+          "@type": "xsd:dateTime"
+        },
+        "pav:createdBy": {
+          "@type": "@id"
+        },
+        "pav:lastUpdatedOn": {
+          "@type": "xsd:dateTime"
+        },
+        "oslc:modifiedBy": {
+          "@type": "@id"
+        }
+      },
+      "type": "object",
+      "title": "Label field schema",
+      "description": "Context entries",
+      "_ui": {
+        "inputType": "textfield"
+      },
+      "_valueConstraints": {
+        "requiredValue": false
+      },
+      "properties": {
+        "@type": {
+          "type": "string",
+          "format": "uri"
+        },
+        "rdfs:label": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "@value": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "@language": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "minLength": 1
+        }
+      },
+      "required": [
+        "@value"
+      ],
+      "schema:name": "Label",
+      "schema:description": "",
+      "pav:createdOn": null,
+      "pav:createdBy": null,
+      "pav:lastUpdatedOn": null,
+      "oslc:modifiedBy": null,
+      "pav:version": "0.0.1",
+      "bibo:status": "bibo:draft",
+      "schema:schemaVersion": "1.6.0",
+      "additionalProperties": false,
+      "$schema": "http://json-schema.org/draft-04/schema#"
+    },
+    "staticField": {
+      "@id": "https://repo.metadatacenter.org/template-fields/00000000-0000-4000-8000-000000000006",
+      "@type": "https://schema.metadatacenter.org/core/StaticTemplateField",
+      "@context": {
+        "schema": "http://schema.org/",
+        "pav": "http://purl.org/pav/",
+        "bibo": "http://purl.org/ontology/bibo/",
+        "oslc": "http://open-services.net/ns/core#"
+      },
+      "type": "object",
+      "title": "Heading field schema",
+      "description": "Context entries",
+      "_ui": {
+        "inputType": "section-break",
+        "_content": null
+      },
+      "schema:name": "Heading",
+      "schema:description": "",
+      "pav:createdOn": null,
+      "pav:createdBy": null,
+      "pav:lastUpdatedOn": null,
+      "oslc:modifiedBy": null,
+      "pav:version": "0.0.1",
+      "bibo:status": "bibo:draft",
+      "schema:schemaVersion": "1.6.0",
+      "additionalProperties": false,
+      "$schema": "http://json-schema.org/draft-04/schema#"
+    },
+    "valueConstraint": {
+      "@id": null,
+      "@type": "https://schema.metadatacenter.org/core/ValueConstraint",
+      "@context": {
+        "xsd": "http://www.w3.org/2001/XMLSchema#",
+        "pav": "http://purl.org/pav/",
+        "bibo": "http://purl.org/ontology/bibo/",
+        "oslc": "http://open-services.net/ns/core#",
+        "schema": "http://schema.org/",
+        "skos": "http://www.w3.org/2004/02/skos/core#",
+        "schema:name": {
+          "@type": "xsd:string"
+        },
+        "schema:description": {
+          "@type": "xsd:string"
+        },
+        "skos:prefLabel": {
+          "@type": "xsd:string"
+        },
+        "skos:altLabel": {
+          "@type": "xsd:string"
+        },
+        "pav:createdOn": {
+          "@type": "xsd:dateTime"
+        },
+        "pav:createdBy": {
+          "@type": "@id"
+        },
+        "pav:lastUpdatedOn": {
+          "@type": "xsd:dateTime"
+        },
+        "oslc:modifiedBy": {
+          "@type": "@id"
+        }
+      },
+      "schema:name": "Study code",
+      "schema:description": "",
+      "pav:createdOn": null,
+      "pav:createdBy": null,
+      "pav:lastUpdatedOn": null,
+      "oslc:modifiedBy": null,
+      "pav:version": "0.0.1",
+      "bibo:status": "bibo:draft",
+      "schema:schemaVersion": "1.7.0",
+      "_valueConstraints": {
+        "datatype": "xsd:string"
+      }
+    }
+  },
+  "cases": [
+    {
+      "id": "template: every entry",
+      "artifact": "template",
+      "at": "",
+      "context": {},
+      "valid": true
+    },
+    {
+      "id": "template: no @context",
+      "artifact": "template",
+      "at": "",
+      "removed": true,
+      "valid": false
+    },
+    {
+      "id": "template: a null @context",
+      "artifact": "template",
+      "at": "",
+      "replaced": null,
+      "valid": false
+    },
+    {
+      "id": "template: an empty @context",
+      "artifact": "template",
+      "at": "",
+      "replaced": {},
+      "valid": false
+    },
+    {
+      "id": "template: no xsd",
+      "artifact": "template",
+      "at": "",
+      "omit": "xsd",
+      "valid": false
+    },
+    {
+      "id": "template: xsd changed",
+      "artifact": "template",
+      "at": "",
+      "context": {
+        "xsd": "http://www.w3.org/2001/XMLSchema#x"
+      },
+      "valid": false
+    },
+    {
+      "id": "template: null xsd",
+      "artifact": "template",
+      "at": "",
+      "context": {
+        "xsd": null
+      },
+      "valid": false
+    },
+    {
+      "id": "template: no pav",
+      "artifact": "template",
+      "at": "",
+      "omit": "pav",
+      "valid": false
+    },
+    {
+      "id": "template: pav changed",
+      "artifact": "template",
+      "at": "",
+      "context": {
+        "pav": "http://purl.org/pav/x"
+      },
+      "valid": false
+    },
+    {
+      "id": "template: null pav",
+      "artifact": "template",
+      "at": "",
+      "context": {
+        "pav": null
+      },
+      "valid": false
+    },
+    {
+      "id": "template: no bibo",
+      "artifact": "template",
+      "at": "",
+      "omit": "bibo",
+      "valid": false
+    },
+    {
+      "id": "template: bibo changed",
+      "artifact": "template",
+      "at": "",
+      "context": {
+        "bibo": "http://purl.org/ontology/bibo/x"
+      },
+      "valid": false
+    },
+    {
+      "id": "template: null bibo",
+      "artifact": "template",
+      "at": "",
+      "context": {
+        "bibo": null
+      },
+      "valid": false
+    },
+    {
+      "id": "template: no oslc",
+      "artifact": "template",
+      "at": "",
+      "omit": "oslc",
+      "valid": false
+    },
+    {
+      "id": "template: oslc changed",
+      "artifact": "template",
+      "at": "",
+      "context": {
+        "oslc": "http://open-services.net/ns/core#x"
+      },
+      "valid": false
+    },
+    {
+      "id": "template: null oslc",
+      "artifact": "template",
+      "at": "",
+      "context": {
+        "oslc": null
+      },
+      "valid": false
+    },
+    {
+      "id": "template: no schema",
+      "artifact": "template",
+      "at": "",
+      "omit": "schema",
+      "valid": false
+    },
+    {
+      "id": "template: schema changed",
+      "artifact": "template",
+      "at": "",
+      "context": {
+        "schema": "http://schema.org/x"
+      },
+      "valid": false
+    },
+    {
+      "id": "template: null schema",
+      "artifact": "template",
+      "at": "",
+      "context": {
+        "schema": null
+      },
+      "valid": false
+    },
+    {
+      "id": "template: no schema:name",
+      "artifact": "template",
+      "at": "",
+      "omit": "schema:name",
+      "valid": false
+    },
+    {
+      "id": "template: schema:name changed",
+      "artifact": "template",
+      "at": "",
+      "context": {
+        "schema:name": {
+          "@type": "xsd:integer"
+        }
+      },
+      "valid": false
+    },
+    {
+      "id": "template: null schema:name",
+      "artifact": "template",
+      "at": "",
+      "context": {
+        "schema:name": null
+      },
+      "valid": false
+    },
+    {
+      "id": "template: schema:name with a further key",
+      "artifact": "template",
+      "at": "",
+      "context": {
+        "schema:name": {
+          "@type": "xsd:string",
+          "@language": "en"
+        }
+      },
+      "valid": false
+    },
+    {
+      "id": "template: no schema:description",
+      "artifact": "template",
+      "at": "",
+      "omit": "schema:description",
+      "valid": false
+    },
+    {
+      "id": "template: schema:description changed",
+      "artifact": "template",
+      "at": "",
+      "context": {
+        "schema:description": {
+          "@type": "xsd:integer"
+        }
+      },
+      "valid": false
+    },
+    {
+      "id": "template: null schema:description",
+      "artifact": "template",
+      "at": "",
+      "context": {
+        "schema:description": null
+      },
+      "valid": false
+    },
+    {
+      "id": "template: schema:description with a further key",
+      "artifact": "template",
+      "at": "",
+      "context": {
+        "schema:description": {
+          "@type": "xsd:string",
+          "@language": "en"
+        }
+      },
+      "valid": false
+    },
+    {
+      "id": "template: no pav:createdOn",
+      "artifact": "template",
+      "at": "",
+      "omit": "pav:createdOn",
+      "valid": false
+    },
+    {
+      "id": "template: pav:createdOn changed",
+      "artifact": "template",
+      "at": "",
+      "context": {
+        "pav:createdOn": {
+          "@type": "xsd:integer"
+        }
+      },
+      "valid": false
+    },
+    {
+      "id": "template: null pav:createdOn",
+      "artifact": "template",
+      "at": "",
+      "context": {
+        "pav:createdOn": null
+      },
+      "valid": false
+    },
+    {
+      "id": "template: pav:createdOn with a further key",
+      "artifact": "template",
+      "at": "",
+      "context": {
+        "pav:createdOn": {
+          "@type": "xsd:dateTime",
+          "@language": "en"
+        }
+      },
+      "valid": false
+    },
+    {
+      "id": "template: no pav:createdBy",
+      "artifact": "template",
+      "at": "",
+      "omit": "pav:createdBy",
+      "valid": false
+    },
+    {
+      "id": "template: pav:createdBy changed",
+      "artifact": "template",
+      "at": "",
+      "context": {
+        "pav:createdBy": {
+          "@type": "xsd:integer"
+        }
+      },
+      "valid": false
+    },
+    {
+      "id": "template: null pav:createdBy",
+      "artifact": "template",
+      "at": "",
+      "context": {
+        "pav:createdBy": null
+      },
+      "valid": false
+    },
+    {
+      "id": "template: pav:createdBy with a further key",
+      "artifact": "template",
+      "at": "",
+      "context": {
+        "pav:createdBy": {
+          "@type": "@id",
+          "@language": "en"
+        }
+      },
+      "valid": false
+    },
+    {
+      "id": "template: no pav:lastUpdatedOn",
+      "artifact": "template",
+      "at": "",
+      "omit": "pav:lastUpdatedOn",
+      "valid": false
+    },
+    {
+      "id": "template: pav:lastUpdatedOn changed",
+      "artifact": "template",
+      "at": "",
+      "context": {
+        "pav:lastUpdatedOn": {
+          "@type": "xsd:integer"
+        }
+      },
+      "valid": false
+    },
+    {
+      "id": "template: null pav:lastUpdatedOn",
+      "artifact": "template",
+      "at": "",
+      "context": {
+        "pav:lastUpdatedOn": null
+      },
+      "valid": false
+    },
+    {
+      "id": "template: pav:lastUpdatedOn with a further key",
+      "artifact": "template",
+      "at": "",
+      "context": {
+        "pav:lastUpdatedOn": {
+          "@type": "xsd:dateTime",
+          "@language": "en"
+        }
+      },
+      "valid": false
+    },
+    {
+      "id": "template: no oslc:modifiedBy",
+      "artifact": "template",
+      "at": "",
+      "omit": "oslc:modifiedBy",
+      "valid": false
+    },
+    {
+      "id": "template: oslc:modifiedBy changed",
+      "artifact": "template",
+      "at": "",
+      "context": {
+        "oslc:modifiedBy": {
+          "@type": "xsd:integer"
+        }
+      },
+      "valid": false
+    },
+    {
+      "id": "template: null oslc:modifiedBy",
+      "artifact": "template",
+      "at": "",
+      "context": {
+        "oslc:modifiedBy": null
+      },
+      "valid": false
+    },
+    {
+      "id": "template: oslc:modifiedBy with a further key",
+      "artifact": "template",
+      "at": "",
+      "context": {
+        "oslc:modifiedBy": {
+          "@type": "@id",
+          "@language": "en"
+        }
+      },
+      "valid": false
+    },
+    {
+      "id": "template: a language",
+      "artifact": "template",
+      "at": "",
+      "context": {
+        "@language": "en"
+      },
+      "valid": true
+    },
+    {
+      "id": "template: a further entry foo",
+      "artifact": "template",
+      "at": "",
+      "context": {
+        "foo": "http://example.org/foo/"
+      },
+      "valid": false
+    },
+    {
+      "id": "template: a further entry foo:bar",
+      "artifact": "template",
+      "at": "",
+      "context": {
+        "foo:bar": "http://example.org/foo/bar"
+      },
+      "valid": false
+    },
+    {
+      "id": "template: a further entry Study Name",
+      "artifact": "template",
+      "at": "",
+      "context": {
+        "Study Name": "http://example.org/name"
+      },
+      "valid": false
+    },
+    {
+      "id": "template: a further entry foo:term as a term",
+      "artifact": "template",
+      "at": "",
+      "context": {
+        "foo:term": {
+          "@type": "xsd:string"
+        }
+      },
+      "valid": false
+    },
+    {
+      "id": "template: a further entry rdfs",
+      "artifact": "template",
+      "at": "",
+      "context": {
+        "rdfs": "http://www.w3.org/2000/01/rdf-schema#"
+      },
+      "valid": false
+    },
+    {
+      "id": "template: a further entry skos",
+      "artifact": "template",
+      "at": "",
+      "context": {
+        "skos": "http://www.w3.org/2004/02/skos/core#"
+      },
+      "valid": false
+    },
+    {
+      "id": "element: every entry",
+      "artifact": "element",
+      "at": "",
+      "context": {},
+      "valid": true
+    },
+    {
+      "id": "element: no @context",
+      "artifact": "element",
+      "at": "",
+      "removed": true,
+      "valid": false
+    },
+    {
+      "id": "element: a null @context",
+      "artifact": "element",
+      "at": "",
+      "replaced": null,
+      "valid": false
+    },
+    {
+      "id": "element: an empty @context",
+      "artifact": "element",
+      "at": "",
+      "replaced": {},
+      "valid": false
+    },
+    {
+      "id": "element: no xsd",
+      "artifact": "element",
+      "at": "",
+      "omit": "xsd",
+      "valid": false
+    },
+    {
+      "id": "element: xsd changed",
+      "artifact": "element",
+      "at": "",
+      "context": {
+        "xsd": "http://www.w3.org/2001/XMLSchema#x"
+      },
+      "valid": false
+    },
+    {
+      "id": "element: null xsd",
+      "artifact": "element",
+      "at": "",
+      "context": {
+        "xsd": null
+      },
+      "valid": false
+    },
+    {
+      "id": "element: no pav",
+      "artifact": "element",
+      "at": "",
+      "omit": "pav",
+      "valid": false
+    },
+    {
+      "id": "element: pav changed",
+      "artifact": "element",
+      "at": "",
+      "context": {
+        "pav": "http://purl.org/pav/x"
+      },
+      "valid": false
+    },
+    {
+      "id": "element: null pav",
+      "artifact": "element",
+      "at": "",
+      "context": {
+        "pav": null
+      },
+      "valid": false
+    },
+    {
+      "id": "element: no bibo",
+      "artifact": "element",
+      "at": "",
+      "omit": "bibo",
+      "valid": false
+    },
+    {
+      "id": "element: bibo changed",
+      "artifact": "element",
+      "at": "",
+      "context": {
+        "bibo": "http://purl.org/ontology/bibo/x"
+      },
+      "valid": false
+    },
+    {
+      "id": "element: null bibo",
+      "artifact": "element",
+      "at": "",
+      "context": {
+        "bibo": null
+      },
+      "valid": false
+    },
+    {
+      "id": "element: no oslc",
+      "artifact": "element",
+      "at": "",
+      "omit": "oslc",
+      "valid": false
+    },
+    {
+      "id": "element: oslc changed",
+      "artifact": "element",
+      "at": "",
+      "context": {
+        "oslc": "http://open-services.net/ns/core#x"
+      },
+      "valid": false
+    },
+    {
+      "id": "element: null oslc",
+      "artifact": "element",
+      "at": "",
+      "context": {
+        "oslc": null
+      },
+      "valid": false
+    },
+    {
+      "id": "element: no schema",
+      "artifact": "element",
+      "at": "",
+      "omit": "schema",
+      "valid": false
+    },
+    {
+      "id": "element: schema changed",
+      "artifact": "element",
+      "at": "",
+      "context": {
+        "schema": "http://schema.org/x"
+      },
+      "valid": false
+    },
+    {
+      "id": "element: null schema",
+      "artifact": "element",
+      "at": "",
+      "context": {
+        "schema": null
+      },
+      "valid": false
+    },
+    {
+      "id": "element: no schema:name",
+      "artifact": "element",
+      "at": "",
+      "omit": "schema:name",
+      "valid": false
+    },
+    {
+      "id": "element: schema:name changed",
+      "artifact": "element",
+      "at": "",
+      "context": {
+        "schema:name": {
+          "@type": "xsd:integer"
+        }
+      },
+      "valid": false
+    },
+    {
+      "id": "element: null schema:name",
+      "artifact": "element",
+      "at": "",
+      "context": {
+        "schema:name": null
+      },
+      "valid": false
+    },
+    {
+      "id": "element: schema:name with a further key",
+      "artifact": "element",
+      "at": "",
+      "context": {
+        "schema:name": {
+          "@type": "xsd:string",
+          "@language": "en"
+        }
+      },
+      "valid": false
+    },
+    {
+      "id": "element: no schema:description",
+      "artifact": "element",
+      "at": "",
+      "omit": "schema:description",
+      "valid": false
+    },
+    {
+      "id": "element: schema:description changed",
+      "artifact": "element",
+      "at": "",
+      "context": {
+        "schema:description": {
+          "@type": "xsd:integer"
+        }
+      },
+      "valid": false
+    },
+    {
+      "id": "element: null schema:description",
+      "artifact": "element",
+      "at": "",
+      "context": {
+        "schema:description": null
+      },
+      "valid": false
+    },
+    {
+      "id": "element: schema:description with a further key",
+      "artifact": "element",
+      "at": "",
+      "context": {
+        "schema:description": {
+          "@type": "xsd:string",
+          "@language": "en"
+        }
+      },
+      "valid": false
+    },
+    {
+      "id": "element: no pav:createdOn",
+      "artifact": "element",
+      "at": "",
+      "omit": "pav:createdOn",
+      "valid": false
+    },
+    {
+      "id": "element: pav:createdOn changed",
+      "artifact": "element",
+      "at": "",
+      "context": {
+        "pav:createdOn": {
+          "@type": "xsd:integer"
+        }
+      },
+      "valid": false
+    },
+    {
+      "id": "element: null pav:createdOn",
+      "artifact": "element",
+      "at": "",
+      "context": {
+        "pav:createdOn": null
+      },
+      "valid": false
+    },
+    {
+      "id": "element: pav:createdOn with a further key",
+      "artifact": "element",
+      "at": "",
+      "context": {
+        "pav:createdOn": {
+          "@type": "xsd:dateTime",
+          "@language": "en"
+        }
+      },
+      "valid": false
+    },
+    {
+      "id": "element: no pav:createdBy",
+      "artifact": "element",
+      "at": "",
+      "omit": "pav:createdBy",
+      "valid": false
+    },
+    {
+      "id": "element: pav:createdBy changed",
+      "artifact": "element",
+      "at": "",
+      "context": {
+        "pav:createdBy": {
+          "@type": "xsd:integer"
+        }
+      },
+      "valid": false
+    },
+    {
+      "id": "element: null pav:createdBy",
+      "artifact": "element",
+      "at": "",
+      "context": {
+        "pav:createdBy": null
+      },
+      "valid": false
+    },
+    {
+      "id": "element: pav:createdBy with a further key",
+      "artifact": "element",
+      "at": "",
+      "context": {
+        "pav:createdBy": {
+          "@type": "@id",
+          "@language": "en"
+        }
+      },
+      "valid": false
+    },
+    {
+      "id": "element: no pav:lastUpdatedOn",
+      "artifact": "element",
+      "at": "",
+      "omit": "pav:lastUpdatedOn",
+      "valid": false
+    },
+    {
+      "id": "element: pav:lastUpdatedOn changed",
+      "artifact": "element",
+      "at": "",
+      "context": {
+        "pav:lastUpdatedOn": {
+          "@type": "xsd:integer"
+        }
+      },
+      "valid": false
+    },
+    {
+      "id": "element: null pav:lastUpdatedOn",
+      "artifact": "element",
+      "at": "",
+      "context": {
+        "pav:lastUpdatedOn": null
+      },
+      "valid": false
+    },
+    {
+      "id": "element: pav:lastUpdatedOn with a further key",
+      "artifact": "element",
+      "at": "",
+      "context": {
+        "pav:lastUpdatedOn": {
+          "@type": "xsd:dateTime",
+          "@language": "en"
+        }
+      },
+      "valid": false
+    },
+    {
+      "id": "element: no oslc:modifiedBy",
+      "artifact": "element",
+      "at": "",
+      "omit": "oslc:modifiedBy",
+      "valid": false
+    },
+    {
+      "id": "element: oslc:modifiedBy changed",
+      "artifact": "element",
+      "at": "",
+      "context": {
+        "oslc:modifiedBy": {
+          "@type": "xsd:integer"
+        }
+      },
+      "valid": false
+    },
+    {
+      "id": "element: null oslc:modifiedBy",
+      "artifact": "element",
+      "at": "",
+      "context": {
+        "oslc:modifiedBy": null
+      },
+      "valid": false
+    },
+    {
+      "id": "element: oslc:modifiedBy with a further key",
+      "artifact": "element",
+      "at": "",
+      "context": {
+        "oslc:modifiedBy": {
+          "@type": "@id",
+          "@language": "en"
+        }
+      },
+      "valid": false
+    },
+    {
+      "id": "element: a language",
+      "artifact": "element",
+      "at": "",
+      "context": {
+        "@language": "en"
+      },
+      "valid": true
+    },
+    {
+      "id": "element: a further entry foo",
+      "artifact": "element",
+      "at": "",
+      "context": {
+        "foo": "http://example.org/foo/"
+      },
+      "valid": false
+    },
+    {
+      "id": "element: a further entry foo:bar",
+      "artifact": "element",
+      "at": "",
+      "context": {
+        "foo:bar": "http://example.org/foo/bar"
+      },
+      "valid": false
+    },
+    {
+      "id": "element: a further entry Study Name",
+      "artifact": "element",
+      "at": "",
+      "context": {
+        "Study Name": "http://example.org/name"
+      },
+      "valid": false
+    },
+    {
+      "id": "element: a further entry foo:term as a term",
+      "artifact": "element",
+      "at": "",
+      "context": {
+        "foo:term": {
+          "@type": "xsd:string"
+        }
+      },
+      "valid": false
+    },
+    {
+      "id": "element: a further entry rdfs",
+      "artifact": "element",
+      "at": "",
+      "context": {
+        "rdfs": "http://www.w3.org/2000/01/rdf-schema#"
+      },
+      "valid": false
+    },
+    {
+      "id": "element: a further entry skos",
+      "artifact": "element",
+      "at": "",
+      "context": {
+        "skos": "http://www.w3.org/2004/02/skos/core#"
+      },
+      "valid": false
+    },
+    {
+      "id": "field: every entry",
+      "artifact": "field",
+      "at": "",
+      "context": {},
+      "valid": true
+    },
+    {
+      "id": "field: no @context",
+      "artifact": "field",
+      "at": "",
+      "removed": true,
+      "valid": false
+    },
+    {
+      "id": "field: a null @context",
+      "artifact": "field",
+      "at": "",
+      "replaced": null,
+      "valid": false
+    },
+    {
+      "id": "field: an empty @context",
+      "artifact": "field",
+      "at": "",
+      "replaced": {},
+      "valid": false
+    },
+    {
+      "id": "field: no xsd",
+      "artifact": "field",
+      "at": "",
+      "omit": "xsd",
+      "valid": false
+    },
+    {
+      "id": "field: xsd changed",
+      "artifact": "field",
+      "at": "",
+      "context": {
+        "xsd": "http://www.w3.org/2001/XMLSchema#x"
+      },
+      "valid": false
+    },
+    {
+      "id": "field: null xsd",
+      "artifact": "field",
+      "at": "",
+      "context": {
+        "xsd": null
+      },
+      "valid": false
+    },
+    {
+      "id": "field: no pav",
+      "artifact": "field",
+      "at": "",
+      "omit": "pav",
+      "valid": false
+    },
+    {
+      "id": "field: pav changed",
+      "artifact": "field",
+      "at": "",
+      "context": {
+        "pav": "http://purl.org/pav/x"
+      },
+      "valid": false
+    },
+    {
+      "id": "field: null pav",
+      "artifact": "field",
+      "at": "",
+      "context": {
+        "pav": null
+      },
+      "valid": false
+    },
+    {
+      "id": "field: no bibo",
+      "artifact": "field",
+      "at": "",
+      "omit": "bibo",
+      "valid": true
+    },
+    {
+      "id": "field: bibo changed",
+      "artifact": "field",
+      "at": "",
+      "context": {
+        "bibo": "http://purl.org/ontology/bibo/x"
+      },
+      "valid": false
+    },
+    {
+      "id": "field: null bibo",
+      "artifact": "field",
+      "at": "",
+      "context": {
+        "bibo": null
+      },
+      "valid": false
+    },
+    {
+      "id": "field: no oslc",
+      "artifact": "field",
+      "at": "",
+      "omit": "oslc",
+      "valid": false
+    },
+    {
+      "id": "field: oslc changed",
+      "artifact": "field",
+      "at": "",
+      "context": {
+        "oslc": "http://open-services.net/ns/core#x"
+      },
+      "valid": false
+    },
+    {
+      "id": "field: null oslc",
+      "artifact": "field",
+      "at": "",
+      "context": {
+        "oslc": null
+      },
+      "valid": false
+    },
+    {
+      "id": "field: no schema",
+      "artifact": "field",
+      "at": "",
+      "omit": "schema",
+      "valid": false
+    },
+    {
+      "id": "field: schema changed",
+      "artifact": "field",
+      "at": "",
+      "context": {
+        "schema": "http://schema.org/x"
+      },
+      "valid": false
+    },
+    {
+      "id": "field: null schema",
+      "artifact": "field",
+      "at": "",
+      "context": {
+        "schema": null
+      },
+      "valid": false
+    },
+    {
+      "id": "field: no skos",
+      "artifact": "field",
+      "at": "",
+      "omit": "skos",
+      "valid": false
+    },
+    {
+      "id": "field: skos changed",
+      "artifact": "field",
+      "at": "",
+      "context": {
+        "skos": "http://www.w3.org/2004/02/skos/core#x"
+      },
+      "valid": false
+    },
+    {
+      "id": "field: null skos",
+      "artifact": "field",
+      "at": "",
+      "context": {
+        "skos": null
+      },
+      "valid": false
+    },
+    {
+      "id": "field: no schema:name",
+      "artifact": "field",
+      "at": "",
+      "omit": "schema:name",
+      "valid": false
+    },
+    {
+      "id": "field: schema:name changed",
+      "artifact": "field",
+      "at": "",
+      "context": {
+        "schema:name": {
+          "@type": "xsd:integer"
+        }
+      },
+      "valid": false
+    },
+    {
+      "id": "field: null schema:name",
+      "artifact": "field",
+      "at": "",
+      "context": {
+        "schema:name": null
+      },
+      "valid": false
+    },
+    {
+      "id": "field: schema:name with a further key",
+      "artifact": "field",
+      "at": "",
+      "context": {
+        "schema:name": {
+          "@type": "xsd:string",
+          "@language": "en"
+        }
+      },
+      "valid": false
+    },
+    {
+      "id": "field: no schema:description",
+      "artifact": "field",
+      "at": "",
+      "omit": "schema:description",
+      "valid": false
+    },
+    {
+      "id": "field: schema:description changed",
+      "artifact": "field",
+      "at": "",
+      "context": {
+        "schema:description": {
+          "@type": "xsd:integer"
+        }
+      },
+      "valid": false
+    },
+    {
+      "id": "field: null schema:description",
+      "artifact": "field",
+      "at": "",
+      "context": {
+        "schema:description": null
+      },
+      "valid": false
+    },
+    {
+      "id": "field: schema:description with a further key",
+      "artifact": "field",
+      "at": "",
+      "context": {
+        "schema:description": {
+          "@type": "xsd:string",
+          "@language": "en"
+        }
+      },
+      "valid": false
+    },
+    {
+      "id": "field: no pav:createdOn",
+      "artifact": "field",
+      "at": "",
+      "omit": "pav:createdOn",
+      "valid": false
+    },
+    {
+      "id": "field: pav:createdOn changed",
+      "artifact": "field",
+      "at": "",
+      "context": {
+        "pav:createdOn": {
+          "@type": "xsd:integer"
+        }
+      },
+      "valid": false
+    },
+    {
+      "id": "field: null pav:createdOn",
+      "artifact": "field",
+      "at": "",
+      "context": {
+        "pav:createdOn": null
+      },
+      "valid": false
+    },
+    {
+      "id": "field: pav:createdOn with a further key",
+      "artifact": "field",
+      "at": "",
+      "context": {
+        "pav:createdOn": {
+          "@type": "xsd:dateTime",
+          "@language": "en"
+        }
+      },
+      "valid": false
+    },
+    {
+      "id": "field: no pav:createdBy",
+      "artifact": "field",
+      "at": "",
+      "omit": "pav:createdBy",
+      "valid": false
+    },
+    {
+      "id": "field: pav:createdBy changed",
+      "artifact": "field",
+      "at": "",
+      "context": {
+        "pav:createdBy": {
+          "@type": "xsd:integer"
+        }
+      },
+      "valid": false
+    },
+    {
+      "id": "field: null pav:createdBy",
+      "artifact": "field",
+      "at": "",
+      "context": {
+        "pav:createdBy": null
+      },
+      "valid": false
+    },
+    {
+      "id": "field: pav:createdBy with a further key",
+      "artifact": "field",
+      "at": "",
+      "context": {
+        "pav:createdBy": {
+          "@type": "@id",
+          "@language": "en"
+        }
+      },
+      "valid": false
+    },
+    {
+      "id": "field: no pav:lastUpdatedOn",
+      "artifact": "field",
+      "at": "",
+      "omit": "pav:lastUpdatedOn",
+      "valid": false
+    },
+    {
+      "id": "field: pav:lastUpdatedOn changed",
+      "artifact": "field",
+      "at": "",
+      "context": {
+        "pav:lastUpdatedOn": {
+          "@type": "xsd:integer"
+        }
+      },
+      "valid": false
+    },
+    {
+      "id": "field: null pav:lastUpdatedOn",
+      "artifact": "field",
+      "at": "",
+      "context": {
+        "pav:lastUpdatedOn": null
+      },
+      "valid": false
+    },
+    {
+      "id": "field: pav:lastUpdatedOn with a further key",
+      "artifact": "field",
+      "at": "",
+      "context": {
+        "pav:lastUpdatedOn": {
+          "@type": "xsd:dateTime",
+          "@language": "en"
+        }
+      },
+      "valid": false
+    },
+    {
+      "id": "field: no oslc:modifiedBy",
+      "artifact": "field",
+      "at": "",
+      "omit": "oslc:modifiedBy",
+      "valid": false
+    },
+    {
+      "id": "field: oslc:modifiedBy changed",
+      "artifact": "field",
+      "at": "",
+      "context": {
+        "oslc:modifiedBy": {
+          "@type": "xsd:integer"
+        }
+      },
+      "valid": false
+    },
+    {
+      "id": "field: null oslc:modifiedBy",
+      "artifact": "field",
+      "at": "",
+      "context": {
+        "oslc:modifiedBy": null
+      },
+      "valid": false
+    },
+    {
+      "id": "field: oslc:modifiedBy with a further key",
+      "artifact": "field",
+      "at": "",
+      "context": {
+        "oslc:modifiedBy": {
+          "@type": "@id",
+          "@language": "en"
+        }
+      },
+      "valid": false
+    },
+    {
+      "id": "field: no skos:prefLabel",
+      "artifact": "field",
+      "at": "",
+      "omit": "skos:prefLabel",
+      "valid": false
+    },
+    {
+      "id": "field: skos:prefLabel changed",
+      "artifact": "field",
+      "at": "",
+      "context": {
+        "skos:prefLabel": {
+          "@type": "xsd:integer"
+        }
+      },
+      "valid": false
+    },
+    {
+      "id": "field: null skos:prefLabel",
+      "artifact": "field",
+      "at": "",
+      "context": {
+        "skos:prefLabel": null
+      },
+      "valid": false
+    },
+    {
+      "id": "field: skos:prefLabel with a further key",
+      "artifact": "field",
+      "at": "",
+      "context": {
+        "skos:prefLabel": {
+          "@type": "xsd:string",
+          "@language": "en"
+        }
+      },
+      "valid": false
+    },
+    {
+      "id": "field: no skos:altLabel",
+      "artifact": "field",
+      "at": "",
+      "omit": "skos:altLabel",
+      "valid": false
+    },
+    {
+      "id": "field: skos:altLabel changed",
+      "artifact": "field",
+      "at": "",
+      "context": {
+        "skos:altLabel": {
+          "@type": "xsd:integer"
+        }
+      },
+      "valid": false
+    },
+    {
+      "id": "field: null skos:altLabel",
+      "artifact": "field",
+      "at": "",
+      "context": {
+        "skos:altLabel": null
+      },
+      "valid": false
+    },
+    {
+      "id": "field: skos:altLabel with a further key",
+      "artifact": "field",
+      "at": "",
+      "context": {
+        "skos:altLabel": {
+          "@type": "xsd:string",
+          "@language": "en"
+        }
+      },
+      "valid": false
+    },
+    {
+      "id": "field: a language",
+      "artifact": "field",
+      "at": "",
+      "context": {
+        "@language": "en"
+      },
+      "valid": true
+    },
+    {
+      "id": "field: a further entry foo",
+      "artifact": "field",
+      "at": "",
+      "context": {
+        "foo": "http://example.org/foo/"
+      },
+      "valid": false
+    },
+    {
+      "id": "field: a further entry foo:bar",
+      "artifact": "field",
+      "at": "",
+      "context": {
+        "foo:bar": "http://example.org/foo/bar"
+      },
+      "valid": false
+    },
+    {
+      "id": "field: a further entry Study Name",
+      "artifact": "field",
+      "at": "",
+      "context": {
+        "Study Name": "http://example.org/name"
+      },
+      "valid": false
+    },
+    {
+      "id": "field: a further entry foo:term as a term",
+      "artifact": "field",
+      "at": "",
+      "context": {
+        "foo:term": {
+          "@type": "xsd:string"
+        }
+      },
+      "valid": false
+    },
+    {
+      "id": "field: a further entry rdfs",
+      "artifact": "field",
+      "at": "",
+      "context": {
+        "rdfs": "http://www.w3.org/2000/01/rdf-schema#"
+      },
+      "valid": false
+    },
+    {
+      "id": "static field: every entry",
+      "artifact": "staticField",
+      "at": "",
+      "context": {},
+      "valid": true
+    },
+    {
+      "id": "static field: no @context",
+      "artifact": "staticField",
+      "at": "",
+      "removed": true,
+      "valid": true
+    },
+    {
+      "id": "static field: a null @context",
+      "artifact": "staticField",
+      "at": "",
+      "replaced": null,
+      "valid": false
+    },
+    {
+      "id": "static field: an empty @context",
+      "artifact": "staticField",
+      "at": "",
+      "replaced": {},
+      "valid": false
+    },
+    {
+      "id": "static field: no schema",
+      "artifact": "staticField",
+      "at": "",
+      "omit": "schema",
+      "valid": false
+    },
+    {
+      "id": "static field: schema changed",
+      "artifact": "staticField",
+      "at": "",
+      "context": {
+        "schema": "http://schema.org/x"
+      },
+      "valid": false
+    },
+    {
+      "id": "static field: null schema",
+      "artifact": "staticField",
+      "at": "",
+      "context": {
+        "schema": null
+      },
+      "valid": false
+    },
+    {
+      "id": "static field: no pav",
+      "artifact": "staticField",
+      "at": "",
+      "omit": "pav",
+      "valid": false
+    },
+    {
+      "id": "static field: pav changed",
+      "artifact": "staticField",
+      "at": "",
+      "context": {
+        "pav": "http://purl.org/pav/x"
+      },
+      "valid": false
+    },
+    {
+      "id": "static field: null pav",
+      "artifact": "staticField",
+      "at": "",
+      "context": {
+        "pav": null
+      },
+      "valid": false
+    },
+    {
+      "id": "static field: no bibo",
+      "artifact": "staticField",
+      "at": "",
+      "omit": "bibo",
+      "valid": true
+    },
+    {
+      "id": "static field: bibo changed",
+      "artifact": "staticField",
+      "at": "",
+      "context": {
+        "bibo": "http://purl.org/ontology/bibo/x"
+      },
+      "valid": false
+    },
+    {
+      "id": "static field: null bibo",
+      "artifact": "staticField",
+      "at": "",
+      "context": {
+        "bibo": null
+      },
+      "valid": false
+    },
+    {
+      "id": "static field: no oslc",
+      "artifact": "staticField",
+      "at": "",
+      "omit": "oslc",
+      "valid": false
+    },
+    {
+      "id": "static field: oslc changed",
+      "artifact": "staticField",
+      "at": "",
+      "context": {
+        "oslc": "http://open-services.net/ns/core#x"
+      },
+      "valid": false
+    },
+    {
+      "id": "static field: null oslc",
+      "artifact": "staticField",
+      "at": "",
+      "context": {
+        "oslc": null
+      },
+      "valid": false
+    },
+    {
+      "id": "static field: a language",
+      "artifact": "staticField",
+      "at": "",
+      "context": {
+        "@language": "en"
+      },
+      "valid": true
+    },
+    {
+      "id": "static field: a further entry foo",
+      "artifact": "staticField",
+      "at": "",
+      "context": {
+        "foo": "http://example.org/foo/"
+      },
+      "valid": false
+    },
+    {
+      "id": "static field: a further entry foo:bar",
+      "artifact": "staticField",
+      "at": "",
+      "context": {
+        "foo:bar": "http://example.org/foo/bar"
+      },
+      "valid": false
+    },
+    {
+      "id": "static field: a further entry Study Name",
+      "artifact": "staticField",
+      "at": "",
+      "context": {
+        "Study Name": "http://example.org/name"
+      },
+      "valid": false
+    },
+    {
+      "id": "static field: a further entry foo:term as a term",
+      "artifact": "staticField",
+      "at": "",
+      "context": {
+        "foo:term": {
+          "@type": "xsd:string"
+        }
+      },
+      "valid": false
+    },
+    {
+      "id": "static field: a further entry rdfs",
+      "artifact": "staticField",
+      "at": "",
+      "context": {
+        "rdfs": "http://www.w3.org/2000/01/rdf-schema#"
+      },
+      "valid": false
+    },
+    {
+      "id": "static field: a further entry skos",
+      "artifact": "staticField",
+      "at": "",
+      "context": {
+        "skos": "http://www.w3.org/2004/02/skos/core#"
+      },
+      "valid": false
+    },
+    {
+      "id": "static field: a further entry xsd",
+      "artifact": "staticField",
+      "at": "",
+      "context": {
+        "xsd": "http://www.w3.org/2001/XMLSchema#"
+      },
+      "valid": false
+    },
+    {
+      "id": "value constraint: every entry",
+      "artifact": "valueConstraint",
+      "at": "",
+      "context": {},
+      "valid": true
+    },
+    {
+      "id": "value constraint: no @context",
+      "artifact": "valueConstraint",
+      "at": "",
+      "removed": true,
+      "valid": false
+    },
+    {
+      "id": "value constraint: a null @context",
+      "artifact": "valueConstraint",
+      "at": "",
+      "replaced": null,
+      "valid": false
+    },
+    {
+      "id": "value constraint: an empty @context",
+      "artifact": "valueConstraint",
+      "at": "",
+      "replaced": {},
+      "valid": false
+    },
+    {
+      "id": "value constraint: no xsd",
+      "artifact": "valueConstraint",
+      "at": "",
+      "omit": "xsd",
+      "valid": false
+    },
+    {
+      "id": "value constraint: xsd changed",
+      "artifact": "valueConstraint",
+      "at": "",
+      "context": {
+        "xsd": "http://www.w3.org/2001/XMLSchema#x"
+      },
+      "valid": false
+    },
+    {
+      "id": "value constraint: null xsd",
+      "artifact": "valueConstraint",
+      "at": "",
+      "context": {
+        "xsd": null
+      },
+      "valid": false
+    },
+    {
+      "id": "value constraint: no pav",
+      "artifact": "valueConstraint",
+      "at": "",
+      "omit": "pav",
+      "valid": false
+    },
+    {
+      "id": "value constraint: pav changed",
+      "artifact": "valueConstraint",
+      "at": "",
+      "context": {
+        "pav": "http://purl.org/pav/x"
+      },
+      "valid": false
+    },
+    {
+      "id": "value constraint: null pav",
+      "artifact": "valueConstraint",
+      "at": "",
+      "context": {
+        "pav": null
+      },
+      "valid": false
+    },
+    {
+      "id": "value constraint: no bibo",
+      "artifact": "valueConstraint",
+      "at": "",
+      "omit": "bibo",
+      "valid": true
+    },
+    {
+      "id": "value constraint: bibo changed",
+      "artifact": "valueConstraint",
+      "at": "",
+      "context": {
+        "bibo": "http://purl.org/ontology/bibo/x"
+      },
+      "valid": false
+    },
+    {
+      "id": "value constraint: null bibo",
+      "artifact": "valueConstraint",
+      "at": "",
+      "context": {
+        "bibo": null
+      },
+      "valid": false
+    },
+    {
+      "id": "value constraint: no oslc",
+      "artifact": "valueConstraint",
+      "at": "",
+      "omit": "oslc",
+      "valid": false
+    },
+    {
+      "id": "value constraint: oslc changed",
+      "artifact": "valueConstraint",
+      "at": "",
+      "context": {
+        "oslc": "http://open-services.net/ns/core#x"
+      },
+      "valid": false
+    },
+    {
+      "id": "value constraint: null oslc",
+      "artifact": "valueConstraint",
+      "at": "",
+      "context": {
+        "oslc": null
+      },
+      "valid": false
+    },
+    {
+      "id": "value constraint: no schema",
+      "artifact": "valueConstraint",
+      "at": "",
+      "omit": "schema",
+      "valid": false
+    },
+    {
+      "id": "value constraint: schema changed",
+      "artifact": "valueConstraint",
+      "at": "",
+      "context": {
+        "schema": "http://schema.org/x"
+      },
+      "valid": false
+    },
+    {
+      "id": "value constraint: null schema",
+      "artifact": "valueConstraint",
+      "at": "",
+      "context": {
+        "schema": null
+      },
+      "valid": false
+    },
+    {
+      "id": "value constraint: no skos",
+      "artifact": "valueConstraint",
+      "at": "",
+      "omit": "skos",
+      "valid": false
+    },
+    {
+      "id": "value constraint: skos changed",
+      "artifact": "valueConstraint",
+      "at": "",
+      "context": {
+        "skos": "http://www.w3.org/2004/02/skos/core#x"
+      },
+      "valid": false
+    },
+    {
+      "id": "value constraint: null skos",
+      "artifact": "valueConstraint",
+      "at": "",
+      "context": {
+        "skos": null
+      },
+      "valid": false
+    },
+    {
+      "id": "value constraint: no schema:name",
+      "artifact": "valueConstraint",
+      "at": "",
+      "omit": "schema:name",
+      "valid": false
+    },
+    {
+      "id": "value constraint: schema:name changed",
+      "artifact": "valueConstraint",
+      "at": "",
+      "context": {
+        "schema:name": {
+          "@type": "xsd:integer"
+        }
+      },
+      "valid": false
+    },
+    {
+      "id": "value constraint: null schema:name",
+      "artifact": "valueConstraint",
+      "at": "",
+      "context": {
+        "schema:name": null
+      },
+      "valid": false
+    },
+    {
+      "id": "value constraint: schema:name with a further key",
+      "artifact": "valueConstraint",
+      "at": "",
+      "context": {
+        "schema:name": {
+          "@type": "xsd:string",
+          "@language": "en"
+        }
+      },
+      "valid": false
+    },
+    {
+      "id": "value constraint: no schema:description",
+      "artifact": "valueConstraint",
+      "at": "",
+      "omit": "schema:description",
+      "valid": false
+    },
+    {
+      "id": "value constraint: schema:description changed",
+      "artifact": "valueConstraint",
+      "at": "",
+      "context": {
+        "schema:description": {
+          "@type": "xsd:integer"
+        }
+      },
+      "valid": false
+    },
+    {
+      "id": "value constraint: null schema:description",
+      "artifact": "valueConstraint",
+      "at": "",
+      "context": {
+        "schema:description": null
+      },
+      "valid": false
+    },
+    {
+      "id": "value constraint: schema:description with a further key",
+      "artifact": "valueConstraint",
+      "at": "",
+      "context": {
+        "schema:description": {
+          "@type": "xsd:string",
+          "@language": "en"
+        }
+      },
+      "valid": false
+    },
+    {
+      "id": "value constraint: no pav:createdOn",
+      "artifact": "valueConstraint",
+      "at": "",
+      "omit": "pav:createdOn",
+      "valid": false
+    },
+    {
+      "id": "value constraint: pav:createdOn changed",
+      "artifact": "valueConstraint",
+      "at": "",
+      "context": {
+        "pav:createdOn": {
+          "@type": "xsd:integer"
+        }
+      },
+      "valid": false
+    },
+    {
+      "id": "value constraint: null pav:createdOn",
+      "artifact": "valueConstraint",
+      "at": "",
+      "context": {
+        "pav:createdOn": null
+      },
+      "valid": false
+    },
+    {
+      "id": "value constraint: pav:createdOn with a further key",
+      "artifact": "valueConstraint",
+      "at": "",
+      "context": {
+        "pav:createdOn": {
+          "@type": "xsd:dateTime",
+          "@language": "en"
+        }
+      },
+      "valid": false
+    },
+    {
+      "id": "value constraint: no pav:createdBy",
+      "artifact": "valueConstraint",
+      "at": "",
+      "omit": "pav:createdBy",
+      "valid": false
+    },
+    {
+      "id": "value constraint: pav:createdBy changed",
+      "artifact": "valueConstraint",
+      "at": "",
+      "context": {
+        "pav:createdBy": {
+          "@type": "xsd:integer"
+        }
+      },
+      "valid": false
+    },
+    {
+      "id": "value constraint: null pav:createdBy",
+      "artifact": "valueConstraint",
+      "at": "",
+      "context": {
+        "pav:createdBy": null
+      },
+      "valid": false
+    },
+    {
+      "id": "value constraint: pav:createdBy with a further key",
+      "artifact": "valueConstraint",
+      "at": "",
+      "context": {
+        "pav:createdBy": {
+          "@type": "@id",
+          "@language": "en"
+        }
+      },
+      "valid": false
+    },
+    {
+      "id": "value constraint: no pav:lastUpdatedOn",
+      "artifact": "valueConstraint",
+      "at": "",
+      "omit": "pav:lastUpdatedOn",
+      "valid": false
+    },
+    {
+      "id": "value constraint: pav:lastUpdatedOn changed",
+      "artifact": "valueConstraint",
+      "at": "",
+      "context": {
+        "pav:lastUpdatedOn": {
+          "@type": "xsd:integer"
+        }
+      },
+      "valid": false
+    },
+    {
+      "id": "value constraint: null pav:lastUpdatedOn",
+      "artifact": "valueConstraint",
+      "at": "",
+      "context": {
+        "pav:lastUpdatedOn": null
+      },
+      "valid": false
+    },
+    {
+      "id": "value constraint: pav:lastUpdatedOn with a further key",
+      "artifact": "valueConstraint",
+      "at": "",
+      "context": {
+        "pav:lastUpdatedOn": {
+          "@type": "xsd:dateTime",
+          "@language": "en"
+        }
+      },
+      "valid": false
+    },
+    {
+      "id": "value constraint: no oslc:modifiedBy",
+      "artifact": "valueConstraint",
+      "at": "",
+      "omit": "oslc:modifiedBy",
+      "valid": false
+    },
+    {
+      "id": "value constraint: oslc:modifiedBy changed",
+      "artifact": "valueConstraint",
+      "at": "",
+      "context": {
+        "oslc:modifiedBy": {
+          "@type": "xsd:integer"
+        }
+      },
+      "valid": false
+    },
+    {
+      "id": "value constraint: null oslc:modifiedBy",
+      "artifact": "valueConstraint",
+      "at": "",
+      "context": {
+        "oslc:modifiedBy": null
+      },
+      "valid": false
+    },
+    {
+      "id": "value constraint: oslc:modifiedBy with a further key",
+      "artifact": "valueConstraint",
+      "at": "",
+      "context": {
+        "oslc:modifiedBy": {
+          "@type": "@id",
+          "@language": "en"
+        }
+      },
+      "valid": false
+    },
+    {
+      "id": "value constraint: no skos:prefLabel",
+      "artifact": "valueConstraint",
+      "at": "",
+      "omit": "skos:prefLabel",
+      "valid": false
+    },
+    {
+      "id": "value constraint: skos:prefLabel changed",
+      "artifact": "valueConstraint",
+      "at": "",
+      "context": {
+        "skos:prefLabel": {
+          "@type": "xsd:integer"
+        }
+      },
+      "valid": false
+    },
+    {
+      "id": "value constraint: null skos:prefLabel",
+      "artifact": "valueConstraint",
+      "at": "",
+      "context": {
+        "skos:prefLabel": null
+      },
+      "valid": false
+    },
+    {
+      "id": "value constraint: skos:prefLabel with a further key",
+      "artifact": "valueConstraint",
+      "at": "",
+      "context": {
+        "skos:prefLabel": {
+          "@type": "xsd:string",
+          "@language": "en"
+        }
+      },
+      "valid": false
+    },
+    {
+      "id": "value constraint: no skos:altLabel",
+      "artifact": "valueConstraint",
+      "at": "",
+      "omit": "skos:altLabel",
+      "valid": false
+    },
+    {
+      "id": "value constraint: skos:altLabel changed",
+      "artifact": "valueConstraint",
+      "at": "",
+      "context": {
+        "skos:altLabel": {
+          "@type": "xsd:integer"
+        }
+      },
+      "valid": false
+    },
+    {
+      "id": "value constraint: null skos:altLabel",
+      "artifact": "valueConstraint",
+      "at": "",
+      "context": {
+        "skos:altLabel": null
+      },
+      "valid": false
+    },
+    {
+      "id": "value constraint: skos:altLabel with a further key",
+      "artifact": "valueConstraint",
+      "at": "",
+      "context": {
+        "skos:altLabel": {
+          "@type": "xsd:string",
+          "@language": "en"
+        }
+      },
+      "valid": false
+    },
+    {
+      "id": "value constraint: a language",
+      "artifact": "valueConstraint",
+      "at": "",
+      "context": {
+        "@language": "en"
+      },
+      "valid": true
+    },
+    {
+      "id": "value constraint: a further entry foo",
+      "artifact": "valueConstraint",
+      "at": "",
+      "context": {
+        "foo": "http://example.org/foo/"
+      },
+      "valid": false
+    },
+    {
+      "id": "value constraint: a further entry foo:bar",
+      "artifact": "valueConstraint",
+      "at": "",
+      "context": {
+        "foo:bar": "http://example.org/foo/bar"
+      },
+      "valid": false
+    },
+    {
+      "id": "value constraint: a further entry Study Name",
+      "artifact": "valueConstraint",
+      "at": "",
+      "context": {
+        "Study Name": "http://example.org/name"
+      },
+      "valid": false
+    },
+    {
+      "id": "value constraint: a further entry foo:term as a term",
+      "artifact": "valueConstraint",
+      "at": "",
+      "context": {
+        "foo:term": {
+          "@type": "xsd:string"
+        }
+      },
+      "valid": false
+    },
+    {
+      "id": "value constraint: a further entry rdfs",
+      "artifact": "valueConstraint",
+      "at": "",
+      "context": {
+        "rdfs": "http://www.w3.org/2000/01/rdf-schema#"
+      },
+      "valid": false
+    },
+    {
+      "id": "nested element: every entry",
+      "artifact": "template",
+      "at": "/properties/Group",
+      "context": {},
+      "valid": true
+    },
+    {
+      "id": "nested element: no @context",
+      "artifact": "template",
+      "at": "/properties/Group",
+      "removed": true,
+      "valid": false
+    },
+    {
+      "id": "nested element: a null @context",
+      "artifact": "template",
+      "at": "/properties/Group",
+      "replaced": null,
+      "valid": false
+    },
+    {
+      "id": "nested element: an empty @context",
+      "artifact": "template",
+      "at": "/properties/Group",
+      "replaced": {},
+      "valid": false
+    },
+    {
+      "id": "nested element: no xsd",
+      "artifact": "template",
+      "at": "/properties/Group",
+      "omit": "xsd",
+      "valid": false
+    },
+    {
+      "id": "nested element: xsd changed",
+      "artifact": "template",
+      "at": "/properties/Group",
+      "context": {
+        "xsd": "http://www.w3.org/2001/XMLSchema#x"
+      },
+      "valid": false
+    },
+    {
+      "id": "nested element: null xsd",
+      "artifact": "template",
+      "at": "/properties/Group",
+      "context": {
+        "xsd": null
+      },
+      "valid": false
+    },
+    {
+      "id": "nested element: no pav",
+      "artifact": "template",
+      "at": "/properties/Group",
+      "omit": "pav",
+      "valid": false
+    },
+    {
+      "id": "nested element: pav changed",
+      "artifact": "template",
+      "at": "/properties/Group",
+      "context": {
+        "pav": "http://purl.org/pav/x"
+      },
+      "valid": false
+    },
+    {
+      "id": "nested element: null pav",
+      "artifact": "template",
+      "at": "/properties/Group",
+      "context": {
+        "pav": null
+      },
+      "valid": false
+    },
+    {
+      "id": "nested element: no bibo",
+      "artifact": "template",
+      "at": "/properties/Group",
+      "omit": "bibo",
+      "valid": false
+    },
+    {
+      "id": "nested element: bibo changed",
+      "artifact": "template",
+      "at": "/properties/Group",
+      "context": {
+        "bibo": "http://purl.org/ontology/bibo/x"
+      },
+      "valid": false
+    },
+    {
+      "id": "nested element: null bibo",
+      "artifact": "template",
+      "at": "/properties/Group",
+      "context": {
+        "bibo": null
+      },
+      "valid": false
+    },
+    {
+      "id": "nested element: no oslc",
+      "artifact": "template",
+      "at": "/properties/Group",
+      "omit": "oslc",
+      "valid": false
+    },
+    {
+      "id": "nested element: oslc changed",
+      "artifact": "template",
+      "at": "/properties/Group",
+      "context": {
+        "oslc": "http://open-services.net/ns/core#x"
+      },
+      "valid": false
+    },
+    {
+      "id": "nested element: null oslc",
+      "artifact": "template",
+      "at": "/properties/Group",
+      "context": {
+        "oslc": null
+      },
+      "valid": false
+    },
+    {
+      "id": "nested element: no schema",
+      "artifact": "template",
+      "at": "/properties/Group",
+      "omit": "schema",
+      "valid": false
+    },
+    {
+      "id": "nested element: schema changed",
+      "artifact": "template",
+      "at": "/properties/Group",
+      "context": {
+        "schema": "http://schema.org/x"
+      },
+      "valid": false
+    },
+    {
+      "id": "nested element: null schema",
+      "artifact": "template",
+      "at": "/properties/Group",
+      "context": {
+        "schema": null
+      },
+      "valid": false
+    },
+    {
+      "id": "nested element: no schema:name",
+      "artifact": "template",
+      "at": "/properties/Group",
+      "omit": "schema:name",
+      "valid": false
+    },
+    {
+      "id": "nested element: schema:name changed",
+      "artifact": "template",
+      "at": "/properties/Group",
+      "context": {
+        "schema:name": {
+          "@type": "xsd:integer"
+        }
+      },
+      "valid": false
+    },
+    {
+      "id": "nested element: null schema:name",
+      "artifact": "template",
+      "at": "/properties/Group",
+      "context": {
+        "schema:name": null
+      },
+      "valid": false
+    },
+    {
+      "id": "nested element: schema:name with a further key",
+      "artifact": "template",
+      "at": "/properties/Group",
+      "context": {
+        "schema:name": {
+          "@type": "xsd:string",
+          "@language": "en"
+        }
+      },
+      "valid": false
+    },
+    {
+      "id": "nested element: no schema:description",
+      "artifact": "template",
+      "at": "/properties/Group",
+      "omit": "schema:description",
+      "valid": false
+    },
+    {
+      "id": "nested element: schema:description changed",
+      "artifact": "template",
+      "at": "/properties/Group",
+      "context": {
+        "schema:description": {
+          "@type": "xsd:integer"
+        }
+      },
+      "valid": false
+    },
+    {
+      "id": "nested element: null schema:description",
+      "artifact": "template",
+      "at": "/properties/Group",
+      "context": {
+        "schema:description": null
+      },
+      "valid": false
+    },
+    {
+      "id": "nested element: schema:description with a further key",
+      "artifact": "template",
+      "at": "/properties/Group",
+      "context": {
+        "schema:description": {
+          "@type": "xsd:string",
+          "@language": "en"
+        }
+      },
+      "valid": false
+    },
+    {
+      "id": "nested element: no pav:createdOn",
+      "artifact": "template",
+      "at": "/properties/Group",
+      "omit": "pav:createdOn",
+      "valid": false
+    },
+    {
+      "id": "nested element: pav:createdOn changed",
+      "artifact": "template",
+      "at": "/properties/Group",
+      "context": {
+        "pav:createdOn": {
+          "@type": "xsd:integer"
+        }
+      },
+      "valid": false
+    },
+    {
+      "id": "nested element: null pav:createdOn",
+      "artifact": "template",
+      "at": "/properties/Group",
+      "context": {
+        "pav:createdOn": null
+      },
+      "valid": false
+    },
+    {
+      "id": "nested element: pav:createdOn with a further key",
+      "artifact": "template",
+      "at": "/properties/Group",
+      "context": {
+        "pav:createdOn": {
+          "@type": "xsd:dateTime",
+          "@language": "en"
+        }
+      },
+      "valid": false
+    },
+    {
+      "id": "nested element: no pav:createdBy",
+      "artifact": "template",
+      "at": "/properties/Group",
+      "omit": "pav:createdBy",
+      "valid": false
+    },
+    {
+      "id": "nested element: pav:createdBy changed",
+      "artifact": "template",
+      "at": "/properties/Group",
+      "context": {
+        "pav:createdBy": {
+          "@type": "xsd:integer"
+        }
+      },
+      "valid": false
+    },
+    {
+      "id": "nested element: null pav:createdBy",
+      "artifact": "template",
+      "at": "/properties/Group",
+      "context": {
+        "pav:createdBy": null
+      },
+      "valid": false
+    },
+    {
+      "id": "nested element: pav:createdBy with a further key",
+      "artifact": "template",
+      "at": "/properties/Group",
+      "context": {
+        "pav:createdBy": {
+          "@type": "@id",
+          "@language": "en"
+        }
+      },
+      "valid": false
+    },
+    {
+      "id": "nested element: no pav:lastUpdatedOn",
+      "artifact": "template",
+      "at": "/properties/Group",
+      "omit": "pav:lastUpdatedOn",
+      "valid": false
+    },
+    {
+      "id": "nested element: pav:lastUpdatedOn changed",
+      "artifact": "template",
+      "at": "/properties/Group",
+      "context": {
+        "pav:lastUpdatedOn": {
+          "@type": "xsd:integer"
+        }
+      },
+      "valid": false
+    },
+    {
+      "id": "nested element: null pav:lastUpdatedOn",
+      "artifact": "template",
+      "at": "/properties/Group",
+      "context": {
+        "pav:lastUpdatedOn": null
+      },
+      "valid": false
+    },
+    {
+      "id": "nested element: pav:lastUpdatedOn with a further key",
+      "artifact": "template",
+      "at": "/properties/Group",
+      "context": {
+        "pav:lastUpdatedOn": {
+          "@type": "xsd:dateTime",
+          "@language": "en"
+        }
+      },
+      "valid": false
+    },
+    {
+      "id": "nested element: no oslc:modifiedBy",
+      "artifact": "template",
+      "at": "/properties/Group",
+      "omit": "oslc:modifiedBy",
+      "valid": false
+    },
+    {
+      "id": "nested element: oslc:modifiedBy changed",
+      "artifact": "template",
+      "at": "/properties/Group",
+      "context": {
+        "oslc:modifiedBy": {
+          "@type": "xsd:integer"
+        }
+      },
+      "valid": false
+    },
+    {
+      "id": "nested element: null oslc:modifiedBy",
+      "artifact": "template",
+      "at": "/properties/Group",
+      "context": {
+        "oslc:modifiedBy": null
+      },
+      "valid": false
+    },
+    {
+      "id": "nested element: oslc:modifiedBy with a further key",
+      "artifact": "template",
+      "at": "/properties/Group",
+      "context": {
+        "oslc:modifiedBy": {
+          "@type": "@id",
+          "@language": "en"
+        }
+      },
+      "valid": false
+    },
+    {
+      "id": "nested element: a language",
+      "artifact": "template",
+      "at": "/properties/Group",
+      "context": {
+        "@language": "en"
+      },
+      "valid": true
+    },
+    {
+      "id": "nested element: a further entry foo",
+      "artifact": "template",
+      "at": "/properties/Group",
+      "context": {
+        "foo": "http://example.org/foo/"
+      },
+      "valid": false
+    },
+    {
+      "id": "nested element: a further entry foo:bar",
+      "artifact": "template",
+      "at": "/properties/Group",
+      "context": {
+        "foo:bar": "http://example.org/foo/bar"
+      },
+      "valid": false
+    },
+    {
+      "id": "nested element: a further entry Study Name",
+      "artifact": "template",
+      "at": "/properties/Group",
+      "context": {
+        "Study Name": "http://example.org/name"
+      },
+      "valid": false
+    },
+    {
+      "id": "nested element: a further entry foo:term as a term",
+      "artifact": "template",
+      "at": "/properties/Group",
+      "context": {
+        "foo:term": {
+          "@type": "xsd:string"
+        }
+      },
+      "valid": false
+    },
+    {
+      "id": "nested element: a further entry rdfs",
+      "artifact": "template",
+      "at": "/properties/Group",
+      "context": {
+        "rdfs": "http://www.w3.org/2000/01/rdf-schema#"
+      },
+      "valid": false
+    },
+    {
+      "id": "nested element: a further entry skos",
+      "artifact": "template",
+      "at": "/properties/Group",
+      "context": {
+        "skos": "http://www.w3.org/2004/02/skos/core#"
+      },
+      "valid": false
+    },
+    {
+      "id": "nested field: every entry",
+      "artifact": "template",
+      "at": "/properties/Group/properties/Label",
+      "context": {},
+      "valid": true
+    },
+    {
+      "id": "nested field: no @context",
+      "artifact": "template",
+      "at": "/properties/Group/properties/Label",
+      "removed": true,
+      "valid": false
+    },
+    {
+      "id": "nested field: a null @context",
+      "artifact": "template",
+      "at": "/properties/Group/properties/Label",
+      "replaced": null,
+      "valid": false
+    },
+    {
+      "id": "nested field: an empty @context",
+      "artifact": "template",
+      "at": "/properties/Group/properties/Label",
+      "replaced": {},
+      "valid": false
+    },
+    {
+      "id": "nested field: no xsd",
+      "artifact": "template",
+      "at": "/properties/Group/properties/Label",
+      "omit": "xsd",
+      "valid": false
+    },
+    {
+      "id": "nested field: xsd changed",
+      "artifact": "template",
+      "at": "/properties/Group/properties/Label",
+      "context": {
+        "xsd": "http://www.w3.org/2001/XMLSchema#x"
+      },
+      "valid": false
+    },
+    {
+      "id": "nested field: null xsd",
+      "artifact": "template",
+      "at": "/properties/Group/properties/Label",
+      "context": {
+        "xsd": null
+      },
+      "valid": false
+    },
+    {
+      "id": "nested field: no pav",
+      "artifact": "template",
+      "at": "/properties/Group/properties/Label",
+      "omit": "pav",
+      "valid": false
+    },
+    {
+      "id": "nested field: pav changed",
+      "artifact": "template",
+      "at": "/properties/Group/properties/Label",
+      "context": {
+        "pav": "http://purl.org/pav/x"
+      },
+      "valid": false
+    },
+    {
+      "id": "nested field: null pav",
+      "artifact": "template",
+      "at": "/properties/Group/properties/Label",
+      "context": {
+        "pav": null
+      },
+      "valid": false
+    },
+    {
+      "id": "nested field: no bibo",
+      "artifact": "template",
+      "at": "/properties/Group/properties/Label",
+      "omit": "bibo",
+      "valid": true
+    },
+    {
+      "id": "nested field: bibo changed",
+      "artifact": "template",
+      "at": "/properties/Group/properties/Label",
+      "context": {
+        "bibo": "http://purl.org/ontology/bibo/x"
+      },
+      "valid": false
+    },
+    {
+      "id": "nested field: null bibo",
+      "artifact": "template",
+      "at": "/properties/Group/properties/Label",
+      "context": {
+        "bibo": null
+      },
+      "valid": false
+    },
+    {
+      "id": "nested field: no oslc",
+      "artifact": "template",
+      "at": "/properties/Group/properties/Label",
+      "omit": "oslc",
+      "valid": false
+    },
+    {
+      "id": "nested field: oslc changed",
+      "artifact": "template",
+      "at": "/properties/Group/properties/Label",
+      "context": {
+        "oslc": "http://open-services.net/ns/core#x"
+      },
+      "valid": false
+    },
+    {
+      "id": "nested field: null oslc",
+      "artifact": "template",
+      "at": "/properties/Group/properties/Label",
+      "context": {
+        "oslc": null
+      },
+      "valid": false
+    },
+    {
+      "id": "nested field: no schema",
+      "artifact": "template",
+      "at": "/properties/Group/properties/Label",
+      "omit": "schema",
+      "valid": false
+    },
+    {
+      "id": "nested field: schema changed",
+      "artifact": "template",
+      "at": "/properties/Group/properties/Label",
+      "context": {
+        "schema": "http://schema.org/x"
+      },
+      "valid": false
+    },
+    {
+      "id": "nested field: null schema",
+      "artifact": "template",
+      "at": "/properties/Group/properties/Label",
+      "context": {
+        "schema": null
+      },
+      "valid": false
+    },
+    {
+      "id": "nested field: no skos",
+      "artifact": "template",
+      "at": "/properties/Group/properties/Label",
+      "omit": "skos",
+      "valid": false
+    },
+    {
+      "id": "nested field: skos changed",
+      "artifact": "template",
+      "at": "/properties/Group/properties/Label",
+      "context": {
+        "skos": "http://www.w3.org/2004/02/skos/core#x"
+      },
+      "valid": false
+    },
+    {
+      "id": "nested field: null skos",
+      "artifact": "template",
+      "at": "/properties/Group/properties/Label",
+      "context": {
+        "skos": null
+      },
+      "valid": false
+    },
+    {
+      "id": "nested field: no schema:name",
+      "artifact": "template",
+      "at": "/properties/Group/properties/Label",
+      "omit": "schema:name",
+      "valid": false
+    },
+    {
+      "id": "nested field: schema:name changed",
+      "artifact": "template",
+      "at": "/properties/Group/properties/Label",
+      "context": {
+        "schema:name": {
+          "@type": "xsd:integer"
+        }
+      },
+      "valid": false
+    },
+    {
+      "id": "nested field: null schema:name",
+      "artifact": "template",
+      "at": "/properties/Group/properties/Label",
+      "context": {
+        "schema:name": null
+      },
+      "valid": false
+    },
+    {
+      "id": "nested field: schema:name with a further key",
+      "artifact": "template",
+      "at": "/properties/Group/properties/Label",
+      "context": {
+        "schema:name": {
+          "@type": "xsd:string",
+          "@language": "en"
+        }
+      },
+      "valid": false
+    },
+    {
+      "id": "nested field: no schema:description",
+      "artifact": "template",
+      "at": "/properties/Group/properties/Label",
+      "omit": "schema:description",
+      "valid": false
+    },
+    {
+      "id": "nested field: schema:description changed",
+      "artifact": "template",
+      "at": "/properties/Group/properties/Label",
+      "context": {
+        "schema:description": {
+          "@type": "xsd:integer"
+        }
+      },
+      "valid": false
+    },
+    {
+      "id": "nested field: null schema:description",
+      "artifact": "template",
+      "at": "/properties/Group/properties/Label",
+      "context": {
+        "schema:description": null
+      },
+      "valid": false
+    },
+    {
+      "id": "nested field: schema:description with a further key",
+      "artifact": "template",
+      "at": "/properties/Group/properties/Label",
+      "context": {
+        "schema:description": {
+          "@type": "xsd:string",
+          "@language": "en"
+        }
+      },
+      "valid": false
+    },
+    {
+      "id": "nested field: no pav:createdOn",
+      "artifact": "template",
+      "at": "/properties/Group/properties/Label",
+      "omit": "pav:createdOn",
+      "valid": false
+    },
+    {
+      "id": "nested field: pav:createdOn changed",
+      "artifact": "template",
+      "at": "/properties/Group/properties/Label",
+      "context": {
+        "pav:createdOn": {
+          "@type": "xsd:integer"
+        }
+      },
+      "valid": false
+    },
+    {
+      "id": "nested field: null pav:createdOn",
+      "artifact": "template",
+      "at": "/properties/Group/properties/Label",
+      "context": {
+        "pav:createdOn": null
+      },
+      "valid": false
+    },
+    {
+      "id": "nested field: pav:createdOn with a further key",
+      "artifact": "template",
+      "at": "/properties/Group/properties/Label",
+      "context": {
+        "pav:createdOn": {
+          "@type": "xsd:dateTime",
+          "@language": "en"
+        }
+      },
+      "valid": false
+    },
+    {
+      "id": "nested field: no pav:createdBy",
+      "artifact": "template",
+      "at": "/properties/Group/properties/Label",
+      "omit": "pav:createdBy",
+      "valid": false
+    },
+    {
+      "id": "nested field: pav:createdBy changed",
+      "artifact": "template",
+      "at": "/properties/Group/properties/Label",
+      "context": {
+        "pav:createdBy": {
+          "@type": "xsd:integer"
+        }
+      },
+      "valid": false
+    },
+    {
+      "id": "nested field: null pav:createdBy",
+      "artifact": "template",
+      "at": "/properties/Group/properties/Label",
+      "context": {
+        "pav:createdBy": null
+      },
+      "valid": false
+    },
+    {
+      "id": "nested field: pav:createdBy with a further key",
+      "artifact": "template",
+      "at": "/properties/Group/properties/Label",
+      "context": {
+        "pav:createdBy": {
+          "@type": "@id",
+          "@language": "en"
+        }
+      },
+      "valid": false
+    },
+    {
+      "id": "nested field: no pav:lastUpdatedOn",
+      "artifact": "template",
+      "at": "/properties/Group/properties/Label",
+      "omit": "pav:lastUpdatedOn",
+      "valid": false
+    },
+    {
+      "id": "nested field: pav:lastUpdatedOn changed",
+      "artifact": "template",
+      "at": "/properties/Group/properties/Label",
+      "context": {
+        "pav:lastUpdatedOn": {
+          "@type": "xsd:integer"
+        }
+      },
+      "valid": false
+    },
+    {
+      "id": "nested field: null pav:lastUpdatedOn",
+      "artifact": "template",
+      "at": "/properties/Group/properties/Label",
+      "context": {
+        "pav:lastUpdatedOn": null
+      },
+      "valid": false
+    },
+    {
+      "id": "nested field: pav:lastUpdatedOn with a further key",
+      "artifact": "template",
+      "at": "/properties/Group/properties/Label",
+      "context": {
+        "pav:lastUpdatedOn": {
+          "@type": "xsd:dateTime",
+          "@language": "en"
+        }
+      },
+      "valid": false
+    },
+    {
+      "id": "nested field: no oslc:modifiedBy",
+      "artifact": "template",
+      "at": "/properties/Group/properties/Label",
+      "omit": "oslc:modifiedBy",
+      "valid": false
+    },
+    {
+      "id": "nested field: oslc:modifiedBy changed",
+      "artifact": "template",
+      "at": "/properties/Group/properties/Label",
+      "context": {
+        "oslc:modifiedBy": {
+          "@type": "xsd:integer"
+        }
+      },
+      "valid": false
+    },
+    {
+      "id": "nested field: null oslc:modifiedBy",
+      "artifact": "template",
+      "at": "/properties/Group/properties/Label",
+      "context": {
+        "oslc:modifiedBy": null
+      },
+      "valid": false
+    },
+    {
+      "id": "nested field: oslc:modifiedBy with a further key",
+      "artifact": "template",
+      "at": "/properties/Group/properties/Label",
+      "context": {
+        "oslc:modifiedBy": {
+          "@type": "@id",
+          "@language": "en"
+        }
+      },
+      "valid": false
+    },
+    {
+      "id": "nested field: no skos:prefLabel",
+      "artifact": "template",
+      "at": "/properties/Group/properties/Label",
+      "omit": "skos:prefLabel",
+      "valid": false
+    },
+    {
+      "id": "nested field: skos:prefLabel changed",
+      "artifact": "template",
+      "at": "/properties/Group/properties/Label",
+      "context": {
+        "skos:prefLabel": {
+          "@type": "xsd:integer"
+        }
+      },
+      "valid": false
+    },
+    {
+      "id": "nested field: null skos:prefLabel",
+      "artifact": "template",
+      "at": "/properties/Group/properties/Label",
+      "context": {
+        "skos:prefLabel": null
+      },
+      "valid": false
+    },
+    {
+      "id": "nested field: skos:prefLabel with a further key",
+      "artifact": "template",
+      "at": "/properties/Group/properties/Label",
+      "context": {
+        "skos:prefLabel": {
+          "@type": "xsd:string",
+          "@language": "en"
+        }
+      },
+      "valid": false
+    },
+    {
+      "id": "nested field: no skos:altLabel",
+      "artifact": "template",
+      "at": "/properties/Group/properties/Label",
+      "omit": "skos:altLabel",
+      "valid": false
+    },
+    {
+      "id": "nested field: skos:altLabel changed",
+      "artifact": "template",
+      "at": "/properties/Group/properties/Label",
+      "context": {
+        "skos:altLabel": {
+          "@type": "xsd:integer"
+        }
+      },
+      "valid": false
+    },
+    {
+      "id": "nested field: null skos:altLabel",
+      "artifact": "template",
+      "at": "/properties/Group/properties/Label",
+      "context": {
+        "skos:altLabel": null
+      },
+      "valid": false
+    },
+    {
+      "id": "nested field: skos:altLabel with a further key",
+      "artifact": "template",
+      "at": "/properties/Group/properties/Label",
+      "context": {
+        "skos:altLabel": {
+          "@type": "xsd:string",
+          "@language": "en"
+        }
+      },
+      "valid": false
+    },
+    {
+      "id": "nested field: a language",
+      "artifact": "template",
+      "at": "/properties/Group/properties/Label",
+      "context": {
+        "@language": "en"
+      },
+      "valid": true
+    },
+    {
+      "id": "nested field: a further entry foo",
+      "artifact": "template",
+      "at": "/properties/Group/properties/Label",
+      "context": {
+        "foo": "http://example.org/foo/"
+      },
+      "valid": false
+    },
+    {
+      "id": "nested field: a further entry foo:bar",
+      "artifact": "template",
+      "at": "/properties/Group/properties/Label",
+      "context": {
+        "foo:bar": "http://example.org/foo/bar"
+      },
+      "valid": false
+    },
+    {
+      "id": "nested field: a further entry Study Name",
+      "artifact": "template",
+      "at": "/properties/Group/properties/Label",
+      "context": {
+        "Study Name": "http://example.org/name"
+      },
+      "valid": false
+    },
+    {
+      "id": "nested field: a further entry foo:term as a term",
+      "artifact": "template",
+      "at": "/properties/Group/properties/Label",
+      "context": {
+        "foo:term": {
+          "@type": "xsd:string"
+        }
+      },
+      "valid": false
+    },
+    {
+      "id": "nested field: a further entry rdfs",
+      "artifact": "template",
+      "at": "/properties/Group/properties/Label",
+      "context": {
+        "rdfs": "http://www.w3.org/2000/01/rdf-schema#"
+      },
+      "valid": false
+    },
+    {
+      "id": "repeated field: every entry",
+      "artifact": "template",
+      "at": "/properties/Labels/items",
+      "context": {},
+      "valid": true
+    },
+    {
+      "id": "repeated field: no @context",
+      "artifact": "template",
+      "at": "/properties/Labels/items",
+      "removed": true,
+      "valid": false
+    },
+    {
+      "id": "repeated field: a null @context",
+      "artifact": "template",
+      "at": "/properties/Labels/items",
+      "replaced": null,
+      "valid": false
+    },
+    {
+      "id": "repeated field: an empty @context",
+      "artifact": "template",
+      "at": "/properties/Labels/items",
+      "replaced": {},
+      "valid": false
+    },
+    {
+      "id": "repeated field: no xsd",
+      "artifact": "template",
+      "at": "/properties/Labels/items",
+      "omit": "xsd",
+      "valid": false
+    },
+    {
+      "id": "repeated field: xsd changed",
+      "artifact": "template",
+      "at": "/properties/Labels/items",
+      "context": {
+        "xsd": "http://www.w3.org/2001/XMLSchema#x"
+      },
+      "valid": false
+    },
+    {
+      "id": "repeated field: null xsd",
+      "artifact": "template",
+      "at": "/properties/Labels/items",
+      "context": {
+        "xsd": null
+      },
+      "valid": false
+    },
+    {
+      "id": "repeated field: no pav",
+      "artifact": "template",
+      "at": "/properties/Labels/items",
+      "omit": "pav",
+      "valid": false
+    },
+    {
+      "id": "repeated field: pav changed",
+      "artifact": "template",
+      "at": "/properties/Labels/items",
+      "context": {
+        "pav": "http://purl.org/pav/x"
+      },
+      "valid": false
+    },
+    {
+      "id": "repeated field: null pav",
+      "artifact": "template",
+      "at": "/properties/Labels/items",
+      "context": {
+        "pav": null
+      },
+      "valid": false
+    },
+    {
+      "id": "repeated field: no bibo",
+      "artifact": "template",
+      "at": "/properties/Labels/items",
+      "omit": "bibo",
+      "valid": true
+    },
+    {
+      "id": "repeated field: bibo changed",
+      "artifact": "template",
+      "at": "/properties/Labels/items",
+      "context": {
+        "bibo": "http://purl.org/ontology/bibo/x"
+      },
+      "valid": false
+    },
+    {
+      "id": "repeated field: null bibo",
+      "artifact": "template",
+      "at": "/properties/Labels/items",
+      "context": {
+        "bibo": null
+      },
+      "valid": false
+    },
+    {
+      "id": "repeated field: no oslc",
+      "artifact": "template",
+      "at": "/properties/Labels/items",
+      "omit": "oslc",
+      "valid": false
+    },
+    {
+      "id": "repeated field: oslc changed",
+      "artifact": "template",
+      "at": "/properties/Labels/items",
+      "context": {
+        "oslc": "http://open-services.net/ns/core#x"
+      },
+      "valid": false
+    },
+    {
+      "id": "repeated field: null oslc",
+      "artifact": "template",
+      "at": "/properties/Labels/items",
+      "context": {
+        "oslc": null
+      },
+      "valid": false
+    },
+    {
+      "id": "repeated field: no schema",
+      "artifact": "template",
+      "at": "/properties/Labels/items",
+      "omit": "schema",
+      "valid": false
+    },
+    {
+      "id": "repeated field: schema changed",
+      "artifact": "template",
+      "at": "/properties/Labels/items",
+      "context": {
+        "schema": "http://schema.org/x"
+      },
+      "valid": false
+    },
+    {
+      "id": "repeated field: null schema",
+      "artifact": "template",
+      "at": "/properties/Labels/items",
+      "context": {
+        "schema": null
+      },
+      "valid": false
+    },
+    {
+      "id": "repeated field: no skos",
+      "artifact": "template",
+      "at": "/properties/Labels/items",
+      "omit": "skos",
+      "valid": false
+    },
+    {
+      "id": "repeated field: skos changed",
+      "artifact": "template",
+      "at": "/properties/Labels/items",
+      "context": {
+        "skos": "http://www.w3.org/2004/02/skos/core#x"
+      },
+      "valid": false
+    },
+    {
+      "id": "repeated field: null skos",
+      "artifact": "template",
+      "at": "/properties/Labels/items",
+      "context": {
+        "skos": null
+      },
+      "valid": false
+    },
+    {
+      "id": "repeated field: no schema:name",
+      "artifact": "template",
+      "at": "/properties/Labels/items",
+      "omit": "schema:name",
+      "valid": false
+    },
+    {
+      "id": "repeated field: schema:name changed",
+      "artifact": "template",
+      "at": "/properties/Labels/items",
+      "context": {
+        "schema:name": {
+          "@type": "xsd:integer"
+        }
+      },
+      "valid": false
+    },
+    {
+      "id": "repeated field: null schema:name",
+      "artifact": "template",
+      "at": "/properties/Labels/items",
+      "context": {
+        "schema:name": null
+      },
+      "valid": false
+    },
+    {
+      "id": "repeated field: schema:name with a further key",
+      "artifact": "template",
+      "at": "/properties/Labels/items",
+      "context": {
+        "schema:name": {
+          "@type": "xsd:string",
+          "@language": "en"
+        }
+      },
+      "valid": false
+    },
+    {
+      "id": "repeated field: no schema:description",
+      "artifact": "template",
+      "at": "/properties/Labels/items",
+      "omit": "schema:description",
+      "valid": false
+    },
+    {
+      "id": "repeated field: schema:description changed",
+      "artifact": "template",
+      "at": "/properties/Labels/items",
+      "context": {
+        "schema:description": {
+          "@type": "xsd:integer"
+        }
+      },
+      "valid": false
+    },
+    {
+      "id": "repeated field: null schema:description",
+      "artifact": "template",
+      "at": "/properties/Labels/items",
+      "context": {
+        "schema:description": null
+      },
+      "valid": false
+    },
+    {
+      "id": "repeated field: schema:description with a further key",
+      "artifact": "template",
+      "at": "/properties/Labels/items",
+      "context": {
+        "schema:description": {
+          "@type": "xsd:string",
+          "@language": "en"
+        }
+      },
+      "valid": false
+    },
+    {
+      "id": "repeated field: no pav:createdOn",
+      "artifact": "template",
+      "at": "/properties/Labels/items",
+      "omit": "pav:createdOn",
+      "valid": false
+    },
+    {
+      "id": "repeated field: pav:createdOn changed",
+      "artifact": "template",
+      "at": "/properties/Labels/items",
+      "context": {
+        "pav:createdOn": {
+          "@type": "xsd:integer"
+        }
+      },
+      "valid": false
+    },
+    {
+      "id": "repeated field: null pav:createdOn",
+      "artifact": "template",
+      "at": "/properties/Labels/items",
+      "context": {
+        "pav:createdOn": null
+      },
+      "valid": false
+    },
+    {
+      "id": "repeated field: pav:createdOn with a further key",
+      "artifact": "template",
+      "at": "/properties/Labels/items",
+      "context": {
+        "pav:createdOn": {
+          "@type": "xsd:dateTime",
+          "@language": "en"
+        }
+      },
+      "valid": false
+    },
+    {
+      "id": "repeated field: no pav:createdBy",
+      "artifact": "template",
+      "at": "/properties/Labels/items",
+      "omit": "pav:createdBy",
+      "valid": false
+    },
+    {
+      "id": "repeated field: pav:createdBy changed",
+      "artifact": "template",
+      "at": "/properties/Labels/items",
+      "context": {
+        "pav:createdBy": {
+          "@type": "xsd:integer"
+        }
+      },
+      "valid": false
+    },
+    {
+      "id": "repeated field: null pav:createdBy",
+      "artifact": "template",
+      "at": "/properties/Labels/items",
+      "context": {
+        "pav:createdBy": null
+      },
+      "valid": false
+    },
+    {
+      "id": "repeated field: pav:createdBy with a further key",
+      "artifact": "template",
+      "at": "/properties/Labels/items",
+      "context": {
+        "pav:createdBy": {
+          "@type": "@id",
+          "@language": "en"
+        }
+      },
+      "valid": false
+    },
+    {
+      "id": "repeated field: no pav:lastUpdatedOn",
+      "artifact": "template",
+      "at": "/properties/Labels/items",
+      "omit": "pav:lastUpdatedOn",
+      "valid": false
+    },
+    {
+      "id": "repeated field: pav:lastUpdatedOn changed",
+      "artifact": "template",
+      "at": "/properties/Labels/items",
+      "context": {
+        "pav:lastUpdatedOn": {
+          "@type": "xsd:integer"
+        }
+      },
+      "valid": false
+    },
+    {
+      "id": "repeated field: null pav:lastUpdatedOn",
+      "artifact": "template",
+      "at": "/properties/Labels/items",
+      "context": {
+        "pav:lastUpdatedOn": null
+      },
+      "valid": false
+    },
+    {
+      "id": "repeated field: pav:lastUpdatedOn with a further key",
+      "artifact": "template",
+      "at": "/properties/Labels/items",
+      "context": {
+        "pav:lastUpdatedOn": {
+          "@type": "xsd:dateTime",
+          "@language": "en"
+        }
+      },
+      "valid": false
+    },
+    {
+      "id": "repeated field: no oslc:modifiedBy",
+      "artifact": "template",
+      "at": "/properties/Labels/items",
+      "omit": "oslc:modifiedBy",
+      "valid": false
+    },
+    {
+      "id": "repeated field: oslc:modifiedBy changed",
+      "artifact": "template",
+      "at": "/properties/Labels/items",
+      "context": {
+        "oslc:modifiedBy": {
+          "@type": "xsd:integer"
+        }
+      },
+      "valid": false
+    },
+    {
+      "id": "repeated field: null oslc:modifiedBy",
+      "artifact": "template",
+      "at": "/properties/Labels/items",
+      "context": {
+        "oslc:modifiedBy": null
+      },
+      "valid": false
+    },
+    {
+      "id": "repeated field: oslc:modifiedBy with a further key",
+      "artifact": "template",
+      "at": "/properties/Labels/items",
+      "context": {
+        "oslc:modifiedBy": {
+          "@type": "@id",
+          "@language": "en"
+        }
+      },
+      "valid": false
+    },
+    {
+      "id": "repeated field: no skos:prefLabel",
+      "artifact": "template",
+      "at": "/properties/Labels/items",
+      "omit": "skos:prefLabel",
+      "valid": false
+    },
+    {
+      "id": "repeated field: skos:prefLabel changed",
+      "artifact": "template",
+      "at": "/properties/Labels/items",
+      "context": {
+        "skos:prefLabel": {
+          "@type": "xsd:integer"
+        }
+      },
+      "valid": false
+    },
+    {
+      "id": "repeated field: null skos:prefLabel",
+      "artifact": "template",
+      "at": "/properties/Labels/items",
+      "context": {
+        "skos:prefLabel": null
+      },
+      "valid": false
+    },
+    {
+      "id": "repeated field: skos:prefLabel with a further key",
+      "artifact": "template",
+      "at": "/properties/Labels/items",
+      "context": {
+        "skos:prefLabel": {
+          "@type": "xsd:string",
+          "@language": "en"
+        }
+      },
+      "valid": false
+    },
+    {
+      "id": "repeated field: no skos:altLabel",
+      "artifact": "template",
+      "at": "/properties/Labels/items",
+      "omit": "skos:altLabel",
+      "valid": false
+    },
+    {
+      "id": "repeated field: skos:altLabel changed",
+      "artifact": "template",
+      "at": "/properties/Labels/items",
+      "context": {
+        "skos:altLabel": {
+          "@type": "xsd:integer"
+        }
+      },
+      "valid": false
+    },
+    {
+      "id": "repeated field: null skos:altLabel",
+      "artifact": "template",
+      "at": "/properties/Labels/items",
+      "context": {
+        "skos:altLabel": null
+      },
+      "valid": false
+    },
+    {
+      "id": "repeated field: skos:altLabel with a further key",
+      "artifact": "template",
+      "at": "/properties/Labels/items",
+      "context": {
+        "skos:altLabel": {
+          "@type": "xsd:string",
+          "@language": "en"
+        }
+      },
+      "valid": false
+    },
+    {
+      "id": "repeated field: a language",
+      "artifact": "template",
+      "at": "/properties/Labels/items",
+      "context": {
+        "@language": "en"
+      },
+      "valid": true
+    },
+    {
+      "id": "repeated field: a further entry foo",
+      "artifact": "template",
+      "at": "/properties/Labels/items",
+      "context": {
+        "foo": "http://example.org/foo/"
+      },
+      "valid": false
+    },
+    {
+      "id": "repeated field: a further entry foo:bar",
+      "artifact": "template",
+      "at": "/properties/Labels/items",
+      "context": {
+        "foo:bar": "http://example.org/foo/bar"
+      },
+      "valid": false
+    },
+    {
+      "id": "repeated field: a further entry Study Name",
+      "artifact": "template",
+      "at": "/properties/Labels/items",
+      "context": {
+        "Study Name": "http://example.org/name"
+      },
+      "valid": false
+    },
+    {
+      "id": "repeated field: a further entry foo:term as a term",
+      "artifact": "template",
+      "at": "/properties/Labels/items",
+      "context": {
+        "foo:term": {
+          "@type": "xsd:string"
+        }
+      },
+      "valid": false
+    },
+    {
+      "id": "repeated field: a further entry rdfs",
+      "artifact": "template",
+      "at": "/properties/Labels/items",
+      "context": {
+        "rdfs": "http://www.w3.org/2000/01/rdf-schema#"
+      },
+      "valid": false
+    },
+    {
+      "id": "attribute-value field: every entry",
+      "artifact": "template",
+      "at": "/properties/Extras/items",
+      "context": {},
+      "valid": true
+    },
+    {
+      "id": "attribute-value field: no @context",
+      "artifact": "template",
+      "at": "/properties/Extras/items",
+      "removed": true,
+      "valid": false
+    },
+    {
+      "id": "attribute-value field: a null @context",
+      "artifact": "template",
+      "at": "/properties/Extras/items",
+      "replaced": null,
+      "valid": false
+    },
+    {
+      "id": "attribute-value field: an empty @context",
+      "artifact": "template",
+      "at": "/properties/Extras/items",
+      "replaced": {},
+      "valid": false
+    },
+    {
+      "id": "attribute-value field: no xsd",
+      "artifact": "template",
+      "at": "/properties/Extras/items",
+      "omit": "xsd",
+      "valid": false
+    },
+    {
+      "id": "attribute-value field: xsd changed",
+      "artifact": "template",
+      "at": "/properties/Extras/items",
+      "context": {
+        "xsd": "http://www.w3.org/2001/XMLSchema#x"
+      },
+      "valid": false
+    },
+    {
+      "id": "attribute-value field: null xsd",
+      "artifact": "template",
+      "at": "/properties/Extras/items",
+      "context": {
+        "xsd": null
+      },
+      "valid": false
+    },
+    {
+      "id": "attribute-value field: no pav",
+      "artifact": "template",
+      "at": "/properties/Extras/items",
+      "omit": "pav",
+      "valid": false
+    },
+    {
+      "id": "attribute-value field: pav changed",
+      "artifact": "template",
+      "at": "/properties/Extras/items",
+      "context": {
+        "pav": "http://purl.org/pav/x"
+      },
+      "valid": false
+    },
+    {
+      "id": "attribute-value field: null pav",
+      "artifact": "template",
+      "at": "/properties/Extras/items",
+      "context": {
+        "pav": null
+      },
+      "valid": false
+    },
+    {
+      "id": "attribute-value field: no bibo",
+      "artifact": "template",
+      "at": "/properties/Extras/items",
+      "omit": "bibo",
+      "valid": true
+    },
+    {
+      "id": "attribute-value field: bibo changed",
+      "artifact": "template",
+      "at": "/properties/Extras/items",
+      "context": {
+        "bibo": "http://purl.org/ontology/bibo/x"
+      },
+      "valid": false
+    },
+    {
+      "id": "attribute-value field: null bibo",
+      "artifact": "template",
+      "at": "/properties/Extras/items",
+      "context": {
+        "bibo": null
+      },
+      "valid": false
+    },
+    {
+      "id": "attribute-value field: no oslc",
+      "artifact": "template",
+      "at": "/properties/Extras/items",
+      "omit": "oslc",
+      "valid": false
+    },
+    {
+      "id": "attribute-value field: oslc changed",
+      "artifact": "template",
+      "at": "/properties/Extras/items",
+      "context": {
+        "oslc": "http://open-services.net/ns/core#x"
+      },
+      "valid": false
+    },
+    {
+      "id": "attribute-value field: null oslc",
+      "artifact": "template",
+      "at": "/properties/Extras/items",
+      "context": {
+        "oslc": null
+      },
+      "valid": false
+    },
+    {
+      "id": "attribute-value field: no schema",
+      "artifact": "template",
+      "at": "/properties/Extras/items",
+      "omit": "schema",
+      "valid": false
+    },
+    {
+      "id": "attribute-value field: schema changed",
+      "artifact": "template",
+      "at": "/properties/Extras/items",
+      "context": {
+        "schema": "http://schema.org/x"
+      },
+      "valid": false
+    },
+    {
+      "id": "attribute-value field: null schema",
+      "artifact": "template",
+      "at": "/properties/Extras/items",
+      "context": {
+        "schema": null
+      },
+      "valid": false
+    },
+    {
+      "id": "attribute-value field: no skos",
+      "artifact": "template",
+      "at": "/properties/Extras/items",
+      "omit": "skos",
+      "valid": false
+    },
+    {
+      "id": "attribute-value field: skos changed",
+      "artifact": "template",
+      "at": "/properties/Extras/items",
+      "context": {
+        "skos": "http://www.w3.org/2004/02/skos/core#x"
+      },
+      "valid": false
+    },
+    {
+      "id": "attribute-value field: null skos",
+      "artifact": "template",
+      "at": "/properties/Extras/items",
+      "context": {
+        "skos": null
+      },
+      "valid": false
+    },
+    {
+      "id": "attribute-value field: no schema:name",
+      "artifact": "template",
+      "at": "/properties/Extras/items",
+      "omit": "schema:name",
+      "valid": false
+    },
+    {
+      "id": "attribute-value field: schema:name changed",
+      "artifact": "template",
+      "at": "/properties/Extras/items",
+      "context": {
+        "schema:name": {
+          "@type": "xsd:integer"
+        }
+      },
+      "valid": false
+    },
+    {
+      "id": "attribute-value field: null schema:name",
+      "artifact": "template",
+      "at": "/properties/Extras/items",
+      "context": {
+        "schema:name": null
+      },
+      "valid": false
+    },
+    {
+      "id": "attribute-value field: schema:name with a further key",
+      "artifact": "template",
+      "at": "/properties/Extras/items",
+      "context": {
+        "schema:name": {
+          "@type": "xsd:string",
+          "@language": "en"
+        }
+      },
+      "valid": false
+    },
+    {
+      "id": "attribute-value field: no schema:description",
+      "artifact": "template",
+      "at": "/properties/Extras/items",
+      "omit": "schema:description",
+      "valid": false
+    },
+    {
+      "id": "attribute-value field: schema:description changed",
+      "artifact": "template",
+      "at": "/properties/Extras/items",
+      "context": {
+        "schema:description": {
+          "@type": "xsd:integer"
+        }
+      },
+      "valid": false
+    },
+    {
+      "id": "attribute-value field: null schema:description",
+      "artifact": "template",
+      "at": "/properties/Extras/items",
+      "context": {
+        "schema:description": null
+      },
+      "valid": false
+    },
+    {
+      "id": "attribute-value field: schema:description with a further key",
+      "artifact": "template",
+      "at": "/properties/Extras/items",
+      "context": {
+        "schema:description": {
+          "@type": "xsd:string",
+          "@language": "en"
+        }
+      },
+      "valid": false
+    },
+    {
+      "id": "attribute-value field: no pav:createdOn",
+      "artifact": "template",
+      "at": "/properties/Extras/items",
+      "omit": "pav:createdOn",
+      "valid": false
+    },
+    {
+      "id": "attribute-value field: pav:createdOn changed",
+      "artifact": "template",
+      "at": "/properties/Extras/items",
+      "context": {
+        "pav:createdOn": {
+          "@type": "xsd:integer"
+        }
+      },
+      "valid": false
+    },
+    {
+      "id": "attribute-value field: null pav:createdOn",
+      "artifact": "template",
+      "at": "/properties/Extras/items",
+      "context": {
+        "pav:createdOn": null
+      },
+      "valid": false
+    },
+    {
+      "id": "attribute-value field: pav:createdOn with a further key",
+      "artifact": "template",
+      "at": "/properties/Extras/items",
+      "context": {
+        "pav:createdOn": {
+          "@type": "xsd:dateTime",
+          "@language": "en"
+        }
+      },
+      "valid": false
+    },
+    {
+      "id": "attribute-value field: no pav:createdBy",
+      "artifact": "template",
+      "at": "/properties/Extras/items",
+      "omit": "pav:createdBy",
+      "valid": false
+    },
+    {
+      "id": "attribute-value field: pav:createdBy changed",
+      "artifact": "template",
+      "at": "/properties/Extras/items",
+      "context": {
+        "pav:createdBy": {
+          "@type": "xsd:integer"
+        }
+      },
+      "valid": false
+    },
+    {
+      "id": "attribute-value field: null pav:createdBy",
+      "artifact": "template",
+      "at": "/properties/Extras/items",
+      "context": {
+        "pav:createdBy": null
+      },
+      "valid": false
+    },
+    {
+      "id": "attribute-value field: pav:createdBy with a further key",
+      "artifact": "template",
+      "at": "/properties/Extras/items",
+      "context": {
+        "pav:createdBy": {
+          "@type": "@id",
+          "@language": "en"
+        }
+      },
+      "valid": false
+    },
+    {
+      "id": "attribute-value field: no pav:lastUpdatedOn",
+      "artifact": "template",
+      "at": "/properties/Extras/items",
+      "omit": "pav:lastUpdatedOn",
+      "valid": false
+    },
+    {
+      "id": "attribute-value field: pav:lastUpdatedOn changed",
+      "artifact": "template",
+      "at": "/properties/Extras/items",
+      "context": {
+        "pav:lastUpdatedOn": {
+          "@type": "xsd:integer"
+        }
+      },
+      "valid": false
+    },
+    {
+      "id": "attribute-value field: null pav:lastUpdatedOn",
+      "artifact": "template",
+      "at": "/properties/Extras/items",
+      "context": {
+        "pav:lastUpdatedOn": null
+      },
+      "valid": false
+    },
+    {
+      "id": "attribute-value field: pav:lastUpdatedOn with a further key",
+      "artifact": "template",
+      "at": "/properties/Extras/items",
+      "context": {
+        "pav:lastUpdatedOn": {
+          "@type": "xsd:dateTime",
+          "@language": "en"
+        }
+      },
+      "valid": false
+    },
+    {
+      "id": "attribute-value field: no oslc:modifiedBy",
+      "artifact": "template",
+      "at": "/properties/Extras/items",
+      "omit": "oslc:modifiedBy",
+      "valid": false
+    },
+    {
+      "id": "attribute-value field: oslc:modifiedBy changed",
+      "artifact": "template",
+      "at": "/properties/Extras/items",
+      "context": {
+        "oslc:modifiedBy": {
+          "@type": "xsd:integer"
+        }
+      },
+      "valid": false
+    },
+    {
+      "id": "attribute-value field: null oslc:modifiedBy",
+      "artifact": "template",
+      "at": "/properties/Extras/items",
+      "context": {
+        "oslc:modifiedBy": null
+      },
+      "valid": false
+    },
+    {
+      "id": "attribute-value field: oslc:modifiedBy with a further key",
+      "artifact": "template",
+      "at": "/properties/Extras/items",
+      "context": {
+        "oslc:modifiedBy": {
+          "@type": "@id",
+          "@language": "en"
+        }
+      },
+      "valid": false
+    },
+    {
+      "id": "attribute-value field: no skos:prefLabel",
+      "artifact": "template",
+      "at": "/properties/Extras/items",
+      "omit": "skos:prefLabel",
+      "valid": false
+    },
+    {
+      "id": "attribute-value field: skos:prefLabel changed",
+      "artifact": "template",
+      "at": "/properties/Extras/items",
+      "context": {
+        "skos:prefLabel": {
+          "@type": "xsd:integer"
+        }
+      },
+      "valid": false
+    },
+    {
+      "id": "attribute-value field: null skos:prefLabel",
+      "artifact": "template",
+      "at": "/properties/Extras/items",
+      "context": {
+        "skos:prefLabel": null
+      },
+      "valid": false
+    },
+    {
+      "id": "attribute-value field: skos:prefLabel with a further key",
+      "artifact": "template",
+      "at": "/properties/Extras/items",
+      "context": {
+        "skos:prefLabel": {
+          "@type": "xsd:string",
+          "@language": "en"
+        }
+      },
+      "valid": false
+    },
+    {
+      "id": "attribute-value field: no skos:altLabel",
+      "artifact": "template",
+      "at": "/properties/Extras/items",
+      "omit": "skos:altLabel",
+      "valid": false
+    },
+    {
+      "id": "attribute-value field: skos:altLabel changed",
+      "artifact": "template",
+      "at": "/properties/Extras/items",
+      "context": {
+        "skos:altLabel": {
+          "@type": "xsd:integer"
+        }
+      },
+      "valid": false
+    },
+    {
+      "id": "attribute-value field: null skos:altLabel",
+      "artifact": "template",
+      "at": "/properties/Extras/items",
+      "context": {
+        "skos:altLabel": null
+      },
+      "valid": false
+    },
+    {
+      "id": "attribute-value field: skos:altLabel with a further key",
+      "artifact": "template",
+      "at": "/properties/Extras/items",
+      "context": {
+        "skos:altLabel": {
+          "@type": "xsd:string",
+          "@language": "en"
+        }
+      },
+      "valid": false
+    },
+    {
+      "id": "attribute-value field: a language",
+      "artifact": "template",
+      "at": "/properties/Extras/items",
+      "context": {
+        "@language": "en"
+      },
+      "valid": true
+    },
+    {
+      "id": "attribute-value field: a further entry foo",
+      "artifact": "template",
+      "at": "/properties/Extras/items",
+      "context": {
+        "foo": "http://example.org/foo/"
+      },
+      "valid": false
+    },
+    {
+      "id": "attribute-value field: a further entry foo:bar",
+      "artifact": "template",
+      "at": "/properties/Extras/items",
+      "context": {
+        "foo:bar": "http://example.org/foo/bar"
+      },
+      "valid": false
+    },
+    {
+      "id": "attribute-value field: a further entry Study Name",
+      "artifact": "template",
+      "at": "/properties/Extras/items",
+      "context": {
+        "Study Name": "http://example.org/name"
+      },
+      "valid": false
+    },
+    {
+      "id": "attribute-value field: a further entry foo:term as a term",
+      "artifact": "template",
+      "at": "/properties/Extras/items",
+      "context": {
+        "foo:term": {
+          "@type": "xsd:string"
+        }
+      },
+      "valid": false
+    },
+    {
+      "id": "attribute-value field: a further entry rdfs",
+      "artifact": "template",
+      "at": "/properties/Extras/items",
+      "context": {
+        "rdfs": "http://www.w3.org/2000/01/rdf-schema#"
+      },
+      "valid": false
+    },
+    {
+      "id": "nested static field: every entry",
+      "artifact": "template",
+      "at": "/properties/Heading",
+      "context": {},
+      "valid": true
+    },
+    {
+      "id": "nested static field: no @context",
+      "artifact": "template",
+      "at": "/properties/Heading",
+      "removed": true,
+      "valid": true
+    },
+    {
+      "id": "nested static field: a null @context",
+      "artifact": "template",
+      "at": "/properties/Heading",
+      "replaced": null,
+      "valid": false
+    },
+    {
+      "id": "nested static field: an empty @context",
+      "artifact": "template",
+      "at": "/properties/Heading",
+      "replaced": {},
+      "valid": false
+    },
+    {
+      "id": "nested static field: no schema",
+      "artifact": "template",
+      "at": "/properties/Heading",
+      "omit": "schema",
+      "valid": false
+    },
+    {
+      "id": "nested static field: schema changed",
+      "artifact": "template",
+      "at": "/properties/Heading",
+      "context": {
+        "schema": "http://schema.org/x"
+      },
+      "valid": false
+    },
+    {
+      "id": "nested static field: null schema",
+      "artifact": "template",
+      "at": "/properties/Heading",
+      "context": {
+        "schema": null
+      },
+      "valid": false
+    },
+    {
+      "id": "nested static field: no pav",
+      "artifact": "template",
+      "at": "/properties/Heading",
+      "omit": "pav",
+      "valid": false
+    },
+    {
+      "id": "nested static field: pav changed",
+      "artifact": "template",
+      "at": "/properties/Heading",
+      "context": {
+        "pav": "http://purl.org/pav/x"
+      },
+      "valid": false
+    },
+    {
+      "id": "nested static field: null pav",
+      "artifact": "template",
+      "at": "/properties/Heading",
+      "context": {
+        "pav": null
+      },
+      "valid": false
+    },
+    {
+      "id": "nested static field: no bibo",
+      "artifact": "template",
+      "at": "/properties/Heading",
+      "omit": "bibo",
+      "valid": true
+    },
+    {
+      "id": "nested static field: bibo changed",
+      "artifact": "template",
+      "at": "/properties/Heading",
+      "context": {
+        "bibo": "http://purl.org/ontology/bibo/x"
+      },
+      "valid": false
+    },
+    {
+      "id": "nested static field: null bibo",
+      "artifact": "template",
+      "at": "/properties/Heading",
+      "context": {
+        "bibo": null
+      },
+      "valid": false
+    },
+    {
+      "id": "nested static field: no oslc",
+      "artifact": "template",
+      "at": "/properties/Heading",
+      "omit": "oslc",
+      "valid": false
+    },
+    {
+      "id": "nested static field: oslc changed",
+      "artifact": "template",
+      "at": "/properties/Heading",
+      "context": {
+        "oslc": "http://open-services.net/ns/core#x"
+      },
+      "valid": false
+    },
+    {
+      "id": "nested static field: null oslc",
+      "artifact": "template",
+      "at": "/properties/Heading",
+      "context": {
+        "oslc": null
+      },
+      "valid": false
+    },
+    {
+      "id": "nested static field: a language",
+      "artifact": "template",
+      "at": "/properties/Heading",
+      "context": {
+        "@language": "en"
+      },
+      "valid": true
+    },
+    {
+      "id": "nested static field: a further entry foo",
+      "artifact": "template",
+      "at": "/properties/Heading",
+      "context": {
+        "foo": "http://example.org/foo/"
+      },
+      "valid": false
+    },
+    {
+      "id": "nested static field: a further entry foo:bar",
+      "artifact": "template",
+      "at": "/properties/Heading",
+      "context": {
+        "foo:bar": "http://example.org/foo/bar"
+      },
+      "valid": false
+    },
+    {
+      "id": "nested static field: a further entry Study Name",
+      "artifact": "template",
+      "at": "/properties/Heading",
+      "context": {
+        "Study Name": "http://example.org/name"
+      },
+      "valid": false
+    },
+    {
+      "id": "nested static field: a further entry foo:term as a term",
+      "artifact": "template",
+      "at": "/properties/Heading",
+      "context": {
+        "foo:term": {
+          "@type": "xsd:string"
+        }
+      },
+      "valid": false
+    },
+    {
+      "id": "nested static field: a further entry rdfs",
+      "artifact": "template",
+      "at": "/properties/Heading",
+      "context": {
+        "rdfs": "http://www.w3.org/2000/01/rdf-schema#"
+      },
+      "valid": false
+    },
+    {
+      "id": "nested static field: a further entry skos",
+      "artifact": "template",
+      "at": "/properties/Heading",
+      "context": {
+        "skos": "http://www.w3.org/2004/02/skos/core#"
+      },
+      "valid": false
+    },
+    {
+      "id": "nested static field: a further entry xsd",
+      "artifact": "template",
+      "at": "/properties/Heading",
+      "context": {
+        "xsd": "http://www.w3.org/2001/XMLSchema#"
+      },
+      "valid": false
+    }
+  ]
+}

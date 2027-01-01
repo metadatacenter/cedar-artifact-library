@@ -361,6 +361,7 @@ public class JsonArtifactReader implements ArtifactReader<ObjectNode> {
     checkArtifactJsonSchemaSchemaUri(sourceNode, path);
     checkArtifactJsonSchemaType(sourceNode, path, JSON_SCHEMA_OBJECT);
     checkTemplateSchemaArtifactJsonLdType(jsonLdTypes, path);
+    checkParentSchemaArtifactContext(sourceNode, path);
     Version declaredModelVersion = checkSchemaArtifactModelVersion(sourceNode, path);
 
     TemplateSchemaArtifact template = TemplateSchemaArtifact.create(jsonLdContext, jsonLdTypes, jsonLdId,
@@ -408,6 +409,7 @@ public class JsonArtifactReader implements ArtifactReader<ObjectNode> {
     checkArtifactJsonSchemaSchemaUri(sourceNode, path, isRootPath(path));
     checkArtifactJsonSchemaType(sourceNode, path, JSON_SCHEMA_OBJECT);
     checkElementSchemaArtifactJsonLdType(jsonLdTypes, path);
+    checkParentSchemaArtifactContext(sourceNode, path);
     Version declaredModelVersion = checkSchemaArtifactModelVersion(sourceNode, path);
 
     LinkedHashMap<String, List<String>> storedValueRequired = new LinkedHashMap<>();
@@ -465,6 +467,7 @@ public class JsonArtifactReader implements ArtifactReader<ObjectNode> {
 
     checkArtifactJsonSchemaSchemaUri(sourceNode, path, isRootPath(path));
     checkFieldSchemaArtifactJsonLdType(jsonLdTypes, path);
+    checkFieldSchemaArtifactContext(sourceNode, jsonLdTypes, path);
     Version declaredModelVersion = checkSchemaArtifactModelVersion(sourceNode, path);
 
     // A composed snapshot is valid only together with its binding, which is attached after the field is built.

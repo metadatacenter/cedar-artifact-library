@@ -23,8 +23,6 @@ import java.util.Objects;
 import java.util.Optional;
 import java.util.Set;
 
-import static org.metadatacenter.model.ModelNodeNames.FIELD_SCHEMA_ARTIFACT_CONTEXT_PREFIX_MAPPINGS;
-
 /**
  * Reads a standalone value constraint from its JSON form.
  *
@@ -114,23 +112,13 @@ public final class JsonValueConstraintReader
     return YamlValueConstraintReader.assemble(jsonLdId, envelope, valueConstraintRules, path);
   }
 
-  /** Validate the standard field vocabulary context; no custom prefixes are accepted. */
+  /** Holds the context to a field's entries, and the annotations container to no IRI and no other keyword. */
   private static void checkContext(ObjectNode source, String path)
   {
-    String contextPath = path + "@context";
-    source.path("@context").fields().forEachRemaining(entry -> {
-      String key = entry.getKey();
-      URI vocabulary = FIELD_SCHEMA_ARTIFACT_CONTEXT_PREFIX_MAPPINGS.get(key);
-      if (vocabulary != null) {
-        if (!vocabulary.toString().equals(entry.getValue().textValue()))
-          throw new ArtifactParseException("Cannot redefine a CEDAR prefix", key, contextPath);
-      } else if (key.equals("_annotations")) {
-        // The annotations container nests into the constraint; it maps to no IRI and to no other keyword.
-        if (!"@nest".equals(entry.getValue().textValue()))
-          throw new ArtifactParseException("_annotations must map to @nest", key, contextPath);
-      } else if (!key.contains(":") && !key.equals("@language"))
-        throw new ArtifactParseException("Invalid context prefix", key, contextPath);
-    });
+    JsonNode annotations = source.path("@context").get("_annotations");
+    if (annotations != null && !"@nest".equals(annotations.textValue()))
+      throw new ArtifactParseException("_annotations must map to @nest", "_annotations", path + "@context");
+    JsonArtifactShapeChecks.checkValueConstraintContext(source, path);
   }
 
   private static void checkType(ObjectNode source, String path)

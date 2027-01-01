@@ -1,5 +1,7 @@
 package org.metadatacenter.artifacts.model.reader;
 
+import com.fasterxml.jackson.databind.JsonNode;
+import com.fasterxml.jackson.databind.node.JsonNodeFactory;
 import com.fasterxml.jackson.databind.node.ObjectNode;
 import org.metadatacenter.artifacts.model.core.Version;
 
@@ -7,18 +9,55 @@ import java.util.Optional;
 import org.metadatacenter.model.ModelNodeNames;
 
 import java.net.URI;
+import java.util.LinkedHashMap;
 import java.util.List;
+import java.util.Map;
 
 import static org.metadatacenter.artifacts.model.reader.JsonArtifactShapeChecks.*;
 import static org.metadatacenter.artifacts.model.reader.JsonNodeReaders.*;
 import static org.metadatacenter.artifacts.model.reader.JsonValueConstraintsReader.*;
 import static org.metadatacenter.model.ModelNodeNames.*;
+import static org.metadatacenter.model.ModelNodeValues.XSD_STRING;
 
 final class JsonArtifactShapeChecks {
   private JsonArtifactShapeChecks() {}
 
   private static final Version MODEL_VERSION = Version.fromString(ModelNodeNames.MODEL_VERSION);
   private static final String JSON_SCHEMA_SCHEMA_URI = JSON_SCHEMA_SCHEMA_IRI;
+
+  /** The entries the meta-schemas define for the {@code @context} of each kind of schema artifact. */
+  private static final Map<String, JsonNode> PARENT_CONTEXT =
+      contextEntries(PARENT_SCHEMA_ARTIFACT_CONTEXT_PREFIX_MAPPINGS, metadataTerms());
+  private static final Map<String, JsonNode> FIELD_CONTEXT =
+      contextEntries(FIELD_SCHEMA_ARTIFACT_CONTEXT_PREFIX_MAPPINGS, fieldMetadataTerms());
+  private static final Map<String, JsonNode> STATIC_FIELD_CONTEXT =
+      contextEntries(STATIC_FIELD_SCHEMA_ARTIFACT_CONTEXT_PREFIX_MAPPINGS, Map.of());
+
+  private static Map<String, String> metadataTerms() {
+    Map<String, String> terms = new LinkedHashMap<>();
+    terms.put(SCHEMA_ORG_NAME, XSD_STRING);
+    terms.put(SCHEMA_ORG_DESCRIPTION, XSD_STRING);
+    terms.put(PAV_CREATED_ON, XSD_DATETIME);
+    terms.put(PAV_CREATED_BY, JSON_LD_ID);
+    terms.put(PAV_LAST_UPDATED_ON, XSD_DATETIME);
+    terms.put(OSLC_MODIFIED_BY, JSON_LD_ID);
+    return terms;
+  }
+
+  private static Map<String, String> fieldMetadataTerms() {
+    Map<String, String> terms = metadataTerms();
+    terms.put(SKOS_PREFLABEL, XSD_STRING);
+    terms.put(SKOS_ALTLABEL, XSD_STRING);
+    return terms;
+  }
+
+  private static Map<String, JsonNode> contextEntries(Map<String, URI> prefixes, Map<String, String> terms) {
+    JsonNodeFactory nodes = JsonNodeFactory.instance;
+    Map<String, JsonNode> entries = new LinkedHashMap<>();
+    prefixes.forEach((prefix, iri) -> entries.put(prefix, nodes.textNode(iri.toString())));
+    terms.forEach((term, type) -> entries.put(term, nodes.objectNode().put(JSON_LD_TYPE, type)));
+    return entries;
+  }
 
   static void checkSchemaArtifactJsonLdType(List<URI> schemaArtifactJsonLdTypes, String path) {
     if (schemaArtifactJsonLdTypes.isEmpty()) {
@@ -74,6 +113,48 @@ final class JsonArtifactShapeChecks {
       throw new ArtifactParseException("Unexpected field schema artifact JSON-LD @type " + schemaArtifactJsonLdType,
           JSON_LD_TYPE, path);
     }
+  }
+
+
+  /** Refuses a template or an element whose {@code @context} leaves out, changes or adds an entry. */
+  static void checkParentSchemaArtifactContext(ObjectNode sourceNode, String path) {
+    checkContextEntries(sourceNode, path, PARENT_CONTEXT, false);
+  }
+
+
+  /**
+   * Refuses a field whose {@code @context} leaves out, changes or adds an entry. The meta-schemas let a field leave out
+   * {@code bibo}, and let a static field leave out the whole {@code @context}.
+   */
+  static void checkFieldSchemaArtifactContext(ObjectNode sourceNode, List<URI> jsonLdTypes, String path) {
+    if (!jsonLdTypes.get(0).toString().equals(STATIC_FIELD_SCHEMA_ARTIFACT_TYPE_IRI))
+      checkContextEntries(sourceNode, path, FIELD_CONTEXT, true);
+    else if (sourceNode.has(JSON_LD_CONTEXT))
+      checkContextEntries(sourceNode, path, STATIC_FIELD_CONTEXT, true);
+  }
+
+
+  /** Holds a value constraint's {@code @context} to the entries of a field's. */
+  static void checkValueConstraintContext(ObjectNode sourceNode, String path) {
+    checkContextEntries(sourceNode, path, FIELD_CONTEXT, true);
+  }
+
+
+  private static void checkContextEntries(ObjectNode sourceNode, String path, Map<String, JsonNode> entries,
+                                          boolean biboOptional) {
+    JsonNode context = sourceNode.path(JSON_LD_CONTEXT);
+    String contextPath = (path.endsWith("/") ? path : path + "/") + JSON_LD_CONTEXT;
+    entries.forEach((key, expected) -> {
+      JsonNode stated = context.get(key);
+      if (stated == null && biboOptional && key.equals(BIBO)) return;
+      if (!expected.equals(stated))
+        throw new ArtifactParseException("The @context must map " + key + " to " + expected + ", "
+            + (stated == null ? "which it leaves out" : "not " + stated), key, contextPath);
+    });
+    context.fieldNames().forEachRemaining(key -> {
+      if (!entries.containsKey(key) && !key.equals(JSON_LD_LANGUAGE) && !key.equals(ANNOTATIONS))
+        throw new ArtifactParseException("The @context can state no further entry", key, contextPath);
+    });
   }
 
 

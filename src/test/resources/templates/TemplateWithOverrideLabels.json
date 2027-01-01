@@ -843,14 +843,8 @@
       ],
       "@context": {
         "oslc": "http://open-services.net/ns/core#",
-        "schema:name": {
-          "@type": "xsd:string"
-        },
         "schema": "http://schema.org/",
-        "pav": "http://purl.org/pav/",
-        "schema:description": {
-          "@type": "xsd:string"
-        }
+        "pav": "http://purl.org/pav/"
       },
       "additionalProperties": false,
       "type": "object",
