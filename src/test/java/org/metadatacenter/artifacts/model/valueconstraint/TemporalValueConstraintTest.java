@@ -666,6 +666,10 @@ class TemporalValueConstraintTest
     refused(ValueConstraintFailure.NOT_PUBLISHED,
       () -> ValueConstraintProjection.resolve(field(BOUND_DATE), MapValueConstraintResolver.of(draft)));
 
+    // The version is compared before the status.
+    refused(ValueConstraintFailure.VERSION_MISMATCH, () -> ValueConstraintProjection.resolve(
+      new YamlArtifactReader().readFieldSchemaArtifact(wrongVersion), MapValueConstraintResolver.of(draft)));
+
     refused(ValueConstraintFailure.DEPENDENCY_UNAVAILABLE,
       () -> ValueConstraintProjection.resolve(field(BOUND_DATE), ValueConstraintResolver.none()));
   }
