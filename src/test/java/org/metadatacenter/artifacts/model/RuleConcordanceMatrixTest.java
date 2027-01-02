@@ -34,7 +34,6 @@ import org.metadatacenter.artifacts.model.renderer.JsonArtifactRenderer;
 import org.metadatacenter.artifacts.model.renderer.YamlArtifactRenderer;
 import org.metadatacenter.model.validation.CedarValidator;
 import org.metadatacenter.model.validation.IdentifierPolicy;
-import org.metadatacenter.model.validation.IriReference;
 import org.metadatacenter.model.validation.report.CedarValidationReport;
 import org.metadatacenter.model.ResourceVersion;
 
