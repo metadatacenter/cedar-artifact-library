@@ -7,7 +7,7 @@ import java.util.Objects;
 
 /**
  * A reader's refusal of a standalone value constraint or of a binding, with a stable reason beside the usual
- * message, key and path.
+ * message, key and path. The message leaves the reason's code out, which {@link #failure()} gives.
  */
 public class ValueConstraintParseException extends ArtifactParseException implements ValueConstraintDiagnostic
 {
@@ -16,7 +16,7 @@ public class ValueConstraintParseException extends ArtifactParseException implem
   public ValueConstraintParseException(ValueConstraintFailure failure, String parseErrorMessage, String fieldKey,
     String path)
   {
-    super(failure.code() + ": " + parseErrorMessage, fieldKey, path);
+    super(parseErrorMessage, fieldKey, path);
     this.failure = Objects.requireNonNull(failure, "failure");
   }
 

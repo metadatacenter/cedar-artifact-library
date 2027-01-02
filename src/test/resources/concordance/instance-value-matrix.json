@@ -3631,14 +3631,13 @@
     "pav:lastUpdatedOn" : null,
     "oslc:modifiedBy" : null
   },
-  "yaml" : "type: instance\nname: \"Matrix\"\nisBasedOn: \"https://example.org/templates/matrix\"\nchildren:\n  value:\n    value: \"Cardiology cohort\"\n    prefLabel: \"Cohort\"\n",
+  "yaml" : "type: instance\nname: \"Matrix\"\nisBasedOn: \"https://example.org/templates/matrix\"\nchildren:\n  value:\n    value: \"Cardiology cohort\"\n",
   "jsonFromYaml" : {
     "@id" : null,
     "schema:name" : "Matrix",
     "schema:description" : "",
     "value" : {
-      "@value" : "Cardiology cohort",
-      "skos:prefLabel" : "Cohort"
+      "@value" : "Cardiology cohort"
     },
     "@context" : {
       "rdfs" : "http://www.w3.org/2000/01/rdf-schema#",
@@ -3684,14 +3683,13 @@
     "pav:lastUpdatedOn" : null,
     "oslc:modifiedBy" : null
   },
-  "compactYaml" : "type: instance\nname: \"Matrix\"\nisBasedOn: \"https://example.org/templates/matrix\"\nchildren:\n  value:\n    value: \"Cardiology cohort\"\n    prefLabel: \"Cohort\"\n",
+  "compactYaml" : "type: instance\nname: \"Matrix\"\nisBasedOn: \"https://example.org/templates/matrix\"\nchildren:\n  value:\n    value: \"Cardiology cohort\"\n",
   "jsonFromCompactYaml" : {
     "@id" : null,
     "schema:name" : "Matrix",
     "schema:description" : "",
     "value" : {
-      "@value" : "Cardiology cohort",
-      "skos:prefLabel" : "Cohort"
+      "@value" : "Cardiology cohort"
     },
     "@context" : {
       "rdfs" : "http://www.w3.org/2000/01/rdf-schema#",
@@ -3801,7 +3799,7 @@
     "pav:lastUpdatedOn" : null,
     "oslc:modifiedBy" : null
   },
-  "yaml" : "type: instance\nname: \"Matrix\"\nisBasedOn: \"https://example.org/templates/matrix\"\nchildren:\n  element:\n    children:\n      value:\n        value: \"Cardiology cohort\"\n        prefLabel: \"Cohort\"\n",
+  "yaml" : "type: instance\nname: \"Matrix\"\nisBasedOn: \"https://example.org/templates/matrix\"\nchildren:\n  element:\n    children:\n      value:\n        value: \"Cardiology cohort\"\n",
   "jsonFromYaml" : {
     "@id" : null,
     "schema:name" : "Matrix",
@@ -3809,8 +3807,7 @@
     "element" : {
       "@id" : null,
       "value" : {
-        "@value" : "Cardiology cohort",
-        "skos:prefLabel" : "Cohort"
+        "@value" : "Cardiology cohort"
       },
       "@context" : { }
     },
@@ -3858,7 +3855,7 @@
     "pav:lastUpdatedOn" : null,
     "oslc:modifiedBy" : null
   },
-  "compactYaml" : "type: instance\nname: \"Matrix\"\nisBasedOn: \"https://example.org/templates/matrix\"\nchildren:\n  element:\n    children:\n      value:\n        value: \"Cardiology cohort\"\n        prefLabel: \"Cohort\"\n",
+  "compactYaml" : "type: instance\nname: \"Matrix\"\nisBasedOn: \"https://example.org/templates/matrix\"\nchildren:\n  element:\n    children:\n      value:\n        value: \"Cardiology cohort\"\n",
   "jsonFromCompactYaml" : {
     "@id" : null,
     "schema:name" : "Matrix",
@@ -3866,8 +3863,7 @@
     "element" : {
       "@id" : null,
       "value" : {
-        "@value" : "Cardiology cohort",
-        "skos:prefLabel" : "Cohort"
+        "@value" : "Cardiology cohort"
       },
       "@context" : { }
     },
@@ -3978,17 +3974,15 @@
     "pav:lastUpdatedOn" : null,
     "oslc:modifiedBy" : null
   },
-  "yaml" : "type: instance\nname: \"Matrix\"\nisBasedOn: \"https://example.org/templates/matrix\"\nchildren:\n  value:\n    - value: \"Cardiology cohort\"\n      prefLabel: \"Cohort\"\n    - value: \"Cardiology cohort\"\n      prefLabel: \"Cohort\"\n",
+  "yaml" : "type: instance\nname: \"Matrix\"\nisBasedOn: \"https://example.org/templates/matrix\"\nchildren:\n  value:\n    - value: \"Cardiology cohort\"\n    - value: \"Cardiology cohort\"\n",
   "jsonFromYaml" : {
     "@id" : null,
     "schema:name" : "Matrix",
     "schema:description" : "",
     "value" : [ {
-      "@value" : "Cardiology cohort",
-      "skos:prefLabel" : "Cohort"
+      "@value" : "Cardiology cohort"
     }, {
-      "@value" : "Cardiology cohort",
-      "skos:prefLabel" : "Cohort"
+      "@value" : "Cardiology cohort"
     } ],
     "@context" : {
       "rdfs" : "http://www.w3.org/2000/01/rdf-schema#",
@@ -4034,17 +4028,15 @@
     "pav:lastUpdatedOn" : null,
     "oslc:modifiedBy" : null
   },
-  "compactYaml" : "type: instance\nname: \"Matrix\"\nisBasedOn: \"https://example.org/templates/matrix\"\nchildren:\n  value:\n    - value: \"Cardiology cohort\"\n      prefLabel: \"Cohort\"\n    - value: \"Cardiology cohort\"\n      prefLabel: \"Cohort\"\n",
+  "compactYaml" : "type: instance\nname: \"Matrix\"\nisBasedOn: \"https://example.org/templates/matrix\"\nchildren:\n  value:\n    - value: \"Cardiology cohort\"\n    - value: \"Cardiology cohort\"\n",
   "jsonFromCompactYaml" : {
     "@id" : null,
     "schema:name" : "Matrix",
     "schema:description" : "",
     "value" : [ {
-      "@value" : "Cardiology cohort",
-      "skos:prefLabel" : "Cohort"
+      "@value" : "Cardiology cohort"
     }, {
-      "@value" : "Cardiology cohort",
-      "skos:prefLabel" : "Cohort"
+      "@value" : "Cardiology cohort"
     } ],
     "@context" : {
       "rdfs" : "http://www.w3.org/2000/01/rdf-schema#",
@@ -4152,15 +4144,14 @@
     "pav:lastUpdatedOn" : null,
     "oslc:modifiedBy" : null
   },
-  "yaml" : "type: instance\nname: \"Matrix\"\nisBasedOn: \"https://example.org/templates/matrix\"\nchildren:\n  value:\n    value: \"cohorte\"\n    prefLabel: \"Cohorte\"\n    language: \"fr\"\n",
+  "yaml" : "type: instance\nname: \"Matrix\"\nisBasedOn: \"https://example.org/templates/matrix\"\nchildren:\n  value:\n    value: \"cohorte\"\n    language: \"fr\"\n",
   "jsonFromYaml" : {
     "@id" : null,
     "schema:name" : "Matrix",
     "schema:description" : "",
     "value" : {
       "@value" : "cohorte",
-      "@language" : "fr",
-      "skos:prefLabel" : "Cohorte"
+      "@language" : "fr"
     },
     "@context" : {
       "rdfs" : "http://www.w3.org/2000/01/rdf-schema#",
@@ -4206,15 +4197,14 @@
     "pav:lastUpdatedOn" : null,
     "oslc:modifiedBy" : null
   },
-  "compactYaml" : "type: instance\nname: \"Matrix\"\nisBasedOn: \"https://example.org/templates/matrix\"\nchildren:\n  value:\n    value: \"cohorte\"\n    prefLabel: \"Cohorte\"\n    language: \"fr\"\n",
+  "compactYaml" : "type: instance\nname: \"Matrix\"\nisBasedOn: \"https://example.org/templates/matrix\"\nchildren:\n  value:\n    value: \"cohorte\"\n    language: \"fr\"\n",
   "jsonFromCompactYaml" : {
     "@id" : null,
     "schema:name" : "Matrix",
     "schema:description" : "",
     "value" : {
       "@value" : "cohorte",
-      "@language" : "fr",
-      "skos:prefLabel" : "Cohorte"
+      "@language" : "fr"
     },
     "@context" : {
       "rdfs" : "http://www.w3.org/2000/01/rdf-schema#",
@@ -4326,7 +4316,7 @@
     "pav:lastUpdatedOn" : null,
     "oslc:modifiedBy" : null
   },
-  "yaml" : "type: instance\nname: \"Matrix\"\nisBasedOn: \"https://example.org/templates/matrix\"\nchildren:\n  element:\n    children:\n      value:\n        value: \"cohorte\"\n        prefLabel: \"Cohorte\"\n        language: \"fr\"\n",
+  "yaml" : "type: instance\nname: \"Matrix\"\nisBasedOn: \"https://example.org/templates/matrix\"\nchildren:\n  element:\n    children:\n      value:\n        value: \"cohorte\"\n        language: \"fr\"\n",
   "jsonFromYaml" : {
     "@id" : null,
     "schema:name" : "Matrix",
@@ -4335,8 +4325,7 @@
       "@id" : null,
       "value" : {
         "@value" : "cohorte",
-        "@language" : "fr",
-        "skos:prefLabel" : "Cohorte"
+        "@language" : "fr"
       },
       "@context" : { }
     },
@@ -4384,7 +4373,7 @@
     "pav:lastUpdatedOn" : null,
     "oslc:modifiedBy" : null
   },
-  "compactYaml" : "type: instance\nname: \"Matrix\"\nisBasedOn: \"https://example.org/templates/matrix\"\nchildren:\n  element:\n    children:\n      value:\n        value: \"cohorte\"\n        prefLabel: \"Cohorte\"\n        language: \"fr\"\n",
+  "compactYaml" : "type: instance\nname: \"Matrix\"\nisBasedOn: \"https://example.org/templates/matrix\"\nchildren:\n  element:\n    children:\n      value:\n        value: \"cohorte\"\n        language: \"fr\"\n",
   "jsonFromCompactYaml" : {
     "@id" : null,
     "schema:name" : "Matrix",
@@ -4393,8 +4382,7 @@
       "@id" : null,
       "value" : {
         "@value" : "cohorte",
-        "@language" : "fr",
-        "skos:prefLabel" : "Cohorte"
+        "@language" : "fr"
       },
       "@context" : { }
     },
@@ -4508,19 +4496,17 @@
     "pav:lastUpdatedOn" : null,
     "oslc:modifiedBy" : null
   },
-  "yaml" : "type: instance\nname: \"Matrix\"\nisBasedOn: \"https://example.org/templates/matrix\"\nchildren:\n  value:\n    - value: \"cohorte\"\n      prefLabel: \"Cohorte\"\n      language: \"fr\"\n    - value: \"cohorte\"\n      prefLabel: \"Cohorte\"\n      language: \"fr\"\n",
+  "yaml" : "type: instance\nname: \"Matrix\"\nisBasedOn: \"https://example.org/templates/matrix\"\nchildren:\n  value:\n    - value: \"cohorte\"\n      language: \"fr\"\n    - value: \"cohorte\"\n      language: \"fr\"\n",
   "jsonFromYaml" : {
     "@id" : null,
     "schema:name" : "Matrix",
     "schema:description" : "",
     "value" : [ {
       "@value" : "cohorte",
-      "@language" : "fr",
-      "skos:prefLabel" : "Cohorte"
+      "@language" : "fr"
     }, {
       "@value" : "cohorte",
-      "@language" : "fr",
-      "skos:prefLabel" : "Cohorte"
+      "@language" : "fr"
     } ],
     "@context" : {
       "rdfs" : "http://www.w3.org/2000/01/rdf-schema#",
@@ -4566,19 +4552,17 @@
     "pav:lastUpdatedOn" : null,
     "oslc:modifiedBy" : null
   },
-  "compactYaml" : "type: instance\nname: \"Matrix\"\nisBasedOn: \"https://example.org/templates/matrix\"\nchildren:\n  value:\n    - value: \"cohorte\"\n      prefLabel: \"Cohorte\"\n      language: \"fr\"\n    - value: \"cohorte\"\n      prefLabel: \"Cohorte\"\n      language: \"fr\"\n",
+  "compactYaml" : "type: instance\nname: \"Matrix\"\nisBasedOn: \"https://example.org/templates/matrix\"\nchildren:\n  value:\n    - value: \"cohorte\"\n      language: \"fr\"\n    - value: \"cohorte\"\n      language: \"fr\"\n",
   "jsonFromCompactYaml" : {
     "@id" : null,
     "schema:name" : "Matrix",
     "schema:description" : "",
     "value" : [ {
       "@value" : "cohorte",
-      "@language" : "fr",
-      "skos:prefLabel" : "Cohorte"
+      "@language" : "fr"
     }, {
       "@value" : "cohorte",
-      "@language" : "fr",
-      "skos:prefLabel" : "Cohorte"
+      "@language" : "fr"
     } ],
     "@context" : {
       "rdfs" : "http://www.w3.org/2000/01/rdf-schema#",
@@ -6226,14 +6210,13 @@
     "pav:lastUpdatedOn" : null,
     "oslc:modifiedBy" : null
   },
-  "yaml" : "type: instance\nname: \"Matrix\"\nisBasedOn: \"https://example.org/templates/matrix\"\nchildren:\n  value:\n    id: \"http://purl.obolibrary.org/obo/DOID_530\"\n    prefLabel: \"eyelid disease\"\n",
+  "yaml" : "type: instance\nname: \"Matrix\"\nisBasedOn: \"https://example.org/templates/matrix\"\nchildren:\n  value:\n    id: \"http://purl.obolibrary.org/obo/DOID_530\"\n",
   "jsonFromYaml" : {
     "@id" : null,
     "schema:name" : "Matrix",
     "schema:description" : "",
     "value" : {
-      "@id" : "http://purl.obolibrary.org/obo/DOID_530",
-      "skos:prefLabel" : "eyelid disease"
+      "@id" : "http://purl.obolibrary.org/obo/DOID_530"
     },
     "@context" : {
       "rdfs" : "http://www.w3.org/2000/01/rdf-schema#",
@@ -6279,14 +6262,13 @@
     "pav:lastUpdatedOn" : null,
     "oslc:modifiedBy" : null
   },
-  "compactYaml" : "type: instance\nname: \"Matrix\"\nisBasedOn: \"https://example.org/templates/matrix\"\nchildren:\n  value:\n    id: \"http://purl.obolibrary.org/obo/DOID_530\"\n    prefLabel: \"eyelid disease\"\n",
+  "compactYaml" : "type: instance\nname: \"Matrix\"\nisBasedOn: \"https://example.org/templates/matrix\"\nchildren:\n  value:\n    id: \"http://purl.obolibrary.org/obo/DOID_530\"\n",
   "jsonFromCompactYaml" : {
     "@id" : null,
     "schema:name" : "Matrix",
     "schema:description" : "",
     "value" : {
-      "@id" : "http://purl.obolibrary.org/obo/DOID_530",
-      "skos:prefLabel" : "eyelid disease"
+      "@id" : "http://purl.obolibrary.org/obo/DOID_530"
     },
     "@context" : {
       "rdfs" : "http://www.w3.org/2000/01/rdf-schema#",
@@ -6396,7 +6378,7 @@
     "pav:lastUpdatedOn" : null,
     "oslc:modifiedBy" : null
   },
-  "yaml" : "type: instance\nname: \"Matrix\"\nisBasedOn: \"https://example.org/templates/matrix\"\nchildren:\n  element:\n    children:\n      value:\n        id: \"http://purl.obolibrary.org/obo/DOID_530\"\n        prefLabel: \"eyelid disease\"\n",
+  "yaml" : "type: instance\nname: \"Matrix\"\nisBasedOn: \"https://example.org/templates/matrix\"\nchildren:\n  element:\n    children:\n      value:\n        id: \"http://purl.obolibrary.org/obo/DOID_530\"\n",
   "jsonFromYaml" : {
     "@id" : null,
     "schema:name" : "Matrix",
@@ -6404,8 +6386,7 @@
     "element" : {
       "@id" : null,
       "value" : {
-        "@id" : "http://purl.obolibrary.org/obo/DOID_530",
-        "skos:prefLabel" : "eyelid disease"
+        "@id" : "http://purl.obolibrary.org/obo/DOID_530"
       },
       "@context" : { }
     },
@@ -6453,7 +6434,7 @@
     "pav:lastUpdatedOn" : null,
     "oslc:modifiedBy" : null
   },
-  "compactYaml" : "type: instance\nname: \"Matrix\"\nisBasedOn: \"https://example.org/templates/matrix\"\nchildren:\n  element:\n    children:\n      value:\n        id: \"http://purl.obolibrary.org/obo/DOID_530\"\n        prefLabel: \"eyelid disease\"\n",
+  "compactYaml" : "type: instance\nname: \"Matrix\"\nisBasedOn: \"https://example.org/templates/matrix\"\nchildren:\n  element:\n    children:\n      value:\n        id: \"http://purl.obolibrary.org/obo/DOID_530\"\n",
   "jsonFromCompactYaml" : {
     "@id" : null,
     "schema:name" : "Matrix",
@@ -6461,8 +6442,7 @@
     "element" : {
       "@id" : null,
       "value" : {
-        "@id" : "http://purl.obolibrary.org/obo/DOID_530",
-        "skos:prefLabel" : "eyelid disease"
+        "@id" : "http://purl.obolibrary.org/obo/DOID_530"
       },
       "@context" : { }
     },
@@ -6573,17 +6553,15 @@
     "pav:lastUpdatedOn" : null,
     "oslc:modifiedBy" : null
   },
-  "yaml" : "type: instance\nname: \"Matrix\"\nisBasedOn: \"https://example.org/templates/matrix\"\nchildren:\n  value:\n    - id: \"http://purl.obolibrary.org/obo/DOID_530\"\n      prefLabel: \"eyelid disease\"\n    - id: \"http://purl.obolibrary.org/obo/DOID_530\"\n      prefLabel: \"eyelid disease\"\n",
+  "yaml" : "type: instance\nname: \"Matrix\"\nisBasedOn: \"https://example.org/templates/matrix\"\nchildren:\n  value:\n    - id: \"http://purl.obolibrary.org/obo/DOID_530\"\n    - id: \"http://purl.obolibrary.org/obo/DOID_530\"\n",
   "jsonFromYaml" : {
     "@id" : null,
     "schema:name" : "Matrix",
     "schema:description" : "",
     "value" : [ {
-      "@id" : "http://purl.obolibrary.org/obo/DOID_530",
-      "skos:prefLabel" : "eyelid disease"
+      "@id" : "http://purl.obolibrary.org/obo/DOID_530"
     }, {
-      "@id" : "http://purl.obolibrary.org/obo/DOID_530",
-      "skos:prefLabel" : "eyelid disease"
+      "@id" : "http://purl.obolibrary.org/obo/DOID_530"
     } ],
     "@context" : {
       "rdfs" : "http://www.w3.org/2000/01/rdf-schema#",
@@ -6629,17 +6607,15 @@
     "pav:lastUpdatedOn" : null,
     "oslc:modifiedBy" : null
   },
-  "compactYaml" : "type: instance\nname: \"Matrix\"\nisBasedOn: \"https://example.org/templates/matrix\"\nchildren:\n  value:\n    - id: \"http://purl.obolibrary.org/obo/DOID_530\"\n      prefLabel: \"eyelid disease\"\n    - id: \"http://purl.obolibrary.org/obo/DOID_530\"\n      prefLabel: \"eyelid disease\"\n",
+  "compactYaml" : "type: instance\nname: \"Matrix\"\nisBasedOn: \"https://example.org/templates/matrix\"\nchildren:\n  value:\n    - id: \"http://purl.obolibrary.org/obo/DOID_530\"\n    - id: \"http://purl.obolibrary.org/obo/DOID_530\"\n",
   "jsonFromCompactYaml" : {
     "@id" : null,
     "schema:name" : "Matrix",
     "schema:description" : "",
     "value" : [ {
-      "@id" : "http://purl.obolibrary.org/obo/DOID_530",
-      "skos:prefLabel" : "eyelid disease"
+      "@id" : "http://purl.obolibrary.org/obo/DOID_530"
     }, {
-      "@id" : "http://purl.obolibrary.org/obo/DOID_530",
-      "skos:prefLabel" : "eyelid disease"
+      "@id" : "http://purl.obolibrary.org/obo/DOID_530"
     } ],
     "@context" : {
       "rdfs" : "http://www.w3.org/2000/01/rdf-schema#",
@@ -6747,15 +6723,14 @@
     "pav:lastUpdatedOn" : null,
     "oslc:modifiedBy" : null
   },
-  "yaml" : "type: instance\nname: \"Matrix\"\nisBasedOn: \"https://example.org/templates/matrix\"\nchildren:\n  value:\n    id: \"http://purl.obolibrary.org/obo/DOID_530\"\n    label: \"eyelid disease\"\n    prefLabel: \"eyelid disease\"\n",
+  "yaml" : "type: instance\nname: \"Matrix\"\nisBasedOn: \"https://example.org/templates/matrix\"\nchildren:\n  value:\n    id: \"http://purl.obolibrary.org/obo/DOID_530\"\n    label: \"eyelid disease\"\n",
   "jsonFromYaml" : {
     "@id" : null,
     "schema:name" : "Matrix",
     "schema:description" : "",
     "value" : {
       "@id" : "http://purl.obolibrary.org/obo/DOID_530",
-      "rdfs:label" : "eyelid disease",
-      "skos:prefLabel" : "eyelid disease"
+      "rdfs:label" : "eyelid disease"
     },
     "@context" : {
       "rdfs" : "http://www.w3.org/2000/01/rdf-schema#",
@@ -6801,15 +6776,14 @@
     "pav:lastUpdatedOn" : null,
     "oslc:modifiedBy" : null
   },
-  "compactYaml" : "type: instance\nname: \"Matrix\"\nisBasedOn: \"https://example.org/templates/matrix\"\nchildren:\n  value:\n    id: \"http://purl.obolibrary.org/obo/DOID_530\"\n    label: \"eyelid disease\"\n    prefLabel: \"eyelid disease\"\n",
+  "compactYaml" : "type: instance\nname: \"Matrix\"\nisBasedOn: \"https://example.org/templates/matrix\"\nchildren:\n  value:\n    id: \"http://purl.obolibrary.org/obo/DOID_530\"\n    label: \"eyelid disease\"\n",
   "jsonFromCompactYaml" : {
     "@id" : null,
     "schema:name" : "Matrix",
     "schema:description" : "",
     "value" : {
       "@id" : "http://purl.obolibrary.org/obo/DOID_530",
-      "rdfs:label" : "eyelid disease",
-      "skos:prefLabel" : "eyelid disease"
+      "rdfs:label" : "eyelid disease"
     },
     "@context" : {
       "rdfs" : "http://www.w3.org/2000/01/rdf-schema#",
@@ -6921,7 +6895,7 @@
     "pav:lastUpdatedOn" : null,
     "oslc:modifiedBy" : null
   },
-  "yaml" : "type: instance\nname: \"Matrix\"\nisBasedOn: \"https://example.org/templates/matrix\"\nchildren:\n  element:\n    children:\n      value:\n        id: \"http://purl.obolibrary.org/obo/DOID_530\"\n        label: \"eyelid disease\"\n        prefLabel: \"eyelid disease\"\n",
+  "yaml" : "type: instance\nname: \"Matrix\"\nisBasedOn: \"https://example.org/templates/matrix\"\nchildren:\n  element:\n    children:\n      value:\n        id: \"http://purl.obolibrary.org/obo/DOID_530\"\n        label: \"eyelid disease\"\n",
   "jsonFromYaml" : {
     "@id" : null,
     "schema:name" : "Matrix",
@@ -6930,8 +6904,7 @@
       "@id" : null,
       "value" : {
         "@id" : "http://purl.obolibrary.org/obo/DOID_530",
-        "rdfs:label" : "eyelid disease",
-        "skos:prefLabel" : "eyelid disease"
+        "rdfs:label" : "eyelid disease"
       },
       "@context" : { }
     },
@@ -6979,7 +6952,7 @@
     "pav:lastUpdatedOn" : null,
     "oslc:modifiedBy" : null
   },
-  "compactYaml" : "type: instance\nname: \"Matrix\"\nisBasedOn: \"https://example.org/templates/matrix\"\nchildren:\n  element:\n    children:\n      value:\n        id: \"http://purl.obolibrary.org/obo/DOID_530\"\n        label: \"eyelid disease\"\n        prefLabel: \"eyelid disease\"\n",
+  "compactYaml" : "type: instance\nname: \"Matrix\"\nisBasedOn: \"https://example.org/templates/matrix\"\nchildren:\n  element:\n    children:\n      value:\n        id: \"http://purl.obolibrary.org/obo/DOID_530\"\n        label: \"eyelid disease\"\n",
   "jsonFromCompactYaml" : {
     "@id" : null,
     "schema:name" : "Matrix",
@@ -6988,8 +6961,7 @@
       "@id" : null,
       "value" : {
         "@id" : "http://purl.obolibrary.org/obo/DOID_530",
-        "rdfs:label" : "eyelid disease",
-        "skos:prefLabel" : "eyelid disease"
+        "rdfs:label" : "eyelid disease"
       },
       "@context" : { }
     },
@@ -7103,19 +7075,17 @@
     "pav:lastUpdatedOn" : null,
     "oslc:modifiedBy" : null
   },
-  "yaml" : "type: instance\nname: \"Matrix\"\nisBasedOn: \"https://example.org/templates/matrix\"\nchildren:\n  value:\n    - id: \"http://purl.obolibrary.org/obo/DOID_530\"\n      label: \"eyelid disease\"\n      prefLabel: \"eyelid disease\"\n    - id: \"http://purl.obolibrary.org/obo/DOID_530\"\n      label: \"eyelid disease\"\n      prefLabel: \"eyelid disease\"\n",
+  "yaml" : "type: instance\nname: \"Matrix\"\nisBasedOn: \"https://example.org/templates/matrix\"\nchildren:\n  value:\n    - id: \"http://purl.obolibrary.org/obo/DOID_530\"\n      label: \"eyelid disease\"\n    - id: \"http://purl.obolibrary.org/obo/DOID_530\"\n      label: \"eyelid disease\"\n",
   "jsonFromYaml" : {
     "@id" : null,
     "schema:name" : "Matrix",
     "schema:description" : "",
     "value" : [ {
       "@id" : "http://purl.obolibrary.org/obo/DOID_530",
-      "rdfs:label" : "eyelid disease",
-      "skos:prefLabel" : "eyelid disease"
+      "rdfs:label" : "eyelid disease"
     }, {
       "@id" : "http://purl.obolibrary.org/obo/DOID_530",
-      "rdfs:label" : "eyelid disease",
-      "skos:prefLabel" : "eyelid disease"
+      "rdfs:label" : "eyelid disease"
     } ],
     "@context" : {
       "rdfs" : "http://www.w3.org/2000/01/rdf-schema#",
@@ -7161,19 +7131,17 @@
     "pav:lastUpdatedOn" : null,
     "oslc:modifiedBy" : null
   },
-  "compactYaml" : "type: instance\nname: \"Matrix\"\nisBasedOn: \"https://example.org/templates/matrix\"\nchildren:\n  value:\n    - id: \"http://purl.obolibrary.org/obo/DOID_530\"\n      label: \"eyelid disease\"\n      prefLabel: \"eyelid disease\"\n    - id: \"http://purl.obolibrary.org/obo/DOID_530\"\n      label: \"eyelid disease\"\n      prefLabel: \"eyelid disease\"\n",
+  "compactYaml" : "type: instance\nname: \"Matrix\"\nisBasedOn: \"https://example.org/templates/matrix\"\nchildren:\n  value:\n    - id: \"http://purl.obolibrary.org/obo/DOID_530\"\n      label: \"eyelid disease\"\n    - id: \"http://purl.obolibrary.org/obo/DOID_530\"\n      label: \"eyelid disease\"\n",
   "jsonFromCompactYaml" : {
     "@id" : null,
     "schema:name" : "Matrix",
     "schema:description" : "",
     "value" : [ {
       "@id" : "http://purl.obolibrary.org/obo/DOID_530",
-      "rdfs:label" : "eyelid disease",
-      "skos:prefLabel" : "eyelid disease"
+      "rdfs:label" : "eyelid disease"
     }, {
       "@id" : "http://purl.obolibrary.org/obo/DOID_530",
-      "rdfs:label" : "eyelid disease",
-      "skos:prefLabel" : "eyelid disease"
+      "rdfs:label" : "eyelid disease"
     } ],
     "@context" : {
       "rdfs" : "http://www.w3.org/2000/01/rdf-schema#",
@@ -7817,7 +7785,7 @@
     "pav:lastUpdatedOn" : null,
     "oslc:modifiedBy" : null
   },
-  "yaml" : "type: instance\nname: \"Matrix\"\nisBasedOn: \"https://example.org/templates/matrix\"\nchildren:\n  value:\n    id: \"http://purl.obolibrary.org/obo/DOID_530\"\n    label: \"eyelid disease\"\n    notation: \"DOID:530\"\n    prefLabel: \"eyelid disease\"\n",
+  "yaml" : "type: instance\nname: \"Matrix\"\nisBasedOn: \"https://example.org/templates/matrix\"\nchildren:\n  value:\n    id: \"http://purl.obolibrary.org/obo/DOID_530\"\n    label: \"eyelid disease\"\n    notation: \"DOID:530\"\n",
   "jsonFromYaml" : {
     "@id" : null,
     "schema:name" : "Matrix",
@@ -7825,8 +7793,7 @@
     "value" : {
       "@id" : "http://purl.obolibrary.org/obo/DOID_530",
       "rdfs:label" : "eyelid disease",
-      "skos:notation" : "DOID:530",
-      "skos:prefLabel" : "eyelid disease"
+      "skos:notation" : "DOID:530"
     },
     "@context" : {
       "rdfs" : "http://www.w3.org/2000/01/rdf-schema#",
@@ -7872,7 +7839,7 @@
     "pav:lastUpdatedOn" : null,
     "oslc:modifiedBy" : null
   },
-  "compactYaml" : "type: instance\nname: \"Matrix\"\nisBasedOn: \"https://example.org/templates/matrix\"\nchildren:\n  value:\n    id: \"http://purl.obolibrary.org/obo/DOID_530\"\n    label: \"eyelid disease\"\n    notation: \"DOID:530\"\n    prefLabel: \"eyelid disease\"\n",
+  "compactYaml" : "type: instance\nname: \"Matrix\"\nisBasedOn: \"https://example.org/templates/matrix\"\nchildren:\n  value:\n    id: \"http://purl.obolibrary.org/obo/DOID_530\"\n    label: \"eyelid disease\"\n    notation: \"DOID:530\"\n",
   "jsonFromCompactYaml" : {
     "@id" : null,
     "schema:name" : "Matrix",
@@ -7880,8 +7847,7 @@
     "value" : {
       "@id" : "http://purl.obolibrary.org/obo/DOID_530",
       "rdfs:label" : "eyelid disease",
-      "skos:notation" : "DOID:530",
-      "skos:prefLabel" : "eyelid disease"
+      "skos:notation" : "DOID:530"
     },
     "@context" : {
       "rdfs" : "http://www.w3.org/2000/01/rdf-schema#",
@@ -7995,7 +7961,7 @@
     "pav:lastUpdatedOn" : null,
     "oslc:modifiedBy" : null
   },
-  "yaml" : "type: instance\nname: \"Matrix\"\nisBasedOn: \"https://example.org/templates/matrix\"\nchildren:\n  element:\n    children:\n      value:\n        id: \"http://purl.obolibrary.org/obo/DOID_530\"\n        label: \"eyelid disease\"\n        notation: \"DOID:530\"\n        prefLabel: \"eyelid disease\"\n",
+  "yaml" : "type: instance\nname: \"Matrix\"\nisBasedOn: \"https://example.org/templates/matrix\"\nchildren:\n  element:\n    children:\n      value:\n        id: \"http://purl.obolibrary.org/obo/DOID_530\"\n        label: \"eyelid disease\"\n        notation: \"DOID:530\"\n",
   "jsonFromYaml" : {
     "@id" : null,
     "schema:name" : "Matrix",
@@ -8005,8 +7971,7 @@
       "value" : {
         "@id" : "http://purl.obolibrary.org/obo/DOID_530",
         "rdfs:label" : "eyelid disease",
-        "skos:notation" : "DOID:530",
-        "skos:prefLabel" : "eyelid disease"
+        "skos:notation" : "DOID:530"
       },
       "@context" : { }
     },
@@ -8054,7 +8019,7 @@
     "pav:lastUpdatedOn" : null,
     "oslc:modifiedBy" : null
   },
-  "compactYaml" : "type: instance\nname: \"Matrix\"\nisBasedOn: \"https://example.org/templates/matrix\"\nchildren:\n  element:\n    children:\n      value:\n        id: \"http://purl.obolibrary.org/obo/DOID_530\"\n        label: \"eyelid disease\"\n        notation: \"DOID:530\"\n        prefLabel: \"eyelid disease\"\n",
+  "compactYaml" : "type: instance\nname: \"Matrix\"\nisBasedOn: \"https://example.org/templates/matrix\"\nchildren:\n  element:\n    children:\n      value:\n        id: \"http://purl.obolibrary.org/obo/DOID_530\"\n        label: \"eyelid disease\"\n        notation: \"DOID:530\"\n",
   "jsonFromCompactYaml" : {
     "@id" : null,
     "schema:name" : "Matrix",
@@ -8064,8 +8029,7 @@
       "value" : {
         "@id" : "http://purl.obolibrary.org/obo/DOID_530",
         "rdfs:label" : "eyelid disease",
-        "skos:notation" : "DOID:530",
-        "skos:prefLabel" : "eyelid disease"
+        "skos:notation" : "DOID:530"
       },
       "@context" : { }
     },
@@ -8182,7 +8146,7 @@
     "pav:lastUpdatedOn" : null,
     "oslc:modifiedBy" : null
   },
-  "yaml" : "type: instance\nname: \"Matrix\"\nisBasedOn: \"https://example.org/templates/matrix\"\nchildren:\n  value:\n    - id: \"http://purl.obolibrary.org/obo/DOID_530\"\n      label: \"eyelid disease\"\n      notation: \"DOID:530\"\n      prefLabel: \"eyelid disease\"\n    - id: \"http://purl.obolibrary.org/obo/DOID_530\"\n      label: \"eyelid disease\"\n      notation: \"DOID:530\"\n      prefLabel: \"eyelid disease\"\n",
+  "yaml" : "type: instance\nname: \"Matrix\"\nisBasedOn: \"https://example.org/templates/matrix\"\nchildren:\n  value:\n    - id: \"http://purl.obolibrary.org/obo/DOID_530\"\n      label: \"eyelid disease\"\n      notation: \"DOID:530\"\n    - id: \"http://purl.obolibrary.org/obo/DOID_530\"\n      label: \"eyelid disease\"\n      notation: \"DOID:530\"\n",
   "jsonFromYaml" : {
     "@id" : null,
     "schema:name" : "Matrix",
@@ -8190,13 +8154,11 @@
     "value" : [ {
       "@id" : "http://purl.obolibrary.org/obo/DOID_530",
       "rdfs:label" : "eyelid disease",
-      "skos:notation" : "DOID:530",
-      "skos:prefLabel" : "eyelid disease"
+      "skos:notation" : "DOID:530"
     }, {
       "@id" : "http://purl.obolibrary.org/obo/DOID_530",
       "rdfs:label" : "eyelid disease",
-      "skos:notation" : "DOID:530",
-      "skos:prefLabel" : "eyelid disease"
+      "skos:notation" : "DOID:530"
     } ],
     "@context" : {
       "rdfs" : "http://www.w3.org/2000/01/rdf-schema#",
@@ -8242,7 +8204,7 @@
     "pav:lastUpdatedOn" : null,
     "oslc:modifiedBy" : null
   },
-  "compactYaml" : "type: instance\nname: \"Matrix\"\nisBasedOn: \"https://example.org/templates/matrix\"\nchildren:\n  value:\n    - id: \"http://purl.obolibrary.org/obo/DOID_530\"\n      label: \"eyelid disease\"\n      notation: \"DOID:530\"\n      prefLabel: \"eyelid disease\"\n    - id: \"http://purl.obolibrary.org/obo/DOID_530\"\n      label: \"eyelid disease\"\n      notation: \"DOID:530\"\n      prefLabel: \"eyelid disease\"\n",
+  "compactYaml" : "type: instance\nname: \"Matrix\"\nisBasedOn: \"https://example.org/templates/matrix\"\nchildren:\n  value:\n    - id: \"http://purl.obolibrary.org/obo/DOID_530\"\n      label: \"eyelid disease\"\n      notation: \"DOID:530\"\n    - id: \"http://purl.obolibrary.org/obo/DOID_530\"\n      label: \"eyelid disease\"\n      notation: \"DOID:530\"\n",
   "jsonFromCompactYaml" : {
     "@id" : null,
     "schema:name" : "Matrix",
@@ -8250,13 +8212,11 @@
     "value" : [ {
       "@id" : "http://purl.obolibrary.org/obo/DOID_530",
       "rdfs:label" : "eyelid disease",
-      "skos:notation" : "DOID:530",
-      "skos:prefLabel" : "eyelid disease"
+      "skos:notation" : "DOID:530"
     }, {
       "@id" : "http://purl.obolibrary.org/obo/DOID_530",
       "rdfs:label" : "eyelid disease",
-      "skos:notation" : "DOID:530",
-      "skos:prefLabel" : "eyelid disease"
+      "skos:notation" : "DOID:530"
     } ],
     "@context" : {
       "rdfs" : "http://www.w3.org/2000/01/rdf-schema#",
@@ -8366,7 +8326,7 @@
     "pav:lastUpdatedOn" : null,
     "oslc:modifiedBy" : null
   },
-  "yaml" : "type: instance\nname: \"Matrix\"\nisBasedOn: \"https://example.org/templates/matrix\"\nchildren:\n  value:\n    instanceType: \"http://example.org/types/Disease\"\n    id: \"http://purl.obolibrary.org/obo/DOID_530\"\n    label: \"eyelid disease\"\n    prefLabel: \"eyelid disease\"\n",
+  "yaml" : "type: instance\nname: \"Matrix\"\nisBasedOn: \"https://example.org/templates/matrix\"\nchildren:\n  value:\n    instanceType: \"http://example.org/types/Disease\"\n    id: \"http://purl.obolibrary.org/obo/DOID_530\"\n    label: \"eyelid disease\"\n",
   "jsonFromYaml" : {
     "@id" : null,
     "schema:name" : "Matrix",
@@ -8374,8 +8334,7 @@
     "value" : {
       "@id" : "http://purl.obolibrary.org/obo/DOID_530",
       "rdfs:label" : "eyelid disease",
-      "@type" : "http://example.org/types/Disease",
-      "skos:prefLabel" : "eyelid disease"
+      "@type" : "http://example.org/types/Disease"
     },
     "@context" : {
       "rdfs" : "http://www.w3.org/2000/01/rdf-schema#",
@@ -8421,7 +8380,7 @@
     "pav:lastUpdatedOn" : null,
     "oslc:modifiedBy" : null
   },
-  "compactYaml" : "type: instance\nname: \"Matrix\"\nisBasedOn: \"https://example.org/templates/matrix\"\nchildren:\n  value:\n    instanceType: \"http://example.org/types/Disease\"\n    id: \"http://purl.obolibrary.org/obo/DOID_530\"\n    label: \"eyelid disease\"\n    prefLabel: \"eyelid disease\"\n",
+  "compactYaml" : "type: instance\nname: \"Matrix\"\nisBasedOn: \"https://example.org/templates/matrix\"\nchildren:\n  value:\n    instanceType: \"http://example.org/types/Disease\"\n    id: \"http://purl.obolibrary.org/obo/DOID_530\"\n    label: \"eyelid disease\"\n",
   "jsonFromCompactYaml" : {
     "@id" : null,
     "schema:name" : "Matrix",
@@ -8429,8 +8388,7 @@
     "value" : {
       "@id" : "http://purl.obolibrary.org/obo/DOID_530",
       "rdfs:label" : "eyelid disease",
-      "@type" : "http://example.org/types/Disease",
-      "skos:prefLabel" : "eyelid disease"
+      "@type" : "http://example.org/types/Disease"
     },
     "@context" : {
       "rdfs" : "http://www.w3.org/2000/01/rdf-schema#",
@@ -8544,7 +8502,7 @@
     "pav:lastUpdatedOn" : null,
     "oslc:modifiedBy" : null
   },
-  "yaml" : "type: instance\nname: \"Matrix\"\nisBasedOn: \"https://example.org/templates/matrix\"\nchildren:\n  element:\n    children:\n      value:\n        instanceType: \"http://example.org/types/Disease\"\n        id: \"http://purl.obolibrary.org/obo/DOID_530\"\n        label: \"eyelid disease\"\n        prefLabel: \"eyelid disease\"\n",
+  "yaml" : "type: instance\nname: \"Matrix\"\nisBasedOn: \"https://example.org/templates/matrix\"\nchildren:\n  element:\n    children:\n      value:\n        instanceType: \"http://example.org/types/Disease\"\n        id: \"http://purl.obolibrary.org/obo/DOID_530\"\n        label: \"eyelid disease\"\n",
   "jsonFromYaml" : {
     "@id" : null,
     "schema:name" : "Matrix",
@@ -8554,8 +8512,7 @@
       "value" : {
         "@id" : "http://purl.obolibrary.org/obo/DOID_530",
         "rdfs:label" : "eyelid disease",
-        "@type" : "http://example.org/types/Disease",
-        "skos:prefLabel" : "eyelid disease"
+        "@type" : "http://example.org/types/Disease"
       },
       "@context" : { }
     },
@@ -8603,7 +8560,7 @@
     "pav:lastUpdatedOn" : null,
     "oslc:modifiedBy" : null
   },
-  "compactYaml" : "type: instance\nname: \"Matrix\"\nisBasedOn: \"https://example.org/templates/matrix\"\nchildren:\n  element:\n    children:\n      value:\n        instanceType: \"http://example.org/types/Disease\"\n        id: \"http://purl.obolibrary.org/obo/DOID_530\"\n        label: \"eyelid disease\"\n        prefLabel: \"eyelid disease\"\n",
+  "compactYaml" : "type: instance\nname: \"Matrix\"\nisBasedOn: \"https://example.org/templates/matrix\"\nchildren:\n  element:\n    children:\n      value:\n        instanceType: \"http://example.org/types/Disease\"\n        id: \"http://purl.obolibrary.org/obo/DOID_530\"\n        label: \"eyelid disease\"\n",
   "jsonFromCompactYaml" : {
     "@id" : null,
     "schema:name" : "Matrix",
@@ -8613,8 +8570,7 @@
       "value" : {
         "@id" : "http://purl.obolibrary.org/obo/DOID_530",
         "rdfs:label" : "eyelid disease",
-        "@type" : "http://example.org/types/Disease",
-        "skos:prefLabel" : "eyelid disease"
+        "@type" : "http://example.org/types/Disease"
       },
       "@context" : { }
     },
@@ -8731,7 +8687,7 @@
     "pav:lastUpdatedOn" : null,
     "oslc:modifiedBy" : null
   },
-  "yaml" : "type: instance\nname: \"Matrix\"\nisBasedOn: \"https://example.org/templates/matrix\"\nchildren:\n  value:\n    - instanceType: \"http://example.org/types/Disease\"\n      id: \"http://purl.obolibrary.org/obo/DOID_530\"\n      label: \"eyelid disease\"\n      prefLabel: \"eyelid disease\"\n    - instanceType: \"http://example.org/types/Disease\"\n      id: \"http://purl.obolibrary.org/obo/DOID_530\"\n      label: \"eyelid disease\"\n      prefLabel: \"eyelid disease\"\n",
+  "yaml" : "type: instance\nname: \"Matrix\"\nisBasedOn: \"https://example.org/templates/matrix\"\nchildren:\n  value:\n    - instanceType: \"http://example.org/types/Disease\"\n      id: \"http://purl.obolibrary.org/obo/DOID_530\"\n      label: \"eyelid disease\"\n    - instanceType: \"http://example.org/types/Disease\"\n      id: \"http://purl.obolibrary.org/obo/DOID_530\"\n      label: \"eyelid disease\"\n",
   "jsonFromYaml" : {
     "@id" : null,
     "schema:name" : "Matrix",
@@ -8739,13 +8695,11 @@
     "value" : [ {
       "@id" : "http://purl.obolibrary.org/obo/DOID_530",
       "rdfs:label" : "eyelid disease",
-      "@type" : "http://example.org/types/Disease",
-      "skos:prefLabel" : "eyelid disease"
+      "@type" : "http://example.org/types/Disease"
     }, {
       "@id" : "http://purl.obolibrary.org/obo/DOID_530",
       "rdfs:label" : "eyelid disease",
-      "@type" : "http://example.org/types/Disease",
-      "skos:prefLabel" : "eyelid disease"
+      "@type" : "http://example.org/types/Disease"
     } ],
     "@context" : {
       "rdfs" : "http://www.w3.org/2000/01/rdf-schema#",
@@ -8791,7 +8745,7 @@
     "pav:lastUpdatedOn" : null,
     "oslc:modifiedBy" : null
   },
-  "compactYaml" : "type: instance\nname: \"Matrix\"\nisBasedOn: \"https://example.org/templates/matrix\"\nchildren:\n  value:\n    - instanceType: \"http://example.org/types/Disease\"\n      id: \"http://purl.obolibrary.org/obo/DOID_530\"\n      label: \"eyelid disease\"\n      prefLabel: \"eyelid disease\"\n    - instanceType: \"http://example.org/types/Disease\"\n      id: \"http://purl.obolibrary.org/obo/DOID_530\"\n      label: \"eyelid disease\"\n      prefLabel: \"eyelid disease\"\n",
+  "compactYaml" : "type: instance\nname: \"Matrix\"\nisBasedOn: \"https://example.org/templates/matrix\"\nchildren:\n  value:\n    - instanceType: \"http://example.org/types/Disease\"\n      id: \"http://purl.obolibrary.org/obo/DOID_530\"\n      label: \"eyelid disease\"\n    - instanceType: \"http://example.org/types/Disease\"\n      id: \"http://purl.obolibrary.org/obo/DOID_530\"\n      label: \"eyelid disease\"\n",
   "jsonFromCompactYaml" : {
     "@id" : null,
     "schema:name" : "Matrix",
@@ -8799,13 +8753,11 @@
     "value" : [ {
       "@id" : "http://purl.obolibrary.org/obo/DOID_530",
       "rdfs:label" : "eyelid disease",
-      "@type" : "http://example.org/types/Disease",
-      "skos:prefLabel" : "eyelid disease"
+      "@type" : "http://example.org/types/Disease"
     }, {
       "@id" : "http://purl.obolibrary.org/obo/DOID_530",
       "rdfs:label" : "eyelid disease",
-      "@type" : "http://example.org/types/Disease",
-      "skos:prefLabel" : "eyelid disease"
+      "@type" : "http://example.org/types/Disease"
     } ],
     "@context" : {
       "rdfs" : "http://www.w3.org/2000/01/rdf-schema#",
@@ -9415,14 +9367,13 @@
     "pav:lastUpdatedOn" : null,
     "oslc:modifiedBy" : null
   },
-  "yaml" : "type: instance\nname: \"Matrix\"\nisBasedOn: \"https://example.org/templates/matrix\"\nchildren:\n  value:\n    label: \"eyelid disease\"\n    prefLabel: \"eyelid disease\"\n",
+  "yaml" : "type: instance\nname: \"Matrix\"\nisBasedOn: \"https://example.org/templates/matrix\"\nchildren:\n  value:\n    label: \"eyelid disease\"\n",
   "jsonFromYaml" : {
     "@id" : null,
     "schema:name" : "Matrix",
     "schema:description" : "",
     "value" : {
-      "rdfs:label" : "eyelid disease",
-      "skos:prefLabel" : "eyelid disease"
+      "rdfs:label" : "eyelid disease"
     },
     "@context" : {
       "rdfs" : "http://www.w3.org/2000/01/rdf-schema#",
@@ -9468,14 +9419,13 @@
     "pav:lastUpdatedOn" : null,
     "oslc:modifiedBy" : null
   },
-  "compactYaml" : "type: instance\nname: \"Matrix\"\nisBasedOn: \"https://example.org/templates/matrix\"\nchildren:\n  value:\n    label: \"eyelid disease\"\n    prefLabel: \"eyelid disease\"\n",
+  "compactYaml" : "type: instance\nname: \"Matrix\"\nisBasedOn: \"https://example.org/templates/matrix\"\nchildren:\n  value:\n    label: \"eyelid disease\"\n",
   "jsonFromCompactYaml" : {
     "@id" : null,
     "schema:name" : "Matrix",
     "schema:description" : "",
     "value" : {
-      "rdfs:label" : "eyelid disease",
-      "skos:prefLabel" : "eyelid disease"
+      "rdfs:label" : "eyelid disease"
     },
     "@context" : {
       "rdfs" : "http://www.w3.org/2000/01/rdf-schema#",
@@ -9585,7 +9535,7 @@
     "pav:lastUpdatedOn" : null,
     "oslc:modifiedBy" : null
   },
-  "yaml" : "type: instance\nname: \"Matrix\"\nisBasedOn: \"https://example.org/templates/matrix\"\nchildren:\n  element:\n    children:\n      value:\n        label: \"eyelid disease\"\n        prefLabel: \"eyelid disease\"\n",
+  "yaml" : "type: instance\nname: \"Matrix\"\nisBasedOn: \"https://example.org/templates/matrix\"\nchildren:\n  element:\n    children:\n      value:\n        label: \"eyelid disease\"\n",
   "jsonFromYaml" : {
     "@id" : null,
     "schema:name" : "Matrix",
@@ -9593,8 +9543,7 @@
     "element" : {
       "@id" : null,
       "value" : {
-        "rdfs:label" : "eyelid disease",
-        "skos:prefLabel" : "eyelid disease"
+        "rdfs:label" : "eyelid disease"
       },
       "@context" : { }
     },
@@ -9642,7 +9591,7 @@
     "pav:lastUpdatedOn" : null,
     "oslc:modifiedBy" : null
   },
-  "compactYaml" : "type: instance\nname: \"Matrix\"\nisBasedOn: \"https://example.org/templates/matrix\"\nchildren:\n  element:\n    children:\n      value:\n        label: \"eyelid disease\"\n        prefLabel: \"eyelid disease\"\n",
+  "compactYaml" : "type: instance\nname: \"Matrix\"\nisBasedOn: \"https://example.org/templates/matrix\"\nchildren:\n  element:\n    children:\n      value:\n        label: \"eyelid disease\"\n",
   "jsonFromCompactYaml" : {
     "@id" : null,
     "schema:name" : "Matrix",
@@ -9650,8 +9599,7 @@
     "element" : {
       "@id" : null,
       "value" : {
-        "rdfs:label" : "eyelid disease",
-        "skos:prefLabel" : "eyelid disease"
+        "rdfs:label" : "eyelid disease"
       },
       "@context" : { }
     },
@@ -9762,17 +9710,15 @@
     "pav:lastUpdatedOn" : null,
     "oslc:modifiedBy" : null
   },
-  "yaml" : "type: instance\nname: \"Matrix\"\nisBasedOn: \"https://example.org/templates/matrix\"\nchildren:\n  value:\n    - label: \"eyelid disease\"\n      prefLabel: \"eyelid disease\"\n    - label: \"eyelid disease\"\n      prefLabel: \"eyelid disease\"\n",
+  "yaml" : "type: instance\nname: \"Matrix\"\nisBasedOn: \"https://example.org/templates/matrix\"\nchildren:\n  value:\n    - label: \"eyelid disease\"\n    - label: \"eyelid disease\"\n",
   "jsonFromYaml" : {
     "@id" : null,
     "schema:name" : "Matrix",
     "schema:description" : "",
     "value" : [ {
-      "rdfs:label" : "eyelid disease",
-      "skos:prefLabel" : "eyelid disease"
+      "rdfs:label" : "eyelid disease"
     }, {
-      "rdfs:label" : "eyelid disease",
-      "skos:prefLabel" : "eyelid disease"
+      "rdfs:label" : "eyelid disease"
     } ],
     "@context" : {
       "rdfs" : "http://www.w3.org/2000/01/rdf-schema#",
@@ -9818,17 +9764,15 @@
     "pav:lastUpdatedOn" : null,
     "oslc:modifiedBy" : null
   },
-  "compactYaml" : "type: instance\nname: \"Matrix\"\nisBasedOn: \"https://example.org/templates/matrix\"\nchildren:\n  value:\n    - label: \"eyelid disease\"\n      prefLabel: \"eyelid disease\"\n    - label: \"eyelid disease\"\n      prefLabel: \"eyelid disease\"\n",
+  "compactYaml" : "type: instance\nname: \"Matrix\"\nisBasedOn: \"https://example.org/templates/matrix\"\nchildren:\n  value:\n    - label: \"eyelid disease\"\n    - label: \"eyelid disease\"\n",
   "jsonFromCompactYaml" : {
     "@id" : null,
     "schema:name" : "Matrix",
     "schema:description" : "",
     "value" : [ {
-      "rdfs:label" : "eyelid disease",
-      "skos:prefLabel" : "eyelid disease"
+      "rdfs:label" : "eyelid disease"
     }, {
-      "rdfs:label" : "eyelid disease",
-      "skos:prefLabel" : "eyelid disease"
+      "rdfs:label" : "eyelid disease"
     } ],
     "@context" : {
       "rdfs" : "http://www.w3.org/2000/01/rdf-schema#",
@@ -13001,14 +12945,11 @@
     "pav:lastUpdatedOn" : null,
     "oslc:modifiedBy" : null
   },
-  "yaml" : "type: instance\nname: \"Matrix\"\nisBasedOn: \"https://example.org/templates/matrix\"\nchildren:\n  value:\n    prefLabel: \"eyelid disease\"\n",
+  "yaml" : "type: instance\nname: \"Matrix\"\nisBasedOn: \"https://example.org/templates/matrix\"\n",
   "jsonFromYaml" : {
     "@id" : null,
     "schema:name" : "Matrix",
     "schema:description" : "",
-    "value" : {
-      "skos:prefLabel" : "eyelid disease"
-    },
     "@context" : {
       "rdfs" : "http://www.w3.org/2000/01/rdf-schema#",
       "xsd" : "http://www.w3.org/2001/XMLSchema#",
@@ -13053,14 +12994,11 @@
     "pav:lastUpdatedOn" : null,
     "oslc:modifiedBy" : null
   },
-  "compactYaml" : "type: instance\nname: \"Matrix\"\nisBasedOn: \"https://example.org/templates/matrix\"\nchildren:\n  value:\n    prefLabel: \"eyelid disease\"\n",
+  "compactYaml" : "type: instance\nname: \"Matrix\"\nisBasedOn: \"https://example.org/templates/matrix\"\n",
   "jsonFromCompactYaml" : {
     "@id" : null,
     "schema:name" : "Matrix",
     "schema:description" : "",
-    "value" : {
-      "skos:prefLabel" : "eyelid disease"
-    },
     "@context" : {
       "rdfs" : "http://www.w3.org/2000/01/rdf-schema#",
       "xsd" : "http://www.w3.org/2001/XMLSchema#",
@@ -13167,18 +13105,11 @@
     "pav:lastUpdatedOn" : null,
     "oslc:modifiedBy" : null
   },
-  "yaml" : "type: instance\nname: \"Matrix\"\nisBasedOn: \"https://example.org/templates/matrix\"\nchildren:\n  element:\n    children:\n      value:\n        prefLabel: \"eyelid disease\"\n",
+  "yaml" : "type: instance\nname: \"Matrix\"\nisBasedOn: \"https://example.org/templates/matrix\"\n",
   "jsonFromYaml" : {
     "@id" : null,
     "schema:name" : "Matrix",
     "schema:description" : "",
-    "element" : {
-      "@id" : null,
-      "value" : {
-        "skos:prefLabel" : "eyelid disease"
-      },
-      "@context" : { }
-    },
     "@context" : {
       "rdfs" : "http://www.w3.org/2000/01/rdf-schema#",
       "xsd" : "http://www.w3.org/2001/XMLSchema#",
@@ -13223,18 +13154,11 @@
     "pav:lastUpdatedOn" : null,
     "oslc:modifiedBy" : null
   },
-  "compactYaml" : "type: instance\nname: \"Matrix\"\nisBasedOn: \"https://example.org/templates/matrix\"\nchildren:\n  element:\n    children:\n      value:\n        prefLabel: \"eyelid disease\"\n",
+  "compactYaml" : "type: instance\nname: \"Matrix\"\nisBasedOn: \"https://example.org/templates/matrix\"\n",
   "jsonFromCompactYaml" : {
     "@id" : null,
     "schema:name" : "Matrix",
     "schema:description" : "",
-    "element" : {
-      "@id" : null,
-      "value" : {
-        "skos:prefLabel" : "eyelid disease"
-      },
-      "@context" : { }
-    },
     "@context" : {
       "rdfs" : "http://www.w3.org/2000/01/rdf-schema#",
       "xsd" : "http://www.w3.org/2001/XMLSchema#",
@@ -13339,16 +13263,11 @@
     "pav:lastUpdatedOn" : null,
     "oslc:modifiedBy" : null
   },
-  "yaml" : "type: instance\nname: \"Matrix\"\nisBasedOn: \"https://example.org/templates/matrix\"\nchildren:\n  value:\n    - prefLabel: \"eyelid disease\"\n    - prefLabel: \"eyelid disease\"\n",
+  "yaml" : "type: instance\nname: \"Matrix\"\nisBasedOn: \"https://example.org/templates/matrix\"\n",
   "jsonFromYaml" : {
     "@id" : null,
     "schema:name" : "Matrix",
     "schema:description" : "",
-    "value" : [ {
-      "skos:prefLabel" : "eyelid disease"
-    }, {
-      "skos:prefLabel" : "eyelid disease"
-    } ],
     "@context" : {
       "rdfs" : "http://www.w3.org/2000/01/rdf-schema#",
       "xsd" : "http://www.w3.org/2001/XMLSchema#",
@@ -13393,16 +13312,11 @@
     "pav:lastUpdatedOn" : null,
     "oslc:modifiedBy" : null
   },
-  "compactYaml" : "type: instance\nname: \"Matrix\"\nisBasedOn: \"https://example.org/templates/matrix\"\nchildren:\n  value:\n    - prefLabel: \"eyelid disease\"\n    - prefLabel: \"eyelid disease\"\n",
+  "compactYaml" : "type: instance\nname: \"Matrix\"\nisBasedOn: \"https://example.org/templates/matrix\"\n",
   "jsonFromCompactYaml" : {
     "@id" : null,
     "schema:name" : "Matrix",
     "schema:description" : "",
-    "value" : [ {
-      "skos:prefLabel" : "eyelid disease"
-    }, {
-      "skos:prefLabel" : "eyelid disease"
-    } ],
     "@context" : {
       "rdfs" : "http://www.w3.org/2000/01/rdf-schema#",
       "xsd" : "http://www.w3.org/2001/XMLSchema#",

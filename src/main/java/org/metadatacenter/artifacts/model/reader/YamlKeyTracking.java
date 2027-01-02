@@ -119,28 +119,29 @@ final class YamlKeyTracking
     requireUsed(root, "/");
   }
 
-  // Paths follow the reader's own: a child is at its parent's path and its key, without the
-  // children: level, and a list entry adds its index.
+  // Paths follow the reader's own. A schema's child is found by its key, and any other list entry by its index.
   private static void requireUsed(Object node, String path)
   {
     if (node instanceof Tracked tracked) {
       for (Map.Entry<String, Object> entry : untracked(() -> new ArrayList<>(tracked.entrySet()))) {
         String key = entry.getKey();
         if (!tracked.used.contains(key))
-          throw new ArtifactParseException("unknown key; it is not part of this artifact's YAML form", key, path);
+          throw new ArtifactParseException("Unknown key \"" + key + "\"; it is not part of this artifact's YAML form",
+            key, path);
         Object value = entry.getValue();
-        if (key.equals(CHILDREN) && value instanceof Tracked children)
-          untracked(() -> children.forEach((name, child) -> requireUsed(child, below(path, name))));
-        else if (key.equals(CHILDREN) && value instanceof List<?> children)
-          for (Object child : children)
-            requireUsed(child, below(path, untracked(() -> child instanceof Tracked named
-              && named.get(KEY) instanceof String name ? name : CHILDREN)));
+        if (key.equals(CHILDREN) && value instanceof List<?> children)
+          for (int i = 0; i < children.size(); i++) {
+            Object child = children.get(i);
+            String index = String.valueOf(i);
+            requireUsed(child, below(below(path, CHILDREN), untracked(() -> child instanceof Tracked named
+              && named.get(KEY) instanceof String name ? name : index)));
+          }
         else
           requireUsed(value, below(path, key));
       }
     } else if (node instanceof List<?> list) {
       for (int i = 0; i < list.size(); i++)
-        requireUsed(list.get(i), path + "[" + i + "]");
+        requireUsed(list.get(i), below(path, String.valueOf(i)));
     }
   }
 

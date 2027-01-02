@@ -82,7 +82,7 @@ public class RecordInvariantsTest
       "Visits", "multiInstanceElementInstances", "Extra", "attributeValueFieldInstanceGroups",
       "Colour", "attribute-value group Extra").entrySet())
       assertEquals("child instance " + child.getKey() + " in " + child.getValue()
-          + " of TemplateInstanceArtifactRecord is not declared in childKeys",
+          + " of template instance artifact is not declared in childKeys",
         refusal(rebuilt((Record) instance(), "childKeys", childKeysWithout(child.getKey()))), child.getKey());
   }
 

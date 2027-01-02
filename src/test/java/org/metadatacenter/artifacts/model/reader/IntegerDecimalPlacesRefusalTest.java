@@ -61,7 +61,7 @@ public class IntegerDecimalPlacesRefusalTest
     field.put("datatype", "xsd:long");
     Exception refusal = assertThrows(RuntimeException.class,
       () -> new YamlArtifactReader().readTemplateSchemaArtifact(template));
-    assertEquals(REFUSAL, rootCause(refusal).getMessage());
+    assertEquals("An integer datatype cannot have decimal places at /children/Weight", refusal.getMessage());
   }
 
   private static Throwable rootCause(Throwable thrown)

@@ -4854,11 +4854,11 @@
       }
     }, {
       "input" : "prefLabel",
-      "expected" : "refused",
+      "expected" : "accepted",
       "java" : {
-        "validator" : "refused",
-        "json" : "refused",
-        "yaml" : "refused"
+        "validator" : "accepted",
+        "json" : "accepted",
+        "yaml" : "accepted"
       }
     }, {
       "input" : "language",
@@ -5340,11 +5340,11 @@
       }
     }, {
       "input" : "prefLabel",
-      "expected" : "refused",
+      "expected" : "accepted",
       "java" : {
-        "validator" : "refused",
-        "json" : "refused",
-        "yaml" : "refused"
+        "validator" : "accepted",
+        "json" : "accepted",
+        "yaml" : "accepted"
       }
     }, {
       "input" : "language",
@@ -5818,11 +5818,11 @@
       }
     }, {
       "input" : "prefLabel",
-      "expected" : "refused",
+      "expected" : "accepted",
       "java" : {
-        "validator" : "refused",
-        "json" : "refused",
-        "yaml" : "refused"
+        "validator" : "accepted",
+        "json" : "accepted",
+        "yaml" : "accepted"
       }
     }, {
       "input" : "language",

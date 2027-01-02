@@ -55,7 +55,6 @@ public final class YamlValueConstraintReader
   private static final Set<String> METADATA_KEYS = Set.of(NAME, DESCRIPTION, IDENTIFIER, LANGUAGE, STATUS, VERSION,
     PREVIOUS_VERSION, DERIVED_FROM, CREATED_BY, CREATED_ON, MODIFIED_BY, MODIFIED_ON, PREF_LABEL, ALT_LABEL,
     ANNOTATIONS);
-  private static final Set<String> REJECTED_TYPE_ALIASES = Set.of("value-domain", "valueDomain");
 
   private final boolean isCompact;
 
@@ -77,10 +76,6 @@ public final class YamlValueConstraintReader
     Object type = source.get(TYPE);
     if (!(type instanceof String typeName))
       throw new ArtifactParseException("No value constraint type; should be " + ValueConstraintModel.TYPE, TYPE, path);
-    if (REJECTED_TYPE_ALIASES.contains(typeName))
-      throw new ValueConstraintParseException(ValueConstraintFailure.REJECTED_ALIAS,
-        "\"" + typeName + "\" is not part of the value-constraint grammar; should be " + ValueConstraintModel.TYPE,
-        TYPE, path);
     if (!typeName.equals(ValueConstraintModel.TYPE))
       throw new ArtifactParseException("invalid artifact type " + typeName + "; should be " + ValueConstraintModel.TYPE,
         TYPE, path);

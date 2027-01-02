@@ -93,7 +93,7 @@ public class YamlUnknownKeyTest
   private static void assertRefused(String key, String path, Executable read)
   {
     ArtifactParseException refused = assertThrows(ArtifactParseException.class, read::run);
-    assertTrue(refused.getParseErrorMessage().startsWith("unknown key"), refused.getMessage());
+    assertTrue(refused.getParseErrorMessage().startsWith("Unknown key"), refused.getMessage());
     assertEquals(key, refused.getFieldKey(), refused.getMessage());
     assertEquals(path, refused.getPath(), refused.getMessage());
   }
@@ -126,20 +126,20 @@ public class YamlUnknownKeyTest
 
   @Test public void aMisspelledKeyOfAChildsConfigurationIsRefusedWhereItIs() throws Exception
   {
-    assertRefused("requird", "/Title/configuration", () -> template(TEMPLATE.replace("required: true",
+    assertRefused("requird", "/children/Title/configuration", () -> template(TEMPLATE.replace("required: true",
       "requird: true")));
   }
 
   @Test public void aMisspelledKeyOfAChildInsideAnElementIsRefusedWhereItIs() throws Exception
   {
-    assertRefused("labl", "/Block/Inner", () -> template(TEMPLATE.replace("name: \"Inner\"\n",
+    assertRefused("labl", "/children/Block/children/Inner", () -> template(TEMPLATE.replace("name: \"Inner\"\n",
       "name: \"Inner\"\n        labl: \"x\"\n")));
   }
 
   @Test public void aKeyOfAnotherFieldTypeIsRefusedWhereItIs() throws Exception
   {
     // A unit is a numeric field's. Read on a text field, it would be dropped.
-    assertRefused("unit", "/Block/Inner", () -> template(TEMPLATE.replace("name: \"Inner\"\n",
+    assertRefused("unit", "/children/Block/children/Inner", () -> template(TEMPLATE.replace("name: \"Inner\"\n",
       "name: \"Inner\"\n        unit: \"cm\"\n")));
   }
 
@@ -152,12 +152,12 @@ public class YamlUnknownKeyTest
     for (String type : List.of("checkbox-field" + options, "multi-select-list-field" + options, "attribute-value-field"))
       for (boolean multiple : List.of(true, false)) {
         String yaml = child + type + "\n    configuration: {minItems: 0, multiple: " + multiple + "}\n";
-        assertRefused("multiple", "/F/configuration",
+        assertRefused("multiple", "/children/F/configuration",
           () -> compact.readTemplateSchemaArtifact(ArtifactSourceParser.yaml(yaml)));
         compact.readTemplateSchemaArtifact(ArtifactSourceParser.yaml(yaml.replace(", multiple: " + multiple, "")));
       }
     // A static field holds no answer, so it maps to no property.
-    assertRefused("propertyIri", "/F/configuration", () -> compact.readTemplateSchemaArtifact(ArtifactSourceParser.yaml(
+    assertRefused("propertyIri", "/children/F/configuration", () -> compact.readTemplateSchemaArtifact(ArtifactSourceParser.yaml(
       child + "static-section-break\n    configuration: {propertyIri: \"https://example.org/p\"}\n")));
   }
 
@@ -178,7 +178,7 @@ public class YamlUnknownKeyTest
     ArtifactParseException refused = assertThrows(ArtifactParseException.class,
       () -> instance(typed.replace("element-instance", "instance")));
     assertEquals("type", refused.getFieldKey());
-    assertEquals("/Block", refused.getPath());
+    assertEquals("/children/Block", refused.getPath());
   }
 
   @Test public void aChoiceOptionIsALabelAndASelection() throws Exception
@@ -186,7 +186,7 @@ public class YamlUnknownKeyTest
     String radio = TEMPLATE.replace("type: text-field\n    name: \"Title\"",
       "type: radio-field\n    name: \"Title\"\n    values:\n      - label: \"a\"");
     assertTrue(template(radio).getFieldSchemaArtifact("Title").valueConstraints().isPresent());
-    assertRefused("type", "/Title/values[0]", () -> template(radio.replace("- label: \"a\"", "- label: \"a\"\n        type: class")));
+    assertRefused("type", "/children/Title/values/0", () -> template(radio.replace("- label: \"a\"", "- label: \"a\"\n        type: class")));
   }
 
   @Test public void aFieldsSettingsStatedForAnElementAreRefused() throws Exception
@@ -195,7 +195,7 @@ public class YamlUnknownKeyTest
       "recommended")) {
       String stated = TEMPLATE.replace("      propertyIri: \"https://example.org/properties/block\"\n",
         "      propertyIri: \"https://example.org/properties/block\"\n      " + setting + ": true\n");
-      assertRefused(setting, "/Block/configuration", () -> template(stated));
+      assertRefused(setting, "/children/Block/configuration", () -> template(stated));
     }
   }
 
@@ -219,7 +219,7 @@ public class YamlUnknownKeyTest
   {
     ArtifactParseException refused = assertThrows(ArtifactParseException.class,
       () -> template(TEMPLATE.replaceFirst("(key: \"Title\"[\\s\\S]*?modelVersion: )\\S+", "$11.0.0")));
-    assertEquals("/Title", refused.getPath(), refused.getMessage());
+    assertEquals("/children/Title", refused.getPath(), refused.getMessage());
     assertTrue(refused.getParseErrorMessage().startsWith("Expecting model version"), refused.getMessage());
   }
 
@@ -230,15 +230,15 @@ public class YamlUnknownKeyTest
 
   @Test public void aMisspelledKeyOfAFieldValueIsRefusedWhereItIs() throws Exception
   {
-    assertRefused("labl", "/Title", () -> instance(INSTANCE.replace("value: \"A title\"\n",
+    assertRefused("labl", "/children/Title", () -> instance(INSTANCE.replace("value: \"A title\"\n",
       "value: \"A title\"\n    labl: \"x\"\n")));
   }
 
   @Test public void aMisspelledKeyInsideAnAttributeIsRefusedWhereItIs() throws Exception
   {
-    assertRefused("valu", "/Extra/Colour", () -> instance(INSTANCE.replace("value: \"red\"",
+    assertRefused("valu", "/children/Extra/Colour", () -> instance(INSTANCE.replace("value: \"red\"",
       "valu: \"red\"")));
-    assertRefused("valu", "/Block/More/Weight", () -> instance(INSTANCE.replace("value: \"3\"",
+    assertRefused("valu", "/children/Block/children/More/Weight", () -> instance(INSTANCE.replace("value: \"3\"",
       "valu: \"3\"")));
   }
 
@@ -250,34 +250,31 @@ public class YamlUnknownKeyTest
 
   @Test public void aScalarBesideAnElementsChildrenIsRefused() throws Exception
   {
-    assertRefused("labl", "/Block", () -> instance(INSTANCE.replace("    children:\n",
+    assertRefused("labl", "/children/Block", () -> instance(INSTANCE.replace("    children:\n",
       "    labl: \"x\"\n    children:\n")));
   }
 
-  @Test public void aGroupBesideChildrenIsRefusedWithThePlaceForGroups() throws Exception
+  @Test public void aGroupBesideChildrenIsRefused() throws Exception
   {
     String group = "%sMore:\n%s  Weight:\n%s    value: \"3\"\n";
-    assertGroupMisplaced("/", () -> instance(INSTANCE + group.formatted("", "", "")));
-    assertGroupMisplaced("/Block", () -> instance(INSTANCE.replace("    children:\n",
+    assertRefused("More", "/", () -> instance(INSTANCE + group.formatted("", "", "")));
+    assertRefused("More", "/children/Block", () -> instance(INSTANCE.replace("    children:\n",
       group.formatted("    ", "    ", "    ") + "    children:\n")));
-    assertGroupMisplaced("/", () -> reader.readElementInstanceArtifact(
+    assertRefused("More", "/", () -> reader.readElementInstanceArtifact(
       ArtifactSourceParser.yaml("type: element-instance\n" + group.formatted("", "", ""))));
-  }
-
-  private static void assertGroupMisplaced(String path, Executable read)
-  {
-    assertRefused("More", path, read);
-    assertTrue(Objects.requireNonNull(assertThrows(ArtifactParseException.class, read::run).getMessage())
-      .contains("an attribute-value group is written under children"));
   }
 
   /** Each key an answer or an element occurrence can have makes its mapping one of those, and never a group. */
   @ParameterizedTest
-  @ValueSource(strings = {"value", "id", "label", "notation", "prefLabel", "language", "datatype", "instanceType",
+  @ValueSource(strings = {"value", "id", "label", "notation", "language", "datatype", "instanceType",
     "vocabulary", "type", "children", "annotations"})
   public void anAttributeMayNotTakeAKeyOfAnAnswerOrAnElement(String name) throws Exception
   {
-    assertThrows(RuntimeException.class, () -> instance(INSTANCE.replace("Colour:", name + ":")));
+    ArtifactParseException refused = assertThrows(ArtifactParseException.class,
+      () -> instance(INSTANCE.replace("Colour:", name + ":")));
+    assertEquals("\"" + name + "\" is a reserved name (annotations, children, datatype, id, instanceType, label, "
+      + "language, notation, type, value, vocabulary) and cannot name an attribute at /children/Extra/" + name,
+      refused.getMessage());
     assertThrows(IllegalArgumentException.class, () -> TemplateInstanceArtifact.builder().withAttributeValueFieldGroup(
       "Extra", new LinkedHashMap<>(Map.of(name, TextFieldInstance.builder().withValue("red").build()))));
     String capitalized = name.substring(0, 1).toUpperCase(Locale.ROOT) + name.substring(1);
@@ -313,12 +310,12 @@ public class YamlUnknownKeyTest
     String answer = "value: \"A title\"";
     String group = "  Extra:\n    Colour:\n      value: \"red\"\n";
     // A misspelled answer key leaves a group whose attribute is not a mapping.
-    assertMalformed("valeu", "/Title", "Expected a mapping for the attribute valeu", answer, "valeu: \"A title\"");
-    assertMalformed("type", "/Title", "Invalid type", answer, answer + "\n    type: \"text-field\"");
+    assertMalformed("valeu", "/children/Title", "Expected a mapping for the attribute valeu", answer, "valeu: \"A title\"");
+    assertMalformed("type", "/children/Title", "Invalid type", answer, answer + "\n    type: \"text-field\"");
     // A list holds answers or element occurrences, and a group is neither.
-    assertMalformed("Extra", "/Extra[0]", "A list holds answers or element occurrences", group,
+    assertMalformed("0", "/children/Extra", "A list holds answers or element occurrences", group,
       "  Extra:\n  - Colour:\n      value: \"red\"\n");
-    assertMalformed("Extra", "/Extra[1]", "A list holds answers or element occurrences", group,
+    assertMalformed("1", "/children/Extra", "A list holds answers or element occurrences", group,
       "  Extra:\n  - value: \"red\"\n  - Colour:\n      value: \"red\"\n");
   }
 

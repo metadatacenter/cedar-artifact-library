@@ -99,7 +99,7 @@ final class InstanceArtifactInvariants
     for (String childKey : childKeys) {
       ParentSchemaArtifactInvariants.requireVisibleChildName(self, childKey);
       if (ReservedNames.isReservedName(childKey))
-        throw new IllegalStateException("child name \"" + childKey + "\" in " + self.getClass().getSimpleName()
+        throw new IllegalStateException("child name \"" + childKey + "\" in " + ValidationHelper.kindOf(self)
           + " is reserved for CEDAR instance metadata");
     }
 
@@ -124,7 +124,7 @@ final class InstanceArtifactInvariants
 
     for (String childKey : childKeys)
       if (!accountedFor.contains(childKey))
-        throw new IllegalStateException("childKey " + childKey + " in " + self.getClass().getSimpleName()
+        throw new IllegalStateException("childKey " + childKey + " in " + ValidationHelper.kindOf(self)
           + " has no corresponding child instance");
 
     validateAttributeValueNames(self, singleInstanceFieldInstances, multiInstanceFieldInstances,
@@ -150,14 +150,14 @@ final class InstanceArtifactInvariants
       for (String name : group.getValue().keySet()) {
         if (ReservedNames.isReservedAttributeName(name))
           throw new IllegalStateException("attribute-value name " + name + " in " + group.getKey()
-            + " of " + self.getClass().getSimpleName() + " is reserved for instance metadata");
+            + " of " + ValidationHelper.kindOf(self) + " is reserved for instance metadata");
         if (siblingNames.contains(name))
           throw new IllegalStateException("attribute-value name " + name + " in " + group.getKey()
-            + " of " + self.getClass().getSimpleName() + " collides with another child in the same object");
+            + " of " + ValidationHelper.kindOf(self) + " collides with another child in the same object");
         String firstGroup = firstGroupForName.putIfAbsent(name, group.getKey());
         if (firstGroup != null)
           throw new IllegalStateException("attribute-value name " + name + " in " + group.getKey()
-            + " of " + self.getClass().getSimpleName() + " is already used by attribute-value field " + firstGroup);
+            + " of " + ValidationHelper.kindOf(self) + " is already used by attribute-value field " + firstGroup);
       }
     }
   }
@@ -168,6 +168,6 @@ final class InstanceArtifactInvariants
     for (String key : mapKeys)
       if (!declaredChildKeys.contains(key))
         throw new IllegalStateException("child instance " + key + " in " + mapName + " of "
-          + self.getClass().getSimpleName() + " is not declared in childKeys");
+          + ValidationHelper.kindOf(self) + " is not declared in childKeys");
   }
 }

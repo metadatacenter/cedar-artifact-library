@@ -324,7 +324,7 @@ public class YamlArtifactReaderNegativePathsTest
 
     ArtifactParseException thrown = assertThrows(ArtifactParseException.class,
       () -> reader.readFieldSchemaArtifact(field));
-    assertEquals("Expecting non-empty string value", thrown.getParseErrorMessage());
+    assertEquals("Expected a nonempty string", thrown.getParseErrorMessage());
   }
 
   @Test public void aBlankVersionIdIsRefusedAsAParseError()
@@ -355,19 +355,18 @@ public class YamlArtifactReaderNegativePathsTest
     String field = "    - value: b\n";
     String stub = "    - type: element-instance\n";
     Map<String, String> cases = new LinkedHashMap<>();
-    cases.put("children:\n  R:\n" + element + field, "/R[1]");
-    cases.put("children:\n  R:\n" + field + element, "/R[1]");
-    cases.put("children:\n  R:\n" + field + stub, "/R[1]");
-    cases.put("children:\n  R:\n" + element + stub + field, "/R[2]");
+    cases.put("children:\n  R:\n" + element + field, "/children/R/1");
+    cases.put("children:\n  R:\n" + field + element, "/children/R/1");
+    cases.put("children:\n  R:\n" + field + stub, "/children/R/1");
+    cases.put("children:\n  R:\n" + element + stub + field, "/children/R/2");
     cases.put("children:\n  E:\n    children:\n      R:\n        - value: b\n"
-      + "        - children:\n            f:\n              value: a\n", "/E/R[1]");
+      + "        - children:\n            f:\n              value: a\n", "/children/E/children/R/1");
 
     for (Map.Entry<String, String> mixed : cases.entrySet()) {
       ArtifactParseException thrown = refusalOf(mixed.getKey());
       assertEquals("A repeated child mixes element and field entries", thrown.getParseErrorMessage(),
         mixed.getKey());
-      assertEquals("R", thrown.getFieldKey(), mixed.getKey());
-      assertTrue(thrown.getPath().endsWith(mixed.getValue()), thrown.getMessage());
+      assertEquals(mixed.getValue(), thrown.getPath() + "/" + thrown.getFieldKey(), mixed.getKey());
     }
 
     // A list of one kind still reads, the stub among elements included.
@@ -383,16 +382,16 @@ public class YamlArtifactReaderNegativePathsTest
   {
     // Each entry is checked before any is cast, so a later one cannot throw ClassCastException.
     Map<String, String> cases = new LinkedHashMap<>();
-    cases.put("children:\n  R:\n    - value: b\n    - plain\n", "/R[1]");
-    cases.put("children:\n  R:\n    - children:\n        f:\n          value: a\n    - 5\n", "/R[1]");
-    cases.put("children:\n  R:\n    - value: a\n    - value: b\n    - [c]\n", "/R[2]");
-    cases.put("children:\n  R:\n    - plain\n    - value: b\n", "/R[0]");
+    cases.put("children:\n  R:\n    - value: b\n    - plain\n", "/children/R/1 a string");
+    cases.put("children:\n  R:\n    - children:\n        f:\n          value: a\n    - 5\n", "/children/R/1 a number");
+    cases.put("children:\n  R:\n    - value: a\n    - value: b\n    - [c]\n", "/children/R/2 a list");
+    cases.put("children:\n  R:\n    - plain\n    - value: b\n", "/children/R/0 a string");
 
     for (Map.Entry<String, String> entry : cases.entrySet()) {
       ArtifactParseException thrown = refusalOf(entry.getKey());
-      assertEquals("Expected map entries in multi-instance list", thrown.getParseErrorMessage(), entry.getKey());
-      assertEquals("R", thrown.getFieldKey(), entry.getKey());
-      assertTrue(thrown.getPath().endsWith(entry.getValue()), thrown.getMessage());
+      String[] expected = entry.getValue().split(" ", 2);
+      assertEquals("Expected a mapping, not " + expected[1], thrown.getParseErrorMessage(), entry.getKey());
+      assertEquals(expected[0], thrown.getPath() + "/" + thrown.getFieldKey(), entry.getKey());
     }
   }
 
@@ -525,7 +524,7 @@ public class YamlArtifactReaderNegativePathsTest
         () -> readTermFieldYaml(yaml, child, compact), label);
       assertEquals(c[3], thrown.getParseErrorMessage(), label);
       assertEquals(c[1], thrown.getFieldKey(), label);
-      assertTrue(thrown.getPath().endsWith(child ? "/Disease" : "/"), label + ": " + thrown.getMessage());
+      assertEquals((child ? "/children/Disease" : "") + "/actions/0", thrown.getPath(), label);
     }
   }
 
@@ -615,7 +614,8 @@ public class YamlArtifactReaderNegativePathsTest
       assertEquals("Invalid value constraint type \"" + c[1] + "\"; should be ontology, term or branch",
         thrown.getParseErrorMessage(), label);
       assertEquals("type", thrown.getFieldKey(), label);
-      assertTrue(thrown.getPath().endsWith(child ? "/Disease" : "/"), label + ": " + thrown.getMessage());
+      assertEquals((child ? "/children/Disease" : "") + "/values/" + List.of("ontology", "term", "branch").indexOf(c[0]),
+        thrown.getPath(), label);
     }
   }
 
@@ -687,8 +687,8 @@ public class YamlArtifactReaderNegativePathsTest
     String nested = "  - key: e\n    type: element\n    name: E\n    children:\n";
     for (String type : List.of("template", "element")) {
       String root = "type: " + type + "\nname: T\nchildren:\n";
-      assertDuplicateKey("/a", type, root + child + child);
-      assertDuplicateKey("/e/a", type, root + nested + ("    " + child).repeat(2));
+      assertDuplicateKey("/children/a", type, root + child + child);
+      assertDuplicateKey("/children/e/children/a", type, root + nested + ("    " + child).repeat(2));
     }
   }
 
@@ -712,7 +712,7 @@ public class YamlArtifactReaderNegativePathsTest
     assertEquals("/", thrown.getPath());
     thrown = refusalOf("children:\n  e:\n    children:\n      G: {value: x}\n    G:\n      colour: {value: red}\n");
     assertEquals("G", thrown.getFieldKey());
-    assertEquals("/e", thrown.getPath());
+    assertEquals("/children/e", thrown.getPath());
   }
 
   @Test public void anEmptyLanguageIsRefusedWhereverItAppears() throws Exception
@@ -721,7 +721,7 @@ public class YamlArtifactReaderNegativePathsTest
     for (String yaml : List.of("type: template\nname: T\nlanguage: \"\"\n",
       "type: template\nname: T\nchildren:\n  - {key: a, type: text-field, name: A, language: \"\"}\n")) {
       LinkedHashMap<String, Object> source = ArtifactSourceParser.yaml(yaml);
-      assertLanguageRefused(yaml.contains("key:") ? "/a" : "/",
+      assertLanguageRefused(yaml.contains("key:") ? "/children/a" : "/",
         assertThrows(ArtifactParseException.class, () -> compact.readTemplateSchemaArtifact(source)));
     }
     LinkedHashMap<String, Object> element = ArtifactSourceParser.yaml("type: element\nname: E\nlanguage: \"\"\n");
@@ -730,7 +730,7 @@ public class YamlArtifactReaderNegativePathsTest
       "type: value-constraint\nname: C\nlanguage: \"\"\ndatatype: xsd:string\n");
     assertLanguageRefused("/",
       assertThrows(ArtifactParseException.class, () -> new YamlValueConstraintReader(true).readValueConstraintArtifact(constraint)));
-    assertLanguageRefused("/a", refusalOf("children:\n  a: {value: x, language: \"\"}\n"));
+    assertLanguageRefused("/children/a", refusalOf("children:\n  a: {value: x, language: \"\"}\n"));
   }
 
   private static void assertLanguageRefused(String path, ArtifactParseException thrown)
@@ -751,8 +751,9 @@ public class YamlArtifactReaderNegativePathsTest
     refusals.forEach((answer, key) -> {
       for (String at : List.of("children:\n  a: " + answer + "\n", "children:\n  a: {value: x}\n  G:\n    b: " + answer + "\n")) {
         ArtifactParseException thrown = refusalOf(at);
-        assertEquals(key, thrown.getFieldKey(), at);
-        assertEquals(at.contains("G:") ? "/G/b" : "/a", thrown.getPath(), at);
+        // An attribute takes no IRI, which is refused before anything stated beside one.
+        assertEquals(at.contains("G:") && answer.contains("id:") ? "id" : key, thrown.getFieldKey(), at);
+        assertEquals(at.contains("G:") ? "/children/G/b" : "/children/a", thrown.getPath(), at);
       }
     });
   }

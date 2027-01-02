@@ -339,8 +339,9 @@ as provenance. Its default is `CEDAR`. A stored Value with a vocabulary identity
 system or release needs review before YAML export. Keep `valueSets` absent or empty.
 
 `vocabulary.iri` identifies the vocabulary, `vocabulary.serviceUri` is the ontology
-service address and `vocabulary.version` selects a release. Instance answers keep
-`sourceVersion` and artifacts keep their own `version`.
+service address and `vocabulary.version` selects a release. An answer in YAML states where its
+term came from under the same keys, `system`, `iri` and `version`, which JSON writes as
+`sourceSystem`, `sourceIri` and `sourceVersion`. An artifact keeps its own `version`.
 Temporal and duration granularities use `fractional-second` in YAML and `decimalSecond` in JSON.
 
 The following field combines ontology, branch and term constraints.

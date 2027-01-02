@@ -28,8 +28,6 @@ public enum ValueConstraintFailure
   INVALID_RULE("invalid-rule"),
   /** An unknown entry type, or an intersection nested in another, which this model does not evaluate. */
   UNSUPPORTED_OPERATOR("unsupported-operator"),
-  /** An experimental spelling that the agreed grammar replaces. */
-  REJECTED_ALIAS("rejected-alias"),
   /** A bound field whose effective rules are not present, rendered or projected without its dependency. */
   UNRESOLVED_REFERENCE("unresolved-reference"),
   /** A dependency that the supplied resolver does not hold. Missing and hidden dependencies look the same. */

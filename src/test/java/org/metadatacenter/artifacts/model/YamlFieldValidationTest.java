@@ -81,7 +81,7 @@ class YamlFieldValidationTest
           values: [{label: A, selected: true}, {label: B, selected: true}]
       """);
     var error = assertThrows(ArtifactParseException.class, () -> new YamlArtifactReader(true).readTemplateSchemaArtifact(doc));
-    assertEquals("/F", error.getPath());
+    assertEquals("/children/F", error.getPath());
     assertEquals("A single-choice field can select only one option", error.getParseErrorMessage());
   }
 

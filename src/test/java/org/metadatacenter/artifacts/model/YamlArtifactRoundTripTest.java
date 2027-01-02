@@ -121,7 +121,7 @@ public class YamlArtifactRoundTripTest
       String stated = yaml + "configuration:\n  " + bound + "\n";
       ArtifactParseException refused = assertThrows(ArtifactParseException.class,
         () -> yamlArtifactReader.readFieldSchemaArtifact(ArtifactSourceParser.yaml(stated)), stated);
-      assertTrue(refused.getParseErrorMessage().startsWith("unknown key"), refused.getMessage());
+      assertTrue(refused.getParseErrorMessage().startsWith("Unknown key"), refused.getMessage());
     }
   }
 
@@ -691,9 +691,10 @@ public class YamlArtifactRoundTripTest
     children.put("attributes", attributes);
     instance.put("children", children);
 
-    IllegalArgumentException ex = assertThrows(IllegalArgumentException.class,
+    ArtifactParseException ex = assertThrows(ArtifactParseException.class,
       () -> yamlArtifactReader.readTemplateInstanceArtifact(instance));
-    assertTrue(requireNonNull(ex.getMessage()).contains("already present"));
+    assertTrue(ex.getParseErrorMessage().contains("already present"));
+    assertEquals("/children/attributes", ex.getPath());
   }
 
   @Test public void testRoundTripElementInstanceWithAttributeValueFieldGroup()

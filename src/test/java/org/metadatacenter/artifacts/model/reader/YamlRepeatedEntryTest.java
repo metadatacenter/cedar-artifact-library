@@ -56,7 +56,7 @@ class YamlRepeatedEntryTest
       () -> new YamlValueConstraintReader(true).readValueConstraintArtifact(yaml(source)));
     assertEquals(ValueConstraintFailure.INVALID_RULE, refusal.failure());
     assertEquals(path + "/" + repeat, refusal.path());
-    assertEquals("invalid-rule: this entry repeats an earlier one at " + path + "/" + repeat, refusal.getMessage());
+    assertEquals("this entry repeats an earlier one at " + path + "/" + repeat, refusal.getMessage());
   }
 
   private static void assertRead(String entries)

@@ -4,6 +4,7 @@ import com.fasterxml.jackson.databind.JsonNode;
 import com.fasterxml.jackson.databind.ObjectMapper;
 import com.fasterxml.jackson.databind.node.ArrayNode;
 import com.fasterxml.jackson.databind.node.ObjectNode;
+import org.jspecify.annotations.Nullable;
 import org.junit.jupiter.api.Test;
 import org.metadatacenter.artifacts.model.core.TemplateInstanceArtifact;
 import org.metadatacenter.artifacts.model.reader.JsonArtifactReader;
@@ -27,13 +28,11 @@ import static org.junit.jupiter.api.Assertions.assertTrue;
  *
  * <p>A value node is a literal ({@code @value}), an IRI ({@code @id}) or a label alone, with any of
  * the keys that qualify it: a datatype or a list of types, a language, a label, a notation and a
- * preferred label. Each
- * library decided for itself which of those a node may carry, and they disagreed. TypeScript threw on
- * a controlled term carrying both {@code rdfs:label} and {@code skos:prefLabel}, the form the YAML
- * specification documents, and dropped a preferred label from a literal. Java reads and writes both.
+ * preferred label.
  *
- * <p>The expectation is that a node survives exactly: read from JSON and written back, and written as
- * YAML, read and written as JSON again. The fixture records what Java writes at each step, so the
+ * <p>The expectation is that a node read from JSON and written back survives exactly. Written as YAML,
+ * read and written as JSON again, it loses only its preferred label, which an answer in YAML has no key
+ * for. The fixture records what Java writes at each step, so the
  * TypeScript side compares itself with Java rather than with its own idea of the node.
  */
 public class InstanceValueConcordanceMatrixTest {
@@ -77,7 +76,7 @@ public class InstanceValueConcordanceMatrixTest {
     nodes.put("iri types", "{\"@id\":\"" + IRI + "\",\"@type\":" + TYPES + "}");
     nodes.put("iri label types", "{\"@id\":\"" + IRI + "\",\"rdfs:label\":\"eyelid disease\",\"@type\":" + TYPES + "}");
     nodes.put("label types", "{\"rdfs:label\":\"eyelid disease\",\"@type\":" + TYPES + "}");
-    // An unfilled value may still state a language or a preferred label, and the JSON form keeps either.
+    // An unfilled value may still state a language or a preferred label, and only the JSON form keeps either.
     nodes.put("language", "{\"@language\":\"fr\"}");
     nodes.put("prefLabel", "{\"skos:prefLabel\":\"eyelid disease\"}");
     return nodes;
@@ -111,11 +110,15 @@ public class InstanceValueConcordanceMatrixTest {
   }
 
   /**
-   * Whether YAML writes nothing of the value: a null literal, or a value holding only a language. The YAML
-   * form writes a value only when it holds a literal, an IRI, a label, a notation or a preferred label.
+   * What YAML writes of the value, or null where it writes nothing. An answer has no key for a preferred
+   * label, and a null literal or a value holding only a language is an unanswered field.
    */
-  private static boolean holdsNothing(JsonNode node) {
-    return node.size() == 1 && (node.has("@value") && node.get("@value").isNull() || node.has("@language"));
+  private static @Nullable JsonNode writtenInYaml(JsonNode node) {
+    ObjectNode written = node.deepCopy();
+    written.remove("skos:prefLabel");
+    boolean unanswered = written.isEmpty()
+      || written.size() == 1 && (written.has("@value") && written.get("@value").isNull() || written.has("@language"));
+    return unanswered ? null : written;
   }
 
   private static JsonNode expected(JsonNode node, String position) {
@@ -140,8 +143,8 @@ public class InstanceValueConcordanceMatrixTest {
       if (!compact) {
         // YAML has no way to write a field that holds nothing, so an unfilled value is left out and
         // only completion against the template restores it.
-        JsonNode survives = holdsNothing(node) ? null : expected(node, position);
-        assertEquals(survives, at(fromYaml, position), id + ": model → YAML → model → JSON");
+        JsonNode written = writtenInYaml(node);
+        assertEquals(written == null ? null : expected(written, position), at(fromYaml, position), id + ": model → YAML → model → JSON");
       }
       result.set(compact ? "jsonFromCompactYaml" : "jsonFromYaml", fromYaml);
     }

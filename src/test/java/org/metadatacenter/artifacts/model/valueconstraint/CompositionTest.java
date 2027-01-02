@@ -587,6 +587,9 @@ class CompositionTest
     return changed;
   }
 
+  /** The rule as a reader states it, which ends its message with a position rather than a period. */
+  private static final String SYSTEM_RULE = VocabularySystem.MESSAGE.replaceFirst("\\.$", "");
+
   private static void assertSystemRefused(ValidationReport report, String pointer)
   {
     assertEquals(List.of(pointer), report.getFindings().stream()
@@ -608,12 +611,12 @@ class CompositionTest
       ObjectNode changed = withSystem(definition, pointer, "BioPortal");
       assertSystemRefused(validateDefinition(changed), pointer);
       assertTrue(Refusals.messages(() -> new JsonValueConstraintReader().readValueConstraintArtifact(changed))
-        .contains(VocabularySystem.MESSAGE), pointer);
+        .contains(SYSTEM_RULE), pointer);
 
       StringBuilder yaml = new StringBuilder(parts[0]);
       for (int part = 1; part < parts.length; part++)
         yaml.append(part == i + 1 ? "system: BioPortal" : "system: bioportal").append(parts[part]);
-      assertTrue(Refusals.messages(() -> definition(yaml.toString())).contains(VocabularySystem.MESSAGE), pointer);
+      assertTrue(Refusals.messages(() -> definition(yaml.toString())).contains(SYSTEM_RULE), pointer);
     }
   }
 
@@ -627,7 +630,7 @@ class CompositionTest
     for (String pointer : pointers) {
       ObjectNode changed = withSystem(field, pointer, "BioPortal");
       assertSystemRefused(validateField(changed), pointer);
-      assertTrue(Refusals.messages(() -> readJsonField(changed)).contains(VocabularySystem.MESSAGE), pointer);
+      assertTrue(Refusals.messages(() -> readJsonField(changed)).contains(SYSTEM_RULE), pointer);
     }
   }
 

@@ -1,6 +1,7 @@
 package org.metadatacenter.artifacts.model.core;
 
 import java.util.Set;
+import java.util.TreeSet;
 
 /**
  * The names a child of a template or element may not take.
@@ -27,6 +28,13 @@ public final class ReservedNames
     org.metadatacenter.model.validation.ReservedNames.CHILD_INSTANCE_YAML_KEYS;
 
   private ReservedNames() {}
+
+  /** Why an attribute may not take a name of {@link #CHILD_INSTANCE_YAML_KEYS}, with every such name. */
+  public static String yamlKeyRequirement(String name)
+  {
+    return "\"" + name + "\" is a reserved name (" + String.join(", ", new TreeSet<>(CHILD_INSTANCE_YAML_KEYS))
+      + ") and cannot name an attribute";
+  }
 
   /** Whether neither a child nor an attribute may take this name. */
   public static boolean isReservedName(String name)

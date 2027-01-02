@@ -218,13 +218,14 @@ import static org.metadatacenter.model.ModelNodeNames.STATIC_FIELD_SCHEMA_ARTIFA
 import static org.metadatacenter.model.ModelNodeNames.TEMPLATE_SCHEMA_ARTIFACT_TYPE_IRI;
 import static org.metadatacenter.model.ModelNodeValues.TIME_FORMATS;
 import org.jspecify.annotations.Nullable;
+import org.metadatacenter.artifacts.model.valueconstraint.ValueConstraintException;
+import org.metadatacenter.artifacts.model.yaml.YamlFieldKeys;
 
 public class YamlArtifactReader implements ArtifactReader<LinkedHashMap<String, Object>>
 {
   /**
-   * The classes an instance or an element occurrence states under {@code instanceType}, its JSON-LD
-   * {@code @type}, as the JSON reader reads them: a string is one class, a list several in order, and
-   * each a standalone IRI.
+   * The classes a template, an element, an instance or an element occurrence states under {@code instanceType}. A
+   * string is one class and a list several in order. Each is a standalone IRI, and none occurs twice.
    */
   private List<URI> readInstanceTypes(LinkedHashMap<String, Object> sourceNode, String path) {
     Object value = sourceNode.get(INSTANCE_TYPE);
@@ -235,7 +236,10 @@ public class YamlArtifactReader implements ArtifactReader<LinkedHashMap<String, 
     for (Object item : values) {
       if (!(item instanceof String text)) throw new ArtifactParseException("Instance type must be an IRI string", INSTANCE_TYPE, path);
       try {
-        types.add(IriSyntax.standalone(text));
+        URI type = IriSyntax.standalone(text);
+        if (types.contains(type))
+          throw new ArtifactParseException("Instance type " + text + " occurs more than once", INSTANCE_TYPE, path);
+        types.add(type);
       } catch (URISyntaxException e) {
         throw new ArtifactParseException("Instance type " + text + " " + IdentifierPolicy.standaloneRequirement(text),
           INSTANCE_TYPE, path);
@@ -244,24 +248,38 @@ public class YamlArtifactReader implements ArtifactReader<LinkedHashMap<String, 
     return types;
   }
 
-  private List<URI> readInstanceJsonLdTypes(LinkedHashMap<String, Object> sourceNode, String path) {
-    Object value = sourceNode.get(INSTANCE_TYPE);
-    if (value == null) return List.of();
-    if (!(value instanceof List<?>)) return List.of(readRequiredStandaloneUri(sourceNode, path, INSTANCE_TYPE));
-    List<?> values = (List<?>) value;
-    if (values.isEmpty()) throw new ArtifactParseException("Instance types must not be empty", INSTANCE_TYPE, path);
-    List<URI> types = new ArrayList<>();
-    for (Object item : values) {
-      if (!(item instanceof String)) throw new ArtifactParseException("Instance type must be an IRI string", INSTANCE_TYPE, path);
-      try {
-        URI uri = IriSyntax.standalone((String) item);
-        if (types.contains(uri)) throw new IllegalArgumentException();
-        types.add(uri);
-      } catch (IllegalArgumentException | URISyntaxException e) {
-        throw new ArtifactParseException("Instance types must be unique absolute IRIs written in full", INSTANCE_TYPE, path);
-      }
+  /** What a YAML value is, in words for a message. */
+  static String kind(@Nullable Object value)
+  {
+    return switch (value) {
+      case null -> "null";
+      case Map<?, ?> ignored -> "a mapping";
+      case List<?> ignored -> "a list";
+      case Number ignored -> "a number";
+      case Boolean ignored -> "a Boolean";
+      case com.fasterxml.jackson.databind.JsonNode node when node.isObject() -> "a mapping";
+      case com.fasterxml.jackson.databind.JsonNode node when node.isNumber() -> "a number";
+      case com.fasterxml.jackson.databind.JsonNode node when node.isArray() -> "a list";
+      case com.fasterxml.jackson.databind.JsonNode node when node.isBoolean() -> "a Boolean";
+      default -> "a string";
+    };
+  }
+
+  /**
+   * What {@code read} builds, with a refusal by the model reported at {@code path}. The model checks rules that relate
+   * several keys, such as a minimum and a maximum.
+   */
+  private static <T> T built(String path, java.util.function.Supplier<T> read)
+  {
+    try {
+      return read.get();
+    } catch (ValueConstraintException e) {
+      throw new ValueConstraintParseException(e.failure(), e.detail(), "",
+        e.path().isEmpty() || e.path().equals("/") ? path : below(path, e.path().substring(1)));
+    } catch (IllegalArgumentException | IllegalStateException e) {
+      // The JSON form names the rule decimalPlace.
+      throw new ArtifactParseException(String.valueOf(e.getMessage()).replaceFirst("^decimalPlace\\b", DECIMAL_PLACES), "", path);
     }
-    return types;
   }
 
   private final Version modelVersion = Version.fromString(ModelNodeNames.MODEL_VERSION);
@@ -420,14 +438,14 @@ public class YamlArtifactReader implements ArtifactReader<LinkedHashMap<String, 
 
       @Override public void visitAttributeGroup(String key, LinkedHashMap<String, FieldInstanceArtifact> attributes,
         Map<String, URI> propertyIris) {
-        builder.withAttributeValueFieldGroup(key, attributes);
+        built(below(below(path, CHILDREN), key), () -> builder.withAttributeValueFieldGroup(key, attributes));
         propertyIris.forEach(builder::withJsonLdContextEntry);
       }
     });
 
     readAnnotations(sourceNode, path).ifPresent(builder::withAnnotations);
 
-    TemplateInstanceArtifact artifact = builder.build();
+    TemplateInstanceArtifact artifact = built(path, builder::build);
     YamlKeyTracking.requireUsed(sourceNode);
     return artifact;
   }
@@ -473,12 +491,12 @@ public class YamlArtifactReader implements ArtifactReader<LinkedHashMap<String, 
 
       @Override public void visitAttributeGroup(String key, LinkedHashMap<String, FieldInstanceArtifact> attributes,
         Map<String, URI> propertyIris) {
-        builder.withAttributeValueFieldGroup(key, attributes);
+        built(below(below(path, CHILDREN), key), () -> builder.withAttributeValueFieldGroup(key, attributes));
         propertyIris.forEach(builder::withJsonLdContextEntry);
       }
     });
 
-    ElementInstanceArtifact artifact = builder.build();
+    ElementInstanceArtifact artifact = built(path, builder::build);
     YamlKeyTracking.requireUsed(sourceNode);
     return artifact;
   }
@@ -514,15 +532,14 @@ public class YamlArtifactReader implements ArtifactReader<LinkedHashMap<String, 
         }
         // Retain the literal shape when a field has label metadata but an explicit null value.
         if (!schema && key.equals(VALUE) && entry.getValue() == null
-          && (map.get(LABEL) instanceof String || map.get(PREF_LABEL) instanceof String
-            || map.get(NOTATION) instanceof String)) continue;
+          && (map.get(LABEL) instanceof String || map.get(NOTATION) instanceof String)) continue;
         rejectNullOrEmpty(entry.getValue(), key, path);
-        rejectNullAndEmptyValuesWalk(entry.getValue(), path + (path.endsWith("/") ? "" : "/") + key, schema);
+        rejectNullAndEmptyValuesWalk(entry.getValue(), below(path, key), schema);
       }
     } else if (node instanceof List<?> list) {
       for (int i = 0; i < list.size(); i++) {
-        rejectNullOrEmpty(list.get(i), "[" + i + "]", path);
-        rejectNullAndEmptyValuesWalk(list.get(i), path + "[" + i + "]", schema);
+        rejectNullOrEmpty(list.get(i), String.valueOf(i), path);
+        rejectNullAndEmptyValuesWalk(list.get(i), below(path, String.valueOf(i)), schema);
       }
     }
   }
@@ -548,7 +565,6 @@ public class YamlArtifactReader implements ArtifactReader<LinkedHashMap<String, 
   @SuppressWarnings("unchecked")
   private ChildInstancesAccumulator readChildInstanceArtifacts(LinkedHashMap<String, Object> sourceNode, String path)
   {
-    refuseMappingBesideChildren(sourceNode, path);
     ChildInstancesAccumulator acc = new ChildInstancesAccumulator();
     LinkedHashMap<String, Object> childrenNode = readChildNode(sourceNode, path, CHILDREN);
     if (childrenNode == null)
@@ -557,7 +573,7 @@ public class YamlArtifactReader implements ArtifactReader<LinkedHashMap<String, 
     for (Map.Entry<String, Object> entry : childrenNode.entrySet()) {
       String childKey = entry.getKey();
       Object rawValue = entry.getValue();
-      String childPath = below(path, childKey);
+      String childPath = below(below(path, CHILDREN), childKey);
 
       switch (rawValue) {
         case List<?> list -> {
@@ -566,32 +582,35 @@ public class YamlArtifactReader implements ArtifactReader<LinkedHashMap<String, 
           // first entry.
           for (int i = 0; i < list.size(); i++)
             if (!(list.get(i) instanceof LinkedHashMap<?, ?>))
-              throw new ArtifactParseException("Expected map entries in multi-instance list", childKey,
-                childPath + "[" + i + "]");
+              throw new ArtifactParseException("Expected a mapping, not " + kind(list.get(i)), String.valueOf(i),
+                childPath);
           ChildKind kind = childKind((LinkedHashMap<String, Object>) list.get(0));
           for (int i = 0; i < list.size(); i++) {
             ChildKind entryKind = childKind((LinkedHashMap<String, Object>) list.get(i));
             if (entryKind == ChildKind.ATTRIBUTE_GROUP)
               throw new ArtifactParseException("A list holds answers or element occurrences, and this entry is neither",
-                childKey, childPath + "[" + i + "]");
+                String.valueOf(i), childPath);
             if (entryKind != kind)
-              throw new ArtifactParseException("A repeated child mixes element and field entries", childKey,
-                childPath + "[" + i + "]");
+              throw new ArtifactParseException("A repeated child mixes element and field entries", String.valueOf(i),
+                childPath);
           }
           if (kind == ChildKind.ELEMENT) {
             List<ElementInstanceArtifact> elements = new ArrayList<>();
-            for (Object e : list)
-              elements.add(readElementInstanceArtifact((LinkedHashMap<String, Object>) e, childPath));
+            for (int i = 0; i < list.size(); i++)
+              elements.add(readElementInstanceArtifact((LinkedHashMap<String, Object>) list.get(i),
+                below(childPath, String.valueOf(i))));
             acc.multiElement(childKey, elements);
           } else {
             List<FieldInstanceArtifact> fields = new ArrayList<>();
-            for (Object f : list)
-              fields.add(readFieldInstanceArtifact((LinkedHashMap<String, Object>) f, childPath));
+            for (int i = 0; i < list.size(); i++)
+              fields.add(readFieldInstanceArtifact((LinkedHashMap<String, Object>) list.get(i),
+                below(childPath, String.valueOf(i))));
             acc.multiField(childKey, fields);
           }
         }
         case LinkedHashMap<?, ?> ignored -> {
           LinkedHashMap<String, Object> mapValue = (LinkedHashMap<String, Object>) rawValue;
+          refuseReservedAttributeName(mapValue, childPath);
           switch (childKind(mapValue)) {
             case ELEMENT -> acc.singleElement(childKey, readElementInstanceArtifact(mapValue, childPath));
             case ANSWER -> acc.singleField(childKey, readFieldInstanceArtifact(mapValue, childPath));
@@ -602,9 +621,9 @@ public class YamlArtifactReader implements ArtifactReader<LinkedHashMap<String, 
         // with an empty mapping ({}) and an empty list ([]), and this states the same rule locally.
         // A field slot with no value is written by leaving its key out.
         case null -> throw new ArtifactParseException(
-          "null is not a valid child instance; omit the key of an empty field slot", childKey, path);
+          "null is not a valid child instance; omit the key of an empty field slot", "", childPath);
         default -> throw new ArtifactParseException(
-          "Expected map or list value for child instance, got " + rawValue.getClass(), childKey, path);
+          "Expected a mapping or a list, not " + kind(rawValue), "", childPath);
       }
     }
     return acc;
@@ -627,15 +646,21 @@ public class YamlArtifactReader implements ArtifactReader<LinkedHashMap<String, 
   }
 
   /**
-   * Refuse a mapping beside {@code children}. Annotations are the only one the form has there, so any other could only
-   * be meant as an attribute-value group, and the message says where a group is written. Every other unknown key is
-   * refused once the document is read.
+   * Refuse a mapping that was meant as an attribute-value group and gives an attribute a reserved name. The name makes
+   * the mapping an answer or an element occurrence, so without this check the refusal would describe the attribute as
+   * a wrong value of that key. An attribute is a mapping, and no answer has one under these keys. The keys that do take
+   * a mapping name an attribute when that mapping states a plain {@code value}.
    */
-  private static void refuseMappingBesideChildren(LinkedHashMap<String, Object> sourceNode, String path)
+  private static void refuseReservedAttributeName(LinkedHashMap<String, Object> map, String path)
   {
-    YamlKeyTracking.untracked(() -> sourceNode.forEach((key, value) -> {
-      if (value instanceof Map<?, ?> && !key.equals(CHILDREN) && !key.equals(ANNOTATIONS))
-        throw new ArtifactParseException("unknown key; an attribute-value group is written under " + CHILDREN, key, path);
+    YamlKeyTracking.untracked(() -> map.forEach((key, value) -> {
+      if (!(value instanceof Map<?, ?> attribute) || !ReservedNames.CHILD_INSTANCE_YAML_KEYS.contains(key)
+        || map.containsKey(CHILDREN) && !key.equals(CHILDREN))
+        return;
+      boolean takesMapping = key.equals(CHILDREN) || key.equals(VOCABULARY) || key.equals(ANNOTATIONS);
+      Object stated = attribute.get(VALUE);
+      if (!takesMapping || stated != null && !(stated instanceof Map<?, ?>) && !(stated instanceof List<?>))
+        throw new ArtifactParseException(ReservedNames.yamlKeyRequirement(key), key, path);
     }));
   }
 
@@ -671,12 +696,12 @@ public class YamlArtifactReader implements ArtifactReader<LinkedHashMap<String, 
 
       @Override public void visitAttributeGroup(String key, LinkedHashMap<String, FieldInstanceArtifact> attributes,
         Map<String, URI> propertyIris) {
-        builder.withAttributeValueFieldGroup(key, attributes);
+        built(below(below(path, CHILDREN), key), () -> builder.withAttributeValueFieldGroup(key, attributes));
         propertyIris.forEach(builder::withJsonLdContextEntry);
       }
     });
 
-    return builder.build();
+    return built(path, builder::build);
   }
 
   /**
@@ -699,6 +724,8 @@ public class YamlArtifactReader implements ArtifactReader<LinkedHashMap<String, 
         throw new ArtifactParseException("Expected a mapping for the attribute " + name + " of an attribute-value group", name, path);
       LinkedHashMap<String, Object> attribute = (LinkedHashMap<String, Object>) entry.getValue();
       String attributePath = below(path, name);
+      if (attribute.containsKey(ID))
+        throw new ArtifactParseException("An attribute takes a value, not an IRI", ID, attributePath);
       readStandaloneUri(attribute, attributePath, PROPERTY_IRI).ifPresent(iri -> propertyIris.put(name, iri));
       // A mapped attribute with only its IRI and optional datatype is an unanswered literal.
       // Its JSON value key is required, and no template declares this dynamic child.
@@ -712,8 +739,8 @@ public class YamlArtifactReader implements ArtifactReader<LinkedHashMap<String, 
   /**
    * Read a single field-instance YAML map. Literal values carry {@code value:} and optional
    * {@code datatype:}; resource and non-literal values carry {@code id:} (and/or label/notation)
-   * and optional {@code instanceType:}, plus optional {@code label:}, {@code notation:},
-   * {@code prefLabel:}, {@code language:}.
+   * and optional {@code instanceType:}, plus optional {@code label:}, {@code notation:} and
+   * {@code language:}.
    */
   private FieldInstanceArtifact readFieldInstanceArtifact(LinkedHashMap<String, Object> sourceNode, String path)
   {
@@ -725,6 +752,9 @@ public class YamlArtifactReader implements ArtifactReader<LinkedHashMap<String, 
   {
     if (sourceNode.containsKey(ID) && sourceNode.containsKey(VALUE))
       throw new ArtifactParseException("A field cannot contain both id and value", VALUE, path);
+    if (YamlKeyTracking.untracked(() -> sourceNode.containsKey(PREF_LABEL)))
+      throw new ArtifactParseException("An answer takes no " + PREF_LABEL + "; a field definition states a term's preferred "
+        + "label under " + TERM_LABEL, PREF_LABEL, path);
     boolean isLiteral = unansweredAttribute || sourceNode.containsKey(VALUE);
     String typeKey = isLiteral ? DATATYPE : INSTANCE_TYPE;
     String wrongTypeKey = isLiteral ? INSTANCE_TYPE : DATATYPE;
@@ -771,15 +801,14 @@ public class YamlArtifactReader implements ArtifactReader<LinkedHashMap<String, 
       Object value = sourceNode.get(VALUE);
       if (!isLiteral || !(sourceNode.get(DATATYPE) instanceof String) || !sourceNode.keySet().equals(Set.of(DATATYPE, VALUE))
           || (value != null && !(value instanceof Boolean)))
-        throw new ArtifactParseException("Expected only xsd:boolean and a Boolean or null value", VALUE, path);
+        throw new ArtifactParseException("A Boolean answer states only datatype: xsd:boolean and a value of true, false or null", VALUE, path);
       return BooleanFieldInstance.create(jsonLdTypes, Optional.ofNullable((Boolean)value));
     }
     if (!jsonLdTypes.isEmpty() && sourceNode.get(VALUE) instanceof Boolean)
-      throw new ArtifactParseException("Conflicting Boolean datatype", DATATYPE, path);
+      throw new ArtifactParseException("A Boolean value takes the datatype xsd:boolean", DATATYPE, path);
     Optional<String> jsonLdValue = readScalarAsString(sourceNode, path, VALUE);
     Optional<String> label = readString(sourceNode, path, LABEL, true);
     Optional<String> notation = readString(sourceNode, path, NOTATION, true);
-    Optional<String> preferredLabel = readString(sourceNode, path, PREF_LABEL, true);
     Optional<String> language = readLanguage(sourceNode, path);
     // Preserve legacy values for inspection. A null language cannot survive the projection
     // to Optional, so refuse it here before it can turn an invalid literal into a valid one.
@@ -793,13 +822,14 @@ public class YamlArtifactReader implements ArtifactReader<LinkedHashMap<String, 
     // label — a shape that is neither of the two empty forms and one the field's own sub-schema
     // rejects.
     return FieldInstanceFactory.create(jsonLdTypes, jsonLdId, jsonLdValue, label, notation,
-      preferredLabel, language, unansweredAttribute || sourceNode.containsKey(VALUE), Set.of(), provenance);
+      Optional.empty(), language, unansweredAttribute || sourceNode.containsKey(VALUE), Set.of(), provenance);
   }
 
   /**
    * Where the term a field value holds came from. An answer states it under {@code vocabulary}, in the keys a
    * definition uses: {@code system}, {@code iri} and {@code version}, each optional. JSON states the same three parts
-   * as {@code sourceSystem}, {@code sourceIri} and {@code version}. The mapping belongs beside an {@code id} only. The
+   * as {@code sourceSystem}, {@code sourceIri} and {@code version}. The system takes the spelling a definition's takes.
+   * The mapping belongs beside an {@code id} only. The
    * version is always a mapping here, since an instance records the release a term was picked from, and its labels
    * must be strings: an unquoted date or number is refused rather than converted.
    */
@@ -814,6 +844,8 @@ public class YamlArtifactReader implements ArtifactReader<LinkedHashMap<String, 
       throw new ArtifactParseException("Expected a vocabulary mapping", VOCABULARY, path);
     String at = below(path, VOCABULARY);
     String system = vocabulary.containsKey(SYSTEM) ? readRequiredString(vocabulary, at, SYSTEM, false) : null;
+    if (system != null && !VocabularySystem.isValid(system))
+      throw new ArtifactParseException(VocabularySystem.MESSAGE, SYSTEM, at);
     String iri = vocabulary.containsKey(IRI) ? readRequiredString(vocabulary, at, IRI, false) : null;
     if (iri != null) {
       try {
@@ -877,8 +909,8 @@ public class YamlArtifactReader implements ArtifactReader<LinkedHashMap<String, 
       case String text -> Optional.of(text);
       case Object scalar when scalar instanceof Number || scalar instanceof Boolean ->
           Optional.of(ArtifactSourceParser.spelling(sourceNode, fieldKey).orElse(scalar.toString()));
-      default -> throw new ArtifactParseException("Expecting a scalar value (string, number, or boolean), got "
-        + raw.getClass(), fieldKey, path);
+      default -> throw new ArtifactParseException("Expected a string, a number or a Boolean, not " + kind(raw),
+        fieldKey, path);
     };
   }
 
@@ -934,7 +966,7 @@ public class YamlArtifactReader implements ArtifactReader<LinkedHashMap<String, 
     LinkedHashMap<String, URI> jsonLdContext = new LinkedHashMap<>(PARENT_SCHEMA_ARTIFACT_CONTEXT_PREFIX_MAPPINGS);
     List<URI> jsonLdTypes = List.of(URI.create(TEMPLATE_SCHEMA_ARTIFACT_TYPE_IRI));
     Optional<URI> jsonLdId = readSchemaId(sourceNode, path);
-    List<URI> instanceJsonLdType = readInstanceJsonLdTypes(sourceNode, path);
+    List<URI> instanceJsonLdType = readInstanceTypes(sourceNode, path);
     String description = readString(sourceNode, path, DESCRIPTION, "");
     Optional<String> identifier = readString(sourceNode, path, IDENTIFIER, true);
     // Default version/status on the top-level artifact only; preserve absence on nested children.
@@ -958,10 +990,10 @@ public class YamlArtifactReader implements ArtifactReader<LinkedHashMap<String, 
     TemplateUi templateUi = readTemplateUi(sourceNode, path, childOrder, childLabels, childDescriptions);
     Optional<Annotations> annotations = readAnnotations(sourceNode, path);
 
-    return TemplateSchemaArtifact.create(jsonLdContext, jsonLdTypes, jsonLdId, instanceJsonLdType, templateName,
-      description, identifier, version, status, previousVersion, derivedFrom, createdBy, modifiedBy, createdOn,
-      lastUpdatedOn, fieldSchemas, elementSchemas, language, templateUi, annotations, internalName,
-      internalDescription);
+    return built(path, () -> TemplateSchemaArtifact.create(jsonLdContext, jsonLdTypes, jsonLdId, instanceJsonLdType,
+      templateName, description, identifier, version, status, previousVersion, derivedFrom, createdBy, modifiedBy,
+      createdOn, lastUpdatedOn, fieldSchemas, elementSchemas, language, templateUi, annotations, internalName,
+      internalDescription));
   }
 
   private ElementSchemaArtifact readElementSchemaArtifact(LinkedHashMap<String, Object> sourceNode, String path)
@@ -972,7 +1004,7 @@ public class YamlArtifactReader implements ArtifactReader<LinkedHashMap<String, 
     LinkedHashMap<String, URI> jsonLdContext = new LinkedHashMap<>(PARENT_SCHEMA_ARTIFACT_CONTEXT_PREFIX_MAPPINGS);
     List<URI> jsonLdTypes = List.of(URI.create(ELEMENT_SCHEMA_ARTIFACT_TYPE_IRI));
     Optional<URI> jsonLdId = readSchemaId(sourceNode, path);
-    List<URI> instanceJsonLdType = readInstanceJsonLdTypes(sourceNode, path);
+    List<URI> instanceJsonLdType = readInstanceTypes(sourceNode, path);
     String description = readString(sourceNode, path, DESCRIPTION, "");
     Optional<String> identifier = readString(sourceNode, path, IDENTIFIER, true);
     // Default version/status on the top-level artifact only; preserve absence on nested children.
@@ -1002,18 +1034,30 @@ public class YamlArtifactReader implements ArtifactReader<LinkedHashMap<String, 
     // by the renderer under a nested element's `configuration:` sub-block, and only there.
     @Nullable LinkedHashMap<String, Object> configNode = isRootPath(path) ? null : readChildNode(sourceNode, path, CONFIGURATION);
     LinkedHashMap<String, Object> configSource = configNode != null ? configNode : new LinkedHashMap<>();
-    boolean isMultiple = readBoolean(configSource, path, MULTIPLE, false);
-    Optional<Integer> minItems = isMultiple ? readInteger(configSource, path, MIN_ITEMS) : Optional.empty();
-    Optional<Integer> maxItems = isMultiple ? readInteger(configSource, path, MAX_ITEMS) : Optional.empty();
-    Optional<URI> propertyUri = readStandaloneUri(configSource, path, PROPERTY_IRI);
+    String configPath = below(path, CONFIGURATION);
+    boolean isMultiple = readBoolean(configSource, configPath, MULTIPLE, false);
+    if (!isMultiple)
+      refuseBounds(configSource, configPath);
+    Optional<Integer> minItems = isMultiple ? readInteger(configSource, configPath, MIN_ITEMS) : Optional.empty();
+    Optional<Integer> maxItems = isMultiple ? readInteger(configSource, configPath, MAX_ITEMS) : Optional.empty();
+    Optional<URI> propertyUri = readStandaloneUri(configSource, configPath, PROPERTY_IRI);
     if (!isRootPath(path) && !isCompact && propertyUri.isEmpty()) {
-      throw new ArtifactParseException("Missing propertyIri for child element", PROPERTY_IRI, path);
+      throw new ArtifactParseException("Missing propertyIri for child element", PROPERTY_IRI, configPath);
     }
 
-    return ElementSchemaArtifact.create(internalName, internalDescription, jsonLdContext, jsonLdTypes, jsonLdId,
-      instanceJsonLdType, elementName, description, identifier, version, status, previousVersion, derivedFrom,
-      createdBy, modifiedBy, createdOn, lastUpdatedOn, preferredLabel, alternateLabels, fieldSchemas, elementSchemas,
-      isMultiple, minItems, maxItems, propertyUri, language, elementUi, annotations);
+    return built(path, () -> ElementSchemaArtifact.create(internalName, internalDescription, jsonLdContext, jsonLdTypes,
+      jsonLdId, instanceJsonLdType, elementName, description, identifier, version, status, previousVersion,
+      derivedFrom, createdBy, modifiedBy, createdOn, lastUpdatedOn, preferredLabel, alternateLabels, fieldSchemas,
+      elementSchemas, isMultiple, minItems, maxItems, propertyUri, language, elementUi, annotations));
+  }
+
+  /** Refuse a bound on a child that does not repeat. */
+  private static void refuseBounds(LinkedHashMap<String, Object> configuration, String path)
+  {
+    for (String bound : List.of(MIN_ITEMS, MAX_ITEMS))
+      if (YamlKeyTracking.untracked(() -> configuration.containsKey(bound)))
+        throw new ArtifactParseException("Only a child that repeats takes " + bound + "; a repeating child states "
+          + MULTIPLE + ": true", bound, path);
   }
 
   private FieldSchemaArtifact readFieldSchemaArtifact(LinkedHashMap<String, Object> sourceNode, String path)
@@ -1050,10 +1094,11 @@ public class YamlArtifactReader implements ArtifactReader<LinkedHashMap<String, 
     // parent, so it has none, and a document stating one is refused.
     @Nullable LinkedHashMap<String, Object> configNode = isRootPath(path) ? null
       : readChildNode(sourceNode, path, CONFIGURATION);
+    String configPath = below(path, CONFIGURATION);
     FieldUi fieldUi = readFieldUi(sourceNode, path, fieldInputType, configNode);
     Optional<ValueConstraintBinding> valueConstraintBinding = ValueConstraintBindingReader.yaml(sourceNode, path);
-    Optional<ValueConstraints> valueConstraints = readValueConstraints(sourceNode, path, fieldInputType, configNode,
-      fieldUi, valueConstraintBinding.isPresent());
+    Optional<ValueConstraints> valueConstraints = built(path, () -> readValueConstraints(sourceNode, path,
+      fieldInputType, configNode, fieldUi, valueConstraintBinding.isPresent()));
     Optional<String> preferredLabel = readString(sourceNode, path, PREF_LABEL);
     List<String> alternateLabels = readStringArray(sourceNode, path, ALT_LABEL);
     Optional<String> language = readLanguage(sourceNode, path);
@@ -1068,22 +1113,25 @@ public class YamlArtifactReader implements ArtifactReader<LinkedHashMap<String, 
     boolean alwaysMultiple = fieldInputType == FieldInputType.CHECKBOX
       || fieldInputType == FieldInputType.ATTRIBUTE_VALUE
       || MULTI_SELECT_LIST_FIELD.equals(YamlKeyTracking.untracked(() -> sourceNode.get(TYPE)));
-    boolean isMultiple = !alwaysMultiple && readBoolean(configSource, path, MULTIPLE, false);
+    boolean isMultiple = !alwaysMultiple && readBoolean(configSource, configPath, MULTIPLE, false);
     if (isMultiple && (isStaticField || fieldInputType == FieldInputType.RADIO))
-      throw new ArtifactParseException("Radio and static fields cannot repeat", MULTIPLE, path);
+      throw new ArtifactParseException("Radio and static fields cannot repeat", MULTIPLE, configPath);
     boolean bounded = isMultiple || alwaysMultiple;
-    Optional<Integer> minItems = bounded ? readInteger(configSource, path, MIN_ITEMS) : Optional.empty();
-    Optional<Integer> maxItems = bounded ? readInteger(configSource, path, MAX_ITEMS) : Optional.empty();
-    Optional<URI> propertyUri = isStaticField ? Optional.empty() : readStandaloneUri(configSource, path, PROPERTY_IRI);
+    if (!bounded && !isStaticField && fieldInputType != FieldInputType.RADIO)
+      refuseBounds(configSource, configPath);
+    Optional<Integer> minItems = bounded ? readInteger(configSource, configPath, MIN_ITEMS) : Optional.empty();
+    Optional<Integer> maxItems = bounded ? readInteger(configSource, configPath, MAX_ITEMS) : Optional.empty();
+    Optional<URI> propertyUri = isStaticField ? Optional.empty()
+      : readStandaloneUri(configSource, configPath, PROPERTY_IRI);
     if (!isRootPath(path) && !isCompact && !isStaticField && fieldInputType != FieldInputType.ATTRIBUTE_VALUE
         && propertyUri.isEmpty()) {
-      throw new ArtifactParseException("Missing propertyIri for child field", PROPERTY_IRI, path);
+      throw new ArtifactParseException("Missing propertyIri for child field", PROPERTY_IRI, configPath);
     }
 
-    FieldSchemaArtifact field = FieldSchemaArtifact.create(internalName, internalDescription, jsonLdContext,
-      jsonLdTypes, jsonLdId, fieldName, description, identifier, version, status, previousVersion, derivedFrom,
-      isMultiple, minItems, maxItems, propertyUri, createdBy, modifiedBy, createdOn, lastUpdatedOn, preferredLabel,
-      alternateLabels, language, fieldUi, valueConstraints, annotations);
+    FieldSchemaArtifact field = built(path, () -> FieldSchemaArtifact.create(internalName, internalDescription,
+      jsonLdContext, jsonLdTypes, jsonLdId, fieldName, description, identifier, version, status, previousVersion,
+      derivedFrom, isMultiple, minItems, maxItems, propertyUri, createdBy, modifiedBy, createdOn, lastUpdatedOn,
+      preferredLabel, alternateLabels, language, fieldUi, valueConstraints, annotations));
     return ValueConstraintBindingReader.bind(field, valueConstraintBinding, path);
   }
 
@@ -1134,22 +1182,21 @@ public class YamlArtifactReader implements ArtifactReader<LinkedHashMap<String, 
     for (Map.Entry<String, Object> entry : annotationsNode.entrySet()) {
       String annotationName = entry.getKey();
       Object rawValue = entry.getValue();
-      String annotationPath = path + "/" + ANNOTATIONS + "/" + annotationName;
+      String annotationPath = below(below(path, ANNOTATIONS), annotationName);
       if (!AnnotationPolicy.isValidKey(annotationName)) {
         throw new ArtifactParseException("An annotation key must be an absolute IRI", annotationName,
-          (path.endsWith("/") ? path : path + "/") + ANNOTATIONS);
+          below(path, ANNOTATIONS));
       }
       if (!(rawValue instanceof LinkedHashMap<?, ?>))
-        throw new ArtifactParseException("Expected map value for annotation " + annotationName,
-          ANNOTATIONS, path);
+        throw new ArtifactParseException("Expected a mapping with a value or an id, not " + kind(rawValue),
+          annotationName, below(path, ANNOTATIONS));
       LinkedHashMap<String, Object> valueNode = (LinkedHashMap<String, Object>) rawValue;
       if (valueNode.containsKey(VALUE))
         builder.withLiteralAnnotation(annotationName, readRequiredString(valueNode, annotationPath, VALUE, true));
       else if (valueNode.containsKey(ID))
         builder.withIriAnnotation(annotationName, readRequiredAbsoluteUri(valueNode, annotationPath, ID));
       else
-        throw new ArtifactParseException("Annotation " + annotationName + " must have either a `value:` or `id:` key",
-          ANNOTATIONS, path);
+        throw new ArtifactParseException("An annotation takes a value or an id", "", annotationPath);
     }
     return Optional.of(builder.build());
   }
@@ -1162,14 +1209,15 @@ public class YamlArtifactReader implements ArtifactReader<LinkedHashMap<String, 
     // types the model keeps it for, so a misplaced or unsupported setting is refused.
     LinkedHashMap<String, Object> uiSource = isRootPath(path) ? sourceNode
       : (configNode != null ? configNode : new LinkedHashMap<>());
-    boolean valueRecommendationEnabled = fieldInputType == FieldInputType.TEXTFIELD
-      && readBoolean(uiSource, path, VALUE_RECOMMENDATION, false);
-    boolean hidden = readBoolean(uiSource, path, HIDDEN, false);
-    boolean continuePreviousLine = !fieldInputType.isStatic()
-      && readBoolean(uiSource, path, CONTINUE_PREVIOUS_LINE, false);
-    boolean sized = fieldInputType == FieldInputType.IMAGE || fieldInputType == FieldInputType.YOUTUBE;
-    Optional<Integer> width = sized ? readInteger(uiSource, path, WIDTH) : Optional.empty();
-    Optional<Integer> height = sized ? readInteger(uiSource, path, HEIGHT) : Optional.empty();
+    String uiPath = isRootPath(path) ? path : below(path, CONFIGURATION);
+    boolean valueRecommendationEnabled = YamlFieldKeys.takesValueRecommendation(fieldInputType)
+      && readBoolean(uiSource, uiPath, VALUE_RECOMMENDATION, false);
+    boolean hidden = readBoolean(uiSource, uiPath, HIDDEN, false);
+    boolean continuePreviousLine = YamlFieldKeys.takesContinuePreviousLine(fieldInputType)
+      && readBoolean(uiSource, uiPath, CONTINUE_PREVIOUS_LINE, false);
+    boolean sized = YamlFieldKeys.takesSize(fieldInputType);
+    Optional<Integer> width = sized ? readInteger(uiSource, uiPath, WIDTH) : Optional.empty();
+    Optional<Integer> height = sized ? readInteger(uiSource, uiPath, HEIGHT) : Optional.empty();
 
     if (fieldInputType.isTemporal()) {
       // A field may state that its values carry a time zone, state that they do not, or state nothing,
@@ -1221,8 +1269,8 @@ public class YamlArtifactReader implements ArtifactReader<LinkedHashMap<String, 
     boolean requiredValue = false;
     boolean recommendedValue = false;
     if (nested && recordsRequirement && configNode != null) {
-      requiredValue = readBoolean(configNode, path, REQUIRED, false);
-      recommendedValue = readBoolean(configNode, path, RECOMMENDED, false);
+      requiredValue = readBoolean(configNode, below(path, CONFIGURATION), REQUIRED, false);
+      recommendedValue = readBoolean(configNode, below(path, CONFIGURATION), RECOMMENDED, false);
     }
     // A static or attribute-value field records no requirement and carries no value constraints, as
     // the builders and the JSON reader give it none.
@@ -1302,7 +1350,8 @@ public class YamlArtifactReader implements ArtifactReader<LinkedHashMap<String, 
       List<BranchValueConstraint> branches = readBranchValueConstraints(sourceNode, path);
       if (!jsonOperand)
         firstRepeat(readMappings(sourceNode, VALUES, path)).ifPresent(i -> {
-          throw new ArtifactParseException("This entry repeats an earlier one", "", below(path, VALUES) + "/" + i);
+          throw new ArtifactParseException("This entry repeats an earlier one", "",
+            below(below(path, VALUES), String.valueOf(i)));
         });
       List<ControlledTermValueConstraintsAction> actions = readValueConstraintsActions(sourceNode, path, ontologies, classes, branches);
       Optional<String> datatype = readString(sourceNode, path, DATATYPE);
@@ -1317,13 +1366,11 @@ public class YamlArtifactReader implements ArtifactReader<LinkedHashMap<String, 
       boolean isText = fieldInputType == FieldInputType.TEXTFIELD;
       if (isText)
         checkSingleDatatype(sourceNode, path, XsdDatatype.STRING, bound);
-      boolean hasLength = isText || fieldInputType == FieldInputType.TEXTAREA
-        || fieldInputType == FieldInputType.EMAIL || fieldInputType == FieldInputType.PHONE_NUMBER;
-      boolean isChoice = fieldInputType == FieldInputType.RADIO || fieldInputType == FieldInputType.CHECKBOX
-        || fieldInputType == FieldInputType.LIST;
+      boolean hasLength = YamlFieldKeys.takesLength(fieldInputType);
+      boolean isChoice = YamlFieldKeys.takesOptions(fieldInputType);
       Optional<Integer> minLength = hasLength ? readInteger(sourceNode, path, MIN_LENGTH) : Optional.empty();
       Optional<Integer> maxLength = hasLength ? readInteger(sourceNode, path, MAX_LENGTH) : Optional.empty();
-      Optional<String> regex = isText ? readString(sourceNode, path, REGEX) : Optional.empty();
+      Optional<String> regex = YamlFieldKeys.takesRegex(fieldInputType) ? readString(sourceNode, path, REGEX) : Optional.empty();
       List<LiteralValueConstraint> literals = isChoice ? readLiteralValueConstraints(sourceNode, path) : List.of();
       Optional<TextDefaultValue> textDefaultValue = readTextDefaultValue(sourceNode, path);
       // Selection is per answer, independent of field repetition and the field-level fallback.
@@ -1332,6 +1379,10 @@ public class YamlArtifactReader implements ArtifactReader<LinkedHashMap<String, 
           throw new ArtifactParseException("Option labels must be unique", VALUES, path);
         if (!multipleChoice && literals.stream().filter(LiteralValueConstraint::isSelectedByDefault).count() > 1)
           throw new ArtifactParseException("A single-choice field can select only one option", VALUES, path);
+        if (!multipleChoice && textDefaultValue.isPresent() && literals.stream().anyMatch(option ->
+          option.isSelectedByDefault() && !option.label().equals(textDefaultValue.get().value())))
+          throw new ArtifactParseException("The default of a single-choice field must be its selected option", DEFAULT,
+            path);
       }
       return Optional.of(TextValueConstraints.create(minLength, maxLength, textDefaultValue, literals, requiredValue,
         recommendedValue, multipleChoice, regex));
@@ -1354,7 +1405,7 @@ public class YamlArtifactReader implements ArtifactReader<LinkedHashMap<String, 
     boolean allowEmpty)
   {
     if (!sourceNode.containsKey(fieldKey))
-      throw new ArtifactParseException("No field present", fieldKey, path);
+      throw new ArtifactParseException("Missing required key", fieldKey, path);
 
     Object rawValue = sourceNode.get(fieldKey);
 
@@ -1362,12 +1413,12 @@ public class YamlArtifactReader implements ArtifactReader<LinkedHashMap<String, 
       throw new ArtifactParseException("No value", fieldKey, path);
 
     if (!(rawValue instanceof String))
-      throw new ArtifactParseException("Expecting string value, got " + rawValue.getClass(), fieldKey, path);
+      throw new ArtifactParseException("Expected a string, not " + kind(rawValue), fieldKey, path);
 
     String value = (String)rawValue;
 
     if (value.isEmpty() && !allowEmpty)
-      throw new ArtifactParseException("Expecting non-empty string value", fieldKey, path);
+      throw new ArtifactParseException("Expected a nonempty string", fieldKey, path);
 
     return value;
   }
@@ -1407,7 +1458,7 @@ public class YamlArtifactReader implements ArtifactReader<LinkedHashMap<String, 
     }
 
     if (!(rawValue instanceof String))
-      throw new ArtifactParseException("Expecting string value, got " + rawValue.getClass(), fieldKey, path);
+      throw new ArtifactParseException("Expected a string, not " + kind(rawValue), fieldKey, path);
 
     String value = (String)rawValue;
 
@@ -1458,12 +1509,12 @@ public class YamlArtifactReader implements ArtifactReader<LinkedHashMap<String, 
 
     if (rawValue == null) {
       if (SELECTED_BY_DEFAULT.equals(fieldKey))
-        throw new ArtifactParseException("Expected a boolean", fieldKey, path);
+        throw new ArtifactParseException("Expected a Boolean", fieldKey, path);
       return defaultValue;
     }
 
     if (!(rawValue instanceof Boolean))
-      throw new ArtifactParseException("Expecting Boolean value, got " + rawValue.getClass(), fieldKey, path);
+      throw new ArtifactParseException("Expected a Boolean, not " + kind(rawValue), fieldKey, path);
 
     return (Boolean)rawValue;
   }
@@ -1476,7 +1527,7 @@ public class YamlArtifactReader implements ArtifactReader<LinkedHashMap<String, 
       return Optional.empty();
 
     if (!(rawValue instanceof Boolean))
-      throw new ArtifactParseException("Expecting Boolean value, got " + rawValue.getClass(), fieldKey, path);
+      throw new ArtifactParseException("Expected a Boolean, not " + kind(rawValue), fieldKey, path);
 
     return Optional.of((Boolean)rawValue);
   }
@@ -1489,7 +1540,9 @@ public class YamlArtifactReader implements ArtifactReader<LinkedHashMap<String, 
     List<String> result = new ArrayList<>();
     for (int i = 0; i < labels.size(); i++) {
       if (!(labels.get(i) instanceof String label) || label.isEmpty())
-        throw new ArtifactParseException("Value in array at index " + i + " must be a string", fieldKey, path);
+        throw new ArtifactParseException("Expected a nonempty string", String.valueOf(i), below(path, fieldKey));
+      if (result.contains(label))
+        throw new ArtifactParseException("\"" + label + "\" occurs more than once", String.valueOf(i), below(path, fieldKey));
       result.add(label);
     }
     return result;
@@ -1502,7 +1555,7 @@ public class YamlArtifactReader implements ArtifactReader<LinkedHashMap<String, 
       throw new ArtifactParseException("Expected a list of mappings", key, path);
     for (int i = 0; i < entries.size(); i++)
       if (!(entries.get(i) instanceof LinkedHashMap<?, ?> entry) || entry.isEmpty())
-        throw new ArtifactParseException("Expected a nonempty mapping at index " + i, key, path);
+        throw new ArtifactParseException("Expected a nonempty mapping", String.valueOf(i), below(path, key));
     return entries;
   }
 
@@ -1510,7 +1563,7 @@ public class YamlArtifactReader implements ArtifactReader<LinkedHashMap<String, 
     String fieldKey)
   {
     String granularityString = readEnumOrString(sourceNode, path, fieldKey)
-      .orElseThrow(() -> new ArtifactParseException("No field present", fieldKey, path));
+      .orElseThrow(() -> new ArtifactParseException("Missing required key", fieldKey, path));
 
     for (TemporalGranularity unit : TemporalGranularity.values())
       if (YamlConstants.granularity(unit).equals(granularityString)) return unit;
@@ -1543,8 +1596,7 @@ public class YamlArtifactReader implements ArtifactReader<LinkedHashMap<String, 
     String inputTypeString = readRequiredString(sourceNode, path, fieldKey, false);
 
     if (!FIELD_TYPES.contains(inputTypeString))
-      throw new ArtifactParseException("Invalid field input type " + inputTypeString + " in field " + fieldKey, TYPE,
-        path);
+      throw new ArtifactParseException("Invalid field type " + inputTypeString, TYPE, path);
 
     if (inputTypeString.equals(TEXT_FIELD)) return FieldInputType.TEXTFIELD;
     if (inputTypeString.equals(CONTROLLED_TERM_FIELD)) return FieldInputType.TEXTFIELD;
@@ -1596,14 +1648,14 @@ public class YamlArtifactReader implements ArtifactReader<LinkedHashMap<String, 
     if (versionString.isEmpty()) {
       // An absent version takes the default, but an empty one is a version that is not one.
       if ("".equals(sourceNode.get(fieldKey)))
-        throw new ArtifactParseException("Invalid version \"\" in field " + fieldKey, fieldKey, path);
+        throw new ArtifactParseException("Invalid version \"\"", fieldKey, path);
       return Optional.empty();
     }
 
     if (Version.isValidVersion(versionString.get()))
       return Optional.of(Version.fromString(versionString.get()));
     else
-      throw new ArtifactParseException("Invalid version " + versionString.get() + " in field " + fieldKey, fieldKey,
+      throw new ArtifactParseException("Invalid version " + versionString.get(), fieldKey,
         path);
   }
 
@@ -1639,7 +1691,7 @@ public class YamlArtifactReader implements ArtifactReader<LinkedHashMap<String, 
       case String text -> Optional.of(text);
       case Enum<?> constant -> Optional.of(constant.toString());
       default ->
-          throw new ArtifactParseException("Expecting string or enum value, got " + raw.getClass(), fieldKey, path);
+          throw new ArtifactParseException("Expected a string, not " + kind(raw), fieldKey, path);
     };
   }
 
@@ -1686,12 +1738,12 @@ public class YamlArtifactReader implements ArtifactReader<LinkedHashMap<String, 
   private URI readRequiredUri(LinkedHashMap<String, Object> sourceNode, String path, String fieldKey)
   {
     if (!sourceNode.containsKey(fieldKey))
-      throw new ArtifactParseException("Expecting URI field", fieldKey, path);
+      throw new ArtifactParseException("Missing required key", fieldKey, path);
 
     Object rawValue = sourceNode.get(fieldKey);
 
     if (rawValue == null)
-      throw new ArtifactParseException("Expecting URI field", fieldKey, path);
+      throw new ArtifactParseException("Missing required key", fieldKey, path);
 
     switch (rawValue) {
       case URI uri -> { return uri; }
@@ -1704,7 +1756,7 @@ public class YamlArtifactReader implements ArtifactReader<LinkedHashMap<String, 
         }
       }
       default ->
-          throw new ArtifactParseException("Expecting URI or string value, got " + rawValue.getClass(), fieldKey, path);
+          throw new ArtifactParseException("Expected an IRI, not " + kind(rawValue), fieldKey, path);
     }
   }
 
@@ -1780,7 +1832,7 @@ public class YamlArtifactReader implements ArtifactReader<LinkedHashMap<String, 
         }
       }
       default ->
-          throw new ArtifactParseException("Expecting URI or string value, got " + rawValue.getClass(), fieldKey, path);
+          throw new ArtifactParseException("Expected an IRI, not " + kind(rawValue), fieldKey, path);
     }
   }
 
@@ -1813,27 +1865,32 @@ public class YamlArtifactReader implements ArtifactReader<LinkedHashMap<String, 
         return Optional.empty();
       }
     } catch (DateTimeParseException e) {
-      throw new ArtifactParseException("Invalid offset datetime value " + dateTimeValue + ": " + e.getMessage(),
-        fieldKey, path);
+      throw new ArtifactParseException("Expected a date and time with a UTC offset, such as 2026-05-01T09:30:00-07:00, not \""
+        + dateTimeValue.orElse("") + "\"", fieldKey, path);
     }
   }
 
   // The type spellings the renderer writes on a values: entry, which are the only ones read.
   @SuppressWarnings("unchecked")
   private <T> List<T> readValuesEntriesOfType(LinkedHashMap<String, Object> sourceNode, String path,
-    String typeDiscriminator, java.util.function.Function<LinkedHashMap<String, Object>, T> mapper)
+    String typeDiscriminator,
+    java.util.function.BiFunction<LinkedHashMap<String, Object>, String, T> mapper)
   {
     List<?> raw = readMappings(sourceNode, VALUES, path);
     List<T> result = new ArrayList<>();
-    for (Object rawEntry : raw) {
-      LinkedHashMap<String, Object> entry = (LinkedHashMap<String, Object>) rawEntry;
+    for (int i = 0; i < raw.size(); i++) {
+      LinkedHashMap<String, Object> entry = (LinkedHashMap<String, Object>) raw.get(i);
+      String entryPath = below(below(path, VALUES), String.valueOf(i));
       Object t = entry.get(TYPE);
       String singleTerm = jsonOperand ? "class" : TERM;
-      if (entry.containsKey(TYPE) && !ONTOLOGY.equals(t) && !singleTerm.equals(t) && !BRANCH.equals(t))
+      if (!entry.containsKey(TYPE))
+        throw new ArtifactParseException("An entry states its type: " + ONTOLOGY + ", " + singleTerm + " or " + BRANCH,
+          TYPE, entryPath);
+      if (!ONTOLOGY.equals(t) && !singleTerm.equals(t) && !BRANCH.equals(t))
         throw new ArtifactParseException("Invalid value constraint type \"" + t + "\"; should be " + ONTOLOGY + ", "
-          + singleTerm + " or " + BRANCH, TYPE, path);
+          + singleTerm + " or " + BRANCH, TYPE, entryPath);
       if (typeDiscriminator.equals(t))
-        result.add(mapper.apply(entry));
+        result.add(mapper.apply(entry, entryPath));
     }
     return result;
   }
@@ -1900,9 +1957,9 @@ public class YamlArtifactReader implements ArtifactReader<LinkedHashMap<String, 
   }
 
   private List<OntologyValueConstraint> readOntologyValueConstraints(LinkedHashMap<String, Object> sourceNode,
-    String path)
+    String fieldPath)
   {
-    return readValuesEntriesOfType(sourceNode, path, ONTOLOGY, entry -> {
+    return readValuesEntriesOfType(sourceNode, fieldPath, ONTOLOGY, (entry, path) -> {
       LinkedHashMap<String, Object> binding = vocabulary(entry, path);
       String at = jsonOperand ? path : below(path, VOCABULARY);
       String acronym = bindingText(binding, at, jsonOperand ? SOURCE_ACRONYM : ACRONYM);
@@ -1922,9 +1979,10 @@ public class YamlArtifactReader implements ArtifactReader<LinkedHashMap<String, 
     });
   }
 
-  private List<ClassValueConstraint> readClassValueConstraints(LinkedHashMap<String, Object> sourceNode, String path)
+  private List<ClassValueConstraint> readClassValueConstraints(LinkedHashMap<String, Object> sourceNode,
+    String fieldPath)
   {
-    return readValuesEntriesOfType(sourceNode, path, jsonOperand ? "class" : TERM, entry -> {
+    return readValuesEntriesOfType(sourceNode, fieldPath, jsonOperand ? "class" : TERM, (entry, path) -> {
       boolean listed = !jsonOperand && !entry.containsKey(VOCABULARY);
       LinkedHashMap<String, Object> binding = listed ? new LinkedHashMap<>() : vocabulary(entry, path);
       String at = jsonOperand ? path : below(path, VOCABULARY);
@@ -1942,9 +2000,10 @@ public class YamlArtifactReader implements ArtifactReader<LinkedHashMap<String, 
     });
   }
 
-  private List<BranchValueConstraint> readBranchValueConstraints(LinkedHashMap<String, Object> sourceNode, String path)
+  private List<BranchValueConstraint> readBranchValueConstraints(LinkedHashMap<String, Object> sourceNode,
+    String fieldPath)
   {
-    return readValuesEntriesOfType(sourceNode, path, BRANCH, entry -> {
+    return readValuesEntriesOfType(sourceNode, fieldPath, BRANCH, (entry, path) -> {
       LinkedHashMap<String, Object> binding = vocabulary(entry, path);
       String at = jsonOperand ? path : below(path, VOCABULARY);
       String acronym = bindingText(binding, at, jsonOperand ? SOURCE_ACRONYM : ACRONYM);
@@ -2019,11 +2078,12 @@ public class YamlArtifactReader implements ArtifactReader<LinkedHashMap<String, 
   {
     List<?> raw = readMappings(sourceNode, VALUES, path);
     List<LiteralValueConstraint> result = new ArrayList<>();
-    for (Object rawEntry : raw) {
-      LinkedHashMap<String, Object> entry = (LinkedHashMap<String, Object>) rawEntry;
-      String label = readRequiredString(entry, path, LITERAL, false);
+    for (int i = 0; i < raw.size(); i++) {
+      LinkedHashMap<String, Object> entry = (LinkedHashMap<String, Object>) raw.get(i);
+      String entryPath = below(below(path, VALUES), String.valueOf(i));
+      String label = readRequiredString(entry, entryPath, LITERAL, false);
       result.add(entry.containsKey(SELECTED_BY_DEFAULT)
-        ? new LiteralValueConstraint(label, readBoolean(entry, path, SELECTED_BY_DEFAULT, false))
+        ? new LiteralValueConstraint(label, readBoolean(entry, entryPath, SELECTED_BY_DEFAULT, false))
         : new LiteralValueConstraint(label));
     }
     return result;
@@ -2031,13 +2091,14 @@ public class YamlArtifactReader implements ArtifactReader<LinkedHashMap<String, 
 
   @SuppressWarnings("unchecked")
   private List<ControlledTermValueConstraintsAction> readValueConstraintsActions(
-    LinkedHashMap<String, Object> sourceNode, String path, List<OntologyValueConstraint> ontologies,
+    LinkedHashMap<String, Object> sourceNode, String fieldPath, List<OntologyValueConstraint> ontologies,
     List<ClassValueConstraint> classes, List<BranchValueConstraint> branches)
   {
-    List<?> raw = readMappings(sourceNode, ACTIONS, path);
+    List<?> raw = readMappings(sourceNode, ACTIONS, fieldPath);
     List<ControlledTermValueConstraintsAction> result = new ArrayList<>();
-    for (Object rawEntry : raw) {
-      LinkedHashMap<String, Object> entry = (LinkedHashMap<String, Object>) rawEntry;
+    for (int i = 0; i < raw.size(); i++) {
+      LinkedHashMap<String, Object> entry = (LinkedHashMap<String, Object>) raw.get(i);
+      String path = below(below(fieldPath, ACTIONS), String.valueOf(i));
 
       ValueConstraintsActionType actionType = readActionType(entry, path);
       Optional<Integer> to = readInteger(entry, path, ACTION_TO);
@@ -2056,7 +2117,11 @@ public class YamlArtifactReader implements ArtifactReader<LinkedHashMap<String, 
           .filter(system -> system.equals(binding.get(SYSTEM))).isPresent())
         throw new ArtifactParseException("The action system must match one unambiguous field vocabulary or "
           + "be bioportal for an unmatched acronym", SYSTEM, at);
-      result.add(new ControlledTermValueConstraintsAction(termIri, sourceAcronym, valueType, actionType, sourceUri, to));
+      ControlledTermValueConstraintsAction action = new ControlledTermValueConstraintsAction(termIri, sourceAcronym,
+        valueType, actionType, sourceUri, to);
+      if (result.contains(action))
+        throw new ArtifactParseException("This action repeats an earlier one", "", path);
+      result.add(action);
     }
     return result;
   }
@@ -2091,7 +2156,14 @@ public class YamlArtifactReader implements ArtifactReader<LinkedHashMap<String, 
   private Optional<TextDefaultValue> readTextDefaultValue(LinkedHashMap<String, Object> sourceNode, String path)
   {
     Optional<String> raw = readString(sourceNode, path, DEFAULT);
+    requireNonemptyDefault(raw, path);
     return raw.map(TextDefaultValue::new);
+  }
+
+  private static void requireNonemptyDefault(Optional<String> text, String path)
+  {
+    if (text.filter(String::isEmpty).isPresent())
+      throw new ArtifactParseException("Expected a nonempty string", DEFAULT, path);
   }
 
   private Optional<NumericDefaultValue> readNumericDefaultValue(LinkedHashMap<String, Object> sourceNode, String path)
@@ -2107,12 +2179,12 @@ public class YamlArtifactReader implements ArtifactReader<LinkedHashMap<String, 
         parsed = NumericPolicy.number(text);
       } catch (NumberFormatException e) {
         throw new ArtifactParseException(
-          "default for numeric field is not a valid number: '" + text + "'", DEFAULT, path);
+          "Expected a number, not \"" + text + "\"", DEFAULT, path);
       }
       return Optional.of(new NumericDefaultValue(parsed));
     }
     throw new ArtifactParseException(
-      "default for numeric field must be a number or numeric string, got " + raw.getClass().getSimpleName(),
+      "Expected a number or a string that holds one, not " + kind(raw),
       DEFAULT, path);
   }
 
@@ -2127,6 +2199,7 @@ public class YamlArtifactReader implements ArtifactReader<LinkedHashMap<String, 
   private Optional<TemporalDefaultValue> readTemporalDefaultValue(LinkedHashMap<String, Object> sourceNode, String path)
   {
     Optional<String> raw = readString(sourceNode, path, DEFAULT);
+    requireNonemptyDefault(raw, path);
     return raw.map(TemporalDefaultValue::new);
   }
 
@@ -2139,8 +2212,9 @@ public class YamlArtifactReader implements ArtifactReader<LinkedHashMap<String, 
     LinkedHashMap<String, Object> defaultNode = readChildNode(sourceNode, path, DEFAULT);
     if (defaultNode == null)
       return Optional.empty();
-    URI uri = readRequiredStandaloneUri(defaultNode, path, ID);
-    String label = readRequiredString(defaultNode, path, LABEL, false);
+    String defaultPath = below(path, DEFAULT);
+    URI uri = readRequiredStandaloneUri(defaultNode, defaultPath, ID);
+    String label = readRequiredString(defaultNode, defaultPath, LABEL, false);
     return Optional.of(new ControlledTermDefaultValue(uri, label));
   }
 
@@ -2156,7 +2230,7 @@ public class YamlArtifactReader implements ArtifactReader<LinkedHashMap<String, 
     if (raw == null)
       return null;
     if (!(raw instanceof LinkedHashMap<?, ?>))
-      throw new ArtifactParseException("Expected map value, got " + raw.getClass(), fieldKey, path);
+      throw new ArtifactParseException("Expected a mapping, not " + kind(raw), fieldKey, path);
     return (LinkedHashMap<String, Object>) raw;
   }
 
@@ -2179,33 +2253,34 @@ public class YamlArtifactReader implements ArtifactReader<LinkedHashMap<String, 
     if (raw == null)
       return;
     if (!(raw instanceof List<?>))
-      throw new ArtifactParseException("Expected list value for children", CHILDREN, path);
+      throw new ArtifactParseException("Expected a list, not " + kind(raw), CHILDREN, path);
 
-    for (Object rawChild : (List<?>) raw) {
+    String childrenPath = below(path, CHILDREN);
+    for (int i = 0; i < ((List<?>) raw).size(); i++) {
+      Object rawChild = ((List<?>) raw).get(i);
       if (!(rawChild instanceof LinkedHashMap<?, ?>))
-        throw new ArtifactParseException("Expected map value in children list", CHILDREN, path);
+        throw new ArtifactParseException("Expected a mapping, not " + kind(rawChild), String.valueOf(i), childrenPath);
       LinkedHashMap<String, Object> childNode = (LinkedHashMap<String, Object>) rawChild;
 
-      String childKey = readRequiredString(childNode, path, KEY, false);
+      String childKey = readRequiredString(childNode, below(childrenPath, String.valueOf(i)), KEY, false);
       if (TEMPLATE_INSTANCE_ARTIFACT_KEYWORDS.contains(childKey)
           || FIELD_INSTANCE_ARTIFACT_KEYWORDS.contains(childKey)
           || ELEMENT_INSTANCE_ARTIFACT_KEYWORDS.contains(childKey)) {
-        throw new ArtifactParseException("Child schema uses a reserved instance property name", childKey,
-            path + "/children/" + childKey);
+        throw new ArtifactParseException("Child schema uses a reserved instance property name", childKey, childrenPath);
       }
-      String childPath = below(path, childKey);
+      String childPath = below(childrenPath, childKey);
       if (order.contains(childKey))
         throw new ArtifactParseException("Duplicate child key \"" + childKey + "\"", KEY, childPath);
-      String childType = readRequiredString(childNode, path, TYPE, false);
+      String childType = readRequiredString(childNode, childPath, TYPE, false);
 
       // Read override-label / override-description from the child's configuration block if present;
       // otherwise default to the child's own name / description.
       LinkedHashMap<String, Object> childConfig = readChildNode(childNode, childPath, CONFIGURATION);
       String overrideLabel = childConfig != null
-        ? readString(childConfig, childPath, OVERRIDE_LABEL).orElse(null)
+        ? readString(childConfig, below(childPath, CONFIGURATION), OVERRIDE_LABEL).orElse(null)
         : null;
       String overrideDescription = childConfig != null
-        ? readString(childConfig, childPath, OVERRIDE_DESCRIPTION).orElse(null)
+        ? readString(childConfig, below(childPath, CONFIGURATION), OVERRIDE_DESCRIPTION).orElse(null)
         : null;
 
       // The document states the model version it is written against. A writer states each child's

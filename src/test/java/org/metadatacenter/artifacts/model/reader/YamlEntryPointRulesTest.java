@@ -113,7 +113,7 @@ public class YamlEntryPointRulesTest
     LinkedHashMap<String, Object> yaml = RENDERER.renderTemplateSchemaArtifact(template());
     child(yaml, 0).put("description", null);
 
-    assertEquals("description at /children[0]: " + NULL,
+    assertEquals("description at /children/0: " + NULL,
       refusal(() -> new YamlArtifactReader().readTemplateSchemaArtifact(yaml)));
   }
 
@@ -122,7 +122,7 @@ public class YamlEntryPointRulesTest
     LinkedHashMap<String, Object> yaml = RENDERER.renderTemplateSchemaArtifact(template());
     child(yaml, 0).put("altLabels", new ArrayList<>(Arrays.asList("Name", null)));
 
-    assertEquals("[1] at /children[0]/altLabels: " + NULL,
+    assertEquals("1 at /children/0/altLabels: " + NULL,
       refusal(() -> new YamlArtifactReader().readTemplateSchemaArtifact(yaml)));
   }
 
@@ -131,7 +131,7 @@ public class YamlEntryPointRulesTest
     LinkedHashMap<String, Object> yaml = RENDERER.renderTemplateSchemaArtifact(template());
     child(yaml, 0).put("configuration", new LinkedHashMap<>());
 
-    assertEquals("configuration at /children[0]: an empty mapping ({}) is not a valid value; omit the key if the "
+    assertEquals("configuration at /children/0: an empty mapping ({}) is not a valid value; omit the key if the "
       + "value is unknown", refusal(() -> new YamlArtifactReader().readTemplateSchemaArtifact(yaml)));
   }
 
@@ -168,7 +168,7 @@ public class YamlEntryPointRulesTest
     LinkedHashMap<String, Object> yaml = RENDERER.renderElementSchemaArtifact(element());
     yaml.put("descripton", "A misspelt key");
 
-    assertEquals("descripton at /: unknown key; it is not part of this artifact's YAML form",
+    assertEquals("descripton at /: Unknown key \"descripton\"; it is not part of this artifact's YAML form",
       refusal(() -> new YamlArtifactReader().readElementSchemaArtifact(yaml)));
   }
 
@@ -178,7 +178,7 @@ public class YamlEntryPointRulesTest
       ElementInstanceArtifact.builder().withName("Address").build());
     yaml.put("descripton", "A misspelt key");
 
-    assertEquals("descripton at /: unknown key; it is not part of this artifact's YAML form",
+    assertEquals("descripton at /: Unknown key \"descripton\"; it is not part of this artifact's YAML form",
       refusal(() -> new YamlArtifactReader().readElementInstanceArtifact(yaml)));
   }
 
@@ -189,7 +189,7 @@ public class YamlEntryPointRulesTest
       LinkedHashMap<String, Object> yaml = RENDERER.renderTemplateSchemaArtifact(template());
       child(yaml, 0).put(setting, true);
 
-      assertEquals(setting + " at /Title: unknown key; it is not part of this artifact's YAML form",
+      assertEquals(setting + " at /children/Title: Unknown key \"" + setting + "\"; it is not part of this artifact's YAML form",
         refusal(() -> new YamlArtifactReader().readTemplateSchemaArtifact(yaml)));
     }
   }
@@ -203,7 +203,7 @@ public class YamlEntryPointRulesTest
       LinkedHashMap<String, Object> extra = child(yaml, 1);
       Map<String, Object> configuration = (Map<String, Object>) Objects.requireNonNull(extra.get("configuration"));
       configuration.put(setting, true);
-      assertEquals(setting + " at /Extra/configuration: unknown key; it is not part of this artifact's YAML form",
+      assertEquals(setting + " at /children/Extra/configuration: Unknown key \"" + setting + "\"; it is not part of this artifact's YAML form",
         refusal(() -> new YamlArtifactReader().readTemplateSchemaArtifact(yaml)));
 
       LinkedHashMap<String, Object> staticYaml = RENDERER.renderTemplateSchemaArtifact(template());
@@ -211,7 +211,7 @@ public class YamlEntryPointRulesTest
       LinkedHashMap<String, Object> staticConfig = new LinkedHashMap<>();
       staticConfig.put(setting, true);
       brk.put("configuration", staticConfig);
-      assertEquals(setting + " at /Break/configuration: unknown key; it is not part of this artifact's YAML form",
+      assertEquals(setting + " at /children/Break/configuration: Unknown key \"" + setting + "\"; it is not part of this artifact's YAML form",
         refusal(() -> new YamlArtifactReader().readTemplateSchemaArtifact(staticYaml)));
     }
   }
@@ -244,7 +244,7 @@ public class YamlEntryPointRulesTest
     literalWithInstanceType.put("instanceType", "https://example.org/Thing");
     LinkedHashMap<String, Object> yamlLiteral = RENDERER.renderTemplateInstanceArtifact(instance());
     ((Map<String, Object>) Objects.requireNonNull(yamlLiteral.get("children"))).put("Title", literalWithInstanceType);
-    assertEquals("instanceType at /Title: A literal value uses datatype, not instanceType",
+    assertEquals("instanceType at /children/Title: A literal value uses datatype, not instanceType",
       refusal(() -> new YamlArtifactReader().readTemplateInstanceArtifact(yamlLiteral)));
 
     LinkedHashMap<String, Object> resourceWithDatatype = new LinkedHashMap<>();
@@ -252,7 +252,7 @@ public class YamlEntryPointRulesTest
     resourceWithDatatype.put("datatype", "https://example.org/Thing");
     LinkedHashMap<String, Object> yamlResource = RENDERER.renderTemplateInstanceArtifact(instance());
     ((Map<String, Object>) Objects.requireNonNull(yamlResource.get("children"))).put("Title", resourceWithDatatype);
-    assertEquals("datatype at /Title: A resource value uses instanceType, not datatype",
+    assertEquals("datatype at /children/Title: A resource value uses instanceType, not datatype",
       refusal(() -> new YamlArtifactReader().readTemplateInstanceArtifact(yamlResource)));
 
     LinkedHashMap<String, Object> resourceWithBoolean = new LinkedHashMap<>();
@@ -260,10 +260,10 @@ public class YamlEntryPointRulesTest
     resourceWithBoolean.put("instanceType", "http://www.w3.org/2001/XMLSchema#boolean");
     LinkedHashMap<String, Object> yamlBoolResource = RENDERER.renderTemplateInstanceArtifact(instance());
     ((Map<String, Object>) Objects.requireNonNull(yamlBoolResource.get("children"))).put("Title", resourceWithBoolean);
-    assertEquals("value at /Title: Expected only xsd:boolean and a Boolean or null value",
+    assertEquals("value at /children/Title: A Boolean answer states only datatype: xsd:boolean and a value of true, false or null",
       refusal(() -> new YamlArtifactReader().readTemplateInstanceArtifact(yamlBoolResource)));
     resourceWithBoolean.put("instanceType", "xsd:boolean");
-    assertEquals("instanceType at /Title: Invalid instanceType \"xsd:boolean\"; a class must be an IRI written in full, "
+    assertEquals("instanceType at /children/Title: Invalid instanceType \"xsd:boolean\"; a class must be an IRI written in full, "
       + "not a prefixed name such as schema:name",
       refusal(() -> new YamlArtifactReader().readTemplateInstanceArtifact(yamlBoolResource)));
   }

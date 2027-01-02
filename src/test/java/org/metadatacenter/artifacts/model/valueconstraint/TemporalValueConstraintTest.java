@@ -185,7 +185,7 @@ class TemporalValueConstraintTest
     } catch (Throwable thrown) {
       if (thrown instanceof ValueConstraintDiagnostic diagnostic) {
         assertEquals(expected, diagnostic.failure(), thrown.getMessage());
-        assertTrue(requireNonNull(thrown.getMessage()).startsWith(expected.code() + ": "), thrown.getMessage());
+        assertFalse(requireNonNull(thrown.getMessage()).contains(expected.code()), thrown.getMessage());
         return diagnostic;
       }
       fail("expected " + expected.code() + " but got " + thrown);
@@ -356,7 +356,6 @@ class TemporalValueConstraintTest
     Map<String, Object> fieldLocal = new LinkedHashMap<>();
     fieldLocal.put("durationType", "xsd:duration");
     fieldLocal.put("inputTimeFormat", "24h");
-    fieldLocal.put("inputTimeZone", true);
     fieldLocal.put("temporalGranularity", "day");
     fieldLocal.put("recommendedValue", true);
     fieldLocal.put("temporalType", "xsd:date");

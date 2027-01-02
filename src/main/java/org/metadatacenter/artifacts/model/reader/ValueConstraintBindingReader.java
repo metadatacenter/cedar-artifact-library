@@ -41,7 +41,6 @@ final class ValueConstraintBindingReader
 {
   private static final Set<String> BINDABLE_YAML_TYPES = Arrays.stream(BindableKind.values())
     .map(BindableKind::yamlType).collect(Collectors.toUnmodifiableSet());
-  private static final Set<String> REJECTED_FIELD_ALIASES = Set.of("value-domain", "valueDomain", "constraintIri");
 
   private ValueConstraintBindingReader() {}
 
@@ -51,16 +50,6 @@ final class ValueConstraintBindingReader
    */
   static Optional<ValueConstraintBinding> yaml(LinkedHashMap<String, Object> sourceNode, String path)
   {
-    for (String alias : REJECTED_FIELD_ALIASES)
-      if (YamlKeyTracking.untracked(() -> sourceNode.containsKey(alias)))
-        throw new ValueConstraintParseException(ValueConstraintFailure.REJECTED_ALIAS,
-          "\"" + alias + "\" is not part of the value-constraint grammar; a field binds with "
-            + ValueConstraintModel.YAML_CONSTRAINT, alias, path);
-    if (YamlKeyTracking.untracked(() -> sourceNode.get("value")) instanceof Map<?, ?> value
-      && YamlKeyTracking.untracked(() -> value.containsKey("constraintId")))
-      throw new ValueConstraintParseException(ValueConstraintFailure.REJECTED_ALIAS,
-        "value.constraintId is not part of the value-constraint grammar; a field binds with "
-          + ValueConstraintModel.YAML_CONSTRAINT, "value", path);
     if (!YamlKeyTracking.untracked(() -> sourceNode.containsKey(ValueConstraintModel.YAML_CONSTRAINT)))
       return Optional.empty();
 
@@ -109,7 +98,7 @@ final class ValueConstraintBindingReader
 
   /**
    * Checks that a JSON field may bind before it is built: its type is bindable, its numeric datatype or its
-   * temporal type is stated, the temporal type exactly as a definition spells it, and it states no legacy actions.
+   * temporal type is stated, the temporal type exactly as a definition spells it, and it states no actions.
    */
   static void checkJsonField(ObjectNode sourceNode, String path, FieldInputType inputType)
   {
@@ -135,7 +124,7 @@ final class ValueConstraintBindingReader
     }
     if (controlledTerm && constraints.has("actions"))
       throw new ValueConstraintParseException(ValueConstraintFailure.MIXED_INLINE_AND_BOUND,
-        "a bound controlled-term field must not state legacy actions", "actions", below(path, "_valueConstraints"));
+        "a bound controlled-term field must not state actions", "actions", below(path, "_valueConstraints"));
   }
 
   /** The field with its binding, with a model refusal reported as a parse one. */
@@ -161,7 +150,7 @@ final class ValueConstraintBindingReader
     if (binding.isPresent() && binding.get().isResolved() && valueConstraints.orElse(null)
       instanceof ControlledTermValueConstraints coded && !coded.actions().isEmpty())
       throw new ValueConstraintParseException(ValueConstraintFailure.MIXED_INLINE_AND_BOUND,
-        "a bound controlled-term field must not state legacy actions", "actions", path);
+        "a bound controlled-term field must not state actions", "actions", path);
     try {
       return field.withValueConstraintBinding(binding, valueConstraints);
     } catch (ValueConstraintException e) {
@@ -244,7 +233,7 @@ final class ValueConstraintBindingReader
       return "a mapping";
     if (value instanceof Number || value instanceof JsonNode node && node.isNumber())
       return "a number";
-    return value.getClass().getSimpleName();
+    return YamlArtifactReader.kind(value);
   }
 
   private static ValueConstraintParseException malformed(String message, String key, String path)

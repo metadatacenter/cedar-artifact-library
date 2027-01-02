@@ -1268,7 +1268,7 @@ public class YamlArtifactRendererTest {
   }
 
   @Test
-  public void testRenderFieldInstanceWithLabelNotationAndPreferredLabel() {
+  public void testRenderFieldInstanceWithLabelAndNotationAndNoPreferredLabel() {
     FieldInstanceArtifact fieldInstance = FieldInstanceArtifact.create(
         List.of(java.net.URI.create("https://example.com/types/Disease")),
         Optional.of(java.net.URI.create("https://example.com/values/v1")),
@@ -1290,7 +1290,7 @@ public class YamlArtifactRendererTest {
 
     assertEquals("a label", diseaseField.get(LABEL));
     assertEquals("a notation", diseaseField.get(NOTATION));
-    assertEquals("a prefLabel", diseaseField.get(PREF_LABEL));
+    org.junit.jupiter.api.Assertions.assertNull(diseaseField.get(PREF_LABEL));
     assertEquals("en", diseaseField.get(LANGUAGE));
     assertNotNull(diseaseField.get(INSTANCE_TYPE));
     org.junit.jupiter.api.Assertions.assertNull(diseaseField.get(DATATYPE));

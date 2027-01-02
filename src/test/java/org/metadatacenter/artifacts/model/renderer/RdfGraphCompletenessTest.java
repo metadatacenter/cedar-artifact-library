@@ -98,7 +98,6 @@ class RdfGraphCompletenessTest
   private static final String RDFS_LABEL = "<http://www.w3.org/2000/01/rdf-schema#label>";
   private static final String RDFS_COMMENT = "http://www.w3.org/2000/01/rdf-schema#comment";
   private static final String SKOS_NOTATION = "<http://www.w3.org/2004/02/skos/core#notation>";
-  private static final String SKOS_PREF_LABEL = "<http://www.w3.org/2004/02/skos/core#prefLabel>";
   private static final String DATACITE_DOI = "https://datacite.com/doi";
 
   private static final URI TEMPLATE_ID = URI.create("https://repo.metadatacenter.org/templates/rdf-complete");
@@ -296,8 +295,8 @@ class RdfGraphCompletenessTest
       .withMultiInstanceFieldInstances("Pick many", List.of(ListFieldInstance.builder().withValue("Red").build(),
         ListFieldInstance.builder().withValue("Green").build()))
       .withSingleInstanceFieldInstance("Disease", ControlledTermFieldInstance.builder().withValue(DOID)
-        .withLabel("diabetes mellitus").withNotation("DOID:9351").withPreferredLabel("Diabetes")
-        .withProvenance(TermProvenance.of("BioPortal", "https://data.bioontology.org/ontologies/DOID",
+        .withLabel("diabetes mellitus").withNotation("DOID:9351")
+        .withProvenance(TermProvenance.of("bioportal", "https://data.bioontology.org/ontologies/DOID",
           new VersionSpec("sha256:0123456789abcdef", Optional.of("2024-01-01"), Optional.of("2024-01-01"))))
         .build())
       .withSingleInstanceFieldInstance("Homepage",
@@ -399,7 +398,6 @@ class RdfGraphCompletenessTest
     add.accept(new String[] { i, p("disease"), doid });
     add.accept(new String[] { doid, RDFS_LABEL, plain("diabetes mellitus") });
     add.accept(new String[] { doid, SKOS_NOTATION, plain("DOID:9351") });
-    add.accept(new String[] { doid, SKOS_PREF_LABEL, plain("Diabetes") });
     add.accept(new String[] { i, p("homepage"), "<https://example.org/home>" });
     add.accept(new String[] { i, p("ror"), "<https://ror.org/00f54p054>" });
     add.accept(new String[] { i, p("orcid"), "<https://orcid.org/0000-0002-1825-0097>" });
@@ -449,14 +447,6 @@ class RdfGraphCompletenessTest
     ObjectNode instanceJson = json.renderTemplateInstanceArtifact(template, instanceBuilder(true).build());
 
     assertSaveable(validator.validateTemplate(templateJson), "template");
-
-    // A template's schema declares no skos:prefLabel on a term value, although the instance model
-    // holds one and the writer emits it. That is the only error the instance carries.
-    ValidationReport withPreferredLabel = validator.validateTemplateInstance(instanceJson, templateJson);
-    assertEquals(List.of("/Disease/skos:prefLabel"),
-      withPreferredLabel.getFindings().stream().filter(f -> f.category() == ValidationFinding.Category.STRUCTURAL)
-        .map(ValidationFinding::path).toList(), withPreferredLabel.getFindings().toString());
-    ((ObjectNode) instanceJson.get("Disease")).remove("skos:prefLabel");
     assertSaveable(validator.validateTemplateInstance(instanceJson, templateJson), "instance");
   }
 
@@ -504,7 +494,7 @@ class RdfGraphCompletenessTest
     assertTrue(instanceJson.get("Disease").has("sourceSystem"));
 
     String nquads = RdfConverter.toNQuads(instanceJson, json.renderTemplateSchemaArtifact(template()));
-    for (String absent : List.of(p("notes"), p("website"), "sourceSystem", "sourceIri", "BioPortal", "Colour",
+    for (String absent : List.of(p("notes"), p("website"), "sourceSystem", "sourceIri", "bioportal", "Colour",
       "Size", "Logo", "dQw4w9WgXcQ", "Fill in every field"))
       assertFalse(nquads.contains(absent), absent + " in\n" + nquads);
   }

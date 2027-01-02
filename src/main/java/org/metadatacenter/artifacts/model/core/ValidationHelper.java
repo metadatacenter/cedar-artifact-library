@@ -9,6 +9,7 @@ import org.metadatacenter.artifacts.model.core.ui.Ui;
 import java.net.URI;
 import java.util.HashSet;
 import java.util.List;
+import java.util.Locale;
 import java.util.Map;
 import java.util.Optional;
 import java.util.Set;
@@ -22,6 +23,13 @@ public class ValidationHelper
    */
   public static final int UNBOUNDED_MAX_ITEMS = 0;
 
+  /** What an object of the model is, in words for a message: {@code checkbox field} for a {@code CheckboxFieldRecord}. */
+  static String kindOf(Object obj)
+  {
+    return obj.getClass().getSimpleName().replaceFirst("Record$", "").replaceAll("(?<=[a-z])(?=[A-Z])", " ")
+      .toLowerCase(Locale.ROOT);
+  }
+
   /**
    * Range-check the cardinality bounds of a multi-instance field or element. A maxItems of
    * {@link #UNBOUNDED_MAX_ITEMS} imposes no upper bound, so it is accepted whatever minItems is.
@@ -30,7 +38,7 @@ public class ValidationHelper
   public static void validateItemBounds(Object obj, String name, Optional<Integer> minItems,
     Optional<Integer> maxItems)
   {
-    String kind = obj.getClass().getSimpleName();
+    String kind = kindOf(obj);
 
     if (minItems.isPresent() && minItems.get() < 0)
       throw new IllegalStateException("minItems must be zero or greater in " + kind + " " + name);
@@ -90,7 +98,7 @@ public class ValidationHelper
     validateStringFieldNotNull(obj, field, fieldKey);
 
     if (field.isEmpty())
-      throw new IllegalStateException("field " + fieldKey + " is empty in " + obj);
+      throw new IllegalStateException("field " + fieldKey + " is empty in " + kindOf(obj));
   }
 
   /** Refuses a string that is null, empty, or made only of whitespace. */
@@ -99,7 +107,7 @@ public class ValidationHelper
     validateStringFieldNotEmpty(obj, field, fieldKey);
 
     if (TextPolicy.isBlank(field))
-      throw new IllegalStateException("field " + fieldKey + " is blank in " + obj);
+      throw new IllegalStateException("field " + fieldKey + " is blank in " + kindOf(obj));
   }
 
   public static void validateStringFieldEquals(Object obj, String field, String fieldKey, String fieldValue)

@@ -15,7 +15,7 @@
       "code": "valueShape",
       "path": "/properties/@context/properties/TextfieldChild",
       "exceptionClass": "org.metadatacenter.artifacts.model.reader.ArtifactParseException",
-      "exceptionMessage": "Missing property IRI for child field for field TextfieldChild at /properties/@context/properties",
+      "exceptionMessage": "Missing property IRI for child field at /properties/@context/properties/TextfieldChild",
       "reason": "Template 003 is irregular on purpose: child TextfieldChild has no property IRI mapping in @context (its context entry is misnamed TextfieldIRI), alongside corrupted context keys and dangling _ui entries."
     },
     {

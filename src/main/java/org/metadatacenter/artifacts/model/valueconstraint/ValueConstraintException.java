@@ -13,13 +13,13 @@ public class ValueConstraintException extends RuntimeException implements ValueC
 
   public ValueConstraintException(ValueConstraintFailure failure, String message, String path)
   {
-    super(failure.code() + ": " + message + " at " + path);
+    super(message + " at " + path);
     this.failure = Objects.requireNonNull(failure, "failure");
     this.path = Objects.requireNonNull(path, "path");
     this.detail = Objects.requireNonNull(message, "message");
   }
 
-  /** The message without the reason code or the path. */
+  /** The message without the path. */
   public String detail()
   {
     return detail;

@@ -138,7 +138,7 @@ public class WritePathRefusalsTest
 
   @Test public void theYamlReaderRefusesAControlledTermFieldThatIsNoIri()
   {
-    assertYamlRefused("datatype at /Term", yaml -> yamlChild(yaml, "Term").put("datatype", "xsd:string"));
+    assertYamlRefused("datatype at /children/Term", yaml -> yamlChild(yaml, "Term").put("datatype", "xsd:string"));
   }
 
   @Test public void theYamlReaderRefusesAnUnknownStatus()
@@ -149,8 +149,8 @@ public class WritePathRefusalsTest
   @Test public void theYamlReaderRefusesAMalformedAnnotation()
   {
     String key = "https://example.org/note";
-    assertYamlRefused("annotations at /", yaml -> yaml.put("annotations", new LinkedHashMap<>(Map.of(key, "text"))));
-    assertYamlRefused("annotations at /",
+    assertYamlRefused(key + " at /annotations", yaml -> yaml.put("annotations", new LinkedHashMap<>(Map.of(key, "text"))));
+    assertYamlRefused(" at /annotations/" + key,
       yaml -> yaml.put("annotations", new LinkedHashMap<>(Map.of(key, new LinkedHashMap<>(Map.of("text", "x"))))));
   }
 
@@ -164,8 +164,8 @@ public class WritePathRefusalsTest
 
   @Test public void theYamlReaderRefusesANumericDefaultThatIsNoNumber()
   {
-    assertYamlRefused("default at /Count", yaml -> yamlChild(yaml, "Count").put("default", true));
-    assertYamlRefused("default at /Count", yaml -> yamlChild(yaml, "Count").put("default", "many"));
+    assertYamlRefused("default at /children/Count", yaml -> yamlChild(yaml, "Count").put("default", true));
+    assertYamlRefused("default at /children/Count", yaml -> yamlChild(yaml, "Count").put("default", "many"));
   }
 
   /** An instance of the template in YAML with one change, which must be refused for {@code keyAndPath}. */
@@ -185,7 +185,7 @@ public class WritePathRefusalsTest
 
   @Test @SuppressWarnings("unchecked") public void theYamlReaderRefusesAChildInstanceThatIsNeitherMappingNorList()
   {
-    assertYamlInstanceRefused("Title at /", yaml -> ((Map<String, Object>) Objects.requireNonNull(yaml.get("children"))).put("Title", 7));
+    assertYamlInstanceRefused(" at /children/Title", yaml -> ((Map<String, Object>) Objects.requireNonNull(yaml.get("children"))).put("Title", 7));
   }
 
   @Test public void theYamlReaderRefusesAnAttributeThatIsNoMapping()

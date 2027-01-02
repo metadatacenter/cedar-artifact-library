@@ -1,6 +1,7 @@
 package org.metadatacenter.artifacts.model.renderer;
 
 import org.metadatacenter.artifacts.model.core.*;
+import org.metadatacenter.artifacts.model.yaml.YamlFieldKeys;
 import org.metadatacenter.artifacts.model.yaml.YamlVocabulary;
 import org.metadatacenter.artifacts.model.core.fields.*;
 import org.metadatacenter.artifacts.model.core.fields.constraints.*;
@@ -441,7 +442,7 @@ public class YamlArtifactRenderer implements ArtifactRenderer<LinkedHashMap<Stri
       return fieldInstanceArtifactRendering;
     }
 
-    // An unset template-defined field instance — no @value, no @id, no label/notation/prefLabel — is omitted
+    // An unset template-defined field instance — no @value, no @id, no label or notation — is omitted
     // from YAML entirely: it renders to an empty map here and the parent renderer elides the
     // child. No `{}`, no `value: null`, and not even a bare datatype seed (the datatype is
     // recoverable from the schema). The field's presence in the instance is reconstructable
@@ -450,9 +451,7 @@ public class YamlArtifactRenderer implements ArtifactRenderer<LinkedHashMap<Stri
     boolean hasValue = fieldInstanceArtifact.jsonLdValue() != null
       && fieldInstanceArtifact.jsonLdValue().isPresent();
     boolean hasId = fieldInstanceArtifact.jsonLdId().isPresent();
-    boolean hasLabel = fieldInstanceArtifact.label().isPresent()
-      || fieldInstanceArtifact.preferredLabel().isPresent()
-      || fieldInstanceArtifact.notation().isPresent();
+    boolean hasLabel = fieldInstanceArtifact.label().isPresent() || fieldInstanceArtifact.notation().isPresent();
     if (!hasValue && !hasId && !hasLabel && !mappedAttribute)
       return fieldInstanceArtifactRendering;
 
@@ -492,9 +491,6 @@ public class YamlArtifactRenderer implements ArtifactRenderer<LinkedHashMap<Stri
 
     if (fieldInstanceArtifact.notation().isPresent())
       fieldInstanceArtifactRendering.put(NOTATION, fieldInstanceArtifact.notation().get());
-
-    if (fieldInstanceArtifact.preferredLabel().isPresent())
-      fieldInstanceArtifactRendering.put(PREF_LABEL, fieldInstanceArtifact.preferredLabel().get());
 
     fieldInstanceArtifact.language().filter(language -> !language.isEmpty())
       .ifPresent(language -> fieldInstanceArtifactRendering.put(LANGUAGE, language));
@@ -620,20 +616,26 @@ public class YamlArtifactRenderer implements ArtifactRenderer<LinkedHashMap<Stri
     if (fieldSchemaArtifact.fieldUi().hidden())
       rendering.put(HIDDEN, true);
 
-    if (fieldSchemaArtifact.fieldUi().continuePreviousLine())
+    addLineAndRecommendation(fieldSchemaArtifact.fieldUi(), rendering);
+    addSize(fieldSchemaArtifact.fieldUi(), rendering);
+  }
+
+  private static void addLineAndRecommendation(FieldUi fieldUi, LinkedHashMap<String, Object> rendering)
+  {
+    if (fieldUi.continuePreviousLine() && YamlFieldKeys.takesContinuePreviousLine(fieldUi.inputType()))
       rendering.put(CONTINUE_PREVIOUS_LINE, true);
 
-    if (fieldSchemaArtifact.fieldUi().valueRecommendationEnabled())
+    if (fieldUi.valueRecommendationEnabled() && YamlFieldKeys.takesValueRecommendation(fieldUi.inputType()))
       rendering.put(VALUE_RECOMMENDATION, true);
+  }
 
-    if (fieldSchemaArtifact.fieldUi().isStatic()) {
-      StaticFieldUi staticFieldUi = fieldSchemaArtifact.fieldUi().asStaticFieldUi();
-      if (staticFieldUi.width().isPresent())
-        rendering.put(WIDTH, staticFieldUi.width().get());
-
-      if (staticFieldUi.height().isPresent())
-        rendering.put(HEIGHT, staticFieldUi.height().get());
-    }
+  private static void addSize(FieldUi fieldUi, LinkedHashMap<String, Object> rendering)
+  {
+    if (!YamlFieldKeys.takesSize(fieldUi.inputType()))
+      return;
+    StaticFieldUi staticFieldUi = fieldUi.asStaticFieldUi();
+    staticFieldUi.width().ifPresent(width -> rendering.put(WIDTH, width));
+    staticFieldUi.height().ifPresent(height -> rendering.put(HEIGHT, height));
   }
 
   /**
@@ -798,7 +800,9 @@ public class YamlArtifactRenderer implements ArtifactRenderer<LinkedHashMap<Stri
       if (ontologyValueConstraint.exclusions().contains(value.uri()))
         continue;
       ClassValueConstraint classValueConstraint = new ClassValueConstraint(value.uri(),
-        ontologyValueConstraint.acronym(), value.prefLabel(), value.prefLabel(), ValueType.ONTOLOGY_CLASS);
+        ontologyValueConstraint.acronym(), value.prefLabel(), value.prefLabel(), ValueType.ONTOLOGY_CLASS,
+        ontologyValueConstraint.iri(), ontologyValueConstraint.sourceSystem(), ontologyValueConstraint.version(),
+        Optional.empty());
       classValueConstraints.add(classValueConstraint);
     }
 
@@ -821,7 +825,9 @@ public class YamlArtifactRenderer implements ArtifactRenderer<LinkedHashMap<Stri
 
     for (TerminologyValue value : values) {
       ClassValueConstraint classValueConstraint = new ClassValueConstraint(value.uri(),
-        branchValueConstraint.acronym(), value.prefLabel(), value.prefLabel(), ValueType.ONTOLOGY_CLASS);
+        branchValueConstraint.acronym(), value.prefLabel(), value.prefLabel(), ValueType.ONTOLOGY_CLASS,
+        branchValueConstraint.iri(), branchValueConstraint.sourceSystem(), branchValueConstraint.version(),
+        Optional.empty());
       classValueConstraints.add(classValueConstraint);
     }
 
@@ -830,7 +836,7 @@ public class YamlArtifactRenderer implements ArtifactRenderer<LinkedHashMap<Stri
 
   /**
    * Render field-wide result actions. A deletion names its source service separately from
-   * the term IRI. Preserve the position on legacy actions when present.
+   * the term IRI. A stored move keeps its position.
    * <pre>
    * actions:
    *   - action: delete
@@ -945,14 +951,13 @@ public class YamlArtifactRenderer implements ArtifactRenderer<LinkedHashMap<Stri
     if (valueConstraints instanceof TextValueConstraints) {
       TextValueConstraints textValueConstraints = (TextValueConstraints)valueConstraints;
 
-      if (textValueConstraints.minLength().isPresent())
-        rendering.put(MIN_LENGTH, textValueConstraints.minLength().get());
+      if (YamlFieldKeys.takesLength(fieldUi.inputType())) {
+        textValueConstraints.minLength().ifPresent(length -> rendering.put(MIN_LENGTH, length));
+        textValueConstraints.maxLength().ifPresent(length -> rendering.put(MAX_LENGTH, length));
+      }
 
-      if (textValueConstraints.maxLength().isPresent())
-        rendering.put(MAX_LENGTH, textValueConstraints.maxLength().get());
-
-      if (textValueConstraints.regex().isPresent())
-        rendering.put(REGEX, textValueConstraints.regex().get());
+      if (YamlFieldKeys.takesRegex(fieldUi.inputType()))
+        textValueConstraints.regex().ifPresent(regex -> rendering.put(REGEX, regex));
     }
 
   }
@@ -1061,11 +1066,7 @@ public class YamlArtifactRenderer implements ArtifactRenderer<LinkedHashMap<Stri
         rendering.put(OVERRIDE_DESCRIPTION, overrideDescription);
     }
 
-    if (fieldSchemaArtifact.fieldUi().continuePreviousLine())
-      rendering.put(CONTINUE_PREVIOUS_LINE, true);
-
-    if (fieldSchemaArtifact.fieldUi().valueRecommendationEnabled())
-      rendering.put(VALUE_RECOMMENDATION, true);
+    addLineAndRecommendation(fieldSchemaArtifact.fieldUi(), rendering);
 
     if (fieldSchemaArtifact.isMultiple() && !fieldSchemaArtifact.fieldUi().isCheckbox()
       && !fieldSchemaArtifact.isAttributeValue() && !isMultiSelectListField(fieldSchemaArtifact))
@@ -1077,14 +1078,7 @@ public class YamlArtifactRenderer implements ArtifactRenderer<LinkedHashMap<Stri
     if (statesUpperBound(fieldSchemaArtifact))
       rendering.put(MAX_ITEMS, fieldSchemaArtifact.maxItems().get());
 
-    if (fieldSchemaArtifact.fieldUi().isStatic()) {
-      StaticFieldUi staticFieldUi = fieldSchemaArtifact.fieldUi().asStaticFieldUi();
-      if (staticFieldUi.width().isPresent())
-        rendering.put(WIDTH, staticFieldUi.width().get());
-
-      if (staticFieldUi.height().isPresent())
-        rendering.put(HEIGHT, staticFieldUi.height().get());
-    }
+    addSize(fieldSchemaArtifact.fieldUi(), rendering);
 
     return rendering;
   }
@@ -1467,12 +1461,12 @@ public class YamlArtifactRenderer implements ArtifactRenderer<LinkedHashMap<Stri
   }
 
   /**
-   * Whether the child's upper bound is worth stating. A maximum of 0 is the Template Editor's "no
+   * Whether the child's upper bound is worth stating. Only a child that repeats has one. A maximum of 0 is the Template Editor's "no
    * upper bound", which is what leaving the bound out says, so it is left out as the JSON leaves it.
    */
   private boolean statesUpperBound(ChildSchemaArtifact childSchemaArtifact)
   {
-    return childSchemaArtifact.maxItems().isPresent()
+    return repeats(childSchemaArtifact) && childSchemaArtifact.maxItems().isPresent()
       && childSchemaArtifact.maxItems().get() != ValidationHelper.UNBOUNDED_MAX_ITEMS;
   }
 

@@ -41,6 +41,15 @@ class ArtifactSourceParserTest {
     return yaml.toString();
   }
 
+  @Test void aSyntaxRefusalStatesTheLine() {
+    for (String[] c : new String[][] {
+      {"type: text-field\nname: a\nname: b\n", "Duplicate mapping key: name on line 3"},
+      {"type: text-field\nname: !x a\n", "Unsupported artifact YAML tag: !x on line 2"},
+      {"type: text-field\nname: !!int a\n", "Invalid YAML integer on line 2"}})
+      assertTrue(Objects.requireNonNull(assertThrows(IOException.class, () -> ArtifactSourceParser.yaml(c[0])).getMessage())
+        .contains(c[1]), c[0]);
+  }
+
   // SnakeYAML allows fifty aliases to a collection, enough to expand a short document to millions of
   // values. The parser stops counting at a million and refuses the document.
   @Test void aDocumentWhoseAliasesExpandPastAMillionNodesIsRefused() throws Exception {

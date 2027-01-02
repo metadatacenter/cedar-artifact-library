@@ -22,13 +22,15 @@ import java.util.function.BiConsumer;
  * Generates template and element instances that stand on their own, with no template beside them.
  *
  * <p>The YAML form states only what an instance holds. It leaves out unfilled fields, the property IRI of
- * an ordinary child, and the name and provenance of a nested element, so those are generated for JSON alone.
+ * an ordinary child, the name and provenance of a nested element, and an answer's preferred label, so those are
+ * generated for JSON alone.
  * It writes attribute-value groups after the other children, so for YAML they are generated last.
  */
 final class InstanceGenerator
 {
   private static final int MAX_CHILDREN = 4;
   private static final int MAX_DEPTH = 2;
+  private static final List<String> SYSTEMS = List.of("bioportal", "cadsr", "ontology-lookup-2");
 
   private final Choices choices;
   private final ValueGenerator values;
@@ -171,19 +173,24 @@ final class InstanceGenerator
   private FieldInstanceArtifact literal(List<URI> types, Optional<String> value)
   {
     return FieldInstanceArtifact.createWithIri(types, Optional.empty(), value, values.optional(8, values::text),
-      values.optional(8, values::text), values.optional(8, values::text),
+      values.optional(8, values::text), preferredLabel(8),
       types.isEmpty() ? values.optional(8, values::language) : Optional.empty(), true);
+  }
+
+  private Optional<String> preferredLabel(int oneIn)
+  {
+    return form == Form.JSON ? values.optional(oneIn, values::text) : Optional.empty();
   }
 
   private FieldInstanceArtifact term()
   {
     TermProvenance provenance = choices.chance(3)
-      ? new TermProvenance(values.optional(2, values::text), values.optional(2, () -> values.iri().toString()),
+      ? new TermProvenance(values.optional(2, () -> choices.pick(SYSTEMS)), values.optional(2, () -> values.iri().toString()),
         values.optional(2, values::vocabularyVersion))
       : TermProvenance.NONE;
     return FieldInstanceArtifact.createWithIri(values.optional(6, values::iri).map(List::of).orElse(List.of()),
       Optional.of(choices.chance(6) ? "https://example.org/a\u00a0b" : values.iri().toString()), Optional.empty(),
-      values.optional(2, values::text), values.optional(6, values::text), values.optional(6, values::text),
+      values.optional(2, values::text), values.optional(6, values::text), preferredLabel(6),
       Optional.empty(), false, Set.of(), provenance);
   }
 }

@@ -108,13 +108,13 @@ public class ChildPropertyIriReaderTest
     ArtifactParseException fieldEx = assertThrows(ArtifactParseException.class,
       () -> fullYamlReader.readTemplateSchemaArtifact(fullFieldYaml));
     assertEquals("propertyIri", fieldEx.getFieldKey());
-    assertEquals("/Title", fieldEx.getPath());
+    assertEquals("/children/Title/configuration", fieldEx.getPath());
 
     LinkedHashMap<String, Object> fullElementYaml = fullYamlRenderer.renderTemplateSchemaArtifact(templateWithUnmappedElement());
     ArtifactParseException elementEx = assertThrows(ArtifactParseException.class,
       () -> fullYamlReader.readTemplateSchemaArtifact(fullElementYaml));
     assertEquals("propertyIri", elementEx.getFieldKey());
-    assertEquals("/Address", elementEx.getPath());
+    assertEquals("/children/Address/configuration", elementEx.getPath());
 
     TemplateSchemaArtifact valid = TemplateSchemaArtifact.builder().withName("Study")
       .withFieldSchema(TextField.builder().withName("Title").withPropertyUri(FIELD_PROP).build())

@@ -97,20 +97,24 @@ public final class ArtifactSourceParser {
         throw new IllegalArgumentException("YAML alias expansion limit exceeded");
     }
 
+    private static IllegalArgumentException refusal(@Nullable String message, Node node) {
+      return new IllegalArgumentException(message + " on line " + (node.getStartMark().getLine() + 1));
+    }
+
     @Nullable Object read(@Nullable Node node) {
       if (node == null) return null;
-      if (--remaining < 0 || !active.add(node)) throw new IllegalArgumentException("YAML alias expansion limit or cycle");
+      if (--remaining < 0 || !active.add(node)) throw refusal("YAML alias expansion limit or cycle", node);
       try {
         if (node instanceof MappingNode map && Tag.MAP.equals(node.getTag())) {
           var result = new Mapping();
           for (var pair : map.getValue()) {
             if (!(pair.getKeyNode() instanceof ScalarNode key))
-              throw new IllegalArgumentException("Artifact mapping keys must be scalar strings");
+              throw refusal("Artifact mapping keys must be scalar strings", pair.getKeyNode());
             if (!Set.of(Tag.STR, Tag.NULL, Tag.BOOL, Tag.INT, Tag.FLOAT).contains(key.getTag()))
-              throw new IllegalArgumentException("Unsupported artifact YAML key tag: " + key.getTag());
+              throw refusal("Unsupported artifact YAML key tag: " + key.getTag(), key);
             String name = key.getValue();
             chargeText(name);
-            if (result.containsKey(name)) throw new IllegalArgumentException("Duplicate mapping key: " + name);
+            if (result.containsKey(name)) throw refusal("Duplicate mapping key: " + name, key);
             Object value = read(pair.getValueNode());
             result.put(name, value);
             if ((value instanceof Number || value instanceof Boolean) && pair.getValueNode() instanceof ScalarNode scalar)
@@ -136,13 +140,17 @@ public final class ArtifactSourceParser {
             if (value.matches("0x[0-9a-fA-F]+")) integer = new BigInteger(value.substring(2), 16);
             else if (value.matches("0o[0-7]+")) integer = new BigInteger(value.substring(2), 8);
             else if (value.matches("[-+]?[0-9]+")) integer = new BigInteger(value);
-            else throw new IllegalArgumentException("Invalid YAML integer");
+            else throw refusal("Invalid YAML integer", scalar);
             try { return integer.intValueExact(); } catch (ArithmeticException large) { /* try long */ }
             try { return integer.longValueExact(); } catch (ArithmeticException large) { return integer; }
           }
-          if (Tag.FLOAT.equals(tag)) return NumericPolicy.parse(value);
+          if (Tag.FLOAT.equals(tag)) {
+            try { return NumericPolicy.parse(value); } catch (IllegalArgumentException invalid) {
+              throw refusal(invalid.getMessage(), scalar);
+            }
+          }
         }
-        throw new IllegalArgumentException("Unsupported artifact YAML tag: " + node.getTag());
+        throw refusal("Unsupported artifact YAML tag: " + node.getTag(), node);
       } finally { active.remove(node); }
     }
   }

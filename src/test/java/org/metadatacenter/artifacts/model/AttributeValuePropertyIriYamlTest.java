@@ -112,7 +112,7 @@ public class AttributeValuePropertyIriYamlTest
           propertyIri: "https://schema.metadatacenter.org/properties/text"
       """;
     // A field's IRI is its template's, not the instance's, so the YAML form has no key for it.
-    assertEquals("propertyIri at /Text", Refusals.keyAndPath(() -> readYaml(yaml)));
+    assertEquals("propertyIri at /children/Text", Refusals.keyAndPath(() -> readYaml(yaml)));
   }
 
   private static TemplateInstanceArtifact readJson(String json) throws Exception

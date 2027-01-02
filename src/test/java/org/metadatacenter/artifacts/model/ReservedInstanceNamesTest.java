@@ -29,14 +29,15 @@ class ReservedInstanceNamesTest
         ObjectNode parent = nested ? json.putObject("Element") : json;
         if (nested) parent.putObject("@context");
         parent.set(key, field);
-        String reserved = "child name \"" + key + "\" in " + (nested ? "Element" : "Template")
-          + "InstanceArtifactRecord is reserved for CEDAR instance metadata";
+        String reserved = "child name \"" + key + "\" in " + (nested ? "element" : "template")
+          + " instance artifact is reserved for CEDAR instance metadata";
         assertEquals(reserved, Refusals.messages(() -> new JsonArtifactReader().readTemplateInstanceArtifact(json)), key);
         Map<String, Object> children = Map.of(key, Map.of("value", "KEEP"));
         Map<String, Object> yaml = Map.of("type", "instance", "name", "Audit", "isBasedOn", "https://example.org/t",
           "children", nested ? Map.of("Element", Map.of("children", children)) : children);
         LinkedHashMap<String, Object> source = mapper.convertValue(yaml, new TypeReference<>() {});
-        assertEquals(reserved, Refusals.messages(() -> new YamlArtifactReader().readTemplateInstanceArtifact(source)), key);
+        assertEquals(reserved + " at " + (nested ? "/children/Element" : "/"),
+          Refusals.messages(() -> new YamlArtifactReader().readTemplateInstanceArtifact(source)), key);
       }
       assertThrows(IllegalStateException.class, () -> ElementInstanceArtifact.builder()
         .withSingleInstanceFieldInstance(key, TextFieldInstance.builder().withValue("KEEP").build()).build());

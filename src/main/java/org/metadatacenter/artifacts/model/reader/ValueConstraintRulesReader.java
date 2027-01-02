@@ -55,11 +55,9 @@ final class ValueConstraintRulesReader
   /** Keys that describe a field's use of a value constraint, never the value constraint itself. */
   static final Set<String> FIELD_LOCAL_KEYS = Set.of("requiredValue", "recommendedValue", "multipleChoice",
     "defaultValue", "default", "required", "recommended", "multiple", "isMultiple", "minItems", "maxItems", "hidden",
-    "_ui", "ui", "children", "configuration", "valueRecommendation", "continuePreviousLine", "actions", "literals",
+    "_ui", "children", "configuration", "valueRecommendation", "continuePreviousLine", "actions", "literals",
     "properties", "constraint", "_valueConstraintRef", "numberType", "unitOfMeasure", "decimalPlace", "ontologies",
-    "classes", "branches", "valueSets", "booleanType", "durationType", "temporalType", "inputTimeFormat", "inputTimeZone", "temporalGranularity");
-  /** Experimental spellings of the binding that the grammar does not accept. */
-  static final Set<String> REJECTED_ALIASES = Set.of("value-domain", "valueDomain", "constraintIri", "constraintId");
+    "classes", "branches", "valueSets", "booleanType", "durationType", "temporalType", "inputTimeFormat", "temporalGranularity");
   private static final String VALUES = ModelNodeNames.VALUE_CONSTRAINTS_VALUES;
   private static final String EXCLUDE = ModelNodeNames.VALUE_CONSTRAINTS_EXCLUDE;
   private static final String INCLUDE_INACTIVE = ModelNodeNames.VALUE_CONSTRAINTS_INCLUDE_INACTIVE;
@@ -87,6 +85,9 @@ final class ValueConstraintRulesReader
 
   /** The one string a coded entry's version may be. It means the latest version, as an absent version does. */
   private static final String LATEST_VERSION = "latest";
+
+  /** The position of a coded entry in the field that {@link #readCodedEntry} builds to read it. */
+  private static final String SYNTHETIC_ENTRY = "/" + VALUES + "/0";
 
   private ValueConstraintRulesReader() {}
 
@@ -176,15 +177,12 @@ final class ValueConstraintRulesReader
   /** Refuses a key that no definition may state, before any rule is read. */
   private static void classifyKey(String key, String basePath)
   {
-    if (REJECTED_ALIASES.contains(key))
-      throw new ValueConstraintParseException(ValueConstraintFailure.REJECTED_ALIAS,
-        "\"" + key + "\" is not part of the value-constraint grammar", key, basePath);
     if (FIELD_LOCAL_KEYS.contains(key))
       throw new ValueConstraintParseException(ValueConstraintFailure.FORBIDDEN_DEFINITION_KEY,
         "\"" + key + "\" describes a field's use of a value constraint and belongs on the field", key, basePath);
     if (!RULE_KEYS.contains(key) && !TEMPORAL_KEYS.contains(key))
       throw new ValueConstraintParseException(ValueConstraintFailure.UNKNOWN_KEY,
-        "unknown key; it is not part of a value constraint", key, basePath);
+        "Unknown key \"" + key + "\"; it is not part of a value constraint", key, basePath);
   }
 
   private static void requireFamily(Map<String, Object> rules, Set<String> family, String datatype, String basePath)
@@ -387,10 +385,11 @@ final class ValueConstraintRulesReader
     try {
       field = new YamlArtifactReader(true, mode).readFieldSchemaArtifact(synthetic);
     } catch (ArtifactParseException e) {
-      String innerPath = e.getPath();
-      String suffix = innerPath == null || innerPath.equals("/") ? "" : innerPath;
+      // The entry is the first of the field's values, so its own positions follow that prefix. A refusal of the
+      // entry itself has the entry's index for its key.
+      boolean within = e.getPath().startsWith(SYNTHETIC_ENTRY);
       throw new ValueConstraintParseException(ValueConstraintFailure.INVALID_RULE, e.getParseErrorMessage(),
-        e.getFieldKey(), entryPath + suffix);
+        within ? e.getFieldKey() : "", entryPath + (within ? e.getPath().substring(SYNTHETIC_ENTRY.length()) : ""));
     } catch (IllegalArgumentException | IllegalStateException e) {
       throw new ValueConstraintParseException(ValueConstraintFailure.INVALID_RULE, String.valueOf(e.getMessage()), "",
         entryPath);

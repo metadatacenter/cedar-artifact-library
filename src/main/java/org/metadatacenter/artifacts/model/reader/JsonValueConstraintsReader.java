@@ -1,5 +1,6 @@
 package org.metadatacenter.artifacts.model.reader;
 
+import org.metadatacenter.model.validation.IdentifierPolicy;
 import org.metadatacenter.artifacts.model.core.fields.TemporalGranularity;
 import org.metadatacenter.artifacts.model.core.fields.BooleanDefaultValue;
 import org.metadatacenter.artifacts.model.core.fields.DurationDefaultValue;
@@ -526,13 +527,13 @@ final class JsonValueConstraintsReader {
   static final String VALUE_CONSTRAINTS_ENTRY_EXCLUSIONS = "exclusions";
 
   /** Reads the per-source exclusion list of an ontology entry. Absent means none. When present it
-   *  must be an array of distinct absolute IRIs, as the meta-schema requires, and its order is kept. */
+   *  must be an array of distinct standalone IRIs, and its order is kept. */
   static List<URI> readExclusions(JsonNode node, String path) {
     if (node == null)
       return List.of();
     if (!node.isArray())
       throw new ArtifactParseException("Value must be an array of IRIs", VALUE_CONSTRAINTS_ENTRY_EXCLUSIONS, path);
-    String itemsPath = path + "/" + VALUE_CONSTRAINTS_ENTRY_EXCLUSIONS;
+    String itemsPath = path + (path.endsWith("/") ? "" : "/") + VALUE_CONSTRAINTS_ENTRY_EXCLUSIONS;
     List<URI> exclusions = new ArrayList<>();
     for (int i = 0; i < node.size(); i++) {
       JsonNode item = node.get(i);
@@ -540,10 +541,10 @@ final class JsonValueConstraintsReader {
         throw new ArtifactParseException("Value must be an IRI", String.valueOf(i), itemsPath);
       URI exclusion;
       try {
-        exclusion = IriSyntax.absolute(item.asText());
+        exclusion = IriSyntax.standalone(item.asText());
       } catch (URISyntaxException e) {
-        throw new ArtifactParseException("Value " + item.asText() + " must be an absolute IRI", String.valueOf(i),
-            itemsPath);
+        throw new ArtifactParseException("Excluded term \"" + item.asText() + "\" "
+            + IdentifierPolicy.standaloneRequirement(item.asText()), String.valueOf(i), itemsPath);
       }
       if (exclusions.contains(exclusion))
         throw new ArtifactParseException("Duplicate exclusion " + exclusion, String.valueOf(i), itemsPath);

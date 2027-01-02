@@ -112,14 +112,14 @@ final class ParentSchemaArtifactInvariants
   {
     requireVisibleChildName(self, key);
     if (ReservedNames.isReservedName(key))
-      throw new IllegalStateException("child name \"" + key + "\" in " + self.getClass().getSimpleName()
+      throw new IllegalStateException("child name \"" + key + "\" in " + ValidationHelper.kindOf(self)
         + " is reserved for CEDAR instance metadata");
   }
 
   static void requireVisibleChildName(Object self, String key)
   {
     if (TextPolicy.isBlank(key))
-      throw new IllegalStateException("child name \"" + key + "\" in " + self.getClass().getSimpleName()
+      throw new IllegalStateException("child name \"" + key + "\" in " + ValidationHelper.kindOf(self)
         + " must have a visible character");
   }
 

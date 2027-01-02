@@ -66,7 +66,7 @@ class UnicodeFieldIriTest {
     var yaml = new YamlArtifactRenderer(false).renderTemplateInstanceArtifact(valid);
     // Renderer structure is exercised by the valid round-trip above; replace the field's actual map.
     replaceId(yaml, iri);
-    assertEquals("id at /country", Refusals.keyAndPath(() -> new YamlArtifactReader().readTemplateInstanceArtifact(yaml)));
+    assertEquals("id at /children/country", Refusals.keyAndPath(() -> new YamlArtifactReader().readTemplateInstanceArtifact(yaml)));
   }
 
   private void replaceId(java.util.Map<String, Object> node, String iri) {

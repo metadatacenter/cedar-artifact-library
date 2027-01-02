@@ -78,7 +78,9 @@ public sealed interface ValueConstraintRules
         NumericValueConstraints.create(numberType, minValue, maxValue, decimalPlaces, unit, Optional.empty(), false,
           false, false);
       } catch (IllegalStateException | IllegalArgumentException e) {
-        throw invalid(String.valueOf(e.getMessage()), "minValue");
+        String message = String.valueOf(e.getMessage());
+        throw invalid(message, message.contains("cannot have decimal places") ? "decimalPlaces"
+          : minValue.isPresent() ? "minValue" : "maxValue");
       }
     }
 
@@ -100,7 +102,9 @@ public sealed interface ValueConstraintRules
       org.metadatacenter.model.validation.DurationPolicy.validateRules(minValue.orElse(null), maxValue.orElse(null),
         coarsestGranularity.map(TemporalGranularity::getText).orElse(null),
         finestGranularity.map(TemporalGranularity::getText).orElse(null))
-        .ifPresent(message -> { throw invalid(message, "durationType"); });
+        .ifPresent(message -> { throw invalid(message, message.contains("granularity")
+          ? coarsestGranularity.isPresent() ? "coarsestGranularity" : "finestGranularity"
+          : minValue.isPresent() && !message.contains("maxValue") ? "minValue" : "maxValue"); });
     }
 
     @Override public String datatype() { return org.metadatacenter.model.ModelNodeNames.XSD_DURATION; }
