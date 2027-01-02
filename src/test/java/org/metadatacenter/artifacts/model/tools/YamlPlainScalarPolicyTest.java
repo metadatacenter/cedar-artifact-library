@@ -10,7 +10,6 @@ import org.junit.jupiter.params.provider.MethodSource;
 import org.metadatacenter.artifacts.model.core.Version;
 import org.metadatacenter.artifacts.model.core.fields.InputTimeFormat;
 import org.metadatacenter.artifacts.model.core.fields.XsdDatatype;
-import org.metadatacenter.artifacts.model.core.fields.constraints.ValueConstraintsActionType;
 import org.metadatacenter.artifacts.model.valueconstraint.ValueConstraintModel;
 import org.metadatacenter.artifacts.model.yaml.YamlConstants;
 
@@ -29,7 +28,7 @@ public class YamlPlainScalarPolicyTest
 
   @Test public void onlyTheCedarOwnedFieldsAreExempt()
   {
-    assertEquals(Set.of(TYPE, MODEL_VERSION, STATUS, VERSION, DATATYPE, ACTION, GRANULARITY, COARSEST_GRANULARITY, FINEST_GRANULARITY,
+    assertEquals(Set.of(TYPE, MODEL_VERSION, STATUS, VERSION, DATATYPE, GRANULARITY, COARSEST_GRANULARITY, FINEST_GRANULARITY,
       INPUT_TIME_FORMAT, OPERATOR), YamlPlainScalarPolicy.exemptFields());
   }
 
@@ -86,7 +85,6 @@ public class YamlPlainScalarPolicyTest
     Stream.of(DRAFT_STATUS, PUBLISHED_STATUS).forEach(value -> members.add(Arguments.of(STATUS, value)));
     enumText(XsdDatatype.values()).forEach(value -> members.add(Arguments.of(DATATYPE, value)));
     members.add(Arguments.of(DATATYPE, IRI));
-    enumText(ValueConstraintsActionType.values()).forEach(value -> members.add(Arguments.of(ACTION, value)));
     for (String key : Set.of(GRANULARITY, COARSEST_GRANULARITY, FINEST_GRANULARITY))
       Stream.of("year", "month", "day", "hour", "minute", "second", "fractional-second").forEach(value -> members.add(Arguments.of(key, value)));
     enumText(InputTimeFormat.values()).forEach(value -> members.add(Arguments.of(INPUT_TIME_FORMAT, value)));
@@ -105,7 +103,6 @@ public class YamlPlainScalarPolicyTest
       Arguments.of(TYPE, "no"),
       Arguments.of(STATUS, "archived"),
       Arguments.of(DATATYPE, "xsd:integer"),
-      Arguments.of(ACTION, "replace"),
       Arguments.of(GRANULARITY, "week"),
       Arguments.of("termType", "class"), Arguments.of(TYPE, "class"), Arguments.of(GRANULARITY, "decimalSecond"),
       Arguments.of(INPUT_TIME_FORMAT, "am/pm"),

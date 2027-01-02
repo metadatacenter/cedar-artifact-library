@@ -351,7 +351,6 @@ class SourceExclusionsTest
     ControlledTermValueConstraints model = field.valueConstraints().orElseThrow()
       .asControlledTermValueConstraints();
     assertEquals(List.of(URI.create(CELL1), URI.create(blue), URI.create(green)), model.ontologies().get(0).exclusions());
-    assertTrue(model.actions().isEmpty());
 
     JsonNode constraints = jsonOf(field).get("_valueConstraints");
     assertEquals(expectedEntry("ontology", CELL1, blue, green), constraints.get("ontologies").get(0));

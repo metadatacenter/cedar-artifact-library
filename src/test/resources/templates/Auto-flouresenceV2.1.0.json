@@ -2106,37 +2106,7 @@
             "maxDepth": 0
           }
         ],
-        "multipleChoice": false,
-        "actions": [
-          {
-            "termUri": "https://purl.humanatlas.io/HRAVS_0000133",
-            "sourceUri": "https://purl.humanatlas.io/HRAVS_0000005",
-            "source": "HRAVS",
-            "type": "OntologyClass",
-            "action": "delete"
-          },
-          {
-            "termUri": "https://purl.humanatlas.io/HRAVS_0000138",
-            "sourceUri": "https://purl.humanatlas.io/HRAVS_0000005",
-            "source": "HRAVS",
-            "type": "OntologyClass",
-            "action": "delete"
-          },
-          {
-            "termUri": "https://purl.humanatlas.io/HRAVS_0000110",
-            "sourceUri": "https://purl.humanatlas.io/HRAVS_0000005",
-            "source": "HRAVS",
-            "type": "OntologyClass",
-            "action": "delete"
-          },
-          {
-            "termUri": "https://purl.humanatlas.io/HRAVS_0000122",
-            "sourceUri": "https://purl.humanatlas.io/HRAVS_0000005",
-            "source": "HRAVS",
-            "type": "OntologyClass",
-            "action": "delete"
-          }
-        ]
+        "multipleChoice": false
       },
       "properties": {
         "@type": {

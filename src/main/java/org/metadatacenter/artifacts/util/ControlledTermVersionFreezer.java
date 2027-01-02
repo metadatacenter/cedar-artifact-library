@@ -97,7 +97,7 @@ public final class ControlledTermVersionFreezer {
 
     return (ControlledTermValueConstraints) ControlledTermValueConstraints.create(
         ontologies, classes, branches,
-        constraints.defaultValue(), constraints.actions(), constraints.requiredValue(),
+        constraints.defaultValue(), constraints.requiredValue(),
         constraints.recommendedValue(), constraints.multipleChoice(), constraints.includeInactive());
   }
 

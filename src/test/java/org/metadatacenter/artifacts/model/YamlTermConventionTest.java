@@ -30,11 +30,6 @@ class YamlTermConventionTest
       source: LOCAL
       termIri: urn:colour:red
       termLabel: Red
-    actions:
-    - action: delete
-      source: LOCAL
-      sourceServiceUri: https://example.org/colours
-      termIri: urn:colour:blue
     """;
 
   @Test
@@ -100,17 +95,13 @@ class YamlTermConventionTest
   {
     for (boolean listed : new boolean[]{false, true}) {
       String text = FIELD.replace("LOCAL", source);
-      if (!listed) text = text.replace("source: ", "vocabulary:\n    system: bioportal\n    acronym: ")
-        .replace("  sourceServiceUri:", "    serviceUri:");
+      if (!listed) text = text.replace("source: ", "vocabulary:\n    system: bioportal\n    acronym: ");
       var field = new YamlArtifactReader(true).readFieldSchemaArtifact(ArtifactSourceParser.yaml(text));
       var renderer = new JsonArtifactRenderer();
       var json = renderer.renderFieldSchemaArtifact(field);
-      for (String group : new String[]{"classes", "actions"}) {
-        var entry = json.at("/_valueConstraints/" + group + "/0");
-        assertEquals(listed ? "Value" : "OntologyClass", entry.path("type").textValue());
-        assertEquals(source, entry.path("source").textValue());
-      }
-      assertEquals("https://example.org/colours", json.at("/_valueConstraints/actions/0/sourceUri").textValue());
+      var classEntry = json.at("/_valueConstraints/classes/0");
+      assertEquals(listed ? "Value" : "OntologyClass", classEntry.path("type").textValue());
+      assertEquals(source, classEntry.path("source").textValue());
       var restored = new JsonArtifactReader().readFieldSchemaArtifact(json);
       for (boolean compact : new boolean[]{false, true}) {
         String yaml = YamlSerializer.getYAML(restored, compact, true);
@@ -120,7 +111,7 @@ class YamlTermConventionTest
         var back = new YamlArtifactReader(compact).readFieldSchemaArtifact(ArtifactSourceParser.yaml(yaml));
         assertEquals(json.get("_valueConstraints"), renderer.renderFieldSchemaArtifact(back).get("_valueConstraints"));
       }
-      String definition = text.substring(0, text.indexOf("actions:")).replace("controlled-term-field", "value-constraint");
+      String definition = text.replace("controlled-term-field", "value-constraint");
       var rules = new YamlValueConstraintReader(true).readValueConstraintArtifact(ArtifactSourceParser.yaml(definition));
       var entry = new JsonValueConstraintRenderer().renderValueConstraintArtifact(rules).at("/_valueConstraints/values/0");
       assertEquals("class", entry.get("type").textValue());
@@ -170,28 +161,13 @@ class YamlTermConventionTest
       assertThrows(RuntimeException.class, () ->
         new YamlValueConstraintReader(true).readValueConstraintArtifact(ArtifactSourceParser.yaml(rules)));
     }
-    String action = FIELD.replace("source: LOCAL\n  sourceServiceUri: https://example.org/colours",
-      "vocabulary: {acronym: COL, serviceUri: template" + invalid + "}");
-    assertThrows(ArtifactParseException.class, () -> reader.readFieldSchemaArtifact(ArtifactSourceParser.yaml(action)));
   }
 
-  @Test void actionsRecoverTheirSystemWithoutAddingAJsonKey() throws Exception
+  @Test void actionsAreRefused()
   {
-    String text = FIELD.replace("source: LOCAL", "vocabulary:\n    acronym: COL\n    system: agroportal")
-      .replace("  sourceServiceUri:", "    serviceUri:");
-    var reader = new YamlArtifactReader(true);
-    var field = reader.readFieldSchemaArtifact(ArtifactSourceParser.yaml(text));
-    var json = new JsonArtifactRenderer().renderFieldSchemaArtifact(field);
-    assertEquals("agroportal", json.at("/_valueConstraints/classes/0/sourceSystem").textValue());
-    assertFalse(json.at("/_valueConstraints/actions/0").has("sourceSystem"));
-    for (boolean compact : new boolean[]{true, false}) {
-      var restored = new JsonArtifactReader().readFieldSchemaArtifact(json);
-      String yaml = YamlSerializer.getYAML(restored, compact, true);
-      assertEquals(2, yaml.lines().filter(line -> line.contains("system:") && line.contains("agroportal")).count());
-      new YamlArtifactReader(compact).readFieldSchemaArtifact(ArtifactSourceParser.yaml(yaml));
-    }
-    assertThrows(ArtifactParseException.class, () ->
-      reader.readFieldSchemaArtifact(ArtifactSourceParser.yaml(text.replaceFirst("agroportal", "bioportal"))));
+    String withActions = FIELD + "actions:\n- action: delete\n  termIri: urn:colour:blue\n  vocabulary: {acronym: COL, system: bioportal, serviceUri: https://example.org/colours}\n";
+    assertThrows(ArtifactParseException.class,
+      () -> new YamlArtifactReader(true).readFieldSchemaArtifact(ArtifactSourceParser.yaml(withActions)));
   }
 
   @Test void implicitJsonSystemIsExplicitOnlyAfterYamlConversion() throws Exception
@@ -218,8 +194,7 @@ class YamlTermConventionTest
       FIELD.replace("source: LOCAL", "source: {name: OBI}"), FIELD.replace("source: LOCAL", "source: null"), FIELD.replace("source: LOCAL", "source: '   '"),
       FIELD.replace("source: LOCAL", "vocabulary: {}"), FIELD.replace("source: LOCAL", "vocabulary: null"),
       FIELD.replace("termLabel:", "vocabulary: {acronym: OBI, system: bioportal}\n  termLabel:"),
-      FIELD.replace("termLabel:", "sourceVersion: {id: lost}\n  termLabel:"),
-      FIELD.replace("sourceServiceUri:", "sourceUri:")})
+      FIELD.replace("termLabel:", "sourceVersion: {id: lost}\n  termLabel:")})
       assertThrows(ArtifactParseException.class,
         () -> new YamlArtifactReader(true).readFieldSchemaArtifact(ArtifactSourceParser.yaml(yaml)), yaml);
   }

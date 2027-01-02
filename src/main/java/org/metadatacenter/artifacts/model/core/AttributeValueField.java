@@ -79,13 +79,6 @@ public sealed interface AttributeValueField extends FieldSchemaArtifact
       return this;
     }
 
-    public AttributeValueFieldBuilder withValueRecommendationEnabled(boolean valueRecommendationEnabled)
-    {
-      BuilderChecks.requireUnset("given value recommendation", valueRecommendationEnabled);
-      fieldUiBuilder.withValueRecommendationEnabled(valueRecommendationEnabled);
-      return this;
-    }
-
     public AttributeValueFieldBuilder withContinuePreviousLine(boolean continuePreviousLine)
     {
       BuilderChecks.requireUnset("placed on the previous field's line", continuePreviousLine);

@@ -292,7 +292,6 @@ children:
   configuration:
     propertyIri: http://purl.org/radx-terms/metadata-terms/titleDescriptor
     multiple: true
-    minItems: 0
 - key: Data File Identity
   type: element
   name: Data File Identity
@@ -899,7 +898,6 @@ children:
     - label: zu
     configuration:
       propertyIri: http://purl.org/radx-terms/metadata-terms/otherLanguage
-      minItems: 0
   configuration:
     propertyIri: http://purl.org/radx-terms/metadata-terms/languageDescriptor
 - key: Data File Subjects
@@ -953,7 +951,6 @@ children:
   configuration:
     propertyIri: http://purl.org/radx-terms/metadata-terms/subjectsAndKeywordsDescriptor
     multiple: true
-    minItems: 0
 - key: Data File Descriptions
   type: element
   name: Data File Descriptions
@@ -1258,7 +1255,6 @@ children:
   configuration:
     propertyIri: http://purl.org/radx-terms/metadata-terms/descriptionDescriptor
     multiple: true
-    minItems: 0
 - key: Data File Data Dictionary
   type: element
   name: Data File Data Dictionary
@@ -1444,7 +1440,6 @@ children:
   configuration:
     propertyIri: http://purl.org/radx-terms/metadata-terms/creatorDescriptor
     multiple: true
-    minItems: 0
 - key: Data File Related Resources
   type: element
   name: Data File Related Resources
@@ -1527,7 +1522,6 @@ children:
   configuration:
     propertyIri: http://purl.org/radx-terms/metadata-terms/relatedResourceDescriptor
     multiple: true
-    minItems: 0
 - key: Data File Contributors
   type: element
   name: Data File Contributors
@@ -1693,7 +1687,6 @@ children:
   configuration:
     propertyIri: http://purl.org/radx-terms/metadata-terms/contributorDescriptor
     multiple: true
-    minItems: 0
 - key: Data File Rights
   type: element
   name: Data File Rights
@@ -1739,7 +1732,6 @@ children:
   configuration:
     propertyIri: http://purl.org/radx-terms/metadata-terms/rightsDescriptor
     multiple: true
-    minItems: 0
 - key: Data File Dates
   type: element
   name: Data File Dates
@@ -1787,7 +1779,6 @@ children:
   configuration:
     propertyIri: http://purl.org/radx-terms/metadata-terms/eventsDescriptor
     multiple: true
-    minItems: 0
 - key: Data File Parent Studies
   type: element
   name: Data File Parent Studies
@@ -1884,7 +1875,6 @@ children:
   configuration:
     propertyIri: http://purl.org/radx-terms/metadata-terms/parentStudyDescriptor
     multiple: true
-    minItems: 0
 - key: Data File Funding Sources
   type: element
   name: Data File Funding Sources
@@ -2002,7 +1992,6 @@ children:
   configuration:
     propertyIri: http://purl.org/radx-terms/metadata-terms/fundingSourceDescriptor
     multiple: true
-    minItems: 0
 - key: Data File Distributions
   type: element
   name: Data File Distributions
@@ -2199,7 +2188,6 @@ children:
   configuration:
     propertyIri: http://purl.org/radx-terms/metadata-terms/distributionDescriptor
     multiple: true
-    minItems: 0
 - key: Data Characteristics Summary
   type: element
   name: Data Characteristics Summary
@@ -2247,8 +2235,6 @@ children:
     status: draft
     version: 0.0.1
     modelVersion: 1.6.0
-    configuration:
-      minItems: 0
   configuration:
     propertyIri: http://purl.org/radx-terms/metadata-terms/dataCharacteristicsDescriptor
 - key: Data Sources
@@ -2303,7 +2289,6 @@ children:
   configuration:
     propertyIri: http://purl.org/radx-terms/metadata-terms/dataSourceDescriptor
     multiple: true
-    minItems: 0
 - key: Data Streams
   type: element
   name: Data Streams
@@ -2364,7 +2349,6 @@ children:
     configuration:
       propertyIri: http://purl.org/radx-terms/metadata-terms/dataStreamVariableName
       multiple: true
-      minItems: 0
   - key: Data Stream Data Source Identifier
     type: text-field
     name: Data Stream Data Source Identifier
@@ -2378,7 +2362,6 @@ children:
   configuration:
     propertyIri: http://purl.org/radx-terms/metadata-terms/dataStreamDescriptor
     multiple: true
-    minItems: 0
 - key: Data File Creation Processes
   type: element
   name: Data File Creation Processes
@@ -2431,7 +2414,6 @@ children:
   configuration:
     propertyIri: http://purl.org/radx-terms/metadata-terms/dataFileCreationProcessDescriptor
     multiple: true
-    minItems: 0
 - key: Data File Temporal Coverage
   type: element
   name: Data File Temporal Coverage
@@ -2518,7 +2500,6 @@ children:
   configuration:
     propertyIri: http://purl.org/radx-terms/metadata-terms/temporalCoverageDescriptor
     multiple: true
-    minItems: 0
 - key: Data File Spatial Coverage
   type: element
   name: Data File Spatial Coverage
@@ -2600,7 +2581,6 @@ children:
     configuration:
       propertyIri: http://purl.org/radx-terms/metadata-terms/boundingBoxDescriptor
       multiple: true
-      minItems: 0
   - key: Bounding Shapes
     type: element
     name: Bounding Shapes
@@ -2659,7 +2639,6 @@ children:
     configuration:
       propertyIri: http://purl.org/radx-terms/metadata-terms/boundingShapeDescriptor
       multiple: true
-      minItems: 0
   - key: Data File Geopolitical Coverage
     type: element
     name: Data File Geopolitical Coverage
@@ -2680,15 +2659,12 @@ children:
       configuration:
         propertyIri: http://purl.org/radx-terms/metadata-terms/geographicalPlaceName
         multiple: true
-        minItems: 0
     configuration:
       propertyIri: http://purl.org/radx-terms/metadata-terms/geopoliticalCoverageDescriptor
       multiple: true
-      minItems: 0
   configuration:
     propertyIri: http://purl.org/radx-terms/metadata-terms/spatialCoverageDescriptor
     multiple: true
-    minItems: 0
 - key: Data File Elevation Coverage
   type: element
   name: Data File Elevation Coverage
@@ -2745,7 +2721,6 @@ children:
   configuration:
     propertyIri: http://purl.org/radx-terms/metadata-terms/elevationCoverageDescriptor
     multiple: true
-    minItems: 0
 - key: Auxiliary Metadata
   type: element
   name: Auxiliary Metadata
@@ -2763,8 +2738,6 @@ children:
     status: draft
     version: 0.0.1
     modelVersion: 1.6.0
-    configuration:
-      minItems: 0
   - key: Additional Commentary
     type: text-area-field
     name: Additional Commentary
@@ -2776,6 +2749,5 @@ children:
     configuration:
       propertyIri: http://purl.org/radx-terms/metadata-terms/auxiliaryMetadataCommentary
       multiple: true
-      minItems: 0
   configuration:
     propertyIri: http://purl.org/radx-terms/metadata-terms/auxiliaryMetadataDescriptor

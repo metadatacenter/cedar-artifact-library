@@ -363,6 +363,10 @@ public sealed interface ValueConstraintRules
         if (of.size() < 2)
           throw new ValueConstraintException(ValueConstraintFailure.INVALID_RULE,
             "an intersection lists at least two operands", "/of");
+        for (int i = 0; i < of.size(); i++)
+          if (of.subList(0, i).contains(of.get(i)))
+            throw new ValueConstraintException(ValueConstraintFailure.INVALID_RULE,
+              "this entry repeats an earlier one", "/of/" + i);
       }
 
       @Override public java.util.stream.Stream<AtomicCodedOperand> atoms()

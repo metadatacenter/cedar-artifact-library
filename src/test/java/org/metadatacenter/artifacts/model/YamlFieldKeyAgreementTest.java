@@ -44,7 +44,7 @@ class YamlFieldKeyAgreementTest
     if (stored.has("items"))
       stored = (ObjectNode) json.at("/properties/F/items");
     ObjectNode ui = (ObjectNode) stored.get("_ui");
-    for (Map.Entry<String, Object> setting : Map.<String, Object>of("valueRecommendationEnabled", true, "hidden", true,
+    for (Map.Entry<String, Object> setting : Map.<String, Object>of("hidden", true,
       "continuePreviousLine", true, "_size", Map.of("width", 10, "height", 20)).entrySet())
       ui.set(setting.getKey(), MAPPER.valueToTree(setting.getValue()));
     TemplateSchemaArtifact read = new JsonArtifactReader().readTemplateSchemaArtifact(json);

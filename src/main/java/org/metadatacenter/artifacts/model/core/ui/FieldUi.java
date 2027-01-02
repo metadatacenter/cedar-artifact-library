@@ -12,10 +12,6 @@ public sealed interface FieldUi extends Ui permits TemporalFieldUi, NumericField
   @JsonInclude(JsonInclude.Include.NON_DEFAULT)
   boolean hidden();
 
-  /** Only a text input, which a controlled-term field also uses, offers recommendations. Every other input states false. */
-  @JsonInclude(JsonInclude.Include.NON_DEFAULT)
-  boolean valueRecommendationEnabled();
-
   @JsonInclude(JsonInclude.Include.NON_DEFAULT)
   boolean continuePreviousLine();
 
@@ -79,10 +75,9 @@ public sealed interface FieldUi extends Ui permits TemporalFieldUi, NumericField
 
   @JsonIgnore default boolean isYouTube() { return inputType() == FieldInputType.YOUTUBE; }
 
-  static FieldUi create(FieldInputType fieldInputType, boolean hidden, boolean continuePreviousLine,
-    boolean valueRecommendationEnabled)
+  static FieldUi create(FieldInputType fieldInputType, boolean hidden, boolean continuePreviousLine)
   {
-    return new FieldUiRecord(fieldInputType, hidden, continuePreviousLine, valueRecommendationEnabled);
+    return new FieldUiRecord(fieldInputType, hidden, continuePreviousLine);
   }
 
   static Builder builder()
@@ -100,7 +95,6 @@ public sealed interface FieldUi extends Ui permits TemporalFieldUi, NumericField
     private @Nullable FieldInputType inputType;
     private boolean hidden = false;
     private boolean continuePreviousLine = false;
-    private boolean valueRecommendationEnabled = false;
 
     private Builder()
     {
@@ -111,18 +105,11 @@ public sealed interface FieldUi extends Ui permits TemporalFieldUi, NumericField
       this.inputType = fieldUi.inputType();
       this.hidden = fieldUi.hidden();
       this.continuePreviousLine = fieldUi.continuePreviousLine();
-      this.valueRecommendationEnabled = fieldUi.valueRecommendationEnabled();
     }
 
     public Builder withInputType(FieldInputType inputType)
     {
       this.inputType = inputType;
-      return this;
-    }
-
-    public Builder withValueRecommendationEnabled(boolean valueRecommendationEnabled)
-    {
-      this.valueRecommendationEnabled = valueRecommendationEnabled;
       return this;
     }
 
@@ -141,13 +128,12 @@ public sealed interface FieldUi extends Ui permits TemporalFieldUi, NumericField
     public FieldUi build()
     {
       return new FieldUiRecord(java.util.Objects.requireNonNull(inputType, "inputType must not be null"), hidden,
-        continuePreviousLine, valueRecommendationEnabled);
+        continuePreviousLine);
     }
   }
 }
 
-record FieldUiRecord(FieldInputType inputType, boolean hidden, boolean continuePreviousLine,
-                     boolean valueRecommendationEnabled) implements FieldUi
+record FieldUiRecord(FieldInputType inputType, boolean hidden, boolean continuePreviousLine) implements FieldUi
 {
   public FieldUiRecord
   {
@@ -160,8 +146,5 @@ record FieldUiRecord(FieldInputType inputType, boolean hidden, boolean continueP
     if (inputType.isTemporal())
       throw new IllegalArgumentException(
         "The " + TemporalFieldUi.class.getName() + " class should be used for temporal field UIs");
-
-    // The meta-schema accepts the flag on every input, so a stored field may state it where it means nothing.
-    valueRecommendationEnabled = valueRecommendationEnabled && inputType == FieldInputType.TEXTFIELD;
   }
 }

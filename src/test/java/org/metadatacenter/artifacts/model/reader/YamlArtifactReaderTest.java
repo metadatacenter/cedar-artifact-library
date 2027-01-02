@@ -48,7 +48,6 @@ import static org.metadatacenter.artifacts.model.yaml.YamlConstants.STATUS;
 import static org.metadatacenter.artifacts.model.yaml.YamlConstants.TEMPLATE;
 import static org.metadatacenter.artifacts.model.yaml.YamlConstants.TEXT_FIELD;
 import static org.metadatacenter.artifacts.model.yaml.YamlConstants.TYPE;
-import static org.metadatacenter.artifacts.model.yaml.YamlConstants.VALUE_RECOMMENDATION;
 import static org.metadatacenter.artifacts.model.yaml.YamlConstants.VERSION;
 
 public class YamlArtifactReaderTest
@@ -184,7 +183,6 @@ public class YamlArtifactReaderTest
     String preferredLabel = "Study";
     List<String> altLabels = List.of("Label 1", "Label 2");
     FieldInputType fieldInputType = FieldInputType.TEXTFIELD;
-    boolean valueRecommendation = false;
     boolean hidden = false;
     String language = "en";
 
@@ -204,7 +202,6 @@ public class YamlArtifactReaderTest
     yamlSource.put(MODIFIED_ON, lastUpdatedOn.toString());
     yamlSource.put(PREF_LABEL, preferredLabel);
     yamlSource.put(ALT_LABEL, altLabels);
-    yamlSource.put(VALUE_RECOMMENDATION, valueRecommendation);
     yamlSource.put(HIDDEN, hidden);
     yamlSource.put(LANGUAGE, language);
 
@@ -227,7 +224,6 @@ public class YamlArtifactReaderTest
     // Whether a field is required, and whether it repeats, is what a parent says of its child, so a
     // field written on its own has no configuration and is neither.
     assertFalse(fieldSchemaArtifact.valueConstraints().get().requiredValue());
-    assertEquals(valueRecommendation, fieldSchemaArtifact.fieldUi().valueRecommendationEnabled());
     assertEquals(hidden, fieldSchemaArtifact.fieldUi().hidden());
     assertFalse(fieldSchemaArtifact.isMultiple());
     assertEquals(language, fieldSchemaArtifact.language().get());

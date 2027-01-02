@@ -2,7 +2,7 @@ package org.metadatacenter.artifacts.model.core;
 
 import org.jspecify.annotations.Nullable;
 import org.metadatacenter.artifacts.model.core.fields.constraints.VersionSpec;
-import org.metadatacenter.model.validation.IriReference;
+import org.metadatacenter.model.validation.IdentifierPolicy;
 import org.metadatacenter.model.validation.TermProvenancePolicy;
 
 import java.net.URISyntaxException;
@@ -38,9 +38,9 @@ public record TermProvenance(Optional<String> sourceSystem, Optional<String> sou
       if (sourceIri.get().isEmpty())
         throw new IllegalArgumentException("A term's sourceIri must not be empty");
       try {
-        IriReference.toUri(sourceIri.get());
+        IdentifierPolicy.standalone(sourceIri.get());
       } catch (URISyntaxException | IllegalArgumentException e) {
-        throw new IllegalArgumentException("A term's sourceIri must be a valid IRI", e);
+        throw new IllegalArgumentException("A term's sourceIri " + IdentifierPolicy.standaloneRequirement(sourceIri.get()), e);
       }
     }
   }

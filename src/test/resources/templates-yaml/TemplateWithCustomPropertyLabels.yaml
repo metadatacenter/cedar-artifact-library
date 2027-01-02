@@ -64,7 +64,6 @@ children:
         acronym: BIBLIOTEK-O
         system: bioportal
         name: The Biblioteko Ontology (BIBLIOTEK-O)
-      termMaxDepth: 0
     createdOn: '2017-08-22T21:52:10-07:00'
     createdBy: https://metadatacenter.org/users/1adf5ee5-cee0-47d1-9769-efbe00cdebee
     modifiedOn: '2017-08-22T21:52:10-07:00'
@@ -105,7 +104,6 @@ children:
     propertyIri: https://schema.metadatacenter.org/properties/84c895c3-3746-4666-aab4-db9748fa4289
     overrideLabel: Custom hasInstance
     overrideDescription: ''
-    valueRecommendation: true
     multiple: true
     minItems: 1
 - key: GenreForm
@@ -133,7 +131,6 @@ children:
     configuration:
       propertyIri: https://schema.metadatacenter.org/properties/1c96f039-2c02-4da8-b4c3-27e039a06839
       overrideDescription: ''
-      valueRecommendation: true
       multiple: true
       minItems: 1
   configuration:

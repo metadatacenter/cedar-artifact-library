@@ -110,7 +110,6 @@ children:
   - label: cn
   configuration:
     propertyIri: https://w3id.org/radx/radmo/otherLanguage
-    minItems: 0
 - key: Subjects
   type: controlled-term-field
   name: Subjects
@@ -130,7 +129,6 @@ children:
   configuration:
     propertyIri: https://w3id.org/radx/radmo/subjectIdentifier
     multiple: true
-    minItems: 0
 - key: Keywords
   type: text-field
   name: Keywords
@@ -142,7 +140,6 @@ children:
   configuration:
     propertyIri: https://w3id.org/radx/radmo/keyword
     multiple: true
-    minItems: 0
 - key: Data Dictionary File Name
   type: text-field
   name: Data Dictionary File Name
@@ -229,7 +226,6 @@ children:
       required: true
       propertyIri: https://w3id.org/radx/radmo/creatorIdentifier
       multiple: true
-      minItems: 0
   - key: Creator Email
     type: email-field
     name: Creator Email
@@ -283,7 +279,6 @@ children:
   configuration:
     propertyIri: https://w3id.org/radx/radmo/creatorDescriptor
     multiple: true
-    minItems: 0
 - key: Data File Related Resources
   type: element
   name: Data File Related Resources
@@ -366,7 +361,6 @@ children:
   configuration:
     propertyIri: https://w3id.org/radx/radmo/relatedResourceDescriptor
     multiple: true
-    minItems: 0
 - key: Data File Contributors
   type: element
   name: Data File Contributors
@@ -442,7 +436,6 @@ children:
       required: true
       propertyIri: https://w3id.org/radx/radmo/contributorIdentifier
       multiple: true
-      minItems: 0
   - key: Contributor Affiliation
     type: text-field
     name: Contributor Affiliation
@@ -496,7 +489,6 @@ children:
   configuration:
     propertyIri: https://w3id.org/radx/radmo/contributorDescriptor
     multiple: true
-    minItems: 0
 - key: Data File Rights
   type: element
   name: Data File Rights
@@ -542,7 +534,6 @@ children:
   configuration:
     propertyIri: https://w3id.org/radx/radmo/rightsDescriptor
     multiple: true
-    minItems: 0
 - key: Data File Dates
   type: element
   name: Data File Dates
@@ -590,7 +581,6 @@ children:
   configuration:
     propertyIri: https://w3id.org/radx/radmo/eventsDescriptor
     multiple: true
-    minItems: 0
 - key: Data File Parent Studies
   type: element
   name: Data File Parent Studies
@@ -667,7 +657,6 @@ children:
   configuration:
     propertyIri: https://w3id.org/radx/radmo/parentStudyDescriptor
     multiple: true
-    minItems: 0
 - key: Data File Funding Sources
   type: element
   name: Data File Funding Sources
@@ -765,7 +754,6 @@ children:
   configuration:
     propertyIri: https://w3id.org/radx/radmo/fundingSourceDescriptor
     multiple: true
-    minItems: 0
 - key: Data File Distributions
   type: element
   name: Data File Distributions
@@ -931,7 +919,6 @@ children:
   configuration:
     propertyIri: https://w3id.org/radx/radmo/distributionDescriptor
     multiple: true
-    minItems: 0
 - key: Data Characteristics Summary
   type: element
   name: Data Characteristics Summary
@@ -979,8 +966,6 @@ children:
     status: draft
     version: 0.0.1
     modelVersion: 1.6.0
-    configuration:
-      minItems: 0
   configuration:
     propertyIri: https://w3id.org/radx/radmo/dataCharacteristicsDescriptor
 - key: Data Sources
@@ -1015,7 +1000,6 @@ children:
   configuration:
     propertyIri: https://w3id.org/radx/radmo/dataSourceDescriptor
     multiple: true
-    minItems: 0
 - key: Data Streams
   type: element
   name: Data Streams
@@ -1056,7 +1040,6 @@ children:
     configuration:
       propertyIri: https://w3id.org/radx/radmo/dataStreamVariableName
       multiple: true
-      minItems: 0
   - key: Data Stream Data Source Identifier
     type: text-field
     name: Data Stream Data Source Identifier
@@ -1070,7 +1053,6 @@ children:
   configuration:
     propertyIri: https://w3id.org/radx/radmo/dataStreamDescriptor
     multiple: true
-    minItems: 0
 - key: Data File Creation Processes
   type: element
   name: Data File Creation Processes
@@ -1123,7 +1105,6 @@ children:
   configuration:
     propertyIri: https://w3id.org/radx/radmo/dataFileCreationProcessDescriptor
     multiple: true
-    minItems: 0
 - key: Data File Temporal Coverage
   type: element
   name: Data File Temporal Coverage
@@ -1210,7 +1191,6 @@ children:
   configuration:
     propertyIri: https://w3id.org/radx/radmo/temporalCoverageDescriptor
     multiple: true
-    minItems: 0
 - key: Data File Spatial Coverage
   type: element
   name: Data File Spatial Coverage
@@ -1292,7 +1272,6 @@ children:
     configuration:
       propertyIri: https://w3id.org/radx/radmo/boundingBoxDescriptor
       multiple: true
-      minItems: 0
   - key: Bounding Shapes
     type: element
     name: Bounding Shapes
@@ -1348,7 +1327,6 @@ children:
     configuration:
       propertyIri: https://w3id.org/radx/radmo/boundingShapeDescriptor
       multiple: true
-      minItems: 0
   - key: Data File Geopolitical Coverage
     type: element
     name: Data File Geopolitical Coverage
@@ -1369,15 +1347,12 @@ children:
       configuration:
         propertyIri: https://w3id.org/radx/radmo/geographicalPlaceName
         multiple: true
-        minItems: 0
     configuration:
       propertyIri: https://w3id.org/radx/radmo/geopoliticalCoverageDescriptor
       multiple: true
-      minItems: 0
   configuration:
     propertyIri: https://w3id.org/radx/radmo/spatialCoverageDescriptor
     multiple: true
-    minItems: 0
 - key: Data File Elevation Coverage
   type: element
   name: Data File Elevation Coverage
@@ -1432,7 +1407,6 @@ children:
   configuration:
     propertyIri: https://w3id.org/radx/radmo/elevationCoverageDescriptor
     multiple: true
-    minItems: 0
 - key: Auxiliary Metadata
   type: element
   name: Auxiliary Metadata
@@ -1450,8 +1424,6 @@ children:
     status: draft
     version: 0.0.1
     modelVersion: 1.6.0
-    configuration:
-      minItems: 0
   - key: Additional Commentary
     type: text-area-field
     name: Additional Commentary
@@ -1463,6 +1435,5 @@ children:
     configuration:
       propertyIri: https://w3id.org/radx/radmo/auxiliaryMetadataCommentary
       multiple: true
-      minItems: 0
   configuration:
     propertyIri: https://w3id.org/radx/radmo/auxiliaryMetadataDescriptor

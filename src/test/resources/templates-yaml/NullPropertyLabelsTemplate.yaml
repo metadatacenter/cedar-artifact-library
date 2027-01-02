@@ -120,4 +120,3 @@ children:
   configuration:
     propertyIri: https://schema.metadatacenter.org/https://schema.metadatacenter.org/ImmPort-protocols
     multiple: true
-    minItems: 0

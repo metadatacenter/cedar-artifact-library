@@ -2,6 +2,7 @@ package org.metadatacenter.artifacts.model.core;
 
 import org.metadatacenter.artifacts.model.core.fields.constraints.ValueConstraints;
 import org.metadatacenter.artifacts.model.core.ui.FieldUi;
+import org.metadatacenter.model.validation.IdentifierPolicy;
 
 import java.net.URI;
 import java.time.OffsetDateTime;
@@ -10,6 +11,7 @@ import java.util.List;
 import java.util.Optional;
 import java.util.Set;
 
+import static org.metadatacenter.artifacts.model.core.ValidationHelper.validateListFieldDoesNotHaveDuplicates;
 import static org.metadatacenter.artifacts.model.core.ValidationHelper.validateListFieldNotNull;
 import static org.metadatacenter.artifacts.model.core.ValidationHelper.validateMapFieldNotNull;
 import static org.metadatacenter.artifacts.model.core.ValidationHelper.validateOptionalFieldNotNull;
@@ -180,5 +182,19 @@ final class FieldSchemaArtifactInvariants
   static LinkedHashMap<String, URI> staticContext()
   {
     return new LinkedHashMap<>(STATIC_FIELD_SCHEMA_ARTIFACT_CONTEXT_PREFIX_MAPPINGS);
+  }
+
+  /**
+   * Validate permitted answer classes on a field that accepts them: non-null list, no duplicates,
+   * and every entry is a standalone absolute IRI.
+   */
+  static List<URI> validateInstanceJsonLdTypes(Object self, List<URI> instanceJsonLdTypes)
+  {
+    validateListFieldDoesNotHaveDuplicates(self, instanceJsonLdTypes, "instanceJsonLdTypes");
+    for (URI type : instanceJsonLdTypes) {
+      if (type == null || !IdentifierPolicy.isStandalone(type.toString()))
+        throw new IllegalArgumentException("Instance types must be standalone absolute IRIs");
+    }
+    return List.copyOf(instanceJsonLdTypes);
   }
 }

@@ -6,9 +6,7 @@ import org.junit.jupiter.params.provider.ValueSource;
 import org.metadatacenter.artifacts.model.core.fields.constraints.BranchValueConstraint;
 import org.metadatacenter.artifacts.model.core.fields.constraints.ClassValueConstraint;
 import org.metadatacenter.artifacts.model.core.fields.constraints.ControlledTermValueConstraints;
-import org.metadatacenter.artifacts.model.core.fields.constraints.ControlledTermValueConstraintsAction;
 import org.metadatacenter.artifacts.model.core.fields.constraints.OntologyValueConstraint;
-import org.metadatacenter.artifacts.model.core.fields.constraints.ValueConstraintsActionType;
 import org.metadatacenter.artifacts.model.core.fields.constraints.ValueType;
 import org.metadatacenter.artifacts.model.core.fields.constraints.VersionSpec;
 
@@ -59,24 +57,15 @@ public class ControlledTermValueConstraintsTest
     assertTrue(constraints.hasExplicitConstraints());
   }
 
-  @Test public void testBuilderWithActionAndDefaultValue()
+  @Test public void testBuilderWithDefaultValue()
   {
-    URI termUri = URI.create("https://purl.org/datacite/v4.4/TranslatedTitle");
-    ControlledTermValueConstraintsAction action = new ControlledTermValueConstraintsAction.Builder()
-      .withTermUri(termUri).withSource("DATACITE-VOCAB").withType(ValueType.ONTOLOGY_CLASS)
-      .withAction(ValueConstraintsActionType.MOVE)
-      .withSourceUri(URI.create("https://data.bioontology.org/ontologies/DATACITE-VOCAB")).build();
-
     URI defaultUri = URI.create("https://example.com/disease/1");
     String defaultLabel = "Diabetes";
 
     ControlledTermValueConstraints constraints = ControlledTermValueConstraints.builder()
-      .withValueConstraintsAction(action)
       .withDefaultValue(defaultUri, defaultLabel)
       .build();
 
-    assertEquals(1, constraints.actions().size());
-    assertEquals(action, constraints.actions().get(0));
     assertEquals(defaultUri, constraints.defaultValue().get().termUri());
     assertEquals(defaultLabel, constraints.defaultValue().get().label());
   }

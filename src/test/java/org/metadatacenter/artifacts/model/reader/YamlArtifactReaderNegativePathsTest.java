@@ -25,7 +25,6 @@ import org.metadatacenter.artifacts.model.core.fields.TemporalGranularity;
 import org.metadatacenter.artifacts.model.core.fields.XsdNumericDatatype;
 import org.metadatacenter.artifacts.model.core.fields.XsdTemporalDatatype;
 import org.metadatacenter.artifacts.model.core.fields.constraints.OntologyValueConstraint;
-import org.metadatacenter.artifacts.model.core.fields.constraints.ValueConstraintsActionType;
 import org.metadatacenter.artifacts.model.core.fields.constraints.ValueType;
 import org.metadatacenter.artifacts.model.core.fields.constraints.VersionSpec;
 import org.metadatacenter.artifacts.model.renderer.YamlArtifactRenderer;
@@ -431,17 +430,14 @@ public class YamlArtifactReaderNegativePathsTest
 
   // ---- A controlled term's term type and action: exactly the spellings the renderer writes ----
 
-  /** A controlled-term field with one class and one action, rendered with the spellings given. */
-  private static ControlledTermField termField(ValueType classType, ValueConstraintsActionType action,
-    ValueType actionType)
+  /** A controlled-term field with one class, rendered with the spelling given. */
+  private static ControlledTermField termField(ValueType classType)
   {
     return ControlledTermField.builder().withName("Disease")
       .withPropertyUri(URI.create("https://example.org/properties/disease"))
       .withClassValueConstraint(new ClassValueConstraint(URI.create("http://purl.obolibrary.org/obo/DOID_530"), "DOID", "eyelid disease",
         "eyelid disease", classType, Optional.empty(),
         classType == ValueType.VALUE ? Optional.empty() : Optional.of("bioportal"), Optional.empty()))
-      .withValueConstraintsAction(URI.create("http://purl.obolibrary.org/obo/DOID_162"), "DOID", actionType, action,
-        URI.create("https://data.bioontology.org/ontologies/DOID"), 0)
       .build();
   }
 
@@ -493,50 +489,23 @@ public class YamlArtifactReaderNegativePathsTest
   @ParameterizedTest(name = "{0}") @MethodSource("termSpellingPositions")
   public void theRenderersSpellingsReadBackAsWritten(String position, boolean child, boolean compact) throws Exception
   {
-    for (ValueType type : ValueType.values())
-      for (ValueConstraintsActionType action : ValueConstraintsActionType.values()) {
-        ControlledTermField field = termField(type, action, type);
-        SchemaArtifact read = readTermFieldYaml(termFieldYaml(field, child, compact), child, compact);
-        FieldSchemaArtifact readField = child
-          ? ((TemplateSchemaArtifact) read).getFieldSchemaArtifact("Disease")
-          : (FieldSchemaArtifact) read;
-        assertEquals(field.valueConstraints(), readField.valueConstraints(), type + " " + action);
-      }
-  }
-
-  @ParameterizedTest(name = "{0}") @MethodSource("termSpellingPositions")
-  public void aTermTypeOrActionTheRendererDoesNotWriteIsRefused(String position, boolean child, boolean compact)
-    throws Exception
-  {
-    ControlledTermField field = termField(ValueType.ONTOLOGY_CLASS, ValueConstraintsActionType.DELETE,
-      ValueType.ONTOLOGY_CLASS);
-    // marker, key, the spelling written in its place, and the refusal
-    List<String[]> cases = List.of(
-      new String[] { "action", "action", "Delete", "Invalid action \"Delete\"; should be delete or move" },
-      new String[] { "action", "action", "MOVE", "Invalid action \"MOVE\"; should be delete or move" },
-      new String[] { "action", "action", "remove", "Invalid action \"remove\"; should be delete or move" });
-    for (String[] c : cases) {
-      String label = c[1] + " " + c[2];
-      LinkedHashMap<String, Object> yaml = termFieldYaml(field, child, compact);
-      assertEquals(1, respell(yaml, c[0], c[1], c[2]), label);
-
-      ArtifactParseException thrown = assertThrows(ArtifactParseException.class,
-        () -> readTermFieldYaml(yaml, child, compact), label);
-      assertEquals(c[3], thrown.getParseErrorMessage(), label);
-      assertEquals(c[1], thrown.getFieldKey(), label);
-      assertEquals((child ? "/children/Disease" : "") + "/actions/0", thrown.getPath(), label);
+    for (ValueType type : ValueType.values()) {
+      ControlledTermField field = termField(type);
+      SchemaArtifact read = readTermFieldYaml(termFieldYaml(field, child, compact), child, compact);
+      FieldSchemaArtifact readField = child
+        ? ((TemplateSchemaArtifact) read).getFieldSchemaArtifact("Disease")
+        : (FieldSchemaArtifact) read;
+      assertEquals(field.valueConstraints(), readField.valueConstraints(), String.valueOf(type));
     }
   }
 
   @ParameterizedTest(name = "{0}") @MethodSource("termSpellingPositions")
-  public void termTypeIsRetiredOnBothTermsAndActions(String position, boolean child, boolean compact) throws Exception
+  public void termTypeIsRetiredOnTerms(String position, boolean child, boolean compact) throws Exception
   {
-    for (String marker : List.of("termLabel", "action")) {
-      var field = termField(ValueType.ONTOLOGY_CLASS, ValueConstraintsActionType.DELETE, ValueType.ONTOLOGY_CLASS);
-      var yaml = termFieldYaml(field, child, compact);
-      assertEquals(1, respell(yaml, marker, "termType", "class"));
-      assertThrows(ArtifactParseException.class, () -> readTermFieldYaml(yaml, child, compact));
-    }
+    var field = termField(ValueType.ONTOLOGY_CLASS);
+    var yaml = termFieldYaml(field, child, compact);
+    assertEquals(1, respell(yaml, "termLabel", "termType", "class"));
+    assertThrows(ArtifactParseException.class, () -> readTermFieldYaml(yaml, child, compact));
   }
 
   // ---- An entry under values: takes exactly the type spellings the renderer writes ----

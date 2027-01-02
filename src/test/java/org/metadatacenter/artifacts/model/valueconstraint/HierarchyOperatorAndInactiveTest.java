@@ -104,7 +104,7 @@ class HierarchyOperatorAndInactiveTest
     assertFalse(plain.equals(inactive));
 
     ControlledTermValueConstraints created = (ControlledTermValueConstraints)ControlledTermValueConstraints.create(
-      List.of(), List.of(), plain.branches(), Optional.empty(), List.of(), false, false, false);
+      List.of(), List.of(), plain.branches(), Optional.empty(), false, false, false);
     assertEquals(plain, created);
 
     assertFalse(new ValueConstraintRules.CodedRules(List.of(
@@ -464,7 +464,6 @@ class HierarchyOperatorAndInactiveTest
               declaredVersion: "2026-07-01"
           termBaseIri: https://example.org/ontology/cell#Cell1
           termBaseLabel: cell
-          termMaxDepth: 0
       """ + extra;
   }
 
@@ -478,7 +477,6 @@ class HierarchyOperatorAndInactiveTest
             name: Synthetic Cell Ontology
           termBaseIri: https://example.org/ontology/cell#Cell1
           termBaseLabel: cell
-          termMaxDepth: 0
       """ + extra;
   }
 

@@ -1737,7 +1737,6 @@
                 "maxDepth": 2147483647
               }
             ],
-            "actions": [],
             "requiredValue": false,
             "recommendedValue": false
           },
@@ -4014,7 +4013,6 @@
               "valueSets": [],
               "classes": [],
               "branches": [],
-              "actions": [],
               "requiredValue": false,
               "recommendedValue": false
             },
@@ -5340,7 +5338,6 @@
                 }
               ],
               "branches": [],
-              "actions": [],
               "defaultValue": {
                 "rdfs:label": "Dataset",
                 "termUri": "http://vocab.fairdatacollective.org/gdmt/Dataset"
@@ -5813,7 +5810,6 @@
                   "maxDepth": 2147483647
                 }
               ],
-              "actions": [],
               "defaultValue": {
                 "rdfs:label": "Person",
                 "termUri": "http://vocab.fairdatacollective.org/gdmt/Person"
@@ -6272,7 +6268,6 @@
                   "maxDepth": 2147483647
                 }
               ],
-              "actions": [],
               "requiredValue": false,
               "recommendedValue": false
             },
@@ -6638,7 +6633,6 @@
                   "maxDepth": 2147483647
                 }
               ],
-              "actions": [],
               "requiredValue": false,
               "recommendedValue": false
             },
@@ -6737,7 +6731,6 @@
                   "maxDepth": 2147483647
                 }
               ],
-              "actions": [],
               "requiredValue": false,
               "recommendedValue": false
             },
@@ -7097,7 +7090,6 @@
                   "maxDepth": 2147483647
                 }
               ],
-              "actions": [],
               "requiredValue": false,
               "recommendedValue": false
             },
@@ -7285,7 +7277,6 @@
                   "maxDepth": 2147483647
                 }
               ],
-              "actions": [],
               "requiredValue": false,
               "recommendedValue": false
             },
@@ -7657,7 +7648,6 @@
                   "maxDepth": 2147483647
                 }
               ],
-              "actions": [],
               "defaultValue": {
                 "rdfs:label": "Person",
                 "termUri": "http://vocab.fairdatacollective.org/gdmt/Person"
@@ -8116,7 +8106,6 @@
                   "maxDepth": 2147483647
                 }
               ],
-              "actions": [],
               "requiredValue": false,
               "recommendedValue": false
             },
@@ -8393,7 +8382,6 @@
                   "maxDepth": 2147483647
                 }
               ],
-              "actions": [],
               "requiredValue": false,
               "recommendedValue": false
             },
@@ -8581,7 +8569,6 @@
                   "maxDepth": 2147483647
                 }
               ],
-              "actions": [],
               "requiredValue": false,
               "recommendedValue": false
             },
@@ -8834,7 +8821,6 @@
                   "maxDepth": 2147483647
                 }
               ],
-              "actions": [],
               "requiredValue": false,
               "recommendedValue": false
             },
@@ -9140,7 +9126,6 @@
                   "maxDepth": 2147483647
                 }
               ],
-              "actions": [],
               "requiredValue": false,
               "recommendedValue": false
             },
@@ -9651,7 +9636,6 @@
                   "maxDepth": 2147483647
                 }
               ],
-              "actions": [],
               "requiredValue": false,
               "recommendedValue": false
             },
@@ -10623,7 +10607,6 @@
                   "maxDepth": 2147483647
                 }
               ],
-              "actions": [],
               "requiredValue": false,
               "recommendedValue": false
             },
@@ -11005,7 +10988,6 @@
                   "maxDepth": 2147483647
                 }
               ],
-              "actions": [],
               "requiredValue": false,
               "recommendedValue": false
             },
@@ -11104,7 +11086,6 @@
                   "maxDepth": 2147483647
                 }
               ],
-              "actions": [],
               "requiredValue": false,
               "recommendedValue": false
             },
@@ -11292,7 +11273,6 @@
                   "maxDepth": 2147483647
                 }
               ],
-              "actions": [],
               "requiredValue": false,
               "recommendedValue": false
             },
@@ -11480,7 +11460,6 @@
                   "maxDepth": 2147483647
                 }
               ],
-              "actions": [],
               "requiredValue": false,
               "recommendedValue": false
             },
@@ -13042,7 +13021,6 @@
                   "maxDepth": 2147483647
                 }
               ],
-              "actions": [],
               "requiredValue": false,
               "recommendedValue": false
             },
@@ -13459,7 +13437,6 @@
                   "maxDepth": 2147483647
                 }
               ],
-              "actions": [],
               "requiredValue": false,
               "recommendedValue": false
             },

@@ -20,7 +20,7 @@
     },
     {
       "source": "templates/008/template-008.json",
-      "sha256": "a840275d1b355729310f77284c7776334e201a3a25586d60310e9f5c2ec5e625",
+      "sha256": "d8d4ccca721b48f5194f961457b52e05b7fe8f2f9346b6bd343d85262217e105",
       "code": "regex",
       "path": "/properties/Text Field 1/_valueConstraints/defaultValue",
       "exceptionClass": "java.lang.IllegalStateException",

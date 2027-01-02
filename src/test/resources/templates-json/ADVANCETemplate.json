@@ -1417,14 +1417,6 @@
                     "maxDepth" : 0,
                     "sourceSystem" : "bioportal"
                   } ],
-                  "actions" : [ {
-                    "termUri" : "http://vocabs.lter-europe.net/elter_cl/10195",
-                    "source" : "ELTER_CL",
-                    "type" : "OntologyClass",
-                    "action" : "move",
-                    "sourceUri" : "template",
-                    "to" : 4
-                  } ],
                   "requiredValue" : false
                 },
                 "properties" : {
@@ -1689,21 +1681,6 @@
             "valueSets" : [ ],
             "classes" : [ ],
             "branches" : [ ],
-            "actions" : [ {
-              "termUri" : "http://def.isotc211.org/iso19115/-1/2014/CitationAndResponsiblePartyInformation/code/CI_RoleCode/owner",
-              "source" : "ISO19115ROLES",
-              "type" : "OntologyClass",
-              "action" : "move",
-              "sourceUri" : "https://data.bioontology.org/ontologies/ISO19115ROLES",
-              "to" : 7
-            }, {
-              "termUri" : "http://def.isotc211.org/iso19115/-1/2014/CitationAndResponsiblePartyInformation/code/CI_RoleCode/owner",
-              "source" : "ISO19115ROLES",
-              "type" : "OntologyClass",
-              "action" : "move",
-              "sourceUri" : "https://data.bioontology.org/ontologies/ISO19115ROLES",
-              "to" : 0
-            } ],
             "requiredValue" : true
           },
           "properties" : {
@@ -2216,113 +2193,6 @@
                   "name" : "generic answer option",
                   "maxDepth" : 0,
                   "sourceSystem" : "bioportal"
-                } ],
-                "actions" : [ {
-                  "termUri" : "http://ncicb.nci.nih.gov/xml/owl/EVS/Thesaurus.owl#C45252",
-                  "source" : "NCIT",
-                  "type" : "OntologyClass",
-                  "action" : "delete",
-                  "sourceUri" : "template"
-                }, {
-                  "termUri" : "http://ncicb.nci.nih.gov/xml/owl/EVS/Thesaurus.owl#C61423",
-                  "source" : "NCIT",
-                  "type" : "OntologyClass",
-                  "action" : "delete",
-                  "sourceUri" : "template"
-                }, {
-                  "termUri" : "http://vocabs.lter-europe.net/elter_cl/10195",
-                  "source" : "ELTER_CL",
-                  "type" : "OntologyClass",
-                  "action" : "delete",
-                  "sourceUri" : "template"
-                }, {
-                  "termUri" : "http://ncicb.nci.nih.gov/xml/owl/EVS/Thesaurus.owl#C17649",
-                  "source" : "NCIT",
-                  "type" : "OntologyClass",
-                  "action" : "delete",
-                  "sourceUri" : "template"
-                }, {
-                  "termUri" : "http://ncicb.nci.nih.gov/xml/owl/EVS/Thesaurus.owl#C25643",
-                  "source" : "NCIT",
-                  "type" : "OntologyClass",
-                  "action" : "delete",
-                  "sourceUri" : "template"
-                }, {
-                  "termUri" : "http://vocabs.lter-europe.net/elter_cl/10566",
-                  "source" : "ELTER_CL",
-                  "type" : "OntologyClass",
-                  "action" : "move",
-                  "sourceUri" : "http://vocabs.lter-europe.net/elter_cl/10563",
-                  "to" : 2
-                }, {
-                  "termUri" : "http://vocabs.lter-europe.net/elter_cl/10568",
-                  "source" : "ELTER_CL",
-                  "type" : "OntologyClass",
-                  "action" : "move",
-                  "sourceUri" : "http://vocabs.lter-europe.net/elter_cl/10563",
-                  "to" : 3
-                }, {
-                  "termUri" : "http://vocabs.lter-europe.net/elter_cl/10567",
-                  "source" : "ELTER_CL",
-                  "type" : "OntologyClass",
-                  "action" : "move",
-                  "sourceUri" : "http://vocabs.lter-europe.net/elter_cl/10563",
-                  "to" : 3
-                }, {
-                  "termUri" : "http://vocabs.lter-europe.net/elter_cl/10595",
-                  "source" : "ELTER_CL",
-                  "type" : "OntologyClass",
-                  "action" : "delete",
-                  "sourceUri" : "http://vocabs.lter-europe.net/elter_cl/10192"
-                }, {
-                  "termUri" : "http://vocabs.lter-europe.net/elter_cl/10193",
-                  "source" : "ELTER_CL",
-                  "type" : "OntologyClass",
-                  "action" : "delete",
-                  "sourceUri" : "http://vocabs.lter-europe.net/elter_cl/10192"
-                }, {
-                  "termUri" : "http://vocabs.lter-europe.net/elter_cl/10194",
-                  "source" : "ELTER_CL",
-                  "type" : "OntologyClass",
-                  "action" : "delete",
-                  "sourceUri" : "http://vocabs.lter-europe.net/elter_cl/10192"
-                }, {
-                  "termUri" : "http://vocabs.lter-europe.net/elter_cl/10227",
-                  "source" : "ELTER_CL",
-                  "type" : "OntologyClass",
-                  "action" : "delete",
-                  "sourceUri" : "http://vocabs.lter-europe.net/elter_cl/10192"
-                }, {
-                  "termUri" : "http://vocabs.lter-europe.net/elter_cl/10469",
-                  "source" : "ELTER_CL",
-                  "type" : "OntologyClass",
-                  "action" : "delete",
-                  "sourceUri" : "http://vocabs.lter-europe.net/elter_cl/10192"
-                }, {
-                  "termUri" : "http://vocabs.lter-europe.net/elter_cl/10594",
-                  "source" : "ELTER_CL",
-                  "type" : "OntologyClass",
-                  "action" : "delete",
-                  "sourceUri" : "http://vocabs.lter-europe.net/elter_cl/10192"
-                }, {
-                  "termUri" : "http://vocabs.lter-europe.net/elter_cl/10196",
-                  "source" : "ELTER_CL",
-                  "type" : "OntologyClass",
-                  "action" : "delete",
-                  "sourceUri" : "http://vocabs.lter-europe.net/elter_cl/10192"
-                }, {
-                  "termUri" : "http://vocabs.lter-europe.net/elter_cl/10197",
-                  "source" : "ELTER_CL",
-                  "type" : "OntologyClass",
-                  "action" : "delete",
-                  "sourceUri" : "http://vocabs.lter-europe.net/elter_cl/10192"
-                }, {
-                  "termUri" : "http://vocabs.lter-europe.net/elter_cl/10565",
-                  "source" : "ELTER_CL",
-                  "type" : "OntologyClass",
-                  "action" : "move",
-                  "sourceUri" : "http://vocabs.lter-europe.net/elter_cl/10563",
-                  "to" : 1
                 } ],
                 "requiredValue" : false
               },
@@ -2867,14 +2737,6 @@
               "maxDepth" : 0,
               "sourceSystem" : "bioportal"
             } ],
-            "actions" : [ {
-              "termUri" : "http://vocabs.lter-europe.net/elter_cl/10469",
-              "source" : "ELTER_CL",
-              "type" : "OntologyClass",
-              "action" : "move",
-              "sourceUri" : "http://vocabs.lter-europe.net/elter_cl/10466",
-              "to" : 3
-            } ],
             "requiredValue" : true
           },
           "properties" : {
@@ -3093,55 +2955,6 @@
                   "maxDepth" : 0,
                   "sourceSystem" : "bioportal"
                 } ],
-                "actions" : [ {
-                  "termUri" : "http://vocabs.lter-europe.net/elter_cl/10595",
-                  "source" : "ELTER_CL",
-                  "type" : "OntologyClass",
-                  "action" : "delete",
-                  "sourceUri" : "http://vocabs.lter-europe.net/elter_cl/10192"
-                }, {
-                  "termUri" : "http://vocabs.lter-europe.net/elter_cl/10193",
-                  "source" : "ELTER_CL",
-                  "type" : "OntologyClass",
-                  "action" : "delete",
-                  "sourceUri" : "http://vocabs.lter-europe.net/elter_cl/10192"
-                }, {
-                  "termUri" : "http://vocabs.lter-europe.net/elter_cl/10194",
-                  "source" : "ELTER_CL",
-                  "type" : "OntologyClass",
-                  "action" : "delete",
-                  "sourceUri" : "http://vocabs.lter-europe.net/elter_cl/10192"
-                }, {
-                  "termUri" : "http://vocabs.lter-europe.net/elter_cl/10227",
-                  "source" : "ELTER_CL",
-                  "type" : "OntologyClass",
-                  "action" : "delete",
-                  "sourceUri" : "http://vocabs.lter-europe.net/elter_cl/10192"
-                }, {
-                  "termUri" : "http://vocabs.lter-europe.net/elter_cl/10469",
-                  "source" : "ELTER_CL",
-                  "type" : "OntologyClass",
-                  "action" : "delete",
-                  "sourceUri" : "http://vocabs.lter-europe.net/elter_cl/10192"
-                }, {
-                  "termUri" : "http://vocabs.lter-europe.net/elter_cl/10594",
-                  "source" : "ELTER_CL",
-                  "type" : "OntologyClass",
-                  "action" : "delete",
-                  "sourceUri" : "http://vocabs.lter-europe.net/elter_cl/10192"
-                }, {
-                  "termUri" : "http://vocabs.lter-europe.net/elter_cl/10196",
-                  "source" : "ELTER_CL",
-                  "type" : "OntologyClass",
-                  "action" : "delete",
-                  "sourceUri" : "http://vocabs.lter-europe.net/elter_cl/10192"
-                }, {
-                  "termUri" : "http://vocabs.lter-europe.net/elter_cl/10197",
-                  "source" : "ELTER_CL",
-                  "type" : "OntologyClass",
-                  "action" : "delete",
-                  "sourceUri" : "http://vocabs.lter-europe.net/elter_cl/10192"
-                } ],
                 "requiredValue" : false
               },
               "properties" : {
@@ -3333,21 +3146,6 @@
               "name" : "willingness to share data",
               "maxDepth" : 0,
               "sourceSystem" : "bioportal"
-            } ],
-            "actions" : [ {
-              "termUri" : "http://vocabs.lter-europe.net/elter_cl/10475",
-              "source" : "ELTER_CL",
-              "type" : "OntologyClass",
-              "action" : "move",
-              "sourceUri" : "http://vocabs.lter-europe.net/elter_cl/10471",
-              "to" : 3
-            }, {
-              "termUri" : "http://vocabs.lter-europe.net/elter_cl/10474",
-              "source" : "ELTER_CL",
-              "type" : "OntologyClass",
-              "action" : "move",
-              "sourceUri" : "http://vocabs.lter-europe.net/elter_cl/10471",
-              "to" : 0
             } ],
             "requiredValue" : false
           },
@@ -3724,28 +3522,6 @@
                     "maxDepth" : 0,
                     "sourceSystem" : "bioportal"
                   } ],
-                  "actions" : [ {
-                    "termUri" : "http://vocabs.lter-europe.net/elter_cl/10571",
-                    "source" : "ELTER_CL",
-                    "type" : "OntologyClass",
-                    "action" : "move",
-                    "sourceUri" : "http://vocabs.lter-europe.net/elter_cl/10569",
-                    "to" : 1
-                  }, {
-                    "termUri" : "http://vocabs.lter-europe.net/elter_cl/10572",
-                    "source" : "ELTER_CL",
-                    "type" : "OntologyClass",
-                    "action" : "move",
-                    "sourceUri" : "http://vocabs.lter-europe.net/elter_cl/10569",
-                    "to" : 2
-                  }, {
-                    "termUri" : "http://vocabs.lter-europe.net/elter_cl/10573",
-                    "source" : "ELTER_CL",
-                    "type" : "OntologyClass",
-                    "action" : "move",
-                    "sourceUri" : "http://vocabs.lter-europe.net/elter_cl/10569",
-                    "to" : 3
-                  } ],
                   "requiredValue" : false
                 },
                 "properties" : {
@@ -4050,97 +3826,6 @@
                   "maxDepth" : 0,
                   "sourceSystem" : "bioportal"
                 } ],
-                "actions" : [ {
-                  "termUri" : "http://vocabs.lter-europe.net/elter_cl/10576",
-                  "source" : "ELTER_CL",
-                  "type" : "OntologyClass",
-                  "action" : "move",
-                  "sourceUri" : "http://vocabs.lter-europe.net/elter_cl/10575",
-                  "to" : 0
-                }, {
-                  "termUri" : "http://vocabs.lter-europe.net/elter_cl/10577",
-                  "source" : "ELTER_CL",
-                  "type" : "OntologyClass",
-                  "action" : "move",
-                  "sourceUri" : "http://vocabs.lter-europe.net/elter_cl/10575",
-                  "to" : 1
-                }, {
-                  "termUri" : "http://vocabs.lter-europe.net/elter_cl/10578",
-                  "source" : "ELTER_CL",
-                  "type" : "OntologyClass",
-                  "action" : "move",
-                  "sourceUri" : "http://vocabs.lter-europe.net/elter_cl/10575",
-                  "to" : 2
-                }, {
-                  "termUri" : "http://vocabs.lter-europe.net/EnvThes/30299",
-                  "source" : "ELTER_CL",
-                  "type" : "OntologyClass",
-                  "action" : "move",
-                  "sourceUri" : "http://vocabs.lter-europe.net/elter_cl/10575",
-                  "to" : 3
-                }, {
-                  "termUri" : "http://vocabs.lter-europe.net/EnvThes/21478",
-                  "source" : "ELTER_CL",
-                  "type" : "OntologyClass",
-                  "action" : "move",
-                  "sourceUri" : "http://vocabs.lter-europe.net/elter_cl/10575",
-                  "to" : 5
-                }, {
-                  "termUri" : "http://vocabs.lter-europe.net/elter_cl/10197",
-                  "source" : "ELTER_CL",
-                  "type" : "OntologyClass",
-                  "action" : "delete",
-                  "sourceUri" : "http://vocabs.lter-europe.net/elter_cl/10192"
-                }, {
-                  "termUri" : "http://vocabs.lter-europe.net/elter_cl/10196",
-                  "source" : "ELTER_CL",
-                  "type" : "OntologyClass",
-                  "action" : "delete",
-                  "sourceUri" : "http://vocabs.lter-europe.net/elter_cl/10192"
-                }, {
-                  "termUri" : "http://vocabs.lter-europe.net/elter_cl/10193",
-                  "source" : "ELTER_CL",
-                  "type" : "OntologyClass",
-                  "action" : "delete",
-                  "sourceUri" : "http://vocabs.lter-europe.net/elter_cl/10192"
-                }, {
-                  "termUri" : "http://vocabs.lter-europe.net/elter_cl/10194",
-                  "source" : "ELTER_CL",
-                  "type" : "OntologyClass",
-                  "action" : "delete",
-                  "sourceUri" : "http://vocabs.lter-europe.net/elter_cl/10192"
-                }, {
-                  "termUri" : "http://vocabs.lter-europe.net/elter_cl/10227",
-                  "source" : "ELTER_CL",
-                  "type" : "OntologyClass",
-                  "action" : "delete",
-                  "sourceUri" : "http://vocabs.lter-europe.net/elter_cl/10192"
-                }, {
-                  "termUri" : "http://vocabs.lter-europe.net/elter_cl/10469",
-                  "source" : "ELTER_CL",
-                  "type" : "OntologyClass",
-                  "action" : "delete",
-                  "sourceUri" : "http://vocabs.lter-europe.net/elter_cl/10192"
-                }, {
-                  "termUri" : "http://vocabs.lter-europe.net/elter_cl/10594",
-                  "source" : "ELTER_CL",
-                  "type" : "OntologyClass",
-                  "action" : "delete",
-                  "sourceUri" : "http://vocabs.lter-europe.net/elter_cl/10192"
-                }, {
-                  "termUri" : "http://vocabs.lter-europe.net/elter_cl/10579",
-                  "source" : "ELTER_CL",
-                  "type" : "OntologyClass",
-                  "action" : "move",
-                  "sourceUri" : "http://vocabs.lter-europe.net/elter_cl/10575",
-                  "to" : 8
-                }, {
-                  "termUri" : "http://vocabs.lter-europe.net/elter_cl/10595",
-                  "source" : "ELTER_CL",
-                  "type" : "OntologyClass",
-                  "action" : "delete",
-                  "sourceUri" : "http://vocabs.lter-europe.net/elter_cl/10192"
-                } ],
                 "requiredValue" : false
               },
               "properties" : {
@@ -4436,77 +4121,6 @@
                   "name" : "type of data collected",
                   "maxDepth" : 0,
                   "sourceSystem" : "bioportal"
-                } ],
-                "actions" : [ {
-                  "termUri" : "http://vocabs.lter-europe.net/elter_cl/10585",
-                  "source" : "ELTER_CL",
-                  "type" : "OntologyClass",
-                  "action" : "move",
-                  "sourceUri" : "http://vocabs.lter-europe.net/elter_cl/10584",
-                  "to" : 0
-                }, {
-                  "termUri" : "http://vocabs.lter-europe.net/EnvThes/21548",
-                  "source" : "ELTER_CL",
-                  "type" : "OntologyClass",
-                  "action" : "move",
-                  "sourceUri" : "http://vocabs.lter-europe.net/elter_cl/10584",
-                  "to" : 1
-                }, {
-                  "termUri" : "http://vocabs.lter-europe.net/EnvThes/21541",
-                  "source" : "ELTER_CL",
-                  "type" : "OntologyClass",
-                  "action" : "move",
-                  "sourceUri" : "http://vocabs.lter-europe.net/elter_cl/10584",
-                  "to" : 2
-                }, {
-                  "termUri" : "http://vocabs.lter-europe.net/EnvThes/21539",
-                  "source" : "ELTER_CL",
-                  "type" : "OntologyClass",
-                  "action" : "move",
-                  "sourceUri" : "http://vocabs.lter-europe.net/elter_cl/10584",
-                  "to" : 3
-                }, {
-                  "termUri" : "http://vocabs.lter-europe.net/elter_cl/10586",
-                  "source" : "ELTER_CL",
-                  "type" : "OntologyClass",
-                  "action" : "move",
-                  "sourceUri" : "http://vocabs.lter-europe.net/elter_cl/10584",
-                  "to" : 4
-                }, {
-                  "termUri" : "http://vocabs.lter-europe.net/elter_cl/10587",
-                  "source" : "ELTER_CL",
-                  "type" : "OntologyClass",
-                  "action" : "move",
-                  "sourceUri" : "http://vocabs.lter-europe.net/elter_cl/10584",
-                  "to" : 5
-                }, {
-                  "termUri" : "http://vocabs.lter-europe.net/EnvThes/20986",
-                  "source" : "ELTER_CL",
-                  "type" : "OntologyClass",
-                  "action" : "move",
-                  "sourceUri" : "http://vocabs.lter-europe.net/elter_cl/10584",
-                  "to" : 6
-                }, {
-                  "termUri" : "http://vocabs.lter-europe.net/elter_cl/10588",
-                  "source" : "ELTER_CL",
-                  "type" : "OntologyClass",
-                  "action" : "move",
-                  "sourceUri" : "http://vocabs.lter-europe.net/elter_cl/10584",
-                  "to" : 7
-                }, {
-                  "termUri" : "http://vocabs.lter-europe.net/elter_cl/10589",
-                  "source" : "ELTER_CL",
-                  "type" : "OntologyClass",
-                  "action" : "move",
-                  "sourceUri" : "http://vocabs.lter-europe.net/elter_cl/10584",
-                  "to" : 8
-                }, {
-                  "termUri" : "http://vocabs.lter-europe.net/EnvThes/21647",
-                  "source" : "ELTER_CL",
-                  "type" : "OntologyClass",
-                  "action" : "move",
-                  "sourceUri" : "http://vocabs.lter-europe.net/elter_cl/10584",
-                  "to" : 9
                 } ],
                 "requiredValue" : false
               },
@@ -4814,125 +4428,6 @@
                     "maxDepth" : 0,
                     "sourceSystem" : "bioportal"
                   } ],
-                  "actions" : [ {
-                    "termUri" : "http://vocabs.lter-europe.net/EnvThes/20387",
-                    "source" : "ELTER_CL",
-                    "type" : "OntologyClass",
-                    "action" : "move",
-                    "sourceUri" : "http://vocabs.lter-europe.net/elter_cl/10580",
-                    "to" : 0
-                  }, {
-                    "termUri" : "http://vocabs.lter-europe.net/EnvThes/22143",
-                    "source" : "ELTER_CL",
-                    "type" : "OntologyClass",
-                    "action" : "move",
-                    "sourceUri" : "http://vocabs.lter-europe.net/elter_cl/10580",
-                    "to" : 0
-                  }, {
-                    "termUri" : "http://vocabs.lter-europe.net/EnvThes/30300",
-                    "source" : "ELTER_CL",
-                    "type" : "OntologyClass",
-                    "action" : "move",
-                    "sourceUri" : "http://vocabs.lter-europe.net/elter_cl/10580",
-                    "to" : 1
-                  }, {
-                    "termUri" : "http://vocabs.lter-europe.net/EnvThes/20728",
-                    "source" : "ELTER_CL",
-                    "type" : "OntologyClass",
-                    "action" : "move",
-                    "sourceUri" : "http://vocabs.lter-europe.net/elter_cl/10580",
-                    "to" : 3
-                  }, {
-                    "termUri" : "http://vocabs.lter-europe.net/elter_cl/10581",
-                    "source" : "ELTER_CL",
-                    "type" : "OntologyClass",
-                    "action" : "move",
-                    "sourceUri" : "http://vocabs.lter-europe.net/elter_cl/10580",
-                    "to" : 3
-                  }, {
-                    "termUri" : "http://vocabs.lter-europe.net/elter_cl/10582",
-                    "source" : "ELTER_CL",
-                    "type" : "OntologyClass",
-                    "action" : "move",
-                    "sourceUri" : "http://vocabs.lter-europe.net/elter_cl/10580",
-                    "to" : 4
-                  }, {
-                    "termUri" : "http://vocabs.lter-europe.net/elter_cl/10581",
-                    "source" : "ELTER_CL",
-                    "type" : "OntologyClass",
-                    "action" : "move",
-                    "sourceUri" : "http://vocabs.lter-europe.net/elter_cl/10580",
-                    "to" : 2
-                  }, {
-                    "termUri" : "http://vocabs.lter-europe.net/EnvThes/20728",
-                    "source" : "ELTER_CL",
-                    "type" : "OntologyClass",
-                    "action" : "move",
-                    "sourceUri" : "http://vocabs.lter-europe.net/elter_cl/10580",
-                    "to" : 4
-                  }, {
-                    "termUri" : "http://vocabs.lter-europe.net/EnvThes/20383",
-                    "source" : "ELTER_CL",
-                    "type" : "OntologyClass",
-                    "action" : "move",
-                    "sourceUri" : "http://vocabs.lter-europe.net/elter_cl/10580",
-                    "to" : 6
-                  }, {
-                    "termUri" : "http://vocabs.lter-europe.net/EnvThes/21126",
-                    "source" : "ELTER_CL",
-                    "type" : "OntologyClass",
-                    "action" : "move",
-                    "sourceUri" : "http://vocabs.lter-europe.net/elter_cl/10580",
-                    "to" : 6
-                  }, {
-                    "termUri" : "http://vocabs.lter-europe.net/elter_cl/10595",
-                    "source" : "ELTER_CL",
-                    "type" : "OntologyClass",
-                    "action" : "delete",
-                    "sourceUri" : "http://vocabs.lter-europe.net/elter_cl/10192"
-                  }, {
-                    "termUri" : "http://vocabs.lter-europe.net/elter_cl/10193",
-                    "source" : "ELTER_CL",
-                    "type" : "OntologyClass",
-                    "action" : "delete",
-                    "sourceUri" : "http://vocabs.lter-europe.net/elter_cl/10192"
-                  }, {
-                    "termUri" : "http://vocabs.lter-europe.net/elter_cl/10194",
-                    "source" : "ELTER_CL",
-                    "type" : "OntologyClass",
-                    "action" : "delete",
-                    "sourceUri" : "http://vocabs.lter-europe.net/elter_cl/10192"
-                  }, {
-                    "termUri" : "http://vocabs.lter-europe.net/elter_cl/10227",
-                    "source" : "ELTER_CL",
-                    "type" : "OntologyClass",
-                    "action" : "delete",
-                    "sourceUri" : "http://vocabs.lter-europe.net/elter_cl/10192"
-                  }, {
-                    "termUri" : "http://vocabs.lter-europe.net/elter_cl/10469",
-                    "source" : "ELTER_CL",
-                    "type" : "OntologyClass",
-                    "action" : "delete",
-                    "sourceUri" : "http://vocabs.lter-europe.net/elter_cl/10192"
-                  }, {
-                    "termUri" : "http://vocabs.lter-europe.net/elter_cl/10594",
-                    "source" : "ELTER_CL",
-                    "type" : "OntologyClass",
-                    "action" : "delete",
-                    "sourceUri" : "http://vocabs.lter-europe.net/elter_cl/10192"
-                  }, {
-                    "termUri" : "http://vocabs.lter-europe.net/elter_cl/10196",
-                    "source" : "ELTER_CL",
-                    "type" : "OntologyClass",
-                    "action" : "delete",
-                    "sourceUri" : "http://vocabs.lter-europe.net/elter_cl/10192"
-                  }, {
-                    "termUri" : "http://vocabs.lter-europe.net/elter_cl/10197",
-                    "source" : "ELTER_CL",
-                    "type" : "OntologyClass",
-                    "action" : "delete",
-                    "sourceUri" : "http://vocabs.lter-europe.net/elter_cl/10192"
-                  } ],
                   "requiredValue" : false
                 },
                 "properties" : {
@@ -5125,56 +4620,6 @@
               "name" : "generic answer option",
               "maxDepth" : 0,
               "sourceSystem" : "bioportal"
-            } ],
-            "actions" : [ {
-              "termUri" : "http://vocabs.lter-europe.net/elter_cl/10595",
-              "source" : "ELTER_CL",
-              "type" : "OntologyClass",
-              "action" : "delete",
-              "sourceUri" : "http://vocabs.lter-europe.net/elter_cl/10192"
-            }, {
-              "termUri" : "http://vocabs.lter-europe.net/elter_cl/10194",
-              "source" : "ELTER_CL",
-              "type" : "OntologyClass",
-              "action" : "delete",
-              "sourceUri" : "http://vocabs.lter-europe.net/elter_cl/10192"
-            }, {
-              "termUri" : "http://vocabs.lter-europe.net/elter_cl/10227",
-              "source" : "ELTER_CL",
-              "type" : "OntologyClass",
-              "action" : "delete",
-              "sourceUri" : "http://vocabs.lter-europe.net/elter_cl/10192"
-            }, {
-              "termUri" : "http://vocabs.lter-europe.net/elter_cl/10469",
-              "source" : "ELTER_CL",
-              "type" : "OntologyClass",
-              "action" : "delete",
-              "sourceUri" : "http://vocabs.lter-europe.net/elter_cl/10192"
-            }, {
-              "termUri" : "http://vocabs.lter-europe.net/elter_cl/10195",
-              "source" : "ELTER_CL",
-              "type" : "OntologyClass",
-              "action" : "delete",
-              "sourceUri" : "http://vocabs.lter-europe.net/elter_cl/10192"
-            }, {
-              "termUri" : "http://vocabs.lter-europe.net/elter_cl/10594",
-              "source" : "ELTER_CL",
-              "type" : "OntologyClass",
-              "action" : "delete",
-              "sourceUri" : "http://vocabs.lter-europe.net/elter_cl/10192"
-            }, {
-              "termUri" : "http://vocabs.lter-europe.net/elter_cl/10196",
-              "source" : "ELTER_CL",
-              "type" : "OntologyClass",
-              "action" : "delete",
-              "sourceUri" : "http://vocabs.lter-europe.net/elter_cl/10192"
-            }, {
-              "termUri" : "http://vocabs.lter-europe.net/elter_cl/10197",
-              "source" : "ELTER_CL",
-              "type" : "OntologyClass",
-              "action" : "move",
-              "sourceUri" : "http://vocabs.lter-europe.net/elter_cl/10192",
-              "to" : 0
             } ],
             "requiredValue" : false
           },
@@ -6276,50 +5721,6 @@
               "maxDepth" : 0,
               "sourceSystem" : "bioportal"
             } ],
-            "actions" : [ {
-              "termUri" : "http://vocabs.lter-europe.net/elter_cl/10194",
-              "source" : "ELTER_CL",
-              "type" : "OntologyClass",
-              "action" : "delete",
-              "sourceUri" : "http://vocabs.lter-europe.net/elter_cl/10192"
-            }, {
-              "termUri" : "http://vocabs.lter-europe.net/elter_cl/10227",
-              "source" : "ELTER_CL",
-              "type" : "OntologyClass",
-              "action" : "delete",
-              "sourceUri" : "http://vocabs.lter-europe.net/elter_cl/10192"
-            }, {
-              "termUri" : "http://vocabs.lter-europe.net/elter_cl/10469",
-              "source" : "ELTER_CL",
-              "type" : "OntologyClass",
-              "action" : "delete",
-              "sourceUri" : "http://vocabs.lter-europe.net/elter_cl/10192"
-            }, {
-              "termUri" : "http://vocabs.lter-europe.net/elter_cl/10195",
-              "source" : "ELTER_CL",
-              "type" : "OntologyClass",
-              "action" : "delete",
-              "sourceUri" : "http://vocabs.lter-europe.net/elter_cl/10192"
-            }, {
-              "termUri" : "http://vocabs.lter-europe.net/elter_cl/10196",
-              "source" : "ELTER_CL",
-              "type" : "OntologyClass",
-              "action" : "delete",
-              "sourceUri" : "http://vocabs.lter-europe.net/elter_cl/10192"
-            }, {
-              "termUri" : "http://vocabs.lter-europe.net/elter_cl/10197",
-              "source" : "ELTER_CL",
-              "type" : "OntologyClass",
-              "action" : "delete",
-              "sourceUri" : "http://vocabs.lter-europe.net/elter_cl/10192"
-            }, {
-              "termUri" : "http://vocabs.lter-europe.net/elter_cl/10594",
-              "source" : "ELTER_CL",
-              "type" : "OntologyClass",
-              "action" : "move",
-              "sourceUri" : "http://vocabs.lter-europe.net/elter_cl/10192",
-              "to" : 0
-            } ],
             "requiredValue" : false
           },
           "properties" : {
@@ -6594,14 +5995,6 @@
               "name" : "habitat classification authority",
               "maxDepth" : 0,
               "sourceSystem" : "bioportal"
-            } ],
-            "actions" : [ {
-              "termUri" : "http://vocabs.lter-europe.net/elter_cl/10599",
-              "source" : "ELTER_CL",
-              "type" : "OntologyClass",
-              "action" : "move",
-              "sourceUri" : "http://vocabs.lter-europe.net/elter_cl/10596",
-              "to" : 0
             } ],
             "requiredValue" : false
           },
@@ -7711,62 +7104,6 @@
                   "maxDepth" : 0,
                   "sourceSystem" : "bioportal"
                 } ],
-                "actions" : [ {
-                  "termUri" : "http://vocabs.lter-europe.net/elter_cl/10595",
-                  "source" : "ELTER_CL",
-                  "type" : "OntologyClass",
-                  "action" : "delete",
-                  "sourceUri" : "http://vocabs.lter-europe.net/elter_cl/10192"
-                }, {
-                  "termUri" : "http://vocabs.lter-europe.net/elter_cl/10193",
-                  "source" : "ELTER_CL",
-                  "type" : "OntologyClass",
-                  "action" : "delete",
-                  "sourceUri" : "http://vocabs.lter-europe.net/elter_cl/10192"
-                }, {
-                  "termUri" : "http://vocabs.lter-europe.net/elter_cl/10194",
-                  "source" : "ELTER_CL",
-                  "type" : "OntologyClass",
-                  "action" : "delete",
-                  "sourceUri" : "http://vocabs.lter-europe.net/elter_cl/10192"
-                }, {
-                  "termUri" : "http://vocabs.lter-europe.net/elter_cl/10227",
-                  "source" : "ELTER_CL",
-                  "type" : "OntologyClass",
-                  "action" : "delete",
-                  "sourceUri" : "http://vocabs.lter-europe.net/elter_cl/10192"
-                }, {
-                  "termUri" : "http://vocabs.lter-europe.net/elter_cl/10469",
-                  "source" : "ELTER_CL",
-                  "type" : "OntologyClass",
-                  "action" : "delete",
-                  "sourceUri" : "http://vocabs.lter-europe.net/elter_cl/10192"
-                }, {
-                  "termUri" : "http://vocabs.lter-europe.net/elter_cl/10196",
-                  "source" : "ELTER_CL",
-                  "type" : "OntologyClass",
-                  "action" : "delete",
-                  "sourceUri" : "http://vocabs.lter-europe.net/elter_cl/10192"
-                }, {
-                  "termUri" : "http://vocabs.lter-europe.net/elter_cl/10197",
-                  "source" : "ELTER_CL",
-                  "type" : "OntologyClass",
-                  "action" : "delete",
-                  "sourceUri" : "http://vocabs.lter-europe.net/elter_cl/10192"
-                }, {
-                  "termUri" : "http://vocabs.lter-europe.net/elter_cl/10195",
-                  "source" : "ELTER_CL",
-                  "type" : "OntologyClass",
-                  "action" : "move",
-                  "sourceUri" : "http://vocabs.lter-europe.net/elter_cl/10192",
-                  "to" : 6
-                }, {
-                  "termUri" : "http://vocabs.lter-europe.net/elter_cl/10594",
-                  "source" : "ELTER_CL",
-                  "type" : "OntologyClass",
-                  "action" : "delete",
-                  "sourceUri" : "http://vocabs.lter-europe.net/elter_cl/10192"
-                } ],
                 "requiredValue" : false
               },
               "properties" : {
@@ -8128,62 +7465,6 @@
               "name" : "generic answer option",
               "maxDepth" : 0,
               "sourceSystem" : "bioportal"
-            } ],
-            "actions" : [ {
-              "termUri" : "http://purl.org/zonmw/generic/10100",
-              "source" : "ZONMW-GENERIC",
-              "type" : "OntologyClass",
-              "action" : "delete",
-              "sourceUri" : "template"
-            }, {
-              "termUri" : "http://purl.org/zonmw/generic/10101",
-              "source" : "ZONMW-GENERIC",
-              "type" : "OntologyClass",
-              "action" : "delete",
-              "sourceUri" : "template"
-            }, {
-              "termUri" : "http://vocabs.lter-europe.net/elter_cl/10595",
-              "source" : "ELTER_CL",
-              "type" : "OntologyClass",
-              "action" : "delete",
-              "sourceUri" : "http://vocabs.lter-europe.net/elter_cl/10192"
-            }, {
-              "termUri" : "http://vocabs.lter-europe.net/elter_cl/10194",
-              "source" : "ELTER_CL",
-              "type" : "OntologyClass",
-              "action" : "delete",
-              "sourceUri" : "http://vocabs.lter-europe.net/elter_cl/10192"
-            }, {
-              "termUri" : "http://vocabs.lter-europe.net/elter_cl/10227",
-              "source" : "ELTER_CL",
-              "type" : "OntologyClass",
-              "action" : "delete",
-              "sourceUri" : "http://vocabs.lter-europe.net/elter_cl/10192"
-            }, {
-              "termUri" : "http://vocabs.lter-europe.net/elter_cl/10469",
-              "source" : "ELTER_CL",
-              "type" : "OntologyClass",
-              "action" : "delete",
-              "sourceUri" : "http://vocabs.lter-europe.net/elter_cl/10192"
-            }, {
-              "termUri" : "http://vocabs.lter-europe.net/elter_cl/10195",
-              "source" : "ELTER_CL",
-              "type" : "OntologyClass",
-              "action" : "delete",
-              "sourceUri" : "http://vocabs.lter-europe.net/elter_cl/10192"
-            }, {
-              "termUri" : "http://vocabs.lter-europe.net/elter_cl/10594",
-              "source" : "ELTER_CL",
-              "type" : "OntologyClass",
-              "action" : "delete",
-              "sourceUri" : "http://vocabs.lter-europe.net/elter_cl/10192"
-            }, {
-              "termUri" : "http://vocabs.lter-europe.net/elter_cl/10197",
-              "source" : "ELTER_CL",
-              "type" : "OntologyClass",
-              "action" : "move",
-              "sourceUri" : "http://vocabs.lter-europe.net/elter_cl/10192",
-              "to" : 0
             } ],
             "requiredValue" : false
           },
@@ -8563,49 +7844,6 @@
                   "name" : "generic answer option",
                   "maxDepth" : 0,
                   "sourceSystem" : "bioportal"
-                } ],
-                "actions" : [ {
-                  "termUri" : "http://vocabs.lter-europe.net/elter_cl/10595",
-                  "source" : "ELTER_CL",
-                  "type" : "OntologyClass",
-                  "action" : "delete",
-                  "sourceUri" : "http://vocabs.lter-europe.net/elter_cl/10192"
-                }, {
-                  "termUri" : "http://vocabs.lter-europe.net/elter_cl/10194",
-                  "source" : "ELTER_CL",
-                  "type" : "OntologyClass",
-                  "action" : "delete",
-                  "sourceUri" : "http://vocabs.lter-europe.net/elter_cl/10192"
-                }, {
-                  "termUri" : "http://vocabs.lter-europe.net/elter_cl/10227",
-                  "source" : "ELTER_CL",
-                  "type" : "OntologyClass",
-                  "action" : "delete",
-                  "sourceUri" : "http://vocabs.lter-europe.net/elter_cl/10192"
-                }, {
-                  "termUri" : "http://vocabs.lter-europe.net/elter_cl/10469",
-                  "source" : "ELTER_CL",
-                  "type" : "OntologyClass",
-                  "action" : "delete",
-                  "sourceUri" : "http://vocabs.lter-europe.net/elter_cl/10192"
-                }, {
-                  "termUri" : "http://vocabs.lter-europe.net/elter_cl/10195",
-                  "source" : "ELTER_CL",
-                  "type" : "OntologyClass",
-                  "action" : "delete",
-                  "sourceUri" : "http://vocabs.lter-europe.net/elter_cl/10192"
-                }, {
-                  "termUri" : "http://vocabs.lter-europe.net/elter_cl/10594",
-                  "source" : "ELTER_CL",
-                  "type" : "OntologyClass",
-                  "action" : "delete",
-                  "sourceUri" : "http://vocabs.lter-europe.net/elter_cl/10192"
-                }, {
-                  "termUri" : "http://vocabs.lter-europe.net/elter_cl/10196",
-                  "source" : "ELTER_CL",
-                  "type" : "OntologyClass",
-                  "action" : "delete",
-                  "sourceUri" : "http://vocabs.lter-europe.net/elter_cl/10192"
                 } ],
                 "requiredValue" : false
               },

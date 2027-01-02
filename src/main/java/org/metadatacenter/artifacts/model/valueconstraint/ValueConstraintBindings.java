@@ -25,7 +25,7 @@ import java.util.Optional;
  * <p>Six field families can bind: a Boolean field to a Boolean rule, a duration field to a duration rule, a text field to a string rule, a numeric field to a numeric rule, a temporal
  * field to a temporal rule and a controlled-term field to a coded rule. A field with an unresolved binding holds none of its source's rules, so
  * that an unresolved field is never mistaken for an unconstrained one or for a resolved one. A field with a
- * snapshot holds the rules beside its own settings and never legacy {@code actions} or literal choices, which no
+ * snapshot holds the rules beside its own settings and never literal choices, which no
  * definition supplies. Only a bound controlled-term field's snapshot holds a composed rule.
  */
 public final class ValueConstraintBindings
@@ -142,8 +142,6 @@ public final class ValueConstraintBindings
         if (!(constraints instanceof ControlledTermValueConstraints coded))
           throw new ValueConstraintException(ValueConstraintFailure.MALFORMED_SNAPSHOT,
             "a bound controlled-term field must hold controlled-term value constraints", "/_valueConstraints");
-        if (!coded.actions().isEmpty())
-          throw mixed("a bound controlled-term field must not state legacy actions", "actions");
         if (unresolved && coded.hasExplicitConstraints())
           throw mixed("an unresolved bound controlled-term field must not state values", "values");
         if (unresolved && coded.includeInactive())

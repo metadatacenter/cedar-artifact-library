@@ -9,6 +9,7 @@ import java.util.Map;
 import java.util.Optional;
 import java.util.Set;
 
+import static org.metadatacenter.artifacts.model.core.ValidationHelper.validateListFieldDoesNotHaveDuplicates;
 import static org.metadatacenter.artifacts.model.core.ValidationHelper.validateListFieldNotNull;
 import static org.metadatacenter.artifacts.model.core.ValidationHelper.validateMapFieldNotNull;
 import static org.metadatacenter.artifacts.model.core.ValidationHelper.validateOptionalFieldNotNull;
@@ -58,6 +59,7 @@ final class InstanceArtifactInvariants
   {
     validateMapFieldNotNull(self, jsonLdContext, JSON_LD_CONTEXT);
     validateListFieldNotNull(self, jsonLdTypes, JSON_LD_TYPE);
+    validateListFieldDoesNotHaveDuplicates(self, jsonLdTypes, JSON_LD_TYPE);
     validateOptionalFieldNotNull(self, jsonLdId, JSON_LD_ID);
     validateOptionalFieldNotNull(self, name, SCHEMA_ORG_NAME);
     validateOptionalFieldNotNull(self, description, SCHEMA_ORG_DESCRIPTION);
@@ -71,6 +73,16 @@ final class InstanceArtifactInvariants
     validateMapFieldNotNull(self, singleInstanceElementInstances, "singleInstanceElementInstances");
     validateMapFieldNotNull(self, multiInstanceElementInstances, "multiInstanceElementInstances");
     validateMapFieldNotNull(self, attributeValueFieldInstanceGroups, "attributeValueFieldInstanceGroups");
+    for (Object groupObj : attributeValueFieldInstanceGroups.values()) {
+      if (groupObj instanceof Map<?, ?> group) {
+        for (Object attr : group.values()) {
+          if (attr instanceof BooleanFieldInstance
+              || (attr instanceof FieldInstanceArtifact f && f.jsonLdTypes().contains(BooleanFieldInstance.TYPE)))
+            throw new IllegalStateException("An attribute-value entry cannot have datatype xsd:boolean in "
+              + ValidationHelper.kindOf(self));
+        }
+      }
+    }
   }
 
   /**

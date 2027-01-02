@@ -95,7 +95,7 @@ public class RepeatedChildRoundTripTest
       TemplateSchemaArtifact template = templateHolding(field);
       assertEquals(0, jsonRenderer.renderTemplateSchemaArtifact(template).get("properties").get(field.name())
         .get("minItems").asInt(), field.name());
-      assertEquals(0, yamlChildConfiguration(template).get("minItems"), field.name());
+      org.junit.jupiter.api.Assertions.assertNull(yamlChildConfiguration(template).get("minItems"), field.name());
       assertReadsBackEqual(field);
     }
   }
@@ -116,7 +116,7 @@ public class RepeatedChildRoundTripTest
     assertEquals(Optional.of(0), element.minItems());
     assertEquals(0, jsonRenderer.renderTemplateSchemaArtifact(template).get("properties").get(element.name())
       .get("minItems").asInt());
-    assertEquals(0, yamlChildConfiguration(template).get("minItems"));
+    org.junit.jupiter.api.Assertions.assertNull(yamlChildConfiguration(template).get("minItems"));
     assertEquals(template, jsonReader.readTemplateSchemaArtifact(jsonRenderer.renderTemplateSchemaArtifact(template)));
     assertEquals(parent, jsonReader.readElementSchemaArtifact(jsonRenderer.renderElementSchemaArtifact(parent)));
     assertEquals(template, yamlReader.readTemplateSchemaArtifact(yamlRenderer.renderTemplateSchemaArtifact(template)));

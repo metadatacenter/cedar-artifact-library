@@ -101,11 +101,11 @@ class YamlRepeatedEntryTest
     assertRead(list(TERM.formatted(""), TERM.formatted(", termDisplayLabel: T")));
   }
 
-  @Test void readsAnIntersectionWhoseMembersRepeat()
+  @Test void refusesAnIntersectionWhoseMembersRepeat()
   {
     String members = "{type: intersection, of: [" + ONTOLOGY + ", " + ONTOLOGY + "]}";
-    assertDoesNotThrow(() ->
-      new YamlValueConstraintReader(true).readValueConstraintArtifact(yaml(DEFINITION + list(members))));
-    assertDefinitionRefused(DEFINITION + list(members, members), "/values", 1);
+    assertDefinitionRefused(DEFINITION + list(members), "/values/0/of", 1);
+    String distinct = "{type: intersection, of: [" + ONTOLOGY + ", " + OTHER + "]}";
+    assertDefinitionRefused(DEFINITION + list(distinct, distinct), "/values", 1);
   }
 }

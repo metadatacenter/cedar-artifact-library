@@ -1,5 +1,6 @@
 package org.metadatacenter.artifacts.model.core;
 
+import org.jspecify.annotations.Nullable;
 import org.metadatacenter.artifacts.model.core.fields.FieldInputType;
 import org.metadatacenter.artifacts.model.core.fields.constraints.TextValueConstraints;
 import org.metadatacenter.artifacts.model.core.fields.constraints.ValueConstraints;
@@ -17,6 +18,9 @@ import static org.metadatacenter.model.ModelNodeNames.JSON_SCHEMA_OBJECT;
 
 public sealed interface TextAreaField extends FieldSchemaArtifact
 {
+  @Override default boolean takesInstanceJsonLdTypes() { return true; }
+
+  @Override TextAreaField withInstanceJsonLdTypes(List<URI> instanceJsonLdTypes);
 
   static TextAreaField create(LinkedHashMap<String, URI> jsonLdContext, List<URI> jsonLdTypes, Optional<URI> jsonLdId,
     String name, String description, Optional<String> identifier, Optional<Version> version, Optional<Status> status,
@@ -84,13 +88,6 @@ public sealed interface TextAreaField extends FieldSchemaArtifact
       return this;
     }
 
-    /** @deprecated This field type does not support value recommendations. */
-    @Deprecated
-    public TextAreaFieldBuilder withValueRecommendationEnabled(boolean valueRecommendationEnabled)
-    {
-      fieldUiBuilder.withValueRecommendationEnabled(valueRecommendationEnabled);
-      return this;
-    }
 
     public TextAreaFieldBuilder withDefaultValue(String defaultValue)
     {
@@ -110,6 +107,18 @@ public sealed interface TextAreaField extends FieldSchemaArtifact
       return this;
     }
 
+    public TextAreaFieldBuilder withInstanceJsonLdType(@Nullable URI instanceJsonLdType)
+    {
+      this.instanceJsonLdTypes = instanceJsonLdType == null ? List.of() : List.of(instanceJsonLdType);
+      return this;
+    }
+
+    public TextAreaFieldBuilder withInstanceJsonLdTypes(List<URI> instanceJsonLdTypes)
+    {
+      this.instanceJsonLdTypes = List.copyOf(instanceJsonLdTypes);
+      return this;
+    }
+
     public TextAreaField build()
     {
       withFieldUi(fieldUiBuilder.build());
@@ -117,7 +126,7 @@ public sealed interface TextAreaField extends FieldSchemaArtifact
       return create(jsonLdContext, jsonLdTypes, jsonLdId, nameToBuild(), description,
         identifier, version, status, previousVersion, derivedFrom, isMultiple, minItems, maxItems, propertyUri,
         createdBy, modifiedBy, createdOn, lastUpdatedOn, preferredLabel, alternateLabels, language, fieldUiToBuild(),
-        valueConstraints, annotations, internalName, internalDescription);
+        valueConstraints, annotations, internalName, internalDescription).withInstanceJsonLdTypes(instanceJsonLdTypes);
     }
   }
 }
@@ -130,9 +139,25 @@ record TextAreaFieldRecord(LinkedHashMap<String, URI> jsonLdContext, List<URI> j
                            Optional<OffsetDateTime> createdOn, Optional<OffsetDateTime> lastUpdatedOn,
                            Optional<String> preferredLabel, List<String> alternateLabels, Optional<String> language,
                            FieldUi fieldUi, Optional<ValueConstraints> valueConstraints,
-                           Optional<Annotations> annotations, String internalName, String internalDescription)
-  implements TextAreaField
+                           Optional<Annotations> annotations, String internalName, String internalDescription,
+                       List<URI> instanceJsonLdTypes) implements TextAreaField
 {
+  public TextAreaFieldRecord(LinkedHashMap<String, URI> jsonLdContext, List<URI> jsonLdTypes, Optional<URI> jsonLdId,
+                           String name, String description, Optional<String> identifier, Optional<Version> version,
+                           Optional<Status> status, Optional<URI> previousVersion, Optional<URI> derivedFrom,
+                           boolean isMultiple, Optional<Integer> minItems, Optional<Integer> maxItems,
+                           Optional<URI> propertyUri, Optional<URI> createdBy, Optional<URI> modifiedBy,
+                           Optional<OffsetDateTime> createdOn, Optional<OffsetDateTime> lastUpdatedOn,
+                           Optional<String> preferredLabel, List<String> alternateLabels, Optional<String> language,
+                           FieldUi fieldUi, Optional<ValueConstraints> valueConstraints,
+                           Optional<Annotations> annotations, String internalName, String internalDescription) {
+    this(jsonLdContext, jsonLdTypes, jsonLdId, name, description, identifier, version, status, previousVersion, derivedFrom, isMultiple, minItems, maxItems, propertyUri, createdBy, modifiedBy, createdOn, lastUpdatedOn, preferredLabel, alternateLabels, language, fieldUi, valueConstraints, annotations, internalName, internalDescription, List.of());
+  }
+
+  @Override public TextAreaField withInstanceJsonLdTypes(List<URI> instanceJsonLdTypes) {
+    return new TextAreaFieldRecord(jsonLdContext, jsonLdTypes, jsonLdId, name, description, identifier, version, status, previousVersion, derivedFrom, isMultiple, minItems, maxItems, propertyUri, createdBy, modifiedBy, createdOn, lastUpdatedOn, preferredLabel, alternateLabels, language, fieldUi, valueConstraints, annotations, internalName, internalDescription, instanceJsonLdTypes);
+  }
+
 
 
   public TextAreaFieldRecord
@@ -145,6 +170,7 @@ record TextAreaFieldRecord(LinkedHashMap<String, URI> jsonLdContext, List<URI> j
     minItems = FieldSchemaArtifactInvariants.heldMinItems(isMultiple, minItems);
     jsonLdContext = FieldSchemaArtifactInvariants.canonicalContext(fieldUi);
     jsonLdTypes = List.copyOf(jsonLdTypes);
+    instanceJsonLdTypes = FieldSchemaArtifactInvariants.validateInstanceJsonLdTypes(this, instanceJsonLdTypes);
     alternateLabels = List.copyOf(alternateLabels);
   }
 

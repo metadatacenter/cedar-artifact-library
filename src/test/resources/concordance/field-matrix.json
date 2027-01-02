@@ -5010,10 +5010,10 @@
       },
       "yaml" : "type: checkbox-field\nname: \"Field\"\ndescription: \"Field help\"\nid: \"https://example.org/fields/field\"\nstatus: draft\nversion: 0.0.1\nmodelVersion: 1.6.0\n",
       "compactYaml" : "type: checkbox-field\nname: \"Field\"\ndescription: \"Field help\"\nid: \"https://example.org/fields/field\"\n",
-      "templateYaml" : "type: template\nname: \"Matrix\"\ndescription: \"Matrix template\"\nid: \"https://example.org/templates/matrix\"\nstatus: draft\nversion: 0.0.1\nmodelVersion: 1.6.0\nchildren:\n  - key: \"property-key\"\n    type: checkbox-field\n    name: \"Field\"\n    description: \"Field help\"\n    id: \"https://example.org/fields/field\"\n    status: draft\n    version: 0.0.1\n    modelVersion: 1.6.0\n    configuration:\n      propertyIri: \"https://example.org/properties/property-key\"\n      overrideLabel: \"Display label\"\n      overrideDescription: \"Display description\"\n      minItems: 0\n",
-      "templateCompactYaml" : "type: template\nname: \"Matrix\"\ndescription: \"Matrix template\"\nid: \"https://example.org/templates/matrix\"\nchildren:\n  - key: \"property-key\"\n    type: checkbox-field\n    name: \"Field\"\n    description: \"Field help\"\n    configuration:\n      overrideLabel: \"Display label\"\n      overrideDescription: \"Display description\"\n      minItems: 0\n",
-      "elementYaml" : "type: element\nname: \"Matrix element\"\ndescription: \"Matrix element\"\nid: \"https://example.org/template-elements/matrix\"\nstatus: draft\nversion: 0.0.1\nmodelVersion: 1.6.0\nchildren:\n  - key: \"property-key\"\n    type: checkbox-field\n    name: \"Field\"\n    description: \"Field help\"\n    id: \"https://example.org/fields/field\"\n    status: draft\n    version: 0.0.1\n    modelVersion: 1.6.0\n    configuration:\n      propertyIri: \"https://example.org/properties/property-key\"\n      overrideLabel: \"Display label\"\n      overrideDescription: \"Display description\"\n      minItems: 0\n",
-      "elementCompactYaml" : "type: element\nname: \"Matrix element\"\ndescription: \"Matrix element\"\nid: \"https://example.org/template-elements/matrix\"\nchildren:\n  - key: \"property-key\"\n    type: checkbox-field\n    name: \"Field\"\n    description: \"Field help\"\n    configuration:\n      overrideLabel: \"Display label\"\n      overrideDescription: \"Display description\"\n      minItems: 0\n"
+      "templateYaml" : "type: template\nname: \"Matrix\"\ndescription: \"Matrix template\"\nid: \"https://example.org/templates/matrix\"\nstatus: draft\nversion: 0.0.1\nmodelVersion: 1.6.0\nchildren:\n  - key: \"property-key\"\n    type: checkbox-field\n    name: \"Field\"\n    description: \"Field help\"\n    id: \"https://example.org/fields/field\"\n    status: draft\n    version: 0.0.1\n    modelVersion: 1.6.0\n    configuration:\n      propertyIri: \"https://example.org/properties/property-key\"\n      overrideLabel: \"Display label\"\n      overrideDescription: \"Display description\"\n",
+      "templateCompactYaml" : "type: template\nname: \"Matrix\"\ndescription: \"Matrix template\"\nid: \"https://example.org/templates/matrix\"\nchildren:\n  - key: \"property-key\"\n    type: checkbox-field\n    name: \"Field\"\n    description: \"Field help\"\n    configuration:\n      overrideLabel: \"Display label\"\n      overrideDescription: \"Display description\"\n",
+      "elementYaml" : "type: element\nname: \"Matrix element\"\ndescription: \"Matrix element\"\nid: \"https://example.org/template-elements/matrix\"\nstatus: draft\nversion: 0.0.1\nmodelVersion: 1.6.0\nchildren:\n  - key: \"property-key\"\n    type: checkbox-field\n    name: \"Field\"\n    description: \"Field help\"\n    id: \"https://example.org/fields/field\"\n    status: draft\n    version: 0.0.1\n    modelVersion: 1.6.0\n    configuration:\n      propertyIri: \"https://example.org/properties/property-key\"\n      overrideLabel: \"Display label\"\n      overrideDescription: \"Display description\"\n",
+      "elementCompactYaml" : "type: element\nname: \"Matrix element\"\ndescription: \"Matrix element\"\nid: \"https://example.org/template-elements/matrix\"\nchildren:\n  - key: \"property-key\"\n    type: checkbox-field\n    name: \"Field\"\n    description: \"Field help\"\n    configuration:\n      overrideLabel: \"Display label\"\n      overrideDescription: \"Display description\"\n"
     },
     "singleList" : {
       "json" : {
@@ -6272,10 +6272,10 @@
       },
       "yaml" : "type: multi-select-list-field\nname: \"Field\"\ndescription: \"Field help\"\nid: \"https://example.org/fields/field\"\nstatus: draft\nversion: 0.0.1\nmodelVersion: 1.6.0\n",
       "compactYaml" : "type: multi-select-list-field\nname: \"Field\"\ndescription: \"Field help\"\nid: \"https://example.org/fields/field\"\n",
-      "templateYaml" : "type: template\nname: \"Matrix\"\ndescription: \"Matrix template\"\nid: \"https://example.org/templates/matrix\"\nstatus: draft\nversion: 0.0.1\nmodelVersion: 1.6.0\nchildren:\n  - key: \"property-key\"\n    type: multi-select-list-field\n    name: \"Field\"\n    description: \"Field help\"\n    id: \"https://example.org/fields/field\"\n    status: draft\n    version: 0.0.1\n    modelVersion: 1.6.0\n    configuration:\n      propertyIri: \"https://example.org/properties/property-key\"\n      overrideLabel: \"Display label\"\n      overrideDescription: \"Display description\"\n      minItems: 0\n",
-      "templateCompactYaml" : "type: template\nname: \"Matrix\"\ndescription: \"Matrix template\"\nid: \"https://example.org/templates/matrix\"\nchildren:\n  - key: \"property-key\"\n    type: multi-select-list-field\n    name: \"Field\"\n    description: \"Field help\"\n    configuration:\n      overrideLabel: \"Display label\"\n      overrideDescription: \"Display description\"\n      minItems: 0\n",
-      "elementYaml" : "type: element\nname: \"Matrix element\"\ndescription: \"Matrix element\"\nid: \"https://example.org/template-elements/matrix\"\nstatus: draft\nversion: 0.0.1\nmodelVersion: 1.6.0\nchildren:\n  - key: \"property-key\"\n    type: multi-select-list-field\n    name: \"Field\"\n    description: \"Field help\"\n    id: \"https://example.org/fields/field\"\n    status: draft\n    version: 0.0.1\n    modelVersion: 1.6.0\n    configuration:\n      propertyIri: \"https://example.org/properties/property-key\"\n      overrideLabel: \"Display label\"\n      overrideDescription: \"Display description\"\n      minItems: 0\n",
-      "elementCompactYaml" : "type: element\nname: \"Matrix element\"\ndescription: \"Matrix element\"\nid: \"https://example.org/template-elements/matrix\"\nchildren:\n  - key: \"property-key\"\n    type: multi-select-list-field\n    name: \"Field\"\n    description: \"Field help\"\n    configuration:\n      overrideLabel: \"Display label\"\n      overrideDescription: \"Display description\"\n      minItems: 0\n"
+      "templateYaml" : "type: template\nname: \"Matrix\"\ndescription: \"Matrix template\"\nid: \"https://example.org/templates/matrix\"\nstatus: draft\nversion: 0.0.1\nmodelVersion: 1.6.0\nchildren:\n  - key: \"property-key\"\n    type: multi-select-list-field\n    name: \"Field\"\n    description: \"Field help\"\n    id: \"https://example.org/fields/field\"\n    status: draft\n    version: 0.0.1\n    modelVersion: 1.6.0\n    configuration:\n      propertyIri: \"https://example.org/properties/property-key\"\n      overrideLabel: \"Display label\"\n      overrideDescription: \"Display description\"\n",
+      "templateCompactYaml" : "type: template\nname: \"Matrix\"\ndescription: \"Matrix template\"\nid: \"https://example.org/templates/matrix\"\nchildren:\n  - key: \"property-key\"\n    type: multi-select-list-field\n    name: \"Field\"\n    description: \"Field help\"\n    configuration:\n      overrideLabel: \"Display label\"\n      overrideDescription: \"Display description\"\n",
+      "elementYaml" : "type: element\nname: \"Matrix element\"\ndescription: \"Matrix element\"\nid: \"https://example.org/template-elements/matrix\"\nstatus: draft\nversion: 0.0.1\nmodelVersion: 1.6.0\nchildren:\n  - key: \"property-key\"\n    type: multi-select-list-field\n    name: \"Field\"\n    description: \"Field help\"\n    id: \"https://example.org/fields/field\"\n    status: draft\n    version: 0.0.1\n    modelVersion: 1.6.0\n    configuration:\n      propertyIri: \"https://example.org/properties/property-key\"\n      overrideLabel: \"Display label\"\n      overrideDescription: \"Display description\"\n",
+      "elementCompactYaml" : "type: element\nname: \"Matrix element\"\ndescription: \"Matrix element\"\nid: \"https://example.org/template-elements/matrix\"\nchildren:\n  - key: \"property-key\"\n    type: multi-select-list-field\n    name: \"Field\"\n    description: \"Field help\"\n    configuration:\n      overrideLabel: \"Display label\"\n      overrideDescription: \"Display description\"\n"
     },
     "attributeValue" : {
       "json" : {
@@ -6873,10 +6873,10 @@
       },
       "yaml" : "type: attribute-value-field\nname: \"Field\"\ndescription: \"Field help\"\nid: \"https://example.org/fields/field\"\nstatus: draft\nversion: 0.0.1\nmodelVersion: 1.6.0\n",
       "compactYaml" : "type: attribute-value-field\nname: \"Field\"\ndescription: \"Field help\"\nid: \"https://example.org/fields/field\"\n",
-      "templateYaml" : "type: template\nname: \"Matrix\"\ndescription: \"Matrix template\"\nid: \"https://example.org/templates/matrix\"\nstatus: draft\nversion: 0.0.1\nmodelVersion: 1.6.0\nchildren:\n  - key: \"property-key\"\n    type: attribute-value-field\n    name: \"Field\"\n    description: \"Field help\"\n    id: \"https://example.org/fields/field\"\n    status: draft\n    version: 0.0.1\n    modelVersion: 1.6.0\n    configuration:\n      overrideLabel: \"Display label\"\n      overrideDescription: \"Display description\"\n      minItems: 0\n",
-      "templateCompactYaml" : "type: template\nname: \"Matrix\"\ndescription: \"Matrix template\"\nid: \"https://example.org/templates/matrix\"\nchildren:\n  - key: \"property-key\"\n    type: attribute-value-field\n    name: \"Field\"\n    description: \"Field help\"\n    configuration:\n      overrideLabel: \"Display label\"\n      overrideDescription: \"Display description\"\n      minItems: 0\n",
-      "elementYaml" : "type: element\nname: \"Matrix element\"\ndescription: \"Matrix element\"\nid: \"https://example.org/template-elements/matrix\"\nstatus: draft\nversion: 0.0.1\nmodelVersion: 1.6.0\nchildren:\n  - key: \"property-key\"\n    type: attribute-value-field\n    name: \"Field\"\n    description: \"Field help\"\n    id: \"https://example.org/fields/field\"\n    status: draft\n    version: 0.0.1\n    modelVersion: 1.6.0\n    configuration:\n      overrideLabel: \"Display label\"\n      overrideDescription: \"Display description\"\n      minItems: 0\n",
-      "elementCompactYaml" : "type: element\nname: \"Matrix element\"\ndescription: \"Matrix element\"\nid: \"https://example.org/template-elements/matrix\"\nchildren:\n  - key: \"property-key\"\n    type: attribute-value-field\n    name: \"Field\"\n    description: \"Field help\"\n    configuration:\n      overrideLabel: \"Display label\"\n      overrideDescription: \"Display description\"\n      minItems: 0\n"
+      "templateYaml" : "type: template\nname: \"Matrix\"\ndescription: \"Matrix template\"\nid: \"https://example.org/templates/matrix\"\nstatus: draft\nversion: 0.0.1\nmodelVersion: 1.6.0\nchildren:\n  - key: \"property-key\"\n    type: attribute-value-field\n    name: \"Field\"\n    description: \"Field help\"\n    id: \"https://example.org/fields/field\"\n    status: draft\n    version: 0.0.1\n    modelVersion: 1.6.0\n    configuration:\n      overrideLabel: \"Display label\"\n      overrideDescription: \"Display description\"\n",
+      "templateCompactYaml" : "type: template\nname: \"Matrix\"\ndescription: \"Matrix template\"\nid: \"https://example.org/templates/matrix\"\nchildren:\n  - key: \"property-key\"\n    type: attribute-value-field\n    name: \"Field\"\n    description: \"Field help\"\n    configuration:\n      overrideLabel: \"Display label\"\n      overrideDescription: \"Display description\"\n",
+      "elementYaml" : "type: element\nname: \"Matrix element\"\ndescription: \"Matrix element\"\nid: \"https://example.org/template-elements/matrix\"\nstatus: draft\nversion: 0.0.1\nmodelVersion: 1.6.0\nchildren:\n  - key: \"property-key\"\n    type: attribute-value-field\n    name: \"Field\"\n    description: \"Field help\"\n    id: \"https://example.org/fields/field\"\n    status: draft\n    version: 0.0.1\n    modelVersion: 1.6.0\n    configuration:\n      overrideLabel: \"Display label\"\n      overrideDescription: \"Display description\"\n",
+      "elementCompactYaml" : "type: element\nname: \"Matrix element\"\ndescription: \"Matrix element\"\nid: \"https://example.org/template-elements/matrix\"\nchildren:\n  - key: \"property-key\"\n    type: attribute-value-field\n    name: \"Field\"\n    description: \"Field help\"\n    configuration:\n      overrideLabel: \"Display label\"\n      overrideDescription: \"Display description\"\n"
     },
     "controlledTerm" : {
       "json" : {
@@ -19135,82 +19135,6 @@
       "set" : null
     } ]
   }, {
-    "id" : "text/valueRecommendation",
-    "type" : "text",
-    "feature" : "valueRecommendation",
-    "json" : [ {
-      "at" : [ "_ui", "valueRecommendationEnabled" ],
-      "set" : true
-    } ],
-    "templateJson" : [ {
-      "at" : [ "properties", "property-key", "_ui", "valueRecommendationEnabled" ],
-      "set" : true
-    } ],
-    "elementJson" : [ {
-      "at" : [ "properties", "property-key", "_ui", "valueRecommendationEnabled" ],
-      "set" : true
-    } ],
-    "yaml" : {
-      "keep" : [ 7, 1 ],
-      "lines" : [ "valueRecommendation: true" ]
-    },
-    "compactYaml" : {
-      "keep" : [ 4, 1 ],
-      "lines" : [ "valueRecommendation: true" ]
-    },
-    "templateYaml" : {
-      "keep" : [ 20, 1 ],
-      "lines" : [ "      valueRecommendation: true" ]
-    },
-    "templateCompactYaml" : {
-      "keep" : [ 12, 1 ],
-      "lines" : [ "      valueRecommendation: true" ]
-    },
-    "elementYaml" : {
-      "keep" : [ 20, 1 ],
-      "lines" : [ "      valueRecommendation: true" ]
-    },
-    "elementCompactYaml" : {
-      "keep" : [ 12, 1 ],
-      "lines" : [ "      valueRecommendation: true" ]
-    },
-    "elementJsonFromYaml" : [ ],
-    "templateJsonFromYaml" : [ ],
-    "jsonFromCompactYaml" : [ ],
-    "jsonFromYaml" : [ ],
-    "templateJsonFromCompactYaml" : [ {
-      "at" : [ "properties", "@context", "properties", "property-key" ],
-      "remove" : true
-    }, {
-      "at" : [ "properties", "@context", "required" ],
-      "set" : [ "xsd", "pav", "schema", "oslc", "schema:isBasedOn", "schema:name", "schema:description", "pav:createdOn", "pav:createdBy", "pav:lastUpdatedOn", "oslc:modifiedBy" ]
-    }, {
-      "at" : [ "properties", "property-key", "pav:version" ],
-      "remove" : true
-    }, {
-      "at" : [ "properties", "property-key", "bibo:status" ],
-      "remove" : true
-    }, {
-      "at" : [ "properties", "property-key", "@id" ],
-      "set" : null
-    } ],
-    "elementJsonFromCompactYaml" : [ {
-      "at" : [ "properties", "@context", "required" ],
-      "remove" : true
-    }, {
-      "at" : [ "properties", "@context", "properties", "property-key" ],
-      "remove" : true
-    }, {
-      "at" : [ "properties", "property-key", "pav:version" ],
-      "remove" : true
-    }, {
-      "at" : [ "properties", "property-key", "bibo:status" ],
-      "remove" : true
-    }, {
-      "at" : [ "properties", "property-key", "@id" ],
-      "set" : null
-    } ]
-  }, {
     "id" : "textarea/baseline",
     "type" : "textarea",
     "feature" : "baseline",
@@ -30541,19 +30465,19 @@
       "lines" : [ ]
     },
     "templateYaml" : {
-      "keep" : [ 22, 0 ],
+      "keep" : [ 21, 0 ],
       "lines" : [ ]
     },
     "templateCompactYaml" : {
-      "keep" : [ 14, 0 ],
+      "keep" : [ 13, 0 ],
       "lines" : [ ]
     },
     "elementYaml" : {
-      "keep" : [ 22, 0 ],
+      "keep" : [ 21, 0 ],
       "lines" : [ ]
     },
     "elementCompactYaml" : {
-      "keep" : [ 14, 0 ],
+      "keep" : [ 13, 0 ],
       "lines" : [ ]
     },
     "elementJsonFromYaml" : [ ],
@@ -30617,19 +30541,19 @@
       "lines" : [ "identifier: \"ID-42\"" ]
     },
     "templateYaml" : {
-      "keep" : [ 12, 10 ],
+      "keep" : [ 12, 9 ],
       "lines" : [ "    identifier: \"ID-42\"" ]
     },
     "templateCompactYaml" : {
-      "keep" : [ 9, 5 ],
+      "keep" : [ 9, 4 ],
       "lines" : [ "    identifier: \"ID-42\"" ]
     },
     "elementYaml" : {
-      "keep" : [ 12, 10 ],
+      "keep" : [ 12, 9 ],
       "lines" : [ "    identifier: \"ID-42\"" ]
     },
     "elementCompactYaml" : {
-      "keep" : [ 9, 5 ],
+      "keep" : [ 9, 4 ],
       "lines" : [ "    identifier: \"ID-42\"" ]
     },
     "elementJsonFromYaml" : [ ],
@@ -30693,19 +30617,19 @@
       "lines" : [ "language: \"fr\"" ]
     },
     "templateYaml" : {
-      "keep" : [ 10, 12 ],
+      "keep" : [ 10, 11 ],
       "lines" : [ "    language: \"fr\"" ]
     },
     "templateCompactYaml" : {
-      "keep" : [ 7, 7 ],
+      "keep" : [ 7, 6 ],
       "lines" : [ "    language: \"fr\"" ]
     },
     "elementYaml" : {
-      "keep" : [ 10, 12 ],
+      "keep" : [ 10, 11 ],
       "lines" : [ "    language: \"fr\"" ]
     },
     "elementCompactYaml" : {
-      "keep" : [ 7, 7 ],
+      "keep" : [ 7, 6 ],
       "lines" : [ "    language: \"fr\"" ]
     },
     "elementJsonFromYaml" : [ ],
@@ -30799,19 +30723,19 @@
       "lines" : [ "annotations:", "  \"https://example.org/note\":", "    value: \"Résumé – preserved\"", "  \"https://example.org/terms/reference\":", "    id: \"https://example.org/reference\"" ]
     },
     "templateYaml" : {
-      "keep" : [ 16, 6 ],
+      "keep" : [ 16, 5 ],
       "lines" : [ "    annotations:", "      \"https://example.org/note\":", "        value: \"Résumé – preserved\"", "      \"https://example.org/terms/reference\":", "        id: \"https://example.org/reference\"" ]
     },
     "templateCompactYaml" : {
-      "keep" : [ 9, 5 ],
+      "keep" : [ 9, 4 ],
       "lines" : [ "    annotations:", "      \"https://example.org/note\":", "        value: \"Résumé – preserved\"", "      \"https://example.org/terms/reference\":", "        id: \"https://example.org/reference\"" ]
     },
     "elementYaml" : {
-      "keep" : [ 16, 6 ],
+      "keep" : [ 16, 5 ],
       "lines" : [ "    annotations:", "      \"https://example.org/note\":", "        value: \"Résumé – preserved\"", "      \"https://example.org/terms/reference\":", "        id: \"https://example.org/reference\"" ]
     },
     "elementCompactYaml" : {
-      "keep" : [ 9, 5 ],
+      "keep" : [ 9, 4 ],
       "lines" : [ "    annotations:", "      \"https://example.org/note\":", "        value: \"Résumé – preserved\"", "      \"https://example.org/terms/reference\":", "        id: \"https://example.org/reference\"" ]
     },
     "elementJsonFromYaml" : [ ],
@@ -30884,19 +30808,19 @@
       "lines" : [ "prefLabel: \"Preferred\"", "altLabels:", "  - \"Alternate\"", "  - \"Autre\"" ]
     },
     "templateYaml" : {
-      "keep" : [ 16, 6 ],
+      "keep" : [ 16, 5 ],
       "lines" : [ "    prefLabel: \"Preferred\"", "    altLabels:", "      - \"Alternate\"", "      - \"Autre\"" ]
     },
     "templateCompactYaml" : {
-      "keep" : [ 9, 5 ],
+      "keep" : [ 9, 4 ],
       "lines" : [ "    prefLabel: \"Preferred\"", "    altLabels:", "      - \"Alternate\"", "      - \"Autre\"" ]
     },
     "elementYaml" : {
-      "keep" : [ 16, 6 ],
+      "keep" : [ 16, 5 ],
       "lines" : [ "    prefLabel: \"Preferred\"", "    altLabels:", "      - \"Alternate\"", "      - \"Autre\"" ]
     },
     "elementCompactYaml" : {
-      "keep" : [ 9, 5 ],
+      "keep" : [ 9, 4 ],
       "lines" : [ "    prefLabel: \"Preferred\"", "    altLabels:", "      - \"Alternate\"", "      - \"Autre\"" ]
     },
     "elementJsonFromYaml" : [ ],
@@ -30960,19 +30884,19 @@
       "lines" : [ ]
     },
     "templateYaml" : {
-      "keep" : [ 14, 7 ],
+      "keep" : [ 14, 6 ],
       "lines" : [ "    version: 2.3.4" ]
     },
     "templateCompactYaml" : {
-      "keep" : [ 14, 0 ],
+      "keep" : [ 13, 0 ],
       "lines" : [ ]
     },
     "elementYaml" : {
-      "keep" : [ 14, 7 ],
+      "keep" : [ 14, 6 ],
       "lines" : [ "    version: 2.3.4" ]
     },
     "elementCompactYaml" : {
-      "keep" : [ 14, 0 ],
+      "keep" : [ 13, 0 ],
       "lines" : [ ]
     },
     "elementJsonFromYaml" : [ ],
@@ -31048,19 +30972,19 @@
       "lines" : [ ]
     },
     "templateYaml" : {
-      "keep" : [ 13, 7 ],
+      "keep" : [ 13, 6 ],
       "lines" : [ "    status: published", "    version: 2.3.4" ]
     },
     "templateCompactYaml" : {
-      "keep" : [ 14, 0 ],
+      "keep" : [ 13, 0 ],
       "lines" : [ ]
     },
     "elementYaml" : {
-      "keep" : [ 13, 7 ],
+      "keep" : [ 13, 6 ],
       "lines" : [ "    status: published", "    version: 2.3.4" ]
     },
     "elementCompactYaml" : {
-      "keep" : [ 14, 0 ],
+      "keep" : [ 13, 0 ],
       "lines" : [ ]
     },
     "elementJsonFromYaml" : [ ],
@@ -31130,19 +31054,19 @@
       "lines" : [ ]
     },
     "templateYaml" : {
-      "keep" : [ 16, 6 ],
+      "keep" : [ 16, 5 ],
       "lines" : [ "    derivedFrom: \"https://example.org/fields/source\"" ]
     },
     "templateCompactYaml" : {
-      "keep" : [ 14, 0 ],
+      "keep" : [ 13, 0 ],
       "lines" : [ ]
     },
     "elementYaml" : {
-      "keep" : [ 16, 6 ],
+      "keep" : [ 16, 5 ],
       "lines" : [ "    derivedFrom: \"https://example.org/fields/source\"" ]
     },
     "elementCompactYaml" : {
-      "keep" : [ 14, 0 ],
+      "keep" : [ 13, 0 ],
       "lines" : [ ]
     },
     "elementJsonFromYaml" : [ ],
@@ -31215,19 +31139,19 @@
       "lines" : [ ]
     },
     "templateYaml" : {
-      "keep" : [ 16, 6 ],
+      "keep" : [ 16, 5 ],
       "lines" : [ "    previousVersion: \"https://example.org/fields/previous\"" ]
     },
     "templateCompactYaml" : {
-      "keep" : [ 14, 0 ],
+      "keep" : [ 13, 0 ],
       "lines" : [ ]
     },
     "elementYaml" : {
-      "keep" : [ 16, 6 ],
+      "keep" : [ 16, 5 ],
       "lines" : [ "    previousVersion: \"https://example.org/fields/previous\"" ]
     },
     "elementCompactYaml" : {
-      "keep" : [ 14, 0 ],
+      "keep" : [ 13, 0 ],
       "lines" : [ ]
     },
     "elementJsonFromYaml" : [ ],
@@ -31327,19 +31251,19 @@
       "lines" : [ ]
     },
     "templateYaml" : {
-      "keep" : [ 16, 6 ],
+      "keep" : [ 16, 5 ],
       "lines" : [ "    createdOn: \"2026-01-01T01:02:03Z\"", "    createdBy: \"https://example.org/users/creator\"", "    modifiedOn: \"2026-02-01T04:05:06Z\"", "    modifiedBy: \"https://example.org/users/editor\"" ]
     },
     "templateCompactYaml" : {
-      "keep" : [ 14, 0 ],
+      "keep" : [ 13, 0 ],
       "lines" : [ ]
     },
     "elementYaml" : {
-      "keep" : [ 16, 6 ],
+      "keep" : [ 16, 5 ],
       "lines" : [ "    createdOn: \"2026-01-01T01:02:03Z\"", "    createdBy: \"https://example.org/users/creator\"", "    modifiedOn: \"2026-02-01T04:05:06Z\"", "    modifiedBy: \"https://example.org/users/editor\"" ]
     },
     "elementCompactYaml" : {
-      "keep" : [ 14, 0 ],
+      "keep" : [ 13, 0 ],
       "lines" : [ ]
     },
     "elementJsonFromYaml" : [ ],
@@ -31568,19 +31492,19 @@
       "lines" : [ "language: \"fr\"", "name: \"Field\"", "description: \"Field help\"", "identifier: \"ID-42\"", "id: \"https://example.org/fields/field\"", "prefLabel: \"Preferred\"", "altLabels:", "  - \"Alternate\"", "  - \"Autre\"", "annotations:", "  \"https://example.org/note\":", "    value: \"Résumé – preserved\"", "  \"https://example.org/terms/reference\":", "    id: \"https://example.org/reference\"" ]
     },
     "templateYaml" : {
-      "keep" : [ 10, 6 ],
+      "keep" : [ 10, 5 ],
       "lines" : [ "    language: \"fr\"", "    name: \"Field\"", "    description: \"Field help\"", "    identifier: \"ID-42\"", "    id: \"https://example.org/fields/field\"", "    status: draft", "    version: 2.3.4", "    modelVersion: 1.6.0", "    prefLabel: \"Preferred\"", "    altLabels:", "      - \"Alternate\"", "      - \"Autre\"", "    previousVersion: \"https://example.org/fields/previous\"", "    derivedFrom: \"https://example.org/fields/source\"", "    createdOn: \"2026-01-01T01:02:03Z\"", "    createdBy: \"https://example.org/users/creator\"", "    modifiedOn: \"2026-02-01T04:05:06Z\"", "    modifiedBy: \"https://example.org/users/editor\"", "    annotations:", "      \"https://example.org/note\":", "        value: \"Résumé – preserved\"", "      \"https://example.org/terms/reference\":", "        id: \"https://example.org/reference\"" ]
     },
     "templateCompactYaml" : {
-      "keep" : [ 7, 5 ],
+      "keep" : [ 7, 4 ],
       "lines" : [ "    language: \"fr\"", "    name: \"Field\"", "    description: \"Field help\"", "    identifier: \"ID-42\"", "    prefLabel: \"Preferred\"", "    altLabels:", "      - \"Alternate\"", "      - \"Autre\"", "    annotations:", "      \"https://example.org/note\":", "        value: \"Résumé – preserved\"", "      \"https://example.org/terms/reference\":", "        id: \"https://example.org/reference\"" ]
     },
     "elementYaml" : {
-      "keep" : [ 10, 6 ],
+      "keep" : [ 10, 5 ],
       "lines" : [ "    language: \"fr\"", "    name: \"Field\"", "    description: \"Field help\"", "    identifier: \"ID-42\"", "    id: \"https://example.org/fields/field\"", "    status: draft", "    version: 2.3.4", "    modelVersion: 1.6.0", "    prefLabel: \"Preferred\"", "    altLabels:", "      - \"Alternate\"", "      - \"Autre\"", "    previousVersion: \"https://example.org/fields/previous\"", "    derivedFrom: \"https://example.org/fields/source\"", "    createdOn: \"2026-01-01T01:02:03Z\"", "    createdBy: \"https://example.org/users/creator\"", "    modifiedOn: \"2026-02-01T04:05:06Z\"", "    modifiedBy: \"https://example.org/users/editor\"", "    annotations:", "      \"https://example.org/note\":", "        value: \"Résumé – preserved\"", "      \"https://example.org/terms/reference\":", "        id: \"https://example.org/reference\"" ]
     },
     "elementCompactYaml" : {
-      "keep" : [ 7, 5 ],
+      "keep" : [ 7, 4 ],
       "lines" : [ "    language: \"fr\"", "    name: \"Field\"", "    description: \"Field help\"", "    identifier: \"ID-42\"", "    prefLabel: \"Preferred\"", "    altLabels:", "      - \"Alternate\"", "      - \"Autre\"", "    annotations:", "      \"https://example.org/note\":", "        value: \"Résumé – preserved\"", "      \"https://example.org/terms/reference\":", "        id: \"https://example.org/reference\"" ]
     },
     "elementJsonFromYaml" : [ ],
@@ -31701,19 +31625,19 @@
       "lines" : [ ]
     },
     "templateYaml" : {
-      "keep" : [ 22, 0 ],
+      "keep" : [ 21, 0 ],
       "lines" : [ ]
     },
     "templateCompactYaml" : {
-      "keep" : [ 14, 0 ],
+      "keep" : [ 13, 0 ],
       "lines" : [ ]
     },
     "elementYaml" : {
-      "keep" : [ 22, 0 ],
+      "keep" : [ 21, 0 ],
       "lines" : [ ]
     },
     "elementCompactYaml" : {
-      "keep" : [ 14, 0 ],
+      "keep" : [ 13, 0 ],
       "lines" : [ ]
     },
     "elementJsonFromYaml" : [ {
@@ -31795,19 +31719,19 @@
       "lines" : [ "default: \"Example\"" ]
     },
     "templateYaml" : {
-      "keep" : [ 16, 6 ],
+      "keep" : [ 16, 5 ],
       "lines" : [ "    default: \"Example\"" ]
     },
     "templateCompactYaml" : {
-      "keep" : [ 9, 5 ],
+      "keep" : [ 9, 4 ],
       "lines" : [ "    default: \"Example\"" ]
     },
     "elementYaml" : {
-      "keep" : [ 16, 6 ],
+      "keep" : [ 16, 5 ],
       "lines" : [ "    default: \"Example\"" ]
     },
     "elementCompactYaml" : {
-      "keep" : [ 9, 5 ],
+      "keep" : [ 9, 4 ],
       "lines" : [ "    default: \"Example\"" ]
     },
     "elementJsonFromYaml" : [ ],
@@ -31889,19 +31813,19 @@
       "lines" : [ "values:", "  - label: \"First\"", "    selected: true", "  - label: \"Second\"", "    selected: false" ]
     },
     "templateYaml" : {
-      "keep" : [ 16, 6 ],
+      "keep" : [ 16, 5 ],
       "lines" : [ "    values:", "      - label: \"First\"", "        selected: true", "      - label: \"Second\"", "        selected: false" ]
     },
     "templateCompactYaml" : {
-      "keep" : [ 9, 5 ],
+      "keep" : [ 9, 4 ],
       "lines" : [ "    values:", "      - label: \"First\"", "        selected: true", "      - label: \"Second\"", "        selected: false" ]
     },
     "elementYaml" : {
-      "keep" : [ 16, 6 ],
+      "keep" : [ 16, 5 ],
       "lines" : [ "    values:", "      - label: \"First\"", "        selected: true", "      - label: \"Second\"", "        selected: false" ]
     },
     "elementCompactYaml" : {
-      "keep" : [ 9, 5 ],
+      "keep" : [ 9, 4 ],
       "lines" : [ "    values:", "      - label: \"First\"", "        selected: true", "      - label: \"Second\"", "        selected: false" ]
     },
     "elementJsonFromYaml" : [ ],
@@ -31962,19 +31886,19 @@
       "lines" : [ ]
     },
     "templateYaml" : {
-      "keep" : [ 17, 5 ],
+      "keep" : [ 17, 4 ],
       "lines" : [ "      required: true" ]
     },
     "templateCompactYaml" : {
-      "keep" : [ 10, 4 ],
+      "keep" : [ 10, 3 ],
       "lines" : [ "      required: true" ]
     },
     "elementYaml" : {
-      "keep" : [ 17, 5 ],
+      "keep" : [ 17, 4 ],
       "lines" : [ "      required: true" ]
     },
     "elementCompactYaml" : {
-      "keep" : [ 10, 4 ],
+      "keep" : [ 10, 3 ],
       "lines" : [ "      required: true" ]
     },
     "elementJsonFromYaml" : [ ],
@@ -32035,19 +31959,19 @@
       "lines" : [ ]
     },
     "templateYaml" : {
-      "keep" : [ 17, 5 ],
+      "keep" : [ 17, 4 ],
       "lines" : [ "      recommended: true" ]
     },
     "templateCompactYaml" : {
-      "keep" : [ 10, 4 ],
+      "keep" : [ 10, 3 ],
       "lines" : [ "      recommended: true" ]
     },
     "elementYaml" : {
-      "keep" : [ 17, 5 ],
+      "keep" : [ 17, 4 ],
       "lines" : [ "      recommended: true" ]
     },
     "elementCompactYaml" : {
-      "keep" : [ 10, 4 ],
+      "keep" : [ 10, 3 ],
       "lines" : [ "      recommended: true" ]
     },
     "elementJsonFromYaml" : [ ],
@@ -32111,19 +32035,19 @@
       "lines" : [ "hidden: true" ]
     },
     "templateYaml" : {
-      "keep" : [ 17, 5 ],
+      "keep" : [ 17, 4 ],
       "lines" : [ "      hidden: true" ]
     },
     "templateCompactYaml" : {
-      "keep" : [ 10, 4 ],
+      "keep" : [ 10, 3 ],
       "lines" : [ "      hidden: true" ]
     },
     "elementYaml" : {
-      "keep" : [ 17, 5 ],
+      "keep" : [ 17, 4 ],
       "lines" : [ "      hidden: true" ]
     },
     "elementCompactYaml" : {
-      "keep" : [ 10, 4 ],
+      "keep" : [ 10, 3 ],
       "lines" : [ "      hidden: true" ]
     },
     "elementJsonFromYaml" : [ ],
@@ -32187,19 +32111,19 @@
       "lines" : [ "continuePreviousLine: true" ]
     },
     "templateYaml" : {
-      "keep" : [ 20, 2 ],
+      "keep" : [ 20, 1 ],
       "lines" : [ "      continuePreviousLine: true" ]
     },
     "templateCompactYaml" : {
-      "keep" : [ 12, 2 ],
+      "keep" : [ 12, 1 ],
       "lines" : [ "      continuePreviousLine: true" ]
     },
     "elementYaml" : {
-      "keep" : [ 20, 2 ],
+      "keep" : [ 20, 1 ],
       "lines" : [ "      continuePreviousLine: true" ]
     },
     "elementCompactYaml" : {
-      "keep" : [ 12, 2 ],
+      "keep" : [ 12, 1 ],
       "lines" : [ "      continuePreviousLine: true" ]
     },
     "elementJsonFromYaml" : [ ],
@@ -33967,19 +33891,19 @@
       "lines" : [ ]
     },
     "templateYaml" : {
-      "keep" : [ 22, 0 ],
+      "keep" : [ 21, 0 ],
       "lines" : [ ]
     },
     "templateCompactYaml" : {
-      "keep" : [ 14, 0 ],
+      "keep" : [ 13, 0 ],
       "lines" : [ ]
     },
     "elementYaml" : {
-      "keep" : [ 22, 0 ],
+      "keep" : [ 21, 0 ],
       "lines" : [ ]
     },
     "elementCompactYaml" : {
-      "keep" : [ 14, 0 ],
+      "keep" : [ 13, 0 ],
       "lines" : [ ]
     },
     "elementJsonFromYaml" : [ ],
@@ -34043,19 +33967,19 @@
       "lines" : [ "identifier: \"ID-42\"" ]
     },
     "templateYaml" : {
-      "keep" : [ 12, 10 ],
+      "keep" : [ 12, 9 ],
       "lines" : [ "    identifier: \"ID-42\"" ]
     },
     "templateCompactYaml" : {
-      "keep" : [ 9, 5 ],
+      "keep" : [ 9, 4 ],
       "lines" : [ "    identifier: \"ID-42\"" ]
     },
     "elementYaml" : {
-      "keep" : [ 12, 10 ],
+      "keep" : [ 12, 9 ],
       "lines" : [ "    identifier: \"ID-42\"" ]
     },
     "elementCompactYaml" : {
-      "keep" : [ 9, 5 ],
+      "keep" : [ 9, 4 ],
       "lines" : [ "    identifier: \"ID-42\"" ]
     },
     "elementJsonFromYaml" : [ ],
@@ -34119,19 +34043,19 @@
       "lines" : [ "language: \"fr\"" ]
     },
     "templateYaml" : {
-      "keep" : [ 10, 12 ],
+      "keep" : [ 10, 11 ],
       "lines" : [ "    language: \"fr\"" ]
     },
     "templateCompactYaml" : {
-      "keep" : [ 7, 7 ],
+      "keep" : [ 7, 6 ],
       "lines" : [ "    language: \"fr\"" ]
     },
     "elementYaml" : {
-      "keep" : [ 10, 12 ],
+      "keep" : [ 10, 11 ],
       "lines" : [ "    language: \"fr\"" ]
     },
     "elementCompactYaml" : {
-      "keep" : [ 7, 7 ],
+      "keep" : [ 7, 6 ],
       "lines" : [ "    language: \"fr\"" ]
     },
     "elementJsonFromYaml" : [ ],
@@ -34225,19 +34149,19 @@
       "lines" : [ "annotations:", "  \"https://example.org/note\":", "    value: \"Résumé – preserved\"", "  \"https://example.org/terms/reference\":", "    id: \"https://example.org/reference\"" ]
     },
     "templateYaml" : {
-      "keep" : [ 16, 6 ],
+      "keep" : [ 16, 5 ],
       "lines" : [ "    annotations:", "      \"https://example.org/note\":", "        value: \"Résumé – preserved\"", "      \"https://example.org/terms/reference\":", "        id: \"https://example.org/reference\"" ]
     },
     "templateCompactYaml" : {
-      "keep" : [ 9, 5 ],
+      "keep" : [ 9, 4 ],
       "lines" : [ "    annotations:", "      \"https://example.org/note\":", "        value: \"Résumé – preserved\"", "      \"https://example.org/terms/reference\":", "        id: \"https://example.org/reference\"" ]
     },
     "elementYaml" : {
-      "keep" : [ 16, 6 ],
+      "keep" : [ 16, 5 ],
       "lines" : [ "    annotations:", "      \"https://example.org/note\":", "        value: \"Résumé – preserved\"", "      \"https://example.org/terms/reference\":", "        id: \"https://example.org/reference\"" ]
     },
     "elementCompactYaml" : {
-      "keep" : [ 9, 5 ],
+      "keep" : [ 9, 4 ],
       "lines" : [ "    annotations:", "      \"https://example.org/note\":", "        value: \"Résumé – preserved\"", "      \"https://example.org/terms/reference\":", "        id: \"https://example.org/reference\"" ]
     },
     "elementJsonFromYaml" : [ ],
@@ -34310,19 +34234,19 @@
       "lines" : [ "prefLabel: \"Preferred\"", "altLabels:", "  - \"Alternate\"", "  - \"Autre\"" ]
     },
     "templateYaml" : {
-      "keep" : [ 16, 6 ],
+      "keep" : [ 16, 5 ],
       "lines" : [ "    prefLabel: \"Preferred\"", "    altLabels:", "      - \"Alternate\"", "      - \"Autre\"" ]
     },
     "templateCompactYaml" : {
-      "keep" : [ 9, 5 ],
+      "keep" : [ 9, 4 ],
       "lines" : [ "    prefLabel: \"Preferred\"", "    altLabels:", "      - \"Alternate\"", "      - \"Autre\"" ]
     },
     "elementYaml" : {
-      "keep" : [ 16, 6 ],
+      "keep" : [ 16, 5 ],
       "lines" : [ "    prefLabel: \"Preferred\"", "    altLabels:", "      - \"Alternate\"", "      - \"Autre\"" ]
     },
     "elementCompactYaml" : {
-      "keep" : [ 9, 5 ],
+      "keep" : [ 9, 4 ],
       "lines" : [ "    prefLabel: \"Preferred\"", "    altLabels:", "      - \"Alternate\"", "      - \"Autre\"" ]
     },
     "elementJsonFromYaml" : [ ],
@@ -34386,19 +34310,19 @@
       "lines" : [ ]
     },
     "templateYaml" : {
-      "keep" : [ 14, 7 ],
+      "keep" : [ 14, 6 ],
       "lines" : [ "    version: 2.3.4" ]
     },
     "templateCompactYaml" : {
-      "keep" : [ 14, 0 ],
+      "keep" : [ 13, 0 ],
       "lines" : [ ]
     },
     "elementYaml" : {
-      "keep" : [ 14, 7 ],
+      "keep" : [ 14, 6 ],
       "lines" : [ "    version: 2.3.4" ]
     },
     "elementCompactYaml" : {
-      "keep" : [ 14, 0 ],
+      "keep" : [ 13, 0 ],
       "lines" : [ ]
     },
     "elementJsonFromYaml" : [ ],
@@ -34474,19 +34398,19 @@
       "lines" : [ ]
     },
     "templateYaml" : {
-      "keep" : [ 13, 7 ],
+      "keep" : [ 13, 6 ],
       "lines" : [ "    status: published", "    version: 2.3.4" ]
     },
     "templateCompactYaml" : {
-      "keep" : [ 14, 0 ],
+      "keep" : [ 13, 0 ],
       "lines" : [ ]
     },
     "elementYaml" : {
-      "keep" : [ 13, 7 ],
+      "keep" : [ 13, 6 ],
       "lines" : [ "    status: published", "    version: 2.3.4" ]
     },
     "elementCompactYaml" : {
-      "keep" : [ 14, 0 ],
+      "keep" : [ 13, 0 ],
       "lines" : [ ]
     },
     "elementJsonFromYaml" : [ ],
@@ -34556,19 +34480,19 @@
       "lines" : [ ]
     },
     "templateYaml" : {
-      "keep" : [ 16, 6 ],
+      "keep" : [ 16, 5 ],
       "lines" : [ "    derivedFrom: \"https://example.org/fields/source\"" ]
     },
     "templateCompactYaml" : {
-      "keep" : [ 14, 0 ],
+      "keep" : [ 13, 0 ],
       "lines" : [ ]
     },
     "elementYaml" : {
-      "keep" : [ 16, 6 ],
+      "keep" : [ 16, 5 ],
       "lines" : [ "    derivedFrom: \"https://example.org/fields/source\"" ]
     },
     "elementCompactYaml" : {
-      "keep" : [ 14, 0 ],
+      "keep" : [ 13, 0 ],
       "lines" : [ ]
     },
     "elementJsonFromYaml" : [ ],
@@ -34641,19 +34565,19 @@
       "lines" : [ ]
     },
     "templateYaml" : {
-      "keep" : [ 16, 6 ],
+      "keep" : [ 16, 5 ],
       "lines" : [ "    previousVersion: \"https://example.org/fields/previous\"" ]
     },
     "templateCompactYaml" : {
-      "keep" : [ 14, 0 ],
+      "keep" : [ 13, 0 ],
       "lines" : [ ]
     },
     "elementYaml" : {
-      "keep" : [ 16, 6 ],
+      "keep" : [ 16, 5 ],
       "lines" : [ "    previousVersion: \"https://example.org/fields/previous\"" ]
     },
     "elementCompactYaml" : {
-      "keep" : [ 14, 0 ],
+      "keep" : [ 13, 0 ],
       "lines" : [ ]
     },
     "elementJsonFromYaml" : [ ],
@@ -34753,19 +34677,19 @@
       "lines" : [ ]
     },
     "templateYaml" : {
-      "keep" : [ 16, 6 ],
+      "keep" : [ 16, 5 ],
       "lines" : [ "    createdOn: \"2026-01-01T01:02:03Z\"", "    createdBy: \"https://example.org/users/creator\"", "    modifiedOn: \"2026-02-01T04:05:06Z\"", "    modifiedBy: \"https://example.org/users/editor\"" ]
     },
     "templateCompactYaml" : {
-      "keep" : [ 14, 0 ],
+      "keep" : [ 13, 0 ],
       "lines" : [ ]
     },
     "elementYaml" : {
-      "keep" : [ 16, 6 ],
+      "keep" : [ 16, 5 ],
       "lines" : [ "    createdOn: \"2026-01-01T01:02:03Z\"", "    createdBy: \"https://example.org/users/creator\"", "    modifiedOn: \"2026-02-01T04:05:06Z\"", "    modifiedBy: \"https://example.org/users/editor\"" ]
     },
     "elementCompactYaml" : {
-      "keep" : [ 14, 0 ],
+      "keep" : [ 13, 0 ],
       "lines" : [ ]
     },
     "elementJsonFromYaml" : [ ],
@@ -34994,19 +34918,19 @@
       "lines" : [ "language: \"fr\"", "name: \"Field\"", "description: \"Field help\"", "identifier: \"ID-42\"", "id: \"https://example.org/fields/field\"", "prefLabel: \"Preferred\"", "altLabels:", "  - \"Alternate\"", "  - \"Autre\"", "annotations:", "  \"https://example.org/note\":", "    value: \"Résumé – preserved\"", "  \"https://example.org/terms/reference\":", "    id: \"https://example.org/reference\"" ]
     },
     "templateYaml" : {
-      "keep" : [ 10, 6 ],
+      "keep" : [ 10, 5 ],
       "lines" : [ "    language: \"fr\"", "    name: \"Field\"", "    description: \"Field help\"", "    identifier: \"ID-42\"", "    id: \"https://example.org/fields/field\"", "    status: draft", "    version: 2.3.4", "    modelVersion: 1.6.0", "    prefLabel: \"Preferred\"", "    altLabels:", "      - \"Alternate\"", "      - \"Autre\"", "    previousVersion: \"https://example.org/fields/previous\"", "    derivedFrom: \"https://example.org/fields/source\"", "    createdOn: \"2026-01-01T01:02:03Z\"", "    createdBy: \"https://example.org/users/creator\"", "    modifiedOn: \"2026-02-01T04:05:06Z\"", "    modifiedBy: \"https://example.org/users/editor\"", "    annotations:", "      \"https://example.org/note\":", "        value: \"Résumé – preserved\"", "      \"https://example.org/terms/reference\":", "        id: \"https://example.org/reference\"" ]
     },
     "templateCompactYaml" : {
-      "keep" : [ 7, 5 ],
+      "keep" : [ 7, 4 ],
       "lines" : [ "    language: \"fr\"", "    name: \"Field\"", "    description: \"Field help\"", "    identifier: \"ID-42\"", "    prefLabel: \"Preferred\"", "    altLabels:", "      - \"Alternate\"", "      - \"Autre\"", "    annotations:", "      \"https://example.org/note\":", "        value: \"Résumé – preserved\"", "      \"https://example.org/terms/reference\":", "        id: \"https://example.org/reference\"" ]
     },
     "elementYaml" : {
-      "keep" : [ 10, 6 ],
+      "keep" : [ 10, 5 ],
       "lines" : [ "    language: \"fr\"", "    name: \"Field\"", "    description: \"Field help\"", "    identifier: \"ID-42\"", "    id: \"https://example.org/fields/field\"", "    status: draft", "    version: 2.3.4", "    modelVersion: 1.6.0", "    prefLabel: \"Preferred\"", "    altLabels:", "      - \"Alternate\"", "      - \"Autre\"", "    previousVersion: \"https://example.org/fields/previous\"", "    derivedFrom: \"https://example.org/fields/source\"", "    createdOn: \"2026-01-01T01:02:03Z\"", "    createdBy: \"https://example.org/users/creator\"", "    modifiedOn: \"2026-02-01T04:05:06Z\"", "    modifiedBy: \"https://example.org/users/editor\"", "    annotations:", "      \"https://example.org/note\":", "        value: \"Résumé – preserved\"", "      \"https://example.org/terms/reference\":", "        id: \"https://example.org/reference\"" ]
     },
     "elementCompactYaml" : {
-      "keep" : [ 7, 5 ],
+      "keep" : [ 7, 4 ],
       "lines" : [ "    language: \"fr\"", "    name: \"Field\"", "    description: \"Field help\"", "    identifier: \"ID-42\"", "    prefLabel: \"Preferred\"", "    altLabels:", "      - \"Alternate\"", "      - \"Autre\"", "    annotations:", "      \"https://example.org/note\":", "        value: \"Résumé – preserved\"", "      \"https://example.org/terms/reference\":", "        id: \"https://example.org/reference\"" ]
     },
     "elementJsonFromYaml" : [ ],
@@ -35127,19 +35051,19 @@
       "lines" : [ ]
     },
     "templateYaml" : {
-      "keep" : [ 22, 0 ],
+      "keep" : [ 21, 0 ],
       "lines" : [ ]
     },
     "templateCompactYaml" : {
-      "keep" : [ 14, 0 ],
+      "keep" : [ 13, 0 ],
       "lines" : [ ]
     },
     "elementYaml" : {
-      "keep" : [ 22, 0 ],
+      "keep" : [ 21, 0 ],
       "lines" : [ ]
     },
     "elementCompactYaml" : {
-      "keep" : [ 14, 0 ],
+      "keep" : [ 13, 0 ],
       "lines" : [ ]
     },
     "elementJsonFromYaml" : [ {
@@ -35221,19 +35145,19 @@
       "lines" : [ "default: \"Example\"" ]
     },
     "templateYaml" : {
-      "keep" : [ 16, 6 ],
+      "keep" : [ 16, 5 ],
       "lines" : [ "    default: \"Example\"" ]
     },
     "templateCompactYaml" : {
-      "keep" : [ 9, 5 ],
+      "keep" : [ 9, 4 ],
       "lines" : [ "    default: \"Example\"" ]
     },
     "elementYaml" : {
-      "keep" : [ 16, 6 ],
+      "keep" : [ 16, 5 ],
       "lines" : [ "    default: \"Example\"" ]
     },
     "elementCompactYaml" : {
-      "keep" : [ 9, 5 ],
+      "keep" : [ 9, 4 ],
       "lines" : [ "    default: \"Example\"" ]
     },
     "elementJsonFromYaml" : [ ],
@@ -35315,19 +35239,19 @@
       "lines" : [ "values:", "  - label: \"First\"", "    selected: true", "  - label: \"Second\"", "    selected: false" ]
     },
     "templateYaml" : {
-      "keep" : [ 16, 6 ],
+      "keep" : [ 16, 5 ],
       "lines" : [ "    values:", "      - label: \"First\"", "        selected: true", "      - label: \"Second\"", "        selected: false" ]
     },
     "templateCompactYaml" : {
-      "keep" : [ 9, 5 ],
+      "keep" : [ 9, 4 ],
       "lines" : [ "    values:", "      - label: \"First\"", "        selected: true", "      - label: \"Second\"", "        selected: false" ]
     },
     "elementYaml" : {
-      "keep" : [ 16, 6 ],
+      "keep" : [ 16, 5 ],
       "lines" : [ "    values:", "      - label: \"First\"", "        selected: true", "      - label: \"Second\"", "        selected: false" ]
     },
     "elementCompactYaml" : {
-      "keep" : [ 9, 5 ],
+      "keep" : [ 9, 4 ],
       "lines" : [ "    values:", "      - label: \"First\"", "        selected: true", "      - label: \"Second\"", "        selected: false" ]
     },
     "elementJsonFromYaml" : [ ],
@@ -35388,19 +35312,19 @@
       "lines" : [ ]
     },
     "templateYaml" : {
-      "keep" : [ 17, 5 ],
+      "keep" : [ 17, 4 ],
       "lines" : [ "      required: true" ]
     },
     "templateCompactYaml" : {
-      "keep" : [ 10, 4 ],
+      "keep" : [ 10, 3 ],
       "lines" : [ "      required: true" ]
     },
     "elementYaml" : {
-      "keep" : [ 17, 5 ],
+      "keep" : [ 17, 4 ],
       "lines" : [ "      required: true" ]
     },
     "elementCompactYaml" : {
-      "keep" : [ 10, 4 ],
+      "keep" : [ 10, 3 ],
       "lines" : [ "      required: true" ]
     },
     "elementJsonFromYaml" : [ ],
@@ -35461,19 +35385,19 @@
       "lines" : [ ]
     },
     "templateYaml" : {
-      "keep" : [ 17, 5 ],
+      "keep" : [ 17, 4 ],
       "lines" : [ "      recommended: true" ]
     },
     "templateCompactYaml" : {
-      "keep" : [ 10, 4 ],
+      "keep" : [ 10, 3 ],
       "lines" : [ "      recommended: true" ]
     },
     "elementYaml" : {
-      "keep" : [ 17, 5 ],
+      "keep" : [ 17, 4 ],
       "lines" : [ "      recommended: true" ]
     },
     "elementCompactYaml" : {
-      "keep" : [ 10, 4 ],
+      "keep" : [ 10, 3 ],
       "lines" : [ "      recommended: true" ]
     },
     "elementJsonFromYaml" : [ ],
@@ -35537,19 +35461,19 @@
       "lines" : [ "hidden: true" ]
     },
     "templateYaml" : {
-      "keep" : [ 17, 5 ],
+      "keep" : [ 17, 4 ],
       "lines" : [ "      hidden: true" ]
     },
     "templateCompactYaml" : {
-      "keep" : [ 10, 4 ],
+      "keep" : [ 10, 3 ],
       "lines" : [ "      hidden: true" ]
     },
     "elementYaml" : {
-      "keep" : [ 17, 5 ],
+      "keep" : [ 17, 4 ],
       "lines" : [ "      hidden: true" ]
     },
     "elementCompactYaml" : {
-      "keep" : [ 10, 4 ],
+      "keep" : [ 10, 3 ],
       "lines" : [ "      hidden: true" ]
     },
     "elementJsonFromYaml" : [ ],
@@ -35613,19 +35537,19 @@
       "lines" : [ "continuePreviousLine: true" ]
     },
     "templateYaml" : {
-      "keep" : [ 20, 2 ],
+      "keep" : [ 20, 1 ],
       "lines" : [ "      continuePreviousLine: true" ]
     },
     "templateCompactYaml" : {
-      "keep" : [ 12, 2 ],
+      "keep" : [ 12, 1 ],
       "lines" : [ "      continuePreviousLine: true" ]
     },
     "elementYaml" : {
-      "keep" : [ 20, 2 ],
+      "keep" : [ 20, 1 ],
       "lines" : [ "      continuePreviousLine: true" ]
     },
     "elementCompactYaml" : {
-      "keep" : [ 12, 2 ],
+      "keep" : [ 12, 1 ],
       "lines" : [ "      continuePreviousLine: true" ]
     },
     "elementJsonFromYaml" : [ ],
@@ -35680,19 +35604,19 @@
       "lines" : [ ]
     },
     "templateYaml" : {
-      "keep" : [ 21, 0 ],
+      "keep" : [ 20, 0 ],
       "lines" : [ ]
     },
     "templateCompactYaml" : {
-      "keep" : [ 14, 0 ],
+      "keep" : [ 13, 0 ],
       "lines" : [ ]
     },
     "elementYaml" : {
-      "keep" : [ 21, 0 ],
+      "keep" : [ 20, 0 ],
       "lines" : [ ]
     },
     "elementCompactYaml" : {
-      "keep" : [ 14, 0 ],
+      "keep" : [ 13, 0 ],
       "lines" : [ ]
     },
     "elementJsonFromYaml" : [ ],
@@ -35744,19 +35668,19 @@
       "lines" : [ "identifier: \"ID-42\"" ]
     },
     "templateYaml" : {
-      "keep" : [ 12, 9 ],
+      "keep" : [ 12, 8 ],
       "lines" : [ "    identifier: \"ID-42\"" ]
     },
     "templateCompactYaml" : {
-      "keep" : [ 9, 5 ],
+      "keep" : [ 9, 4 ],
       "lines" : [ "    identifier: \"ID-42\"" ]
     },
     "elementYaml" : {
-      "keep" : [ 12, 9 ],
+      "keep" : [ 12, 8 ],
       "lines" : [ "    identifier: \"ID-42\"" ]
     },
     "elementCompactYaml" : {
-      "keep" : [ 9, 5 ],
+      "keep" : [ 9, 4 ],
       "lines" : [ "    identifier: \"ID-42\"" ]
     },
     "elementJsonFromYaml" : [ ],
@@ -35808,19 +35732,19 @@
       "lines" : [ "language: \"fr\"" ]
     },
     "templateYaml" : {
-      "keep" : [ 10, 11 ],
+      "keep" : [ 10, 10 ],
       "lines" : [ "    language: \"fr\"" ]
     },
     "templateCompactYaml" : {
-      "keep" : [ 7, 7 ],
+      "keep" : [ 7, 6 ],
       "lines" : [ "    language: \"fr\"" ]
     },
     "elementYaml" : {
-      "keep" : [ 10, 11 ],
+      "keep" : [ 10, 10 ],
       "lines" : [ "    language: \"fr\"" ]
     },
     "elementCompactYaml" : {
-      "keep" : [ 7, 7 ],
+      "keep" : [ 7, 6 ],
       "lines" : [ "    language: \"fr\"" ]
     },
     "elementJsonFromYaml" : [ ],
@@ -35902,19 +35826,19 @@
       "lines" : [ "annotations:", "  \"https://example.org/note\":", "    value: \"Résumé – preserved\"", "  \"https://example.org/terms/reference\":", "    id: \"https://example.org/reference\"" ]
     },
     "templateYaml" : {
-      "keep" : [ 16, 5 ],
+      "keep" : [ 16, 4 ],
       "lines" : [ "    annotations:", "      \"https://example.org/note\":", "        value: \"Résumé – preserved\"", "      \"https://example.org/terms/reference\":", "        id: \"https://example.org/reference\"" ]
     },
     "templateCompactYaml" : {
-      "keep" : [ 9, 5 ],
+      "keep" : [ 9, 4 ],
       "lines" : [ "    annotations:", "      \"https://example.org/note\":", "        value: \"Résumé – preserved\"", "      \"https://example.org/terms/reference\":", "        id: \"https://example.org/reference\"" ]
     },
     "elementYaml" : {
-      "keep" : [ 16, 5 ],
+      "keep" : [ 16, 4 ],
       "lines" : [ "    annotations:", "      \"https://example.org/note\":", "        value: \"Résumé – preserved\"", "      \"https://example.org/terms/reference\":", "        id: \"https://example.org/reference\"" ]
     },
     "elementCompactYaml" : {
-      "keep" : [ 9, 5 ],
+      "keep" : [ 9, 4 ],
       "lines" : [ "    annotations:", "      \"https://example.org/note\":", "        value: \"Résumé – preserved\"", "      \"https://example.org/terms/reference\":", "        id: \"https://example.org/reference\"" ]
     },
     "elementJsonFromYaml" : [ ],
@@ -35975,19 +35899,19 @@
       "lines" : [ "prefLabel: \"Preferred\"", "altLabels:", "  - \"Alternate\"", "  - \"Autre\"" ]
     },
     "templateYaml" : {
-      "keep" : [ 16, 5 ],
+      "keep" : [ 16, 4 ],
       "lines" : [ "    prefLabel: \"Preferred\"", "    altLabels:", "      - \"Alternate\"", "      - \"Autre\"" ]
     },
     "templateCompactYaml" : {
-      "keep" : [ 9, 5 ],
+      "keep" : [ 9, 4 ],
       "lines" : [ "    prefLabel: \"Preferred\"", "    altLabels:", "      - \"Alternate\"", "      - \"Autre\"" ]
     },
     "elementYaml" : {
-      "keep" : [ 16, 5 ],
+      "keep" : [ 16, 4 ],
       "lines" : [ "    prefLabel: \"Preferred\"", "    altLabels:", "      - \"Alternate\"", "      - \"Autre\"" ]
     },
     "elementCompactYaml" : {
-      "keep" : [ 9, 5 ],
+      "keep" : [ 9, 4 ],
       "lines" : [ "    prefLabel: \"Preferred\"", "    altLabels:", "      - \"Alternate\"", "      - \"Autre\"" ]
     },
     "elementJsonFromYaml" : [ ],
@@ -36039,19 +35963,19 @@
       "lines" : [ ]
     },
     "templateYaml" : {
-      "keep" : [ 14, 6 ],
+      "keep" : [ 14, 5 ],
       "lines" : [ "    version: 2.3.4" ]
     },
     "templateCompactYaml" : {
-      "keep" : [ 14, 0 ],
+      "keep" : [ 13, 0 ],
       "lines" : [ ]
     },
     "elementYaml" : {
-      "keep" : [ 14, 6 ],
+      "keep" : [ 14, 5 ],
       "lines" : [ "    version: 2.3.4" ]
     },
     "elementCompactYaml" : {
-      "keep" : [ 14, 0 ],
+      "keep" : [ 13, 0 ],
       "lines" : [ ]
     },
     "elementJsonFromYaml" : [ ],
@@ -36115,19 +36039,19 @@
       "lines" : [ ]
     },
     "templateYaml" : {
-      "keep" : [ 13, 6 ],
+      "keep" : [ 13, 5 ],
       "lines" : [ "    status: published", "    version: 2.3.4" ]
     },
     "templateCompactYaml" : {
-      "keep" : [ 14, 0 ],
+      "keep" : [ 13, 0 ],
       "lines" : [ ]
     },
     "elementYaml" : {
-      "keep" : [ 13, 6 ],
+      "keep" : [ 13, 5 ],
       "lines" : [ "    status: published", "    version: 2.3.4" ]
     },
     "elementCompactYaml" : {
-      "keep" : [ 14, 0 ],
+      "keep" : [ 13, 0 ],
       "lines" : [ ]
     },
     "elementJsonFromYaml" : [ ],
@@ -36185,19 +36109,19 @@
       "lines" : [ ]
     },
     "templateYaml" : {
-      "keep" : [ 16, 5 ],
+      "keep" : [ 16, 4 ],
       "lines" : [ "    derivedFrom: \"https://example.org/fields/source\"" ]
     },
     "templateCompactYaml" : {
-      "keep" : [ 14, 0 ],
+      "keep" : [ 13, 0 ],
       "lines" : [ ]
     },
     "elementYaml" : {
-      "keep" : [ 16, 5 ],
+      "keep" : [ 16, 4 ],
       "lines" : [ "    derivedFrom: \"https://example.org/fields/source\"" ]
     },
     "elementCompactYaml" : {
-      "keep" : [ 14, 0 ],
+      "keep" : [ 13, 0 ],
       "lines" : [ ]
     },
     "elementJsonFromYaml" : [ ],
@@ -36258,19 +36182,19 @@
       "lines" : [ ]
     },
     "templateYaml" : {
-      "keep" : [ 16, 5 ],
+      "keep" : [ 16, 4 ],
       "lines" : [ "    previousVersion: \"https://example.org/fields/previous\"" ]
     },
     "templateCompactYaml" : {
-      "keep" : [ 14, 0 ],
+      "keep" : [ 13, 0 ],
       "lines" : [ ]
     },
     "elementYaml" : {
-      "keep" : [ 16, 5 ],
+      "keep" : [ 16, 4 ],
       "lines" : [ "    previousVersion: \"https://example.org/fields/previous\"" ]
     },
     "elementCompactYaml" : {
-      "keep" : [ 14, 0 ],
+      "keep" : [ 13, 0 ],
       "lines" : [ ]
     },
     "elementJsonFromYaml" : [ ],
@@ -36358,19 +36282,19 @@
       "lines" : [ ]
     },
     "templateYaml" : {
-      "keep" : [ 16, 5 ],
+      "keep" : [ 16, 4 ],
       "lines" : [ "    createdOn: \"2026-01-01T01:02:03Z\"", "    createdBy: \"https://example.org/users/creator\"", "    modifiedOn: \"2026-02-01T04:05:06Z\"", "    modifiedBy: \"https://example.org/users/editor\"" ]
     },
     "templateCompactYaml" : {
-      "keep" : [ 14, 0 ],
+      "keep" : [ 13, 0 ],
       "lines" : [ ]
     },
     "elementYaml" : {
-      "keep" : [ 16, 5 ],
+      "keep" : [ 16, 4 ],
       "lines" : [ "    createdOn: \"2026-01-01T01:02:03Z\"", "    createdBy: \"https://example.org/users/creator\"", "    modifiedOn: \"2026-02-01T04:05:06Z\"", "    modifiedBy: \"https://example.org/users/editor\"" ]
     },
     "elementCompactYaml" : {
-      "keep" : [ 14, 0 ],
+      "keep" : [ 13, 0 ],
       "lines" : [ ]
     },
     "elementJsonFromYaml" : [ ],
@@ -36587,19 +36511,19 @@
       "lines" : [ "language: \"fr\"", "name: \"Field\"", "description: \"Field help\"", "identifier: \"ID-42\"", "id: \"https://example.org/fields/field\"", "prefLabel: \"Preferred\"", "altLabels:", "  - \"Alternate\"", "  - \"Autre\"", "annotations:", "  \"https://example.org/note\":", "    value: \"Résumé – preserved\"", "  \"https://example.org/terms/reference\":", "    id: \"https://example.org/reference\"" ]
     },
     "templateYaml" : {
-      "keep" : [ 10, 5 ],
+      "keep" : [ 10, 4 ],
       "lines" : [ "    language: \"fr\"", "    name: \"Field\"", "    description: \"Field help\"", "    identifier: \"ID-42\"", "    id: \"https://example.org/fields/field\"", "    status: draft", "    version: 2.3.4", "    modelVersion: 1.6.0", "    prefLabel: \"Preferred\"", "    altLabels:", "      - \"Alternate\"", "      - \"Autre\"", "    previousVersion: \"https://example.org/fields/previous\"", "    derivedFrom: \"https://example.org/fields/source\"", "    createdOn: \"2026-01-01T01:02:03Z\"", "    createdBy: \"https://example.org/users/creator\"", "    modifiedOn: \"2026-02-01T04:05:06Z\"", "    modifiedBy: \"https://example.org/users/editor\"", "    annotations:", "      \"https://example.org/note\":", "        value: \"Résumé – preserved\"", "      \"https://example.org/terms/reference\":", "        id: \"https://example.org/reference\"" ]
     },
     "templateCompactYaml" : {
-      "keep" : [ 7, 5 ],
+      "keep" : [ 7, 4 ],
       "lines" : [ "    language: \"fr\"", "    name: \"Field\"", "    description: \"Field help\"", "    identifier: \"ID-42\"", "    prefLabel: \"Preferred\"", "    altLabels:", "      - \"Alternate\"", "      - \"Autre\"", "    annotations:", "      \"https://example.org/note\":", "        value: \"Résumé – preserved\"", "      \"https://example.org/terms/reference\":", "        id: \"https://example.org/reference\"" ]
     },
     "elementYaml" : {
-      "keep" : [ 10, 5 ],
+      "keep" : [ 10, 4 ],
       "lines" : [ "    language: \"fr\"", "    name: \"Field\"", "    description: \"Field help\"", "    identifier: \"ID-42\"", "    id: \"https://example.org/fields/field\"", "    status: draft", "    version: 2.3.4", "    modelVersion: 1.6.0", "    prefLabel: \"Preferred\"", "    altLabels:", "      - \"Alternate\"", "      - \"Autre\"", "    previousVersion: \"https://example.org/fields/previous\"", "    derivedFrom: \"https://example.org/fields/source\"", "    createdOn: \"2026-01-01T01:02:03Z\"", "    createdBy: \"https://example.org/users/creator\"", "    modifiedOn: \"2026-02-01T04:05:06Z\"", "    modifiedBy: \"https://example.org/users/editor\"", "    annotations:", "      \"https://example.org/note\":", "        value: \"Résumé – preserved\"", "      \"https://example.org/terms/reference\":", "        id: \"https://example.org/reference\"" ]
     },
     "elementCompactYaml" : {
-      "keep" : [ 7, 5 ],
+      "keep" : [ 7, 4 ],
       "lines" : [ "    language: \"fr\"", "    name: \"Field\"", "    description: \"Field help\"", "    identifier: \"ID-42\"", "    prefLabel: \"Preferred\"", "    altLabels:", "      - \"Alternate\"", "      - \"Autre\"", "    annotations:", "      \"https://example.org/note\":", "        value: \"Résumé – preserved\"", "      \"https://example.org/terms/reference\":", "        id: \"https://example.org/reference\"" ]
     },
     "elementJsonFromYaml" : [ ],
@@ -36708,19 +36632,19 @@
       "lines" : [ ]
     },
     "templateYaml" : {
-      "keep" : [ 21, 0 ],
+      "keep" : [ 20, 0 ],
       "lines" : [ ]
     },
     "templateCompactYaml" : {
-      "keep" : [ 14, 0 ],
+      "keep" : [ 13, 0 ],
       "lines" : [ ]
     },
     "elementYaml" : {
-      "keep" : [ 21, 0 ],
+      "keep" : [ 20, 0 ],
       "lines" : [ ]
     },
     "elementCompactYaml" : {
-      "keep" : [ 14, 0 ],
+      "keep" : [ 13, 0 ],
       "lines" : [ ]
     },
     "elementJsonFromYaml" : [ {
@@ -36790,19 +36714,19 @@
       "lines" : [ "hidden: true" ]
     },
     "templateYaml" : {
-      "keep" : [ 17, 4 ],
+      "keep" : [ 17, 3 ],
       "lines" : [ "      hidden: true" ]
     },
     "templateCompactYaml" : {
-      "keep" : [ 10, 4 ],
+      "keep" : [ 10, 3 ],
       "lines" : [ "      hidden: true" ]
     },
     "elementYaml" : {
-      "keep" : [ 17, 4 ],
+      "keep" : [ 17, 3 ],
       "lines" : [ "      hidden: true" ]
     },
     "elementCompactYaml" : {
-      "keep" : [ 10, 4 ],
+      "keep" : [ 10, 3 ],
       "lines" : [ "      hidden: true" ]
     },
     "elementJsonFromYaml" : [ ],
@@ -36854,19 +36778,19 @@
       "lines" : [ "continuePreviousLine: true" ]
     },
     "templateYaml" : {
-      "keep" : [ 19, 2 ],
+      "keep" : [ 19, 1 ],
       "lines" : [ "      continuePreviousLine: true" ]
     },
     "templateCompactYaml" : {
-      "keep" : [ 12, 2 ],
+      "keep" : [ 12, 1 ],
       "lines" : [ "      continuePreviousLine: true" ]
     },
     "elementYaml" : {
-      "keep" : [ 19, 2 ],
+      "keep" : [ 19, 1 ],
       "lines" : [ "      continuePreviousLine: true" ]
     },
     "elementCompactYaml" : {
-      "keep" : [ 12, 2 ],
+      "keep" : [ 12, 1 ],
       "lines" : [ "      continuePreviousLine: true" ]
     },
     "elementJsonFromYaml" : [ ],
@@ -38753,163 +38677,6 @@
       "set" : null
     } ]
   }, {
-    "id" : "controlledTerm/actions",
-    "type" : "controlledTerm",
-    "feature" : "actions",
-    "json" : [ {
-      "at" : [ "_valueConstraints", "ontologies" ],
-      "set" : [ {
-        "acronym" : "DOID",
-        "name" : "Disease Ontology"
-      } ]
-    }, {
-      "at" : [ "_valueConstraints", "actions" ],
-      "set" : [ {
-        "termUri" : "http://purl.obolibrary.org/obo/DOID_530",
-        "source" : "DOID",
-        "type" : "OntologyClass",
-        "action" : "move",
-        "sourceUri" : "https://data.bioontology.org/ontologies/DOID",
-        "to" : 0
-      } ]
-    } ],
-    "templateJson" : [ {
-      "at" : [ "properties", "property-key", "_valueConstraints", "ontologies" ],
-      "set" : [ {
-        "acronym" : "DOID",
-        "name" : "Disease Ontology"
-      } ]
-    }, {
-      "at" : [ "properties", "property-key", "_valueConstraints", "actions" ],
-      "set" : [ {
-        "termUri" : "http://purl.obolibrary.org/obo/DOID_530",
-        "source" : "DOID",
-        "type" : "OntologyClass",
-        "action" : "move",
-        "sourceUri" : "https://data.bioontology.org/ontologies/DOID",
-        "to" : 0
-      } ]
-    } ],
-    "elementJson" : [ {
-      "at" : [ "properties", "property-key", "_valueConstraints", "ontologies" ],
-      "set" : [ {
-        "acronym" : "DOID",
-        "name" : "Disease Ontology"
-      } ]
-    }, {
-      "at" : [ "properties", "property-key", "_valueConstraints", "actions" ],
-      "set" : [ {
-        "termUri" : "http://purl.obolibrary.org/obo/DOID_530",
-        "source" : "DOID",
-        "type" : "OntologyClass",
-        "action" : "move",
-        "sourceUri" : "https://data.bioontology.org/ontologies/DOID",
-        "to" : 0
-      } ]
-    } ],
-    "yaml" : {
-      "keep" : [ 8, 1 ],
-      "lines" : [ "values:", "  - type: ontology", "    vocabulary:", "      acronym: \"DOID\"", "      system: \"bioportal\"", "      name: \"Disease Ontology\"", "actions:", "  - action: move", "    to: 0", "    termIri: \"http://purl.obolibrary.org/obo/DOID_530\"", "    vocabulary:", "      acronym: \"DOID\"", "      system: \"bioportal\"", "      serviceUri: \"https://data.bioontology.org/ontologies/DOID\"" ]
-    },
-    "compactYaml" : {
-      "keep" : [ 5, 1 ],
-      "lines" : [ "values:", "  - type: ontology", "    vocabulary:", "      acronym: \"DOID\"", "      system: \"bioportal\"", "      name: \"Disease Ontology\"", "actions:", "  - action: move", "    to: 0", "    termIri: \"http://purl.obolibrary.org/obo/DOID_530\"", "    vocabulary:", "      acronym: \"DOID\"", "      system: \"bioportal\"", "      serviceUri: \"https://data.bioontology.org/ontologies/DOID\"" ]
-    },
-    "templateYaml" : {
-      "keep" : [ 17, 5 ],
-      "lines" : [ "    values:", "      - type: ontology", "        vocabulary:", "          acronym: \"DOID\"", "          system: \"bioportal\"", "          name: \"Disease Ontology\"", "    actions:", "      - action: move", "        to: 0", "        termIri: \"http://purl.obolibrary.org/obo/DOID_530\"", "        vocabulary:", "          acronym: \"DOID\"", "          system: \"bioportal\"", "          serviceUri: \"https://data.bioontology.org/ontologies/DOID\"" ]
-    },
-    "templateCompactYaml" : {
-      "keep" : [ 10, 4 ],
-      "lines" : [ "    values:", "      - type: ontology", "        vocabulary:", "          acronym: \"DOID\"", "          system: \"bioportal\"", "          name: \"Disease Ontology\"", "    actions:", "      - action: move", "        to: 0", "        termIri: \"http://purl.obolibrary.org/obo/DOID_530\"", "        vocabulary:", "          acronym: \"DOID\"", "          system: \"bioportal\"", "          serviceUri: \"https://data.bioontology.org/ontologies/DOID\"" ]
-    },
-    "elementYaml" : {
-      "keep" : [ 17, 5 ],
-      "lines" : [ "    values:", "      - type: ontology", "        vocabulary:", "          acronym: \"DOID\"", "          system: \"bioportal\"", "          name: \"Disease Ontology\"", "    actions:", "      - action: move", "        to: 0", "        termIri: \"http://purl.obolibrary.org/obo/DOID_530\"", "        vocabulary:", "          acronym: \"DOID\"", "          system: \"bioportal\"", "          serviceUri: \"https://data.bioontology.org/ontologies/DOID\"" ]
-    },
-    "elementCompactYaml" : {
-      "keep" : [ 10, 4 ],
-      "lines" : [ "    values:", "      - type: ontology", "        vocabulary:", "          acronym: \"DOID\"", "          system: \"bioportal\"", "          name: \"Disease Ontology\"", "    actions:", "      - action: move", "        to: 0", "        termIri: \"http://purl.obolibrary.org/obo/DOID_530\"", "        vocabulary:", "          acronym: \"DOID\"", "          system: \"bioportal\"", "          serviceUri: \"https://data.bioontology.org/ontologies/DOID\"" ]
-    },
-    "elementJsonFromYaml" : [ {
-      "at" : [ "properties", "property-key", "_valueConstraints", "ontologies" ],
-      "set" : [ {
-        "acronym" : "DOID",
-        "name" : "Disease Ontology",
-        "sourceSystem" : "bioportal"
-      } ]
-    } ],
-    "templateJsonFromYaml" : [ {
-      "at" : [ "properties", "property-key", "_valueConstraints", "ontologies" ],
-      "set" : [ {
-        "acronym" : "DOID",
-        "name" : "Disease Ontology",
-        "sourceSystem" : "bioportal"
-      } ]
-    } ],
-    "jsonFromCompactYaml" : [ {
-      "at" : [ "_valueConstraints", "ontologies" ],
-      "set" : [ {
-        "acronym" : "DOID",
-        "name" : "Disease Ontology",
-        "sourceSystem" : "bioportal"
-      } ]
-    } ],
-    "jsonFromYaml" : [ {
-      "at" : [ "_valueConstraints", "ontologies" ],
-      "set" : [ {
-        "acronym" : "DOID",
-        "name" : "Disease Ontology",
-        "sourceSystem" : "bioportal"
-      } ]
-    } ],
-    "templateJsonFromCompactYaml" : [ {
-      "at" : [ "properties", "@context", "properties", "property-key" ],
-      "remove" : true
-    }, {
-      "at" : [ "properties", "@context", "required" ],
-      "set" : [ "xsd", "pav", "schema", "oslc", "schema:isBasedOn", "schema:name", "schema:description", "pav:createdOn", "pav:createdBy", "pav:lastUpdatedOn", "oslc:modifiedBy" ]
-    }, {
-      "at" : [ "properties", "property-key", "pav:version" ],
-      "remove" : true
-    }, {
-      "at" : [ "properties", "property-key", "bibo:status" ],
-      "remove" : true
-    }, {
-      "at" : [ "properties", "property-key", "@id" ],
-      "set" : null
-    }, {
-      "at" : [ "properties", "property-key", "_valueConstraints", "ontologies" ],
-      "set" : [ {
-        "acronym" : "DOID",
-        "name" : "Disease Ontology",
-        "sourceSystem" : "bioportal"
-      } ]
-    } ],
-    "elementJsonFromCompactYaml" : [ {
-      "at" : [ "properties", "@context", "required" ],
-      "remove" : true
-    }, {
-      "at" : [ "properties", "@context", "properties", "property-key" ],
-      "remove" : true
-    }, {
-      "at" : [ "properties", "property-key", "pav:version" ],
-      "remove" : true
-    }, {
-      "at" : [ "properties", "property-key", "bibo:status" ],
-      "remove" : true
-    }, {
-      "at" : [ "properties", "property-key", "@id" ],
-      "set" : null
-    }, {
-      "at" : [ "properties", "property-key", "_valueConstraints", "ontologies" ],
-      "set" : [ {
-        "acronym" : "DOID",
-        "name" : "Disease Ontology",
-        "sourceSystem" : "bioportal"
-      } ]
-    } ]
-  }, {
     "id" : "controlledTerm/ontology-version-full",
     "type" : "controlledTerm",
     "feature" : "ontology-version-full",
@@ -40018,82 +39785,6 @@
     "elementCompactYaml" : {
       "keep" : [ 13, 1 ],
       "lines" : [ "      continuePreviousLine: true" ]
-    },
-    "elementJsonFromYaml" : [ ],
-    "templateJsonFromYaml" : [ ],
-    "jsonFromCompactYaml" : [ ],
-    "jsonFromYaml" : [ ],
-    "templateJsonFromCompactYaml" : [ {
-      "at" : [ "properties", "@context", "properties", "property-key" ],
-      "remove" : true
-    }, {
-      "at" : [ "properties", "@context", "required" ],
-      "set" : [ "xsd", "pav", "schema", "oslc", "schema:isBasedOn", "schema:name", "schema:description", "pav:createdOn", "pav:createdBy", "pav:lastUpdatedOn", "oslc:modifiedBy" ]
-    }, {
-      "at" : [ "properties", "property-key", "pav:version" ],
-      "remove" : true
-    }, {
-      "at" : [ "properties", "property-key", "bibo:status" ],
-      "remove" : true
-    }, {
-      "at" : [ "properties", "property-key", "@id" ],
-      "set" : null
-    } ],
-    "elementJsonFromCompactYaml" : [ {
-      "at" : [ "properties", "@context", "required" ],
-      "remove" : true
-    }, {
-      "at" : [ "properties", "@context", "properties", "property-key" ],
-      "remove" : true
-    }, {
-      "at" : [ "properties", "property-key", "pav:version" ],
-      "remove" : true
-    }, {
-      "at" : [ "properties", "property-key", "bibo:status" ],
-      "remove" : true
-    }, {
-      "at" : [ "properties", "property-key", "@id" ],
-      "set" : null
-    } ]
-  }, {
-    "id" : "controlledTerm/valueRecommendation",
-    "type" : "controlledTerm",
-    "feature" : "valueRecommendation",
-    "json" : [ {
-      "at" : [ "_ui", "valueRecommendationEnabled" ],
-      "set" : true
-    } ],
-    "templateJson" : [ {
-      "at" : [ "properties", "property-key", "_ui", "valueRecommendationEnabled" ],
-      "set" : true
-    } ],
-    "elementJson" : [ {
-      "at" : [ "properties", "property-key", "_ui", "valueRecommendationEnabled" ],
-      "set" : true
-    } ],
-    "yaml" : {
-      "keep" : [ 8, 1 ],
-      "lines" : [ "valueRecommendation: true" ]
-    },
-    "compactYaml" : {
-      "keep" : [ 5, 1 ],
-      "lines" : [ "valueRecommendation: true" ]
-    },
-    "templateYaml" : {
-      "keep" : [ 21, 1 ],
-      "lines" : [ "      valueRecommendation: true" ]
-    },
-    "templateCompactYaml" : {
-      "keep" : [ 13, 1 ],
-      "lines" : [ "      valueRecommendation: true" ]
-    },
-    "elementYaml" : {
-      "keep" : [ 21, 1 ],
-      "lines" : [ "      valueRecommendation: true" ]
-    },
-    "elementCompactYaml" : {
-      "keep" : [ 13, 1 ],
-      "lines" : [ "      valueRecommendation: true" ]
     },
     "elementJsonFromYaml" : [ ],
     "templateJsonFromYaml" : [ ],
@@ -63105,10 +62796,10 @@
       "additionalProperties" : false,
       "$schema" : "http://json-schema.org/draft-04/schema#"
     },
-    "yaml" : "type: text-field\nname: \"Field\"\ndescription: \"Field help\"\nidentifier: \"ID-42\"\nconstraint:\n  id: \"https://repo.metadatacenter.org/value-constraints/10000000-0000-4000-8000-000000000001\"\n  version: 1.2.2\nid: \"https://example.org/fields/field\"\nstatus: draft\nversion: 0.0.1\nmodelVersion: 1.7.0\n",
-    "templateYaml" : "type: template\nname: \"Matrix\"\ndescription: \"Matrix template\"\nid: \"https://example.org/templates/matrix\"\nstatus: draft\nversion: 0.0.1\nmodelVersion: 1.7.0\nchildren:\n  - key: \"property-key\"\n    type: text-field\n    name: \"Field\"\n    description: \"Field help\"\n    identifier: \"ID-42\"\n    constraint:\n      id: \"https://repo.metadatacenter.org/value-constraints/10000000-0000-4000-8000-000000000001\"\n      version: 1.2.2\n    id: \"https://example.org/fields/field\"\n    status: draft\n    version: 0.0.1\n    modelVersion: 1.7.0\n    configuration:\n      propertyIri: \"https://example.org/properties/property-key\"\n      overrideLabel: \"Display label\"\n      overrideDescription: \"Display description\"\n",
-    "elementYaml" : "type: element\nname: \"Matrix element\"\ndescription: \"Matrix element\"\nid: \"https://example.org/template-elements/matrix\"\nstatus: draft\nversion: 0.0.1\nmodelVersion: 1.7.0\nchildren:\n  - key: \"property-key\"\n    type: text-field\n    name: \"Field\"\n    description: \"Field help\"\n    identifier: \"ID-42\"\n    constraint:\n      id: \"https://repo.metadatacenter.org/value-constraints/10000000-0000-4000-8000-000000000001\"\n      version: 1.2.2\n    id: \"https://example.org/fields/field\"\n    status: draft\n    version: 0.0.1\n    modelVersion: 1.7.0\n    configuration:\n      propertyIri: \"https://example.org/properties/property-key\"\n      overrideLabel: \"Display label\"\n      overrideDescription: \"Display description\"\n",
-    "compactYaml" : "type: text-field\nname: \"Field\"\ndescription: \"Field help\"\nidentifier: \"ID-42\"\nconstraint:\n  id: \"https://repo.metadatacenter.org/value-constraints/10000000-0000-4000-8000-000000000001\"\n  version: 1.2.2\nid: \"https://example.org/fields/field\"\n",
+    "yaml" : "type: text-field\nname: \"Field\"\ndescription: \"Field help\"\nidentifier: \"ID-42\"\nid: \"https://example.org/fields/field\"\nstatus: draft\nversion: 0.0.1\nmodelVersion: 1.7.0\nconstraint:\n  id: \"https://repo.metadatacenter.org/value-constraints/10000000-0000-4000-8000-000000000001\"\n  version: 1.2.2\n",
+    "templateYaml" : "type: template\nname: \"Matrix\"\ndescription: \"Matrix template\"\nid: \"https://example.org/templates/matrix\"\nstatus: draft\nversion: 0.0.1\nmodelVersion: 1.7.0\nchildren:\n  - key: \"property-key\"\n    type: text-field\n    name: \"Field\"\n    description: \"Field help\"\n    identifier: \"ID-42\"\n    id: \"https://example.org/fields/field\"\n    status: draft\n    version: 0.0.1\n    modelVersion: 1.7.0\n    constraint:\n      id: \"https://repo.metadatacenter.org/value-constraints/10000000-0000-4000-8000-000000000001\"\n      version: 1.2.2\n    configuration:\n      propertyIri: \"https://example.org/properties/property-key\"\n      overrideLabel: \"Display label\"\n      overrideDescription: \"Display description\"\n",
+    "elementYaml" : "type: element\nname: \"Matrix element\"\ndescription: \"Matrix element\"\nid: \"https://example.org/template-elements/matrix\"\nstatus: draft\nversion: 0.0.1\nmodelVersion: 1.7.0\nchildren:\n  - key: \"property-key\"\n    type: text-field\n    name: \"Field\"\n    description: \"Field help\"\n    identifier: \"ID-42\"\n    id: \"https://example.org/fields/field\"\n    status: draft\n    version: 0.0.1\n    modelVersion: 1.7.0\n    constraint:\n      id: \"https://repo.metadatacenter.org/value-constraints/10000000-0000-4000-8000-000000000001\"\n      version: 1.2.2\n    configuration:\n      propertyIri: \"https://example.org/properties/property-key\"\n      overrideLabel: \"Display label\"\n      overrideDescription: \"Display description\"\n",
+    "compactYaml" : "type: text-field\nname: \"Field\"\ndescription: \"Field help\"\nidentifier: \"ID-42\"\nid: \"https://example.org/fields/field\"\nconstraint:\n  id: \"https://repo.metadatacenter.org/value-constraints/10000000-0000-4000-8000-000000000001\"\n  version: 1.2.2\n",
     "templateCompactYaml" : "type: template\nname: \"Matrix\"\ndescription: \"Matrix template\"\nid: \"https://example.org/templates/matrix\"\nchildren:\n  - key: \"property-key\"\n    type: text-field\n    name: \"Field\"\n    description: \"Field help\"\n    identifier: \"ID-42\"\n    constraint:\n      id: \"https://repo.metadatacenter.org/value-constraints/10000000-0000-4000-8000-000000000001\"\n      version: 1.2.2\n    configuration:\n      overrideLabel: \"Display label\"\n      overrideDescription: \"Display description\"\n",
     "elementCompactYaml" : "type: element\nname: \"Matrix element\"\ndescription: \"Matrix element\"\nid: \"https://example.org/template-elements/matrix\"\nchildren:\n  - key: \"property-key\"\n    type: text-field\n    name: \"Field\"\n    description: \"Field help\"\n    identifier: \"ID-42\"\n    constraint:\n      id: \"https://repo.metadatacenter.org/value-constraints/10000000-0000-4000-8000-000000000001\"\n      version: 1.2.2\n    configuration:\n      overrideLabel: \"Display label\"\n      overrideDescription: \"Display description\"\n"
   } ],
@@ -63867,8 +63558,8 @@
     "id" : "text/default-empty-json",
     "type" : "text",
     "feature" : "default-empty-json",
-    "against" : "text/baseline",
-    "refused" : false,
+    "against" : "text/default",
+    "refused" : true,
     "json" : [ {
       "at" : [ "_valueConstraints", "defaultValue" ],
       "set" : ""
@@ -63887,8 +63578,8 @@
     "id" : "temporal/default-empty-json",
     "type" : "temporal",
     "feature" : "default-empty-json",
-    "against" : "temporal/baseline",
-    "refused" : false,
+    "against" : "temporal/default",
+    "refused" : true,
     "json" : [ {
       "at" : [ "_valueConstraints", "defaultValue" ],
       "set" : ""
@@ -64133,20 +63824,6 @@
       "lines" : [ "continuePreviousLine: \"true\"" ]
     }
   }, {
-    "id" : "text/valueRecommendation-text",
-    "type" : "text",
-    "feature" : "valueRecommendation-text",
-    "against" : "text/valueRecommendation",
-    "refused" : true,
-    "json" : [ {
-      "at" : [ "_ui", "valueRecommendationEnabled" ],
-      "set" : "true"
-    } ],
-    "yaml" : {
-      "keep" : [ 7, 1 ],
-      "lines" : [ "valueRecommendation: \"true\"" ]
-    }
-  }, {
     "id" : "text/required-text",
     "type" : "text",
     "feature" : "required-text",
@@ -64255,11 +63932,91 @@
       "lines" : [ "    selected: \"true\"" ]
     }
   }, {
+    "id" : "text/valueRecommendation-json",
+    "type" : "text",
+    "feature" : "valueRecommendation-json",
+    "against" : "text/baseline",
+    "refused" : true,
+    "json" : [ {
+      "at" : [ "_ui", "valueRecommendationEnabled" ],
+      "set" : true
+    } ]
+  }, {
+    "id" : "text/valueRecommendation-yaml",
+    "type" : "text",
+    "feature" : "valueRecommendation-yaml",
+    "against" : "text/baseline",
+    "refused" : true,
+    "yaml" : {
+      "keep" : [ 2, 6 ],
+      "lines" : [ "valueRecommendation: true" ]
+    }
+  }, {
+    "id" : "text/template-child-valueRecommendation-json",
+    "type" : "text",
+    "feature" : "template-child-valueRecommendation-json",
+    "against" : "text/baseline",
+    "refused" : true,
+    "templateJson" : [ {
+      "at" : [ "properties", "property-key", "_ui", "valueRecommendationEnabled" ],
+      "set" : true
+    } ]
+  }, {
+    "id" : "text/template-child-valueRecommendation-yaml",
+    "type" : "text",
+    "feature" : "template-child-valueRecommendation-yaml",
+    "against" : "text/baseline",
+    "refused" : true,
+    "templateYaml" : {
+      "keep" : [ 20, 1 ],
+      "lines" : [ "      valueRecommendation: true" ]
+    }
+  }, {
+    "id" : "controlledTerm/valueRecommendation-json",
+    "type" : "controlledTerm",
+    "feature" : "valueRecommendation-json",
+    "against" : "controlledTerm/baseline",
+    "refused" : true,
+    "json" : [ {
+      "at" : [ "_ui", "valueRecommendationEnabled" ],
+      "set" : true
+    } ]
+  }, {
+    "id" : "controlledTerm/valueRecommendation-yaml",
+    "type" : "controlledTerm",
+    "feature" : "valueRecommendation-yaml",
+    "against" : "controlledTerm/baseline",
+    "refused" : true,
+    "yaml" : {
+      "keep" : [ 2, 7 ],
+      "lines" : [ "valueRecommendation: true" ]
+    }
+  }, {
+    "id" : "controlledTerm/template-child-valueRecommendation-json",
+    "type" : "controlledTerm",
+    "feature" : "template-child-valueRecommendation-json",
+    "against" : "controlledTerm/baseline",
+    "refused" : true,
+    "templateJson" : [ {
+      "at" : [ "properties", "property-key", "_ui", "valueRecommendationEnabled" ],
+      "set" : true
+    } ]
+  }, {
+    "id" : "controlledTerm/template-child-valueRecommendation-yaml",
+    "type" : "controlledTerm",
+    "feature" : "template-child-valueRecommendation-yaml",
+    "against" : "controlledTerm/baseline",
+    "refused" : true,
+    "templateYaml" : {
+      "keep" : [ 21, 1 ],
+      "lines" : [ "      valueRecommendation: true" ]
+    }
+  }, {
     "id" : "textarea/valueRecommendation-json",
     "type" : "textarea",
     "feature" : "valueRecommendation-json",
     "against" : "textarea/baseline",
-    "refused" : false,
+    "refused" : true,
     "json" : [ {
       "at" : [ "_ui", "valueRecommendationEnabled" ],
       "set" : true
@@ -64279,7 +64036,7 @@
     "type" : "textarea",
     "feature" : "template-child-valueRecommendation-json",
     "against" : "textarea/baseline",
-    "refused" : false,
+    "refused" : true,
     "templateJson" : [ {
       "at" : [ "properties", "property-key", "_ui", "valueRecommendationEnabled" ],
       "set" : true
@@ -64299,7 +64056,7 @@
     "type" : "phone",
     "feature" : "valueRecommendation-json",
     "against" : "phone/baseline",
-    "refused" : false,
+    "refused" : true,
     "json" : [ {
       "at" : [ "_ui", "valueRecommendationEnabled" ],
       "set" : true
@@ -64319,7 +64076,7 @@
     "type" : "phone",
     "feature" : "template-child-valueRecommendation-json",
     "against" : "phone/baseline",
-    "refused" : false,
+    "refused" : true,
     "templateJson" : [ {
       "at" : [ "properties", "property-key", "_ui", "valueRecommendationEnabled" ],
       "set" : true
@@ -64339,7 +64096,7 @@
     "type" : "email",
     "feature" : "valueRecommendation-json",
     "against" : "email/baseline",
-    "refused" : false,
+    "refused" : true,
     "json" : [ {
       "at" : [ "_ui", "valueRecommendationEnabled" ],
       "set" : true
@@ -64359,7 +64116,7 @@
     "type" : "email",
     "feature" : "template-child-valueRecommendation-json",
     "against" : "email/baseline",
-    "refused" : false,
+    "refused" : true,
     "templateJson" : [ {
       "at" : [ "properties", "property-key", "_ui", "valueRecommendationEnabled" ],
       "set" : true
@@ -64379,7 +64136,7 @@
     "type" : "numeric",
     "feature" : "valueRecommendation-json",
     "against" : "numeric/baseline",
-    "refused" : false,
+    "refused" : true,
     "json" : [ {
       "at" : [ "_ui", "valueRecommendationEnabled" ],
       "set" : true
@@ -64399,7 +64156,7 @@
     "type" : "numeric",
     "feature" : "template-child-valueRecommendation-json",
     "against" : "numeric/baseline",
-    "refused" : false,
+    "refused" : true,
     "templateJson" : [ {
       "at" : [ "properties", "property-key", "_ui", "valueRecommendationEnabled" ],
       "set" : true
@@ -64419,7 +64176,7 @@
     "type" : "temporal",
     "feature" : "valueRecommendation-json",
     "against" : "temporal/baseline",
-    "refused" : false,
+    "refused" : true,
     "json" : [ {
       "at" : [ "_ui", "valueRecommendationEnabled" ],
       "set" : true
@@ -64439,7 +64196,7 @@
     "type" : "temporal",
     "feature" : "template-child-valueRecommendation-json",
     "against" : "temporal/baseline",
-    "refused" : false,
+    "refused" : true,
     "templateJson" : [ {
       "at" : [ "properties", "property-key", "_ui", "valueRecommendationEnabled" ],
       "set" : true
@@ -64459,7 +64216,7 @@
     "type" : "duration",
     "feature" : "valueRecommendation-json",
     "against" : "duration/baseline",
-    "refused" : false,
+    "refused" : true,
     "json" : [ {
       "at" : [ "_ui", "valueRecommendationEnabled" ],
       "set" : true
@@ -64479,7 +64236,7 @@
     "type" : "duration",
     "feature" : "template-child-valueRecommendation-json",
     "against" : "duration/baseline",
-    "refused" : false,
+    "refused" : true,
     "templateJson" : [ {
       "at" : [ "properties", "property-key", "_ui", "valueRecommendationEnabled" ],
       "set" : true
@@ -64499,7 +64256,7 @@
     "type" : "boolean",
     "feature" : "valueRecommendation-json",
     "against" : "boolean/baseline",
-    "refused" : false,
+    "refused" : true,
     "json" : [ {
       "at" : [ "_ui", "valueRecommendationEnabled" ],
       "set" : true
@@ -64519,7 +64276,7 @@
     "type" : "boolean",
     "feature" : "template-child-valueRecommendation-json",
     "against" : "boolean/baseline",
-    "refused" : false,
+    "refused" : true,
     "templateJson" : [ {
       "at" : [ "properties", "property-key", "_ui", "valueRecommendationEnabled" ],
       "set" : true
@@ -64539,7 +64296,7 @@
     "type" : "radio",
     "feature" : "valueRecommendation-json",
     "against" : "radio/baseline",
-    "refused" : false,
+    "refused" : true,
     "json" : [ {
       "at" : [ "_ui", "valueRecommendationEnabled" ],
       "set" : true
@@ -64559,7 +64316,7 @@
     "type" : "radio",
     "feature" : "template-child-valueRecommendation-json",
     "against" : "radio/baseline",
-    "refused" : false,
+    "refused" : true,
     "templateJson" : [ {
       "at" : [ "properties", "property-key", "_ui", "valueRecommendationEnabled" ],
       "set" : true
@@ -64579,7 +64336,7 @@
     "type" : "checkbox",
     "feature" : "valueRecommendation-json",
     "against" : "checkbox/baseline",
-    "refused" : false,
+    "refused" : true,
     "json" : [ {
       "at" : [ "_ui", "valueRecommendationEnabled" ],
       "set" : true
@@ -64599,7 +64356,7 @@
     "type" : "checkbox",
     "feature" : "template-child-valueRecommendation-json",
     "against" : "checkbox/baseline",
-    "refused" : false,
+    "refused" : true,
     "templateJson" : [ {
       "at" : [ "properties", "property-key", "items", "_ui", "valueRecommendationEnabled" ],
       "set" : true
@@ -64611,7 +64368,7 @@
     "against" : "checkbox/baseline",
     "refused" : true,
     "templateYaml" : {
-      "keep" : [ 20, 2 ],
+      "keep" : [ 20, 1 ],
       "lines" : [ "      valueRecommendation: true" ]
     }
   }, {
@@ -64619,7 +64376,7 @@
     "type" : "singleList",
     "feature" : "valueRecommendation-json",
     "against" : "singleList/baseline",
-    "refused" : false,
+    "refused" : true,
     "json" : [ {
       "at" : [ "_ui", "valueRecommendationEnabled" ],
       "set" : true
@@ -64639,7 +64396,7 @@
     "type" : "singleList",
     "feature" : "template-child-valueRecommendation-json",
     "against" : "singleList/baseline",
-    "refused" : false,
+    "refused" : true,
     "templateJson" : [ {
       "at" : [ "properties", "property-key", "_ui", "valueRecommendationEnabled" ],
       "set" : true
@@ -64659,7 +64416,7 @@
     "type" : "multipleList",
     "feature" : "valueRecommendation-json",
     "against" : "multipleList/baseline",
-    "refused" : false,
+    "refused" : true,
     "json" : [ {
       "at" : [ "_ui", "valueRecommendationEnabled" ],
       "set" : true
@@ -64679,7 +64436,7 @@
     "type" : "multipleList",
     "feature" : "template-child-valueRecommendation-json",
     "against" : "multipleList/baseline",
-    "refused" : false,
+    "refused" : true,
     "templateJson" : [ {
       "at" : [ "properties", "property-key", "items", "_ui", "valueRecommendationEnabled" ],
       "set" : true
@@ -64691,7 +64448,7 @@
     "against" : "multipleList/baseline",
     "refused" : true,
     "templateYaml" : {
-      "keep" : [ 20, 2 ],
+      "keep" : [ 20, 1 ],
       "lines" : [ "      valueRecommendation: true" ]
     }
   }, {
@@ -64699,7 +64456,7 @@
     "type" : "link",
     "feature" : "valueRecommendation-json",
     "against" : "link/baseline",
-    "refused" : false,
+    "refused" : true,
     "json" : [ {
       "at" : [ "_ui", "valueRecommendationEnabled" ],
       "set" : true
@@ -64719,7 +64476,7 @@
     "type" : "link",
     "feature" : "template-child-valueRecommendation-json",
     "against" : "link/baseline",
-    "refused" : false,
+    "refused" : true,
     "templateJson" : [ {
       "at" : [ "properties", "property-key", "_ui", "valueRecommendationEnabled" ],
       "set" : true
@@ -64739,7 +64496,7 @@
     "type" : "ror",
     "feature" : "valueRecommendation-json",
     "against" : "ror/baseline",
-    "refused" : false,
+    "refused" : true,
     "json" : [ {
       "at" : [ "_ui", "valueRecommendationEnabled" ],
       "set" : true
@@ -64759,7 +64516,7 @@
     "type" : "ror",
     "feature" : "template-child-valueRecommendation-json",
     "against" : "ror/baseline",
-    "refused" : false,
+    "refused" : true,
     "templateJson" : [ {
       "at" : [ "properties", "property-key", "_ui", "valueRecommendationEnabled" ],
       "set" : true
@@ -64779,7 +64536,7 @@
     "type" : "orcid",
     "feature" : "valueRecommendation-json",
     "against" : "orcid/baseline",
-    "refused" : false,
+    "refused" : true,
     "json" : [ {
       "at" : [ "_ui", "valueRecommendationEnabled" ],
       "set" : true
@@ -64799,7 +64556,7 @@
     "type" : "orcid",
     "feature" : "template-child-valueRecommendation-json",
     "against" : "orcid/baseline",
-    "refused" : false,
+    "refused" : true,
     "templateJson" : [ {
       "at" : [ "properties", "property-key", "_ui", "valueRecommendationEnabled" ],
       "set" : true
@@ -64819,7 +64576,7 @@
     "type" : "pfas",
     "feature" : "valueRecommendation-json",
     "against" : "pfas/baseline",
-    "refused" : false,
+    "refused" : true,
     "json" : [ {
       "at" : [ "_ui", "valueRecommendationEnabled" ],
       "set" : true
@@ -64839,7 +64596,7 @@
     "type" : "pfas",
     "feature" : "template-child-valueRecommendation-json",
     "against" : "pfas/baseline",
-    "refused" : false,
+    "refused" : true,
     "templateJson" : [ {
       "at" : [ "properties", "property-key", "_ui", "valueRecommendationEnabled" ],
       "set" : true
@@ -64859,7 +64616,7 @@
     "type" : "rrid",
     "feature" : "valueRecommendation-json",
     "against" : "rrid/baseline",
-    "refused" : false,
+    "refused" : true,
     "json" : [ {
       "at" : [ "_ui", "valueRecommendationEnabled" ],
       "set" : true
@@ -64879,7 +64636,7 @@
     "type" : "rrid",
     "feature" : "template-child-valueRecommendation-json",
     "against" : "rrid/baseline",
-    "refused" : false,
+    "refused" : true,
     "templateJson" : [ {
       "at" : [ "properties", "property-key", "_ui", "valueRecommendationEnabled" ],
       "set" : true
@@ -64899,7 +64656,7 @@
     "type" : "pubmed",
     "feature" : "valueRecommendation-json",
     "against" : "pubmed/baseline",
-    "refused" : false,
+    "refused" : true,
     "json" : [ {
       "at" : [ "_ui", "valueRecommendationEnabled" ],
       "set" : true
@@ -64919,7 +64676,7 @@
     "type" : "pubmed",
     "feature" : "template-child-valueRecommendation-json",
     "against" : "pubmed/baseline",
-    "refused" : false,
+    "refused" : true,
     "templateJson" : [ {
       "at" : [ "properties", "property-key", "_ui", "valueRecommendationEnabled" ],
       "set" : true
@@ -64939,7 +64696,7 @@
     "type" : "nihGrant",
     "feature" : "valueRecommendation-json",
     "against" : "nihGrant/baseline",
-    "refused" : false,
+    "refused" : true,
     "json" : [ {
       "at" : [ "_ui", "valueRecommendationEnabled" ],
       "set" : true
@@ -64959,7 +64716,7 @@
     "type" : "nihGrant",
     "feature" : "template-child-valueRecommendation-json",
     "against" : "nihGrant/baseline",
-    "refused" : false,
+    "refused" : true,
     "templateJson" : [ {
       "at" : [ "properties", "property-key", "_ui", "valueRecommendationEnabled" ],
       "set" : true
@@ -64979,7 +64736,7 @@
     "type" : "doi",
     "feature" : "valueRecommendation-json",
     "against" : "doi/baseline",
-    "refused" : false,
+    "refused" : true,
     "json" : [ {
       "at" : [ "_ui", "valueRecommendationEnabled" ],
       "set" : true
@@ -64999,7 +64756,7 @@
     "type" : "doi",
     "feature" : "template-child-valueRecommendation-json",
     "against" : "doi/baseline",
-    "refused" : false,
+    "refused" : true,
     "templateJson" : [ {
       "at" : [ "properties", "property-key", "_ui", "valueRecommendationEnabled" ],
       "set" : true
@@ -65409,7 +65166,7 @@
     "type" : "controlledTerm",
     "feature" : "ontology-iri-empty-json",
     "against" : "controlledTerm/ontology",
-    "refused" : false,
+    "refused" : true,
     "json" : [ {
       "at" : [ "_valueConstraints", "ontologies" ],
       "set" : [ {
@@ -65478,27 +65235,6 @@
     "yaml" : {
       "keep" : [ 12, 1 ],
       "lines" : [ "    source: {name: LOCAL, iri: \"\"}" ]
-    }
-  }, {
-    "id" : "controlledTerm/action-iri-empty-yaml",
-    "type" : "controlledTerm",
-    "feature" : "action-iri-empty-yaml",
-    "against" : "controlledTerm/actions",
-    "refused" : true,
-    "mentioning" : "serviceUri",
-    "yaml" : {
-      "keep" : [ 21, 1 ],
-      "lines" : [ "      serviceUri: \"\"" ]
-    }
-  }, {
-    "id" : "controlledTerm/action-iri-absent-yaml",
-    "type" : "controlledTerm",
-    "feature" : "action-iri-absent-yaml",
-    "against" : "controlledTerm/actions",
-    "refused" : true,
-    "yaml" : {
-      "keep" : [ 21, 1 ],
-      "lines" : [ ]
     }
   }, {
     "id" : "text/version-number-yaml",
@@ -65574,7 +65310,7 @@
     "refused" : true,
     "mentioning" : "multiple",
     "templateYaml" : {
-      "keep" : [ 20, 2 ],
+      "keep" : [ 20, 1 ],
       "lines" : [ "      multiple: true" ]
     }
   }, {
@@ -65585,7 +65321,7 @@
     "refused" : true,
     "mentioning" : "multiple",
     "templateYaml" : {
-      "keep" : [ 20, 2 ],
+      "keep" : [ 20, 1 ],
       "lines" : [ "      multiple: false" ]
     }
   }, {
@@ -65596,7 +65332,7 @@
     "refused" : true,
     "mentioning" : "multiple",
     "templateYaml" : {
-      "keep" : [ 20, 2 ],
+      "keep" : [ 20, 1 ],
       "lines" : [ "      multiple: true" ]
     }
   }, {
@@ -65607,7 +65343,7 @@
     "refused" : true,
     "mentioning" : "multiple",
     "templateYaml" : {
-      "keep" : [ 20, 2 ],
+      "keep" : [ 20, 1 ],
       "lines" : [ "      multiple: false" ]
     }
   }, {
@@ -65618,7 +65354,7 @@
     "refused" : true,
     "mentioning" : "multiple",
     "templateYaml" : {
-      "keep" : [ 19, 2 ],
+      "keep" : [ 19, 1 ],
       "lines" : [ "      multiple: true" ]
     }
   }, {
@@ -65629,7 +65365,7 @@
     "refused" : true,
     "mentioning" : "multiple",
     "templateYaml" : {
-      "keep" : [ 19, 2 ],
+      "keep" : [ 19, 1 ],
       "lines" : [ "      multiple: false" ]
     }
   }, {
@@ -65684,7 +65420,7 @@
     "refused" : true,
     "mentioning" : "multiple",
     "elementYaml" : {
-      "keep" : [ 20, 2 ],
+      "keep" : [ 20, 1 ],
       "lines" : [ "      multiple: true" ]
     }
   }, {
@@ -65695,7 +65431,7 @@
     "refused" : true,
     "mentioning" : "multiple",
     "elementYaml" : {
-      "keep" : [ 20, 2 ],
+      "keep" : [ 20, 1 ],
       "lines" : [ "      multiple: false" ]
     }
   }, {
@@ -65706,7 +65442,7 @@
     "refused" : true,
     "mentioning" : "multiple",
     "elementYaml" : {
-      "keep" : [ 20, 2 ],
+      "keep" : [ 20, 1 ],
       "lines" : [ "      multiple: true" ]
     }
   }, {
@@ -65717,7 +65453,7 @@
     "refused" : true,
     "mentioning" : "multiple",
     "elementYaml" : {
-      "keep" : [ 20, 2 ],
+      "keep" : [ 20, 1 ],
       "lines" : [ "      multiple: false" ]
     }
   }, {
@@ -65728,7 +65464,7 @@
     "refused" : true,
     "mentioning" : "multiple",
     "elementYaml" : {
-      "keep" : [ 19, 2 ],
+      "keep" : [ 19, 1 ],
       "lines" : [ "      multiple: true" ]
     }
   }, {
@@ -65739,7 +65475,7 @@
     "refused" : true,
     "mentioning" : "multiple",
     "elementYaml" : {
-      "keep" : [ 19, 2 ],
+      "keep" : [ 19, 1 ],
       "lines" : [ "      multiple: false" ]
     }
   }, {

@@ -18,12 +18,6 @@ public non-sealed interface StaticFieldUi extends FieldUi
   default boolean recommendedValue() { return false; }
 
   /**
-   * Always false, for the reason a line placement is: {@code staticFieldUIContent} has no room for
-   * it, and nothing here can set one.
-   */
-  default boolean valueRecommendationEnabled() { return false; }
-
-  /**
    * Always false. {@code staticFieldUIContent} admits an input type, content, a size and a hidden
    * flag, and closes with {@code additionalProperties: false}, so a static field rendered with a
    * line placement is one the validation library rejects. Nothing here can set one.
@@ -289,5 +283,9 @@ record StaticFieldUiRecord(FieldInputType inputType, Optional<String> _content, 
     validateOptionalFieldNotNull(this, _content, ModelNodeNames.UI_CONTENT);
     validateOptionalFieldNotNull(this, width, ModelNodeNames.UI_WIDTH);
     validateOptionalFieldNotNull(this, height, ModelNodeNames.UI_HEIGHT);
+    if (inputType == FieldInputType.IMAGE && _content.isPresent() && !_content.get().isEmpty()
+        && !org.metadatacenter.model.validation.IdentifierPolicy.isStandalone(_content.get()))
+      throw new IllegalArgumentException("An image URL "
+        + org.metadatacenter.model.validation.IdentifierPolicy.standaloneRequirement(_content.get()));
   }
 }

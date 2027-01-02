@@ -1269,7 +1269,7 @@
       }
     } ],
     "javaValid" : false,
-    "javaErrors" : [ "/Homepage/@id: does not match the uri pattern must be a valid URI or IRI", "Not a valid absolute IRI." ],
+    "javaErrors" : [ "/Homepage/@id: does not match the uri pattern must be a valid URI or IRI", "An IRI value must be an absolute IRI." ],
     "javaLocations" : [ "/Homepage/@id" ]
   }, {
     "id" : "element-array",

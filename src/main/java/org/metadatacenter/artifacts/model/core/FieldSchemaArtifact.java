@@ -49,6 +49,26 @@ public sealed interface FieldSchemaArtifact extends SchemaArtifact, ChildSchemaA
 
   List<String> alternateLabels();
 
+  /** The RDF classes that answers to this field may state. Empty unless the field restricts them. */
+  default List<URI> instanceJsonLdTypes() { return List.of(); }
+
+  /** The first permitted answer class, if any. */
+  default Optional<URI> instanceJsonLdType() { return instanceJsonLdTypes().stream().findFirst(); }
+
+  /** Whether this field type accepts answer classes under {@code instanceType} / {@code properties.@type}. */
+  default boolean takesInstanceJsonLdTypes() { return false; }
+
+  /** A copy of this field with the supplied answer classes. Ineligible field types refuse a non-empty list. */
+  default FieldSchemaArtifact withInstanceJsonLdTypes(List<URI> instanceJsonLdTypes)
+  {
+    if (instanceJsonLdTypes == null)
+      throw new IllegalStateException("List field instanceJsonLdTypes is null in " + this);
+    if (instanceJsonLdTypes.isEmpty())
+      return this;
+    throw new IllegalArgumentException(
+      ValidationHelper.kindOf(this) + " cannot restrict answer @type / instanceType");
+  }
+
   default boolean hidden() {return fieldUi().hidden();}
 
   default boolean requiredValue()

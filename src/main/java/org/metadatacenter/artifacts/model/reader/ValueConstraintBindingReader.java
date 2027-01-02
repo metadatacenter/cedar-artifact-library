@@ -147,10 +147,6 @@ final class ValueConstraintBindingReader
       throw new ValueConstraintParseException(ValueConstraintFailure.UNSUPPORTED_FIELD_TYPE,
         "only a text, numeric, Boolean, duration, temporal or controlled-term field binds to a value constraint",
         ValueConstraintModel.YAML_CONSTRAINT, path);
-    if (binding.isPresent() && binding.get().isResolved() && valueConstraints.orElse(null)
-      instanceof ControlledTermValueConstraints coded && !coded.actions().isEmpty())
-      throw new ValueConstraintParseException(ValueConstraintFailure.MIXED_INLINE_AND_BOUND,
-        "a bound controlled-term field must not state actions", "actions", path);
     try {
       return field.withValueConstraintBinding(binding, valueConstraints);
     } catch (ValueConstraintException e) {
@@ -200,9 +196,10 @@ final class ValueConstraintBindingReader
       throw malformed(noun + "'s id is an IRI string", ValueConstraintModel.REFERENCE_ID, path);
     URI id;
     try {
-      id = IriSyntax.absolute(idText);
+      id = IriSyntax.standalone(idText);
     } catch (URISyntaxException e) {
-      throw malformed(noun + "'s id is an absolute IRI, not " + idText, ValueConstraintModel.REFERENCE_ID, path);
+      throw malformed(noun + "'s id " + org.metadatacenter.model.validation.IdentifierPolicy.standaloneRequirement(idText) + ", not " + idText,
+        ValueConstraintModel.REFERENCE_ID, path);
     }
     if (!ValueConstraintReference.isValueConstraintIri(id))
       throw new ValueConstraintParseException(ValueConstraintFailure.WRONG_REFERENCE_KIND,

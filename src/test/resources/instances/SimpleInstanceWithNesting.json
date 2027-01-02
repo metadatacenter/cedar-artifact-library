@@ -88,7 +88,7 @@
       "Field B in Element B": "https://schema.metadatacenter.org/properties/8a1fcd87-e493-471a-b4b6-8d1333f8ae1a"
     },
     "Field A in Element B": {
-      "@id": "EB-A"
+      "@id": "https://example.org/EB-A"
     },
     "Field B in Element B": {
       "@value": "2024-01-04T00:34:26-08:00",
@@ -105,4 +105,3 @@
   "oslc:modifiedBy": "https://metadatacenter.org/users/6124554b-9c83-443c-8207-241d75b82f44",
   "@id": "https://repo.metadatacenter.org/template-instances/250dbc06-31da-4200-991d-0d9b4f511db4"
 }
-

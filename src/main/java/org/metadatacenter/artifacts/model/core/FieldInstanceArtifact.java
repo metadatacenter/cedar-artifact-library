@@ -70,6 +70,8 @@ public sealed interface FieldInstanceArtifact extends ChildInstanceArtifact perm
       return DurationFieldInstance.create(jsonLdTypes, jsonLdValue);
     Optional<URI> transportId = jsonLdIdIri.map(value -> {
       if (value.isEmpty()) throw new IllegalArgumentException("An empty string is not a field IRI");
+      if (!org.metadatacenter.model.validation.IdentifierPolicy.isStandaloneReference(value))
+        throw new IllegalArgumentException("A field IRI " + org.metadatacenter.model.validation.IdentifierPolicy.standaloneRequirement(value));
       try { return org.metadatacenter.model.validation.IriReference.toUri(value); }
       catch (java.net.URISyntaxException e) { throw new IllegalArgumentException("Invalid field IRI", e); }
     });

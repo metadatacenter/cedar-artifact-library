@@ -1,5 +1,6 @@
 package org.metadatacenter.artifacts.model.core;
 
+import org.metadatacenter.model.validation.IdentifierPolicy;
 import org.metadatacenter.model.validation.TextPolicy;
 
 import org.metadatacenter.artifacts.model.core.ui.Ui;
@@ -85,8 +86,8 @@ final class ParentSchemaArtifactInvariants
     validateOptionalFieldNotNull(self, jsonLdId, JSON_LD_ID);
     validateListFieldDoesNotHaveDuplicates(self, instanceJsonLdTypes, "instanceJsonLdTypes");
     for (URI type : instanceJsonLdTypes) {
-      if (type == null || !type.isAbsolute())
-        throw new IllegalArgumentException("Instance types must be absolute IRIs");
+      if (type == null || !IdentifierPolicy.isStandalone(type.toString()))
+        throw new IllegalArgumentException("Instance types must be standalone absolute IRIs");
     }
     validateMapFieldNotNull(self, fieldSchemas, "fieldSchemas");
     validateMapFieldNotNull(self, elementSchemas, "elementSchemas");

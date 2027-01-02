@@ -8,13 +8,11 @@ import org.metadatacenter.artifacts.model.core.fields.XsdNumericDatatype;
 import org.metadatacenter.artifacts.model.core.fields.XsdTemporalDatatype;
 import org.metadatacenter.artifacts.model.core.fields.constraints.ClassValueConstraint;
 import org.metadatacenter.artifacts.model.core.fields.constraints.ControlledTermValueConstraints;
-import org.metadatacenter.artifacts.model.core.fields.constraints.ControlledTermValueConstraintsAction;
 import org.metadatacenter.artifacts.model.core.fields.constraints.DurationValueConstraints;
 import org.metadatacenter.artifacts.model.core.fields.constraints.NumericValueConstraints;
 import org.metadatacenter.artifacts.model.core.fields.constraints.TemporalValueConstraints;
 import org.metadatacenter.artifacts.model.core.fields.constraints.TextValueConstraints;
 import org.metadatacenter.artifacts.model.core.fields.constraints.ValueConstraints;
-import org.metadatacenter.artifacts.model.core.fields.constraints.ValueConstraintsActionType;
 import org.metadatacenter.artifacts.model.core.fields.constraints.ValueType;
 import org.metadatacenter.artifacts.model.valueconstraint.ValueConstraintBindings.BindableKind;
 
@@ -137,17 +135,11 @@ class ValueConstraintBindingsTest
   }
 
   @Test
-  void aBoundControlledTermFieldHoldsEntriesOnlyWhenResolvedAndNeverActions()
+  void aBoundControlledTermFieldHoldsEntriesOnlyWhenResolved()
   {
     ControlledTermValueConstraints entries = ControlledTermValueConstraints.builder()
       .withClassValueConstraint(NEURON).build();
     ControlledTermValueConstraints empty = ControlledTermValueConstraints.builder().withRequiredValue(true).build();
-    ControlledTermValueConstraints withAction = ControlledTermValueConstraints.builder(entries)
-      .withValueConstraintsAction(new ControlledTermValueConstraintsAction.Builder()
-        .withTermUri(NEURON.uri()).withSource("CL").withType(ValueType.ONTOLOGY_CLASS)
-        .withSourceUri(URI.create("https://data.bioontology.org/ontologies/CL"))
-        .withAction(ValueConstraintsActionType.DELETE).build())
-      .build();
 
     accepted(BindableKind.CONTROLLED_TERM, entries, SNAPSHOT);
     accepted(BindableKind.CONTROLLED_TERM,
@@ -155,8 +147,6 @@ class ValueConstraintBindingsTest
     refused(ValueConstraintFailure.MIXED_INLINE_AND_BOUND, "/includeInactive", BindableKind.CONTROLLED_TERM,
       ControlledTermValueConstraints.builder().withIncludeInactive(true).build(), UNRESOLVED);
     accepted(BindableKind.CONTROLLED_TERM, empty, UNRESOLVED);
-    refused(ValueConstraintFailure.MIXED_INLINE_AND_BOUND, "/actions", BindableKind.CONTROLLED_TERM, withAction,
-      SNAPSHOT);
     refused(ValueConstraintFailure.MIXED_INLINE_AND_BOUND, "/values", BindableKind.CONTROLLED_TERM, entries,
       UNRESOLVED);
     refused(ValueConstraintFailure.MALFORMED_SNAPSHOT, "/_valueConstraints", BindableKind.CONTROLLED_TERM, empty,

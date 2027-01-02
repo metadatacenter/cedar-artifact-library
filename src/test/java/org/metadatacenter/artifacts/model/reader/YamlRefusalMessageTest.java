@@ -23,8 +23,6 @@ class YamlRefusalMessageTest
     + "status: draft\nversion: 0.0.1\nmodelVersion: 1.7.0\n";
   private static final String TERM_FIELD = "type: controlled-term-field\nname: F\ndatatype: iri\n";
   private static final String ONTOLOGY = "type: ontology, vocabulary: {acronym: CL, system: bioportal, name: CL}";
-  private static final String ACTION =
-    "{action: delete, termIri: 'https://e.org/t', vocabulary: {acronym: CL, system: bioportal, serviceUri: 'https://e.org/s'}}";
 
   private static String child(String type, String keys)
   {
@@ -68,8 +66,6 @@ class YamlRefusalMessageTest
       arguments("a prefixed name among exclusions", TERM_FIELD + "values:\n- {" + ONTOLOGY + ", exclusions: ['obo:CL_1']}\n",
         "Excluded term \"obo:CL_1\" must be an IRI written in full, not a prefixed name such as schema:name"
           + " at /values/0/exclusions/0"),
-      arguments("a repeated action", TERM_FIELD + "values:\n- {" + ONTOLOGY + "}\nactions:\n- " + ACTION + "\n- " + ACTION + "\n",
-        "This action repeats an earlier one at /actions/1"),
       arguments("a duration minimum above its maximum", CONSTRAINT + "datatype: xsd:duration\nminValue: PT2H\nmaxValue: PT1H\n",
         "Duration minimum exceeds maximum at /minValue"),
       arguments("decimal places on an integer", CONSTRAINT + "datatype: xsd:int\nminValue: 1\ndecimalPlaces: 2\n",
@@ -123,7 +119,7 @@ class YamlRefusalMessageTest
       "type: radio-field\nname: F\nvalues: [{label: a, selected: true}, {label: b}]\ndefault: a\n",
       "type: radio-field\nname: F\nvalues: [{label: a}, {label: b}]\ndefault: b\n",
       child("text-field", "configuration: {multiple: true, minItems: 1}"),
-      TERM_FIELD + "values:\n- {" + ONTOLOGY + ", exclusions: ['http://purl.obolibrary.org/obo/CL_1']}\nactions:\n- " + ACTION + "\n",
+      TERM_FIELD + "values:\n- {" + ONTOLOGY + ", exclusions: ['http://purl.obolibrary.org/obo/CL_1']}\n",
       INSTANCE + "children:\n  F: {id: 'https://e.org/t', label: t, vocabulary: {system: bioportal}}\n  G:\n    Label: {value: x}\n");
   }
 }

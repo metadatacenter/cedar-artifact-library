@@ -2065,31 +2065,6 @@
           "maxDepth" : 0,
           "sourceSystem" : "bioportal"
         } ],
-        "actions" : [ {
-          "termUri" : "https://purl.humanatlas.io/HRAVS_0000133",
-          "source" : "HRAVS",
-          "type" : "OntologyClass",
-          "action" : "delete",
-          "sourceUri" : "https://purl.humanatlas.io/HRAVS_0000005"
-        }, {
-          "termUri" : "https://purl.humanatlas.io/HRAVS_0000138",
-          "source" : "HRAVS",
-          "type" : "OntologyClass",
-          "action" : "delete",
-          "sourceUri" : "https://purl.humanatlas.io/HRAVS_0000005"
-        }, {
-          "termUri" : "https://purl.humanatlas.io/HRAVS_0000110",
-          "source" : "HRAVS",
-          "type" : "OntologyClass",
-          "action" : "delete",
-          "sourceUri" : "https://purl.humanatlas.io/HRAVS_0000005"
-        }, {
-          "termUri" : "https://purl.humanatlas.io/HRAVS_0000122",
-          "source" : "HRAVS",
-          "type" : "OntologyClass",
-          "action" : "delete",
-          "sourceUri" : "https://purl.humanatlas.io/HRAVS_0000005"
-        } ],
         "requiredValue" : false
       },
       "properties" : {

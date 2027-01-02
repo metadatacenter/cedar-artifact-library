@@ -85,7 +85,6 @@ class CompositionTest
               name: Cell Ontology
             termBaseIri: http://purl.obolibrary.org/obo/CL_0000066
             termBaseLabel: epithelial cell
-            termMaxDepth: 0
           - type: reference
             id: https://repo.metadatacenter.org/value-constraints/10000000-0000-4000-8000-000000000004
             version: 2.0.0

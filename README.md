@@ -531,7 +531,7 @@ Using this class, we can create an image field as follows:
 ```java
 ImageField imageField = ImageField.builder().
       withName("Patient Picture").
-      withContent("link to image").
+      withContent("https://example.org/patient.png").
       build();
 ```
 

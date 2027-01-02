@@ -144,13 +144,6 @@ public sealed interface TemporalField extends FieldSchemaArtifact
       return this;
     }
 
-    /** @deprecated This field type does not support value recommendations. */
-    @Deprecated
-    public TemporalFieldBuilder withValueRecommendationEnabled(boolean valueRecommendationEnabled)
-    {
-      fieldUiBuilder.withValueRecommendationEnabled(valueRecommendationEnabled);
-      return this;
-    }
 
     public TemporalFieldBuilder withTemporalRules(TemporalRules rules)
     {

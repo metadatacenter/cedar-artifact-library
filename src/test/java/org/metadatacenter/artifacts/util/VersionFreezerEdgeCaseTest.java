@@ -81,7 +81,6 @@ class VersionFreezerEdgeCaseTest {
         ControlledTermVersionFreezer.freeze(input, new TrackingResolver(true));
 
     assertEquals(input.defaultValue(), frozen.defaultValue());
-    assertEquals(input.actions(), frozen.actions());
     assertEquals(input.requiredValue(), frozen.requiredValue());
     assertEquals(input.recommendedValue(), frozen.recommendedValue());
     assertEquals(input.multipleChoice(), frozen.multipleChoice());

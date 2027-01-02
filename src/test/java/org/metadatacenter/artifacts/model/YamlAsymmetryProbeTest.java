@@ -84,16 +84,6 @@ public class YamlAsymmetryProbeTest
     assertEquals(480, roundTripped.fieldUi().asStaticFieldUi().height().get());
   }
 
-  @Test public void testRoundTripPreservesValueRecommendationOnControlledTerm()
-  {
-    ControlledTermField original = ControlledTermField.builder()
-      .withName("Disease").withValueRecommendationEnabled(true).build();
-
-    FieldSchemaArtifact roundTripped = roundTripField(original);
-
-    assertEquals(true, roundTripped.fieldUi().valueRecommendationEnabled());
-  }
-
   // A standalone (top-level) field has no `configuration:` block, so its field-level UI
   // flags must be emitted at the field level or they round-trip to their defaults.
   @Test public void testRoundTripPreservesHiddenOnStandaloneField()

@@ -15,7 +15,6 @@ import java.util.Optional;
 
 import static org.metadatacenter.artifacts.model.core.ValidationHelper.validateListFieldNotNull;
 import static org.metadatacenter.artifacts.model.core.ValidationHelper.validateOptionalFieldNotNull;
-import static org.metadatacenter.model.ModelNodeNames.VALUE_CONSTRAINTS_ACTIONS;
 import static org.metadatacenter.model.ModelNodeNames.VALUE_CONSTRAINTS_BRANCHES;
 import static org.metadatacenter.model.ModelNodeNames.VALUE_CONSTRAINTS_CLASSES;
 import static org.metadatacenter.model.ModelNodeNames.VALUE_CONSTRAINTS_DEFAULT_VALUE;
@@ -31,9 +30,6 @@ public non-sealed interface ControlledTermValueConstraints extends ValueConstrai
 
   List<BranchValueConstraint> branches();
 
-  @JsonInclude(JsonInclude.Include.NON_EMPTY)
-  List<ControlledTermValueConstraintsAction> actions();
-
   /**
    * Whether the constraint admits inactive terms, such as retired or deprecated ones. The default is
    * {@code false}, which the writers leave out, so a document that predates the flag writes unchanged.
@@ -43,8 +39,8 @@ public non-sealed interface ControlledTermValueConstraints extends ValueConstrai
 
   /**
    * The operands of a composed rule, which only a bound field's snapshot holds. Each reference carries the rules
-   * it refers to. A field with composed operands holds no grouped ontologies, classes or branches and
-   * no actions. The JSON writer writes these under {@code values}, so Jackson ignores them.
+   * it refers to. A field with composed operands holds no grouped ontologies, classes or branches.
+   * The JSON writer writes these under {@code values}, so Jackson ignores them.
    */
   @JsonIgnore
   List<CodedOperand> values();
@@ -73,18 +69,18 @@ public non-sealed interface ControlledTermValueConstraints extends ValueConstrai
   @Override Optional<ControlledTermDefaultValue> defaultValue();
 
   static ValueConstraints create(List<OntologyValueConstraint> ontologies, List<ClassValueConstraint> classes, List<BranchValueConstraint> branches,
-    Optional<ControlledTermDefaultValue> defaultValue, List<ControlledTermValueConstraintsAction> actions,
+    Optional<ControlledTermDefaultValue> defaultValue,
     boolean requiredValue, boolean recommendedValue, boolean multipleChoice)
   {
-    return create(ontologies, classes, branches, defaultValue, actions, requiredValue, recommendedValue,
+    return create(ontologies, classes, branches, defaultValue, requiredValue, recommendedValue,
       multipleChoice, false);
   }
 
   static ValueConstraints create(List<OntologyValueConstraint> ontologies, List<ClassValueConstraint> classes, List<BranchValueConstraint> branches,
-    Optional<ControlledTermDefaultValue> defaultValue, List<ControlledTermValueConstraintsAction> actions,
+    Optional<ControlledTermDefaultValue> defaultValue,
     boolean requiredValue, boolean recommendedValue, boolean multipleChoice, boolean includeInactive)
   {
-    return new ControlledTermValueConstraintsRecord(ontologies, classes, branches, actions,
+    return new ControlledTermValueConstraintsRecord(ontologies, classes, branches,
       defaultValue, requiredValue, recommendedValue, multipleChoice, includeInactive, List.of(), List.of());
   }
 
@@ -92,7 +88,7 @@ public non-sealed interface ControlledTermValueConstraints extends ValueConstrai
   static ValueConstraints createComposed(CodedRules rules, Optional<ControlledTermDefaultValue> defaultValue,
     boolean requiredValue, boolean recommendedValue, boolean multipleChoice)
   {
-    return new ControlledTermValueConstraintsRecord(List.of(), List.of(), List.of(), List.of(),
+    return new ControlledTermValueConstraintsRecord(List.of(), List.of(), List.of(),
       defaultValue, requiredValue, recommendedValue, multipleChoice, rules.includeInactive(), rules.values(),
       rules.exclude());
   }
@@ -112,7 +108,6 @@ public non-sealed interface ControlledTermValueConstraints extends ValueConstrai
     private List<OntologyValueConstraint> ontologies = new ArrayList<>();
     private List<ClassValueConstraint> classes = new ArrayList<>();
     private List<BranchValueConstraint> branches = new ArrayList<>();
-    private List<ControlledTermValueConstraintsAction> actions = new ArrayList<>();
     private Optional<ControlledTermDefaultValue> defaultValue = Optional.empty();
     private boolean requiredValue = false;
     private boolean recommendedValue = false;
@@ -132,7 +127,6 @@ public non-sealed interface ControlledTermValueConstraints extends ValueConstrai
       this.ontologies = new ArrayList<>(controlledTermValueConstraints.ontologies());
       this.classes = new ArrayList<>(controlledTermValueConstraints.classes());
       this.branches = new ArrayList<>(controlledTermValueConstraints.branches());
-      this.actions = new ArrayList<>(controlledTermValueConstraints.actions());
       this.defaultValue = controlledTermValueConstraints.defaultValue();
       this.requiredValue = controlledTermValueConstraints.requiredValue();
       this.recommendedValue = controlledTermValueConstraints.recommendedValue();
@@ -157,17 +151,6 @@ public non-sealed interface ControlledTermValueConstraints extends ValueConstrai
     public ControlledTermValueConstraintsBuilder withBranchValueConstraint(BranchValueConstraint constraint)
     {
       branches.add(constraint);
-      return this;
-    }
-
-    /** Adds an action. An action with no source IRI is refused, because the validator requires one. */
-    public ControlledTermValueConstraintsBuilder withValueConstraintsAction(ControlledTermValueConstraintsAction action)
-    {
-      if (action.sourceUri().isEmpty())
-        throw new IllegalArgumentException(
-          "controlled-term action on " + action.termUri() + " passed to builder has no source IRI");
-
-      actions.add(action);
       return this;
     }
 
@@ -210,7 +193,7 @@ public non-sealed interface ControlledTermValueConstraints extends ValueConstrai
 
     public ControlledTermValueConstraints build()
     {
-      return new ControlledTermValueConstraintsRecord(ontologies, classes, branches, actions,
+      return new ControlledTermValueConstraintsRecord(ontologies, classes, branches,
         defaultValue, requiredValue, recommendedValue, multipleChoice, includeInactive, values, exclude);
     }
   }
@@ -218,7 +201,7 @@ public non-sealed interface ControlledTermValueConstraints extends ValueConstrai
 
 record ControlledTermValueConstraintsRecord(List<OntologyValueConstraint> ontologies,
                               List<ClassValueConstraint> classes,
-                              List<BranchValueConstraint> branches, List<ControlledTermValueConstraintsAction> actions,
+                              List<BranchValueConstraint> branches,
                               Optional<ControlledTermDefaultValue> defaultValue,
                               boolean requiredValue, boolean recommendedValue, boolean multipleChoice,
                               boolean includeInactive, List<CodedOperand> values, List<CodedOperand> exclude)
@@ -229,7 +212,6 @@ record ControlledTermValueConstraintsRecord(List<OntologyValueConstraint> ontolo
     validateListFieldNotNull(this, ontologies, VALUE_CONSTRAINTS_ONTOLOGIES);
     validateListFieldNotNull(this, classes, VALUE_CONSTRAINTS_CLASSES);
     validateListFieldNotNull(this, branches, VALUE_CONSTRAINTS_BRANCHES);
-    validateListFieldNotNull(this, actions, VALUE_CONSTRAINTS_ACTIONS);
     validateListFieldNotNull(this, values, VALUE_CONSTRAINTS_VALUES);
     validateListFieldNotNull(this, exclude, VALUE_CONSTRAINTS_EXCLUDE);
     validateOptionalFieldNotNull(this, defaultValue, VALUE_CONSTRAINTS_DEFAULT_VALUE);
@@ -237,7 +219,6 @@ record ControlledTermValueConstraintsRecord(List<OntologyValueConstraint> ontolo
     ontologies = List.copyOf(ontologies);
     classes = List.copyOf(classes);
     branches = List.copyOf(branches);
-    actions = List.copyOf(actions);
     values = List.copyOf(values);
     exclude = List.copyOf(exclude);
 
@@ -245,10 +226,9 @@ record ControlledTermValueConstraintsRecord(List<OntologyValueConstraint> ontolo
       throw new ValueConstraintException(ValueConstraintFailure.MALFORMED_SNAPSHOT,
         "excluded operands need at least one operand to exclude from", "/" + VALUE_CONSTRAINTS_EXCLUDE);
     if (!values.isEmpty()) {
-      if (!ontologies.isEmpty() || !classes.isEmpty() || !branches.isEmpty()
-        || !actions.isEmpty())
+      if (!ontologies.isEmpty() || !classes.isEmpty() || !branches.isEmpty())
         throw new ValueConstraintException(ValueConstraintFailure.MALFORMED_SNAPSHOT,
-          "a composed rule replaces the grouped entries and actions", "/" + VALUE_CONSTRAINTS_VALUES);
+          "a composed rule replaces the grouped entries", "/" + VALUE_CONSTRAINTS_VALUES);
       // The record's own checks: a non-empty union, one-level intersections, no per-source exclusions.
       CodedRules rules = new CodedRules(values, exclude, includeInactive);
       if (!rules.isSelfContained())

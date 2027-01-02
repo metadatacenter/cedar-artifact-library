@@ -41,38 +41,14 @@ public class FieldUiTest
   }
 
   @Test
-  public void testValueRecommendation() {
-    boolean valueRecommendation = true;
-    boolean hidden = true;
-
+  public void testHiddenAndContinuePreviousLine() {
     FieldUi fieldUi = FieldUi.builder()
       .withInputType(FieldInputType.TEXTFIELD)
-      .withValueRecommendationEnabled(valueRecommendation)
-      .withHidden(hidden)
+      .withHidden(true)
+      .withContinuePreviousLine(true)
       .build();
 
-    assertEquals(valueRecommendation, fieldUi.valueRecommendationEnabled());
-    assertEquals(hidden, fieldUi.hidden());
-  }
-
-  @Test
-  @SuppressWarnings("deprecation")
-  void legacyRecommendationSettersCannotEnableUnsupportedFieldTypes() {
-    assertFalse(NumericFieldUi.builder().withValueRecommendationEnabled(true).build().valueRecommendationEnabled());
-    assertFalse(TemporalFieldUi.builder()
-      .withTemporalGranularity(org.metadatacenter.artifacts.model.core.fields.TemporalGranularity.DAY)
-      .withValueRecommendationEnabled(true).build().valueRecommendationEnabled());
-  }
-
-  @ParameterizedTest
-  @EnumSource(FieldInputType.class)
-  void onlyATextInputKeepsAValueRecommendation(FieldInputType inputType) {
-    if (inputType.isStatic() || inputType.isTemporal())
-      return;
-    boolean kept = inputType == FieldInputType.TEXTFIELD;
-
-    assertEquals(kept, FieldUi.create(inputType, false, false, true).valueRecommendationEnabled());
-    assertEquals(kept, FieldUi.builder().withInputType(inputType).withValueRecommendationEnabled(true).build()
-      .valueRecommendationEnabled());
+    assertTrue(fieldUi.hidden());
+    assertTrue(fieldUi.continuePreviousLine());
   }
 }

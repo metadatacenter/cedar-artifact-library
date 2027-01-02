@@ -131,7 +131,7 @@ final class JsonNodeReaders {
     String location = path + "/" + key.replace("~", "~0").replace("/", "~1");
     if (body.has(JSON_LD_VALUE))
       return new LiteralAnnotationValue(readRequiredString(body, location, JSON_LD_VALUE));
-    return new IriAnnotationValue(readRequiredAbsoluteUri(body, location, JSON_LD_ID));
+    return new IriAnnotationValue(readRequiredStandaloneUri(body, location, JSON_LD_ID));
   }
 
   static @Nullable ObjectNode readAnnotationsNode(ObjectNode parentNode, String path, String fieldKey) {
@@ -357,6 +357,19 @@ final class JsonNodeReaders {
     }
   }
 
+
+  /**
+   * An identifier-valued key: absent or null reads as no value, and a stated value must be a
+   * standalone IRI. Unlike {@link #readUri}, the empty string is refused rather than read as absent.
+   */
+  static Optional<URI> readStandaloneUri(ObjectNode sourceNode, String path, String fieldKey) {
+    JsonNode jsonNode = sourceNode.get(fieldKey);
+
+    if (jsonNode == null || jsonNode.isNull())
+      return Optional.empty();
+
+    return Optional.of(readRequiredStandaloneUri(sourceNode, path, fieldKey));
+  }
 
   /**
    * An identifier-valued key: absent or null reads as no value, and a stated value must be an

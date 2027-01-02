@@ -50,12 +50,12 @@ final class ValueConstraintRulesReader
   static final Set<String> DURATION_KEYS = Set.of("minValue", "maxValue", "coarsestGranularity", "finestGranularity");
   /** Every rule key of any family, with the datatype. A bound field states none of these. */
   static final Set<String> RULE_KEYS = Set.of(ValueConstraintModel.DATATYPE, "minLength", "maxLength", "regex",
-    "unit", "minValue", "maxValue", "decimalPlaces", "values", "exclude", "actions", "coarsestGranularity", "finestGranularity",
+    "unit", "minValue", "maxValue", "decimalPlaces", "values", "exclude", "coarsestGranularity", "finestGranularity",
     "includeInactive");
   /** Keys that describe a field's use of a value constraint, never the value constraint itself. */
   static final Set<String> FIELD_LOCAL_KEYS = Set.of("requiredValue", "recommendedValue", "multipleChoice",
     "defaultValue", "default", "required", "recommended", "multiple", "isMultiple", "minItems", "maxItems", "hidden",
-    "_ui", "children", "configuration", "valueRecommendation", "continuePreviousLine", "actions", "literals",
+    "_ui", "children", "configuration", "continuePreviousLine", "literals",
     "properties", "constraint", "_valueConstraintRef", "numberType", "unitOfMeasure", "decimalPlace", "ontologies",
     "classes", "branches", "valueSets", "booleanType", "durationType", "temporalType", "inputTimeFormat", "temporalGranularity");
   private static final String VALUES = ModelNodeNames.VALUE_CONSTRAINTS_VALUES;
@@ -425,6 +425,10 @@ final class ValueConstraintRulesReader
     List<AtomicCodedOperand> atoms = new ArrayList<>(operands.size());
     for (int j = 0; j < operands.size(); j++)
       atoms.add((AtomicCodedOperand)readCodedEntry(operands.get(j), entryPath + "/" + OF + "/" + j, mode, true));
+    YamlArtifactReader.firstRepeat(operands).ifPresent(j -> {
+      throw new ValueConstraintParseException(mode.invalid(), "this entry repeats an earlier one", "",
+        entryPath + "/" + OF + "/" + j);
+    });
     return new CodedOperand.IntersectionOperand(atoms);
   }
 

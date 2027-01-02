@@ -170,9 +170,10 @@ public final class JsonValueConstraintReader
       throw new ArtifactParseException("Expecting an IRI string", "@id", path);
     URI id;
     try {
-      id = IriSyntax.absolute(raw.textValue());
+      id = IriSyntax.standalone(raw.textValue());
     } catch (URISyntaxException e) {
-      throw new ArtifactParseException("Invalid URI " + raw.textValue() + "; an identifier must be an absolute IRI",
+      throw new ArtifactParseException("Invalid URI " + raw.textValue() + "; an identifier "
+        + org.metadatacenter.model.validation.IdentifierPolicy.standaloneRequirement(raw.textValue()),
         "@id", path);
     }
     if (!ValueConstraintReference.isValueConstraintIri(id))

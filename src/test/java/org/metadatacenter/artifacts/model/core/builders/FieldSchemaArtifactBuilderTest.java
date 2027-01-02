@@ -8,7 +8,6 @@ import org.metadatacenter.artifacts.model.core.fields.InputTimeFormat;
 import org.metadatacenter.artifacts.model.core.fields.TemporalGranularity;
 import org.metadatacenter.artifacts.model.core.fields.XsdNumericDatatype;
 import org.metadatacenter.artifacts.model.core.fields.XsdTemporalDatatype;
-import org.metadatacenter.artifacts.model.core.fields.constraints.ValueConstraintsActionType;
 import org.metadatacenter.artifacts.model.core.fields.constraints.ValueType;
 
 import java.net.URI;
@@ -23,14 +22,13 @@ public class FieldSchemaArtifactBuilderTest {
     Integer minLength = 0;
     Integer maxLength = 10;
     String regex = ".*";
-    boolean valueRecommendation = false;
 
     TextField textField = TextField.builder().
         withName(name).
         withDescription(description).
         withMinLength(minLength).
         withMaxLength(maxLength).
-        withRegex(regex).withValueRecommendationEnabled(valueRecommendation).
+        withRegex(regex).
         build();
 
     Assertions.assertEquals(FieldInputType.TEXTFIELD, textField.fieldUi().inputType());
@@ -39,7 +37,6 @@ public class FieldSchemaArtifactBuilderTest {
     Assertions.assertEquals(minLength, textField.minLength().get());
     Assertions.assertEquals(maxLength, textField.maxLength().get());
     Assertions.assertEquals(regex, textField.regex().get());
-    Assertions.assertEquals(valueRecommendation, textField.fieldUi().valueRecommendationEnabled());
   }
 
   @Test
@@ -49,14 +46,13 @@ public class FieldSchemaArtifactBuilderTest {
     Integer minLength = 0;
     Integer maxLength = 10;
     String regex = ".*";
-    boolean valueRecommendation = false;
 
     TextField initialTextField = TextField.builder().
         withName(name).
         withDescription(description).
         withMinLength(minLength).
         withMaxLength(maxLength).
-        withRegex(regex).withValueRecommendationEnabled(valueRecommendation).
+        withRegex(regex).
         build();
 
     TextField clonedTextField = new TextField.TextFieldBuilder(initialTextField).build();
@@ -67,7 +63,6 @@ public class FieldSchemaArtifactBuilderTest {
     Assertions.assertEquals(minLength, clonedTextField.minLength().get());
     Assertions.assertEquals(maxLength, clonedTextField.maxLength().get());
     Assertions.assertEquals(regex, clonedTextField.regex().get());
-    Assertions.assertEquals(valueRecommendation, clonedTextField.fieldUi().valueRecommendationEnabled());
   }
 
   @Test
@@ -225,11 +220,6 @@ public class FieldSchemaArtifactBuilderTest {
     String classLabel = "Human";
     String classPrefLabel = "Homo Spiens";
     ValueType classValueType = ValueType.ONTOLOGY_CLASS;
-    URI actionTermUri = URI.create("http://purl.obolibrary.org/obo/NCBITaxon_51291");
-    URI actionSourceUri = URI.create("https://data.bioontology.org/ontologies/DOID");
-    String actionSource = "DOID";
-    ValueType actionValueType = ValueType.ONTOLOGY_CLASS;
-    Integer actionTo = 0;
 
     ControlledTermField controlledTermField = ControlledTermField.builder().
         withName(name).
@@ -237,8 +227,6 @@ public class FieldSchemaArtifactBuilderTest {
         withOntologyValueConstraint(ontologyUri, ontologyAcronym, ontologyName).
         withBranchValueConstraint(branchUri, branchSource, branchAcronym, branchName, branchMaxDepth).
         withClassValueConstraint(classUri, classSource, classLabel, classPrefLabel, classValueType).
-        withValueConstraintsAction(actionTermUri, actionSource, actionValueType, ValueConstraintsActionType.DELETE,
-            actionSourceUri, actionTo).
         build();
 
     Assertions.assertEquals(FieldInputType.TEXTFIELD, controlledTermField.fieldUi().inputType());
@@ -270,16 +258,6 @@ public class FieldSchemaArtifactBuilderTest {
         controlledTermField.valueConstraints().get().asControlledTermValueConstraints().classes().get(0).prefLabel());
     Assertions.assertEquals(classValueType,
         controlledTermField.valueConstraints().get().asControlledTermValueConstraints().classes().get(0).type());
-    Assertions.assertEquals(actionTermUri,
-        controlledTermField.valueConstraints().get().asControlledTermValueConstraints().actions().get(0).termUri());
-    Assertions.assertEquals(actionSourceUri,
-        controlledTermField.valueConstraints().get().asControlledTermValueConstraints().actions().get(0).sourceUri().get());
-    Assertions.assertEquals(actionSource,
-        controlledTermField.valueConstraints().get().asControlledTermValueConstraints().actions().get(0).source());
-    Assertions.assertEquals(actionValueType,
-        controlledTermField.valueConstraints().get().asControlledTermValueConstraints().actions().get(0).type());
-    Assertions.assertEquals(actionTo,
-        controlledTermField.valueConstraints().get().asControlledTermValueConstraints().actions().get(0).to().get());
   }
 
   @Test
@@ -299,11 +277,6 @@ public class FieldSchemaArtifactBuilderTest {
     String classLabel = "Human";
     String classPrefLabel = "Homo Spiens";
     ValueType classValueType = ValueType.ONTOLOGY_CLASS;
-    URI actionTermUri = URI.create("http://purl.obolibrary.org/obo/NCBITaxon_51291");
-    URI actionSourceUri = URI.create("https://data.bioontology.org/ontologies/DOID");
-    String actionSource = "DOID";
-    ValueType actionValueType = ValueType.ONTOLOGY_CLASS;
-    Integer actionTo = 0;
 
     ControlledTermField initialControlledTermField = ControlledTermField.builder().
         withName(name).
@@ -311,8 +284,6 @@ public class FieldSchemaArtifactBuilderTest {
         withOntologyValueConstraint(ontologyUri, ontologyAcronym, ontologyName).
         withBranchValueConstraint(branchUri, branchSource, branchAcronym, branchName, branchMaxDepth).
         withClassValueConstraint(classUri, classSource, classLabel, classPrefLabel, classValueType).
-        withValueConstraintsAction(actionTermUri, actionSource, actionValueType, ValueConstraintsActionType.DELETE,
-            actionSourceUri, actionTo).
         build();
 
     ControlledTermField clonedControlledTermField =
@@ -347,16 +318,6 @@ public class FieldSchemaArtifactBuilderTest {
         clonedControlledTermField.valueConstraints().get().asControlledTermValueConstraints().classes().get(0).prefLabel());
     Assertions.assertEquals(classValueType,
         clonedControlledTermField.valueConstraints().get().asControlledTermValueConstraints().classes().get(0).type());
-    Assertions.assertEquals(actionTermUri,
-        clonedControlledTermField.valueConstraints().get().asControlledTermValueConstraints().actions().get(0).termUri());
-    Assertions.assertEquals(actionSourceUri,
-        clonedControlledTermField.valueConstraints().get().asControlledTermValueConstraints().actions().get(0).sourceUri().get());
-    Assertions.assertEquals(actionSource,
-        clonedControlledTermField.valueConstraints().get().asControlledTermValueConstraints().actions().get(0).source());
-    Assertions.assertEquals(actionValueType,
-        clonedControlledTermField.valueConstraints().get().asControlledTermValueConstraints().actions().get(0).type());
-    Assertions.assertEquals(actionTo,
-        clonedControlledTermField.valueConstraints().get().asControlledTermValueConstraints().actions().get(0).to().get());
   }
 
   @Test
@@ -927,7 +888,7 @@ public class FieldSchemaArtifactBuilderTest {
     String name = "Field name";
     String description = "Field description";
     String preferredLabel = "Field label";
-    String content = "Content";
+    String content = "https://example.org/image.png";
 
     ImageField imageField = ImageField.builder().
         withName(name).
@@ -948,7 +909,7 @@ public class FieldSchemaArtifactBuilderTest {
     String name = "Field name";
     String description = "Field description";
     String preferredLabel = "Field label";
-    String content = "Content";
+    String content = "https://example.org/image.png";
 
     ImageField initialImageField = ImageField.builder().
         withName(name).

@@ -330,8 +330,8 @@ public class JsonArtifactReader implements ArtifactReader<ObjectNode> {
     List<URI> jsonLdTypes = readUriArray(sourceNode, path, JSON_LD_TYPE);
     Optional<URI> jsonLdId = readSchemaJsonLdId(sourceNode, path);
     List<URI> instanceJsonLdType = readInstanceJsonLdTypes(sourceNode, path);
-    Optional<URI> createdBy = readUri(sourceNode, path, PAV_CREATED_BY);
-    Optional<URI> modifiedBy = readUri(sourceNode, path, OSLC_MODIFIED_BY);
+    Optional<URI> createdBy = readStandaloneUri(sourceNode, path, PAV_CREATED_BY);
+    Optional<URI> modifiedBy = readStandaloneUri(sourceNode, path, OSLC_MODIFIED_BY);
     Optional<OffsetDateTime> createdOn = readOffsetDateTime(sourceNode, path, PAV_CREATED_ON);
     Optional<OffsetDateTime> lastUpdatedOn = readOffsetDateTime(sourceNode, path, PAV_LAST_UPDATED_ON);
     // `title` is derived, not read: it restates the artifact's name and says what kind of thing the
@@ -348,7 +348,7 @@ public class JsonArtifactReader implements ArtifactReader<ObjectNode> {
       isRootPath(path) ? ArtifactDefaults.Policy.APPLY : ArtifactDefaults.Policy.PRESERVE;
     Optional<Version> version = ArtifactDefaults.version(readVersion(sourceNode, path, PAV_VERSION), defaultingPolicy);
     Optional<Status> status = ArtifactDefaults.status(readStatus(sourceNode, path, BIBO_STATUS), defaultingPolicy);
-    Optional<URI> previousVersion = readAbsoluteUri(sourceNode, path, PAV_PREVIOUS_VERSION);
+    Optional<URI> previousVersion = readStandaloneUri(sourceNode, path, PAV_PREVIOUS_VERSION);
     Optional<URI> derivedFrom = readDerivedFrom(sourceNode, path);
     LinkedHashMap<String, FieldSchemaArtifact> fieldSchemas = new LinkedHashMap<>();
     LinkedHashMap<String, ElementSchemaArtifact> elementSchemas = new LinkedHashMap<>();
@@ -383,8 +383,8 @@ public class JsonArtifactReader implements ArtifactReader<ObjectNode> {
     List<URI> jsonLdTypes = readUriArray(sourceNode, path, JSON_LD_TYPE);
     Optional<URI> jsonLdId = readSchemaJsonLdId(sourceNode, path);
     List<URI> instanceJsonLdType = readInstanceJsonLdTypes(sourceNode, path);
-    Optional<URI> createdBy = readUri(sourceNode, path, PAV_CREATED_BY);
-    Optional<URI> modifiedBy = readUri(sourceNode, path, OSLC_MODIFIED_BY);
+    Optional<URI> createdBy = readStandaloneUri(sourceNode, path, PAV_CREATED_BY);
+    Optional<URI> modifiedBy = readStandaloneUri(sourceNode, path, OSLC_MODIFIED_BY);
     Optional<OffsetDateTime> createdOn = readOffsetDateTime(sourceNode, path, PAV_CREATED_ON);
     Optional<OffsetDateTime> lastUpdatedOn = readOffsetDateTime(sourceNode, path, PAV_LAST_UPDATED_ON);
     readRequiredString(sourceNode, path, JSON_SCHEMA_TITLE);
@@ -398,7 +398,7 @@ public class JsonArtifactReader implements ArtifactReader<ObjectNode> {
       isRootPath(path) ? ArtifactDefaults.Policy.APPLY : ArtifactDefaults.Policy.PRESERVE;
     Optional<Version> version = ArtifactDefaults.version(readVersion(sourceNode, path, PAV_VERSION), defaultingPolicy);
     Optional<Status> status = ArtifactDefaults.status(readStatus(sourceNode, path, BIBO_STATUS), defaultingPolicy);
-    Optional<URI> previousVersion = readAbsoluteUri(sourceNode, path, PAV_PREVIOUS_VERSION);
+    Optional<URI> previousVersion = readStandaloneUri(sourceNode, path, PAV_PREVIOUS_VERSION);
     Optional<URI> derivedFrom = readDerivedFrom(sourceNode, path);
     Optional<String> preferredLabel = readString(sourceNode, path, SKOS_PREFLABEL);
     List<String> alternateLabels = readStringArray(sourceNode, path, SKOS_ALTLABEL);
@@ -438,8 +438,8 @@ public class JsonArtifactReader implements ArtifactReader<ObjectNode> {
     LinkedHashMap<String, URI> jsonLdContext = readSchemaContext(sourceNode, path);
     List<URI> jsonLdTypes = readUriArray(sourceNode, path, JSON_LD_TYPE);
     Optional<URI> jsonLdId = readSchemaJsonLdId(sourceNode, path);
-    Optional<URI> createdBy = readUri(sourceNode, path, PAV_CREATED_BY);
-    Optional<URI> modifiedBy = readUri(sourceNode, path, OSLC_MODIFIED_BY);
+    Optional<URI> createdBy = readStandaloneUri(sourceNode, path, PAV_CREATED_BY);
+    Optional<URI> modifiedBy = readStandaloneUri(sourceNode, path, OSLC_MODIFIED_BY);
     Optional<OffsetDateTime> createdOn = readOffsetDateTime(sourceNode, path, PAV_CREATED_ON);
     Optional<OffsetDateTime> lastUpdatedOn = readOffsetDateTime(sourceNode, path, PAV_LAST_UPDATED_ON);
     readRequiredString(sourceNode, path, JSON_SCHEMA_TITLE);
@@ -453,7 +453,7 @@ public class JsonArtifactReader implements ArtifactReader<ObjectNode> {
       isRootPath(path) ? ArtifactDefaults.Policy.APPLY : ArtifactDefaults.Policy.PRESERVE;
     Optional<Version> version = ArtifactDefaults.version(readVersion(sourceNode, path, PAV_VERSION), defaultingPolicy);
     Optional<Status> status = ArtifactDefaults.status(readStatus(sourceNode, path, BIBO_STATUS), defaultingPolicy);
-    Optional<URI> previousVersion = readAbsoluteUri(sourceNode, path, PAV_PREVIOUS_VERSION);
+    Optional<URI> previousVersion = readStandaloneUri(sourceNode, path, PAV_PREVIOUS_VERSION);
     Optional<URI> derivedFrom = readDerivedFrom(sourceNode, path);
     Optional<String> preferredLabel = readString(sourceNode, path, SKOS_PREFLABEL);
     List<String> alternateLabels = readStringArray(sourceNode, path, SKOS_ALTLABEL);
@@ -478,13 +478,20 @@ public class JsonArtifactReader implements ArtifactReader<ObjectNode> {
         && coded.isComposed();
     Optional<ValueConstraints> unboundConstraints = composed
         ? Optional.of(ControlledTermValueConstraints.create(List.of(), List.of(), List.of(),
-            Optional.empty(), List.of(), false, false, false))
+            Optional.empty(), false, false, false))
         : valueConstraints;
+    List<URI> instanceJsonLdTypes = readInstanceJsonLdTypes(sourceNode, path);
     FieldSchemaArtifact field = FieldSchemaArtifact.create(internalName, internalDescription, jsonLdContext,
         jsonLdTypes, jsonLdId, schemaOrgName, schemaOrgDescription, schemaOrgIdentifier, version, status,
         previousVersion, derivedFrom, isMultiInstance, minItems, maxItems, propertyUri, createdBy, modifiedBy,
         createdOn, lastUpdatedOn, preferredLabel, alternateLabels, language, fieldUi, unboundConstraints,
         annotations);
+    if (!instanceJsonLdTypes.isEmpty()) {
+      if (!field.takesInstanceJsonLdTypes())
+        throw new ArtifactParseException("This field type cannot restrict answer @type", JSON_LD_TYPE,
+            path + "/properties/@type");
+      field = field.withInstanceJsonLdTypes(instanceJsonLdTypes);
+    }
     field = ValueConstraintBindingReader.bind(field, valueConstraintBinding, valueConstraints, fieldPath);
     ValueConstraintBindingReader.checkModelVersion(Optional.of(declaredModelVersion), field,
         SCHEMA_ORG_SCHEMA_VERSION, fieldPath);
@@ -631,11 +638,11 @@ public class JsonArtifactReader implements ArtifactReader<ObjectNode> {
     LinkedHashMap<String, URI> jsonLdContext = readInstanceContextTerms(sourceNode, path);
     List<URI> jsonLdTypes = readInstanceTypes(sourceNode, path);
     Optional<URI> jsonLdId = readJsonLdId(sourceNode, path);
-    Optional<URI> createdBy = readUri(sourceNode, path, PAV_CREATED_BY);
-    Optional<URI> modifiedBy = readUri(sourceNode, path, OSLC_MODIFIED_BY);
+    Optional<URI> createdBy = readStandaloneUri(sourceNode, path, PAV_CREATED_BY);
+    Optional<URI> modifiedBy = readStandaloneUri(sourceNode, path, OSLC_MODIFIED_BY);
     Optional<OffsetDateTime> createdOn = readOffsetDateTime(sourceNode, path, PAV_CREATED_ON);
     Optional<OffsetDateTime> lastUpdatedOn = readOffsetDateTime(sourceNode, path, PAV_LAST_UPDATED_ON);
-    URI isBasedOn = readRequiredAbsoluteUri(sourceNode, path, SCHEMA_IS_BASED_ON);
+    URI isBasedOn = readRequiredStandaloneUri(sourceNode, path, SCHEMA_IS_BASED_ON);
     Optional<URI> derivedFrom = readDerivedFrom(sourceNode, path);
     Optional<String> name = readString(sourceNode, path, SCHEMA_ORG_NAME);
     Optional<String> description = readString(sourceNode, path, SCHEMA_ORG_DESCRIPTION);
@@ -670,8 +677,8 @@ public class JsonArtifactReader implements ArtifactReader<ObjectNode> {
     LinkedHashMap<String, URI> jsonLdContext = readInstanceContextTerms(sourceNode, path);
     List<URI> jsonLdTypes = readInstanceTypes(sourceNode, path);
     Optional<URI> jsonLdId = readJsonLdId(sourceNode, path);
-    Optional<URI> createdBy = readUri(sourceNode, path, PAV_CREATED_BY);
-    Optional<URI> modifiedBy = readUri(sourceNode, path, OSLC_MODIFIED_BY);
+    Optional<URI> createdBy = readStandaloneUri(sourceNode, path, PAV_CREATED_BY);
+    Optional<URI> modifiedBy = readStandaloneUri(sourceNode, path, OSLC_MODIFIED_BY);
     Optional<OffsetDateTime> createdOn = readOffsetDateTime(sourceNode, path, PAV_CREATED_ON);
     Optional<OffsetDateTime> lastUpdatedOn = readOffsetDateTime(sourceNode, path, PAV_LAST_UPDATED_ON);
     Optional<String> name = readString(sourceNode, path, SCHEMA_ORG_NAME);
@@ -691,45 +698,21 @@ public class JsonArtifactReader implements ArtifactReader<ObjectNode> {
         singleInstanceElementInstances, multiInstanceElementInstances, attributeValueFieldInstances, annotations);
   }
 
-  /** An instance's or an element occurrence's {@code @id}, which is an identifier at every depth. */
+  /** An instance's or an element occurrence's {@code @id}, which is a standalone IRI at every depth. */
   private Optional<URI> readJsonLdId(ObjectNode sourceNode, String path) {
-    return readIdentifier(sourceNode, path, JSON_LD_ID, true);
+    return readIdentifier(sourceNode, path, JSON_LD_ID);
   }
 
-  /**
-   * A schema artifact's {@code @id}. A nested child's may be a temporary, relative one: the Template
-   * Designer writes one for a child it has just added, and the server replaces it on a write. The
-   * artifact's own is an identifier.
-   */
+  /** A schema artifact's {@code @id}, which is a standalone IRI at every depth. */
   private Optional<URI> readSchemaJsonLdId(ObjectNode sourceNode, String path) {
-    return readIdentifier(sourceNode, path, JSON_LD_ID, path.isEmpty());
+    return readIdentifier(sourceNode, path, JSON_LD_ID);
   }
 
   private Optional<URI> readDerivedFrom(ObjectNode sourceNode, String path) {
-    return readIdentifier(sourceNode, path, PAV_DERIVED_FROM, true);
+    return readIdentifier(sourceNode, path, PAV_DERIVED_FROM);
   }
 
-  /**
-   * An identifier-valued key, refusing an empty string.
-   *
-   * A document writes {@code ""} where one has not been assigned — half the element occurrences in the
-   * shared corpus once did, and 289 schema artifacts wrote one for {@code pav:derivedFrom} — and
-   * reading it as though the key were absent hides that from whoever wrote it, then writes {@code null}
-   * back in its place.
-   *
-   * The meta-schema agrees where it can. Both keys are typed as a string with {@code format: uri}, and
-   * the validator does assert that format: it rejects {@code "not a uri at all"}. What it accepts is
-   * the empty string, because {@code ""} is a well-formed relative URI reference. So the rule the schema
-   * means is one the schema cannot state, and a reader is where it gets stated.
-   *
-   * What absence looks like differs by key. An artifact awaiting an identifier writes {@code @id: null},
-   * since the server assigns it; {@code pav:derivedFrom} is optional, so an artifact derived from
-   * nothing leaves it out.
-   *
-   * A stated identifier is an absolute IRI where {@code absolute} says so, and otherwise any IRI
-   * reference.
-   */
-  private Optional<URI> readIdentifier(ObjectNode sourceNode, String path, String key, boolean absolute) {
+  private Optional<URI> readIdentifier(ObjectNode sourceNode, String path, String key) {
     JsonNode node = sourceNode.get(key);
 
     if (node != null && node.isTextual() && TextPolicy.isBlank(node.asText()))
@@ -737,7 +720,7 @@ public class JsonArtifactReader implements ArtifactReader<ObjectNode> {
           "An empty string is not a URI; write null or leave the key out where there is no value",
           key, path);
 
-    return absolute ? readAbsoluteUri(sourceNode, path, key) : readUri(sourceNode, path, key);
+    return readStandaloneUri(sourceNode, path, key);
   }
 
   /** The refusal of an object that lacks {@code @context} and carries a child. */
@@ -782,7 +765,7 @@ public class JsonArtifactReader implements ArtifactReader<ObjectNode> {
     }
     Optional<String> sourceSystem = readProvenanceString(sourceNode, path, TermProvenancePolicy.SOURCE_SYSTEM);
     Optional<String> sourceIri = readProvenanceString(sourceNode, path, TermProvenancePolicy.SOURCE_IRI);
-    validateFieldIri(sourceIri, TermProvenancePolicy.SOURCE_IRI, path);
+    validateStandaloneIri(sourceIri, TermProvenancePolicy.SOURCE_IRI, path);
     Optional<VersionSpec> version = Optional.empty();
     JsonNode versionNode = sourceNode.get(TermProvenancePolicy.VERSION);
     if (versionNode != null) {
@@ -856,16 +839,16 @@ public class JsonArtifactReader implements ArtifactReader<ObjectNode> {
     if (sourceNode.path(JSON_LD_ID).isNull())
       throw new ArtifactParseException("An IRI-valued field with nothing in it is an empty object, not a null @id",
           JSON_LD_ID, path);
-    // A value may state a list of types, which JSON-LD and the value schema allow and the validator
-    // accepts, whatever else the value holds. The model keeps the list as stated.
     JsonNode type = sourceNode.path(JSON_LD_TYPE);
-    JsonNode statedType = type.isArray() && type.size() == 1 ? type.get(0) : type;
+    if (sourceNode.has(JSON_LD_VALUE) && type.isArray())
+      throw new ArtifactParseException("A literal value takes a single @type, not an array", JSON_LD_TYPE, path);
     // The empty string parses as a relative reference, yet it names no datatype.
-    if (statedType.isTextual() && statedType.asText().isEmpty())
+    if (type.isTextual() && type.asText().isEmpty())
       throw new ArtifactParseException("Invalid datatype \"\"", JSON_LD_TYPE, path);
     // A literal's type is a datatype, and any other answer's is a class.
     if (!sourceNode.has(JSON_LD_VALUE)) refusePrefixedClasses(sourceNode, path);
     List<URI> jsonLdTypes = readUriArray(sourceNode, path, JSON_LD_TYPE);
+    if (!sourceNode.has(JSON_LD_VALUE)) refuseDuplicateTypes(jsonLdTypes, path);
     Optional<String> jsonLdId = readString(sourceNode, path, JSON_LD_ID);
     validateFieldIri(jsonLdId, JSON_LD_ID, path);
     if (jsonLdTypes.contains(BooleanFieldInstance.TYPE)) {
@@ -894,10 +877,24 @@ public class JsonArtifactReader implements ArtifactReader<ObjectNode> {
         language, carriesValueKey, statedNulls, provenance);
   }
 
+  private static void validateStandaloneIri(Optional<String> value, String key, String path) {
+    if (value.isEmpty()) return;
+    try {
+      if (value.get().isEmpty()) throw new IllegalArgumentException("Empty IRI");
+      if (!IdentifierPolicy.isStandalone(value.get()))
+        throw new ArtifactParseException("Value " + value.get() + " " + IdentifierPolicy.standaloneRequirement(value.get()), key, path);
+      org.metadatacenter.model.validation.IriReference.toUri(value.get());
+    } catch (java.net.URISyntaxException | IllegalArgumentException e) {
+      throw new ArtifactParseException("Value must be a valid nonempty IRI", key, path);
+    }
+  }
+
   private static void validateFieldIri(Optional<String> value, String key, String path) {
     if (value.isEmpty()) return;
     try {
       if (value.get().isEmpty()) throw new IllegalArgumentException("Empty IRI");
+      if (!IdentifierPolicy.isStandaloneReference(value.get()))
+        throw new ArtifactParseException("Value " + value.get() + " " + IdentifierPolicy.standaloneRequirement(value.get()), key, path);
       org.metadatacenter.model.validation.IriReference.toUri(value.get());
     } catch (java.net.URISyntaxException | IllegalArgumentException e) {
       throw new ArtifactParseException("Value must be a valid nonempty IRI", key, path);
@@ -1034,6 +1031,11 @@ public class JsonArtifactReader implements ArtifactReader<ObjectNode> {
 
         FieldInstanceArtifact perAttributeFieldInstance = singleInstanceFieldInstances.get(
             attributeValueFieldInstanceName);
+        if (perAttributeFieldInstance instanceof BooleanFieldInstance
+            || perAttributeFieldInstance.jsonLdTypes().contains(BooleanFieldInstance.TYPE)) {
+          throw new ArtifactParseException("An attribute-value entry cannot have datatype xsd:boolean",
+              attributeValueFieldInstanceName, path);
+        }
 
         if (attributeValueFieldInstanceGroups.containsKey(attributeValueFieldGroupName)) {
           attributeValueFieldInstanceGroups.get(attributeValueFieldGroupName)
@@ -1196,10 +1198,20 @@ public class JsonArtifactReader implements ArtifactReader<ObjectNode> {
     return childKey2URI;
   }
 
-  /** The classes an instance or an element occurrence states as its @type, each a standalone IRI. */
+  /** The classes an instance or an element occurrence states as its @type, each a distinct standalone IRI. */
   private List<URI> readInstanceTypes(ObjectNode sourceNode, String path) {
     refusePrefixedClasses(sourceNode, path);
-    return readUriArray(sourceNode, path, JSON_LD_TYPE);
+    List<URI> types = readUriArray(sourceNode, path, JSON_LD_TYPE);
+    refuseDuplicateTypes(types, path);
+    return types;
+  }
+
+  private static void refuseDuplicateTypes(List<URI> types, String path) {
+    Set<URI> seen = new HashSet<>();
+    for (URI type : types) {
+      if (!seen.add(type))
+        throw new ArtifactParseException("Instance type " + type + " occurs more than once", JSON_LD_TYPE, path);
+    }
   }
 
   /** Refuse a class that is not a standalone IRI. A datatype's name, such as xsd:string, is no class. */
@@ -1228,9 +1240,12 @@ public class JsonArtifactReader implements ArtifactReader<ObjectNode> {
    */
   private List<URI> readInstanceJsonLdTypes(ObjectNode sourceNode, String path) {
     JsonNode values = sourceNode.at("/properties/@type/oneOf/0/enum");
-    if (values.isMissingNode()) return List.of();
+    JsonNode arrayValues = sourceNode.at("/properties/@type/oneOf/1/items/enum");
+    if (values.isMissingNode() && arrayValues.isMissingNode()) return List.of();
     if (!values.isArray() || values.isEmpty())
       throw new ArtifactParseException("Instance types must be a nonempty array of IRIs", "enum", path);
+    if (!arrayValues.isMissingNode() && !values.equals(arrayValues))
+      throw new ArtifactParseException("Both forms of @type must allow the same types", "enum", path);
     List<URI> types = new ArrayList<>();
     for (JsonNode value : values) {
       if (!value.isTextual()) throw new ArtifactParseException("Instance type must be an IRI string", "enum", path);
@@ -1265,7 +1280,8 @@ public class JsonArtifactReader implements ArtifactReader<ObjectNode> {
     String uiPath = path + "/" + fieldKey;
 
     FieldInputType fieldInputType = readFieldInputType(uiNode, uiPath, UI_FIELD_INPUT_TYPE);
-    boolean valueRecommendationEnabled = readBoolean(uiNode, uiPath, UI_VALUE_RECOMMENDATION_ENABLED, false);
+    if (uiNode.has(UI_VALUE_RECOMMENDATION_ENABLED))
+      throw new ArtifactParseException("valueRecommendationEnabled is not supported", UI_VALUE_RECOMMENDATION_ENABLED, uiPath);
     boolean hidden = readBoolean(uiNode, uiPath, UI_HIDDEN, false);
     boolean continuePreviousLine = readBoolean(uiNode, uiPath, UI_CONTINUE_PREVIOUS_LINE, false);
     // The canonical wire form nests static dimensions as _ui._size {width, height}; the
@@ -1293,9 +1309,13 @@ public class JsonArtifactReader implements ArtifactReader<ObjectNode> {
       return NumericFieldUi.create(hidden, continuePreviousLine);
     } else if (fieldInputType.isStatic()) {
       Optional<String> content = readString(uiNode, uiPath, UI_CONTENT);
+      if (fieldInputType == FieldInputType.IMAGE && content.isPresent() && !content.get().isEmpty()
+          && !IdentifierPolicy.isStandalone(content.get()))
+        throw new ArtifactParseException("An image URL " + IdentifierPolicy.standaloneRequirement(content.get()),
+            UI_CONTENT, uiPath);
       return StaticFieldUi.create(fieldInputType, content, hidden, width, height);
     } else {
-      return FieldUi.create(fieldInputType, hidden, continuePreviousLine, valueRecommendationEnabled);
+      return FieldUi.create(fieldInputType, hidden, continuePreviousLine);
     }
   }
 

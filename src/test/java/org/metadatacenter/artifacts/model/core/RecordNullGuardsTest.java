@@ -9,12 +9,10 @@ import org.metadatacenter.artifacts.model.core.fields.XsdTemporalDatatype;
 import org.metadatacenter.artifacts.model.core.fields.constraints.BranchValueConstraint;
 import org.metadatacenter.artifacts.model.core.fields.constraints.ClassValueConstraint;
 import org.metadatacenter.artifacts.model.core.fields.constraints.ConstraintLinks;
-import org.metadatacenter.artifacts.model.core.fields.constraints.ControlledTermValueConstraintsAction;
 import org.metadatacenter.artifacts.model.core.fields.constraints.EmailValueConstraints;
 import org.metadatacenter.artifacts.model.core.fields.constraints.LiteralValueConstraint;
 import org.metadatacenter.artifacts.model.core.fields.constraints.OntologyValueConstraint;
 import org.metadatacenter.artifacts.model.core.fields.constraints.PhoneNumberValueConstraints;
-import org.metadatacenter.artifacts.model.core.fields.constraints.ValueConstraintsActionType;
 import org.metadatacenter.artifacts.model.core.fields.constraints.ValueType;
 import org.metadatacenter.artifacts.model.core.fields.constraints.VersionSpec;
 
@@ -79,9 +77,6 @@ public class RecordNullGuardsTest
       Optional.of(TERM), Optional.of("BioPortal"), Optional.of(version), Optional.empty());
     BranchValueConstraint branch = new BranchValueConstraint(TERM, "DOID", "DOID", "disease", 2, Optional.of(TERM),
       Optional.of("BioPortal"), Optional.of(version), Optional.empty());
-    ControlledTermValueConstraintsAction action = new ControlledTermValueConstraintsAction(TERM, "DOID",
-      ValueType.ONTOLOGY_CLASS, ValueConstraintsActionType.MOVE, Optional.of(URI.create("https://example.org/source")),
-      Optional.of(1));
     Annotations annotations = Annotations.builder().withLiteralAnnotation("https://example.org/note", "checked")
       .withIriAnnotation("http://www.w3.org/2000/01/rdf-schema#seeAlso",URI.create("https://example.org/see-also")).build();
 
@@ -90,8 +85,7 @@ public class RecordNullGuardsTest
     List<FieldSchemaArtifact> fields = List.of(text,
       ControlledTermField.builder().withName("Disease").withOntologyValueConstraint(ontology)
         .withClassValueConstraint(term).withBranchValueConstraint(branch)
-        .withValueConstraintsAction(action.termUri(), action.source(), action.type(), action.action(),
-          action.sourceUri().orElseThrow(), action.to().orElseThrow()).withDefaultValue(TERM, "disease").build(),
+        .withDefaultValue(TERM, "disease").build(),
       TextAreaField.builder().withName("Notes").build(),
       NumericField.builder().withName("Count").withNumericType(XsdNumericDatatype.DECIMAL).withMinValue(1)
         .withDefaultValue(2).build(),

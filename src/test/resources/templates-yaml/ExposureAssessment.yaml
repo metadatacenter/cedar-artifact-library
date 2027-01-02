@@ -64,13 +64,12 @@ children:
   datatype: iri
   values:
   - type: branch
+    termBaseIri: http://purl.org/twc/HHEARVS_00004
+    termBaseLabel: Study Design Classification
     vocabulary:
       acronym: HHEARVS
       system: bioportal
       name: undefined (HHEARVS)
-    termBaseIri: http://purl.org/twc/HHEARVS_00004
-    termBaseLabel: Study Design Classification
-    termMaxDepth: 0
   createdOn: '2026-01-11T19:51:05-08:00'
   createdBy: https://metadatacenter.org/users/6d21a887-b704-49a9-922a-aa71632f3232
   modifiedOn: '2026-01-11T19:51:05-08:00'
@@ -87,13 +86,12 @@ children:
   datatype: iri
   values:
   - type: branch
+    termBaseIri: http://ncicb.nci.nih.gov/xml/owl/EVS/Thesaurus.owl#C25464
+    termBaseLabel: Country
     vocabulary:
       acronym: NCIT
       system: bioportal
       name: undefined (NCIT)
-    termBaseIri: http://ncicb.nci.nih.gov/xml/owl/EVS/Thesaurus.owl#C25464
-    termBaseLabel: Country
-    termMaxDepth: 0
   createdOn: '2026-01-11T19:51:05-08:00'
   createdBy: https://metadatacenter.org/users/6d21a887-b704-49a9-922a-aa71632f3232
   modifiedOn: '2026-01-11T19:51:05-08:00'
@@ -110,13 +108,12 @@ children:
   datatype: iri
   values:
   - type: branch
+    termBaseIri: http://purl.org/twc/HHEARVS_00003
+    termBaseLabel: Study State
     vocabulary:
       acronym: HHEARVS
       system: bioportal
       name: undefined (HHEARVS)
-    termBaseIri: http://purl.org/twc/HHEARVS_00003
-    termBaseLabel: Study State
-    termMaxDepth: 0
   createdOn: '2026-01-11T19:51:05-08:00'
   createdBy: https://metadatacenter.org/users/6d21a887-b704-49a9-922a-aa71632f3232
   modifiedOn: '2026-01-11T19:51:05-08:00'
@@ -163,13 +160,12 @@ children:
   datatype: iri
   values:
   - type: branch
+    termBaseIri: https://purl.exposure.io/vocab/evs/EVS_0000001
+    termBaseLabel: Study Population Sampling Design
     vocabulary:
       acronym: EVS
       system: bioportal
       name: undefined (EVS)
-    termBaseIri: https://purl.exposure.io/vocab/evs/EVS_0000001
-    termBaseLabel: Study Population Sampling Design
-    termMaxDepth: 0
   createdOn: '2026-01-11T19:51:05-08:00'
   createdBy: https://metadatacenter.org/users/6d21a887-b704-49a9-922a-aa71632f3232
   modifiedOn: '2026-01-11T19:51:05-08:00'
@@ -213,13 +209,12 @@ children:
   datatype: iri
   values:
   - type: branch
+    termBaseIri: http://purl.org/twc/HHEARVS_00006
+    termBaseLabel: Study Life Stages
     vocabulary:
       acronym: HHEARVS
       system: bioportal
       name: undefined (HHEARVS)
-    termBaseIri: http://purl.org/twc/HHEARVS_00006
-    termBaseLabel: Study Life Stages
-    termMaxDepth: 0
   createdOn: '2026-01-11T19:51:05-08:00'
   createdBy: https://metadatacenter.org/users/6d21a887-b704-49a9-922a-aa71632f3232
   modifiedOn: '2026-01-11T19:51:05-08:00'
@@ -236,13 +231,12 @@ children:
   datatype: iri
   values:
   - type: branch
+    termBaseIri: https://sbmi.uth.edu/bsdi/SDoHO#209
+    termBaseLabel: Biological_Sex
     vocabulary:
       acronym: SDOHO
       system: bioportal
       name: undefined (SDOHO)
-    termBaseIri: https://sbmi.uth.edu/bsdi/SDoHO#209
-    termBaseLabel: Biological_Sex
-    termMaxDepth: 0
   createdOn: '2026-01-11T19:51:05-08:00'
   createdBy: https://metadatacenter.org/users/6d21a887-b704-49a9-922a-aa71632f3232
   modifiedOn: '2026-01-11T19:51:05-08:00'
@@ -259,13 +253,12 @@ children:
   datatype: iri
   values:
   - type: branch
+    termBaseIri: https://sbmi.uth.edu/bsdi/SDoHO#210
+    termBaseLabel: Gender_Identity
     vocabulary:
       acronym: SDOHO
       system: bioportal
       name: undefined (SDOHO)
-    termBaseIri: https://sbmi.uth.edu/bsdi/SDoHO#210
-    termBaseLabel: Gender_Identity
-    termMaxDepth: 0
   createdOn: '2026-01-11T19:51:05-08:00'
   createdBy: https://metadatacenter.org/users/6d21a887-b704-49a9-922a-aa71632f3232
   modifiedOn: '2026-01-11T19:51:05-08:00'
@@ -282,13 +275,12 @@ children:
   datatype: iri
   values:
   - type: branch
+    termBaseIri: https://sbmi.uth.edu/bsdi/SDoHO#352
+    termBaseLabel: Ethnicity
     vocabulary:
       acronym: SDOHO
       system: bioportal
       name: undefined (SDOHO)
-    termBaseIri: https://sbmi.uth.edu/bsdi/SDoHO#352
-    termBaseLabel: Ethnicity
-    termMaxDepth: 0
   createdOn: '2026-01-11T19:51:05-08:00'
   createdBy: https://metadatacenter.org/users/6d21a887-b704-49a9-922a-aa71632f3232
   modifiedOn: '2026-01-11T19:51:05-08:00'
@@ -305,13 +297,12 @@ children:
   datatype: iri
   values:
   - type: branch
+    termBaseIri: https://sbmi.uth.edu/bsdi/SDoHO#222
+    termBaseLabel: Race
     vocabulary:
       acronym: SDOHO
       system: bioportal
       name: undefined (SDOHO)
-    termBaseIri: https://sbmi.uth.edu/bsdi/SDoHO#222
-    termBaseLabel: Race
-    termMaxDepth: 0
   createdOn: '2026-01-11T19:51:05-08:00'
   createdBy: https://metadatacenter.org/users/6d21a887-b704-49a9-922a-aa71632f3232
   modifiedOn: '2026-01-11T19:51:05-08:00'
@@ -328,13 +319,12 @@ children:
   datatype: iri
   values:
   - type: branch
+    termBaseIri: http://purl.bioontology.org/ontology/SNOMEDCT/14679004
+    termBaseLabel: Occupation
     vocabulary:
       acronym: SNOMEDCT
       system: bioportal
       name: SNOMED CT (SNOMEDCT)
-    termBaseIri: http://purl.bioontology.org/ontology/SNOMEDCT/14679004
-    termBaseLabel: Occupation
-    termMaxDepth: 0
   createdOn: '2026-01-11T19:51:05-08:00'
   createdBy: https://metadatacenter.org/users/6d21a887-b704-49a9-922a-aa71632f3232
   modifiedOn: '2026-01-11T19:51:05-08:00'
@@ -378,13 +368,12 @@ children:
   datatype: iri
   values:
   - type: branch
+    termBaseIri: https://purl.exposure.io/vocab/evs/EVS_0000030
+    termBaseLabel: Environmental Stressor
     vocabulary:
       acronym: EVS
       system: bioportal
       name: undefined (EVS)
-    termBaseIri: https://purl.exposure.io/vocab/evs/EVS_0000030
-    termBaseLabel: Environmental Stressor
-    termMaxDepth: 0
   createdOn: '2026-01-11T19:51:05-08:00'
   createdBy: https://metadatacenter.org/users/6d21a887-b704-49a9-922a-aa71632f3232
   modifiedOn: '2026-01-11T19:51:05-08:00'
@@ -401,13 +390,12 @@ children:
   datatype: iri
   values:
   - type: branch
+    termBaseIri: https://purl.exposure.io/vocab/evs/EVS_0000002
+    termBaseLabel: Exposure Assessment Method
     vocabulary:
       acronym: EVS
       system: bioportal
       name: Exposure Value Set (EVS)
-    termBaseIri: https://purl.exposure.io/vocab/evs/EVS_0000002
-    termBaseLabel: Exposure Assessment Method
-    termMaxDepth: 0
   createdOn: '2026-01-11T19:51:05-08:00'
   createdBy: https://metadatacenter.org/users/6d21a887-b704-49a9-922a-aa71632f3232
   modifiedOn: '2026-01-11T19:51:05-08:00'
@@ -424,13 +412,12 @@ children:
   datatype: iri
   values:
   - type: branch
+    termBaseIri: http://purl.org/twc/HHEARVS_00008
+    termBaseLabel: Study Environmental Exposures Assessed
     vocabulary:
       acronym: HHEARVS
       system: bioportal
       name: undefined (HHEARVS)
-    termBaseIri: http://purl.org/twc/HHEARVS_00008
-    termBaseLabel: Study Environmental Exposures Assessed
-    termMaxDepth: 0
   createdOn: '2026-01-11T19:51:05-08:00'
   createdBy: https://metadatacenter.org/users/6d21a887-b704-49a9-922a-aa71632f3232
   modifiedOn: '2026-01-11T19:51:05-08:00'
@@ -447,13 +434,12 @@ children:
   datatype: iri
   values:
   - type: branch
+    termBaseIri: https://purl.exposure.io/vocab/evs/EVS_0000023
+    termBaseLabel: Exposure Route
     vocabulary:
       acronym: EVS
       system: bioportal
       name: undefined (EVS)
-    termBaseIri: https://purl.exposure.io/vocab/evs/EVS_0000023
-    termBaseLabel: Exposure Route
-    termMaxDepth: 0
   createdOn: '2026-01-11T19:51:05-08:00'
   createdBy: https://metadatacenter.org/users/6d21a887-b704-49a9-922a-aa71632f3232
   modifiedOn: '2026-01-11T19:51:05-08:00'
@@ -514,13 +500,12 @@ children:
   datatype: iri
   values:
   - type: branch
+    termBaseIri: https://purl.exposure.io/vocab/evs/EVS_0000007
+    termBaseLabel: Survey Assessment Method
     vocabulary:
       acronym: EVS
       system: bioportal
       name: Exposure Value Set (EVS)
-    termBaseIri: https://purl.exposure.io/vocab/evs/EVS_0000007
-    termBaseLabel: Survey Assessment Method
-    termMaxDepth: 0
   createdOn: '2026-01-11T19:51:05-08:00'
   createdBy: https://metadatacenter.org/users/6d21a887-b704-49a9-922a-aa71632f3232
   modifiedOn: '2026-01-11T19:51:05-08:00'
@@ -571,7 +556,6 @@ children:
   modifiedBy: https://metadatacenter.org/users/6d21a887-b704-49a9-922a-aa71632f3232
   configuration:
     propertyIri: https://schema.metadatacenter.org/properties/6ab8109e-602f-404d-9c0e-80f61ef84c9e
-    minItems: 0
 - key: sampled_media
   type: controlled-term-field
   name: sampled_media
@@ -582,13 +566,12 @@ children:
   datatype: iri
   values:
   - type: branch
+    termBaseIri: https://purl.exposure.io/vocab/evs/EVS_0000016
+    termBaseLabel: Sampled Environmental Media
     vocabulary:
       acronym: EVS
       system: bioportal
       name: Exposure Value Set (EVS)
-    termBaseIri: https://purl.exposure.io/vocab/evs/EVS_0000016
-    termBaseLabel: Sampled Environmental Media
-    termMaxDepth: 0
   createdOn: '2026-01-11T19:51:05-08:00'
   createdBy: https://metadatacenter.org/users/6d21a887-b704-49a9-922a-aa71632f3232
   modifiedOn: '2026-01-11T19:51:05-08:00'
@@ -605,13 +588,12 @@ children:
   datatype: iri
   values:
   - type: branch
+    termBaseIri: https://purl.exposure.io/vocab/evs/EVS_0000037
+    termBaseLabel: Type of Water Sampled
     vocabulary:
       acronym: EVS
       system: bioportal
       name: Exposure Value Set (EVS)
-    termBaseIri: https://purl.exposure.io/vocab/evs/EVS_0000037
-    termBaseLabel: Type of Water Sampled
-    termMaxDepth: 0
   createdOn: '2026-01-11T19:51:05-08:00'
   createdBy: https://metadatacenter.org/users/6d21a887-b704-49a9-922a-aa71632f3232
   modifiedOn: '2026-01-11T19:51:05-08:00'
@@ -628,13 +610,12 @@ children:
   datatype: iri
   values:
   - type: branch
+    termBaseIri: https://purl.exposure.io/vocab/evs/EVS_0000033
+    termBaseLabel: Air Sampling Location
     vocabulary:
       acronym: EVS
       system: bioportal
       name: undefined (EVS)
-    termBaseIri: https://purl.exposure.io/vocab/evs/EVS_0000033
-    termBaseLabel: Air Sampling Location
-    termMaxDepth: 0
   createdOn: '2026-01-11T19:51:05-08:00'
   createdBy: https://metadatacenter.org/users/6d21a887-b704-49a9-922a-aa71632f3232
   modifiedOn: '2026-01-11T19:51:05-08:00'
@@ -651,13 +632,12 @@ children:
   datatype: iri
   values:
   - type: branch
+    termBaseIri: https://purl.exposure.io/vocab/evs/EVS_0000043
+    termBaseLabel: Type of Dermal Sample
     vocabulary:
       acronym: EVS
       system: bioportal
       name: undefined (EVS)
-    termBaseIri: https://purl.exposure.io/vocab/evs/EVS_0000043
-    termBaseLabel: Type of Dermal Sample
-    termMaxDepth: 0
   createdOn: '2026-01-11T19:51:05-08:00'
   createdBy: https://metadatacenter.org/users/6d21a887-b704-49a9-922a-aa71632f3232
   modifiedOn: '2026-01-11T19:51:05-08:00'
@@ -708,7 +688,6 @@ children:
   modifiedBy: https://metadatacenter.org/users/6d21a887-b704-49a9-922a-aa71632f3232
   configuration:
     propertyIri: https://schema.metadatacenter.org/properties/05800e65-96b0-416c-8236-b253cf424887
-    minItems: 0
 - key: biological_media
   type: controlled-term-field
   name: biological_media
@@ -719,13 +698,12 @@ children:
   datatype: iri
   values:
   - type: branch
+    termBaseIri: https://purl.exposure.io/vocab/evs/EVS_0000015
+    termBaseLabel: Sampled Biological Media
     vocabulary:
       acronym: EVS
       system: bioportal
       name: undefined (EVS)
-    termBaseIri: https://purl.exposure.io/vocab/evs/EVS_0000015
-    termBaseLabel: Sampled Biological Media
-    termMaxDepth: 0
   createdOn: '2026-01-11T19:51:05-08:00'
   createdBy: https://metadatacenter.org/users/6d21a887-b704-49a9-922a-aa71632f3232
   modifiedOn: '2026-01-11T19:51:05-08:00'
@@ -778,7 +756,6 @@ children:
   modifiedBy: https://metadatacenter.org/users/6d21a887-b704-49a9-922a-aa71632f3232
   configuration:
     propertyIri: https://schema.metadatacenter.org/properties/70184c52-e33e-4410-867c-2ec808eb4873
-    minItems: 0
 - key: exposure_model
   type: controlled-term-field
   name: exposure_model
@@ -789,13 +766,12 @@ children:
   datatype: iri
   values:
   - type: branch
+    termBaseIri: https://purl.exposure.io/vocab/evs/EVS_0000017
+    termBaseLabel: Exposure Model
     vocabulary:
       acronym: EVS
       system: bioportal
       name: undefined (EVS)
-    termBaseIri: https://purl.exposure.io/vocab/evs/EVS_0000017
-    termBaseLabel: Exposure Model
-    termMaxDepth: 0
   createdOn: '2026-01-11T19:51:05-08:00'
   createdBy: https://metadatacenter.org/users/6d21a887-b704-49a9-922a-aa71632f3232
   modifiedOn: '2026-01-11T19:51:05-08:00'
@@ -847,7 +823,6 @@ children:
   modifiedBy: https://metadatacenter.org/users/6d21a887-b704-49a9-922a-aa71632f3232
   configuration:
     propertyIri: https://schema.metadatacenter.org/properties/7266fd35-ee30-422d-b169-9fd380ae2126
-    minItems: 0
 - key: limit_of_detection_reported
   type: checkbox-field
   name: limit_of_detection_reported
@@ -865,4 +840,3 @@ children:
   modifiedBy: https://metadatacenter.org/users/6d21a887-b704-49a9-922a-aa71632f3232
   configuration:
     propertyIri: https://schema.metadatacenter.org/properties/90f07cfe-ce88-48b5-9e25-1c3ff69d8d8b
-    minItems: 0

@@ -437,14 +437,24 @@ public class JsonArtifactRenderer implements ArtifactRenderer<ObjectNode> {
       }
 
       if (fieldSchemaArtifact.hasIRIValue()) {
-        rendering.put(JSON_SCHEMA_PROPERTIES, renderIRIFieldArtifactPropertiesJsonSchemaSpecification());
+        ObjectNode properties = renderIRIFieldArtifactPropertiesJsonSchemaSpecification();
+        if (!fieldSchemaArtifact.instanceJsonLdTypes().isEmpty()) {
+          properties.set(JSON_LD_TYPE,
+            renderUriOrUriArrayJsonSchemaTypeEnumSpecification(1, true, fieldSchemaArtifact.instanceJsonLdTypes()));
+        }
+        rendering.put(JSON_SCHEMA_PROPERTIES, properties);
       } else {
         if (fieldSchemaArtifact.fieldUi().isBoolean()) {
           ObjectNode properties = rendering.putObject(JSON_SCHEMA_PROPERTIES);
           properties.set(JSON_LD_TYPE, renderUriJsonSchemaTypeSpecification());
           properties.putObject(JSON_LD_VALUE).putArray(JSON_SCHEMA_TYPE).add("boolean").add("null");
         } else {
-          rendering.put(JSON_SCHEMA_PROPERTIES, renderLiteralFieldArtifactPropertiesJsonSchemaSpecification());
+          ObjectNode properties = renderLiteralFieldArtifactPropertiesJsonSchemaSpecification();
+          if (!fieldSchemaArtifact.instanceJsonLdTypes().isEmpty()) {
+            properties.set(JSON_LD_TYPE,
+              renderUriOrUriArrayJsonSchemaTypeEnumSpecification(1, true, fieldSchemaArtifact.instanceJsonLdTypes()));
+          }
+          rendering.put(JSON_SCHEMA_PROPERTIES, properties);
         }
         rendering.put(JSON_SCHEMA_REQUIRED, MAPPER.createArrayNode());
         rendering.withArray(JSON_SCHEMA_REQUIRED).add(JSON_LD_VALUE);

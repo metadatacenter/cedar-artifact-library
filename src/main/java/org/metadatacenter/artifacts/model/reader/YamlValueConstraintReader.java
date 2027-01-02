@@ -139,9 +139,10 @@ public final class YamlValueConstraintReader
       throw new ArtifactParseException("Expecting an IRI string", ID, path);
     URI id;
     try {
-      id = IriSyntax.absolute(text);
+      id = IriSyntax.standalone(text);
     } catch (URISyntaxException e) {
-      throw new ArtifactParseException("Invalid URI " + text + "; an identifier must be an absolute IRI", ID, path);
+      throw new ArtifactParseException("Invalid URI " + text + "; an identifier "
+        + org.metadatacenter.model.validation.IdentifierPolicy.standaloneRequirement(text), ID, path);
     }
     if (!ValueConstraintReference.isValueConstraintIri(id))
       throw new ValueConstraintParseException(ValueConstraintFailure.WRONG_REFERENCE_KIND,

@@ -321,13 +321,6 @@
           "maxDepth" : 0,
           "sourceSystem" : "bioportal"
         } ],
-        "actions" : [ {
-          "termUri" : "http://purl.org/datacite/v4.4/OtherTitle",
-          "source" : "DATACITE-VOCAB",
-          "type" : "OntologyClass",
-          "action" : "delete",
-          "sourceUri" : "http://purl.org/datacite/v4.4/TitleType"
-        } ],
         "requiredValue" : false
       },
       "properties" : {

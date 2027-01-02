@@ -60,6 +60,7 @@ public abstract sealed class FieldSchemaArtifactBuilder<SELF extends FieldSchema
   protected @Nullable FieldUi fieldUi;
   protected Optional<ValueConstraints> valueConstraints = Optional.empty();
   protected Optional<Annotations> annotations = Optional.empty();
+  protected List<URI> instanceJsonLdTypes = List.of();
 
   static public FieldSchemaArtifactBuilder builder(FieldSchemaArtifact fieldSchemaArtifact) {
     return switch (fieldSchemaArtifact) {
@@ -137,6 +138,7 @@ public abstract sealed class FieldSchemaArtifactBuilder<SELF extends FieldSchema
     this.fieldUi = fieldSchemaArtifact.fieldUi();
     this.valueConstraints = fieldSchemaArtifact.valueConstraints();
     this.annotations = fieldSchemaArtifact.annotations();
+    this.instanceJsonLdTypes = fieldSchemaArtifact.instanceJsonLdTypes();
   }
 
   /**
@@ -161,10 +163,9 @@ public abstract sealed class FieldSchemaArtifactBuilder<SELF extends FieldSchema
   public abstract SELF withRecommendedValue(boolean recommendedValue);
 
   /*
-   * No withContinuePreviousLine and no withValueRecommendationEnabled. Both belong to a dynamic
-   * field, and the dynamic field builders declare them themselves; a static field's _ui has nowhere
-   * to keep either, so asking one of those builders is a compile error rather than a setting that
-   * goes nowhere.
+   * No withContinuePreviousLine here. It belongs to a dynamic field, and the dynamic field builders
+   * declare it themselves; a static field's _ui has nowhere to keep it, so asking one of those
+   * builders is a compile error rather than a setting that goes nowhere.
    */
 
   public abstract SELF withHidden(boolean hidden);

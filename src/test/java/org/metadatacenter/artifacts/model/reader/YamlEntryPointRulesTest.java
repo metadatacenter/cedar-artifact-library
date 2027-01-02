@@ -201,8 +201,9 @@ public class YamlEntryPointRulesTest
     for (String setting : List.of("required", "recommended")) {
       LinkedHashMap<String, Object> yaml = RENDERER.renderTemplateSchemaArtifact(template());
       LinkedHashMap<String, Object> extra = child(yaml, 1);
-      Map<String, Object> configuration = (Map<String, Object>) Objects.requireNonNull(extra.get("configuration"));
+      LinkedHashMap<String, Object> configuration = new LinkedHashMap<>();
       configuration.put(setting, true);
+      extra.put("configuration", configuration);
       assertEquals(setting + " at /children/Extra/configuration: Unknown key \"" + setting + "\"; it is not part of this artifact's YAML form",
         refusal(() -> new YamlArtifactReader().readTemplateSchemaArtifact(yaml)));
 

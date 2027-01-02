@@ -30,7 +30,6 @@ import org.metadatacenter.artifacts.model.core.fields.constraints.BranchOperator
 import org.metadatacenter.artifacts.model.core.fields.constraints.BranchValueConstraint;
 import org.metadatacenter.artifacts.model.core.fields.constraints.ClassValueConstraint;
 import org.metadatacenter.artifacts.model.core.fields.constraints.ControlledTermValueConstraints;
-import org.metadatacenter.artifacts.model.core.fields.constraints.ControlledTermValueConstraintsAction;
 import org.metadatacenter.artifacts.model.core.fields.constraints.LinkValueConstraints;
 import org.metadatacenter.artifacts.model.core.fields.constraints.LiteralValueConstraint;
 import org.metadatacenter.artifacts.model.core.fields.constraints.NumericValueConstraints;
@@ -38,7 +37,6 @@ import org.metadatacenter.artifacts.model.core.fields.constraints.OntologyValueC
 import org.metadatacenter.artifacts.model.core.fields.constraints.TemporalValueConstraints;
 import org.metadatacenter.artifacts.model.core.fields.constraints.TextValueConstraints;
 import org.metadatacenter.artifacts.model.core.fields.constraints.ValueConstraints;
-import org.metadatacenter.artifacts.model.core.fields.constraints.ValueConstraintsActionType;
 import org.metadatacenter.artifacts.model.core.fields.constraints.VersionSpec;
 import org.metadatacenter.artifacts.model.core.fields.constraints.ValueType;
 import org.metadatacenter.artifacts.model.core.fields.FieldInputType;
@@ -80,6 +78,9 @@ final class JsonValueConstraintsReader {
       JsonNode reserved = vcNode.get(VALUE_CONSTRAINTS_VALUE_SETS);
       if (reserved != null && (!reserved.isArray() || !reserved.isEmpty()))
         throw new ArtifactParseException("Expected an empty array", VALUE_CONSTRAINTS_VALUE_SETS, vcPath);
+
+      if (vcNode.has(VALUE_CONSTRAINTS_ACTIONS))
+        throw new ArtifactParseException("actions are not supported", VALUE_CONSTRAINTS_ACTIONS, vcPath);
 
       boolean requiredValue = readBoolean(vcNode, vcPath, VALUE_CONSTRAINTS_REQUIRED_VALUE, false);
       boolean recommendedValue = readBoolean(vcNode, vcPath, VALUE_CONSTRAINTS_RECOMMENDED_VALUE, false);
@@ -131,6 +132,8 @@ final class JsonValueConstraintsReader {
           if ((!ValueConstraintRulesReader.DURATION_KEYS.contains(key) && !key.equals("defaultValue"))
             || !vcNode.path(key).isTextual())
             throw new ArtifactParseException("Invalid duration setting", key, vcPath);
+          if (key.equals("defaultValue") && vcNode.path(key).asText().isEmpty())
+            throw new ArtifactParseException("Default value must not be empty", key, vcPath);
           values.put(key, vcNode.path(key).asText());
         }
         for (String key : List.of("dateType", "inputTimeFormat", "inputTimeZone", "timezoneEnabled", "temporalGranularity", "granularity"))
@@ -145,19 +148,21 @@ final class JsonValueConstraintsReader {
       Optional<XsdNumericDatatype> numberType = readNumberType(vcNode, vcPath, VALUE_CONSTRAINTS_NUMBER_TYPE);
       Optional<XsdTemporalDatatype> temporalType = readTemporalType(vcNode, vcPath, VALUE_CONSTRAINTS_TEMPORAL_TYPE);
       Optional<String> unitOfMeasure = readString(vcNode, vcPath, VALUE_CONSTRAINTS_UNIT_OF_MEASURE);
+      if (unitOfMeasure.isPresent() && TextPolicy.isBlank(unitOfMeasure.get()))
+        throw new ArtifactParseException("unitOfMeasure must not be blank", VALUE_CONSTRAINTS_UNIT_OF_MEASURE, vcPath);
       Optional<Number> minValue = readNumber(vcNode, vcPath, VALUE_CONSTRAINTS_MIN_NUMBER_VALUE);
       Optional<Number> maxValue = readNumber(vcNode, vcPath, VALUE_CONSTRAINTS_MAX_NUMBER_VALUE);
       Optional<Integer> decimalPlaces = readInteger(vcNode, vcPath, VALUE_CONSTRAINTS_DECIMAL_PLACE);
       Optional<Integer> minLength = readInteger(vcNode, vcPath, VALUE_CONSTRAINTS_MIN_STRING_LENGTH);
       Optional<Integer> maxLength = readInteger(vcNode, vcPath, VALUE_CONSTRAINTS_MAX_STRING_LENGTH);
       Optional<String> regex = readString(vcNode, vcPath, VALUE_CONSTRAINTS_REGEX);
+      if (regex.isPresent() && TextPolicy.isBlank(regex.get()))
+        throw new ArtifactParseException("regex must not be blank", VALUE_CONSTRAINTS_REGEX, vcPath);
       List<OntologyValueConstraint> ontologies = readOntologyValueConstraints(vcNode, vcPath,
           VALUE_CONSTRAINTS_ONTOLOGIES);
       List<ClassValueConstraint> classes = readClassValueConstraints(vcNode, vcPath, VALUE_CONSTRAINTS_CLASSES);
       List<BranchValueConstraint> branches = readBranchValueConstraints(vcNode, vcPath, VALUE_CONSTRAINTS_BRANCHES);
       List<LiteralValueConstraint> literals = readLiteralValueConstraints(vcNode, vcPath, VALUE_CONSTRAINTS_LITERALS);
-      List<ControlledTermValueConstraintsAction> actions = readValueConstraintsActions(vcNode, vcPath,
-          VALUE_CONSTRAINTS_ACTIONS);
       Optional<? extends DefaultValue> defaultValue =
           readDefaultValue(vcNode, vcPath, VALUE_CONSTRAINTS_DEFAULT_VALUE, fieldInputType);
 
@@ -208,10 +213,10 @@ final class JsonValueConstraintsReader {
                 Optional.empty();
         if (vcNode.has(VALUE_CONSTRAINTS_VALUES) || vcNode.has(VALUE_CONSTRAINTS_EXCLUDE))
           return Optional.of(readComposedSnapshot(sourceNode, vcNode, vcPath, ontologies, classes, branches,
-              actions, controlledTermDefaultValue, requiredValue, recommendedValue, multipleChoice));
+              controlledTermDefaultValue, requiredValue, recommendedValue, multipleChoice));
         return Optional.of(
             ControlledTermValueConstraints.create(ontologies, classes, branches, controlledTermDefaultValue,
-                actions, requiredValue, recommendedValue, multipleChoice, readIncludeInactive(vcNode, vcPath)));
+                requiredValue, recommendedValue, multipleChoice, readIncludeInactive(vcNode, vcPath)));
       } else {
         rejectIncludeInactive(vcNode, vcPath);
         Optional<TextDefaultValue> textDefaultValue = defaultOfKind(defaultValue, TextDefaultValue.class, vcPath);
@@ -231,17 +236,16 @@ final class JsonValueConstraintsReader {
   private static ValueConstraints readComposedSnapshot(ObjectNode sourceNode, ObjectNode vcNode, String vcPath,
       List<OntologyValueConstraint> ontologies,
       List<ClassValueConstraint> classes, List<BranchValueConstraint> branches,
-      List<ControlledTermValueConstraintsAction> actions, Optional<ControlledTermDefaultValue> defaultValue,
+      Optional<ControlledTermDefaultValue> defaultValue,
       boolean requiredValue, boolean recommendedValue, boolean multipleChoice) {
     String key = vcNode.has(VALUE_CONSTRAINTS_VALUES) ? VALUE_CONSTRAINTS_VALUES : VALUE_CONSTRAINTS_EXCLUDE;
     if (!sourceNode.has(ValueConstraintModel.JSON_VALUE_CONSTRAINT_REF))
       throw new ValueConstraintParseException(ValueConstraintFailure.UNSUPPORTED_OPERATOR,
           "an inline controlled-term field states flat entries; values and exclude belong to a bound field's snapshot",
           key, vcPath);
-    if (!ontologies.isEmpty() || !classes.isEmpty() || !branches.isEmpty()
-        || !actions.isEmpty())
+    if (!ontologies.isEmpty() || !classes.isEmpty() || !branches.isEmpty())
       throw new ValueConstraintParseException(ValueConstraintFailure.MALFORMED_SNAPSHOT,
-          "a composed snapshot replaces the grouped entries and actions", key, vcPath);
+          "a composed snapshot replaces the grouped entries", key, vcPath);
     if (!vcNode.has(VALUE_CONSTRAINTS_VALUES))
       throw new ValueConstraintParseException(ValueConstraintFailure.MALFORMED_SNAPSHOT,
           "excluded operands need operands to exclude from", VALUE_CONSTRAINTS_EXCLUDE, vcPath);
@@ -284,15 +288,14 @@ final class JsonValueConstraintsReader {
       return Optional.of(new NumericDefaultValue(childNode.numberValue()));
     } else if (childNode.isTextual()) {
       String textValue = childNode.asText();
-      // An empty default is no default, which is how production stores one for a link field.
       if (textValue.isEmpty()) {
-        return Optional.empty();
+        throw new ArtifactParseException("Default value must not be empty", fieldKey, path);
       } else {
         if (fieldInputType.isIri()) {
           try {
-            return Optional.of(new LinkDefaultValue(IriSyntax.absolute(textValue)));
+            return Optional.of(new LinkDefaultValue(IriSyntax.standalone(textValue)));
           } catch (URISyntaxException e) {
-            throw new ArtifactParseException("A link default value must be an absolute IRI", fieldKey, path);
+            throw new ArtifactParseException("A link default value " + IdentifierPolicy.standaloneRequirement(textValue), fieldKey, path);
           }
         } else if (fieldInputType.isNumeric()) {
           return Optional.of(new NumericDefaultValue(parseNumericDefault(textValue, path, fieldKey)));
@@ -409,41 +412,6 @@ final class JsonValueConstraintsReader {
     return literalValueConstraints;
   }
 
-  static List<ControlledTermValueConstraintsAction> readValueConstraintsActions(ObjectNode sourceNode, String path,
-                                                                                 String fieldKey) {
-    List<ControlledTermValueConstraintsAction> actions = new ArrayList<>();
-
-    JsonNode controlledTermValueConstraintsActionArrayNode = sourceNode.get(fieldKey);
-
-    if (controlledTermValueConstraintsActionArrayNode != null
-        && controlledTermValueConstraintsActionArrayNode.isArray()) {
-
-      for (JsonNode actionNode : controlledTermValueConstraintsActionArrayNode) {
-        if (actionNode != null) {
-          if (!actionNode.isObject()) {
-            throw new ArtifactParseException("Value in array must be an object", fieldKey, path);
-          }
-          ControlledTermValueConstraintsAction action = readValueConstraintsAction((ObjectNode) actionNode,
-              path + "/" + fieldKey);
-          actions.add(action);
-        }
-      }
-    }
-    return actions;
-  }
-
-  static ControlledTermValueConstraintsAction readValueConstraintsAction(ObjectNode sourceNode, String path) {
-    URI termUri = readRequiredStandaloneUri(sourceNode, path, VALUE_CONSTRAINTS_TERM_URI);
-    Optional<String> source = readString(sourceNode, path, VALUE_CONSTRAINTS_SOURCE);
-    ValueConstraintsActionType actionType = readValueConstraintsActionType(sourceNode, path, VALUE_CONSTRAINTS_ACTION);
-    ValueType valueType = readValueType(sourceNode, path, VALUE_CONSTRAINTS_TYPE);
-    // Not an identifier: the legacy editor writes "template" here for one of the template's own classes.
-    Optional<URI> sourceUri = readUri(sourceNode, path, VALUE_CONSTRAINTS_SOURCE_URI);
-    Optional<Integer> to = readInteger(sourceNode, path, VALUE_CONSTRAINTS_ACTION_TO);
-
-    return new ControlledTermValueConstraintsAction(termUri, source.orElse(""), valueType, actionType, sourceUri, to);
-  }
-
   // A temporal type and a number type match ignoring case, as each enum's fromString does.
   static Optional<XsdTemporalDatatype> readTemporalType(ObjectNode sourceNode, String path, String fieldKey) {
     Optional<String> temporalTypeValue = readString(sourceNode, path, fieldKey);
@@ -477,20 +445,6 @@ final class JsonValueConstraintsReader {
     }
   }
 
-  // An action matches exactly and a term type ignores case, as each enum's fromString does.
-  static ValueConstraintsActionType readValueConstraintsActionType(ObjectNode sourceNode, String path,
-                                                                    String fieldKey) {
-    String actionType = readRequiredString(sourceNode, path, fieldKey);
-
-    try {
-      return ValueConstraintsActionType.fromString(actionType);
-    } catch (IllegalArgumentException e) {
-      throw new ArtifactParseException("Invalid action \"" + actionType + "\"; should be "
-          + ValueConstraintsActionType.DELETE.getText() + " or " + ValueConstraintsActionType.MOVE.getText(),
-          fieldKey, path);
-    }
-  }
-
   static ValueType readValueType(ObjectNode sourceNode, String path, String fieldKey) {
     String valueType = readRequiredString(sourceNode, path, fieldKey);
 
@@ -503,7 +457,7 @@ final class JsonValueConstraintsReader {
   }
 
   static OntologyValueConstraint readOntologyValueConstraint(ObjectNode sourceNode, String path) {
-    Optional<URI> uri = readAbsoluteUri(sourceNode, path, VALUE_CONSTRAINTS_URI);
+    Optional<URI> uri = readStandaloneUri(sourceNode, path, VALUE_CONSTRAINTS_URI);
     String acronym = readRequiredString(sourceNode, path, VALUE_CONSTRAINTS_ACRONYM);
     String name = readRequiredString(sourceNode, path, VALUE_CONSTRAINTS_NAME);
     Optional<Integer> numTerms = readInteger(sourceNode, path, VALUE_CONSTRAINTS_NUM_TERMS);
@@ -605,7 +559,7 @@ final class JsonValueConstraintsReader {
   }
 
   private static Optional<URI> readIri(ObjectNode sourceNode, String path) {
-    return readUri(sourceNode, path, VALUE_CONSTRAINTS_IRI);
+    return readStandaloneUri(sourceNode, path, VALUE_CONSTRAINTS_IRI);
   }
 
   private static Optional<String> readSourceSystem(ObjectNode sourceNode, String path) {

@@ -10,12 +10,6 @@ public final class YamlFieldKeys
 {
   private YamlFieldKeys() {}
 
-  /** {@code valueRecommendation}, which a stored text or controlled-term field can carry. */
-  public static boolean takesValueRecommendation(FieldInputType type)
-  {
-    return type == FieldInputType.TEXTFIELD;
-  }
-
   /** {@code continuePreviousLine}. Static content always starts a line. */
   public static boolean takesContinuePreviousLine(FieldInputType type)
   {
@@ -45,5 +39,12 @@ public final class YamlFieldKeys
   public static boolean takesOptions(FieldInputType type)
   {
     return type == FieldInputType.RADIO || type == FieldInputType.CHECKBOX || type == FieldInputType.LIST;
+  }
+
+  /** {@code instanceType} restricting the class or datatype of answers to the field. */
+  public static boolean takesInstanceType(FieldInputType type)
+  {
+    return !type.isStatic() && !type.isNumeric() && !type.isTemporal() && !type.isDuration()
+      && !type.isBoolean() && !type.isAttributeValue();
   }
 }

@@ -1,13 +1,12 @@
 package org.metadatacenter.artifacts.model.core;
 
+import org.jspecify.annotations.Nullable;
 import org.metadatacenter.artifacts.model.core.fields.FieldInputType;
 import org.metadatacenter.artifacts.model.core.fields.constraints.BranchValueConstraint;
 import org.metadatacenter.artifacts.model.core.fields.constraints.ClassValueConstraint;
 import org.metadatacenter.artifacts.model.core.fields.constraints.ControlledTermValueConstraints;
-import org.metadatacenter.artifacts.model.core.fields.constraints.ControlledTermValueConstraintsAction;
 import org.metadatacenter.artifacts.model.core.fields.constraints.OntologyValueConstraint;
 import org.metadatacenter.artifacts.model.core.fields.constraints.ValueConstraints;
-import org.metadatacenter.artifacts.model.core.fields.constraints.ValueConstraintsActionType;
 import org.metadatacenter.artifacts.model.core.fields.constraints.ValueType;
 import org.metadatacenter.artifacts.model.core.ui.FieldUi;
 import org.metadatacenter.artifacts.model.valueconstraint.ValueConstraintBinding;
@@ -29,6 +28,10 @@ public sealed interface ControlledTermField extends FieldSchemaArtifact
 
   @Override ControlledTermField withValueConstraintBinding(Optional<ValueConstraintBinding> binding,
     Optional<ValueConstraints> valueConstraints);
+
+  @Override default boolean takesInstanceJsonLdTypes() { return true; }
+
+  @Override ControlledTermField withInstanceJsonLdTypes(List<URI> instanceJsonLdTypes);
 
   static ControlledTermField create(String internalName, String internalDescription,
     LinkedHashMap<String, URI> jsonLdContext, List<URI> jsonLdTypes, Optional<URI> jsonLdId,
@@ -105,12 +108,6 @@ public sealed interface ControlledTermField extends FieldSchemaArtifact
     @Override public ControlledTermFieldBuilder withHidden(boolean hidden)
     {
       fieldUiBuilder.withHidden(hidden);
-      return this;
-    }
-
-    public ControlledTermFieldBuilder withValueRecommendationEnabled(boolean valueRecommendationEnabled)
-    {
-      fieldUiBuilder.withValueRecommendationEnabled(valueRecommendationEnabled);
       return this;
     }
 
@@ -196,28 +193,21 @@ public sealed interface ControlledTermField extends FieldSchemaArtifact
       return this;
     }
 
-    public ControlledTermFieldBuilder withValueConstraintsAction(URI termUri, String source, ValueType type,
-      ValueConstraintsActionType action, URI sourceUri, Integer to)
-    {
-      valueConstraintsBuilder.withValueConstraintsAction(
-        new ControlledTermValueConstraintsAction(termUri, source, type, action, Optional.of(sourceUri),
-          Optional.of(to)));
-      return this;
-    }
-
-    /** Adds an action that states no position, which a deletion does not need. */
-    public ControlledTermFieldBuilder withValueConstraintsAction(URI termUri, String source, ValueType type,
-      ValueConstraintsActionType action, URI sourceUri)
-    {
-      valueConstraintsBuilder.withValueConstraintsAction(
-        new ControlledTermValueConstraintsAction(termUri, source, type, action, Optional.of(sourceUri),
-          Optional.empty()));
-      return this;
-    }
-
     public ControlledTermFieldBuilder withDefaultValue(URI uri, String label)
     {
       valueConstraintsBuilder.withDefaultValue(uri, label);
+      return this;
+    }
+
+    public ControlledTermFieldBuilder withInstanceJsonLdType(@Nullable URI instanceJsonLdType)
+    {
+      this.instanceJsonLdTypes = instanceJsonLdType == null ? List.of() : List.of(instanceJsonLdType);
+      return this;
+    }
+
+    public ControlledTermFieldBuilder withInstanceJsonLdTypes(List<URI> instanceJsonLdTypes)
+    {
+      this.instanceJsonLdTypes = List.copyOf(instanceJsonLdTypes);
       return this;
     }
 
@@ -233,7 +223,8 @@ public sealed interface ControlledTermField extends FieldSchemaArtifact
         derivedFrom, isMultiple, minItems, maxItems, propertyUri, createdBy, modifiedBy, createdOn, lastUpdatedOn,
         preferredLabel, alternateLabels, language, fieldUiToBuild(), composed ? Optional.empty() : valueConstraints,
         annotations)
-        .withValueConstraintBinding(valueConstraintBinding, valueConstraints);
+        .withValueConstraintBinding(valueConstraintBinding, valueConstraints)
+        .withInstanceJsonLdTypes(instanceJsonLdTypes);
     }
   }
 }
@@ -250,7 +241,8 @@ record ControlledTermFieldRecord(String internalName, String internalDescription
                                  Optional<String> preferredLabel, List<String> alternateLabels,
                                  Optional<String> language, FieldUi fieldUi, Optional<ValueConstraints> valueConstraints,
                                  Optional<Annotations> annotations,
-                                 Optional<ValueConstraintBinding> valueConstraintBinding)
+                                 Optional<ValueConstraintBinding> valueConstraintBinding,
+                                 List<URI> instanceJsonLdTypes)
 implements ControlledTermField
 {
   public ControlledTermFieldRecord(String internalName, String internalDescription,
@@ -265,7 +257,7 @@ implements ControlledTermField
                                  Optional<String> preferredLabel, List<String> alternateLabels,
                                  Optional<String> language, FieldUi fieldUi, Optional<ValueConstraints> valueConstraints,
                                  Optional<Annotations> annotations) {
-    this(internalName, internalDescription, jsonLdContext, jsonLdTypes, jsonLdId, name, description, identifier, version, status, previousVersion, derivedFrom, isMultiple, minItems, maxItems, propertyUri, createdBy, modifiedBy, createdOn, lastUpdatedOn, preferredLabel, alternateLabels, language, fieldUi, valueConstraints, annotations, Optional.empty());
+    this(internalName, internalDescription, jsonLdContext, jsonLdTypes, jsonLdId, name, description, identifier, version, status, previousVersion, derivedFrom, isMultiple, minItems, maxItems, propertyUri, createdBy, modifiedBy, createdOn, lastUpdatedOn, preferredLabel, alternateLabels, language, fieldUi, valueConstraints, annotations, Optional.empty(), List.of());
   }
 
   @Override public ControlledTermField withValueConstraintBinding(
@@ -273,7 +265,14 @@ implements ControlledTermField
     return new ControlledTermFieldRecord(internalName, internalDescription, jsonLdContext, jsonLdTypes, jsonLdId,
       name, description, identifier, version, status, previousVersion, derivedFrom, isMultiple, minItems, maxItems,
       propertyUri, createdBy, modifiedBy, createdOn, lastUpdatedOn, preferredLabel, alternateLabels, language,
-      fieldUi, valueConstraints, annotations, valueConstraintBinding);
+      fieldUi, valueConstraints, annotations, valueConstraintBinding, instanceJsonLdTypes);
+  }
+
+  @Override public ControlledTermField withInstanceJsonLdTypes(List<URI> instanceJsonLdTypes) {
+    return new ControlledTermFieldRecord(internalName, internalDescription, jsonLdContext, jsonLdTypes, jsonLdId,
+      name, description, identifier, version, status, previousVersion, derivedFrom, isMultiple, minItems, maxItems,
+      propertyUri, createdBy, modifiedBy, createdOn, lastUpdatedOn, preferredLabel, alternateLabels, language,
+      fieldUi, valueConstraints, annotations, valueConstraintBinding, instanceJsonLdTypes);
   }
 
   public ControlledTermFieldRecord
@@ -285,6 +284,7 @@ implements ControlledTermField
     FieldSchemaArtifactInvariants.validate(this, name, jsonLdContext, jsonLdTypes,
       preferredLabel, alternateLabels, minItems, maxItems, propertyUri, language,
       fieldUi, valueConstraints, annotations);
+    instanceJsonLdTypes = FieldSchemaArtifactInvariants.validateInstanceJsonLdTypes(this, instanceJsonLdTypes);
     minItems = FieldSchemaArtifactInvariants.heldMinItems(isMultiple, minItems);
     jsonLdContext = FieldSchemaArtifactInvariants.canonicalContext(fieldUi);
     jsonLdTypes = List.copyOf(jsonLdTypes);

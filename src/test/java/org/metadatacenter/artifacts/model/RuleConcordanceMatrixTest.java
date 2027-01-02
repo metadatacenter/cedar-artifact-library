@@ -26,7 +26,6 @@ import org.metadatacenter.artifacts.model.core.Version;
 import org.metadatacenter.artifacts.model.core.fields.constraints.BranchValueConstraint;
 import org.metadatacenter.artifacts.model.core.fields.constraints.ClassValueConstraint;
 import org.metadatacenter.artifacts.model.core.fields.constraints.OntologyValueConstraint;
-import org.metadatacenter.artifacts.model.core.fields.constraints.ValueConstraintsActionType;
 import org.metadatacenter.artifacts.model.core.fields.constraints.ValueType;
 import org.metadatacenter.artifacts.model.reader.ArtifactParseException;
 import org.metadatacenter.artifacts.model.reader.JsonArtifactReader;
@@ -34,6 +33,7 @@ import org.metadatacenter.artifacts.model.reader.YamlArtifactReader;
 import org.metadatacenter.artifacts.model.renderer.JsonArtifactRenderer;
 import org.metadatacenter.artifacts.model.renderer.YamlArtifactRenderer;
 import org.metadatacenter.model.validation.CedarValidator;
+import org.metadatacenter.model.validation.IdentifierPolicy;
 import org.metadatacenter.model.validation.IriReference;
 import org.metadatacenter.model.validation.report.CedarValidationReport;
 import org.metadatacenter.model.ResourceVersion;
@@ -105,7 +105,6 @@ public class RuleConcordanceMatrixTest {
   private static final String VALUE_IRI = "https://example.org/slot/value";
   private static final String OCCURRENCE = "https://example.org/slot/occurrence";
   private static final String BRANCH = "https://example.org/slot/branch";
-  private static final String ACTION_TERM = "https://example.org/slot/action-term";
   private static final String DEFAULT_TERM = "https://example.org/slot/default-term";
   private static final String TEMPLATE_CLASS = "https://example.org/slot/template-class";
   private static final String TEMPLATE_CLASSES = "https://example.org/slot/template-classes";
@@ -157,7 +156,6 @@ public class RuleConcordanceMatrixTest {
       new Position("iris", "ontology constraint", "template", ONTOLOGY, null),
       new Position("iris", "class constraint", "template", CLASS, null),
       new Position("iris", "branch constraint", "template", BRANCH, null),
-      new Position("iris", "action term", "template", ACTION_TERM, null),
       new Position("iris", "default term", "template", DEFAULT_TERM, null),
       new Position("iris", "class a template gives its instances", "typedTemplate", TEMPLATE_CLASS, null),
       new Position("iris", "classes a template gives its instances", "manyTypedTemplate", TEMPLATE_CLASSES, null),
@@ -232,12 +230,7 @@ public class RuleConcordanceMatrixTest {
    * The disagreements that are decisions still to be made. The matrix fails on a disagreement no
    * entry matches and on an entry that matches nothing, so each one goes when it is decided.
    */
-  private static final List<Known> KNOWN = List.of(
-      new Known("relative references in a field value", "A link or controlled-term value is what someone "
-          + "entered, and 179 production instances hold a relative one. The rule that refuses a relative "
-          + "identifier does not reach a value, and nobody has ruled on one.",
-          d -> d.position().name().equals(FIELD_VALUE) && RELATIVE.contains(d.input())
-              && !d.verdict().equals(REFUSED)));
+  private static final List<Known> KNOWN = List.of();
 
   private static Map<String, Base> bases() {
     // Every child states its property, as the editors' children do.
@@ -267,8 +260,6 @@ public class RuleConcordanceMatrixTest {
             "BRANCH", "Branch system", 0, Optional.empty(), Optional.of("slot-branch-system"), Optional.empty()))
         .withBranchValueConstraint(new BranchValueConstraint(URI.create(BRANCH), "SLOT", "SLOT", "Slot branch", 0,
             Optional.empty(), Optional.empty(), Optional.empty()))
-        .withValueConstraintsAction(URI.create(ACTION_TERM), "SLOT", ValueType.ONTOLOGY_CLASS,
-            ValueConstraintsActionType.DELETE, URI.create("https://example.org/ontologies/slot"))
         .withDefaultValue(URI.create(DEFAULT_TERM), "Default term")
         .build();
     var link = LinkField.builder().withName("Link").withJsonLdId(URI.create("https://example.org/fields/link"))
@@ -483,17 +474,9 @@ public class RuleConcordanceMatrixTest {
         for (String part : input.split("\\.")) fits &= part.length() < 10 || Long.parseLong(part) <= Integer.MAX_VALUE;
         yield fits ? ACCEPTED : REFUSED;
       }
-      case "iris" -> {
-        if (input.isEmpty() && position.name().equals(DEFAULT_VALUE)) yield REWRITTEN;
-        boolean identifier = !position.name().equals(FIELD_VALUE);
-        if (position.standalone() && PREFIXED.contains(input)) yield REFUSED;
-        if (identifier && input.codePoints().anyMatch(Character::isSpaceChar)) yield REFUSED;
-        try {
-          yield !input.isEmpty() && IriReference.toUri(input).isAbsolute() ? ACCEPTED : REFUSED;
-        } catch (Exception notAnIri) {
-          yield REFUSED;
-        }
-      }
+      case "iris" -> (position.name().equals(FIELD_VALUE)
+          ? IdentifierPolicy.isStandaloneReference(input)
+          : IdentifierPolicy.isStandalone(input)) ? ACCEPTED : REFUSED;
       case "systems" -> input.matches("[a-z][a-z0-9-]*") ? ACCEPTED : REFUSED;
       default -> throw new IllegalArgumentException(position.rule());
     };

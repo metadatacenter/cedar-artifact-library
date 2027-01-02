@@ -346,9 +346,6 @@ class ValueConstraintRoundTripTest
     assertEquals("http://purl.obolibrary.org/obo/CL_0000066", branch.get("uri").asText());
     assertEquals(0, branch.get("maxDepth").asInt());
     assertEquals("a".repeat(64), branch.get("version").get("id").asText());
-    ControlledTermValueConstraints model = resolved.valueConstraints().orElseThrow()
-      .asControlledTermValueConstraints();
-    assertTrue(model.actions().isEmpty());
   }
 
   // Nested and repeated bindings

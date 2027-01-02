@@ -5,7 +5,6 @@ import org.metadatacenter.artifacts.model.core.fields.InputTimeFormat;
 import org.metadatacenter.artifacts.model.core.fields.TemporalGranularity;
 import org.metadatacenter.artifacts.model.core.fields.XsdDatatype;
 import org.metadatacenter.artifacts.model.core.fields.constraints.BranchOperator;
-import org.metadatacenter.artifacts.model.core.fields.constraints.ValueConstraintsActionType;
 import org.metadatacenter.artifacts.model.valueconstraint.ValueConstraintModel;
 import org.metadatacenter.artifacts.model.yaml.YamlConstants;
 
@@ -74,7 +73,6 @@ final class YamlPlainScalarPolicy
     exemptions.put(STATUS, members(Set.of(DRAFT_STATUS, PUBLISHED_STATUS)));
     exemptions.put(VERSION, Version::isValidVersion);
     exemptions.put(DATATYPE, members(datatypeValues()));
-    exemptions.put(ACTION, members(enumText(ValueConstraintsActionType.values())));
     var units = members(Arrays.stream(TemporalGranularity.values()).map(YamlConstants::granularity).toList());
     for (String key : Set.of(GRANULARITY, COARSEST_GRANULARITY, FINEST_GRANULARITY))
       exemptions.put(key, units);

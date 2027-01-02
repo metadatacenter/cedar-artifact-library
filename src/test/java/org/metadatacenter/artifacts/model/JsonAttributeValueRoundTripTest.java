@@ -147,8 +147,7 @@ public class JsonAttributeValueRoundTripTest
     ObjectNode templateJson = renderer.renderTemplateSchemaArtifact(template);
     assertEquals(0, templateJson.get("properties").get("Extra").get("minItems").asInt());
     LinkedHashMap<String, Object> templateYaml = new YamlArtifactRenderer(false).renderTemplateSchemaArtifact(template);
-    assertEquals(Map.of("minItems", 0),
-      ((Map<?, ?>) ((List<?>) requireNonNull(templateYaml.get("children"))).get(0)).get("configuration"));
+    org.junit.jupiter.api.Assertions.assertNull(((Map<?, ?>) ((List<?>) requireNonNull(templateYaml.get("children"))).get(0)).get("configuration"));
 
     assertReadsBackEqual(field);
   }

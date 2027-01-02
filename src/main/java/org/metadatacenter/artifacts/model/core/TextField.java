@@ -1,5 +1,6 @@
 package org.metadatacenter.artifacts.model.core;
 
+import org.jspecify.annotations.Nullable;
 import org.metadatacenter.artifacts.model.core.fields.FieldInputType;
 import org.metadatacenter.artifacts.model.core.fields.constraints.TextValueConstraints;
 import org.metadatacenter.artifacts.model.core.fields.constraints.ValueConstraints;
@@ -23,6 +24,10 @@ public sealed interface TextField extends FieldSchemaArtifact
 
   @Override TextField withValueConstraintBinding(Optional<ValueConstraintBinding> binding,
     Optional<ValueConstraints> valueConstraints);
+
+  @Override default boolean takesInstanceJsonLdTypes() { return true; }
+
+  @Override TextField withInstanceJsonLdTypes(List<URI> instanceJsonLdTypes);
 
   static TextField create(LinkedHashMap<String, URI> jsonLdContext, List<URI> jsonLdTypes, Optional<URI> jsonLdId,
     String name, String description, Optional<String> identifier, Optional<Version> version, Optional<Status> status,
@@ -91,12 +96,6 @@ public sealed interface TextField extends FieldSchemaArtifact
       return this;
     }
 
-    public TextFieldBuilder withValueRecommendationEnabled(boolean valueRecommendationEnabled)
-    {
-      fieldUiBuilder.withValueRecommendationEnabled(valueRecommendationEnabled);
-      return this;
-    }
-
     @Override public TextFieldBuilder withHidden(boolean hidden)
     {
       fieldUiBuilder.withHidden(hidden);
@@ -133,6 +132,18 @@ public sealed interface TextField extends FieldSchemaArtifact
       return this;
     }
 
+    public TextFieldBuilder withInstanceJsonLdType(@Nullable URI instanceJsonLdType)
+    {
+      this.instanceJsonLdTypes = instanceJsonLdType == null ? List.of() : List.of(instanceJsonLdType);
+      return this;
+    }
+
+    public TextFieldBuilder withInstanceJsonLdTypes(List<URI> instanceJsonLdTypes)
+    {
+      this.instanceJsonLdTypes = List.copyOf(instanceJsonLdTypes);
+      return this;
+    }
+
     public TextField build()
     {
       withFieldUi(fieldUiBuilder.build());
@@ -141,7 +152,8 @@ public sealed interface TextField extends FieldSchemaArtifact
         previousVersion, derivedFrom, isMultiple, minItems, maxItems, propertyUri, createdBy, modifiedBy, createdOn,
         lastUpdatedOn, preferredLabel, alternateLabels, language, fieldUiToBuild(), valueConstraints, annotations,
         internalName, internalDescription)
-        .withValueConstraintBinding(valueConstraintBinding, valueConstraints);
+        .withValueConstraintBinding(valueConstraintBinding, valueConstraints)
+        .withInstanceJsonLdTypes(instanceJsonLdTypes);
     }
   }
 }
@@ -155,7 +167,8 @@ record TextFieldRecord(LinkedHashMap<String, URI> jsonLdContext, List<URI> jsonL
                        Optional<String> preferredLabel, List<String> alternateLabels, Optional<String> language,
                        FieldUi fieldUi, Optional<ValueConstraints> valueConstraints, Optional<Annotations> annotations,
                        String internalName, String internalDescription,
-                       Optional<ValueConstraintBinding> valueConstraintBinding) implements TextField
+                       Optional<ValueConstraintBinding> valueConstraintBinding,
+                       List<URI> instanceJsonLdTypes) implements TextField
 {
   public TextFieldRecord(LinkedHashMap<String, URI> jsonLdContext, List<URI> jsonLdTypes, Optional<URI> jsonLdId,
                        String name, String description, Optional<String> identifier, Optional<Version> version,
@@ -169,16 +182,22 @@ record TextFieldRecord(LinkedHashMap<String, URI> jsonLdContext, List<URI> jsonL
     this(jsonLdContext, jsonLdTypes, jsonLdId, name, description, identifier, version, status, previousVersion,
       derivedFrom, isMultiple, minItems, maxItems, propertyUri, createdBy, modifiedBy, createdOn, lastUpdatedOn,
       preferredLabel, alternateLabels, language, fieldUi, valueConstraints, annotations, internalName,
-      internalDescription, Optional.empty());
+      internalDescription, Optional.empty(), List.of());
   }
-
 
   @Override public TextField withValueConstraintBinding(Optional<ValueConstraintBinding> valueConstraintBinding,
     Optional<ValueConstraints> valueConstraints) {
     return new TextFieldRecord(jsonLdContext, jsonLdTypes, jsonLdId, name, description, identifier, version,
       status, previousVersion, derivedFrom, isMultiple, minItems, maxItems, propertyUri, createdBy, modifiedBy,
       createdOn, lastUpdatedOn, preferredLabel, alternateLabels, language, fieldUi, valueConstraints, annotations,
-      internalName, internalDescription, valueConstraintBinding);
+      internalName, internalDescription, valueConstraintBinding, instanceJsonLdTypes);
+  }
+
+  @Override public TextField withInstanceJsonLdTypes(List<URI> instanceJsonLdTypes) {
+    return new TextFieldRecord(jsonLdContext, jsonLdTypes, jsonLdId, name, description, identifier, version,
+      status, previousVersion, derivedFrom, isMultiple, minItems, maxItems, propertyUri, createdBy, modifiedBy,
+      createdOn, lastUpdatedOn, preferredLabel, alternateLabels, language, fieldUi, valueConstraints, annotations,
+      internalName, internalDescription, valueConstraintBinding, instanceJsonLdTypes);
   }
 
   public TextFieldRecord
@@ -190,6 +209,7 @@ record TextFieldRecord(LinkedHashMap<String, URI> jsonLdContext, List<URI> jsonL
     FieldSchemaArtifactInvariants.validate(this, name, jsonLdContext, jsonLdTypes,
       preferredLabel, alternateLabels, minItems, maxItems, propertyUri, language,
       fieldUi, valueConstraints, annotations);
+    instanceJsonLdTypes = FieldSchemaArtifactInvariants.validateInstanceJsonLdTypes(this, instanceJsonLdTypes);
     minItems = FieldSchemaArtifactInvariants.heldMinItems(isMultiple, minItems);
     jsonLdContext = FieldSchemaArtifactInvariants.canonicalContext(fieldUi);
     jsonLdTypes = List.copyOf(jsonLdTypes);

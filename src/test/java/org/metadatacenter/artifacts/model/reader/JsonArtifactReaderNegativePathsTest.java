@@ -22,7 +22,6 @@ import org.metadatacenter.artifacts.model.core.TextField;
 import org.metadatacenter.artifacts.model.core.fields.TemporalGranularity;
 import org.metadatacenter.artifacts.model.core.fields.XsdNumericDatatype;
 import org.metadatacenter.artifacts.model.core.fields.XsdTemporalDatatype;
-import org.metadatacenter.artifacts.model.core.fields.constraints.ValueConstraintsActionType;
 import org.metadatacenter.artifacts.model.core.fields.constraints.ValueType;
 import org.metadatacenter.artifacts.model.renderer.JsonArtifactRenderer;
 
@@ -203,8 +202,6 @@ public class JsonArtifactReaderNegativePathsTest
     .withPropertyUri(PROP)
     .withClassValueConstraint(URI.create("http://purl.obolibrary.org/obo/DOID_530"), "DOID", "eyelid disease",
       "eyelid disease", ValueType.ONTOLOGY_CLASS)
-    .withValueConstraintsAction(URI.create("http://purl.obolibrary.org/obo/DOID_162"), "DOID", ValueType.ONTOLOGY_CLASS,
-      ValueConstraintsActionType.DELETE, URI.create("https://data.bioontology.org/ontologies/DOID"), 0)
     .build();
 
   static Stream<Arguments> termPositions()
@@ -226,34 +223,23 @@ public class JsonArtifactReaderNegativePathsTest
   }
 
   @ParameterizedTest(name = "{0}") @MethodSource("termPositions")
-  public void aTermTypeIsReadIgnoringCaseAndAnActionExactly(String position, boolean child)
+  public void aTermTypeIsReadIgnoringCase(String position, boolean child)
   {
     for (String type : List.of("OntologyClass", "Value", "ontologyclass", "VALUE")) {
       assertDoesNotThrow(() -> readTermField(child, "/classes/0", VALUE_CONSTRAINTS_TYPE, type), type);
-      assertDoesNotThrow(() -> readTermField(child, "/actions/0", VALUE_CONSTRAINTS_TYPE, type), type);
     }
-    for (String action : List.of("delete", "move"))
-      assertDoesNotThrow(() -> readTermField(child, "/actions/0", VALUE_CONSTRAINTS_ACTION, action), action);
   }
 
   @ParameterizedTest(name = "{0}") @MethodSource("termPositions")
-  public void anUnknownTermTypeOrActionIsRefusedWithItsKeyAndPath(String position, boolean child)
+  public void anUnknownTermTypeIsRefusedWithItsKeyAndPath(String position, boolean child)
   {
     String constraints = (child ? "/properties/D" : "") + "/" + VALUE_CONSTRAINTS;
-    for (String type : List.of("Class", "class", "term", ""))
-      for (String entry : List.of("classes", "actions")) {
-        ArtifactParseException ex = assertThrows(ArtifactParseException.class,
-          () -> readTermField(child, "/" + entry + "/0", VALUE_CONSTRAINTS_TYPE, type), entry + " " + type);
-        assertEquals("Invalid term type \"" + type + "\"; should be OntologyClass or Value", ex.getParseErrorMessage());
-        assertEquals(VALUE_CONSTRAINTS_TYPE, ex.getFieldKey());
-        assertEquals(constraints + "/" + entry, ex.getPath());
-      }
-    for (String action : List.of("Delete", "MOVE", "remove", "")) {
+    for (String type : List.of("Class", "class", "term", "")) {
       ArtifactParseException ex = assertThrows(ArtifactParseException.class,
-        () -> readTermField(child, "/actions/0", VALUE_CONSTRAINTS_ACTION, action), action);
-      assertEquals("Invalid action \"" + action + "\"; should be delete or move", ex.getParseErrorMessage());
-      assertEquals(VALUE_CONSTRAINTS_ACTION, ex.getFieldKey());
-      assertEquals(constraints + "/actions", ex.getPath());
+        () -> readTermField(child, "/classes/0", VALUE_CONSTRAINTS_TYPE, type), type);
+      assertEquals("Invalid term type \"" + type + "\"; should be OntologyClass or Value", ex.getParseErrorMessage());
+      assertEquals(VALUE_CONSTRAINTS_TYPE, ex.getFieldKey());
+      assertEquals(constraints + "/classes", ex.getPath());
     }
   }
 
@@ -723,8 +709,7 @@ public class JsonArtifactReaderNegativePathsTest
     // value lost what it stated and was written back without it.
     Map<String, String> pathsByItems = Map.of(
         "{\"@value\":\"b\",\"@type\":\"\"}", "/items",
-        "[{\"@value\":\"b\",\"@type\":\"\"}]", "/items[0]",
-        "{\"@value\":\"b\",\"@type\":[\"\"]}", "/items");
+        "[{\"@value\":\"b\",\"@type\":\"\"}]", "/items[0]");
     for (var items : pathsByItems.entrySet()) {
       ArtifactParseException thrown = assertThrows(ArtifactParseException.class,
           () -> reader.readTemplateInstanceArtifact(instanceWithItems(items.getKey())), items.getKey());

@@ -1789,14 +1789,6 @@
           "maxDepth" : 0,
           "sourceSystem" : "bioportal"
         } ],
-        "actions" : [ {
-          "termUri" : "http://purl.obolibrary.org/obo/UO_0000031",
-          "source" : "HRAVS",
-          "type" : "OntologyClass",
-          "action" : "move",
-          "sourceUri" : "template",
-          "to" : 0
-        } ],
         "requiredValue" : false
       },
       "properties" : {

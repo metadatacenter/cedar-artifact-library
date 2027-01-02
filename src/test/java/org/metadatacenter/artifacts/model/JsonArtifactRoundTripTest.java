@@ -29,7 +29,6 @@ import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.junit.jupiter.api.Assertions.assertTrue;
 import static org.junit.jupiter.api.Assertions.assertFalse;
 import static org.junit.jupiter.api.Assertions.assertThrows;
-import static org.metadatacenter.artifacts.model.core.fields.constraints.ValueConstraintsActionType.DELETE;
 
 public class JsonArtifactRoundTripTest
 {
@@ -289,17 +288,11 @@ public class JsonArtifactRoundTripTest
     String classLabel = "Human";
     String classPrefLabel = "Homo Spiens";
     ValueType classValueType = ValueType.ONTOLOGY_CLASS;
-    URI actionTermUri = URI.create("http://purl.obolibrary.org/obo/NCBITaxon_51291");
-    URI actionSourceUri = URI.create("https://data.bioontology.org/ontologies/DOID");
-    String actionSource = "DOID";
-    ValueType actionValueType = ValueType.ONTOLOGY_CLASS;
-    Integer actionTo = 0;
 
     ControlledTermField originalFieldSchemaArtifact = ControlledTermField.builder().withName(name)
       .withDescription(description).withOntologyValueConstraint(ontologyUri, ontologyAcronym, ontologyName)
       .withBranchValueConstraint(branchUri, branchSource, branchAcronym, branchName, branchMaxDepth)
       .withClassValueConstraint(classUri, classSource, classLabel, classPrefLabel, classValueType)
-      .withValueConstraintsAction(actionTermUri, actionSource, actionValueType, DELETE, actionSourceUri, actionTo)
       .build();
 
     testRoundTripFieldSchemaArtifact(originalFieldSchemaArtifact);
@@ -512,7 +505,7 @@ public class JsonArtifactRoundTripTest
   {
     String name = "Field name";
     String description = "Field description";
-    String content = "Content";
+    String content = "https://example.org/image.png";
 
     ImageField originalFieldSchemaArtifact = ImageField.builder().withName(name).withDescription(description)
       .withContent(content).build();

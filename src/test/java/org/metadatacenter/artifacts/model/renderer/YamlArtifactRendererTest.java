@@ -9,7 +9,6 @@ import com.fasterxml.jackson.dataformat.yaml.YAMLGenerator;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
 import org.metadatacenter.artifacts.model.core.*;
-import org.metadatacenter.artifacts.model.core.fields.constraints.ValueConstraintsActionType;
 import org.metadatacenter.artifacts.model.core.fields.constraints.ValueType;
 import org.metadatacenter.artifacts.model.reader.ArtifactSourceParser;
 import org.metadatacenter.artifacts.model.reader.JsonArtifactReader;
@@ -263,13 +262,6 @@ public class YamlArtifactRendererTest {
     String pmrSource = "Physical Medicine and Rehabilitation (PMR)";
     String pmrSourceAcronym = "PMR";
     String pmrDiseaseBranchName = "Disease";
-    Integer pmrDiseaseBranchDepth = 0;
-    ValueConstraintsActionType actionType = ValueConstraintsActionType.MOVE;
-    URI actionTermUri = java.net.URI.create("http://purl.obolibrary.org/obo/DOID_0040022");
-    String actionSourceAcronym = "DOID";
-    ValueType actionValueType = ValueType.ONTOLOGY_CLASS;
-    URI actionSourceIri = java.net.URI.create("http://purl.obolibrary.org/obo/DOID_4");
-    Integer actionTo = 2;
 
     ControlledTermField controlledTermField = ControlledTermField.builder().
         withJsonLdId(fieldId).
@@ -277,8 +269,6 @@ public class YamlArtifactRendererTest {
         withDescription(description).
         withBranchValueConstraint(doidDiseaseBranchIri, doidSource, doidSourceAcronym, doidDiseaseBranchName, 0).
         withBranchValueConstraint(pmrDiseaseBranchIri, pmrSource, pmrSourceAcronym, pmrDiseaseBranchName, 0).
-        withValueConstraintsAction(actionTermUri, actionSourceAcronym, actionValueType, actionType, actionSourceIri,
-            actionTo).
         build();
 
     YamlArtifactRenderer yamlArtifactRenderer = new YamlArtifactRenderer(true);
@@ -300,7 +290,6 @@ public class YamlArtifactRendererTest {
     doidDiseaseBranchRendering.put(VOCABULARY, java.util.Map.of(SYSTEM, "bioportal", ACRONYM, doidSourceAcronym, NAME, doidSource));
     doidDiseaseBranchRendering.put(TERM_BASE_IRI, doidDiseaseBranchIri.toString());
     doidDiseaseBranchRendering.put(TERM_BASE_LABEL, doidDiseaseBranchName);
-    doidDiseaseBranchRendering.put(TERM_MAX_DEPTH, doidDiseaseBranchDepth);
 
     expectedValueConstraintsRendering.add(doidDiseaseBranchRendering);
 
@@ -309,23 +298,10 @@ public class YamlArtifactRendererTest {
     pmrDiseaseBranchRendering.put(VOCABULARY, java.util.Map.of(SYSTEM, "bioportal", ACRONYM, pmrSourceAcronym, NAME, pmrSource));
     pmrDiseaseBranchRendering.put(TERM_BASE_IRI, pmrDiseaseBranchIri.toString());
     pmrDiseaseBranchRendering.put(TERM_BASE_LABEL, pmrDiseaseBranchName);
-    pmrDiseaseBranchRendering.put(TERM_MAX_DEPTH, pmrDiseaseBranchDepth);
 
     expectedValueConstraintsRendering.add(pmrDiseaseBranchRendering);
 
     expectedBaseFieldRendering.put(VALUES, expectedValueConstraintsRendering);
-
-    List<LinkedHashMap<String, Object>> expectedActionsRendering = new ArrayList<>();
-
-    LinkedHashMap<String, Object> actionRendering = new LinkedHashMap<>();
-    actionRendering.put(ACTION, actionType.toString());
-    actionRendering.put(ACTION_TO, actionTo);
-    actionRendering.put(TERM_IRI, actionTermUri.toString());
-    actionRendering.put(VOCABULARY, java.util.Map.of(SYSTEM, "bioportal", ACRONYM, actionSourceAcronym, SERVICE_URI, actionSourceIri.toString()));
-
-    expectedActionsRendering.add(actionRendering);
-
-    expectedBaseFieldRendering.put(ACTIONS, expectedActionsRendering);
 
     assertEquals(expectedBaseFieldRendering, actualRendering);
   }
@@ -1180,7 +1156,7 @@ public class YamlArtifactRendererTest {
     LinkedHashMap<String, Object> config = configurationOf(firstChild(rendering));
 
     assertEquals(true, config.get(MULTIPLE));
-    assertEquals(0, config.get(MIN_ITEMS));
+    org.junit.jupiter.api.Assertions.assertNull(config.get(MIN_ITEMS));
     assertEquals(4, config.get(MAX_ITEMS));
     assertEquals(propUri.toString(), config.get(PROPERTY_IRI));
   }

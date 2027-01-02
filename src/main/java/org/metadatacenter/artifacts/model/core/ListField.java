@@ -1,5 +1,6 @@
 package org.metadatacenter.artifacts.model.core;
 
+import org.jspecify.annotations.Nullable;
 import org.metadatacenter.artifacts.model.core.fields.FieldInputType;
 import org.metadatacenter.artifacts.model.core.fields.constraints.TextValueConstraints;
 import org.metadatacenter.artifacts.model.core.fields.constraints.ValueConstraints;
@@ -17,6 +18,9 @@ import static org.metadatacenter.model.ModelNodeNames.JSON_SCHEMA_OBJECT;
 
 public sealed interface ListField extends FieldSchemaArtifact
 {
+  @Override default boolean takesInstanceJsonLdTypes() { return true; }
+
+  @Override ListField withInstanceJsonLdTypes(List<URI> instanceJsonLdTypes);
 
   static ListField create(LinkedHashMap<String, URI> jsonLdContext, List<URI> jsonLdTypes, Optional<URI> jsonLdId,
     String name, String description, Optional<String> identifier, Optional<Version> version, Optional<Status> status,
@@ -101,13 +105,6 @@ public sealed interface ListField extends FieldSchemaArtifact
       return this;
     }
 
-    /** @deprecated This field type does not support value recommendations. */
-    @Deprecated
-    public ListFieldBuilder withValueRecommendationEnabled(boolean valueRecommendationEnabled)
-    {
-      fieldUiBuilder.withValueRecommendationEnabled(valueRecommendationEnabled);
-      return this;
-    }
 
     public ListFieldBuilder withContinuePreviousLine(boolean continuePreviousLine)
     {
@@ -139,6 +136,18 @@ public sealed interface ListField extends FieldSchemaArtifact
       return this;
     }
 
+    public ListFieldBuilder withInstanceJsonLdType(@Nullable URI instanceJsonLdType)
+    {
+      this.instanceJsonLdTypes = instanceJsonLdType == null ? List.of() : List.of(instanceJsonLdType);
+      return this;
+    }
+
+    public ListFieldBuilder withInstanceJsonLdTypes(List<URI> instanceJsonLdTypes)
+    {
+      this.instanceJsonLdTypes = List.copyOf(instanceJsonLdTypes);
+      return this;
+    }
+
     public ListField build()
     {
       withFieldUi(fieldUiBuilder.build());
@@ -146,7 +155,7 @@ public sealed interface ListField extends FieldSchemaArtifact
       return create(jsonLdContext, jsonLdTypes, jsonLdId, nameToBuild(), description, identifier, version, status,
         previousVersion, derivedFrom, isMultiple, minItems, maxItems, propertyUri, createdBy, modifiedBy, createdOn,
         lastUpdatedOn, preferredLabel, alternateLabels, language, fieldUiToBuild(), valueConstraints, annotations,
-        internalName, internalDescription);
+        internalName, internalDescription).withInstanceJsonLdTypes(instanceJsonLdTypes);
     }
   }
 }
@@ -159,8 +168,25 @@ record ListFieldRecord(LinkedHashMap<String, URI> jsonLdContext, List<URI> jsonL
                        Optional<OffsetDateTime> createdOn, Optional<OffsetDateTime> lastUpdatedOn,
                        Optional<String> preferredLabel, List<String> alternateLabels, Optional<String> language,
                        FieldUi fieldUi, Optional<ValueConstraints> valueConstraints, Optional<Annotations> annotations,
-                       String internalName, String internalDescription) implements ListField
+                       String internalName, String internalDescription,
+                       List<URI> instanceJsonLdTypes) implements ListField
 {
+  public ListFieldRecord(LinkedHashMap<String, URI> jsonLdContext, List<URI> jsonLdTypes, Optional<URI> jsonLdId,
+                       String name, String description, Optional<String> identifier, Optional<Version> version,
+                       Optional<Status> status, Optional<URI> previousVersion, Optional<URI> derivedFrom,
+                       boolean isMultiple, Optional<Integer> minItems, Optional<Integer> maxItems,
+                       Optional<URI> propertyUri, Optional<URI> createdBy, Optional<URI> modifiedBy,
+                       Optional<OffsetDateTime> createdOn, Optional<OffsetDateTime> lastUpdatedOn,
+                       Optional<String> preferredLabel, List<String> alternateLabels, Optional<String> language,
+                       FieldUi fieldUi, Optional<ValueConstraints> valueConstraints, Optional<Annotations> annotations,
+                       String internalName, String internalDescription) {
+    this(jsonLdContext, jsonLdTypes, jsonLdId, name, description, identifier, version, status, previousVersion, derivedFrom, isMultiple, minItems, maxItems, propertyUri, createdBy, modifiedBy, createdOn, lastUpdatedOn, preferredLabel, alternateLabels, language, fieldUi, valueConstraints, annotations, internalName, internalDescription, List.of());
+  }
+
+  @Override public ListField withInstanceJsonLdTypes(List<URI> instanceJsonLdTypes) {
+    return new ListFieldRecord(jsonLdContext, jsonLdTypes, jsonLdId, name, description, identifier, version, status, previousVersion, derivedFrom, isMultiple, minItems, maxItems, propertyUri, createdBy, modifiedBy, createdOn, lastUpdatedOn, preferredLabel, alternateLabels, language, fieldUi, valueConstraints, annotations, internalName, internalDescription, instanceJsonLdTypes);
+  }
+
 
 
   public ListFieldRecord
@@ -173,6 +199,7 @@ record ListFieldRecord(LinkedHashMap<String, URI> jsonLdContext, List<URI> jsonL
     minItems = FieldSchemaArtifactInvariants.heldMinItems(isMultiple, minItems);
     jsonLdContext = FieldSchemaArtifactInvariants.canonicalContext(fieldUi);
     jsonLdTypes = List.copyOf(jsonLdTypes);
+    instanceJsonLdTypes = FieldSchemaArtifactInvariants.validateInstanceJsonLdTypes(this, instanceJsonLdTypes);
     alternateLabels = List.copyOf(alternateLabels);
   }
 

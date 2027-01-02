@@ -73,7 +73,6 @@ final class ValueConstraintFixtures
             declaredVersion: "2026-07-01"
         termBaseIri: http://purl.obolibrary.org/obo/CL_0000066
         termBaseLabel: epithelial cell
-        termMaxDepth: 0
     """;
 
   static final String BOUND_TEXT = """
@@ -270,7 +269,6 @@ final class ValueConstraintFixtures
             configuration:
               propertyIri: https://example.org/properties/tumor-content
               multiple: true
-              minItems: 0
               maxItems: 3
           - key: note
             type: text-field

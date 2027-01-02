@@ -152,6 +152,8 @@ record TextValueConstraintsRecord(Optional<Integer> minLength, Optional<Integer>
     validateOptionalFieldNotNull(this, defaultValue, VALUE_CONSTRAINTS_DEFAULT_VALUE);
     validateListFieldNotNull(this, literals, VALUE_CONSTRAINTS_LITERALS);
     validateOptionalFieldNotNull(this, regex, VALUE_CONSTRAINTS_REGEX);
+    if (regex.isPresent() && org.metadatacenter.model.validation.TextPolicy.isBlank(regex.get()))
+      throw new IllegalArgumentException("regex must not be blank");
     var field = ConstraintConsistency.field("textfield");
     var constraints = field.withObject("/_valueConstraints");
     minLength.ifPresent(value -> constraints.put("minLength", value));

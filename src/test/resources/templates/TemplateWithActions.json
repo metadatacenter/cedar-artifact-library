@@ -1,4 +1,3 @@
-
 {
   "@id": "https://repo.metadatacenter.org/templates/cb510781-65b6-4a7f-b2ed-68f0e5681057",
   "@type": "https://schema.metadatacenter.org/core/Template",
@@ -339,16 +338,7 @@
             "maxDepth": 0
           }
         ],
-        "multipleChoice": false,
-        "actions": [
-          {
-            "termUri": "http://purl.org/datacite/v4.4/OtherTitle",
-            "sourceUri": "http://purl.org/datacite/v4.4/TitleType",
-            "source": "DATACITE-VOCAB",
-            "type": "OntologyClass",
-            "action": "delete"
-          }
-        ]
+        "multipleChoice": false
       },
       "properties": {
         "@type": {

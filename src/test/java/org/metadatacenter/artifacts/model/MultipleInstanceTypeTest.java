@@ -47,7 +47,6 @@ class MultipleInstanceTypeTest
   /** Each value shape the validator accepts with a list of types, read, written as JSON and through YAML. */
   @ParameterizedTest
   @ValueSource(strings = {
-      "{\"@value\":\"Mark D Wilkinson\",\"@type\":" + TYPES + "}",
       "{\"@id\":\"http://ncicb.nci.nih.gov/xml/owl/EVS/Thesaurus.owl#C100069\",\"@type\":" + TYPES + "}",
       "{\"@id\":\"http://ncicb.nci.nih.gov/xml/owl/EVS/Thesaurus.owl#C100069\","
           + "\"rdfs:label\":\"Cardiac Valve Injury\",\"@type\":" + TYPES + "}",
@@ -70,29 +69,27 @@ class MultipleInstanceTypeTest
     }
   }
 
-  @Test void jsonReaderAcceptsOneTypeWrittenEitherWay() throws Exception
+  @Test void jsonReaderRefusesArrayTypeOnLiteralValue() throws Exception
   {
     String xsdString = "http://www.w3.org/2001/XMLSchema#string";
-    for (String type : new String[] { "\"" + xsdString + "\"", "[\"" + xsdString + "\"]" }) {
-      ObjectNode source = instanceWithField("{\"@value\":\"text\",\"@type\":" + type + "}");
+    ObjectNode single = instanceWithField("{\"@value\":\"text\",\"@type\":\"" + xsdString + "\"}");
+    assertEquals(List.of(URI.create(xsdString)),
+        requireNonNull(new JsonArtifactReader().readTemplateInstanceArtifact(single)
+            .singleInstanceFieldInstances().get("field")).jsonLdTypes());
 
-      var instance = new JsonArtifactReader().readTemplateInstanceArtifact(source);
-
-      assertEquals(List.of(URI.create(xsdString)),
-          requireNonNull(instance.singleInstanceFieldInstances().get("field")).jsonLdTypes());
-    }
+    ObjectNode array = instanceWithField("{\"@value\":\"text\",\"@type\":[\"" + xsdString + "\"]}");
+    assertThrows(org.metadatacenter.artifacts.model.reader.ArtifactParseException.class,
+        () -> new JsonArtifactReader().readTemplateInstanceArtifact(array));
   }
 
-  @Test void yamlReaderReadsAListOfDatatypes()
+  @Test void yamlReaderRefusesAListOfDatatypesOnLiteralValue()
   {
     var field = new LinkedHashMap<String, Object>();
     field.put("datatype", List.of(FIRST, "xsd:string"));
     field.put("value", "Mark D Wilkinson");
 
-    var instance = new YamlArtifactReader().readTemplateInstanceArtifact(yamlInstance(field));
-
-    assertEquals(List.of(URI.create(FIRST), URI.create("http://www.w3.org/2001/XMLSchema#string")),
-        requireNonNull(instance.singleInstanceFieldInstances().get("field")).jsonLdTypes());
+    assertThrows(org.metadatacenter.artifacts.model.reader.ArtifactParseException.class,
+        () -> new YamlArtifactReader().readTemplateInstanceArtifact(yamlInstance(field)));
   }
 
   @Test void yamlReaderRefusesAnEmptyOrMalformedListOfDatatypes()

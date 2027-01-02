@@ -85,8 +85,6 @@ public class YamlArtifactRenderer implements ArtifactRenderer<LinkedHashMap<Stri
     if (elementSchemaArtifact.elementUi().footer().isPresent())
       rendering.put(FOOTER, elementSchemaArtifact.elementUi().footer().get());
 
-    addArtifactProvenanceRendering(elementSchemaArtifact, rendering);
-
     if (elementSchemaArtifact.preferredLabel().isPresent())
       rendering.put(PREF_LABEL, elementSchemaArtifact.preferredLabel().get());
 
@@ -94,6 +92,8 @@ public class YamlArtifactRenderer implements ArtifactRenderer<LinkedHashMap<Stri
       List<Object> alternateLabelRendering = new ArrayList<>(elementSchemaArtifact.alternateLabels());
       rendering.put(ALT_LABEL, alternateLabelRendering);
     }
+
+    addArtifactProvenanceRendering(elementSchemaArtifact, rendering);
 
     elementSchemaArtifact.annotations().filter(a -> !a.isEmpty())
       .ifPresent(a -> rendering.put(ANNOTATIONS, renderAnnotations(a)));
@@ -119,8 +119,6 @@ public class YamlArtifactRenderer implements ArtifactRenderer<LinkedHashMap<Stri
     if (elementSchemaArtifact.elementUi().footer().isPresent())
       rendering.put(FOOTER, elementSchemaArtifact.elementUi().footer().get());
 
-    addArtifactProvenanceRendering(elementSchemaArtifact, rendering);
-
     if (elementSchemaArtifact.preferredLabel().isPresent())
       rendering.put(PREF_LABEL, elementSchemaArtifact.preferredLabel().get());
 
@@ -128,6 +126,8 @@ public class YamlArtifactRenderer implements ArtifactRenderer<LinkedHashMap<Stri
       List<Object> alternateLabelRendering = new ArrayList<>(elementSchemaArtifact.alternateLabels());
       rendering.put(ALT_LABEL, alternateLabelRendering);
     }
+
+    addArtifactProvenanceRendering(elementSchemaArtifact, rendering);
 
     elementSchemaArtifact.annotations().filter(a -> !a.isEmpty())
       .ifPresent(a -> rendering.put(ANNOTATIONS, renderAnnotations(a)));
@@ -253,7 +253,7 @@ public class YamlArtifactRenderer implements ArtifactRenderer<LinkedHashMap<Stri
 
     rendering.put(TYPE, ELEMENT_INSTANCE);
 
-    if (elementInstanceArtifact.name().isPresent())
+    if (elementInstanceArtifact.name().isPresent() && !elementInstanceArtifact.name().get().isEmpty())
       rendering.put(NAME, elementInstanceArtifact.name().get());
 
     if (elementInstanceArtifact.description().isPresent() && !elementInstanceArtifact.description().get().isEmpty())
@@ -541,6 +541,9 @@ public class YamlArtifactRenderer implements ArtifactRenderer<LinkedHashMap<Stri
   private void addCoreFieldSchemaArtifactRendering(FieldSchemaArtifact fieldSchemaArtifact,
     LinkedHashMap<String, Object> rendering)
   {
+    if (!fieldSchemaArtifact.instanceJsonLdTypes().isEmpty())
+      putInstanceTypes(rendering, fieldSchemaArtifact.instanceJsonLdTypes());
+
     if (fieldSchemaArtifact.preferredLabel().isPresent())
       rendering.put(PREF_LABEL, fieldSchemaArtifact.preferredLabel().get());
 
@@ -550,8 +553,14 @@ public class YamlArtifactRenderer implements ArtifactRenderer<LinkedHashMap<Stri
     }
 
     if (fieldSchemaArtifact.valueConstraints().isPresent() && fieldSchemaArtifact.valueConstraintBinding().isPresent()) {
-      // A bound field's rules are its value constraint's, named by its constraint key. Only its own default is
+      // A bound field names the exact revision its rules come from, in place of the rules. Only its own default is
       // written.
+      ValueConstraintReference reference = fieldSchemaArtifact.valueConstraintBinding().get().reference();
+      LinkedHashMap<String, Object> constraintRendering = new LinkedHashMap<>();
+      constraintRendering.put(ValueConstraintModel.REFERENCE_ID, reference.id().toString());
+      constraintRendering.put(ValueConstraintModel.REFERENCE_VERSION, reference.version().toString());
+      rendering.put(ValueConstraintModel.YAML_CONSTRAINT, constraintRendering);
+
       LinkedHashMap<String, Object> coreRendering = new LinkedHashMap<>();
       renderCoreValueConstraints(fieldSchemaArtifact.valueConstraints().get(), fieldSchemaArtifact.fieldUi(),
         coreRendering);
@@ -565,8 +574,6 @@ public class YamlArtifactRenderer implements ArtifactRenderer<LinkedHashMap<Stri
         renderValueConstraintsValues(valueConstraints, rendering);
       else
         renderValueConstraintsValuesInlined(valueConstraints, rendering);
-
-      renderValueConstraintsActions(valueConstraints, rendering);
     }
 
     if (fieldSchemaArtifact.fieldUi().isTemporal()) {
@@ -574,7 +581,7 @@ public class YamlArtifactRenderer implements ArtifactRenderer<LinkedHashMap<Stri
       boolean shared = templateUi.awaitingRules() || fieldSchemaArtifact.valueConstraints()
         .map(vc -> vc.asTemporalValueConstraints().temporalGranularity().isPresent()).orElse(false);
       boolean emitRules = !shared || fieldSchemaArtifact.valueConstraintBinding().isEmpty();
-      if (emitRules)
+      if (emitRules && !rendering.containsKey(GRANULARITY))
         rendering.put(GRANULARITY, granularity(templateUi.temporalGranularity()));
       if (!templateUi.temporalGranularity().isYear() && !templateUi.temporalGranularity().isMonth()
         && !templateUi.temporalGranularity().isDay() && templateUi.inputTimeFormat().isPresent()) {
@@ -604,11 +611,10 @@ public class YamlArtifactRenderer implements ArtifactRenderer<LinkedHashMap<Stri
   /**
    * Emit the field-level UI flags that a nested child carries in its {@code configuration:}
    * block but that a top-level (standalone) field would otherwise drop on a YAML round trip:
-   * {@code hidden}, {@code continuePreviousLine}, {@code valueRecommendation}, and the
-   * static-field {@code width} / {@code height}. The reader accepts all of these at the field
-   * level (see {@code YamlArtifactReader.readFieldUi}). Parent-relative settings (required,
-   * recommended, multiple, min/maxItems, override labels, propertyIri) are intentionally
-   * excluded — they are only meaningful for a field embedded in a parent.
+   * {@code hidden}, {@code continuePreviousLine}, and the static-field {@code width} / {@code height}.
+   * The reader accepts all of these at the field level (see {@code YamlArtifactReader.readFieldUi}).
+   * Parent-relative settings (required, recommended, multiple, min/maxItems, override labels,
+   * propertyIri) are intentionally excluded — they are only meaningful for a field embedded in a parent.
    */
   private void addStandaloneFieldUiRendering(FieldSchemaArtifact fieldSchemaArtifact,
     LinkedHashMap<String, Object> rendering)
@@ -616,17 +622,14 @@ public class YamlArtifactRenderer implements ArtifactRenderer<LinkedHashMap<Stri
     if (fieldSchemaArtifact.fieldUi().hidden())
       rendering.put(HIDDEN, true);
 
-    addLineAndRecommendation(fieldSchemaArtifact.fieldUi(), rendering);
+    addContinuePreviousLine(fieldSchemaArtifact.fieldUi(), rendering);
     addSize(fieldSchemaArtifact.fieldUi(), rendering);
   }
 
-  private static void addLineAndRecommendation(FieldUi fieldUi, LinkedHashMap<String, Object> rendering)
+  private static void addContinuePreviousLine(FieldUi fieldUi, LinkedHashMap<String, Object> rendering)
   {
     if (fieldUi.continuePreviousLine() && YamlFieldKeys.takesContinuePreviousLine(fieldUi.inputType()))
       rendering.put(CONTINUE_PREVIOUS_LINE, true);
-
-    if (fieldUi.valueRecommendationEnabled() && YamlFieldKeys.takesValueRecommendation(fieldUi.inputType()))
-      rendering.put(VALUE_RECOMMENDATION, true);
   }
 
   private static void addSize(FieldUi fieldUi, LinkedHashMap<String, Object> rendering)
@@ -834,64 +837,17 @@ public class YamlArtifactRenderer implements ArtifactRenderer<LinkedHashMap<Stri
     return classValueConstraints;
   }
 
-  /**
-   * Render field-wide result actions. A deletion names its source service separately from
-   * the term IRI. A stored move keeps its position.
-   * <pre>
-   * actions:
-   *   - action: delete
-   *     termIri: "http://purl.obolibrary.org/obo/OBI_0000185"
-   *     vocabulary:
-   *       acronym: "OBI"
-   *       system: "bioportal"
-   *       serviceUri: "https://data.bioontology.org/ontologies/OBI"
-   * </pre>
-   */
-  private void renderValueConstraintsActions(ValueConstraints valueConstraints, LinkedHashMap<String, Object> rendering)
-  {
-    List<LinkedHashMap<String, Object>> actionsRendering = new ArrayList<>();
-
-    if (valueConstraints instanceof ControlledTermValueConstraints) {
-      ControlledTermValueConstraints controlledTermValueConstraints = (ControlledTermValueConstraints)valueConstraints;
-
-      if (!controlledTermValueConstraints.actions().isEmpty()) {
-
-        for (ControlledTermValueConstraintsAction action : controlledTermValueConstraints.actions()) {
-
-          LinkedHashMap<String, Object> actionRendering = new LinkedHashMap<>();
-          actionRendering.put(ACTION, renderActionName(action.action()));
-          if (action.to().isPresent())
-            actionRendering.put(ACTION_TO, action.to().get());
-          actionRendering.put(TERM_IRI, action.termUri().toString());
-          if (action.type() == ValueType.VALUE) {
-            writeListSource(actionRendering, action.source());
-            action.sourceUri().ifPresent(uri -> actionRendering.put(SOURCE_SERVICE_URI, uri.toString()));
-          } else {
-            var system = YamlVocabulary.actionSystem(action.source(), controlledTermValueConstraints.ontologies(),
-              controlledTermValueConstraints.classes(), controlledTermValueConstraints.branches());
-            if (system.isEmpty())
-              throw new ArtifactRenderException("Ambiguous vocabulary system for action on " + action.source());
-            var binding = vocabulary(actionRendering, Format.YAML, action.source(), system);
-            action.sourceUri().ifPresent(uri -> binding.put(SERVICE_URI, uri.toString()));
-          }
-          actionsRendering.add(actionRendering);
-        }
-      }
-    }
-
-    if (!actionsRendering.isEmpty())
-      rendering.put(ACTIONS, actionsRendering);
-  }
-
-  // TODO Clean this up
   private void renderCoreValueConstraints(ValueConstraints valueConstraints, FieldUi fieldUi,
     LinkedHashMap<String, Object> rendering)
   {
     switch (valueConstraints) {
       case BooleanValueConstraints bool -> rendering.putAll(ValueConstraintRulesRenderer.render(bool.rules()));
       case DurationValueConstraints duration -> rendering.putAll(ValueConstraintRulesRenderer.render(duration.rules()));
-      case NumericValueConstraints numericValueConstraints ->
-          rendering.put(DATATYPE, numericValueConstraints.numberType().toString());
+      case NumericValueConstraints numericValueConstraints -> {
+        rendering.put(DATATYPE, numericValueConstraints.numberType().toString());
+        if (numericValueConstraints.unitOfMeasure().isPresent())
+          rendering.put(UNIT, numericValueConstraints.unitOfMeasure().get());
+      }
       case TemporalValueConstraints temporalValueConstraints -> {
         rendering.put(DATATYPE, temporalValueConstraints.temporalType().toString());
         rendering.put(GRANULARITY, granularity(fieldUi.asTemporalFieldUi().temporalGranularity()));
@@ -943,9 +899,6 @@ public class YamlArtifactRenderer implements ArtifactRenderer<LinkedHashMap<Stri
 
       if (numericValueConstraints.decimalPlace().isPresent())
         rendering.put(DECIMAL_PLACES, numericValueConstraints.decimalPlace().get());
-
-      if (numericValueConstraints.unitOfMeasure().isPresent())
-        rendering.put(UNIT, numericValueConstraints.unitOfMeasure().get());
     }
 
     if (valueConstraints instanceof TextValueConstraints) {
@@ -1021,7 +974,7 @@ public class YamlArtifactRenderer implements ArtifactRenderer<LinkedHashMap<Stri
     if (elementSchemaArtifact.isMultiple())
       rendering.put(MULTIPLE, true);
 
-    if (repeats(elementSchemaArtifact))
+    if (repeats(elementSchemaArtifact) && elementSchemaArtifact.startingOccurrences() > 0)
       rendering.put(MIN_ITEMS, elementSchemaArtifact.startingOccurrences());
 
     if (statesUpperBound(elementSchemaArtifact))
@@ -1066,13 +1019,13 @@ public class YamlArtifactRenderer implements ArtifactRenderer<LinkedHashMap<Stri
         rendering.put(OVERRIDE_DESCRIPTION, overrideDescription);
     }
 
-    addLineAndRecommendation(fieldSchemaArtifact.fieldUi(), rendering);
+    addContinuePreviousLine(fieldSchemaArtifact.fieldUi(), rendering);
 
     if (fieldSchemaArtifact.isMultiple() && !fieldSchemaArtifact.fieldUi().isCheckbox()
       && !fieldSchemaArtifact.isAttributeValue() && !isMultiSelectListField(fieldSchemaArtifact))
       rendering.put(MULTIPLE, true);
 
-    if (repeats(fieldSchemaArtifact))
+    if (repeats(fieldSchemaArtifact) && fieldSchemaArtifact.startingOccurrences() > 0)
       rendering.put(MIN_ITEMS, fieldSchemaArtifact.startingOccurrences());
 
     if (statesUpperBound(fieldSchemaArtifact))
@@ -1121,15 +1074,6 @@ public class YamlArtifactRenderer implements ArtifactRenderer<LinkedHashMap<Stri
     if (schemaArtifact.identifier().isPresent())
       rendering.put(IDENTIFIER, schemaArtifact.identifier().get());
 
-    // A bound field names the exact revision its rules come from, in every form, in place of the rules.
-    if (schemaArtifact instanceof FieldSchemaArtifact field && field.valueConstraintBinding().isPresent()) {
-      ValueConstraintReference reference = field.valueConstraintBinding().get().reference();
-      LinkedHashMap<String, Object> constraintRendering = new LinkedHashMap<>();
-      constraintRendering.put(ValueConstraintModel.REFERENCE_ID, reference.id().toString());
-      constraintRendering.put(ValueConstraintModel.REFERENCE_VERSION, reference.version().toString());
-      rendering.put(ValueConstraintModel.YAML_CONSTRAINT, constraintRendering);
-    }
-
     // Compact YAML names the artifact represented by the document, but not repository-assigned
     // identities below that root. Full YAML retains identity at every depth.
     if ((!isCompact || isDocumentRoot) && schemaArtifact.jsonLdId().isPresent())
@@ -1172,18 +1116,6 @@ public class YamlArtifactRenderer implements ArtifactRenderer<LinkedHashMap<Stri
       return PUBLISHED_STATUS;
     default:
       throw new ArtifactRenderException("Unknown status " + status);
-    }
-  }
-
-  private String renderActionName(ValueConstraintsActionType actionType)
-  {
-    switch (actionType) {
-    case MOVE:
-      return MOVE_ACTION;
-    case DELETE:
-      return DELETE_ACTION;
-    default:
-      throw new ArtifactRenderException("Unknown action type " + actionType);
     }
   }
 
@@ -1428,7 +1360,8 @@ public class YamlArtifactRenderer implements ArtifactRenderer<LinkedHashMap<Stri
       m.put(TERM_BASE_IRI, b.uri().toString());
       m.put(TERM_BASE_LABEL, b.name());
     }
-    m.put(TERM_MAX_DEPTH, b.maxDepth());
+    if (format == Format.JSON || b.maxDepth() != 0)
+      m.put(TERM_MAX_DEPTH, b.maxDepth());
     b.operator().ifPresent(o -> m.put(OPERATOR, o.getText()));
     b.version().ifPresent(v -> binding.put(VERSION, renderVersionSpec(v)));
     b.links().ifPresent(l -> m.put(LINKS, l.asMap()));

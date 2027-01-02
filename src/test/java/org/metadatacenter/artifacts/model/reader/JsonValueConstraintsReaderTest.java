@@ -14,14 +14,12 @@ import org.metadatacenter.artifacts.model.core.fields.XsdNumericDatatype;
 import org.metadatacenter.artifacts.model.core.fields.XsdTemporalDatatype;
 import org.metadatacenter.artifacts.model.core.fields.constraints.BranchValueConstraint;
 import org.metadatacenter.artifacts.model.core.fields.constraints.ClassValueConstraint;
-import org.metadatacenter.artifacts.model.core.fields.constraints.ControlledTermValueConstraintsAction;
 import org.metadatacenter.artifacts.model.core.fields.constraints.LinkValueConstraints;
 import org.metadatacenter.artifacts.model.core.fields.constraints.NumericValueConstraints;
 import org.metadatacenter.artifacts.model.core.fields.constraints.OntologyValueConstraint;
 import org.metadatacenter.artifacts.model.core.fields.constraints.TemporalValueConstraints;
 import org.metadatacenter.artifacts.model.core.fields.constraints.TextValueConstraints;
 import org.metadatacenter.artifacts.model.core.fields.constraints.ValueConstraints;
-import org.metadatacenter.artifacts.model.core.fields.constraints.ValueConstraintsActionType;
 import org.metadatacenter.artifacts.model.core.fields.constraints.ValueType;
 
 import java.net.URI;
@@ -241,29 +239,14 @@ public class JsonValueConstraintsReaderTest
     assertEquals(3, result.maxDepth());
   }
 
-  @Test public void testReadValueConstraintsActionFullShape()
+  @Test public void testActionsInValueConstraintsRefused()
   {
-    ObjectNode action = mapper.createObjectNode();
-    action.put("termUri", "https://purl.org/datacite/v4.4/TranslatedTitle");
-    action.put("sourceUri", "https://purl.org/datacite/v4.4/TitleType");
-    action.put("source", "DATACITE-VOCAB");
-    action.put("type", ValueType.ONTOLOGY_CLASS.getText());
-    action.put("action", ValueConstraintsActionType.DELETE.getText());
-    action.put("to", 5);
-
-    ControlledTermValueConstraintsAction result =
-      JsonValueConstraintsReader.readValueConstraintsAction(action, "/");
-
-    assertEquals(URI.create("https://purl.org/datacite/v4.4/TranslatedTitle"), result.termUri());
-    assertEquals(ValueConstraintsActionType.DELETE, result.action());
-    assertEquals(5, result.to().get());
-
-    // Array-reading helper throws on non-object entries.
-    ObjectNode parent = mapper.createObjectNode();
-    ArrayNode arr = parent.putArray("actions");
-    arr.add("not-an-object");
+    ObjectNode source = mapper.createObjectNode();
+    ObjectNode vc = source.putObject("_valueConstraints");
+    vc.putArray("actions");
     assertThrows(ArtifactParseException.class,
-      () -> JsonValueConstraintsReader.readValueConstraintsActions(parent, "/", "actions"));
+      () -> JsonValueConstraintsReader.readValueConstraints(source, "/", "_valueConstraints",
+        FieldInputType.TEXTFIELD, false, false));
   }
 
   // When a value-bearing field carries no _valueConstraints node, the reader synthesizes the

@@ -107,7 +107,7 @@ public class FieldConcordanceMatrixTest {
     if (b instanceof RadioField.RadioFieldBuilder || b instanceof CheckboxField.CheckboxFieldBuilder
         || b instanceof ListField.ListFieldBuilder) settings.add("options");
     if (b instanceof ControlledTermField.ControlledTermFieldBuilder) {
-      settings.addAll(List.of("ontology", "class", "branch", "localTerm", "actions"));
+      settings.addAll(List.of("ontology", "class", "branch", "localTerm"));
       for (String kind : SOURCE_KINDS) settings.add(kind + "-version-full");
       for (String form : VERSION_FORMS) settings.add("ontology-version-" + form);
     }
@@ -116,8 +116,6 @@ public class FieldConcordanceMatrixTest {
       // that would be kept there and does nothing with them.
       if (!(b instanceof AttributeValueField.AttributeValueFieldBuilder)) settings.addAll(List.of("required", "recommended"));
       settings.addAll(List.of("hidden", "continuePreviousLine"));
-      if (b instanceof TextField.TextFieldBuilder || b instanceof ControlledTermField.ControlledTermFieldBuilder)
-        settings.add("valueRecommendation");
     }
     return settings;
   }
@@ -236,15 +234,11 @@ public class FieldConcordanceMatrixTest {
         "DOID", "disease", 3);
       if (feature.equals("localTerm")) ct.withClassValueConstraint(URI.create("https://example.org/terms/red"),
         "LOCAL", "Red", "Red", ValueType.VALUE);
-      if (feature.equals("actions")) ct.withOntologyValueConstraint("DOID", "Disease Ontology")
-        .withValueConstraintsAction(URI.create("http://purl.obolibrary.org/obo/DOID_530"), "DOID", ValueType.ONTOLOGY_CLASS,
-          ValueConstraintsActionType.MOVE, URI.create("https://data.bioontology.org/ontologies/DOID"), 0);
     }
     if (feature.equals("required")) b.withRequiredValue(true);
     if (feature.equals("recommended")) b.withRecommendedValue(true);
     if (feature.equals("hidden")) b.withHidden(true);
     if (feature.equals("continuePreviousLine")) set(b, "withContinuePreviousLine");
-    if (feature.equals("valueRecommendation")) set(b, "withValueRecommendationEnabled");
     if (feature.startsWith("size-")) {
       Integer width = feature.contains("width") ? 320 : null;
       Integer height = feature.contains("height") ? 180 : null;
@@ -568,10 +562,11 @@ public class FieldConcordanceMatrixTest {
     return row;
   }
 
-  /** The YAML of a bound field, which reads back to itself and states the identifier before the constraint. */
+  /** The YAML of a bound field, which reads back to itself and states the constraint after artifact metadata. */
   private static String sameReadBack(String written, String readBack) {
     assertEquals(written, readBack);
-    assertTrue(written.matches("(?s).*\\n *identifier: \"ID-42\"\\n *constraint:\\n.*"), written);
+    assertTrue(written.matches("(?s).*\\n *identifier: \"ID-42\"\\n(?:.*\\n)? *constraint:\\n.*"), written);
+    assertFalse(written.matches("(?s).*\\n *constraint:\\n.*\\n *id:.*"), written);
     return written;
   }
 
@@ -854,11 +849,10 @@ public class FieldConcordanceMatrixTest {
       .line(text, "default:\n  - \"Example\"").refused());
     inputs.add(input("text", "default-object").from("default").set("/_valueConstraints/defaultValue", Map.of("@value", "Example"))
       .line(text, "default:\n  value: \"Example\"").refused());
-    // JSON reads an empty literal default as none, and YAML refuses it.
-    inputs.add(input("text", "default-empty-json").from("default").set("/_valueConstraints/defaultValue", "").readsAs("baseline"));
+    // Both JSON and YAML refuse an empty literal default.
+    inputs.add(input("text", "default-empty-json").from("default").set("/_valueConstraints/defaultValue", "").refused());
     inputs.add(input("text", "default-empty-yaml").from("default").line(text, "default: \"\"").refused());
-    inputs.add(input("temporal", "default-empty-json").from("default").set("/_valueConstraints/defaultValue", "")
-      .readsAs("baseline"));
+    inputs.add(input("temporal", "default-empty-json").from("default").set("/_valueConstraints/defaultValue", "").refused());
     inputs.add(input("temporal", "default-empty-yaml").from("default").line("default: \"2026-09-09\"", "default: \"\"")
       .refused());
 
@@ -906,8 +900,6 @@ public class FieldConcordanceMatrixTest {
     inputs.add(input("text", "hidden-null-yaml").from("hidden").line("hidden: true", "hidden: null").refused());
     inputs.add(input("text", "continuePreviousLine-text").from("continuePreviousLine").set("/_ui/continuePreviousLine", "true")
       .line("continuePreviousLine: true", "continuePreviousLine: \"true\"").refused());
-    inputs.add(input("text", "valueRecommendation-text").from("valueRecommendation").set("/_ui/valueRecommendationEnabled", "true")
-      .line("valueRecommendation: true", "valueRecommendation: \"true\"").refused());
     inputs.add(input("text", "required-text").set("/_valueConstraints/requiredValue", "true").refused());
     inputs.add(input("text", "required-null").set("/_valueConstraints/requiredValue", null).readsAs("baseline"));
     inputs.add(input("text", "template-child-required-text").in(Scope.TEMPLATE).from("required")
@@ -927,19 +919,18 @@ public class FieldConcordanceMatrixTest {
   }
 
   /**
-   * Only a text field and a controlled-term field offer value recommendations. The meta-schema accepts the flag on
-   * every other field that takes a value. JSON reads those fields without it, and YAML refuses it.
+   * Value recommendations are retired: both JSON and YAML refuse the flag on every field type.
    */
   private static void inapplicableRecommendations(List<Input> inputs) {
     String name = "name: \"Field\"";
     String override = "      overrideDescription: \"Display description\"";
-    for (String type : List.of("textarea", "phone", "email", "numeric", "temporal", "duration", "boolean", "radio", "checkbox",
+    for (String type : List.of("text", "controlledTerm", "textarea", "phone", "email", "numeric", "temporal", "duration", "boolean", "radio", "checkbox",
       "singleList", "multipleList", "link", "ror", "orcid", "pfas", "rrid", "pubmed", "nihGrant", "doi")) {
-      inputs.add(input(type, "valueRecommendation-json").set("/_ui/valueRecommendationEnabled", true).readsAs("baseline"));
+      inputs.add(input(type, "valueRecommendation-json").set("/_ui/valueRecommendationEnabled", true).refused());
       inputs.add(input(type, "valueRecommendation-yaml").line(name, name + "\nvalueRecommendation: true").refused());
       String child = type.equals("checkbox") || type.equals("multipleList") ? CHILD + "/items" : CHILD;
       inputs.add(input(type, "template-child-valueRecommendation-json").in(Scope.TEMPLATE)
-        .set(child + "/_ui/valueRecommendationEnabled", true).readsAs("baseline"));
+        .set(child + "/_ui/valueRecommendationEnabled", true).refused());
       inputs.add(input(type, "template-child-valueRecommendation-yaml").in(Scope.TEMPLATE)
         .line(override, override + "\n      valueRecommendation: true").refused());
     }
@@ -1006,7 +997,7 @@ public class FieldConcordanceMatrixTest {
     inputs.add(input("controlledTerm", "ontology-iri-null-yaml").from("ontology")
       .line(sourceName, sourceName + "\n      iri: null").refused());
     inputs.add(input("controlledTerm", "ontology-iri-empty-json").from("ontology")
-      .set("/_valueConstraints/ontologies/0/iri", "").readsAs("ontology"));
+      .set("/_valueConstraints/ontologies/0/iri", "").refused());
     inputs.add(input("controlledTerm", "class-iri-null").from("class").set("/_valueConstraints/classes/0/iri", null)
       .readsAs("class"));
 
@@ -1023,14 +1014,6 @@ public class FieldConcordanceMatrixTest {
     String localTermLabel = "    source: \"LOCAL\"";
     inputs.add(input("controlledTerm", "localTerm-iri-empty-yaml").from("localTerm")
       .line(localTermLabel, "    source: {name: LOCAL, iri: \"\"}").refused().mentioning("source"));
-
-    // An action's source URI is required by the meta-schema, so YAML refuses an action that leaves it out
-    // as well as one that states it empty.
-    String actionIri = "      serviceUri: \"https://data.bioontology.org/ontologies/DOID\"";
-    inputs.add(input("controlledTerm", "action-iri-empty-yaml").from("actions")
-      .line(actionIri, "      serviceUri: \"\"").refused().mentioning("serviceUri"));
-    inputs.add(input("controlledTerm", "action-iri-absent-yaml").from("actions")
-      .line(actionIri, null).refused());
   }
 
   /**
@@ -1066,7 +1049,7 @@ public class FieldConcordanceMatrixTest {
       for (String type : List.of("checkbox", "multipleList", "attributeValue"))
         for (boolean multiple : new boolean[] {true, false})
           inputs.add(input(type, prefix + "-child-multiple-" + multiple + "-yaml").in(scope)
-            .line("      minItems: 0", "      multiple: " + multiple + "\n      minItems: 0")
+            .line(lastLine, lastLine + "\n      multiple: " + multiple)
             .refused().mentioning("multiple"));
       inputs.add(input("sectionBreak", prefix + "-child-propertyIri-yaml").in(scope)
         .line(lastLine, lastLine + "\n      propertyIri: \"https://example.org/properties/property-key\"")

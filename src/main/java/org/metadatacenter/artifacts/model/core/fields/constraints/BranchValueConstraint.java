@@ -11,6 +11,7 @@ import static org.metadatacenter.artifacts.model.core.ValidationHelper.validateS
 import static org.metadatacenter.artifacts.model.core.ValidationHelper.validateUriFieldNotNull;
 import static org.metadatacenter.model.ModelNodeNames.VALUE_CONSTRAINTS_ACRONYM;
 import static org.metadatacenter.model.ModelNodeNames.VALUE_CONSTRAINTS_IRI;
+import static org.metadatacenter.model.ModelNodeNames.VALUE_CONSTRAINTS_MAX_DEPTH;
 import static org.metadatacenter.model.ModelNodeNames.VALUE_CONSTRAINTS_NAME;
 import static org.metadatacenter.model.ModelNodeNames.VALUE_CONSTRAINTS_OPERATOR;
 import static org.metadatacenter.model.ModelNodeNames.VALUE_CONSTRAINTS_SOURCE;
@@ -40,7 +41,7 @@ public record BranchValueConstraint(URI uri, String source, String acronym, Stri
     validateStringFieldNotNull(this, source, VALUE_CONSTRAINTS_SOURCE);
     validateStringFieldNotNull(this, acronym, VALUE_CONSTRAINTS_ACRONYM);
     validateStringFieldNotNull(this, name, VALUE_CONSTRAINTS_NAME);
-    validateIntegerFieldNotNull(this, maxDepth, VALUE_CONSTRAINTS_NAME);
+    validateIntegerFieldNotNull(this, maxDepth, VALUE_CONSTRAINTS_MAX_DEPTH);
     validateOptionalFieldNotNull(this, iri, VALUE_CONSTRAINTS_IRI);
     validateOptionalFieldNotNull(this, sourceSystem, VALUE_CONSTRAINTS_SOURCE_SYSTEM);
     validateOptionalFieldNotNull(this, version, VALUE_CONSTRAINTS_VERSION);

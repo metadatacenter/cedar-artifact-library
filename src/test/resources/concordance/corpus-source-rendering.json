@@ -138,7 +138,6 @@
       "cee-template-087"
     ],
     "defaultConstraintDropped": [
-      "field-008",
       "template-029",
       "cee-template-015",
       "cee-template-020",
@@ -291,10 +290,7 @@
       "template-009",
       "template-037"
     ],
-    "inapplicableTemporalUi": [
-      "template-029",
-      "cee-template-071"
-    ],
+    "inapplicableTemporalUi": [],
     "inapplicableConstraintDropped": [
       "template-029",
       "cee-template-071"

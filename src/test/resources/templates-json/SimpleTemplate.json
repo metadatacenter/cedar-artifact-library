@@ -3183,7 +3183,7 @@
       "type" : "array",
       "minItems" : 0,
       "items" : {
-        "@id" : "tmp-1680730278523-26677",
+        "@id" : "https://repo.metadatacenter.org/template-fields/tmp-1680730278523-26677",
         "@type" : "https://schema.metadatacenter.org/core/TemplateField",
         "@context" : {
           "xsd" : "http://www.w3.org/2001/XMLSchema#",
@@ -3235,7 +3235,7 @@
       }
     },
     "My Page Break" : {
-      "@id" : "tmp-1680730298918-47074",
+      "@id" : "https://repo.metadatacenter.org/template-fields/tmp-1680730298918-47074",
       "@type" : "https://schema.metadatacenter.org/core/StaticTemplateField",
       "@context" : {
         "schema" : "http://schema.org/",
@@ -3261,7 +3261,7 @@
       "$schema" : "http://json-schema.org/draft-04/schema#"
     },
     "My Section Break" : {
-      "@id" : "tmp-1680730310146-58302",
+      "@id" : "https://repo.metadatacenter.org/template-fields/tmp-1680730310146-58302",
       "@type" : "https://schema.metadatacenter.org/core/StaticTemplateField",
       "@context" : {
         "schema" : "http://schema.org/",

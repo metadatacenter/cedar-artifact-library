@@ -21,7 +21,6 @@ import org.metadatacenter.artifacts.model.core.TextFieldInstance;
 import org.metadatacenter.artifacts.model.core.fields.TemporalGranularity;
 import org.metadatacenter.artifacts.model.core.fields.XsdNumericDatatype;
 import org.metadatacenter.artifacts.model.core.fields.XsdTemporalDatatype;
-import org.metadatacenter.artifacts.model.core.fields.constraints.ValueConstraintsActionType;
 import org.metadatacenter.artifacts.model.core.fields.constraints.ValueType;
 import org.metadatacenter.artifacts.model.reader.JsonArtifactReader;
 import org.metadatacenter.artifacts.model.reader.JsonArtifactReaderTest;
@@ -149,11 +148,6 @@ public class JsonArtifactRendererTest
     String classLabel= "Human";
     String classPrefLabel = "Homo Spiens";
     ValueType classValueType = ValueType.ONTOLOGY_CLASS;
-    URI actionTermUri = URI.create("http://purl.obolibrary.org/obo/NCBITaxon_51291");
-    URI actionSourceUri = URI.create("https://data.bioontology.org/ontologies/DOID");
-    String actionSource = "DOID";
-    ValueType actionValueType = ValueType.ONTOLOGY_CLASS;
-    Integer actionTo = 0;
     URI defaultUri = URI.create("http://purl.bioontology.org/ontology/LNC/LA19711-3");
     String defaultLabel = "Human";
 
@@ -163,8 +157,6 @@ public class JsonArtifactRendererTest
       withOntologyValueConstraint(ontologyUri, ontologyAcronym, ontologyName).
       withBranchValueConstraint(branchUri, branchSource, branchAcronym, branchName, branchMaxDepth).
       withClassValueConstraint(classUri, classSource, classLabel, classPrefLabel, classValueType).
-      withValueConstraintsAction(actionTermUri, actionSource, actionValueType, ValueConstraintsActionType.DELETE,
-      actionSourceUri, actionTo).
       withDefaultValue(defaultUri, defaultLabel).
       build();
 
@@ -308,7 +300,6 @@ public class JsonArtifactRendererTest
       withRecommendedValue(true).
       withHidden(true).
       withContinuePreviousLine(true).
-      withValueRecommendationEnabled(true).
       build();
 
     ObjectNode rendering = jsonArtifactRenderer.renderFieldSchemaArtifact(textField);
@@ -322,7 +313,6 @@ public class JsonArtifactRendererTest
     assertFalse(rendering.get("_valueConstraints").has("recommendedValue"));
     assertTrue(rendering.get("_ui").get("continuePreviousLine").asBoolean());
     assertTrue(rendering.get("_ui").get("hidden").asBoolean());
-    assertTrue(rendering.get("_ui").get("valueRecommendationEnabled").asBoolean());
 
     assertTrue(validateFieldSchemaArtifact(rendering));
   }

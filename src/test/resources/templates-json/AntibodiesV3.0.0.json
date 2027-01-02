@@ -434,8 +434,7 @@
         "inputType" : "textfield"
       },
       "_valueConstraints" : {
-        "requiredValue" : true,
-        "regex" : ""
+        "requiredValue" : true
       },
       "properties" : {
         "@type" : {

@@ -9,9 +9,6 @@ import org.junit.jupiter.api.function.Executable;
 import org.junit.jupiter.params.ParameterizedTest;
 import org.junit.jupiter.params.provider.ValueSource;
 import org.metadatacenter.artifacts.model.core.*;
-import org.metadatacenter.artifacts.model.core.fields.constraints.ControlledTermValueConstraintsAction;
-import org.metadatacenter.artifacts.model.core.fields.constraints.ValueConstraintsActionType;
-import org.metadatacenter.artifacts.model.core.fields.constraints.ValueType;
 import org.metadatacenter.artifacts.model.reader.JsonArtifactReader;
 import org.metadatacenter.artifacts.model.renderer.JsonArtifactRenderer;
 import org.metadatacenter.model.validation.CedarValidator;
@@ -94,36 +91,14 @@ class BuilderRefusalTest
     AttributeValueField.AttributeValueFieldBuilder builder = AttributeValueField.builder().withName("Attributes");
     refused(() -> builder.withHidden(true));
     refused(() -> builder.withContinuePreviousLine(true));
-    refused(() -> builder.withValueRecommendationEnabled(true));
 
-    AttributeValueField field = builder.withHidden(false).withContinuePreviousLine(false)
-      .withValueRecommendationEnabled(false).build();
+    AttributeValueField field = builder.withHidden(false).withContinuePreviousLine(false).build();
     valid(JSON.renderFieldSchemaArtifact(field));
-    for (String setting : List.of("hidden", "continuePreviousLine", "valueRecommendationEnabled")) {
+    for (String setting : List.of("hidden", "continuePreviousLine")) {
       ObjectNode document = JSON.renderFieldSchemaArtifact(field);
       ((ObjectNode)document.at("/items/_ui")).put(setting, true);
       invalidButReadable(document);
     }
-  }
-
-  @Test void actionsWithoutASource() throws Exception
-  {
-    ControlledTermValueConstraintsAction.Builder action = new ControlledTermValueConstraintsAction.Builder()
-      .withTermUri(TERM).withSource("DOID").withType(ValueType.ONTOLOGY_CLASS)
-      .withAction(ValueConstraintsActionType.DELETE);
-    assertThrows(IllegalStateException.class, action::build);
-
-    ControlledTermField field = ControlledTermField.builder().withName("Term")
-      .withOntologyValueConstraint(SOURCE, "DOID", "Diseases")
-      .withValueConstraintsAction(TERM, "DOID", ValueType.ONTOLOGY_CLASS, ValueConstraintsActionType.DELETE, SOURCE)
-      .build();
-    assertEquals(List.of(action.withSourceUri(SOURCE).build()),
-      field.valueConstraints().orElseThrow().asControlledTermValueConstraints().actions());
-
-    ObjectNode document = JSON.renderFieldSchemaArtifact(field);
-    valid(document);
-    ((ObjectNode)document.at("/_valueConstraints/actions/0")).remove("sourceUri");
-    invalidButReadable(document);
   }
 
   /** An annotation key is an absolute IRI on every artifact; the model, the validator and the reader agree. */

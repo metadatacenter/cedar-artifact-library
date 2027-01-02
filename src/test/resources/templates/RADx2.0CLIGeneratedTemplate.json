@@ -1322,7 +1322,6 @@
           "valueSets": [],
           "classes": [],
           "branches": [],
-          "actions": [],
           "requiredValue": false,
           "recommendedValue": false
         },
@@ -1658,7 +1657,10 @@
             ]
           },
           "@id": {
-            "type": [ "string", "null" ],
+            "type": [
+              "string",
+              "null"
+            ],
             "format": "uri"
           },
           "Creator Type": {
@@ -1751,7 +1753,6 @@
                   "maxDepth": 2147483647
                 }
               ],
-              "actions": [],
               "defaultValue": {
                 "rdfs:label": "Person",
                 "termUri": "https://w3id.org/gdmt/Person"
@@ -2530,7 +2531,6 @@
                   "maxDepth": 2147483647
                 }
               ],
-              "actions": [],
               "requiredValue": false,
               "recommendedValue": false
             },
@@ -2697,7 +2697,10 @@
             ]
           },
           "@id": {
-            "type": [ "string", "null" ],
+            "type": [
+              "string",
+              "null"
+            ],
             "format": "uri"
           },
           "Related Resource Identifier": {
@@ -2886,7 +2889,6 @@
                   "maxDepth": 2147483647
                 }
               ],
-              "actions": [],
               "requiredValue": false,
               "recommendedValue": false
             },
@@ -3081,7 +3083,6 @@
                   "maxDepth": 2147483647
                 }
               ],
-              "actions": [],
               "requiredValue": false,
               "recommendedValue": false
             },
@@ -3352,7 +3353,10 @@
             ]
           },
           "@id": {
-            "type": [ "string", "null" ],
+            "type": [
+              "string",
+              "null"
+            ],
             "format": "uri"
           },
           "Contributor Type": {
@@ -3445,7 +3449,6 @@
                   "maxDepth": 2147483647
                 }
               ],
-              "actions": [],
               "defaultValue": {
                 "rdfs:label": "Person",
                 "termUri": "https://w3id.org/gdmt/Person"
@@ -4224,7 +4227,6 @@
                   "maxDepth": 2147483647
                 }
               ],
-              "actions": [],
               "requiredValue": false,
               "recommendedValue": false
             },
@@ -4373,7 +4375,10 @@
             ]
           },
           "@id": {
-            "type": [ "string", "null" ],
+            "type": [
+              "string",
+              "null"
+            ],
             "format": "uri"
           },
           "License Name": {
@@ -4466,7 +4471,6 @@
                   "maxDepth": 2147483647
                 }
               ],
-              "actions": [],
               "requiredValue": false,
               "recommendedValue": false
             },
@@ -4683,7 +4687,10 @@
             ]
           },
           "@id": {
-            "type": [ "string", "null" ],
+            "type": [
+              "string",
+              "null"
+            ],
             "format": "uri"
           },
           "Event Type": {
@@ -4776,7 +4783,6 @@
                   "maxDepth": 2147483647
                 }
               ],
-              "actions": [],
               "requiredValue": false,
               "recommendedValue": false
             },
@@ -5014,7 +5020,10 @@
             ]
           },
           "@id": {
-            "type": [ "string", "null" ],
+            "type": [
+              "string",
+              "null"
+            ],
             "format": "uri"
           },
           "PHS Identifier": {
@@ -5645,7 +5654,10 @@
             ]
           },
           "@id": {
-            "type": [ "string", "null" ],
+            "type": [
+              "string",
+              "null"
+            ],
             "format": "uri"
           },
           "Award Title": {
@@ -6302,7 +6314,10 @@
             ]
           },
           "@id": {
-            "type": [ "string", "null" ],
+            "type": [
+              "string",
+              "null"
+            ],
             "format": "uri"
           },
           "Distribution Publisher": {
@@ -6491,7 +6506,6 @@
                   "maxDepth": 2147483647
                 }
               ],
-              "actions": [],
               "requiredValue": false,
               "recommendedValue": false
             },
@@ -6686,7 +6700,6 @@
                   "maxDepth": 2147483647
                 }
               ],
-              "actions": [],
               "requiredValue": false,
               "recommendedValue": false
             },
@@ -6881,7 +6894,6 @@
                   "maxDepth": 2147483647
                 }
               ],
-              "actions": [],
               "requiredValue": false,
               "recommendedValue": false
             },
@@ -7625,7 +7637,10 @@
           ]
         },
         "@id": {
-          "type": [ "string", "null" ],
+          "type": [
+            "string",
+            "null"
+          ],
           "format": "uri"
         },
         "Data Characteristics Table in HTML": {
@@ -7978,8 +7993,8 @@
         "@context",
         "@id",
         "Data Characteristics Table in HTML",
-          "Data Characteristics Table in CSV",
-          "Data Characteristics Table in TSV"
+        "Data Characteristics Table in CSV",
+        "Data Characteristics Table in TSV"
       ],
       "additionalProperties": {
         "type": "object",
@@ -8109,7 +8124,10 @@
             ]
           },
           "@id": {
-            "type": [ "string", "null" ],
+            "type": [
+              "string",
+              "null"
+            ],
             "format": "uri"
           },
           "Data Source Name": {
@@ -8428,7 +8446,10 @@
             ]
           },
           "@id": {
-            "type": [ "string", "null" ],
+            "type": [
+              "string",
+              "null"
+            ],
             "format": "uri"
           },
           "Data Stream Name": {
@@ -8951,7 +8972,10 @@
             ]
           },
           "@id": {
-            "type": [ "string", "null" ],
+            "type": [
+              "string",
+              "null"
+            ],
             "format": "uri"
           },
           "Process Name": {
@@ -9470,7 +9494,10 @@
             ]
           },
           "@id": {
-            "type": [ "string", "null" ],
+            "type": [
+              "string",
+              "null"
+            ],
             "format": "uri"
           },
           "Temporal Extent Minimum Value": {
@@ -9989,7 +10016,10 @@
             ]
           },
           "@id": {
-            "type": [ "string", "null" ],
+            "type": [
+              "string",
+              "null"
+            ],
             "format": "uri"
           },
           "Bounding Boxes": {
@@ -10092,7 +10122,10 @@
                   ]
                 },
                 "@id": {
-                  "type": [ "string", "null" ],
+                  "type": [
+                    "string",
+                    "null"
+                  ],
                   "format": "uri"
                 },
                 "Maximum Latitude": {
@@ -10605,7 +10638,10 @@
                   ]
                 },
                 "@id": {
-                  "type": [ "string", "null" ],
+                  "type": [
+                    "string",
+                    "null"
+                  ],
                   "format": "uri"
                 },
                 "Point Number": {
@@ -11006,7 +11042,10 @@
                   ]
                 },
                 "@id": {
-                  "type": [ "string", "null" ],
+                  "type": [
+                    "string",
+                    "null"
+                  ],
                   "format": "uri"
                 },
                 "Geopolitical region": {
@@ -11257,7 +11296,10 @@
             ]
           },
           "@id": {
-            "type": [ "string", "null" ],
+            "type": [
+              "string",
+              "null"
+            ],
             "format": "uri"
           },
           "Vertical Extent Minimum Value": {
@@ -11745,7 +11787,10 @@
           ]
         },
         "@id": {
-          "type": [ "string", "null" ],
+          "type": [
+            "string",
+            "null"
+          ],
           "format": "uri"
         },
         "Data File Descriptive Key-Value Pairs": {

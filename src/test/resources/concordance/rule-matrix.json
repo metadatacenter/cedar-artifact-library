@@ -763,13 +763,6 @@
                 "name" : "Slot branch",
                 "maxDepth" : 0
               } ],
-              "actions" : [ {
-                "termUri" : "https://example.org/slot/action-term",
-                "source" : "SLOT",
-                "type" : "OntologyClass",
-                "action" : "delete",
-                "sourceUri" : "https://example.org/ontologies/slot"
-              } ],
               "defaultValue" : {
                 "termUri" : "https://example.org/slot/default-term",
                 "rdfs:label" : "Default term"
@@ -1002,10 +995,7 @@
             "id" : "https://example.org/fields/nested-attributes",
             "status" : "draft",
             "version" : "0.0.1",
-            "modelVersion" : "1.6.0",
-            "configuration" : {
-              "minItems" : 0
-            }
+            "modelVersion" : "1.6.0"
           } ],
           "configuration" : {
             "propertyIri" : "https://example.org/properties/group"
@@ -1017,10 +1007,7 @@
           "id" : "https://example.org/fields/attributes",
           "status" : "draft",
           "version" : "0.0.1",
-          "modelVersion" : "1.6.0",
-          "configuration" : {
-            "minItems" : 0
-          }
+          "modelVersion" : "1.6.0"
         }, {
           "key" : "term",
           "type" : "controlled-term-field",
@@ -1074,8 +1061,7 @@
               "acronym" : "BRANCH",
               "system" : "slot-branch-system",
               "name" : "BRANCH"
-            },
-            "termMaxDepth" : 0
+            }
           }, {
             "type" : "branch",
             "termBaseIri" : "https://example.org/slot/branch",
@@ -1084,16 +1070,6 @@
               "acronym" : "SLOT",
               "system" : "bioportal",
               "name" : "SLOT"
-            },
-            "termMaxDepth" : 0
-          } ],
-          "actions" : [ {
-            "action" : "delete",
-            "termIri" : "https://example.org/slot/action-term",
-            "vocabulary" : {
-              "acronym" : "SLOT",
-              "system" : "bioportal",
-              "serviceUri" : "https://example.org/ontologies/slot"
             }
           } ],
           "configuration" : {
@@ -2376,10 +2352,7 @@
           "id" : "https://example.org/fields/element-attributes",
           "status" : "draft",
           "version" : "0.0.1",
-          "modelVersion" : "1.6.0",
-          "configuration" : {
-            "minItems" : 0
-          }
+          "modelVersion" : "1.6.0"
         } ]
       }
     },
@@ -6832,43 +6805,43 @@
       }
     }, {
       "input" : "schema:name",
-      "expected" : "accepted",
+      "expected" : "refused",
       "java" : {
-        "validator" : "accepted",
-        "json" : "accepted",
-        "yaml" : "accepted"
+        "validator" : "refused",
+        "json" : "refused",
+        "yaml" : "refused"
       }
     }, {
       "input" : "rdfs:label",
-      "expected" : "accepted",
+      "expected" : "refused",
       "java" : {
-        "validator" : "accepted",
-        "json" : "accepted",
-        "yaml" : "accepted"
+        "validator" : "refused",
+        "json" : "refused",
+        "yaml" : "refused"
       }
     }, {
       "input" : "bhadz:link",
-      "expected" : "accepted",
+      "expected" : "refused",
       "java" : {
-        "validator" : "accepted",
-        "json" : "accepted",
-        "yaml" : "accepted"
+        "validator" : "refused",
+        "json" : "refused",
+        "yaml" : "refused"
       }
     }, {
       "input" : "xsd:string",
-      "expected" : "accepted",
+      "expected" : "refused",
       "java" : {
-        "validator" : "accepted",
-        "json" : "accepted",
-        "yaml" : "accepted"
+        "validator" : "refused",
+        "json" : "refused",
+        "yaml" : "refused"
       }
     }, {
       "input" : "SCHEMA:name",
-      "expected" : "accepted",
+      "expected" : "refused",
       "java" : {
-        "validator" : "accepted",
-        "json" : "accepted",
-        "yaml" : "accepted"
+        "validator" : "refused",
+        "json" : "refused",
+        "yaml" : "refused"
       }
     }, {
       "input" : "schema:",
@@ -6880,51 +6853,51 @@
       }
     }, {
       "input" : "doi:name",
-      "expected" : "accepted",
+      "expected" : "refused",
       "java" : {
-        "validator" : "accepted",
-        "json" : "accepted",
-        "yaml" : "accepted"
+        "validator" : "refused",
+        "json" : "refused",
+        "yaml" : "refused"
       }
     }, {
       "input" : "did:name",
-      "expected" : "accepted",
+      "expected" : "refused",
       "java" : {
-        "validator" : "accepted",
-        "json" : "accepted",
-        "yaml" : "accepted"
+        "validator" : "refused",
+        "json" : "refused",
+        "yaml" : "refused"
       }
     }, {
       "input" : "tag:name",
-      "expected" : "accepted",
+      "expected" : "refused",
       "java" : {
-        "validator" : "accepted",
-        "json" : "accepted",
-        "yaml" : "accepted"
+        "validator" : "refused",
+        "json" : "refused",
+        "yaml" : "refused"
       }
     }, {
       "input" : "tel:name",
-      "expected" : "accepted",
+      "expected" : "refused",
       "java" : {
-        "validator" : "accepted",
-        "json" : "accepted",
-        "yaml" : "accepted"
+        "validator" : "refused",
+        "json" : "refused",
+        "yaml" : "refused"
       }
     }, {
       "input" : "mailto:name",
-      "expected" : "accepted",
+      "expected" : "refused",
       "java" : {
-        "validator" : "accepted",
-        "json" : "accepted",
-        "yaml" : "accepted"
+        "validator" : "refused",
+        "json" : "refused",
+        "yaml" : "refused"
       }
     }, {
       "input" : "data:name",
-      "expected" : "accepted",
+      "expected" : "refused",
       "java" : {
-        "validator" : "accepted",
-        "json" : "accepted",
-        "yaml" : "accepted"
+        "validator" : "refused",
+        "json" : "refused",
+        "yaml" : "refused"
       }
     }, {
       "input" : "urn:example",
@@ -7166,43 +7139,43 @@
       }
     }, {
       "input" : "schema:name",
-      "expected" : "accepted",
+      "expected" : "refused",
       "java" : {
-        "validator" : "accepted",
-        "json" : "accepted",
-        "yaml" : "accepted"
+        "validator" : "refused",
+        "json" : "refused",
+        "yaml" : "refused"
       }
     }, {
       "input" : "rdfs:label",
-      "expected" : "accepted",
+      "expected" : "refused",
       "java" : {
-        "validator" : "accepted",
-        "json" : "accepted",
-        "yaml" : "accepted"
+        "validator" : "refused",
+        "json" : "refused",
+        "yaml" : "refused"
       }
     }, {
       "input" : "bhadz:link",
-      "expected" : "accepted",
+      "expected" : "refused",
       "java" : {
-        "validator" : "accepted",
-        "json" : "accepted",
-        "yaml" : "accepted"
+        "validator" : "refused",
+        "json" : "refused",
+        "yaml" : "refused"
       }
     }, {
       "input" : "xsd:string",
-      "expected" : "accepted",
+      "expected" : "refused",
       "java" : {
-        "validator" : "accepted",
-        "json" : "accepted",
-        "yaml" : "accepted"
+        "validator" : "refused",
+        "json" : "refused",
+        "yaml" : "refused"
       }
     }, {
       "input" : "SCHEMA:name",
-      "expected" : "accepted",
+      "expected" : "refused",
       "java" : {
-        "validator" : "accepted",
-        "json" : "accepted",
-        "yaml" : "accepted"
+        "validator" : "refused",
+        "json" : "refused",
+        "yaml" : "refused"
       }
     }, {
       "input" : "schema:",
@@ -7214,51 +7187,51 @@
       }
     }, {
       "input" : "doi:name",
-      "expected" : "accepted",
+      "expected" : "refused",
       "java" : {
-        "validator" : "accepted",
-        "json" : "accepted",
-        "yaml" : "accepted"
+        "validator" : "refused",
+        "json" : "refused",
+        "yaml" : "refused"
       }
     }, {
       "input" : "did:name",
-      "expected" : "accepted",
+      "expected" : "refused",
       "java" : {
-        "validator" : "accepted",
-        "json" : "accepted",
-        "yaml" : "accepted"
+        "validator" : "refused",
+        "json" : "refused",
+        "yaml" : "refused"
       }
     }, {
       "input" : "tag:name",
-      "expected" : "accepted",
+      "expected" : "refused",
       "java" : {
-        "validator" : "accepted",
-        "json" : "accepted",
-        "yaml" : "accepted"
+        "validator" : "refused",
+        "json" : "refused",
+        "yaml" : "refused"
       }
     }, {
       "input" : "tel:name",
-      "expected" : "accepted",
+      "expected" : "refused",
       "java" : {
-        "validator" : "accepted",
-        "json" : "accepted",
-        "yaml" : "accepted"
+        "validator" : "refused",
+        "json" : "refused",
+        "yaml" : "refused"
       }
     }, {
       "input" : "mailto:name",
-      "expected" : "accepted",
+      "expected" : "refused",
       "java" : {
-        "validator" : "accepted",
-        "json" : "accepted",
-        "yaml" : "accepted"
+        "validator" : "refused",
+        "json" : "refused",
+        "yaml" : "refused"
       }
     }, {
       "input" : "data:name",
-      "expected" : "accepted",
+      "expected" : "refused",
       "java" : {
-        "validator" : "accepted",
-        "json" : "accepted",
-        "yaml" : "accepted"
+        "validator" : "refused",
+        "json" : "refused",
+        "yaml" : "refused"
       }
     }, {
       "input" : "urn:example",
@@ -7834,43 +7807,43 @@
       }
     }, {
       "input" : "schema:name",
-      "expected" : "accepted",
+      "expected" : "refused",
       "java" : {
-        "validator" : "accepted",
-        "json" : "accepted",
-        "yaml" : "accepted"
+        "validator" : "refused",
+        "json" : "refused",
+        "yaml" : "refused"
       }
     }, {
       "input" : "rdfs:label",
-      "expected" : "accepted",
+      "expected" : "refused",
       "java" : {
-        "validator" : "accepted",
-        "json" : "accepted",
-        "yaml" : "accepted"
+        "validator" : "refused",
+        "json" : "refused",
+        "yaml" : "refused"
       }
     }, {
       "input" : "bhadz:link",
-      "expected" : "accepted",
+      "expected" : "refused",
       "java" : {
-        "validator" : "accepted",
-        "json" : "accepted",
-        "yaml" : "accepted"
+        "validator" : "refused",
+        "json" : "refused",
+        "yaml" : "refused"
       }
     }, {
       "input" : "xsd:string",
-      "expected" : "accepted",
+      "expected" : "refused",
       "java" : {
-        "validator" : "accepted",
-        "json" : "accepted",
-        "yaml" : "accepted"
+        "validator" : "refused",
+        "json" : "refused",
+        "yaml" : "refused"
       }
     }, {
       "input" : "SCHEMA:name",
-      "expected" : "accepted",
+      "expected" : "refused",
       "java" : {
-        "validator" : "accepted",
-        "json" : "accepted",
-        "yaml" : "accepted"
+        "validator" : "refused",
+        "json" : "refused",
+        "yaml" : "refused"
       }
     }, {
       "input" : "schema:",
@@ -7882,51 +7855,51 @@
       }
     }, {
       "input" : "doi:name",
-      "expected" : "accepted",
+      "expected" : "refused",
       "java" : {
-        "validator" : "accepted",
-        "json" : "accepted",
-        "yaml" : "accepted"
+        "validator" : "refused",
+        "json" : "refused",
+        "yaml" : "refused"
       }
     }, {
       "input" : "did:name",
-      "expected" : "accepted",
+      "expected" : "refused",
       "java" : {
-        "validator" : "accepted",
-        "json" : "accepted",
-        "yaml" : "accepted"
+        "validator" : "refused",
+        "json" : "refused",
+        "yaml" : "refused"
       }
     }, {
       "input" : "tag:name",
-      "expected" : "accepted",
+      "expected" : "refused",
       "java" : {
-        "validator" : "accepted",
-        "json" : "accepted",
-        "yaml" : "accepted"
+        "validator" : "refused",
+        "json" : "refused",
+        "yaml" : "refused"
       }
     }, {
       "input" : "tel:name",
-      "expected" : "accepted",
+      "expected" : "refused",
       "java" : {
-        "validator" : "accepted",
-        "json" : "accepted",
-        "yaml" : "accepted"
+        "validator" : "refused",
+        "json" : "refused",
+        "yaml" : "refused"
       }
     }, {
       "input" : "mailto:name",
-      "expected" : "accepted",
+      "expected" : "refused",
       "java" : {
-        "validator" : "accepted",
-        "json" : "accepted",
-        "yaml" : "accepted"
+        "validator" : "refused",
+        "json" : "refused",
+        "yaml" : "refused"
       }
     }, {
       "input" : "data:name",
-      "expected" : "accepted",
+      "expected" : "refused",
       "java" : {
-        "validator" : "accepted",
-        "json" : "accepted",
-        "yaml" : "accepted"
+        "validator" : "refused",
+        "json" : "refused",
+        "yaml" : "refused"
       }
     }, {
       "input" : "urn:example",
@@ -8340,340 +8313,6 @@
     "name" : "branch constraint",
     "base" : "template",
     "slot" : "https://example.org/slot/branch",
-    "cases" : [ {
-      "input" : "https://example.org/plain",
-      "expected" : "accepted",
-      "java" : {
-        "validator" : "accepted",
-        "json" : "accepted",
-        "yaml" : "accepted"
-      }
-    }, {
-      "input" : "https://example.org/Niger\u00A0NER",
-      "expected" : "refused",
-      "java" : {
-        "validator" : "refused",
-        "json" : "refused",
-        "yaml" : "refused"
-      }
-    }, {
-      "input" : "https://example.org/Niger%C2%A0NER",
-      "expected" : "accepted",
-      "java" : {
-        "validator" : "accepted",
-        "json" : "accepted",
-        "yaml" : "accepted"
-      }
-    }, {
-      "input" : "https://example.org/caf\u00E9",
-      "expected" : "accepted",
-      "java" : {
-        "validator" : "accepted",
-        "json" : "accepted",
-        "yaml" : "accepted"
-      }
-    }, {
-      "input" : "https://example.org/\u2003term",
-      "expected" : "refused",
-      "java" : {
-        "validator" : "refused",
-        "json" : "refused",
-        "yaml" : "refused"
-      }
-    }, {
-      "input" : "https://example.org/\uD83D\uDE00",
-      "expected" : "accepted",
-      "java" : {
-        "validator" : "accepted",
-        "json" : "accepted",
-        "yaml" : "accepted"
-      }
-    }, {
-      "input" : "https://example.org/?q=\uE000",
-      "expected" : "accepted",
-      "java" : {
-        "validator" : "accepted",
-        "json" : "accepted",
-        "yaml" : "accepted"
-      }
-    }, {
-      "input" : "urn:example:Niger\u00A0NER",
-      "expected" : "refused",
-      "java" : {
-        "validator" : "refused",
-        "json" : "refused",
-        "yaml" : "refused"
-      }
-    }, {
-      "input" : "",
-      "expected" : "refused",
-      "java" : {
-        "validator" : "refused",
-        "json" : "refused",
-        "yaml" : "refused"
-      }
-    }, {
-      "input" : "relative/path",
-      "expected" : "refused",
-      "java" : {
-        "validator" : "refused",
-        "json" : "refused",
-        "yaml" : "refused"
-      }
-    }, {
-      "input" : "https://example.org/a b",
-      "expected" : "refused",
-      "java" : {
-        "validator" : "refused",
-        "json" : "refused",
-        "yaml" : "refused"
-      }
-    }, {
-      "input" : "https://example.org/a\tb",
-      "expected" : "refused",
-      "java" : {
-        "validator" : "refused",
-        "json" : "refused",
-        "yaml" : "refused"
-      }
-    }, {
-      "input" : "https://example.org/\u0085",
-      "expected" : "refused",
-      "java" : {
-        "validator" : "refused",
-        "json" : "refused",
-        "yaml" : "refused"
-      }
-    }, {
-      "input" : "https://example.org/%xx",
-      "expected" : "refused",
-      "java" : {
-        "validator" : "refused",
-        "json" : "refused",
-        "yaml" : "refused"
-      }
-    }, {
-      "input" : "https://example.org/a#b#c",
-      "expected" : "refused",
-      "java" : {
-        "validator" : "refused",
-        "json" : "refused",
-        "yaml" : "refused"
-      }
-    }, {
-      "input" : "://example.org/a",
-      "expected" : "refused",
-      "java" : {
-        "validator" : "refused",
-        "json" : "refused",
-        "yaml" : "refused"
-      }
-    }, {
-      "input" : "https://example.org/\uD800",
-      "expected" : "refused",
-      "java" : {
-        "validator" : "refused",
-        "json" : "refused",
-        "yaml" : "refused"
-      }
-    }, {
-      "input" : "https://example.org/\uFFFF",
-      "expected" : "refused",
-      "java" : {
-        "validator" : "refused",
-        "json" : "refused",
-        "yaml" : "refused"
-      }
-    }, {
-      "input" : "https://example.org/\uE000",
-      "expected" : "refused",
-      "java" : {
-        "validator" : "refused",
-        "json" : "refused",
-        "yaml" : "refused"
-      }
-    }, {
-      "input" : "https://example.org/#\uE000",
-      "expected" : "refused",
-      "java" : {
-        "validator" : "refused",
-        "json" : "refused",
-        "yaml" : "refused"
-      }
-    }, {
-      "input" : "schema:name",
-      "expected" : "refused",
-      "java" : {
-        "validator" : "refused",
-        "json" : "refused",
-        "yaml" : "refused"
-      }
-    }, {
-      "input" : "rdfs:label",
-      "expected" : "refused",
-      "java" : {
-        "validator" : "refused",
-        "json" : "refused",
-        "yaml" : "refused"
-      }
-    }, {
-      "input" : "bhadz:link",
-      "expected" : "refused",
-      "java" : {
-        "validator" : "refused",
-        "json" : "refused",
-        "yaml" : "refused"
-      }
-    }, {
-      "input" : "xsd:string",
-      "expected" : "refused",
-      "java" : {
-        "validator" : "refused",
-        "json" : "refused",
-        "yaml" : "refused"
-      }
-    }, {
-      "input" : "SCHEMA:name",
-      "expected" : "refused",
-      "java" : {
-        "validator" : "refused",
-        "json" : "refused",
-        "yaml" : "refused"
-      }
-    }, {
-      "input" : "schema:",
-      "expected" : "refused",
-      "java" : {
-        "validator" : "refused",
-        "json" : "refused",
-        "yaml" : "refused"
-      }
-    }, {
-      "input" : "doi:name",
-      "expected" : "refused",
-      "java" : {
-        "validator" : "refused",
-        "json" : "refused",
-        "yaml" : "refused"
-      }
-    }, {
-      "input" : "did:name",
-      "expected" : "refused",
-      "java" : {
-        "validator" : "refused",
-        "json" : "refused",
-        "yaml" : "refused"
-      }
-    }, {
-      "input" : "tag:name",
-      "expected" : "refused",
-      "java" : {
-        "validator" : "refused",
-        "json" : "refused",
-        "yaml" : "refused"
-      }
-    }, {
-      "input" : "tel:name",
-      "expected" : "refused",
-      "java" : {
-        "validator" : "refused",
-        "json" : "refused",
-        "yaml" : "refused"
-      }
-    }, {
-      "input" : "mailto:name",
-      "expected" : "refused",
-      "java" : {
-        "validator" : "refused",
-        "json" : "refused",
-        "yaml" : "refused"
-      }
-    }, {
-      "input" : "data:name",
-      "expected" : "refused",
-      "java" : {
-        "validator" : "refused",
-        "json" : "refused",
-        "yaml" : "refused"
-      }
-    }, {
-      "input" : "urn:example",
-      "expected" : "accepted",
-      "java" : {
-        "validator" : "accepted",
-        "json" : "accepted",
-        "yaml" : "accepted"
-      }
-    }, {
-      "input" : "mailto:someone@example.org",
-      "expected" : "accepted",
-      "java" : {
-        "validator" : "accepted",
-        "json" : "accepted",
-        "yaml" : "accepted"
-      }
-    }, {
-      "input" : "did:example:123",
-      "expected" : "accepted",
-      "java" : {
-        "validator" : "accepted",
-        "json" : "accepted",
-        "yaml" : "accepted"
-      }
-    }, {
-      "input" : "doi:10.1000/182",
-      "expected" : "accepted",
-      "java" : {
-        "validator" : "accepted",
-        "json" : "accepted",
-        "yaml" : "accepted"
-      }
-    }, {
-      "input" : "tag:example.org,2026:term",
-      "expected" : "accepted",
-      "java" : {
-        "validator" : "accepted",
-        "json" : "accepted",
-        "yaml" : "accepted"
-      }
-    }, {
-      "input" : "tel:+16505550100",
-      "expected" : "accepted",
-      "java" : {
-        "validator" : "accepted",
-        "json" : "accepted",
-        "yaml" : "accepted"
-      }
-    }, {
-      "input" : "data:,term",
-      "expected" : "accepted",
-      "java" : {
-        "validator" : "accepted",
-        "json" : "accepted",
-        "yaml" : "accepted"
-      }
-    }, {
-      "input" : "info:/term",
-      "expected" : "accepted",
-      "java" : {
-        "validator" : "accepted",
-        "json" : "accepted",
-        "yaml" : "accepted"
-      }
-    }, {
-      "input" : "HTTPS://example.org/a",
-      "expected" : "accepted",
-      "java" : {
-        "validator" : "accepted",
-        "json" : "accepted",
-        "yaml" : "accepted"
-      }
-    } ]
-  }, {
-    "rule" : "iris",
-    "name" : "action term",
-    "base" : "template",
-    "slot" : "https://example.org/slot/action-term",
     "cases" : [ {
       "input" : "https://example.org/plain",
       "expected" : "accepted",
@@ -10410,11 +10049,11 @@
       }
     }, {
       "input" : "",
-      "expected" : "rewritten",
+      "expected" : "refused",
       "java" : {
-        "validator" : "accepted",
-        "json" : "rewritten",
-        "yaml" : "rewritten"
+        "validator" : "refused",
+        "json" : "refused",
+        "yaml" : "refused"
       }
     }, {
       "input" : "relative/path",
@@ -10506,43 +10145,43 @@
       }
     }, {
       "input" : "schema:name",
-      "expected" : "accepted",
+      "expected" : "refused",
       "java" : {
-        "validator" : "accepted",
-        "json" : "accepted",
-        "yaml" : "accepted"
+        "validator" : "refused",
+        "json" : "refused",
+        "yaml" : "refused"
       }
     }, {
       "input" : "rdfs:label",
-      "expected" : "accepted",
+      "expected" : "refused",
       "java" : {
-        "validator" : "accepted",
-        "json" : "accepted",
-        "yaml" : "accepted"
+        "validator" : "refused",
+        "json" : "refused",
+        "yaml" : "refused"
       }
     }, {
       "input" : "bhadz:link",
-      "expected" : "accepted",
+      "expected" : "refused",
       "java" : {
-        "validator" : "accepted",
-        "json" : "accepted",
-        "yaml" : "accepted"
+        "validator" : "refused",
+        "json" : "refused",
+        "yaml" : "refused"
       }
     }, {
       "input" : "xsd:string",
-      "expected" : "accepted",
+      "expected" : "refused",
       "java" : {
-        "validator" : "accepted",
-        "json" : "accepted",
-        "yaml" : "accepted"
+        "validator" : "refused",
+        "json" : "refused",
+        "yaml" : "refused"
       }
     }, {
       "input" : "SCHEMA:name",
-      "expected" : "accepted",
+      "expected" : "refused",
       "java" : {
-        "validator" : "accepted",
-        "json" : "accepted",
-        "yaml" : "accepted"
+        "validator" : "refused",
+        "json" : "refused",
+        "yaml" : "refused"
       }
     }, {
       "input" : "schema:",
@@ -10554,51 +10193,51 @@
       }
     }, {
       "input" : "doi:name",
-      "expected" : "accepted",
+      "expected" : "refused",
       "java" : {
-        "validator" : "accepted",
-        "json" : "accepted",
-        "yaml" : "accepted"
+        "validator" : "refused",
+        "json" : "refused",
+        "yaml" : "refused"
       }
     }, {
       "input" : "did:name",
-      "expected" : "accepted",
+      "expected" : "refused",
       "java" : {
-        "validator" : "accepted",
-        "json" : "accepted",
-        "yaml" : "accepted"
+        "validator" : "refused",
+        "json" : "refused",
+        "yaml" : "refused"
       }
     }, {
       "input" : "tag:name",
-      "expected" : "accepted",
+      "expected" : "refused",
       "java" : {
-        "validator" : "accepted",
-        "json" : "accepted",
-        "yaml" : "accepted"
+        "validator" : "refused",
+        "json" : "refused",
+        "yaml" : "refused"
       }
     }, {
       "input" : "tel:name",
-      "expected" : "accepted",
+      "expected" : "refused",
       "java" : {
-        "validator" : "accepted",
-        "json" : "accepted",
-        "yaml" : "accepted"
+        "validator" : "refused",
+        "json" : "refused",
+        "yaml" : "refused"
       }
     }, {
       "input" : "mailto:name",
-      "expected" : "accepted",
+      "expected" : "refused",
       "java" : {
-        "validator" : "accepted",
-        "json" : "accepted",
-        "yaml" : "accepted"
+        "validator" : "refused",
+        "json" : "refused",
+        "yaml" : "refused"
       }
     }, {
       "input" : "data:name",
-      "expected" : "accepted",
+      "expected" : "refused",
       "java" : {
-        "validator" : "accepted",
-        "json" : "accepted",
-        "yaml" : "accepted"
+        "validator" : "refused",
+        "json" : "refused",
+        "yaml" : "refused"
       }
     }, {
       "input" : "urn:example",
@@ -10840,43 +10479,43 @@
       }
     }, {
       "input" : "schema:name",
-      "expected" : "accepted",
+      "expected" : "refused",
       "java" : {
-        "validator" : "accepted",
-        "json" : "accepted",
-        "yaml" : "accepted"
+        "validator" : "refused",
+        "json" : "refused",
+        "yaml" : "refused"
       }
     }, {
       "input" : "rdfs:label",
-      "expected" : "accepted",
+      "expected" : "refused",
       "java" : {
-        "validator" : "accepted",
-        "json" : "accepted",
-        "yaml" : "accepted"
+        "validator" : "refused",
+        "json" : "refused",
+        "yaml" : "refused"
       }
     }, {
       "input" : "bhadz:link",
-      "expected" : "accepted",
+      "expected" : "refused",
       "java" : {
-        "validator" : "accepted",
-        "json" : "accepted",
-        "yaml" : "accepted"
+        "validator" : "refused",
+        "json" : "refused",
+        "yaml" : "refused"
       }
     }, {
       "input" : "xsd:string",
-      "expected" : "accepted",
+      "expected" : "refused",
       "java" : {
-        "validator" : "accepted",
-        "json" : "accepted",
-        "yaml" : "accepted"
+        "validator" : "refused",
+        "json" : "refused",
+        "yaml" : "refused"
       }
     }, {
       "input" : "SCHEMA:name",
-      "expected" : "accepted",
+      "expected" : "refused",
       "java" : {
-        "validator" : "accepted",
-        "json" : "accepted",
-        "yaml" : "accepted"
+        "validator" : "refused",
+        "json" : "refused",
+        "yaml" : "refused"
       }
     }, {
       "input" : "schema:",
@@ -10888,51 +10527,51 @@
       }
     }, {
       "input" : "doi:name",
-      "expected" : "accepted",
+      "expected" : "refused",
       "java" : {
-        "validator" : "accepted",
-        "json" : "accepted",
-        "yaml" : "accepted"
+        "validator" : "refused",
+        "json" : "refused",
+        "yaml" : "refused"
       }
     }, {
       "input" : "did:name",
-      "expected" : "accepted",
+      "expected" : "refused",
       "java" : {
-        "validator" : "accepted",
-        "json" : "accepted",
-        "yaml" : "accepted"
+        "validator" : "refused",
+        "json" : "refused",
+        "yaml" : "refused"
       }
     }, {
       "input" : "tag:name",
-      "expected" : "accepted",
+      "expected" : "refused",
       "java" : {
-        "validator" : "accepted",
-        "json" : "accepted",
-        "yaml" : "accepted"
+        "validator" : "refused",
+        "json" : "refused",
+        "yaml" : "refused"
       }
     }, {
       "input" : "tel:name",
-      "expected" : "accepted",
+      "expected" : "refused",
       "java" : {
-        "validator" : "accepted",
-        "json" : "accepted",
-        "yaml" : "accepted"
+        "validator" : "refused",
+        "json" : "refused",
+        "yaml" : "refused"
       }
     }, {
       "input" : "mailto:name",
-      "expected" : "accepted",
+      "expected" : "refused",
       "java" : {
-        "validator" : "accepted",
-        "json" : "accepted",
-        "yaml" : "accepted"
+        "validator" : "refused",
+        "json" : "refused",
+        "yaml" : "refused"
       }
     }, {
       "input" : "data:name",
-      "expected" : "accepted",
+      "expected" : "refused",
       "java" : {
-        "validator" : "accepted",
-        "json" : "accepted",
-        "yaml" : "accepted"
+        "validator" : "refused",
+        "json" : "refused",
+        "yaml" : "refused"
       }
     }, {
       "input" : "urn:example",
@@ -11174,43 +10813,43 @@
       }
     }, {
       "input" : "schema:name",
-      "expected" : "accepted",
+      "expected" : "refused",
       "java" : {
-        "validator" : "accepted",
-        "json" : "accepted",
-        "yaml" : "accepted"
+        "validator" : "refused",
+        "json" : "refused",
+        "yaml" : "refused"
       }
     }, {
       "input" : "rdfs:label",
-      "expected" : "accepted",
+      "expected" : "refused",
       "java" : {
-        "validator" : "accepted",
-        "json" : "accepted",
-        "yaml" : "accepted"
+        "validator" : "refused",
+        "json" : "refused",
+        "yaml" : "refused"
       }
     }, {
       "input" : "bhadz:link",
-      "expected" : "accepted",
+      "expected" : "refused",
       "java" : {
-        "validator" : "accepted",
-        "json" : "accepted",
-        "yaml" : "accepted"
+        "validator" : "refused",
+        "json" : "refused",
+        "yaml" : "refused"
       }
     }, {
       "input" : "xsd:string",
-      "expected" : "accepted",
+      "expected" : "refused",
       "java" : {
-        "validator" : "accepted",
-        "json" : "accepted",
-        "yaml" : "accepted"
+        "validator" : "refused",
+        "json" : "refused",
+        "yaml" : "refused"
       }
     }, {
       "input" : "SCHEMA:name",
-      "expected" : "accepted",
+      "expected" : "refused",
       "java" : {
-        "validator" : "accepted",
-        "json" : "accepted",
-        "yaml" : "accepted"
+        "validator" : "refused",
+        "json" : "refused",
+        "yaml" : "refused"
       }
     }, {
       "input" : "schema:",
@@ -11222,51 +10861,51 @@
       }
     }, {
       "input" : "doi:name",
-      "expected" : "accepted",
+      "expected" : "refused",
       "java" : {
-        "validator" : "accepted",
-        "json" : "accepted",
-        "yaml" : "accepted"
+        "validator" : "refused",
+        "json" : "refused",
+        "yaml" : "refused"
       }
     }, {
       "input" : "did:name",
-      "expected" : "accepted",
+      "expected" : "refused",
       "java" : {
-        "validator" : "accepted",
-        "json" : "accepted",
-        "yaml" : "accepted"
+        "validator" : "refused",
+        "json" : "refused",
+        "yaml" : "refused"
       }
     }, {
       "input" : "tag:name",
-      "expected" : "accepted",
+      "expected" : "refused",
       "java" : {
-        "validator" : "accepted",
-        "json" : "accepted",
-        "yaml" : "accepted"
+        "validator" : "refused",
+        "json" : "refused",
+        "yaml" : "refused"
       }
     }, {
       "input" : "tel:name",
-      "expected" : "accepted",
+      "expected" : "refused",
       "java" : {
-        "validator" : "accepted",
-        "json" : "accepted",
-        "yaml" : "accepted"
+        "validator" : "refused",
+        "json" : "refused",
+        "yaml" : "refused"
       }
     }, {
       "input" : "mailto:name",
-      "expected" : "accepted",
+      "expected" : "refused",
       "java" : {
-        "validator" : "accepted",
-        "json" : "accepted",
-        "yaml" : "accepted"
+        "validator" : "refused",
+        "json" : "refused",
+        "yaml" : "refused"
       }
     }, {
       "input" : "data:name",
-      "expected" : "accepted",
+      "expected" : "refused",
       "java" : {
-        "validator" : "accepted",
-        "json" : "accepted",
-        "yaml" : "accepted"
+        "validator" : "refused",
+        "json" : "refused",
+        "yaml" : "refused"
       }
     }, {
       "input" : "urn:example",
@@ -11508,43 +11147,43 @@
       }
     }, {
       "input" : "schema:name",
-      "expected" : "accepted",
+      "expected" : "refused",
       "java" : {
-        "validator" : "accepted",
-        "json" : "accepted",
-        "yaml" : "accepted"
+        "validator" : "refused",
+        "json" : "refused",
+        "yaml" : "refused"
       }
     }, {
       "input" : "rdfs:label",
-      "expected" : "accepted",
+      "expected" : "refused",
       "java" : {
-        "validator" : "accepted",
-        "json" : "accepted",
-        "yaml" : "accepted"
+        "validator" : "refused",
+        "json" : "refused",
+        "yaml" : "refused"
       }
     }, {
       "input" : "bhadz:link",
-      "expected" : "accepted",
+      "expected" : "refused",
       "java" : {
-        "validator" : "accepted",
-        "json" : "accepted",
-        "yaml" : "accepted"
+        "validator" : "refused",
+        "json" : "refused",
+        "yaml" : "refused"
       }
     }, {
       "input" : "xsd:string",
-      "expected" : "accepted",
+      "expected" : "refused",
       "java" : {
-        "validator" : "accepted",
-        "json" : "accepted",
-        "yaml" : "accepted"
+        "validator" : "refused",
+        "json" : "refused",
+        "yaml" : "refused"
       }
     }, {
       "input" : "SCHEMA:name",
-      "expected" : "accepted",
+      "expected" : "refused",
       "java" : {
-        "validator" : "accepted",
-        "json" : "accepted",
-        "yaml" : "accepted"
+        "validator" : "refused",
+        "json" : "refused",
+        "yaml" : "refused"
       }
     }, {
       "input" : "schema:",
@@ -11556,51 +11195,51 @@
       }
     }, {
       "input" : "doi:name",
-      "expected" : "accepted",
+      "expected" : "refused",
       "java" : {
-        "validator" : "accepted",
-        "json" : "accepted",
-        "yaml" : "accepted"
+        "validator" : "refused",
+        "json" : "refused",
+        "yaml" : "refused"
       }
     }, {
       "input" : "did:name",
-      "expected" : "accepted",
+      "expected" : "refused",
       "java" : {
-        "validator" : "accepted",
-        "json" : "accepted",
-        "yaml" : "accepted"
+        "validator" : "refused",
+        "json" : "refused",
+        "yaml" : "refused"
       }
     }, {
       "input" : "tag:name",
-      "expected" : "accepted",
+      "expected" : "refused",
       "java" : {
-        "validator" : "accepted",
-        "json" : "accepted",
-        "yaml" : "accepted"
+        "validator" : "refused",
+        "json" : "refused",
+        "yaml" : "refused"
       }
     }, {
       "input" : "tel:name",
-      "expected" : "accepted",
+      "expected" : "refused",
       "java" : {
-        "validator" : "accepted",
-        "json" : "accepted",
-        "yaml" : "accepted"
+        "validator" : "refused",
+        "json" : "refused",
+        "yaml" : "refused"
       }
     }, {
       "input" : "mailto:name",
-      "expected" : "accepted",
+      "expected" : "refused",
       "java" : {
-        "validator" : "accepted",
-        "json" : "accepted",
-        "yaml" : "accepted"
+        "validator" : "refused",
+        "json" : "refused",
+        "yaml" : "refused"
       }
     }, {
       "input" : "data:name",
-      "expected" : "accepted",
+      "expected" : "refused",
       "java" : {
-        "validator" : "accepted",
-        "json" : "accepted",
-        "yaml" : "accepted"
+        "validator" : "refused",
+        "json" : "refused",
+        "yaml" : "refused"
       }
     }, {
       "input" : "urn:example",
@@ -13761,8 +13400,8 @@
       "expected" : "refused",
       "java" : {
         "validator" : "refused",
-        "json" : "accepted",
-        "yaml" : "accepted"
+        "json" : "refused",
+        "yaml" : "refused"
       }
     }, {
       "input" : "https://example.org/a b",
@@ -13846,43 +13485,43 @@
       }
     }, {
       "input" : "schema:name",
-      "expected" : "accepted",
+      "expected" : "refused",
       "java" : {
-        "validator" : "accepted",
-        "json" : "accepted",
-        "yaml" : "accepted"
+        "validator" : "refused",
+        "json" : "refused",
+        "yaml" : "refused"
       }
     }, {
       "input" : "rdfs:label",
-      "expected" : "accepted",
+      "expected" : "refused",
       "java" : {
-        "validator" : "accepted",
-        "json" : "accepted",
-        "yaml" : "accepted"
+        "validator" : "refused",
+        "json" : "refused",
+        "yaml" : "refused"
       }
     }, {
       "input" : "bhadz:link",
-      "expected" : "accepted",
+      "expected" : "refused",
       "java" : {
-        "validator" : "accepted",
-        "json" : "accepted",
-        "yaml" : "accepted"
+        "validator" : "refused",
+        "json" : "refused",
+        "yaml" : "refused"
       }
     }, {
       "input" : "xsd:string",
-      "expected" : "accepted",
+      "expected" : "refused",
       "java" : {
-        "validator" : "accepted",
-        "json" : "accepted",
-        "yaml" : "accepted"
+        "validator" : "refused",
+        "json" : "refused",
+        "yaml" : "refused"
       }
     }, {
       "input" : "SCHEMA:name",
-      "expected" : "accepted",
+      "expected" : "refused",
       "java" : {
-        "validator" : "accepted",
-        "json" : "accepted",
-        "yaml" : "accepted"
+        "validator" : "refused",
+        "json" : "refused",
+        "yaml" : "refused"
       }
     }, {
       "input" : "schema:",
@@ -13894,51 +13533,51 @@
       }
     }, {
       "input" : "doi:name",
-      "expected" : "accepted",
+      "expected" : "refused",
       "java" : {
-        "validator" : "accepted",
-        "json" : "accepted",
-        "yaml" : "accepted"
+        "validator" : "refused",
+        "json" : "refused",
+        "yaml" : "refused"
       }
     }, {
       "input" : "did:name",
-      "expected" : "accepted",
+      "expected" : "refused",
       "java" : {
-        "validator" : "accepted",
-        "json" : "accepted",
-        "yaml" : "accepted"
+        "validator" : "refused",
+        "json" : "refused",
+        "yaml" : "refused"
       }
     }, {
       "input" : "tag:name",
-      "expected" : "accepted",
+      "expected" : "refused",
       "java" : {
-        "validator" : "accepted",
-        "json" : "accepted",
-        "yaml" : "accepted"
+        "validator" : "refused",
+        "json" : "refused",
+        "yaml" : "refused"
       }
     }, {
       "input" : "tel:name",
-      "expected" : "accepted",
+      "expected" : "refused",
       "java" : {
-        "validator" : "accepted",
-        "json" : "accepted",
-        "yaml" : "accepted"
+        "validator" : "refused",
+        "json" : "refused",
+        "yaml" : "refused"
       }
     }, {
       "input" : "mailto:name",
-      "expected" : "accepted",
+      "expected" : "refused",
       "java" : {
-        "validator" : "accepted",
-        "json" : "accepted",
-        "yaml" : "accepted"
+        "validator" : "refused",
+        "json" : "refused",
+        "yaml" : "refused"
       }
     }, {
       "input" : "data:name",
-      "expected" : "accepted",
+      "expected" : "refused",
       "java" : {
-        "validator" : "accepted",
-        "json" : "accepted",
-        "yaml" : "accepted"
+        "validator" : "refused",
+        "json" : "refused",
+        "yaml" : "refused"
       }
     }, {
       "input" : "urn:example",

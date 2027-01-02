@@ -191,7 +191,6 @@ public class TerminologyServerClient
    *   private List<OntologyValueConstraint> ontologies;
    *   private List<BranchValueConstraint> branches;
    *   private List<ClassValueConstraint> classes;
-   *   private List<Action> actions;
    * <p>
    * public class BranchValueConstraint
    *   private String uri;
@@ -206,15 +205,6 @@ public class TerminologyServerClient
    *   private String type;
    *   private String label; // Optional
    *   private String source;
-   * <p>
-   * public class Action
-   *   private Integer to; // Optional
-   *   private String action;
-   *   private String termUri;
-   *   private String type;
-   *   private String source;
-   *   private String sourceUri; // Optional
-   *
    */
   private String controlledTermValueConstraints2Json(ControlledTermValueConstraints controlledTermValueConstraints)
   {

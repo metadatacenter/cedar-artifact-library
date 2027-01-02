@@ -524,7 +524,6 @@ children:
       acronym: DOID
       system: bioportal
       name: Human Disease Ontology (DOID)
-    termMaxDepth: 0
   createdOn: '2022-12-01T14:25:30-08:00'
   createdBy: https://metadatacenter.org/users/6d21a887-b704-49a9-922a-aa71632f3232
   modifiedOn: '2022-12-01T14:25:30-08:00'
@@ -567,20 +566,19 @@ children:
   type: attribute-value-field
   name: My A-V Field
   description: Help Text
-  id: tmp-1680730278523-26677
+  id: https://repo.metadatacenter.org/template-fields/tmp-1680730278523-26677
   modelVersion: 1.6.0
   configuration:
     propertyIri: https://schema.metadatacenter.org/properties/252cff51-3347-43c3-ade8-c18c7b4bb71d
-    minItems: 0
 - key: My Page Break
   type: static-page-break
   name: My Page Break
   description: Help Text
-  id: tmp-1680730298918-47074
+  id: https://repo.metadatacenter.org/template-fields/tmp-1680730298918-47074
   modelVersion: 1.6.0
 - key: My Section Break
   type: static-section-break
   name: My Section Break
   description: Help Text
-  id: tmp-1680730310146-58302
+  id: https://repo.metadatacenter.org/template-fields/tmp-1680730310146-58302
   modelVersion: 1.6.0

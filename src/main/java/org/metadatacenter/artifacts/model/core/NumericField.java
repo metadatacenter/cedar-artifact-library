@@ -99,13 +99,6 @@ public sealed interface NumericField extends FieldSchemaArtifact
       return this;
     }
 
-    /** @deprecated This field type does not support value recommendations. */
-    @Deprecated
-    public NumericFieldBuilder withValueRecommendationEnabled(boolean valueRecommendationEnabled)
-    {
-      fieldUiBuilder.withValueRecommendationEnabled(valueRecommendationEnabled);
-      return this;
-    }
 
     public NumericFieldBuilder withContinuePreviousLine(boolean continuePreviousLine)
     {

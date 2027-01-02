@@ -81,7 +81,6 @@ children:
       acronym: HRAVS
       system: bioportal
       name: undefined (HRAVS)
-    termMaxDepth: 0
   createdOn: '2023-10-27T17:47:15-07:00'
   createdBy: https://metadatacenter.org/users/70417c1c-ffa6-49b2-9ddf-e4a2d73fe1e9
   modifiedOn: '2023-10-27T17:47:15-07:00'
@@ -107,7 +106,6 @@ children:
       acronym: HRAVS
       system: bioportal
       name: undefined (HRAVS)
-    termMaxDepth: 0
   createdOn: '2023-10-27T17:47:15-07:00'
   createdBy: https://metadatacenter.org/users/70417c1c-ffa6-49b2-9ddf-e4a2d73fe1e9
   modifiedOn: '2023-10-27T17:47:15-07:00'
@@ -153,7 +151,6 @@ children:
       acronym: HRAVS
       system: bioportal
       name: undefined (HRAVS)
-    termMaxDepth: 0
   createdOn: '2023-10-27T17:47:15-07:00'
   createdBy: https://metadatacenter.org/users/70417c1c-ffa6-49b2-9ddf-e4a2d73fe1e9
   modifiedOn: '2023-10-27T17:47:15-07:00'
@@ -179,7 +176,6 @@ children:
       acronym: HRAVS
       system: bioportal
       name: undefined (HRAVS)
-    termMaxDepth: 0
   createdOn: '2023-10-27T17:47:15-07:00'
   createdBy: https://metadatacenter.org/users/70417c1c-ffa6-49b2-9ddf-e4a2d73fe1e9
   modifiedOn: '2023-10-27T17:47:15-07:00'
@@ -223,7 +219,6 @@ children:
       acronym: HRAVS
       system: bioportal
       name: undefined (HRAVS)
-    termMaxDepth: 0
   createdOn: '2023-10-27T17:47:15-07:00'
   createdBy: https://metadatacenter.org/users/70417c1c-ffa6-49b2-9ddf-e4a2d73fe1e9
   modifiedOn: '2023-10-27T17:47:15-07:00'
@@ -266,7 +261,6 @@ children:
       acronym: HRAVS
       system: bioportal
       name: undefined (HRAVS)
-    termMaxDepth: 0
   createdOn: '2023-10-27T17:47:15-07:00'
   createdBy: https://metadatacenter.org/users/70417c1c-ffa6-49b2-9ddf-e4a2d73fe1e9
   modifiedOn: '2023-10-27T17:47:15-07:00'
@@ -375,7 +369,6 @@ children:
       acronym: HRAVS
       system: bioportal
       name: undefined (HRAVS)
-    termMaxDepth: 0
   createdOn: '2023-10-27T17:47:15-07:00'
   createdBy: https://metadatacenter.org/users/70417c1c-ffa6-49b2-9ddf-e4a2d73fe1e9
   modifiedOn: '2023-10-27T17:47:15-07:00'
@@ -400,32 +393,6 @@ children:
       acronym: HRAVS
       system: bioportal
       name: undefined (HRAVS)
-    termMaxDepth: 0
-  actions:
-  - action: delete
-    termIri: https://purl.humanatlas.io/HRAVS_0000133
-    vocabulary:
-      acronym: HRAVS
-      system: bioportal
-      serviceUri: https://purl.humanatlas.io/HRAVS_0000005
-  - action: delete
-    termIri: https://purl.humanatlas.io/HRAVS_0000138
-    vocabulary:
-      acronym: HRAVS
-      system: bioportal
-      serviceUri: https://purl.humanatlas.io/HRAVS_0000005
-  - action: delete
-    termIri: https://purl.humanatlas.io/HRAVS_0000110
-    vocabulary:
-      acronym: HRAVS
-      system: bioportal
-      serviceUri: https://purl.humanatlas.io/HRAVS_0000005
-  - action: delete
-    termIri: https://purl.humanatlas.io/HRAVS_0000122
-    vocabulary:
-      acronym: HRAVS
-      system: bioportal
-      serviceUri: https://purl.humanatlas.io/HRAVS_0000005
   createdOn: '2023-10-27T17:47:15-07:00'
   createdBy: https://metadatacenter.org/users/70417c1c-ffa6-49b2-9ddf-e4a2d73fe1e9
   modifiedOn: '2023-10-27T17:47:15-07:00'

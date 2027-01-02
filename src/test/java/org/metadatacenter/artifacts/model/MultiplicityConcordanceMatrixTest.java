@@ -276,8 +276,12 @@ public class MultiplicityConcordanceMatrixTest {
 
     LinkedHashMap<String, Object> yaml = new YamlArtifactRenderer(false).renderTemplateSchemaArtifact(template);
     if (multiple) {
-      assertEquals(starting, yamlConfiguration(yaml, container).get("minItems"),
-          id + ": the YAML states the lower bound, the default included");
+      if (starting > 0)
+        assertEquals(starting, yamlConfiguration(yaml, container).get("minItems"),
+            id + ": the YAML states a positive lower bound");
+      else
+        assertFalse(yamlConfiguration(yaml, container).containsKey("minItems"),
+            id + ": the YAML omits minItems when 0");
     }
     ObjectNode fromYaml = JSON.renderTemplateSchemaArtifact(new YamlArtifactReader(false).readTemplateSchemaArtifact(yaml));
     assertEquals(bounds, jsonBounds(schemaAt(fromYaml, container)), id + ": the bounds survive YAML");
@@ -319,7 +323,9 @@ public class MultiplicityConcordanceMatrixTest {
           new CedarValidator().validateTemplateInstance(inflatedFromStated, templateJson).getValidationStatus(),
           id + ": the instance inflated from a template stating no minimum");
 
-      String statedYaml = withoutMinItems(yamlText, container, id);
+      // Canonical YAML omits minItems: 0, so yamlText already has no minItems key when starting == 0.
+      String statedYaml = starting == 0 ? yamlText : withoutMinItems(yamlText, container, id);
+      assertFalse(statedYaml.contains("minItems:"), id + ": stated YAML has no minItems");
       TemplateSchemaArtifact fromStatedYaml = new YamlArtifactReader(false).readTemplateSchemaArtifact(parseYaml(statedYaml));
       assertEquals(bounds, jsonBounds(schemaAt(JSON.renderTemplateSchemaArtifact(fromStatedYaml), container)),
           id + ": YAML stating no minimum → model → JSON");

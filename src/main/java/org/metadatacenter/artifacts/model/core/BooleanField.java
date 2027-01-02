@@ -100,13 +100,6 @@ public sealed interface BooleanField extends FieldSchemaArtifact
       return this;
     }
 
-    /** @deprecated This field type does not support value recommendations. */
-    @Deprecated
-    public BooleanFieldBuilder withValueRecommendationEnabled(boolean valueRecommendationEnabled)
-    {
-      fieldUiBuilder.withValueRecommendationEnabled(valueRecommendationEnabled);
-      return this;
-    }
 
     @Override public BooleanFieldBuilder withDefaultValue(boolean defaultValue)
     {

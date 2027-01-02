@@ -48,7 +48,7 @@ public class StaticFieldUiTest
   @Test
   public void testCreateWithImageFieldUiBuilder() {
 
-    String content = "My content";
+    String content = "https://example.org/image.png";
     boolean hidden = true;
 
     StaticFieldUi staticFieldUi = StaticFieldUi.imageFieldUiBuilder()

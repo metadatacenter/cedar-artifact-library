@@ -41,7 +41,6 @@ import org.metadatacenter.artifacts.model.core.fields.constraints.BranchValueCon
 import org.metadatacenter.artifacts.model.core.fields.constraints.ClassValueConstraint;
 import org.metadatacenter.artifacts.model.core.fields.constraints.ConstraintLinks;
 import org.metadatacenter.artifacts.model.core.fields.constraints.OntologyValueConstraint;
-import org.metadatacenter.artifacts.model.core.fields.constraints.ValueConstraintsActionType;
 import org.metadatacenter.artifacts.model.core.fields.constraints.ValueType;
 import org.metadatacenter.artifacts.model.valueconstraint.ValueConstraintRules;
 import org.metadatacenter.model.validation.NumericPolicy;
@@ -286,7 +285,6 @@ final class SchemaGenerator
   {
     TextField.TextFieldBuilder field = repeatable(TextField.builder(), nested);
     values.sometimes(5, () -> true, field::withContinuePreviousLine);
-    values.sometimes(6, () -> true, field::withValueRecommendationEnabled);
     if (choices.chance(5))
       field.withRegex(choices.pick(List.of("^[a-z]+$", "\\d{3}-\\d{4}", "a|b", "[^\"']*")));
     else
@@ -441,7 +439,6 @@ final class SchemaGenerator
   {
     ControlledTermField.ControlledTermFieldBuilder field = repeatable(ControlledTermField.builder(), nested);
     values.sometimes(5, () -> true, field::withContinuePreviousLine);
-    values.sometimes(6, () -> true, field::withValueRecommendationEnabled);
     values.sometimes(6, () -> true, field::withIncludeInactive);
     do {
       switch (choices.pick(List.of(0, 2, 3))) {
@@ -463,11 +460,6 @@ final class SchemaGenerator
           values.optional(5, this::links), exclusions()));
       }
     } while (choices.chance(3));
-    while (choices.chance(5)) {
-      ValueType type = choices.pick(List.of(ValueType.values()));
-      field.withValueConstraintsAction(values.iri(), values.text(), type,
-        choices.pick(List.of(ValueConstraintsActionType.values())), values.iri(), choices.below(5));
-    }
     if (choices.chance(4))
       field.withDefaultValue(values.iri(), values.text());
     return field;

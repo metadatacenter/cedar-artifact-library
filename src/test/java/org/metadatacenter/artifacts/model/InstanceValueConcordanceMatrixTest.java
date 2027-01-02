@@ -71,8 +71,7 @@ public class InstanceValueConcordanceMatrixTest {
     nodes.put("label", "{\"rdfs:label\":\"eyelid disease\"}");
     nodes.put("label prefLabel", "{\"rdfs:label\":\"eyelid disease\",\"skos:prefLabel\":\"eyelid disease\"}");
     nodes.put("notation", "{\"skos:notation\":\"DOID:530\"}");
-    // A value may state a list of types whatever else it holds, which the validator accepts.
-    nodes.put("literal types", "{\"@value\":\"Cardiology cohort\",\"@type\":" + TYPES + "}");
+    // A resource value may state a list of classes.
     nodes.put("iri types", "{\"@id\":\"" + IRI + "\",\"@type\":" + TYPES + "}");
     nodes.put("iri label types", "{\"@id\":\"" + IRI + "\",\"rdfs:label\":\"eyelid disease\",\"@type\":" + TYPES + "}");
     nodes.put("label types", "{\"rdfs:label\":\"eyelid disease\",\"@type\":" + TYPES + "}");

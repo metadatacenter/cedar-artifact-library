@@ -96,7 +96,6 @@ public class YamlConstants
   public static final String MIN_LENGTH = "minLength";
   public static final String MAX_LENGTH = "maxLength";
   public static final String VALUES = "values";
-  public static final String ACTIONS = "actions";
   public static final String VOCABULARY = "vocabulary";
   public static final String ACRONYM = "acronym";
   public static final String SYSTEM = "system";
@@ -112,10 +111,6 @@ public class YamlConstants
   public static final String REFERENCE = "reference";
   public static final String INTERSECTION = "intersection";
   public static final String LITERAL = "label";
-  public static final String ACTION = "action";
-  public static final String DELETE_ACTION = "delete";
-  public static final String MOVE_ACTION = "move";
-  public static final String ACTION_TO = "to";
   public static final String TERM_IRI = "termIri";
   public static final String SOURCE_ACRONYM = "sourceAcronym";
   public static final String SOURCE_IRI = "sourceIri";
@@ -123,8 +118,6 @@ public class YamlConstants
   // Flat source keys are retained for JSON operands.
   public static final String SOURCE_SYSTEM = "sourceSystem";     // backend; absent ⇒ bioportal
   public static final String SOURCE_NAME = "sourceName";         // source display name
-  // List actions retain their service address at action level.
-  public static final String SOURCE_SERVICE_URI = "sourceServiceUri";
   public static final String TERM_BASE_IRI = "termBaseIri";      // branch: the base of a term set
   public static final String TERM_BASE_LABEL = "termBaseLabel";  // branch: the base's label
   public static final String TERM_MAX_DEPTH = "termMaxDepth";    // branch: how far below the base to descend
@@ -154,7 +147,6 @@ public class YamlConstants
   public static final String REQUIRED = "required";
   public static final String RECOMMENDED = "recommended";
   public static final String HIDDEN = "hidden";
-  public static final String VALUE_RECOMMENDATION = "valueRecommendation";
   public static final String OVERRIDE_LABEL = "overrideLabel";
   public static final String OVERRIDE_DESCRIPTION = "overrideDescription";
 }

@@ -221,34 +221,17 @@ public class InstanceDatatypeRoundTripTest
 
   @ParameterizedTest(name = "{0}, {1}")
   @MethodSource("datatypesAndPositions")
-  public void aDatatypeStatedInAOneElementArrayReadsAsTheSameIriAsAString(String datatype, String position)
+  public void aDatatypeStatedInAOneElementArrayIsRefusedOnLiteral(String datatype, String position)
     throws Exception
   {
-    // The JSON reader expanded a prefixed constant stated as a string, and kept one stated in an array as
-    // written, so the model held the IRI xsd:int for one spelling and the full XSD IRI for the other.
     ObjectNode asString = jsonInstance(datatype, position);
     ObjectNode asArray = jsonInstance(datatype, position);
     ((ObjectNode) asArray.get("F")).putArray("@type").add(datatype);
     List<URI> expanded = List.of(URI.create(XSD + datatype.substring("xsd:".length())));
 
     assertEquals(expanded, typesOf(new JsonArtifactReader().readTemplateInstanceArtifact(asString), position));
-    assertEquals(expanded, typesOf(new JsonArtifactReader().readTemplateInstanceArtifact(asArray), position));
-  }
-
-  @ParameterizedTest(name = "{0}, {1}")
-  @MethodSource("datatypesAndPositions")
-  public void aDatatypeStatedInAOneElementArrayIsWrittenAsYaml(String datatype, String position) throws Exception
-  {
-    // The YAML renderer once took the unexpanded IRI the JSON reader kept from an array for a known
-    // datatype, then failed to look it up.
-    ObjectNode source = jsonInstance(datatype, position);
-    ((ObjectNode) source.get("F")).putArray("@type").add(datatype);
-    TemplateInstanceArtifact instance = new JsonArtifactReader().readTemplateInstanceArtifact(source);
-
-    LinkedHashMap<String, Object> yaml = ArtifactSourceParser.yaml(YamlSerializer.getYAML(instance, true, true));
-    assertEquals(datatype, datatypeIn(yaml, position));
-
-    assertEquals(datatype, typeOf(new YamlArtifactReader().readTemplateInstanceArtifact(yaml)).asText());
+    org.junit.jupiter.api.Assertions.assertThrows(org.metadatacenter.artifacts.model.reader.ArtifactParseException.class,
+      () -> new JsonArtifactReader().readTemplateInstanceArtifact(asArray));
   }
 
   @ParameterizedTest(name = "{1}, {2}")

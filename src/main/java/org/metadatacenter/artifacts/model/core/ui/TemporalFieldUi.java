@@ -25,8 +25,6 @@ public non-sealed interface TemporalFieldUi extends FieldUi
 
   boolean hidden();
 
-  default boolean valueRecommendationEnabled() { return false; }
-
   static TemporalFieldUi create(TemporalGranularity temporalGranularity,
     Optional<InputTimeFormat> inputTimeFormat, Optional<Boolean> timezoneEnabled,
     boolean hidden, boolean continuePreviousLine)
@@ -97,14 +95,6 @@ public non-sealed interface TemporalFieldUi extends FieldUi
     public TemporalFieldUiBuilder withContinuePreviousLine(boolean continuePreviousLine)
     {
       this.continuePreviousLine = continuePreviousLine;
-      return this;
-    }
-
-    /** @deprecated Recommendations apply to text fields only. Retained as a no-op for existing callers. */
-    @Deprecated
-    @SuppressWarnings("InlineMeSuggester") // Inlining this no-op can drop evaluation of the caller's argument.
-    public TemporalFieldUiBuilder withValueRecommendationEnabled(boolean ignored)
-    {
       return this;
     }
 
