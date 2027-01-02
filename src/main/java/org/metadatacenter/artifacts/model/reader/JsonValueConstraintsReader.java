@@ -274,7 +274,7 @@ final class JsonValueConstraintsReader {
     } else if (childNode.isObject()) {
       String nestedPath = path + "/" + fieldKey;
       ObjectNode defaultValueNode = (ObjectNode) childNode;
-      URI termUri = readRequiredAbsoluteUri(defaultValueNode, nestedPath, VALUE_CONSTRAINTS_DEFAULT_VALUE_TERM_URI);
+      URI termUri = readRequiredStandaloneUri(defaultValueNode, nestedPath, VALUE_CONSTRAINTS_DEFAULT_VALUE_TERM_URI);
       Optional<String> rdfsLabel = readString(defaultValueNode, nestedPath, RDFS_LABEL);
       return Optional.of(new ControlledTermDefaultValue(termUri, rdfsLabel.orElse("")));
     } else if (childNode.isNumber()) {
@@ -432,7 +432,7 @@ final class JsonValueConstraintsReader {
   }
 
   static ControlledTermValueConstraintsAction readValueConstraintsAction(ObjectNode sourceNode, String path) {
-    URI termUri = readRequiredAbsoluteUri(sourceNode, path, VALUE_CONSTRAINTS_TERM_URI);
+    URI termUri = readRequiredStandaloneUri(sourceNode, path, VALUE_CONSTRAINTS_TERM_URI);
     Optional<String> source = readString(sourceNode, path, VALUE_CONSTRAINTS_SOURCE);
     ValueConstraintsActionType actionType = readValueConstraintsActionType(sourceNode, path, VALUE_CONSTRAINTS_ACTION);
     ValueType valueType = readValueType(sourceNode, path, VALUE_CONSTRAINTS_TYPE);
@@ -513,7 +513,7 @@ final class JsonValueConstraintsReader {
   }
 
   static ClassValueConstraint readClassValueConstraint(ObjectNode sourceNode, String path) {
-    URI uri = readRequiredAbsoluteUri(sourceNode, path, VALUE_CONSTRAINTS_URI);
+    URI uri = readRequiredStandaloneUri(sourceNode, path, VALUE_CONSTRAINTS_URI);
     String preferredLabel = readRequiredString(sourceNode, path, VALUE_CONSTRAINTS_PREFLABEL);
     ValueType valueType = readValueType(sourceNode, path, VALUE_CONSTRAINTS_TYPE);
     String label = readRequiredString(sourceNode, path, VALUE_CONSTRAINTS_LABEL);
@@ -553,7 +553,7 @@ final class JsonValueConstraintsReader {
   }
 
   static BranchValueConstraint readBranchValueConstraint(ObjectNode sourceNode, String path) {
-    URI uri = readRequiredAbsoluteUri(sourceNode, path, VALUE_CONSTRAINTS_URI);
+    URI uri = readRequiredStandaloneUri(sourceNode, path, VALUE_CONSTRAINTS_URI);
     String source = readRequiredString(sourceNode, path, VALUE_CONSTRAINTS_SOURCE);
     String acronym = readRequiredString(sourceNode, path, VALUE_CONSTRAINTS_ACRONYM);
     String name = readRequiredString(sourceNode, path, VALUE_CONSTRAINTS_NAME);

@@ -11,7 +11,6 @@ import org.jspecify.annotations.Nullable;
 import org.junit.jupiter.api.Test;
 import org.metadatacenter.artifacts.model.core.AttributeValueField;
 import org.metadatacenter.artifacts.model.core.ControlledTermField;
-import org.metadatacenter.artifacts.model.core.ControlledTermFieldInstance;
 import org.metadatacenter.artifacts.model.core.ElementInstanceArtifact;
 import org.metadatacenter.artifacts.model.core.ElementSchemaArtifact;
 import org.metadatacenter.artifacts.model.core.FieldInstanceArtifact;
@@ -27,6 +26,7 @@ import org.metadatacenter.artifacts.model.core.Version;
 import org.metadatacenter.artifacts.model.core.fields.constraints.BranchValueConstraint;
 import org.metadatacenter.artifacts.model.core.fields.constraints.ClassValueConstraint;
 import org.metadatacenter.artifacts.model.core.fields.constraints.OntologyValueConstraint;
+import org.metadatacenter.artifacts.model.core.fields.constraints.ValueConstraintsActionType;
 import org.metadatacenter.artifacts.model.core.fields.constraints.ValueType;
 import org.metadatacenter.artifacts.model.reader.ArtifactParseException;
 import org.metadatacenter.artifacts.model.reader.JsonArtifactReader;
@@ -49,6 +49,7 @@ import java.util.Optional;
 import java.util.Set;
 import java.util.TreeMap;
 import java.util.function.Predicate;
+import java.util.stream.Stream;
 
 import static java.util.Objects.requireNonNull;
 import static org.junit.jupiter.api.Assertions.assertEquals;
@@ -71,7 +72,9 @@ import static org.junit.jupiter.api.Assertions.assertTrue;
  * a child or for an attribute is refused there, and so is one with no visible character. A version is three numbers without leading
  * zeros, each of which fits an int, and is not 0.0.0. A field's value is an absolute RFC 3987 IRI
  * kept as spelled. Every other position holds an identifier, which is such an IRI without a space
- * separator; an empty link default is read as no default. A vocabulary's system is a lowercase letter
+ * separator; an empty link default is read as no default. The IRI of a property, a term or a class is
+ * written in full too: a prefixed name such as {@code schema:name}, which is an IRI whose scheme is
+ * {@code schema}, is refused there and nowhere else. A vocabulary's system is a lowercase letter
  * followed by lowercase letters, digits or hyphens. The validator cannot rewrite, so where a
  * reader is expected to, the validator is expected to accept. Where the rule has not been decided,
  * the case records the verdicts and expects nothing. A disagreement fails the matrix unless it is
@@ -101,6 +104,15 @@ public class RuleConcordanceMatrixTest {
   private static final String DERIVED_FROM = "https://example.org/slot/derived-from";
   private static final String VALUE_IRI = "https://example.org/slot/value";
   private static final String OCCURRENCE = "https://example.org/slot/occurrence";
+  private static final String BRANCH = "https://example.org/slot/branch";
+  private static final String ACTION_TERM = "https://example.org/slot/action-term";
+  private static final String DEFAULT_TERM = "https://example.org/slot/default-term";
+  private static final String TEMPLATE_CLASS = "https://example.org/slot/template-class";
+  private static final String TEMPLATE_CLASSES = "https://example.org/slot/template-classes";
+  private static final String ELEMENT_CLASS = "https://example.org/slot/element-class";
+  private static final String INSTANCE_CLASS = "https://example.org/slot/instance-class";
+  private static final String OCCURRENCE_CLASS = "https://example.org/slot/occurrence-class";
+  private static final String ANSWER_CLASS = "https://example.org/slot/answer-class";
 
   /** A kind of artifact the matrix holds one example of, as JSON and as YAML. */
   private record Base(ObjectNode json, LinkedHashMap<String, Object> yaml) {}
@@ -115,7 +127,17 @@ public class RuleConcordanceMatrixTest {
     private boolean attribute() {
       return name.startsWith("attribute name");
     }
+
+    /** Whether the slot holds an IRI that is written in full: a property's, a term's or a class's. */
+    private boolean standalone() {
+      return rule.equals("iris") && STANDALONE.contains(name);
+    }
   }
+
+  private static final Set<String> STANDALONE = Set.of("property IRI", "class constraint", "branch constraint",
+      "action term", "default term", "class a template gives its instances", "classes a template gives its instances",
+      "class an element gives its occurrences", "attribute property IRI", "attribute property IRI in an occurrence",
+      "attribute property IRI in an element instance", "instance class", "occurrence class", "answer class");
 
   private static final List<Position> POSITIONS = List.of(
       new Position("names", "template child key", "template", "slotchild", null),
@@ -134,10 +156,22 @@ public class RuleConcordanceMatrixTest {
       new Position("iris", "property IRI", "template", PROPERTY, null),
       new Position("iris", "ontology constraint", "template", ONTOLOGY, null),
       new Position("iris", "class constraint", "template", CLASS, null),
+      new Position("iris", "branch constraint", "template", BRANCH, null),
+      new Position("iris", "action term", "template", ACTION_TERM, null),
+      new Position("iris", "default term", "template", DEFAULT_TERM, null),
+      new Position("iris", "class a template gives its instances", "typedTemplate", TEMPLATE_CLASS, null),
+      new Position("iris", "classes a template gives its instances", "manyTypedTemplate", TEMPLATE_CLASSES, null),
+      new Position("iris", "class an element gives its occurrences", "typedElement", ELEMENT_CLASS, null),
       new Position("iris", "default value", "template", DEFAULT_IRI, null),
       new Position("iris", "instance identifier", "templateInstance", INSTANCE_ID, null),
       new Position("iris", "based on", "templateInstance", TEMPLATE_ID, null),
       new Position("iris", "element occurrence identifier", "templateInstance", OCCURRENCE, null),
+      new Position("iris", "attribute property IRI", "templateInstance", property("slotattr"), null),
+      new Position("iris", "attribute property IRI in an occurrence", "templateInstance", property("slotnestedattr"), null),
+      new Position("iris", "attribute property IRI in an element instance", "elementInstance", property("slotelementattr"), null),
+      new Position("iris", "instance class", "templateInstance", INSTANCE_CLASS, null),
+      new Position("iris", "occurrence class", "templateInstance", OCCURRENCE_CLASS, null),
+      new Position("iris", "answer class", "templateInstance", ANSWER_CLASS, null),
       new Position("iris", "field value", "templateInstance", VALUE_IRI, null),
       new Position("systems", "ontology constraint system", "template", "slot-ontology-system", null),
       new Position("systems", "class constraint system", "template", "slot-class-system", null),
@@ -167,6 +201,14 @@ public class RuleConcordanceMatrixTest {
       "relative/path", "https://example.org/a b", "https://example.org/a\tb", "https://example.org/\u0085",
       "https://example.org/%xx", "https://example.org/a#b#c", "://example.org/a", "https://example.org/\ud800",
       "https://example.org/\uffff", "https://example.org/\ue000", "https://example.org/#\ue000");
+
+  /** Names a prefix could stand for: each is an absolute IRI by its syntax, and none is written in full. */
+  private static final List<String> PREFIXED = List.of("schema:name", "rdfs:label", "bhadz:link", "xsd:string",
+      "SCHEMA:name", "schema:", "doi:name", "did:name", "tag:name", "tel:name", "mailto:name", "data:name");
+
+  /** IRIs written in full whose scheme is not http or https, each with the syntax of its own scheme. */
+  private static final List<String> OPAQUE = List.of("urn:example", "mailto:someone@example.org", "did:example:123",
+      "doi:10.1000/182", "tag:example.org,2026:term", "tel:+16505550100", "data:,term", "info:/term", "HTTPS://example.org/a");
 
   private static final List<String> SYSTEMS = List.of("bioportal", "bioportal-current", "fhir", "a", "a1", "a-",
       "BioPortal", "bioPortal", "1a", "-a", "bio portal", " bioportal", "bioportal ", "bioportal\n", "bio_portal",
@@ -223,6 +265,11 @@ public class RuleConcordanceMatrixTest {
             Optional.empty()))
         .withBranchValueConstraint(new BranchValueConstraint(URI.create("https://example.org/branches/system"), "BRANCH",
             "BRANCH", "Branch system", 0, Optional.empty(), Optional.of("slot-branch-system"), Optional.empty()))
+        .withBranchValueConstraint(new BranchValueConstraint(URI.create(BRANCH), "SLOT", "SLOT", "Slot branch", 0,
+            Optional.empty(), Optional.empty(), Optional.empty()))
+        .withValueConstraintsAction(URI.create(ACTION_TERM), "SLOT", ValueType.ONTOLOGY_CLASS,
+            ValueConstraintsActionType.DELETE, URI.create("https://example.org/ontologies/slot"))
+        .withDefaultValue(URI.create(DEFAULT_TERM), "Default term")
         .build();
     var link = LinkField.builder().withName("Link").withJsonLdId(URI.create("https://example.org/fields/link"))
         .withPropertyUri(URI.create(property("link")))
@@ -231,6 +278,13 @@ public class RuleConcordanceMatrixTest {
         .withVersion(Version.fromString("4.5.6")).withDerivedFrom(URI.create(DERIVED_FROM))
         .withFieldSchema("slotchild", text).withElementSchema("group", group).withFieldSchema("slotav", attributes)
         .withFieldSchema("term", term).withFieldSchema("link", link).build();
+    var typedTemplate = TemplateSchemaArtifact.builder().withName("Typed").withJsonLdId(URI.create(TEMPLATE_ID))
+        .withInstanceJsonLdType(URI.create(TEMPLATE_CLASS)).withFieldSchema("slotchild", text).build();
+    var manyTypedTemplate = TemplateSchemaArtifact.builder().withName("Typed").withJsonLdId(URI.create(TEMPLATE_ID))
+        .withInstanceJsonLdTypes(List.of(URI.create("https://example.org/classes/first"), URI.create(TEMPLATE_CLASSES)))
+        .withFieldSchema("slotchild", text).build();
+    var typedElement = ElementSchemaArtifact.builder().withName("Typed element").withJsonLdId(URI.create(ELEMENT_ID))
+        .withInstanceJsonLdType(URI.create(ELEMENT_CLASS)).withFieldSchema("slotchild", text).build();
 
     var element = ElementSchemaArtifact.builder().withName("Rules element").withJsonLdId(URI.create(ELEMENT_ID))
         .withVersion(Version.fromString("4.5.7"))
@@ -247,11 +301,13 @@ public class RuleConcordanceMatrixTest {
         .build();
 
     var nested = ElementInstanceArtifact.builder().withJsonLdId(URI.create(OCCURRENCE))
+        .withJsonLdType(URI.create(OCCURRENCE_CLASS))
         .withJsonLdContextEntry("slotelementchild", URI.create(property("slotelementchild")))
         .withSingleInstanceFieldInstance("slotelementchild", TextFieldInstance.builder().withValue("nested").build())
         .withJsonLdContextEntry("slotnestedattr", URI.create(property("slotnestedattr")))
         .withAttributeValueFieldGroup("slotelementav", attributes("slotnestedattr")).build();
     var instance = TemplateInstanceArtifact.builder().withName("Rules instance").withJsonLdId(URI.create(INSTANCE_ID))
+        .withJsonLdType(URI.create(INSTANCE_CLASS))
         .withIsBasedOn(URI.create(TEMPLATE_ID)).withJsonLdContextEntry("slotchild", URI.create(PROPERTY))
         .withJsonLdContextEntry("group", URI.create(property("group")))
         .withJsonLdContextEntry("term", URI.create(property("term")))
@@ -261,7 +317,9 @@ public class RuleConcordanceMatrixTest {
         .withJsonLdContextEntry("slotattr", URI.create(property("slotattr")))
         .withJsonLdContextEntry("slotattrtwo", URI.create(property("slotattrtwo")))
         .withAttributeValueFieldGroup("slotav", attributes("slotattr", "slotattrtwo"))
-        .withSingleInstanceFieldInstance("term", ControlledTermFieldInstance.builder().build())
+        .withSingleInstanceFieldInstance("term", FieldInstanceArtifact.createWithIri(List.of(URI.create(ANSWER_CLASS)),
+            Optional.of("https://example.org/terms/answer"), Optional.empty(), Optional.of("Answer"), Optional.empty(),
+            Optional.empty(), Optional.empty(), false))
         .withSingleInstanceFieldInstance("link", LinkFieldInstance.builder().withValue(URI.create(VALUE_IRI)).build())
         .build();
     var elementInstance = ElementInstanceArtifact.builder().withJsonLdId(URI.create(ELEMENT_INSTANCE_ID))
@@ -273,6 +331,12 @@ public class RuleConcordanceMatrixTest {
     var yaml = new YamlArtifactRenderer(false);
     Map<String, Base> bases = new LinkedHashMap<>();
     bases.put("template", new Base(JSON.renderTemplateSchemaArtifact(template), yaml.renderTemplateSchemaArtifact(template)));
+    bases.put("typedTemplate", new Base(JSON.renderTemplateSchemaArtifact(typedTemplate),
+        yaml.renderTemplateSchemaArtifact(typedTemplate)));
+    bases.put("manyTypedTemplate", new Base(JSON.renderTemplateSchemaArtifact(manyTypedTemplate),
+        yaml.renderTemplateSchemaArtifact(manyTypedTemplate)));
+    bases.put("typedElement", new Base(JSON.renderElementSchemaArtifact(typedElement),
+        yaml.renderElementSchemaArtifact(typedElement)));
     bases.put("element", new Base(JSON.renderElementSchemaArtifact(element), yaml.renderElementSchemaArtifact(element)));
     bases.put("field", new Base(JSON.renderFieldSchemaArtifact(field), yaml.renderFieldSchemaArtifact(field)));
     bases.put("staticField", new Base(JSON.renderFieldSchemaArtifact(staticField),
@@ -351,8 +415,8 @@ public class RuleConcordanceMatrixTest {
       throws Exception {
     var validator = new CedarValidator();
     return switch (base) {
-      case "template" -> validator.validateTemplate(document);
-      case "element" -> validator.validateTemplateElement(document);
+      case "template", "typedTemplate", "manyTypedTemplate" -> validator.validateTemplate(document);
+      case "element", "typedElement" -> validator.validateTemplateElement(document);
       case "field", "staticField" -> validator.validateTemplateField(document);
       case "templateInstance" -> validator.validateTemplateInstance(document, requireNonNull(bases.get("template")).json());
       case "elementInstance" -> validator.validateElementInstance(document, requireNonNull(bases.get("element")).json());
@@ -365,8 +429,8 @@ public class RuleConcordanceMatrixTest {
     ObjectNode written;
     try {
       written = switch (base) {
-        case "template" -> JSON.renderTemplateSchemaArtifact(reader.readTemplateSchemaArtifact(document.deepCopy()));
-        case "element" -> JSON.renderElementSchemaArtifact(reader.readElementSchemaArtifact(document.deepCopy()));
+        case "template", "typedTemplate", "manyTypedTemplate" -> JSON.renderTemplateSchemaArtifact(reader.readTemplateSchemaArtifact(document.deepCopy()));
+        case "element", "typedElement" -> JSON.renderElementSchemaArtifact(reader.readElementSchemaArtifact(document.deepCopy()));
         case "field", "staticField" -> JSON.renderFieldSchemaArtifact(reader.readFieldSchemaArtifact(document.deepCopy()));
         case "templateInstance" ->
             JSON.renderTemplateInstanceArtifact(reader.readTemplateInstanceArtifact(document.deepCopy()));
@@ -389,8 +453,8 @@ public class RuleConcordanceMatrixTest {
     LinkedHashMap<String, Object> written;
     try {
       written = switch (base) {
-        case "template" -> renderer.renderTemplateSchemaArtifact(reader.readTemplateSchemaArtifact(document));
-        case "element" -> renderer.renderElementSchemaArtifact(reader.readElementSchemaArtifact(document));
+        case "template", "typedTemplate", "manyTypedTemplate" -> renderer.renderTemplateSchemaArtifact(reader.readTemplateSchemaArtifact(document));
+        case "element", "typedElement" -> renderer.renderElementSchemaArtifact(reader.readElementSchemaArtifact(document));
         case "field", "staticField" -> renderer.renderFieldSchemaArtifact(reader.readFieldSchemaArtifact(document));
         case "templateInstance" -> renderer.renderTemplateInstanceArtifact(reader.readTemplateInstanceArtifact(document));
         case "elementInstance" -> renderer.renderElementInstanceArtifact(reader.readElementInstanceArtifact(document));
@@ -422,6 +486,7 @@ public class RuleConcordanceMatrixTest {
       case "iris" -> {
         if (input.isEmpty() && position.name().equals(DEFAULT_VALUE)) yield REWRITTEN;
         boolean identifier = !position.name().equals(FIELD_VALUE);
+        if (position.standalone() && PREFIXED.contains(input)) yield REFUSED;
         if (identifier && input.codePoints().anyMatch(Character::isSpaceChar)) yield REFUSED;
         try {
           yield !input.isEmpty() && IriReference.toUri(input).isAbsolute() ? ACCEPTED : REFUSED;
@@ -445,7 +510,7 @@ public class RuleConcordanceMatrixTest {
       case "names" -> NAMES.stream().filter(name -> !(name.equals(SIBLING) && position.sibling() == null))
           .filter(name -> !(name.equals(DUPLICATE) && !position.slot().equals("slotattr"))).toList();
       case "versions" -> VERSIONS;
-      case "iris" -> IRIS;
+      case "iris" -> Stream.of(IRIS, PREFIXED, OPAQUE).flatMap(List::stream).toList();
       case "systems" -> SYSTEMS;
       default -> throw new IllegalArgumentException(position.rule());
     };

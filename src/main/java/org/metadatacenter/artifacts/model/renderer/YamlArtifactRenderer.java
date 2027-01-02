@@ -21,6 +21,7 @@ import org.metadatacenter.model.validation.TimestampPolicy;
 import java.util.*;
 
 import static org.metadatacenter.artifacts.model.renderer.JsonSchemaSpecRenderers.renderPossiblyXsdPrefixedUri;
+import static org.metadatacenter.artifacts.model.renderer.JsonSchemaSpecRenderers.renderUri;
 import static org.metadatacenter.artifacts.model.yaml.YamlConstants.*;
 import org.jspecify.annotations.Nullable;
 
@@ -463,10 +464,13 @@ public class YamlArtifactRenderer implements ArtifactRenderer<LinkedHashMap<Stri
       || (!hasValue && !hasId && !hasLabel && mappedAttribute);
     String typeKey = carriesValue ? DATATYPE : INSTANCE_TYPE;
     List<URI> types = fieldInstanceArtifact.jsonLdTypes();
-    if (types.size() == 1)
-      fieldInstanceArtifactRendering.put(typeKey, renderPossiblyXsdPrefixedUri(types.get(0)));
-    else if (types.size() > 1)
-      fieldInstanceArtifactRendering.put(typeKey, types.stream().map(JsonSchemaSpecRenderers::renderPossiblyXsdPrefixedUri).toList());
+    // A datatype has a prefixed name. A class is written in full.
+    List<String> written = types.stream()
+      .map(type -> carriesValue ? renderPossiblyXsdPrefixedUri(type) : renderUri(type)).toList();
+    if (written.size() == 1)
+      fieldInstanceArtifactRendering.put(typeKey, written.get(0));
+    else if (written.size() > 1)
+      fieldInstanceArtifactRendering.put(typeKey, written);
 
     if (fieldInstanceArtifact.jsonLdId().isPresent())
       fieldInstanceArtifactRendering.put(ID, fieldInstanceArtifact.jsonLdIdIri().orElseThrow());

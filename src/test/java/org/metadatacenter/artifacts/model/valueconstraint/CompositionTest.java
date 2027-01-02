@@ -537,6 +537,25 @@ class CompositionTest
     assertFalse(validateDefinition(document).getErrors().isEmpty(), name);
   }
 
+  /** A branch's root and a term are IRIs written in full, in both forms of a definition and in a write. */
+  @Test
+  void aBranchRootAndATermAreNotPrefixedNames() throws Exception
+  {
+    String json = jsonOf(definition(COMPOSED)).toString();
+    for (String local : List.of("CL_0000066", "CL_0000540")) {
+      String full = "http://purl.obolibrary.org/obo/" + local;
+      RuntimeException fromYaml = assertThrows(RuntimeException.class,
+        () -> definition(COMPOSED.replace(full, "obo:" + local)));
+      assertTrue(String.valueOf(fromYaml.getMessage()).contains("prefixed name"), fromYaml::getMessage);
+
+      ObjectNode document = (ObjectNode)MAPPER.readTree(json.replace(full, "obo:" + local));
+      RuntimeException fromJson = assertThrows(RuntimeException.class,
+        () -> new JsonValueConstraintReader().readValueConstraintArtifact(document));
+      assertTrue(String.valueOf(fromJson.getMessage()).contains("prefixed name"), fromJson::getMessage);
+      assertFalse(validateDefinition(document).getErrors().isEmpty(), local);
+    }
+  }
+
   /** The pointer of every {@code sourceSystem} in a document's rules. */
   private static List<String> systemPointers(ObjectNode document)
   {

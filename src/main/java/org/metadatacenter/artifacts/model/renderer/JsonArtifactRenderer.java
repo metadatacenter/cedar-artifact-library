@@ -721,12 +721,14 @@ public class JsonArtifactRenderer implements ArtifactRenderer<ObjectNode> {
     }
 
     // One type is written as a string and several as a list, as the value stated them.
-    if (fieldInstanceArtifact.jsonLdTypes().size() == 1) {
-      objectNode.put(JSON_LD_TYPE, renderPossiblyXsdPrefixedUri(fieldInstanceArtifact.jsonLdTypes().get(0)));
-    } else if (fieldInstanceArtifact.jsonLdTypes().size() > 1) {
-      ArrayNode types = objectNode.putArray(JSON_LD_TYPE);
-      for (URI jsonLdType : fieldInstanceArtifact.jsonLdTypes())
-        types.add(renderPossiblyXsdPrefixedUri(jsonLdType));
+    // A literal's type is a datatype, which has a prefixed name. Any other answer's is a class, written in full.
+    boolean literal = objectNode.has(JSON_LD_VALUE);
+    List<String> types = fieldInstanceArtifact.jsonLdTypes().stream()
+        .map(type -> literal ? renderPossiblyXsdPrefixedUri(type) : renderUri(type)).toList();
+    if (types.size() == 1) {
+      objectNode.put(JSON_LD_TYPE, types.get(0));
+    } else if (types.size() > 1) {
+      types.forEach(objectNode.putArray(JSON_LD_TYPE)::add);
     }
 
     if (fieldInstanceArtifact.language().isPresent()) {

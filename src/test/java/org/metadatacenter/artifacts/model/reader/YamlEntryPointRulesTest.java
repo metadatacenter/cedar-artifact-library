@@ -257,10 +257,14 @@ public class YamlEntryPointRulesTest
 
     LinkedHashMap<String, Object> resourceWithBoolean = new LinkedHashMap<>();
     resourceWithBoolean.put("id", "https://example.org/item/1");
-    resourceWithBoolean.put("instanceType", "xsd:boolean");
+    resourceWithBoolean.put("instanceType", "http://www.w3.org/2001/XMLSchema#boolean");
     LinkedHashMap<String, Object> yamlBoolResource = RENDERER.renderTemplateInstanceArtifact(instance());
     ((Map<String, Object>) Objects.requireNonNull(yamlBoolResource.get("children"))).put("Title", resourceWithBoolean);
     assertEquals("value at /Title: Expected only xsd:boolean and a Boolean or null value",
+      refusal(() -> new YamlArtifactReader().readTemplateInstanceArtifact(yamlBoolResource)));
+    resourceWithBoolean.put("instanceType", "xsd:boolean");
+    assertEquals("instanceType at /Title: Invalid instanceType \"xsd:boolean\"; a class must be an IRI written in full, "
+      + "not a prefixed name such as schema:name",
       refusal(() -> new YamlArtifactReader().readTemplateInstanceArtifact(yamlBoolResource)));
   }
 }

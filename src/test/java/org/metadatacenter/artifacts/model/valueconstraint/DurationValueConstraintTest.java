@@ -317,9 +317,13 @@ class DurationValueConstraintTest
     item.put("@type", datatype).putNull("@value");
     assertTrue(jsonWriter.renderTemplateInstanceArtifact(jsonReader.readTemplateInstanceArtifact(json))
       .at("/groups/1/elapsed/1/@value").isNull());
+    // With no value the type is a class, which takes no prefixed name.
     item.remove("@value");
-    assertTrue(jsonWriter.renderTemplateInstanceArtifact(jsonReader.readTemplateInstanceArtifact(json))
-      .at("/groups/1/elapsed/1/@value").isMissingNode());
+    if (datatype.startsWith("xsd:"))
+      assertThrows(ArtifactParseException.class, () -> jsonReader.readTemplateInstanceArtifact(json));
+    else
+      assertEquals(json.at("/groups/1/elapsed/1"), jsonWriter.renderTemplateInstanceArtifact(
+        jsonReader.readTemplateInstanceArtifact(json)).at("/groups/1/elapsed/1"));
   }
 
   @ParameterizedTest

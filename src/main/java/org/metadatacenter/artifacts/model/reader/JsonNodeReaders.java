@@ -7,6 +7,7 @@ import org.metadatacenter.artifacts.model.core.IriAnnotationValue;
 import org.metadatacenter.artifacts.model.core.LiteralAnnotationValue;
 import org.metadatacenter.artifacts.model.core.Status;
 import org.metadatacenter.model.validation.AnnotationPolicy;
+import org.metadatacenter.model.validation.IdentifierPolicy;
 import org.metadatacenter.artifacts.model.core.Version;
 import org.metadatacenter.artifacts.model.core.fields.XsdDatatype;
 
@@ -222,6 +223,20 @@ final class JsonNodeReaders {
     return readString2UriMap(parentNode, path, JSON_LD_CONTEXT, java.util.Set.of(ANNOTATIONS));
   }
 
+  /**
+   * The term-to-IRI entries of the {@code @context} of an instance or an element occurrence. Each maps a
+   * child, an attribute or a prefix to a standalone IRI. {@code @language} states a language instead.
+   */
+  static LinkedHashMap<String, URI> readInstanceContextTerms(ObjectNode parentNode, String path) {
+    LinkedHashMap<String, URI> terms = readContextTerms(parentNode, path);
+    terms.forEach((key, iri) -> {
+      if (!key.equals(JSON_LD_LANGUAGE) && !IdentifierPolicy.isStandalone(iri.toString()))
+        throw new ArtifactParseException("Property IRI " + iri + " " + IdentifierPolicy.standaloneRequirement(iri.toString()),
+            key, path + (path.endsWith("/") ? "" : "/") + JSON_LD_CONTEXT);
+    });
+    return terms;
+  }
+
   private static LinkedHashMap<String, URI> readString2UriMap(ObjectNode parentNode, String path, String fieldKey,
       java.util.Set<String> skipped) {
     LinkedHashMap<String, URI> string2UriMap = new LinkedHashMap<>();
@@ -354,6 +369,16 @@ final class JsonNodeReaders {
       return Optional.empty();
 
     return Optional.of(readRequiredAbsoluteUri(sourceNode, path, fieldKey));
+  }
+
+
+  /** The IRI of a term, which is a standalone IRI. */
+  static URI readRequiredStandaloneUri(ObjectNode sourceNode, String path, String fieldKey) {
+    URI uri = readRequiredAbsoluteUri(sourceNode, path, fieldKey);
+    if (!IdentifierPolicy.isStandalone(uri.toString()))
+      throw new ArtifactParseException("Value " + uri + " " + IdentifierPolicy.standaloneRequirement(uri.toString()),
+          fieldKey, path);
+    return uri;
   }
 
 

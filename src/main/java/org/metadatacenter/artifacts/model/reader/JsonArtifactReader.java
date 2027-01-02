@@ -1,5 +1,6 @@
 package org.metadatacenter.artifacts.model.reader;
 
+import org.metadatacenter.model.validation.IdentifierPolicy;
 import org.metadatacenter.model.validation.TextPolicy;
 
 import com.fasterxml.jackson.databind.JsonNode;
@@ -62,6 +63,7 @@ import static org.metadatacenter.model.ModelNodeNames.INSTANCE_ARTIFACT_KEYWORDS
 import static org.metadatacenter.model.ModelNodeNames.JSON_LD_CONTEXT;
 import static org.metadatacenter.model.ModelNodeNames.JSON_LD_ID;
 import static org.metadatacenter.model.ModelNodeNames.JSON_LD_LANGUAGE;
+import static org.metadatacenter.model.ModelNodeNames.JSON_LD_NEST;
 import static org.metadatacenter.model.ModelNodeNames.JSON_LD_TYPE;
 import static org.metadatacenter.model.ModelNodeNames.JSON_LD_VALUE;
 import static org.metadatacenter.model.ModelNodeNames.JSON_SCHEMA_ARRAY;
@@ -182,7 +184,7 @@ public class JsonArtifactReader implements ArtifactReader<ObjectNode> {
    */
   private static LinkedHashMap<String, URI> readSchemaContext(ObjectNode sourceNode, String path) {
     JsonNode term = sourceNode.path(JSON_LD_CONTEXT).get(ANNOTATIONS);
-    if (term != null && !"@nest".equals(term.textValue()))
+    if (term != null && !JSON_LD_NEST.equals(term.textValue()))
       throw new ArtifactParseException("_annotations must map to @nest", ANNOTATIONS, path + "/" + JSON_LD_CONTEXT);
     LinkedHashMap<String, URI> context = readContextTerms(sourceNode, path);
     context.remove(JSON_LD_LANGUAGE);
@@ -626,7 +628,7 @@ public class JsonArtifactReader implements ArtifactReader<ObjectNode> {
   }
 
   private TemplateInstanceArtifact readTemplateInstanceArtifact(ObjectNode sourceNode, String path) {
-    LinkedHashMap<String, URI> jsonLdContext = readContextTerms(sourceNode, path);
+    LinkedHashMap<String, URI> jsonLdContext = readInstanceContextTerms(sourceNode, path);
     List<URI> jsonLdTypes = readInstanceTypes(sourceNode, path);
     Optional<URI> jsonLdId = readJsonLdId(sourceNode, path);
     Optional<URI> createdBy = readUri(sourceNode, path, PAV_CREATED_BY);
@@ -665,7 +667,7 @@ public class JsonArtifactReader implements ArtifactReader<ObjectNode> {
 
   private ElementInstanceArtifact readElementInstanceArtifact(ObjectNode sourceNode, String path) {
     Optional<Annotations> annotations = readAnnotations(sourceNode, path, ANNOTATIONS);
-    LinkedHashMap<String, URI> jsonLdContext = readContextTerms(sourceNode, path);
+    LinkedHashMap<String, URI> jsonLdContext = readInstanceContextTerms(sourceNode, path);
     List<URI> jsonLdTypes = readInstanceTypes(sourceNode, path);
     Optional<URI> jsonLdId = readJsonLdId(sourceNode, path);
     Optional<URI> createdBy = readUri(sourceNode, path, PAV_CREATED_BY);
@@ -861,6 +863,8 @@ public class JsonArtifactReader implements ArtifactReader<ObjectNode> {
     // The empty string parses as a relative reference, yet it names no datatype.
     if (statedType.isTextual() && statedType.asText().isEmpty())
       throw new ArtifactParseException("Invalid datatype \"\"", JSON_LD_TYPE, path);
+    // A literal's type is a datatype, and any other answer's is a class.
+    if (!sourceNode.has(JSON_LD_VALUE)) refusePrefixedClasses(sourceNode, path);
     List<URI> jsonLdTypes = readUriArray(sourceNode, path, JSON_LD_TYPE);
     Optional<String> jsonLdId = readString(sourceNode, path, JSON_LD_ID);
     validateFieldIri(jsonLdId, JSON_LD_ID, path);
@@ -1174,15 +1178,16 @@ public class JsonArtifactReader implements ArtifactReader<ObjectNode> {
                   path + contextPath + childKey);
             }
 
-            // A property IRI is an identifier. A JSON-LD keyword, such as the `@nest` that
-            // `_annotations` maps to, is not an IRI at all.
+            // A property IRI is a standalone IRI. The `@nest` that `_annotations` maps to is a JSON-LD
+            // keyword and not an IRI at all.
             String mapped = elementNode.asText();
             try {
-              URI propertyUri = mapped.startsWith("@") ? IriSyntax.uri(mapped) : IriSyntax.absolute(mapped);
+              boolean nest = childKey.equals(ANNOTATIONS) && mapped.equals(JSON_LD_NEST);
+              URI propertyUri = nest ? IriSyntax.uri(mapped) : IriSyntax.standalone(mapped);
               childKey2URI.put(childKey, propertyUri);
             } catch (URISyntaxException e) {
               throw new ArtifactParseException("Invalid URI " + mapped + " for enum specification; a property IRI "
-                  + "must be an absolute IRI", JSON_SCHEMA_ENUM, path + contextPath + childKey);
+                  + IdentifierPolicy.standaloneRequirement(mapped), JSON_SCHEMA_ENUM, path + contextPath + childKey);
             }
           }
         }
@@ -1191,14 +1196,20 @@ public class JsonArtifactReader implements ArtifactReader<ObjectNode> {
     return childKey2URI;
   }
 
-  /** The classes an instance or an element occurrence states as its @type, each an absolute IRI. */
+  /** The classes an instance or an element occurrence states as its @type, each a standalone IRI. */
   private List<URI> readInstanceTypes(ObjectNode sourceNode, String path) {
-    List<URI> types = readUriArray(sourceNode, path, JSON_LD_TYPE);
-    for (URI type : types) {
-      if (!type.isAbsolute())
-        throw new ArtifactParseException("An instance's types must be absolute IRIs", JSON_LD_TYPE, path);
+    refusePrefixedClasses(sourceNode, path);
+    return readUriArray(sourceNode, path, JSON_LD_TYPE);
+  }
+
+  /** Refuse a class that is not a standalone IRI. A datatype's name, such as xsd:string, is no class. */
+  private static void refusePrefixedClasses(ObjectNode sourceNode, String path) {
+    JsonNode stated = sourceNode.path(JSON_LD_TYPE);
+    for (JsonNode type : stated.isArray() ? stated : List.of(stated)) {
+      if (type.isTextual() && !IdentifierPolicy.isStandalone(type.asText()))
+        throw new ArtifactParseException("Class " + type.asText() + " "
+            + IdentifierPolicy.standaloneRequirement(type.asText()), JSON_LD_TYPE, path);
     }
-    return types;
   }
 
   /**
@@ -1224,11 +1235,11 @@ public class JsonArtifactReader implements ArtifactReader<ObjectNode> {
     for (JsonNode value : values) {
       if (!value.isTextual()) throw new ArtifactParseException("Instance type must be an IRI string", "enum", path);
       try {
-        URI uri = IriSyntax.uri(value.asText());
-        if (!uri.isAbsolute() || types.contains(uri)) throw new IllegalArgumentException();
+        URI uri = IriSyntax.standalone(value.asText());
+        if (types.contains(uri)) throw new IllegalArgumentException();
         types.add(uri);
       } catch (IllegalArgumentException | URISyntaxException e) {
-        throw new ArtifactParseException("Instance types must be unique absolute IRIs", "enum", path);
+        throw new ArtifactParseException("Instance types must be unique absolute IRIs written in full", "enum", path);
       }
     }
     return types;

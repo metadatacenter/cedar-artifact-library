@@ -65,6 +65,7 @@ import org.metadatacenter.artifacts.model.core.ui.TemporalFieldUi;
 import org.metadatacenter.artifacts.model.valueconstraint.ValueConstraintBinding;
 import org.metadatacenter.model.ModelNodeNames;
 import org.metadatacenter.model.validation.AnnotationPolicy;
+import org.metadatacenter.model.validation.IdentifierPolicy;
 
 import java.net.URI;
 import java.net.URISyntaxException;
@@ -223,7 +224,7 @@ public class YamlArtifactReader implements ArtifactReader<LinkedHashMap<String, 
   /**
    * The classes an instance or an element occurrence states under {@code instanceType}, its JSON-LD
    * {@code @type}, as the JSON reader reads them: a string is one class, a list several in order, and
-   * each an absolute IRI.
+   * each a standalone IRI.
    */
   private List<URI> readInstanceTypes(LinkedHashMap<String, Object> sourceNode, String path) {
     Object value = sourceNode.get(INSTANCE_TYPE);
@@ -234,9 +235,10 @@ public class YamlArtifactReader implements ArtifactReader<LinkedHashMap<String, 
     for (Object item : values) {
       if (!(item instanceof String text)) throw new ArtifactParseException("Instance type must be an IRI string", INSTANCE_TYPE, path);
       try {
-        types.add(IriSyntax.absolute(text));
+        types.add(IriSyntax.standalone(text));
       } catch (URISyntaxException e) {
-        throw new ArtifactParseException("Instance types must be absolute IRIs", INSTANCE_TYPE, path);
+        throw new ArtifactParseException("Instance type " + text + " " + IdentifierPolicy.standaloneRequirement(text),
+          INSTANCE_TYPE, path);
       }
     }
     return types;
@@ -245,18 +247,18 @@ public class YamlArtifactReader implements ArtifactReader<LinkedHashMap<String, 
   private List<URI> readInstanceJsonLdTypes(LinkedHashMap<String, Object> sourceNode, String path) {
     Object value = sourceNode.get(INSTANCE_TYPE);
     if (value == null) return List.of();
-    if (!(value instanceof List<?>)) return readUri(sourceNode, path, INSTANCE_TYPE).stream().toList();
+    if (!(value instanceof List<?>)) return List.of(readRequiredStandaloneUri(sourceNode, path, INSTANCE_TYPE));
     List<?> values = (List<?>) value;
     if (values.isEmpty()) throw new ArtifactParseException("Instance types must not be empty", INSTANCE_TYPE, path);
     List<URI> types = new ArrayList<>();
     for (Object item : values) {
       if (!(item instanceof String)) throw new ArtifactParseException("Instance type must be an IRI string", INSTANCE_TYPE, path);
       try {
-        URI uri = IriSyntax.uri((String) item);
-        if (!uri.isAbsolute() || types.contains(uri)) throw new IllegalArgumentException();
+        URI uri = IriSyntax.standalone((String) item);
+        if (types.contains(uri)) throw new IllegalArgumentException();
         types.add(uri);
       } catch (IllegalArgumentException | URISyntaxException e) {
-        throw new ArtifactParseException("Instance types must be unique absolute IRIs", INSTANCE_TYPE, path);
+        throw new ArtifactParseException("Instance types must be unique absolute IRIs written in full", INSTANCE_TYPE, path);
       }
     }
     return types;
@@ -697,7 +699,7 @@ public class YamlArtifactReader implements ArtifactReader<LinkedHashMap<String, 
         throw new ArtifactParseException("Expected a mapping for the attribute " + name + " of an attribute-value group", name, path);
       LinkedHashMap<String, Object> attribute = (LinkedHashMap<String, Object>) entry.getValue();
       String attributePath = below(path, name);
-      readAbsoluteUri(attribute, attributePath, PROPERTY_IRI).ifPresent(iri -> propertyIris.put(name, iri));
+      readStandaloneUri(attribute, attributePath, PROPERTY_IRI).ifPresent(iri -> propertyIris.put(name, iri));
       // A mapped attribute with only its IRI and optional datatype is an unanswered literal.
       // Its JSON value key is required, and no template declares this dynamic child.
       boolean unanswered = YamlKeyTracking.untracked(() -> attribute.keySet().equals(Set.of(PROPERTY_IRI))
@@ -739,14 +741,14 @@ public class YamlArtifactReader implements ArtifactReader<LinkedHashMap<String, 
       for (Object entry : stated) {
         if (!(entry instanceof String dt))
           throw new ArtifactParseException("Each " + typeKey + " must be a string", typeKey, path);
-        URI type = readDatatype(dt, typeKey, path);
+        URI type = isLiteral ? readDatatype(dt, typeKey, path) : readAnswerClass(dt, path);
         if (!isLiteral && jsonLdTypes.contains(type))
           throw new ArtifactParseException("Repeated " + typeKey + " \"" + dt + "\"", typeKey, path);
         jsonLdTypes.add(type);
       }
     } else {
       Optional<String> statedType = readEnumOrString(sourceNode, path, typeKey);
-      statedType.ifPresent(dt -> jsonLdTypes.add(readDatatype(dt, typeKey, path)));
+      statedType.ifPresent(dt -> jsonLdTypes.add(isLiteral ? readDatatype(dt, typeKey, path) : readAnswerClass(dt, path)));
     }
     // A field or constraint definition takes IRI as its datatype. An answer states its IRI under `id`.
     if (sourceNode.containsKey(VALUE) && jsonLdTypes.contains(URI.create(IRI)))
@@ -827,6 +829,17 @@ public class YamlArtifactReader implements ArtifactReader<LinkedHashMap<String, 
       version = readSourceVersion(vocabulary, at).orElseThrow();
     }
     return TermProvenance.of(system, iri, version);
+  }
+
+  /** One class of a resource answer, which is a standalone IRI. A datatype's name, such as xsd:string, is no class. */
+  private static URI readAnswerClass(String type, String path)
+  {
+    try {
+      return IriSyntax.standalone(type);
+    } catch (URISyntaxException e) {
+      throw new ArtifactParseException("Invalid " + INSTANCE_TYPE + " \"" + type + "\"; a class "
+        + IdentifierPolicy.standaloneRequirement(type), INSTANCE_TYPE, path);
+    }
   }
 
   /**
@@ -992,7 +1005,7 @@ public class YamlArtifactReader implements ArtifactReader<LinkedHashMap<String, 
     boolean isMultiple = readBoolean(configSource, path, MULTIPLE, false);
     Optional<Integer> minItems = isMultiple ? readInteger(configSource, path, MIN_ITEMS) : Optional.empty();
     Optional<Integer> maxItems = isMultiple ? readInteger(configSource, path, MAX_ITEMS) : Optional.empty();
-    Optional<URI> propertyUri = readAbsoluteUri(configSource, path, PROPERTY_IRI);
+    Optional<URI> propertyUri = readStandaloneUri(configSource, path, PROPERTY_IRI);
     if (!isRootPath(path) && !isCompact && propertyUri.isEmpty()) {
       throw new ArtifactParseException("Missing propertyIri for child element", PROPERTY_IRI, path);
     }
@@ -1061,7 +1074,7 @@ public class YamlArtifactReader implements ArtifactReader<LinkedHashMap<String, 
     boolean bounded = isMultiple || alwaysMultiple;
     Optional<Integer> minItems = bounded ? readInteger(configSource, path, MIN_ITEMS) : Optional.empty();
     Optional<Integer> maxItems = bounded ? readInteger(configSource, path, MAX_ITEMS) : Optional.empty();
-    Optional<URI> propertyUri = isStaticField ? Optional.empty() : readAbsoluteUri(configSource, path, PROPERTY_IRI);
+    Optional<URI> propertyUri = isStaticField ? Optional.empty() : readStandaloneUri(configSource, path, PROPERTY_IRI);
     if (!isRootPath(path) && !isCompact && !isStaticField && fieldInputType != FieldInputType.ATTRIBUTE_VALUE
         && propertyUri.isEmpty()) {
       throw new ArtifactParseException("Missing propertyIri for child field", PROPERTY_IRI, path);
@@ -1726,6 +1739,26 @@ public class YamlArtifactReader implements ArtifactReader<LinkedHashMap<String, 
     }
   }
 
+  /** The IRI of a property: absent or null reads as no value, and a stated one is a standalone IRI. */
+  private Optional<URI> readStandaloneUri(LinkedHashMap<String, Object> sourceNode, String path, String fieldKey)
+  {
+    return readAbsoluteUri(sourceNode, path, fieldKey).map(uri -> standalone(uri, fieldKey, path));
+  }
+
+  /** The IRI of a term or a class, which is a standalone IRI. */
+  private URI readRequiredStandaloneUri(LinkedHashMap<String, Object> sourceNode, String path, String fieldKey)
+  {
+    return standalone(readRequiredAbsoluteUri(sourceNode, path, fieldKey), fieldKey, path);
+  }
+
+  private static URI standalone(URI uri, String fieldKey, String path)
+  {
+    if (!IdentifierPolicy.isStandalone(uri.toString()))
+      throw new ArtifactParseException("Invalid URI " + uri + "; it " + IdentifierPolicy.standaloneRequirement(uri.toString()),
+        fieldKey, path);
+    return uri;
+  }
+
   private Optional<URI> readUri(LinkedHashMap<String, Object> sourceNode, String path, String fieldKey)
   {
     if (!sourceNode.containsKey(fieldKey))
@@ -1899,7 +1932,7 @@ public class YamlArtifactReader implements ArtifactReader<LinkedHashMap<String, 
       ValueType valueType = jsonOperand ? readTermType(entry, path, "termType")
         : listed ? ValueType.VALUE : ValueType.ONTOLOGY_CLASS;
       String termLabel = readRequiredString(entry, path, TERM_LABEL, false);
-      URI uri = readRequiredAbsoluteUri(entry, path, TERM_IRI);
+      URI uri = readRequiredStandaloneUri(entry, path, TERM_IRI);
       // A display label of the template's own where the author set one, and the ontology's preferred
       // label otherwise. The model and the JSON Schema carry both either way.
       String displayLabel = readString(entry, path, TERM_DISPLAY_LABEL).orElse(termLabel);
@@ -1917,7 +1950,7 @@ public class YamlArtifactReader implements ArtifactReader<LinkedHashMap<String, 
       String acronym = bindingText(binding, at, jsonOperand ? SOURCE_ACRONYM : ACRONYM);
       String ontologyName = bindingText(binding, at, jsonOperand ? SOURCE_NAME : NAME);
       String termLabel = readRequiredString(entry, path, TERM_BASE_LABEL, false);
-      URI uri = readRequiredAbsoluteUri(entry, path, TERM_BASE_IRI);
+      URI uri = readRequiredStandaloneUri(entry, path, TERM_BASE_IRI);
       Optional<Integer> maxDepth = readInteger(entry, path, TERM_MAX_DEPTH);
       return new BranchValueConstraint(uri, ontologyName, acronym, termLabel, maxDepth.orElse(0),
         readUri(binding, at, jsonOperand ? SOURCE_IRI : IRI), readSystem(binding, at),
@@ -2008,7 +2041,7 @@ public class YamlArtifactReader implements ArtifactReader<LinkedHashMap<String, 
 
       ValueConstraintsActionType actionType = readActionType(entry, path);
       Optional<Integer> to = readInteger(entry, path, ACTION_TO);
-      URI termIri = readRequiredAbsoluteUri(entry, path, TERM_IRI);
+      URI termIri = readRequiredStandaloneUri(entry, path, TERM_IRI);
       // Not an identifier: the legacy editor writes "template" here for one of the template's own classes.
       // The meta-schema requires it, so an action that leaves it out is refused, as the TypeScript reader
       // refuses it, rather than read into a field the validator rejects.
@@ -2106,7 +2139,7 @@ public class YamlArtifactReader implements ArtifactReader<LinkedHashMap<String, 
     LinkedHashMap<String, Object> defaultNode = readChildNode(sourceNode, path, DEFAULT);
     if (defaultNode == null)
       return Optional.empty();
-    URI uri = readRequiredAbsoluteUri(defaultNode, path, ID);
+    URI uri = readRequiredStandaloneUri(defaultNode, path, ID);
     String label = readRequiredString(defaultNode, path, LABEL, false);
     return Optional.of(new ControlledTermDefaultValue(uri, label));
   }

@@ -33,4 +33,14 @@ final class IriSyntax
   {
     return IdentifierPolicy.absolute(value);
   }
+
+  /**
+   * The value as the IRI of a property, a term or a class: an identifier written in full, as an
+   * annotation's key is. A prefixed name such as {@code schema:name} is an absolute IRI to {@link #absolute}
+   * and is refused here.
+   */
+  static URI standalone(String value) throws URISyntaxException
+  {
+    return IdentifierPolicy.standalone(value);
+  }
 }
