@@ -743,19 +743,20 @@ reconstruction of CEDAR field order, empty fields or attribute-group membership.
 To build the code in this repository you must have the following items installed:
 
 + [Java 21](https://adoptium.net/temurin/releases/?version=21)
-+ A tool for checking out a [Git](http://git-scm.com/) repository.
-+ Apache's [Maven](http://maven.apache.org/index.html).
++ [Git](https://git-scm.com/)
++ Apache [Maven](https://maven.apache.org/) (or the bundled `./mvnw` wrapper)
 
 First build the [CEDAR parent project](https://github.com/metadatacenter/cedar-parent) and the [CEDAR Model Library](https://github.com/metadatacenter/cedar-model-library).
 
 Get a copy of the latest code:
 
-    git clone https://github.com/metadatacenter/cedar-artifact-library.git
+```bash
+git clone https://github.com/metadatacenter/cedar-artifact-library.git
+cd cedar-artifact-library
+./mvnw clean install
+```
 
-Change into the cedar-artifact-library directory:
-
-    cd cedar-artifact-library 
-
-Then build it with Maven:
-
-    mvn clean install
+From a configured CEDAR workspace, `cedarcli build libraries` (or `cedarcli build java`) builds
+this repository in dependency order. See the
+[CEDAR backend runbook](https://github.com/metadatacenter/cedar-development/blob/develop/ops/BACKEND-RUNBOOK.md)
+for full build and test details.
